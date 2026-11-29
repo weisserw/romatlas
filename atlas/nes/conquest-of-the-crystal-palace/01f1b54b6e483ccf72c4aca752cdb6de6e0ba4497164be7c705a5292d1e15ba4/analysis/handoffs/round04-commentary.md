@@ -1,0 +1,9 @@
+# Round4 commentary handoff
+
+Current-source readability complete across255238 classified bytes (44266 Code,210972 Data/Image),97.36% classification. No readability gaps/deferred ranges. All6922 Unknown bytes remain53 locally explained exact slices.21182 scaffold records and7295 units reviewed; final editorial_audit pending.
+
+Entire prior commentary preserved analysis/round-04/prior-commentary. Carried20913 exact unchanged classified regions/235507 bytes by physical identity and valid dependencies. New58 Code runs/5525 bytes and158 Data intervals/14206 bytes explained; B086/B205 interior entries preserved. Shop initialization/state/UI/dialogue/cursor/carousel/price/currency/item paths and recorded-input/credits/text/world containers now have functional source notes and symbols. Generic short parameters retain inspected-role limits.
+
+FA59/FA72 resolves the static MainMode3 ->pair0/1 B6B5 caller; natural selection remains unobserved. Shop scene8/9 local pair6/7 and BC64/EA6B negativeA0/stage1 selected-return contracts are explicit; universal mixed-bank/unrestricted return claims remain unproved. Exact two-byte918D header physical00CAA2..00CAA4 remains Unknown in unchanged map; source explains its consumption/return+2 and8A94 continuation. Redirect can reconcile this narrow structural gap using existing primary evidence, without gameplay replay.
+
+Fresh final commentary/verification.json ok=true/byte_identical=true; supported read refreshed reading-after.asm. Full scope/hash checks analysis/round-04/commentary-scope-check.json passed. Source game.asma62bb1d2c15affaa226a2327a0bb3e5c6d2ee4c9f35ae38d59c41d71fb107a5d; symbols.inca8ecc269679f0fe591abfa1f938ab5506473b11df7838bafdbebe81dbef11e6e. Map/current/checkpoint/state/input unchanged. No live process. Next phase redirect; no exhaustion claim. No toolkit/final audit/archive/publication/commit/cleanup/deletion performed.

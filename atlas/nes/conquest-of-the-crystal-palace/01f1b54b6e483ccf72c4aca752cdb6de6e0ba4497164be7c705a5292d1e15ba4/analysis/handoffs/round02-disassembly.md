@@ -1,0 +1,19 @@
+# Round 2 disassembly handoff
+
+ROM classification: 77.13% (202217 / 262160 bytes classified; 59943 bytes unknown).
+
+Input maps/pass-001-final.json; output maps/pass-002-final.json, analysis/state.json and maps/current.json equal. Fresh validation/generate/verify passed byte-identical: analysis/pass-002-final-verification.json. ROM SHA unchanged; all4799 old regions and maintained commentary/source bytes preserved (analysis/round02/final-identity-check.json). No toolkit/source editing, archive, publication, deletion or cleanup. All owned servers ended.
+
+Accepted55507 new bytes:8297 Code/47210 Data, including the full independently audited54925 redirect proposal plus69 CD89 continuation and513 explicit-wrapper supplement. Total Code18047, Data/Image184170, unknown59943 across442 exact intervals. Exact per-bank and complement: analysis/round02/classification-counts.json, unknown-ranges.json. Detailed independent structural/consumer/ABI review: analysis/round02/consumer-review.md, audit-summary.json, additional-data-audit.json; exact decode/accepted batches and lead outcomes alongside. R1-005/006/008/009/010/011 now verified structurally.
+
+Code: all4440 redirect context slices freshly decoded, no overlap or Data conflict; coherent reset/caller/finite-dispatch/bank wrapper and encounter ABI reviewed.685 new bytes are Observed from existing artificial actor60/61 actual fetches;7612 new Code bytes and all Data are Static. No natural reachability claim. F980 inline-word barrier preserved; infeasible D617/D777 fallthroughs excluded. CD89 ordinary finite-overlay return ->ABCE saved-stack continuation fully closed,69 extra bytes. Independent helper literal summaries FEA8 pair10/FDED12/FE5B6 recover prior dropped lower-slot facts, yielding513 further code bytes at grounded wrappers; source/roots/code/stops are wrapper-frontier-*.json.
+
+Data: fourteen encoded-origin scene containers and204 fixed map/attribute ranges, exact palettes/selected four-byte metatiles;29 scene pointers/19 descriptors include presentation pair6. Trigger format four bytes (row,packed kind/subtype,x,y), not old three-byte premise; EFCE..F1E1 pointer/list data reconciled.72 effect streams,26 music headers/6507 tokens, seven active envelopes/common release, inspected generic gaps accepted. MusicB87F loop exit/headerB880 execution validity remains uncertain without undermining earlier structural Data; stop at header. Exact animation type00/06/60/61/69 cells/prefixes/FF-FE streams accepted, null type5D animation cell excluded. No global stage-width or original generator claim.
+
+Progression: reviewed/reused stage1..5/ending and artificial boss60/61 initialization/actions evidence; no repetitive replay. No new shop/natural-victory/full rendering claim. Prior concrete practical shortcut attempts remain in scenarios.json/history.
+
+Next phase is full current-source commentary of expanded18047 Code bytes plus184170 Data/Image bytes and442 unknown intervals; preserve existing functional annotations and honest uncertainties, then verify byte identity. Existing source citation typo analysis/round 01/ remains an editorial task. No editorial acceptance run by this disassembly pass.
+
+After commentary, redirect should inspect compact analysis/round02/residual-questions.json, wrapper-frontier-stops.json and remaining inherited9814/BADB/FD33 restoration/selector questions (CD89 solved). New stops are D954/DA0F/B3BE/9378/C548/E0B6 returns and903D inline selector. Missing proof in the conservative local method is not a rejection of structure; combine exact routine/finite domain/restored-bank facts. Mixed residual intervals stay unknown where code-versus-data or exact boundaries remain ambiguous; avoid whole-bank inference. This is an ordinary productive batch handoff, not terminal exhaustion.
+
+Toolkit: no toolkit issues found; analysis/toolkit-issues.md preserved.

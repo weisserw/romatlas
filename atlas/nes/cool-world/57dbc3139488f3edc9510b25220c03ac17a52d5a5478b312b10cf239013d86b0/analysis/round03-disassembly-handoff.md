@@ -1,0 +1,10 @@
+# Round03 disassembly handoff
+
+ROM classification: 99.99% (262133 / 262160 bytes classified; 27 bytes unknown).
+Exact percentage99.98970094598718%; incomplete12intervals. Accepted six StaticCode bytes R02-L01 at physical1EBCB3/1EBD1 3, CPU EBBB/EBC1 effective[unknown,unknown,14,15]. Independent review and fresh primary decoding: round03/review.md and round03/primary-decode.json. Prior919regions retained exactly; new921total;37460Code/93601Data/131072Image. No runtime/natural-entry or indexed-layout claim.
+
+Fresh map/state/checkpoint SHA256 f58e771c9394b3637817b88866b524a97a54e20b840b01e59eea09a0219019a4. maps/round03-disassembly.json validated; generated/round03-disassembly rebuild byte-identical (round03-disassembly-verification.json). Exact per-bank counts and complement: round03/counts-final.json, unknown-final.json. All commentary files entirely untouched and hash-checked in round03/final-identities.json. Existing933entry/870unit full-current-source review applies to prior checkpoint; next commentary should update six formerly unknown bytes and review full current-source consistency, then redirect. Final editorial audit pending.
+
+No unchanged gameplay replay: redirect's source-produced boss6A/defeat6C and initialized cave68 visits remain valid artificial evidence. Proper ending unproved with documented stream/collision obstacle; original scenarios/routes unchanged. Static classification does not add execution coverage. Connected target paths already classified; no additional supported unknown continuation. Residual scoped review and primary artifacts remain analysis/redirect/round02-contract-review-20261127/rejection-review.md; do not require a live caller universally or restart unchanged scans. This is one productive pass, not terminal exhaustion. Lead outcome/history/progress/investigation appended.
+
+Toolkit report analysis/toolkit-issues.md:0confirmed/0suspected/1existing nonblocking missing featureNES-001; no new issues. ROM/toolkit/commentary untouched; no archive, cleanup or publication.

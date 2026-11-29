@@ -1,0 +1,18 @@
+# Round01 redirect continuation handoff
+
+Additive continuation of the same redirect phase; [previous handoff](round01-redirect-handoff.md) and its101901-byte proposal remain preserved. New evidence adds **954 proposed bytes** (517 code,437 data). Combined proposal: **102855 bytes** (25972 code,76883 data); **33 provisional unknown bytes** in14 intervals if all accepted. Frozen map remains159272 classified/102888 unknown.
+
+Use these current independent-review inputs:
+- [Combined code](redirect/round01-aafb-continuation-20261127/combined-code-proposals.json) and [combined data](redirect/round01-aafb-continuation-20261127/combined-data-proposals.json); evidence_base distinguishes prior unchanged artifacts from new continuation evidence.
+- [Reconciliation](redirect/round01-aafb-continuation-20261127/reconciliation.json), [exact267-gap ledger](redirect/round01-aafb-continuation-20261127/unknown-ledger.json), [additive code](redirect/round01-aafb-continuation-20261127/code-additions.json), [additive data](redirect/round01-aafb-continuation-20261127/data-additions.json).
+- [Methods/results](redirect/round01-aafb-continuation-20261127/result.md) and [typed structural contracts](redirect/round01-aafb-continuation-20261127/structural-contract-review.json).
+
+AAFB is resolved locally:19-byte exact clone of frozen Observed AA7B frequency/APU writer is Static code; BD08AA transition stays unknown3 bytes; following255-byte texture is generic non-code. [Comparison](redirect/round01-aafb-continuation-20261127/aafb-comparison.json) and [suffix audit](redirect/round01-aafb-continuation-20261127/aafb-suffix-inspection.json). No actual caller,full routine extent,return or natural reachability claim.
+
+The same corrected contract standard resolves connected audio interface/status/voice-stop routines and independent typed object/player/menu/PPU/initialization helpers. B6F9's nametable-clear loop separates from166-byte consumed text;1CFE1's nibble printer separates from16-byte bounded glyph table. New body control edges also establish previously isolated JMP4306. These are substantive contract/boundary findings,not legal decoding alone or arbitrary artificial execution.
+
+The33 residual bytes are6 isolated RTS bytes,8 isolated JMP instructions and3 transition bytes. [Residual review](redirect/round01-aafb-continuation-20261127/residual-review.json) explains why their evidence cannot yet discriminate code/data; [edge audit](redirect/round01-aafb-continuation-20261127/direct-residual-edge-audit.json) finds no supported direct incoming edge. Unlike accepted audio stubs, they lack an independently bounded multi-entry interface/typed target contract. No identified promising actionable continuation remains under present reviewed constraints; this productive handoff does not assert global or terminal exhaustion.
+
+R01-L08 updated with additive history/current manifests and concrete independent disassembly recipe; no new IDs. Review proposals before annotation, preserve Static/Observed distinctions and effective banks, validate/rebuild byte-identically, then complete current-source commentary and redirect. New proposed bytes have not been classified or commented.
+
+Map/state SHA256bc031564f0c7f72a9ab1c919adc02b5535fd4e04125b3b44bb5bf469e9caf569 unchanged. ROM SHA25657dbc3139488f3edc9510b25220c03ac17a52d5a5478b312b10cf239013d86b0 unchanged. [Identities](redirect/round01-aafb-continuation-20261127/frozen-identities.json) preserve source/binary and existing byte-identical commentary verification. No new toolkit issues; NES-001 remains nonblocking ([report](toolkit-issues.md)). No map/toolkit/ROM changes,archive,cleanup or publication.

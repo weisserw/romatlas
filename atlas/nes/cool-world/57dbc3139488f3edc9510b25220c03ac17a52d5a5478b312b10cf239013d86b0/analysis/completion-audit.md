@@ -1,0 +1,24 @@
+# Coordinator requirement-by-requirement acceptance audit
+
+Outcome: orchestration terminal incomplete; ROM classification remains incomplete. Every required terminal gate below has current authoritative evidence. No blocked/interrupted phase is represented as terminal success.
+
+| Requirement | Current evidence and assessed scope | Result |
+| --- | --- | --- |
+| Read coordinator/evidence/workflow and resume actual state | goal.md, evidence-policy.md, workflow.md; initial progress and durable phase frontiers; coordinator-audit.md | Met |
+| Separate sequential workers for disassembly, commentary, redirect; preserve compact handoffs | round01 through round04 phase handoffs, same-phase corrective handoffs, progress.md and coordinator-audit.md; recorded sequential worker launches/completions | Met |
+| Preserve current round/phase, checkpoint, verification and lead histories | progress.md, investigation.md, leads.json and all phase handoffs; terminal status appended below, prior records retained | Met |
+| Structural evidence, exact physical bounds, effective bank context; separate reachability/provenance | Four independent disassembly reviews/checkpoints; corrected six-byte data/code boundary and later veneer premises; state/map validation; current-audit.json | Met for classified scope; 24 bytes explicitly unknown |
+| Generic data after practical role/consumer inspection, no raw-export/nonexecution shortcut | Round01 data-window/consumer records, redirect combined proposals, round02 independent primary review; localized residual competitor review | Met; no speculative residual fill |
+| Bounded broad gameplay/progression, proactive supported RAM shortcuts and reproducible scenarios | scenarios.json, gameplay.md, source-backed five-area/boss/ending tests and progression-results.md; failed assumptions preserved | Met as best-effort exploration; proper ending unproved |
+| Productive connected and independent redirect investigation, no premature first-lead handoff | Combined actor/audio/scene/resource research, same-phase AAFB continuation, corrected EA16 review and subsequent independent disassembly | Met |
+| Print exact required percentage after each disassembly before commentary and at final handoff | User-facing percentage reports in coordinator transcript; matching progress and four disassembly handoffs; terminal-handoff.md | Met |
+| Complete all currently classified readability and preserve prior commentary | Four commentary handoffs/carry scope reports; three preserved 27-file trees independently hash-checked; final933entries/873units | Met |
+| Terminal rejection reasoning reviewed against primary artifacts, correct unsupported premise autonomously | Coordinator actual raw/source neighborhood inspection, clone/pointer/typed-contract evidence; omitted EA10 corrected; accepted final24byte scoped review in coordinator-audit.md | Met; no ready lead or interrupted productive frontier |
+| Final editorial assessment and byte-identical verification, refreshed reading copy | commentary/editorial-audit.md, review.json, audit.json, verification.json, final-editorial-handoff.md; coordinator-checks.json matches current files/reading and metadata | Passed |
+| Current internal/portable map validation, input/binary identities and exact residuals | final-verification/store-validation.json and map-validation.json; current-audit.json, checkpoint verification, coordinator-checks.json | Passed; 262136classified/24unknown |
+| Toolkit issues documented; no unauthorized toolkit/ROM changes | toolkit-issues.md and handoff summaries; ROM/configured-binary hash continuity; source changes remain workspace-local | Met; NES-001 nonblocking |
+| Archive contract inspected, explicit final/scratch document selection, account for every unrecognized Markdown | archive.py FINAL/document validation/recursive exceptions inspected read-only; archive-options.json and final archive-document-selection.json contract audit | Met after final selection check |
+| Preserve final results/handoffs, no omission merely to pass | All additional final/history Markdown selected; omissions are byte-identical procedural-instruction duplicates only, independently checked | Met |
+| No archive, cleanup, deletion or publication | Actual action history contains no archive/cleanup/publish operation; prior evidence/source retained and hashes checked; local terminal handoff only | Met |
+
+Machine records are used only for the scope they test. The editorial audit validates inventory/fidelity and is accompanied by actual source-quality assessment; map validation does not prove every unclassified byte. Count and hash checks supplement, rather than replace, primary rejection reasoning. Workflow completion does not imply whole-ROM classification or universal future-method impossibility.

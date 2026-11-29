@@ -1,0 +1,2 @@
+# Round03 disassembly frontier
+One bounded pass; frozen map40f409c4d6ffbb214e65b030702e048faf9ee369decfc79a1caeddf997063d85. Independently verify R02-L01 twelve-byte cluster, known interleaved anchors and fixed-bank continuation bodies. Compare literal-data alternative and exact boundaries; annotate only supported six bytes. Preserve commentary/source/evidence entirely. Reuse completed gameplay and connected-path review; do not repeat unchanged trials. Save validated state/export, exact counts/complement, fresh byte-identical round03-disassembly checkpoint and handoff.

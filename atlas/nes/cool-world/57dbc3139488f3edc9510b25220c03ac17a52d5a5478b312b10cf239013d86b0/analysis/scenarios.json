@@ -1,0 +1,260 @@
+{
+  "version": 1,
+  "phase": "round02-redirect",
+  "common": {
+    "hardware": "NTSC mapper1 standard controller port1",
+    "trace": {
+      "enabled": true,
+      "capacity": 0
+    },
+    "step_unit": "frame",
+    "max_operations": "1-5 million per traced burst, 12-30 million for untraced waits",
+    "timeout_ms": "10000-60000 traced;30000 untraced;120000 wait240",
+    "release": "emulator.input buttons=[] except explicit continued hold",
+    "evidence": "analysis/round01/; JSON responses record actual cycles and effective banks"
+  },
+  "scenarios": [
+    {
+      "id": "R01-S00",
+      "milestone": "initial baseline",
+      "status": "visited",
+      "result": "byte-identical raw baseline, not classification",
+      "evidence": "analysis/baseline-verification.json"
+    },
+    {
+      "id": "R01-S01-partial",
+      "milestone": "initial splash probe",
+      "status": "visited",
+      "route": "emulator.start;trace enabled capacity0;step180 frames max_operations10000000 timeout30000",
+      "result": "execution timeout after92 frames; partial state retained; Ocean splash; this server was restarted and no classification relies on its lost aggregates",
+      "evidence": [
+        "analysis/round01/startup.json",
+        "analysis/round01/startup-trace.json",
+        "analysis/round01/startup.png"
+      ]
+    },
+    {
+      "id": "R01-S02",
+      "milestone": "title and stage-select menu",
+      "status": "visited",
+      "route": "fresh emulator.start trace enabled capacity0;65 frames;start2 frames;release;240 frames;trace off;600 frames;trace on;start2 frames;release;90 frames",
+      "snapshots": [
+        "analysis/round01/title.snapshot",
+        "analysis/round01/after240.snapshot",
+        "analysis/round01/stage-select.snapshot"
+      ],
+      "result": "Cool World title then four-area menu; final door shown locked",
+      "evidence": [
+        "analysis/round01/title907.ppm",
+        "analysis/round01/start-game.ppm",
+        "analysis/round01/contexts-classification.json"
+      ]
+    },
+    {
+      "id": "R01-S03",
+      "milestone": "Cool World Street intro and gameplay",
+      "status": "visited",
+      "route": "stage-select snapshot;start2 frames;release;30 traced frames;300 untraced frames;A2 traced frames;release;45 traced frames;600 untraced frames",
+      "result": "Street visual visit confirmed; input-action image remained similar and later analysis found Start toggles pause. Do not claim these street inputs alone proved movement. Other artificial area action frames visibly confirm jump/movement.",
+      "snapshots": [
+        "analysis/round01/stage1-ready.snapshot",
+        "analysis/round01/after-intro-wait.snapshot"
+      ],
+      "evidence": [
+        "analysis/round01/stage1-intro-ram.json",
+        "analysis/round01/stage1-ready-ram.json",
+        "analysis/round01/after-intro-wait.ppm"
+      ]
+    },
+    {
+      "id": "R01-S04",
+      "milestone": "street movement/jump/item mechanics",
+      "status": "visited",
+      "route": "start2 frames;release;45 frames;start+right+A2 frames;right+A60 frames;B12 frames;release",
+      "result": "Artificial menu routes confirmed town13,countryside24,road12. Exact patches0770 cursor,0010=1; from clean menu snapshot; ready/action frames and accepted execution captured. Cursor order street,town,countryside,road.",
+      "evidence": [
+        "analysis/round01/area2-route.json",
+        "analysis/round01/area3-route.json",
+        "analysis/round01/area4-route.json",
+        "analysis/round01/contexts-final-union.json"
+      ]
+    },
+    {
+      "id": "R01-S05",
+      "milestone": "Border Road / Sweet Place Town / countryside",
+      "status": "visited",
+      "reason": "Town scene13, countryside scene24 and road scene12 were initialized and representative movement/jump/action exercised with saved per-area menu-patch routes; this replaces a stale deferred summary, not new runtime evidence.",
+      "route": "Reuse exact bounded menu cursor/animation/snapshot/patch sequences in the three route records; Select controls the menu, not arrow assumptions in the historical row.",
+      "evidence": [
+        "analysis/round01/area2-route.json",
+        "analysis/round01/area3-route.json",
+        "analysis/round01/area4-route.json",
+        "analysis/round01/area2-action.ppm.png",
+        "analysis/round01/area3-action.ppm.png",
+        "analysis/round01/area4-action.ppm"
+      ],
+      "history": [
+        {
+          "phase": "before terminal coordinator reconciliation",
+          "record": {
+            "id": "R01-S05",
+            "milestone": "Border Road / Sweet Place Town / countryside",
+            "status": "deferred",
+            "reason": "Hotel entrance visited, bosses/ending unvisited. Concrete supported room23 shortcut initialized cavern rather than roof, rejecting contiguous hotel-room guess. Trace room/object-state and bank10 ending consumer caller in redirect; no brute-force room scans.",
+            "route": "restore stage-select snapshot, reassert release, right2 frames,release,8 frames; inspect selector RAM",
+            "evidence": [
+              "analysis/round01/roof-shortcut-route.json",
+              "analysis/round01/room23-ready.ppm.png",
+              "analysis/round01/ending-renderer-inspection.json"
+            ]
+          }
+        }
+      ],
+      "reachability": "artificial menu patches; no input-only natural access claim"
+    },
+    {
+      "id": "R01-S06",
+      "milestone": "bosses, hotel and ending",
+      "status": "attempted",
+      "reason": "Composite milestone: hotel, source-produced boss6A/defeat6C, initialized cave boss68 and congratulations text visited artificially. Proper ending producer/script attempted but stalled on unsupported stream/collision initialization; finite checkpoint/exit review supplied no concrete improved shortcut. See individual completed scenario rows and primary progression results.",
+      "history": [
+        {
+          "phase": "before terminal coordinator reconciliation",
+          "record": {
+            "id": "R01-S06",
+            "milestone": "bosses, hotel and ending",
+            "status": "deferred",
+            "reason": "not reached yet; investigate $0766 map-piece flags from mode3 setup and supported stage selector; do not brute-force RAM"
+          }
+        }
+      ],
+      "route": "Reuse R01-S07, R01-S-ending-text, R02-S-boss6A, R02-S-boss68 and R02-S-ending-producer-route exact recorded routes; no new experiment performed in this reconciliation.",
+      "evidence": [
+        "analysis/redirect/round02-contract-review-20261127/progression-results.md",
+        "analysis/redirect/round04-residual-review-20261127/rejection-review.md"
+      ],
+      "reachability": "artificial scenarios; proper natural ending remains unproved"
+    },
+    {
+      "id": "R01-S07",
+      "milestone": "Ocean Plaza hotel",
+      "status": "visited",
+      "route": "restore clean stage-select snapshot;write0770=4,0010=1,0766=15;release and settle cursor;Start3 frames;release;12 transition frames;1000 untraced frames max_operations35000000 timeout30000;15 right+A action frames;release",
+      "result": "Initial160-frame forced-cursor wait insufficient because cursor wraps/decrements from56to108. First retry interrupted by environment process lifetime, no completion claimed. Fresh direct RPC restore of already-settled area5.snapshot succeeded: room18,hotel facade/car,balloon HUD,jumping/movement. All resulting execution artificial.",
+      "evidence": [
+        "analysis/round01/area5-route.json",
+        "analysis/round01/hotel-direct-route.json",
+        "analysis/round01/hotel-direct-ready.ppm.png",
+        "analysis/round01/hotel-direct-action.ppm.png",
+        "analysis/round01/hotel-direct-contexts.json"
+      ],
+      "snapshot": "analysis/round01/hotel-direct.snapshot"
+    },
+    {
+      "id": "R01-S08",
+      "milestone": "possible final hotel roof/ending shortcut",
+      "status": "attempted",
+      "route": "restore hotel-direct.snapshot;release;write0471=23 through understood pending-room transition;25 traced frames max_operations1000000 timeout15000;180 untraced frames max_operations6000000 timeout15000;10 traced right+A+B frames max_operations500000 timeout10000;release",
+      "result": "Initialized actual room23 cavern/spikes, mode0, ending counters760/761 still0. Does not establish hotel roof or ending. Claim that contiguous IDs18..23 are hotel rooms rejected; supported transition mechanism verified. No unchanged retry justified.",
+      "evidence": [
+        "analysis/round01/roof-shortcut-route.json",
+        "analysis/round01/room23-ready.ppm.png",
+        "analysis/round01/room23-contexts.json"
+      ],
+      "snapshot": "analysis/round01/room23.snapshot"
+    },
+    {
+      "id": "R01-S-ending-text",
+      "milestone": "ending congratulatory text",
+      "status": "visited",
+      "artificial": true,
+      "route": "Restore hotel-direct.snapshot;release;0760=6,0768=0;trace capacity0;4x10frames,max_operations1000000,timeout10000",
+      "result": "Renderer99F1 executes in[10,11,14,15], congratulatory text over initialized hotel. Proper final background and natural route not established.240-frame earlier attempt timed out after220 completed frames;40-frame discriminating route succeeds.",
+      "evidence": [
+        "/root/romatlas-batch/57dbc3139488f3edc9510b25220c03ac17a52d5a5478b312b10cf239013d86b0/workspace/analysis/redirect/round01-contracts-20261127/ending-route-short.json",
+        "/root/romatlas-batch/57dbc3139488f3edc9510b25220c03ac17a52d5a5478b312b10cf239013d86b0/workspace/analysis/redirect/round01-contracts-20261127/ending40.ppm.png",
+        "/root/romatlas-batch/57dbc3139488f3edc9510b25220c03ac17a52d5a5478b312b10cf239013d86b0/workspace/analysis/redirect/round01-contracts-20261127/ending-contexts.json"
+      ],
+      "snapshot": "/root/romatlas-batch/57dbc3139488f3edc9510b25220c03ac17a52d5a5478b312b10cf239013d86b0/workspace/analysis/redirect/round01-contracts-20261127/ending40.snapshot"
+    },
+    {
+      "id": "R01-S-scene12-transition",
+      "milestone": "supported hotel-to-road scene transition revisit",
+      "status": "visited",
+      "artificial": true,
+      "route": "Restore hotel-direct.snapshot;release;0471=12;4x10frames,then10frames A+B+Right,max_operations1000000,timeout10000",
+      "result": "Scene37=12,pendingFF,mode0;road initialized and movement/action exercised. This revisits earlier road milestone and does not establish boss identity.",
+      "evidence": [
+        "/root/romatlas-batch/57dbc3139488f3edc9510b25220c03ac17a52d5a5478b312b10cf239013d86b0/workspace/analysis/redirect/round01-contracts-20261127/scene12-route.json",
+        "/root/romatlas-batch/57dbc3139488f3edc9510b25220c03ac17a52d5a5478b312b10cf239013d86b0/workspace/analysis/redirect/round01-contracts-20261127/scene12.ppm.png",
+        "/root/romatlas-batch/57dbc3139488f3edc9510b25220c03ac17a52d5a5478b312b10cf239013d86b0/workspace/analysis/redirect/round01-contracts-20261127/scene12-contexts.json"
+      ],
+      "snapshot": "/root/romatlas-batch/57dbc3139488f3edc9510b25220c03ac17a52d5a5478b312b10cf239013d86b0/workspace/analysis/redirect/round01-contracts-20261127/scene12.snapshot"
+    },
+    {
+      "id": "R01-S-pending50-dialog",
+      "milestone": "supported interlevel portrait/dialog transition",
+      "status": "visited",
+      "artificial": true,
+      "route": "Restore hotel-direct.snapshot;release;0471=50hex;4x10frames+10frames neutral;export. Restore pending50.snapshot;10x15frames untraced then10frames traced. Each call max_operations1000000,timeout10000.",
+      "result": "Mode8,pendingFF,scene18,0760=0,0768=0. Portrait/dialog displayed; later text says there is still a long way to go. Thus pending50 is a nonterminal dialog shortcut, not proof of properly initialized final ending presentation. No fetch conflicts with proposed data.",
+      "evidence": [
+        "analysis/redirect/round01-contracts-20261127/pending50-route.json",
+        "analysis/redirect/round01-contracts-20261127/pending50-later-route.json",
+        "analysis/redirect/round01-contracts-20261127/pending50.ppm.png",
+        "analysis/redirect/round01-contracts-20261127/pending50-later.ppm.png"
+      ],
+      "snapshots": [
+        "analysis/redirect/round01-contracts-20261127/pending50.snapshot",
+        "analysis/redirect/round01-contracts-20261127/pending50-later.snapshot"
+      ]
+    },
+    {
+      "id": "R02-S-boss6A",
+      "milestone": "source-produced final encounter kind6A and defeat-to-kind6C",
+      "status": "visited",
+      "artificial": true,
+      "route": "hotel-direct.snapshot;release;RAM74/75=98/18;30frames. Then10framesRight+A+B;release;05CB=4F,04C1=1;120frames;each10frames bounded1M operations/10s.",
+      "result": "Actual allocator produces6A; handler/attack exercised; defeat code produces6C and counter1. Background remains prior hotel, proper arena/ending not proved.",
+      "evidence": [
+        "/root/romatlas-batch/57dbc3139488f3edc9510b25220c03ac17a52d5a5478b312b10cf239013d86b0/workspace/analysis/redirect/round02-contract-review-20261127/boss-trigger-route.json",
+        "/root/romatlas-batch/57dbc3139488f3edc9510b25220c03ac17a52d5a5478b312b10cf239013d86b0/workspace/analysis/redirect/round02-contract-review-20261127/boss-trigger-contexts.json",
+        "/root/romatlas-batch/57dbc3139488f3edc9510b25220c03ac17a52d5a5478b312b10cf239013d86b0/workspace/analysis/redirect/round02-contract-review-20261127/boss-trigger.png",
+        "/root/romatlas-batch/57dbc3139488f3edc9510b25220c03ac17a52d5a5478b312b10cf239013d86b0/workspace/analysis/redirect/round02-contract-review-20261127/boss-defeat-route.json",
+        "/root/romatlas-batch/57dbc3139488f3edc9510b25220c03ac17a52d5a5478b312b10cf239013d86b0/workspace/analysis/redirect/round02-contract-review-20261127/boss-defeat-contexts.json",
+        "/root/romatlas-batch/57dbc3139488f3edc9510b25220c03ac17a52d5a5478b312b10cf239013d86b0/workspace/analysis/redirect/round02-contract-review-20261127/progression-results.md"
+      ],
+      "snapshot": "/root/romatlas-batch/57dbc3139488f3edc9510b25220c03ac17a52d5a5478b312b10cf239013d86b0/workspace/analysis/redirect/round02-contract-review-20261127/boss-defeat.snapshot"
+    },
+    {
+      "id": "R02-S-boss68",
+      "milestone": "properly initialized cave boss arena",
+      "status": "visited",
+      "artificial": true,
+      "route": "hotel-direct.snapshot;release;0471=1C;60neutral+10Right/A/Bframes;each10bounded1M operations/10s.",
+      "result": "Scene1C world0,normal scene/spawn initialization;kind68 and59 projectiles;frame confirms cave/playeraction. Natural route/character identity unproved.",
+      "evidence": [
+        "/root/romatlas-batch/57dbc3139488f3edc9510b25220c03ac17a52d5a5478b312b10cf239013d86b0/workspace/analysis/redirect/round02-contract-review-20261127/scene1c-route.json",
+        "/root/romatlas-batch/57dbc3139488f3edc9510b25220c03ac17a52d5a5478b312b10cf239013d86b0/workspace/analysis/redirect/round02-contract-review-20261127/scene1c-contexts.json",
+        "/root/romatlas-batch/57dbc3139488f3edc9510b25220c03ac17a52d5a5478b312b10cf239013d86b0/workspace/analysis/redirect/round02-contract-review-20261127/scene1c.png"
+      ],
+      "snapshot": "/root/romatlas-batch/57dbc3139488f3edc9510b25220c03ac17a52d5a5478b312b10cf239013d86b0/workspace/analysis/redirect/round02-contract-review-20261127/scene1c.snapshot"
+    },
+    {
+      "id": "R02-S-ending-producer-route",
+      "milestone": "defeated boss to proper ending script",
+      "status": "attempted",
+      "artificial": true,
+      "route": "boss-defeat.snapshot;release;JumpPhase15=0;120frames at10frame boundedsteps.",
+      "result": "Script counter1 instructions execute but movement cannot reachX18 with stale background/collision. Earlier accidental18=0 route preserved and excluded from JumpPhase claims. Finite checkpoint/exit search finds no supported1898 initializer; no further arbitrary states tested.",
+      "evidence": [
+        "/root/romatlas-batch/57dbc3139488f3edc9510b25220c03ac17a52d5a5478b312b10cf239013d86b0/workspace/analysis/redirect/round02-contract-review-20261127/boss-script-resume-corrected-route.json",
+        "/root/romatlas-batch/57dbc3139488f3edc9510b25220c03ac17a52d5a5478b312b10cf239013d86b0/workspace/analysis/redirect/round02-contract-review-20261127/boss-script-resume-corrected-contexts.json",
+        "/root/romatlas-batch/57dbc3139488f3edc9510b25220c03ac17a52d5a5478b312b10cf239013d86b0/workspace/analysis/redirect/round02-contract-review-20261127/progression-results.md",
+        "/root/romatlas-batch/57dbc3139488f3edc9510b25220c03ac17a52d5a5478b312b10cf239013d86b0/workspace/analysis/redirect/round02-contract-review-20261127/checkpoint-descriptors.json",
+        "/root/romatlas-batch/57dbc3139488f3edc9510b25220c03ac17a52d5a5478b312b10cf239013d86b0/workspace/analysis/redirect/round02-contract-review-20261127/hotel-entry-record-search.json"
+      ]
+    }
+  ],
+  "environment_interruptions": "Long-lived file-queue bridge sessions ended SIGTERM twice. Durable sources/snapshots retained. No lost aggregates used as evidence; direct RPC replay/route captures preserved required contexts."
+}

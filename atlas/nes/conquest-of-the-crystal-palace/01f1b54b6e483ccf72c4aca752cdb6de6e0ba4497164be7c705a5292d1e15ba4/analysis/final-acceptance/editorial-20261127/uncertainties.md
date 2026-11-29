@@ -1,0 +1,19 @@
+# Current commentary uncertainties — round 5
+
+Current classified source is explained; the limitations below concern meaning or stronger execution contracts. Entire prior commentary is preserved at analysis/round-05/prior-commentary. Physical offsets include the16-byte header; source/assets remain local.
+
+The actor dispatcher has an exact96-word prefix at8007..80C7 in physical pair12/13. Valid slot/type0..5F and selected local phase contracts establish Static structure independently of natural producers. Natural selection of every actor, arbitrary phase/index safety and global successful gameplay progression remain unproved. Indexed command/graphic containers preserve practical consumer/pattern/boundary inspection; names describe established mechanics without asserting original character identities or complete global schemas.
+
+91D1 enters with direction work;91D4 independently enters geometry/animation/contact. Equality of original and final ActorType returns at91F2; changed type consumes the enclosing return word.91F3 repeats this conditional-unwind pattern. Callers continue only under their selected unchanged-type conditions.96C7 uses a ten-word local phase prefix: phase0 initialization at96E6 returns normally. BC75 phase0 selects held-input tests atBC80; ordinary continuation depends on the selected input/state arm. FA46 selects pair6/7 first, then restores the cached pair. These narrow contracts do not certify unrestricted returns.
+
+Shop scene8/9 descriptors select pair6/7; initialized8A35 establishes local UI state. C54D/C7FC can leave scene-data banks selected. Saved-visible-bank wrappers require CPU8000 to encode the incoming physical pair; normal-restoring wrappers require normal==incoming pair.9D2B's terrain sample specifically uses NormalPrgPair12 restoration. Mapper register values are not physical bank indices. C4CE retains both pair6/7 and pair12/13 execution views.
+
+MainMode3 has the static FA59/FA72 pair0/1 caller; natural gameplay selection remains unobserved. BC64/EA6B negativeA0/stage1 selected continuations remain distinct from unrestricted saved return proofs. Genuine interior entries B086/B205 remain exact. A281 sprite-pointer anomaly, BC67 null animation cursor and reserved resource entries retain earlier limits.
+
+The two-byte918D inline origin at physical00CAA2..00CAA4 is now Data; the prior structural question is resolved. BC01's five palette values and ECD1's five source rows have split-immediate consumers; their local bounds are established. Nested F980 tables remain return-consuming target words, not instruction fallthrough. Full price/inventory/message selector domains and the original graphic-container schema remain unresolved.
+
+Exactly15 Unknown bytes remain: isolated60 at00D8A3,00FCBD,014D38,018FF0 and01EA85, plus binary020000..02000A. Each isolated byte lies outside independently bounded neighbor routines/data: standalone RTS and literal60 remain competing local interpretations. The ten-byte trailer lacks a grounded consumer or established repeated format. These are explained ambiguities, not deferred source readability; no terminal exhaustion is claimed.
+
+Subsequent bounded questions: inspect a residual only with a changed premise or new consumer; retain physical bank/stack identities when investigating universal mixed-bank F6B5/F735 safety; distinguish pair8/9 music B87F exit conditions from the B880 stream header. Existing stage1..5, shop scene8 and ending evidence need no repeated captures here.
+
+Supporting evidence: analysis/round05/structural-review.md, actor-prefix-audit.json, independent-code-decode.json, independent-data-audit.json and independent-frontier-audit.json; commentary dependency review is analysis/round-05/dependency-summary.json. Final editorial_audit remains pending. Readability is separate from whole-ROM classification, natural reachability, hardware compatibility and final acceptance.

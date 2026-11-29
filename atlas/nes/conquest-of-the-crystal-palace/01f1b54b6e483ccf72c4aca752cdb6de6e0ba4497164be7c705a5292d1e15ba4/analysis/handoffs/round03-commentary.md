@@ -1,0 +1,11 @@
+# Round 3 commentary handoff
+
+Current-source readability COMPLETE; ROM classification89.83% (235507/262160),26653 unknown in174 intervals. Entire prior commentary preserved at analysis/round-03/prior-commentary before fresh prepare. Reused10450 exact unchanged classified regions/202217 bytes and sound review credit by physical identity. No stale unknown assembly copied.
+
+Covered all38741 Code +196766 Data/Image, including20694 new Code bytes in568 functional units and12596 new Data bytes in943 local structure units. Full21087-row physical scaffold and7079 units reviewed; no readability gaps. Source has descriptive routine/branch/RAM/field names, sprite/animation/inline/generic boundary formats and conditional stack/bank contracts. D954 corrected to internal X=1E. AA32 constructor31/35 and both genuine B086/B205 interior entries preserved/explained; primary ownership stays disjoint. C54D returns with changed scene banks; normal and ROM-visible restores have separate conditions. Reconciled39 changed old entry/dependency explanations and corrected velocity arithmetic descriptions after adjacent-entry checks.
+
+Fresh final byte-identical verification PASSED in commentary/verification.json, current hashes checked by analysis/round-03/commentary-scope-check.json. Supported read refreshed commentary/reading-after.asm. Map/state/checkpoint/ROM unchanged; all source/assets local. editorial_audit remains pending for final acceptance; no final audit ran.
+
+Meaning/stronger-contract questions in commentary/uncertainties.md: natural pair0 B6B5 caller, universal mixed-bank F6B5/F735 whole-return safety, pair8/9 musicB87F exit versus B880 header, and174 unlinked unknown ranges. Old wrapper/table questions are superseded where selected contracts now close them; CD89 remains solved. Reuse existing broad-stage/ending/artificial-actor evidence; no unchanged replay needed. No whole-ROM completion or terminal exhaustion claim.
+
+No pending command/server. No classification/redirect/toolkit/archive/publication/commit/cleanup/deletion. Source SHA256 game.asm30c20bc409a4a5f8d8aeff0d6a4c1042bc920435aa850d055516e94825475a90; symbols.incd1d2b8295699b9d4a5ef4716faca0558f93bc16565a66e0521bbf3115f1ee8de.
