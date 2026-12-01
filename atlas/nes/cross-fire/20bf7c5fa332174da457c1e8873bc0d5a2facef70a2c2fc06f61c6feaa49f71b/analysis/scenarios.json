@@ -1,0 +1,241 @@
+[
+ {
+  "id": "S01-boot-title",
+  "milestone": "Power-on to title screen",
+  "route": "emulator.start; 120 frames no input (snapshot 'title' in-session)",
+  "trace": "play1 (traced)",
+  "result": "Title 'CROSS FIRE PUSH START BUTTON' at ~frame 120; reset $C010 first fetch",
+  "status": "visited",
+  "evidence": "analysis/observed/roots.json tag play1_attract_r1"
+ },
+ {
+  "id": "S02-attract-demo",
+  "milestone": "Attract demo (train stage)",
+  "route": "title + 1300 frames idle, traced",
+  "result": "Demo gameplay of a later round (train); $39=1",
+  "status": "visited",
+  "evidence": "roots tag play1_attract_r1"
+ },
+ {
+  "id": "S03-round1",
+  "milestone": "Round 1 VIETNAM intro + early gameplay",
+  "route": "reset; 120f; Start x4f, 120f; Start x4f, 320f; then 8x[right+B 20,right 20,right+A 15,left+B 10,down+B 10,up+B 10]",
+  "result": "Round intro screen, GOOD LUCK screen, jungle level with helicopter drop",
+  "status": "visited",
+  "evidence": "roots tag play1_attract_r1; analysis/scratch/p1_07.png (scratch, may be pruned)"
+ },
+ {
+  "id": "S04-round-select",
+  "milestone": "Hidden round-select screen (natural cheat)",
+  "route": "from title: Select,Select,A,B,B,Select,B,Select,A,Start (each 3 frames held + 6 released); snapshot exported analysis/snapshots/roundsel.snap.json",
+  "result": "Black screen with round digit; A/B change round, Start begins. Natural input, not artificial.",
+  "status": "visited",
+  "evidence": "bank6 $8DD2 sequence compare; roots tag roundselect_intros"
+ },
+ {
+  "id": "S05-round2-6-intros",
+  "milestone": "Round 2 PRAHA, 3 VLADIVO, 4 COLOMBIA, 5 AFGHAN, 6 SHATOL intros + GOOD LUCK",
+  "route": "roundsel + A x(n-1) (3f/6f) + Start(3f)+130f, Start(3f)+330f",
+  "result": "All 6 round intro screens displayed",
+  "status": "visited",
+  "evidence": "roots tag roundselect_intros"
+ },
+ {
+  "id": "S06-round2-6-gameplay",
+  "milestone": "Rounds 2..6 early gameplay",
+  "route": "S05 snapshot + 200f idle, then traced 4x[right+B 25,right 15,right+A 12,B 10,down+B 12,up+B 12,left+B 8,right+A+B 20]",
+  "result": "see roots tags round2_play..round6_play",
+  "status": "visited",
+  "evidence": "roots tags roundN_play"
+ },
+ {
+  "id": "S07-ending-artificial",
+  "milestone": "Round 6 clear -> helicopter pickup -> missile-base ending, ending text, THE END, return to title + attract demos",
+  "route": "round6_goodluck snapshot (roundsel + A x5 + Start...) + 200f; emulator.run_until pc==$8482 with prg_banks[0]==0 (bank0 player update, task 0, SP=$DF); emulator.registers.set pc=$CAD2 (round-clear task trampoline: LDX #$DF/TXS/JSR $DFFC/JMP $8182); run 1500f traced (Start tapped at +1050f), then 700f traced; untraced +3000f shows THE END then title",
+  "result": "ARTIFICIAL entry (register edit). Observed ending sequence, ending text 'THE BATTLE IS OVER. BUT AS LONG AS EVIL EXIST...', THE END screen, then title and attract demos (rounds 4 and 3)",
+  "status": "visited (artificial)",
+  "evidence": "roots tags ending_artificial_r6clear, ending_text_theend_artificial; analysis/snapshots/ending_late_artificial.snap.json"
+ },
+ {
+  "id": "S08-gameover-continue-artificial",
+  "milestone": "Game over, continue screen (CONTINUE / END / CREDIT 3), continue and end choices",
+  "route": "round2_goodluck + 200f; write RAM $05C1=0 (lives); run_until pc==$8482 & bank0; registers.set pc=$CADB (death trampoline -> bank0 $81B1); traced 420f; Start (continue) 200f; reload; Down, Start (END) 200f",
+  "result": "ARTIFICIAL. GAME OVER 'GACCHHHAAA' screen, SCORE/TOP/CONTINUE/END/CREDIT 3 menu, both choices exercised",
+  "status": "visited (artificial)",
+  "evidence": "roots tag gameover_continue_artificial"
+ },
+ {
+  "id": "S09-bosses",
+  "milestone": "Round bosses / mid-round progression",
+  "route": "not attempted beyond ~450 frames of each round",
+  "result": "",
+  "status": "deferred: needs position/scroll RAM contract (redirect) or long manual play"
+ },
+ {
+  "id": "S10-two-player",
+  "milestone": "2-player / option modes, cheat sequences 1 and 2 ($38 bit0)",
+  "route": "title cheat seq1: B B B A B Sel Sel B A A Sel Start; seq2: Sel B Sel B A B B A B B Sel Sel Start",
+  "result": "r3-a static check: ReadJoypads ($C34E) stores pad 2 in JoyHeld+1 ($32) but the source has no reader of $32 and the title menu offers no 2-player entry; cheat seq1/seq2 effects resolved (round select S04, GameFlags bit0 S24).",
+  "status": "unavailable (single-player game); cheat sequences resolved in S04/S18/S24"
+ },
+ {
+  "id": "S09-boss-C",
+  "milestone": "Round 2 (PRAHA) boss C (submarine, kind $33)",
+  "route": "round2_goodluck snapshot +200f; artificial RAM edit: Layer0_MapCol $4E/$4F and Layer1_MapCol $76/$77 = 150 (once), PlayerEnergy $05C2=4 each step; walk right+A/B until boss kind appears, then 6-pattern fight with B; trace Instruction/ControlFlow/BankSwitch; script analysis/redirect/r1-a/boss.py",
+  "result": "Boss spawned at MapCol 159 via spawn record $88FA -> KindInitTable $33 -> Far_BossC_Init $FE4F; boss C with parts (kinds 53,54,57,58,59) on screen; 600 traced fight frames; boss not defeated",
+  "status": "visited (artificial position)",
+  "evidence": "roots tag redirect_r1a_bossC; analysis/scratch/redirect_r1a_bossC.png"
+ },
+ {
+  "id": "S10-boss-D",
+  "milestone": "Round 2 boss D (kind $34)",
+  "route": "round2_goodluck +200f; artificial RAM edit: Layer0_MapCol $4E/$4F and Layer1_MapCol $76/$77 = 246 (once), PlayerEnergy $05C2=4 each step; walk right+A/B until boss kind appears, then 6-pattern fight with B; trace Instruction/ControlFlow/BankSwitch; script analysis/redirect/r1-a/boss.py",
+  "result": "Spawned at MapCol 255 (record $894F); BossD_Init $9EB6 fetched (32 instruction roots); 480 fight frames",
+  "status": "visited (artificial position)",
+  "evidence": "roots tag redirect_r1a_bossD; analysis/scratch/redirect_r1a_bossD.png"
+ },
+ {
+  "id": "S11-boss-B",
+  "milestone": "Round 1 boss B (kind $11, col 132)",
+  "route": "roundsel snapshot, Start 3f +130f, Start 3f +330f, +200f; artificial RAM edit: Layer0_MapCol $4E/$4F and Layer1_MapCol $76/$77 = 110 (once), PlayerEnergy $05C2=4 each step; walk right+A/B until boss kind appears, then 6-pattern fight with B; trace Instruction/ControlFlow/BankSwitch; script analysis/redirect/r1-a/boss.py",
+  "result": "Scrolling stopped at MapCol 115 (player blocked by terrain after the jump); no boss",
+  "status": "attempted - superseded by S15 (spawn) and S28 (defeat)",
+  "evidence": "roots tag redirect_r1a_bossB; analysis/scratch/redirect_r1a_bossB.png"
+ },
+ {
+  "id": "S12-boss-G",
+  "milestone": "Round 6 boss G (kind $28, col 265)",
+  "route": "round6_goodluck +200f; artificial RAM edit: Layer0_MapCol $4E/$4F and Layer1_MapCol $76/$77 = 240 (once), PlayerEnergy $05C2=4 each step; walk right+A/B until boss kind appears, then 6-pattern fight with B; trace Instruction/ControlFlow/BankSwitch; script analysis/redirect/r1-a/boss.py",
+  "result": "Scrolling stopped at MapCol 241; no boss",
+  "status": "attempted - superseded by S19/S21",
+  "evidence": "roots tag redirect_r1a_bossG"
+ },
+ {
+  "id": "S13-boss-A-F",
+  "milestone": "Round 3 boss A (col 160 row 15) and round 5 boss F (col 257 row 30)",
+  "route": "not run: also needs Layer1_MapRow $78 in range (record row check)",
+  "result": "round 3 column jump to 140 stopped at 143 (one column short of the match) with SpawnListPtr1 at record $87AC (boss A); row 15 is also outside layer-1 rows 0-7 (MapRow 0, ColLen 8)",
+  "status": "visited (artificial position) - see S19",
+  "evidence": "analysis/handoffs/round-001-redirect.md"
+ },
+ {
+  "id": "S14-boss-E",
+  "milestone": "Round 4 (train) boss E helicopter (kind $2E, parts $2F-$32, $3E)",
+  "route": "round4_goodluck snapshot, 600 idle frames; artificial RAM edit $0300=$20 (player state FadeToArea) and $0422=0 (= stores of EnterFadeToArea $8B98, whose natural caller is the auto-scroll end at bank0 $95E3); fight 800 traced frames with $05C2=4/$05C1=2 refilled each 20-frame step; script analysis/tools/r2_bossE.py",
+  "result": "Area rebuilt at MapCol $1F0 via $8306 -> JSR $FE9D; boss E + 4 parts on screen; not defeated. 22 Static code regions promoted to Observed (artificial)",
+  "status": "visited (artificial state)",
+  "evidence": "roots tag r2_bossE; analysis/scratch/r2_bossE.png; snapshot analysis/snapshots/r2_bossE_artificial.snap.json"
+ },
+ {
+  "id": "S15-boss-B-retry",
+  "milestone": "Round 1 boss B (kind $11)",
+  "route": "roundsel snapshot, Start 3f +130f, Start 3f +330f, +200f; artificial MapCol $4E/$4F,$76/$77 = 122; walk right+A/B with energy refill; analysis/redirect/r1-a/boss.py roundsel 122 r2_bossB 300 (untraced probe analysis/tools/r2_bossprobe.py: cols 118/122/126 all spawn B at step 17)",
+  "result": "Boss B spawned (slot 1 kind $11); BossB_Init $8C2B and Far_BossB_Init $FE35 fetched; 300 fight frames",
+  "status": "visited (artificial position)",
+  "evidence": "roots tag r2_bossB; analysis/scratch/r2_bossB.png"
+ },
+ {
+  "id": "S16-boss-AFG-retry",
+  "milestone": "Bosses A (round 3), F (round 5), G (round 6)",
+  "route": "r2_bossprobe.py round6_goodluck 250,256,260; round3_goodluck 150,155 (+ $78=$0A); round5_goodluck 245,252 (+ $78=$1A)",
+  "result": "no boss spawned; G blocked at col 251, col writes >=256 stall; A/F columns passed without spawn (row contract unknown)",
+  "status": "superseded by S19 (premise corrected in redirect r2-a)",
+  "evidence": "console output only (untraced)"
+ },
+ {
+  "id": "S17-round4-natural",
+  "milestone": "Round 4 auto-scroll end (natural boss E route)",
+  "route": "analysis/tools/r2_round4walk.py 8000 (round4_goodluck, right+B/right+A pattern, energy+lives refilled); SEQ=b,b,a,b variant; col jump 200 variant",
+  "result": "player repeatedly dies (state 6, pit) around MapCol 64-76; standing still keeps MapCol 0; jump to 200 also dies at ~214",
+  "status": "attempted (L-R2-002)",
+  "evidence": "console output only; analysis/scratch/r2_r4stuck.png",
+  "note": "r2-a: brake trigger contract identified (bank0 $94A0); S20 exercises the natural deceleration/EnterFadeToArea path from the brake-start stores"
+ },
+ {
+  "id": "S18-cheat-bit0",
+  "milestone": "$38 bit0 cheat effect (L-R1-009)",
+  "route": "round2_goodluck +200f, $38 bit0 forced 0 vs 1, 1200 frames right/jump without refill",
+  "result": "one death in both cases; inconclusive",
+  "status": "visited (artificial RAM + natural title input) - resolved in S22"
+ },
+ {
+  "id": "S19-bosses-A-F-G",
+  "milestone": "Bosses A (round 3), F (round 5), G (round 6) spawned and fought",
+  "route": "Spawn rule: record column must equal Layer_MapCol+16. A: round3_goodluck +200f, $4E/$4F=$76/$77=141, $78=$0A, walk right+A 8f/right+B 16f (analysis/redirect/r1-a/boss.py round3_goodluck 141 r2a_bossA 900 78=0A). F: round5_goodluck +200f, cols 238, walk right+A 16/right 16 until MapCol 256 (boss state 1 waits for MapCol>=$100). G: round6_goodluck +200f, cols 249, same walk to 256 (snapshot analysis/snapshots/r2a_round6_bossG_active_artificial.snap.json). Energy/lives refilled.",
+  "result": "All three spawn through spawn record -> KindInitTable -> far init stub; F/G activate at MapCol 256 (FixedScreenMode 5/6); A spawns only with the row window set (discriminating).",
+  "status": "visited (artificial position)",
+  "evidence": "roots tags r2a_bossA, r2a_bossF, r2a_bossG_kill; analysis/scratch/r2a_bossA.png, r2a_bossF.png, r2a_bossG_kill_300.png; analysis/redirect/r2-a/"
+ },
+ {
+  "id": "S20-round4-brake-bossE",
+  "milestone": "Round 4 auto-scroll end via the game's own deceleration path, boss E, boss defeat and natural round 4 clear",
+  "route": "python3 analysis/redirect/r2-a/brakeE.py 600 1300 r2a_brakeE 700 <export>: round4_goodluck +600f idle, write $0600=$FF,$05F2=0,$05F1=$0F (brake-start stores), idle until boss E (kind 46) appears, fight, at +700f emulate lethal hits on kinds 46-50,62 (Obj_DamageTaken=HP, Obj_Flags|=$16); then walk.py <export> 2400 - right+a:20,right:20",
+  "result": "AutoScroll_Decelerate ramps 15->0 and calls EnterFadeToArea (player Obj_Type $20), area rebuilt at MapCol $1F0 with boss E; after the part-kill the screen unlocks and walking right exits naturally (GameLoop_CheckExit -> RoundClearTask) to round 5 (RoundNumber 4).",
+  "status": "visited (artificial state)",
+  "evidence": "roots tag r2a_brakeE; analysis/scratch/r2a_brakeE_600.png, r2a_brakeE_1200.png"
+ },
+ {
+  "id": "S21-round6-clear-ending-natural-exit",
+  "milestone": "Round 6 boss G defeat -> natural walk-off round clear -> helicopter pickup -> ending text",
+  "route": "python3 analysis/redirect/r2-a/partkill.py analysis/snapshots/r2a_round6_bossG_active_artificial.snap.json 28,29,2a,2b,2c,2d 600 400 r2a_bossG_kill <export>; python3 analysis/redirect/r2-a/walk.py analysis/snapshots/r2a_round6_afterG_artificial.snap.json 2600 r2a_r6clear_ending (pattern right+a:16,right+b:16)",
+  "result": "Boss G controller and 5 guns destroyed through BossG_CheckHit/BossG_PartDestroyed after the flag edit; screen unlocks; player walks off the right edge (GameLoop_CheckExit $848F, observed for the first time) -> RoundClearTask -> Far_EndingSequence ($81AB/$81AE): 'THE BATTLE IS OVER. BUT AS...' / 'IN THE WORLD, THERE IS NO END TO ERIC'S BATTLE.' No register forcing (improves on S07).",
+  "status": "visited (artificial boss kill, natural transition)",
+  "evidence": "roots tag r2a_r6clear_ending; analysis/scratch/r2a_r6clear_ending_1200.png, r2a_r6clear_ending_1808.png"
+ },
+ {
+  "id": "S22-round5-clear",
+  "milestone": "Round 5 boss F defeat and natural round 5 clear into round 6",
+  "route": "F route of S19 to MapCol 256, partkill.py <F snapshot> 25,26,27 600 400 r2a_bossF_kill <export>; walk.py <export> 3000 - right+a:20,right:20 (right+B pattern gets stuck at col 272 in a knife state)",
+  "result": "F (kind 37 + 8 guns) destroyed, screen unlocked, round 5 continues to the map end; walk-off clear -> round 6 intro and gameplay (RoundNumber 5).",
+  "status": "visited (artificial boss kill)",
+  "evidence": "roots tags r2a_bossF_kill, r2a_r5clear (first 1568 frames)"
+ },
+ {
+  "id": "S23-boss-A-defeat",
+  "milestone": "Round 3 boss A defeat (mid-round)",
+  "route": "S19 A route until A active, partkill.py <A snapshot> 21,22,23,24 300 400 r2a_bossA_kill",
+  "result": "A and parts destroyed; screen unlocks; round 3 continues (A is mid-round). Round 3 end not reached in 2400 walk frames (player died near col 159 and restarted at 131).",
+  "status": "visited (artificial boss kill); round 3 clear reached artificially in S25",
+  "evidence": "roots tag r2a_bossA_kill; analysis/scratch/r2a_bossA_kill_300.png"
+ },
+ {
+  "id": "S24-cheat-bit0",
+  "milestone": "GameFlags bit0 cheat effect",
+  "route": "title: seq1 B B B A B Sel Sel B A A Sel Start -> $38=$01; seq2 Sel B Sel B A B B A B B Sel Sel Start -> $38=$21 (natural input). Effect test analysis/redirect/r2-a/cheatbit0.py 0|1 1500 [r2a_cheatbit0]",
+  "result": "bit0 clear: hurt landing with energy 0 -> death (state 6); bit0 set: survives with energy 0 ($89DC path).",
+  "status": "visited",
+  "evidence": "roots tag r2a_cheatbit0"
+ },
+ {
+  "id": "S25-round3-clear-artificial",
+  "milestone": "Round 3 end / clear -> round 4 intro",
+  "route": "python3 analysis/redirect/r3/r3clear.py: round3_goodluck snapshot +200f; artificial writes once: ProgressFlags $05CB=$01 (store of BossState_Controller_End on boss A defeat), Layer0/1 MapCol $4E/$4F and $76/$77 = 228 ($E4,$00); walk alternating right 30f / right+A 30f with PlayerEnergy $05C2=4, lives $05C1=2 rewritten each step, 660 frames, then idle 900 frames. Effective banks from the snapshot (fixed [.., 14, 15]); traced Instruction/ControlFlow/BankSwitch.",
+  "result": "MapCol stops at 240; player X reaches 256 at +510f -> GameLoop_CheckExit -> RoundClearTask, helicopter flight scene, then ROUND 4 COLOMBIA intro (round index 3). Without the $05CB write the player is pinned at X=248 (AtRightScreenEdge $9633). 7897 roots recorded; 45 starts first seen; 2 Static regions promoted.",
+  "status": "visited (artificial state)",
+  "evidence": "roots tag r3_round3clear; analysis/redirect/r3/r3clear.log; analysis/scratch/r3clear_0..2.png; snapshot analysis/snapshots/r3_round3clear_artificial.snap.json; probes r3end.py/r3x.py (untraced)"
+ },
+ {
+  "id": "S26-boss-C-defeat",
+  "milestone": "Round 2 boss C defeat (exit-flag test)",
+  "route": "Artificial: Layer0/1 MapCol $4E/$4F,$76/$77 jump once; PlayerEnergy $05C2=4, lives $05C1=2 each step; lethal-hit emulation (partkill.py method: Obj_DamageTaken $479+j = HP[kind], Obj_Flags $33A+j |= $16) on boss slots 1-4/21-28 after the battle starts (FixedScreenMode != 0 and parts present). Effective banks from snapshot (PRG mode 0, fixed 14/15). Script analysis/redirect/r3-a/bosskill.py. bosskill.py analysis/snapshots/round2_goodluck.snap.json 150 33,35,36,39,3a,3b 300 r3a_bossC_kill",
+  "result": "C spawns at col 159; battle starts when the player walks right (FixedScreenMode 2, parts kinds 53,54,57,58,59). After the patch: FixedScreenMode 130 -> 0, boss slots cleared, scrolling resumes; ProgressFlags $05CB stays 0 (boss C does not open the exit). Snapshot after C: analysis/snapshots/r3a_round2_afterC_artificial.snap.json",
+  "status": "visited (artificial boss kill)",
+  "evidence": "roots tag r3a_bossC_kill; analysis/redirect/r3-a/bossC_kill.log; analysis/scratch/r3a_r3a_bossC_kill_*.png"
+ },
+ {
+  "id": "S27-boss-D-defeat-round2-clear",
+  "milestone": "Round 2 boss D defeat and natural round 2 clear into round 3",
+  "route": "Artificial: Layer0/1 MapCol $4E/$4F,$76/$77 jump once; PlayerEnergy $05C2=4, lives $05C1=2 each step; lethal-hit emulation (partkill.py method: Obj_DamageTaken $479+j = HP[kind], Obj_Flags $33A+j |= $16) on boss slots 1-4/21-28 after the battle starts (FixedScreenMode != 0 and parts present). Effective banks from snapshot (PRG mode 0, fixed 14/15). Script analysis/redirect/r3-a/bosskill.py. bosskill.py analysis/snapshots/r3a_round2_afterC_artificial.snap.json 246 34,35,36,37,38,39,3a,3b 2400 r3a_bossD_kill_r2clear (idle 900f, then right / right+A 20f alternation)",
+  "result": "D spawns at col 256 (parts kinds 53-59). After the patch ProgressFlags $05CB=1 at +120f; map ends at col 272; player X reaches 256 at +1240f -> round clear; round index 2 gameplay at +2220f. Confirms the round-2 exit is opened by boss D. Snapshot: analysis/snapshots/r3a_round3_after_r2clear_artificial.snap.json",
+  "status": "visited (artificial boss kill, natural walk-off)",
+  "evidence": "roots tag r3a_bossD_kill_r2clear; analysis/redirect/r3-a/bossD_kill.log; analysis/scratch/r3a_r3a_bossD_kill_r2clear_*.png"
+ },
+ {
+  "id": "S28-boss-B-defeat-round1-clear",
+  "milestone": "Round 1 boss B defeat and natural round 1 clear into round 2",
+  "route": "Artificial: Layer0/1 MapCol $4E/$4F,$76/$77 jump once; PlayerEnergy $05C2=4, lives $05C1=2 each step; lethal-hit emulation (partkill.py method: Obj_DamageTaken $479+j = HP[kind], Obj_Flags $33A+j |= $16) on boss slots 1-4/21-28 after the battle starts (FixedScreenMode != 0 and parts present). Effective banks from snapshot (PRG mode 0, fixed 14/15). Script analysis/redirect/r3-a/bosskill.py. bosskill.py roundsel 122 11,12,...,20 4400 r3a_bossB_kill_r1clear (roundsel route: Start 3f +130f, Start 3f +330f, +200f). Do not press Start during the walk (pauses the game).",
+  "result": "B (kind 17, parts 28-32) destroyed; ProgressFlags $05CB=1 at +120f; scrolling resumes; map ends at col 240; player X 256 at +3140f -> helicopter pickup scene; round index 1 gameplay at +4100f.",
+  "status": "visited (artificial boss kill, natural walk-off)",
+  "evidence": "roots tag r3a_bossB_kill_r1clear; analysis/redirect/r3-a/bossB_kill.log; analysis/scratch/r3a_r3a_bossB_kill_r1clear_*.png"
+ }
+]

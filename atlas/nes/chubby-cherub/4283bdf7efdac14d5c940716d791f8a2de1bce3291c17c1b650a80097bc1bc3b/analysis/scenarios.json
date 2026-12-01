@@ -1,0 +1,433 @@
+[
+ {
+  "id": "SC-01",
+  "milestone": "Power-on -> title -> STAGE 1 (1P)",
+  "route": "emulator.start; step frames to title; emulator.input {buttons:[\"start\"],port:1} held 4 frames then buttons:[] (TK-001 array form). Snapshots 'title' and 's1start' saved in-session; s1start exported to scratch/s1start.snap.",
+  "patches": [],
+  "result": "STAGE 1 PART ready screen then stage 1 play; natural execution.",
+  "evidence": [
+   "scratch/f.png",
+   "scratch/stage_01.png",
+   "scratch/campaign.log"
+  ],
+  "status": "visited",
+  "natural": true
+ },
+ {
+  "id": "SC-02",
+  "milestone": "Stages 1-8 play with stage-clear shortcut",
+  "route": "scratch/campaign.py N seed: per stage 5x play(30) random right/A/B/up/down inputs with $004F=2 rewritten, then clear_stage(). Budget: emulator.step frame units, max_operations 1e8 per 60 frames.",
+  "patches": [
+   "$004F=$02 (lives) before each play burst",
+   "$02FF=$40 (stage-clear event) then Start"
+  ],
+  "result": "Stage index $0050 advanced 1..8; distinct stage layouts rendered (stage_01..07.png). Unique instructions 5771 -> 6777.",
+  "evidence": [
+   "scratch/campaign.log",
+   "scratch/stage_01.png",
+   "scratch/stage_07.png"
+  ],
+  "status": "visited",
+  "natural": false
+ },
+ {
+  "id": "SC-03",
+  "milestone": "Bonus stage (sky/food, $0050=15) and second bonus type ($0050=16)",
+  "route": "scratch/campaign2.py bonusF,bonus10 from s1start",
+  "patches": [
+   "$02FF=$01 -> $0050 becomes 15",
+   "$02FF=$02 -> $0050 becomes 16"
+  ],
+  "result": "Bonus playfields entered and played 150 frames; unique instructions -> 6924+.",
+  "evidence": [
+   "scratch/campaign2.log",
+   "scratch/c2_bonusF_b.png",
+   "scratch/c2_bonus10_b.png"
+  ],
+  "status": "visited",
+  "natural": false
+ },
+ {
+  "id": "SC-04",
+  "milestone": "Game over and continue/restart",
+  "route": "scratch/campaign3.py part 1 from s1start",
+  "patches": [
+   "$004F=$00",
+   "$02FF=$80"
+  ],
+  "result": "GAME OVER screen; Start returns to stage 1 with $004F=2. Unique 7557.",
+  "evidence": [
+   "scratch/campaign3.log",
+   "scratch/c3_go_b.png"
+  ],
+  "status": "visited",
+  "natural": false
+ },
+ {
+  "id": "SC-05",
+  "milestone": "Two-player mode",
+  "route": "title snapshot; Select 4 frames, Start 4 frames; play; then $02FF=$80 to force a death/turn change",
+  "patches": [
+   "$02FF=$80 (second half only)"
+  ],
+  "result": "2P game starts; post-death play continues. Unique 7744 -> 7776.",
+  "evidence": [
+   "scratch/campaign3.log",
+   "scratch/c3_2p_a.png",
+   "scratch/c3_2p_c.png"
+  ],
+  "status": "visited",
+  "natural": true
+ },
+ {
+  "id": "SC-06",
+  "milestone": "Last stages 10-11 and stage wrap",
+  "route": "s1start; $0050=10, $02FF=$40, 200 frames, Start; play 60 frames per stage with $02FF=$40 clears",
+  "patches": [
+   "$0050=$0A",
+   "$02FF=$40",
+   "$004F=$02"
+  ],
+  "result": "Stages 11 and 12 (display) played; after index 11 $0050 wraps to 0 and $0052 increments (loop). Unique 7792 -> 7960.",
+  "evidence": [
+   "scratch/campaign3.log",
+   "scratch/c3_st_11.png",
+   "scratch/c3_st_00.png"
+  ],
+  "status": "visited",
+  "natural": false
+ },
+ {
+  "id": "SC-07",
+  "milestone": "Time-out (timer expiry) life loss",
+  "route": "scratch/campaign4.py part A: s1start, 30 frames, patch, 540 frames",
+  "patches": [
+   "$02FF=$20"
+  ],
+  "result": "Life lost ($004F 2->1), stage restarts; first fetches of $833A-$833F (NMI-side timer path; artificial only). Unique 7960 -> 7963.",
+  "evidence": [
+   "scratch/campaign4.log",
+   "scratch/c4_time_a.png"
+  ],
+  "status": "visited",
+  "natural": false
+ },
+ {
+  "id": "SC-08",
+  "milestone": "Death with lives remaining -> 1P READY",
+  "route": "scratch/campaign4.py part B",
+  "patches": [
+   "$02FF=$80"
+  ],
+  "result": "1P READY interstitial then play; no new fetches beyond SC-04.",
+  "evidence": [
+   "scratch/campaign4.log",
+   "scratch/c4_death_b.png"
+  ],
+  "status": "visited",
+  "natural": false
+ },
+ {
+  "id": "SC-09",
+  "milestone": "Pause, long unpatched stage-1 play, title attract idle",
+  "route": "scratch/campaign4.py parts C-E",
+  "patches": [],
+  "result": "Not completed: the campaign hit its 590 s wall-clock bound during part C; total unique only reached 7974 (+14 over SC-06).",
+  "evidence": [
+   "scratch/campaign4.log"
+  ],
+  "status": "visited",
+  "reason": "Diminishing returns (14 new instructions over two scenarios); rerun only with a targeted question (e.g. attract-demo input source).",
+  "redirect_r1": {
+   "route": "analysis/redirect/r1-a1/e2_demo.py, e2b_demo_entry.py: title snapshot, no input, ~1280 frames to title timeout; then Start during the demo",
+   "result": "Attract demo plays stage 1 with recorded input (DemoInputIndex advances by 2, lives 0); Start aborts via $85D9 back to the title. Natural route (no patches). Pause was not retested.",
+   "evidence": [
+    "analysis/redirect/r1-a1/e2_demo.log",
+    "analysis/redirect/r1-a1/e2b_demo_entry.log",
+    "scratch/r1_e2_demo.png"
+   ]
+  }
+ },
+ {
+  "id": "SC-10",
+  "milestone": "Ending / credits",
+  "route": "Stage wrap observed at SC-06",
+  "patches": [],
+  "result": "No ending screen observed; stage index wraps 11 -> 0 with $0052 incremented, consistent with an endless loop.",
+  "evidence": [
+   "scratch/campaign3.log"
+  ],
+  "status": "unavailable",
+  "reason": "No ending in reachable control flow (static proof in round-1 redirect); the game loops endlessly.",
+  "redirect_r1": {
+   "result": "Static audit: the stage-clear path wraps StageIndex 12->0 unconditionally (LoopStageOffset += 8, StagesCleared += 1); no terminal branch anywhere in the main loop. The only ending-like code ($AFE3 scene) has no reference in PRG. Conclusion: no ending exists in reachable code.",
+   "evidence": [
+    "analysis/handoffs/round-001-redirect.md"
+   ]
+  }
+ },
+ {
+  "id": "SC-11",
+  "milestone": "Boss fight (stage index 2, last page) through stun, walk-off and stage clear",
+  "route": "s1start; $0050=1,$02FF=$40 (clear path loads stage index 2); $005B=$FF,$005A=$0A,$02FF=$80 (death -> checkpoint 9); every 20 frames $004C=$FF,$002B=$40,$0067=$FF,$004F=3 holding Right(+Up) to PartIndex 11 (snapshot r1_boss); then PlayerX=$AC/PlayerY=BossY (item pickup), A to throw, random input",
+  "patches": [
+   "$0050",
+   "$02FF",
+   "$005B",
+   "$005A",
+   "$004C",
+   "$002B",
+   "$0067",
+   "$004F",
+   "$0042",
+   "$0040"
+  ],
+  "result": "Boss enters, patrols, fires BossShots; item pickup -> throw hits (ThrowItemFlags $F8) -> stunned (BossFlags bit2), bobs $60 frames, walks off; EventFlags $10 -> $40 -> tally. ~1100 new instruction starts (boss handlers $D359-$DB89, BossLogic $D4C3-$D715).",
+  "evidence": [
+   "analysis/redirect/r1-a1/e4_boss.log",
+   "analysis/redirect/r1-a1/e4b_boss.log",
+   "analysis/redirect/r1-a1/e4c_boss.log",
+   "analysis/redirect/r1-a1/r1_boss.snap",
+   "scratch/r1_e4b_15.png"
+  ],
+  "status": "visited",
+  "natural": false
+ },
+ {
+  "id": "SC-12",
+  "milestone": "Pit fall into bonus stage B",
+  "route": "From the checkpoint-9 state of SC-11 (r1_s2p9.snap) holding Right with random A presses (ordinary input); also s1start with PlayerY=$C9",
+  "patches": [
+   "(checkpoint route of SC-11)",
+   "$0040=$C9 (second variant)"
+  ],
+  "result": "Falling to Y>=$D0 on a normal stage sets EventFlags $02 -> bonus B (StageIndex 16, saved stage kept).",
+  "evidence": [
+   "analysis/redirect/r1-a1/e4_boss.log",
+   "analysis/redirect/r1-a1/e3_bonus.log"
+  ],
+  "status": "visited",
+  "natural": false
+ },
+ {
+  "id": "SC-13",
+  "milestone": "Bonus B clear return; bonus A time-out death",
+  "route": "analysis/redirect/r1-a1/e3_bonus.py",
+  "patches": [
+   "$02FF=$40 in bonus B",
+   "$02FF=$01 then $02FF=$20 in bonus A"
+  ],
+  "result": "Bonus B clear returns to the saved stage ($8134). Bonus A time-out makes the player fall ($8357) and die; the death returns to the saved stage without losing a life ($8196).",
+  "evidence": [
+   "analysis/redirect/r1-a1/e3_bonus.log"
+  ],
+  "status": "visited",
+  "natural": false
+ },
+ {
+  "id": "SC-14",
+  "milestone": "Stage-clear tally screens per stage group",
+  "route": "analysis/redirect/r1-a1/e1_clear.py (stage index 0), e5_tally.py (indices 3, 6, 9; $0050 patched before $02FF=$40; $0056=7,$0057=5)",
+  "patches": [
+   "$02FF=$40",
+   "$0050",
+   "$0056",
+   "$0057"
+  ],
+  "result": "Clear jingle, cheering player, NMI tally (TallyNmiFrame tasks) counting TallyBonus into the score; items x4 / minutes-left x2 / enemies x20 / special variants; then next stage.",
+  "evidence": [
+   "analysis/redirect/r1-a1/e1_clear.log",
+   "analysis/redirect/r1-a1/e5_tally.log",
+   "scratch/r1_e5_tally6.png"
+  ],
+  "status": "visited",
+  "natural": false
+ },
+ {
+  "id": "SC-15",
+  "milestone": "Last-page goal boxes on a non-boss stage (stage index 0, part 11)",
+  "route": "analysis/redirect/r1-a1/e6_mech.py (checkpoint/flight route, snapshot r1_s0p11), e6b_lastpage.py (random play), e6c_boxes.py (hover on Items records)",
+  "patches": [
+   "checkpoint/flight route",
+   "$0042/$0040 on item coordinates"
+  ],
+  "result": "Reached the building page; no box item was collected (ItemsCollected 0, LastPageItemIndex $FF) - item hit geometry/contract not established.",
+  "evidence": [
+   "analysis/redirect/r1-a1/e6_mech.log",
+   "analysis/redirect/r1-a1/e6b_lastpage.log",
+   "analysis/redirect/r1-a1/e6c_boxes.log",
+   "scratch/r1_e6_p11.png"
+  ],
+  "status": "attempted",
+  "reason": "Missing fact: how HitInfo is produced for last-page items (hit test vs Items X/Y and ScrollFine); next recipe in the round-1 redirect handoff.",
+  "notes": [
+   "Round 2: box collection completed artificially in SC-17 (hit test uses OAM sprite coordinates, not Items X/Y)."
+  ]
+ },
+ {
+  "id": "SC-16",
+  "milestone": "Shooting (ShotsLeft > 0)",
+  "route": "analysis/redirect/r1-a1/e6_mech.py part a",
+  "patches": [
+   "$0060=9"
+  ],
+  "result": "Shots fired and drawn (TryFireShot $8D7F, DrawShot $8DDD observed).",
+  "evidence": [
+   "analysis/redirect/r1-a1/e6_mech.log"
+  ],
+  "status": "visited",
+  "natural": false
+ },
+ {
+  "id": "SC-17",
+  "milestone": "Last-page goal boxes (item collection on the last page, stage index 0); goal box -> stage clear",
+  "route": "analysis/disasm-r2/e7_lastpage_box.py, e7b_lastpage_box.py from snapshot r1_s0p11 (analysis/redirect/r1-a1/r1_s0p11.snap)",
+  "patches": [
+   "each frame: $004C=$FF, $0067=$FF, $0042=OAM_X-4, $0040=OAM_Y-8 of the target item sprite (OamBuffer+4+ITEM_OAM)"
+  ],
+  "result": "Slot 10: LastPageItemIndex 0, box erased, no event. Slot 14 (index 4 = $0603): goal -> EventFlags $10 then $50 (clear). Slot 13 ($0604) -> $AA02 path; slot 12 ($0605) -> $A9FF path. 125 new instruction starts; 232 Static code bytes -> Observed. Trace budget: 24 frames per item + 300-360 frames follow-up, traced.",
+  "evidence": [
+   "analysis/disasm-r2/e7_lastpage_box.log",
+   "analysis/disasm-r2/e7b_lastpage_box.log",
+   "analysis/disasm-r2/e7_new.json",
+   "analysis/disasm-r2/e7b_new.json"
+  ],
+  "status": "visited",
+  "natural": false
+ },
+ {
+  "id": "SC-18",
+  "milestone": "Bosses 1-3 (StageIndex 5, 8, 11; last page)",
+  "route": "analysis/redirect/r2-a1/e2_bosses.py: s1start; $0050=st-1,$02FF=$40 (clear path loads st); $004F=3,$005B=$FF,$005A=$0A,$02FF=$80 (death -> checkpoint 9); every 20 frames $004C=$FF,$002B=$40,$0067=$FF,$004F=3 holding Right(+Up) to part 10; traced to boss activation + 300 frames random input",
+  "patches": [
+   "$0050",
+   "$02FF",
+   "$004F",
+   "$005B",
+   "$005A",
+   "$004C",
+   "$002B",
+   "$0067"
+  ],
+  "result": "All three bosses enter (BossFlags 00 -> 40 -> C0), attack (F2/D2) and stun (F0); BossY 184/184/152 = BossYTable[1..3]. @start_entry $D642 observed. Snapshots r2_boss05/08/11 in the live session only.",
+  "evidence": [
+   "analysis/redirect/r2-a1/e2_bosses.log",
+   "scratch/r2_e2_boss05.png",
+   "scratch/r2_e2_boss08.png",
+   "scratch/r2_e2_boss11.png"
+  ],
+  "status": "visited",
+  "natural": false
+ },
+ {
+  "id": "SC-19",
+  "milestone": "Bonus stage B item loading (StageIndex 16)",
+  "route": "analysis/redirect/r2-a1/e3_bonusb_items.py: s1start, PlayerY $0040=$C9 -> pit fall -> bonus B; emulator.run_until PC=$9F4F with StageIndex 16 (no trace)",
+  "patches": [
+   "$0040"
+  ],
+  "result": "StagePagesPtr=$0201 (ItemPageLists[16] = bytes $A1E7/8); page values $12/$30 (palette colours) -> layout pointers $0000 and $9000; item records built from zero page / code bytes.",
+  "evidence": [
+   "analysis/redirect/r2-a1/e3_bonusb_items.log",
+   "scratch/r2_e3_bonusB.png"
+  ],
+  "status": "visited",
+  "natural": false
+ },
+ {
+  "id": "SC-20",
+  "milestone": "Later non-boss stages 4,5,7,8,10,11 (StageIndex 3,4,6,7,9,10): parts 0-2, 6-8, 9-10",
+  "route": "analysis/redirect/r2-a1/e4_stages.py: clear-path stage load, death checkpoint restarts ($005A=7 / $0A), invincible traced segments of 250 frames with Right/A/Up/B",
+  "patches": [
+   "$0050",
+   "$02FF",
+   "$004F",
+   "$005B",
+   "$005A",
+   "$0067"
+  ],
+  "result": "Rising platforms, special item (stages 9-11), several object handlers and collision branches executed; several segments fell into bonus B (pits). StageIndex 6 and 9 only segment A (fell to bonus B).",
+  "evidence": [
+   "analysis/redirect/r2-a1/e4_stages.log",
+   "analysis/redirect/r2-a1/static_observed_r2.json"
+  ],
+  "status": "visited",
+  "natural": false
+ },
+ {
+  "id": "SC-21",
+  "milestone": "Part-10 random box setup on StageIndex 0",
+  "route": "analysis/redirect/r2-a1/e5_part10.py: s1start; death -> checkpoint 9; flying/invincible patches; traced to part 11",
+  "patches": [
+   "$004F",
+   "$005B",
+   "$005A",
+   "$02FF",
+   "$004C",
+   "$002B",
+   "$0067"
+  ],
+  "result": "RandomTriplet = 5,0,1; ObjectAux5F8 entries 0,1,5 = $FF (PickRandomBox marks picks). $93A3/$942C/$AA35 observed.",
+  "evidence": [
+   "analysis/redirect/r2-a1/e5_part10.log"
+  ],
+  "status": "visited",
+  "natural": false
+ },
+ {
+  "id": "SC-22",
+  "milestone": "Part-5 mid gate (collect all items, take gate item)",
+  "route": "analysis/redirect/r2-a1/e6_midgate.py: s1start; $005A=4 death -> checkpoint 3; fly to part 5; player placed on each item OAM sprite (SC-17 recipe), then on the gate item ($0042=$0C,$0040=$90)",
+  "patches": [
+   "$004F",
+   "$005A",
+   "$02FF",
+   "$004C",
+   "$002B",
+   "$0067",
+   "$0042",
+   "$0040"
+  ],
+  "result": "7 items collected; gate item shown and taken: MidGateOpen $FF, SfxGateItem, DrawMidGate. Scroll did not resume within 120 frames after the gate (not investigated further).",
+  "evidence": [
+   "analysis/redirect/r2-a1/e6_midgate.log",
+   "scratch/r2_e6_gate_before.png",
+   "scratch/r2_e6_gate_after.png"
+  ],
+  "status": "visited",
+  "natural": false
+ },
+ {
+  "id": "SC-23",
+  "milestone": "Bonus B on screen: visible effect of overflow item records",
+  "route": "analysis/redirect/r3-a1/e1_bonusb_view.py: s1start, 30 frames, $0040=$C9 (pit fall) -> EventFlags $02 -> bonus B; dump Items/OAM at +60/+300 frames; snapshot r3_bonusb (live session only)",
+  "patches": [
+   "$0040"
+  ],
+  "result": "Bonus B entered (StageIndex 16, BonusStageType $40). Garbage item records present (active flags, OAM fields $40/$42/$5A/$A5/$C0) but item OAM slots 1-10 all hidden; Items area untouched in steady state (E2, 0 accesses / control 142). @bonus_b_frame does not call UpdateItems/CollectItem: no visible effect.",
+  "evidence": [
+   "analysis/redirect/r3-a1/e1_bonusb_view.log",
+   "analysis/redirect/r3-a1/e2_bonusb_items_access.log",
+   "analysis/redirect/r3-a1/e3_control_timeline.log",
+   "analysis/redirect/r3-a1/e3c_writer_pcs.log",
+   "scratch/r2_e3_bonusB.png"
+  ],
+  "status": "visited",
+  "natural": false
+ },
+ {
+  "id": "SC-24",
+  "milestone": "Status-bar life icons vs Lives counter",
+  "route": "s1start, 10 frames, read $004F and StatusRow2 $024D; patch $004F=4, 4 frames, screenshot",
+  "patches": [
+   "$004F"
+  ],
+  "result": "Lives 2 -> 2 x tile $2D; Lives 4 -> 4 icons on screen (green icons right of score).",
+  "evidence": [
+   "analysis/redirect/r3-a1/e4_lives_icons.log",
+   "scratch/r3_e4_lives4.png"
+  ],
+  "status": "visited",
+  "natural": false
+ }
+]

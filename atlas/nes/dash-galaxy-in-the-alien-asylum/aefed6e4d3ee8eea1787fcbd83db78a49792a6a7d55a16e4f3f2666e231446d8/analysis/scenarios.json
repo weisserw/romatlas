@@ -1,0 +1,149 @@
+{
+ "version": 1,
+ "notes": "Inputs via emulator.input {buttons:[...],port:1} (full held set; [] releases). Frame budgets via emulator.step unit=frame. Trace enabled capacity=0 (aggregates only) unless noted. | round-2 pass-002: no new scenarios; all milestones visited; residual unknowns not execution-resolvable.",
+ "snapshots": "traces/pass-001/*.snap (same-build local snapshots; title, lvlsel9, lvl9, room9, lvl17)",
+ "coverage": "traces/pass-001/coverage.json (3310 natural + 2505 artificial-only unique opcode offsets)",
+ "scenarios": [
+  {
+   "id": "S-001",
+   "milestone": "Boot, copyright screen, title",
+   "route": "emulator.start; trace on; 300 frames",
+   "result": "Copyright screen then title 'PRESS START TO PLAY'. Snapshot traces/pass-001/title.snap",
+   "status": "visited",
+   "natural": true
+  },
+  {
+   "id": "S-002",
+   "milestone": "Intro cutscene (rocket) and first floor (floor 00)",
+   "route": "title + start held 5 frames, ~700 frames",
+   "result": "Rocket intro, then floor 00 overhead view with HUD (SCORE/OXYGEN). Movement up/right, A/B -> 'YOU DON'T HAVE ANY BOMBS!' message",
+   "status": "visited",
+   "natural": true
+  },
+  {
+   "id": "S-003",
+   "milestone": "Level select cheat",
+   "route": "On title hold B+Select+Up+Left 30 frames (code $9d0f: ($053e & $6a)==$6a -> LevelSelect $9d48); hold Up 200 frames -> level 09 ($0553=9)",
+   "result": "'SELECT STARTING LEVEL: 00' screen; up/down change $0553 (0..9). Snapshot lvlsel9.snap",
+   "status": "visited",
+   "natural": true
+  },
+  {
+   "id": "S-004",
+   "milestone": "Floor 09 start",
+   "route": "lvlsel9 + start 5 frames, ~750 frames (intro skipped untraced)",
+   "result": "Floor 09 overhead map with laser barriers. Snapshot lvl9.snap. Played 600 traced frames of movement",
+   "status": "visited",
+   "natural": true
+  },
+  {
+   "id": "S-005",
+   "milestone": "Oxygen depletion death",
+   "route": "lvl9 + RAM $056a=1, $056c=2 (oxygen value/sub-timer), 400 frames",
+   "result": "Death, lives $0564 3->2, respawn on floor",
+   "status": "visited",
+   "natural": false,
+   "patch": "ram[$056a]=1, ram[$056c]=2"
+  },
+  {
+   "id": "S-006",
+   "milestone": "Game over",
+   "route": "lvl9 + $0564=0, $056a=1, $056c=2, 450 frames",
+   "result": "Returns to title screen",
+   "status": "visited",
+   "natural": false,
+   "patch": "ram[$0564]=0, ram[$056a]=1, ram[$056c]=2"
+  },
+  {
+   "id": "S-007",
+   "milestone": "Side-view room (enter from floor)",
+   "route": "lvl9 + $056e=1 (main loop $914b -> RoomPhase $ae03), 300 frames; then right/A/B inputs 380 frames",
+   "result": "Side-scrolling room with platforms, items; score 25 after pickup. Snapshot room9.snap",
+   "status": "visited",
+   "natural": false,
+   "patch": "ram[$056e]=1"
+  },
+  {
+   "id": "S-008",
+   "milestone": "Room/floor completion -> next floor",
+   "route": "room9 + $055b=1, 450 frames",
+   "result": "FloorComplete $a9ef runs; NextFloorTable maps floor 9 -> 5; floor 05 shown",
+   "status": "visited",
+   "natural": false,
+   "patch": "ram[$055b]=1"
+  },
+  {
+   "id": "S-009",
+   "milestone": "Ending (MISSION COMPLETE / CONGRATULATIONS)",
+   "route": "room9 + $0553=$18, $055b=1, 750 frames",
+   "result": "Rocket ending, 'MISSION COMPLETE DASH..', fireworks + 'CONGRATULATIONS!!!'",
+   "status": "visited",
+   "natural": false,
+   "patch": "ram[$0553]=$18, ram[$055b]=1"
+  },
+  {
+   "id": "S-010",
+   "milestone": "Reward screen (JAMIE AND GRAEME...)",
+   "route": "lvl9 + $00dd=$14, 300 frames (floor loop $a05d: $dd>=$14 -> $ac8d)",
+   "result": "Reward text scrolls in HUD area",
+   "status": "visited",
+   "natural": false,
+   "patch": "ram[$00dd]=$14"
+  },
+  {
+   "id": "S-011",
+   "milestone": "Late floor 23 + its room",
+   "route": "lvlsel9 + $0553=$17 then start; ~750 untraced frames; traced moves; then $056e=1 room entry",
+   "result": "Floor 23 overhead map; room entered; player died (lives 2)",
+   "status": "visited",
+   "natural": false,
+   "patch": "ram[$0553]=$17 before start; ram[$056e]=1"
+  },
+  {
+   "id": "S-012",
+   "milestone": "Natural room entry via doors / elevator shafts",
+   "route": "lvl9.snap; patch position; 400 frames no input",
+   "result": "CheckDoorEntry (type-7 tile, PlayerMapPtr==DoorList[0]) set EnterRoom=1, DoorIndex=0, RoomIndex=36 within 10 frames; side-view room 36 shown. Door contract: stand idle (PlayerBusy=0) on tile type 7 whose FloorMap address matches a DoorList record; elevator = type-8 tile (CheckElevator $a3c2).",
+   "status": "visited",
+   "history": [
+    {
+     "status": "deferred",
+     "reason": "Needs redirect study of floor movement/door code ($a022 floor loop); RAM shortcut $056e used instead"
+    }
+   ],
+   "natural": false,
+   "patch": "ram[$0180]=203, ram[$019c]=56 (player slot-0 position onto DoorList[0] cell row 3 col 13, floor 9)",
+   "evidence": [
+    "analysis/redirect/r1-a1/door_probe2.py",
+    "analysis/redirect/r1-a1/door9a.json",
+    "analysis/redirect/r1-a1/door9a.png",
+    "analysis/redirect/r1-a1/door_probe1.json"
+   ]
+  },
+  {
+   "id": "S-013",
+   "milestone": "Bombs/explosives, 2-player mode, PAUSE",
+   "route": "lvl9.snap; patch; B held 4 frames; 300 frames",
+   "result": "\"EXPLOSIVE PLACED... 03 SECONDS UNTIL DETONATION\", then explosion and \"BANG!!!\"; BombCount 3->2. 2-player mode still not exercised.",
+   "status": "visited",
+   "history": [
+    {
+     "status": "attempted",
+     "reason": "inventory RAM not identified; candidate for redirect"
+    },
+    {
+     "status": "2-player: unavailable",
+     "reason": "round-2 redirect r2-a1 static check: TitleWait accepts only Start / level-select code / timeout (no player-count selection), and no code reads $4017 (controller 2); no 2-player mode exists in this ROM"
+    }
+   ],
+   "natural": false,
+   "patch": "ram[$0566]=3 (BombCount)",
+   "evidence": [
+    "analysis/redirect/r1-a1/bomb_probe.py",
+    "analysis/redirect/r1-a1/bomb_probe.json",
+    "analysis/redirect/r1-a1/bomb_placed.png",
+    "analysis/redirect/r1-a1/bomb_after.png"
+   ]
+  }
+ ]
+}

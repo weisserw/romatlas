@@ -1,0 +1,290 @@
+[
+ {
+  "id": "S01",
+  "milestone": "Power-on, title screen, 1 PLAYER start",
+  "route": "emulator.start; step 300 frames; buttons [start] 5 frames, release, 150 frames (inputs via emulator.input {buttons:[...],port:1}).",
+  "patch": null,
+  "result": "Title 'COWBOY KID' (Romstar 1991); START enters stage 1 town (frame ~896). Snapshot exported to traces/snap_base_title_start.bin.",
+  "evidence": "analysis/obs files summarized in investigation.md; contexts merged into code annotations (Observed)",
+  "status": "visited"
+ },
+ {
+  "id": "S02",
+  "milestone": "Stage 1 town exploration (top-down)",
+  "route": "From S01: random-walk script seed 1 (900 frames, directions with A/B) then right/up/diag walking ~800 frames; screen scrolls right to STORE building.",
+  "patch": null,
+  "result": "Player movement, knife/attack inputs, timer, scrolling town; enemies appear later. Main game loop, NMI, controller, sprite/BG update code observed in banks 10,16-19,24-29,30,31.",
+  "evidence": "traces/round1-observed-contexts.json.gz (key obs.json, 9268 contexts)",
+  "status": "visited"
+ },
+ {
+  "id": "S03",
+  "milestone": "Stage 2 map screen via stage variable",
+  "route": "From town: write $84=1, $86=$44, $06B3=$30, $E6=$FA, $E5=0, $81=4; step 200 frames; START.",
+  "patch": "$84=1,$86=$44,$06B3=$30,$E6=$FA,$E5=$00,$81=$04",
+  "result": "MAP scroll screen with train ('PUSH START !!'); after START returned to a town area ($86=0) with stage-2 enemies. Coverage of that run was lost when the RPC proxy crashed (not used as evidence).",
+  "evidence": "screenshots only (scratch, deleted)",
+  "status": "visited"
+ },
+ {
+  "id": "S04",
+  "milestone": "Area $40: WANTED poster board (6 outlaw posters)",
+  "route": "Restore snapshot 'base' (= traces/snap_base_title_start.bin; frame 896, stage-1 town right after START). emulator.memory.write space=ram: $86=$40, $E6=$FA, $E5=$00, $81=$04. Release all buttons. Trace enabled (capacity 0) then inputs: _:40, start:5, _:30, right+b:30, a:5, up+b:20, down+left:20, start:5, _:20 (frames; emulator.input buttons=[...] port 1). Budget: frame steps of <=30 frames, max_operations 5,000,000, timeout 60 s each.",
+  "patch": "$86=$40,$E6=$FA,$E5=$00,$81=$04",
+  "result": "WANTED poster board (6 outlaw posters)",
+  "evidence": "traces/round1-observed-contexts.json.gz (key obs_40.json) merged into Observed code regions",
+  "status": "visited"
+ },
+ {
+  "id": "S05",
+  "milestone": "Area $81: two-player status / green field screen (garbled state, RAM filled $5A afterwards)",
+  "route": "Restore snapshot 'base' (= traces/snap_base_title_start.bin; frame 896, stage-1 town right after START). emulator.memory.write space=ram: $86=$81, $E6=$FA, $E5=$00, $81=$04. Release all buttons. Trace enabled (capacity 0) then inputs: _:40, start:5, _:30, right+b:30, a:5, up+b:20, down+left:20, start:5, _:20 (frames; emulator.input buttons=[...] port 1). Budget: frame steps of <=30 frames, max_operations 5,000,000, timeout 60 s each.",
+  "patch": "$86=$81,$E6=$FA,$E5=$00,$81=$04",
+  "result": "two-player status / green field screen (garbled state, RAM filled $5A afterwards)",
+  "evidence": "traces/round1-observed-contexts.json.gz (key obs_81.json) merged into Observed code regions",
+  "status": "visited (artificial, partially broken)"
+ },
+ {
+  "id": "S06",
+  "milestone": "Area $A6: building interior (green floor) with players",
+  "route": "Restore snapshot 'base' (= traces/snap_base_title_start.bin; frame 896, stage-1 town right after START). emulator.memory.write space=ram: $86=$A6, $E6=$FA, $E5=$00, $81=$04. Release all buttons. Trace enabled (capacity 0) then inputs: _:40, start:5, _:30, right+b:30, a:5, up+b:20, down+left:20, start:5, _:20 (frames; emulator.input buttons=[...] port 1). Budget: frame steps of <=30 frames, max_operations 5,000,000, timeout 60 s each.",
+  "patch": "$86=$A6,$E6=$FA,$E5=$00,$81=$04",
+  "result": "building interior (green floor) with players",
+  "evidence": "traces/round1-observed-contexts.json.gz (key obs_a6.json) merged into Observed code regions",
+  "status": "visited (artificial)"
+ },
+ {
+  "id": "S07",
+  "milestone": "Area $AC: side-view area, graphics garbled ($84 became $11)",
+  "route": "Restore snapshot 'base' (= traces/snap_base_title_start.bin; frame 896, stage-1 town right after START). emulator.memory.write space=ram: $86=$AC, $E6=$FA, $E5=$00, $81=$04. Release all buttons. Trace enabled (capacity 0) then inputs: _:40, start:5, _:30, right+b:30, a:5, up+b:20, down+left:20, start:5, _:20 (frames; emulator.input buttons=[...] port 1). Budget: frame steps of <=30 frames, max_operations 5,000,000, timeout 60 s each.",
+  "patch": "$86=$AC,$E6=$FA,$E5=$00,$81=$04",
+  "result": "side-view area, graphics garbled ($84 became $11)",
+  "evidence": "traces/round1-observed-contexts.json.gz (key obs_ac.json) merged into Observed code regions",
+  "status": "visited (artificial, broken)"
+ },
+ {
+  "id": "S08",
+  "milestone": "Area $20: black screen, $9A=3 data pair 6/7",
+  "route": "Restore snapshot 'base' (= traces/snap_base_title_start.bin; frame 896, stage-1 town right after START). emulator.memory.write space=ram: $86=$20, $E6=$FA, $E5=$00, $81=$04. Release all buttons. Trace enabled (capacity 0) then inputs: _:40, start:5, _:30, right+b:30, a:5, up+b:20, down+left:20, start:5, _:20 (frames; emulator.input buttons=[...] port 1). Budget: frame steps of <=30 frames, max_operations 5,000,000, timeout 60 s each.",
+  "patch": "$86=$20,$E6=$FA,$E5=$00,$81=$04",
+  "result": "black screen, $9A=3 data pair 6/7",
+  "evidence": "traces/round1-observed-contexts.json.gz (key obs_20.json) merged into Observed code regions",
+  "status": "attempted"
+ },
+ {
+  "id": "S09",
+  "milestone": "Area $30: grey menu/status screen; RAM partially cleared",
+  "route": "Restore snapshot 'base' (= traces/snap_base_title_start.bin; frame 896, stage-1 town right after START). emulator.memory.write space=ram: $86=$30, $E6=$FA, $E5=$00, $81=$04. Release all buttons. Trace enabled (capacity 0) then inputs: _:40, start:5, _:30, right+b:30, a:5, up+b:20, down+left:20, start:5, _:20 (frames; emulator.input buttons=[...] port 1). Budget: frame steps of <=30 frames, max_operations 5,000,000, timeout 60 s each.",
+  "patch": "$86=$30,$E6=$FA,$E5=$00,$81=$04",
+  "result": "grey menu/status screen; RAM partially cleared",
+  "evidence": "traces/round1-observed-contexts.json.gz (key obs_30.json) merged into Observed code regions",
+  "status": "visited (artificial)"
+ },
+ {
+  "id": "S10",
+  "milestone": "Area $42: stage map screen variant (blue)",
+  "route": "Restore snapshot 'base' (= traces/snap_base_title_start.bin; frame 896, stage-1 town right after START). emulator.memory.write space=ram: $86=$42, $E6=$FA, $E5=$00, $81=$04. Release all buttons. Trace enabled (capacity 0) then inputs: _:40, start:5, _:30, right+b:30, a:5, up+b:20, down+left:20, start:5, _:20 (frames; emulator.input buttons=[...] port 1). Budget: frame steps of <=30 frames, max_operations 5,000,000, timeout 60 s each.",
+  "patch": "$86=$42,$E6=$FA,$E5=$00,$81=$04",
+  "result": "stage map screen variant (blue)",
+  "evidence": "traces/round1-observed-contexts.json.gz (key obs_42.json) merged into Observed code regions",
+  "status": "visited"
+ },
+ {
+  "id": "S11",
+  "milestone": "Area $43: stage map screen variant",
+  "route": "Restore snapshot 'base' (= traces/snap_base_title_start.bin; frame 896, stage-1 town right after START). emulator.memory.write space=ram: $86=$43, $E6=$FA, $E5=$00, $81=$04. Release all buttons. Trace enabled (capacity 0) then inputs: _:40, start:5, _:30, right+b:30, a:5, up+b:20, down+left:20, start:5, _:20 (frames; emulator.input buttons=[...] port 1). Budget: frame steps of <=30 frames, max_operations 5,000,000, timeout 60 s each.",
+  "patch": "$86=$43,$E6=$FA,$E5=$00,$81=$04",
+  "result": "stage map screen variant",
+  "evidence": "traces/round1-observed-contexts.json.gz (key obs_43.json) merged into Observed code regions",
+  "status": "visited"
+ },
+ {
+  "id": "S12",
+  "milestone": "Area $01 from fresh-start snapshot",
+  "route": "Restore snapshot 'base' (= traces/snap_base_title_start.bin; frame 896, stage-1 town right after START). emulator.memory.write space=ram: $86=$01, $E6=$FA, $E5=$00, $81=$04. Release all buttons. Trace enabled (capacity 0) then inputs: _:40, start:5, _:30, right+b:30, a:5, up+b:20, down+left:20, start:5, _:20 (frames; emulator.input buttons=[...] port 1). Budget: frame steps of <=30 frames, max_operations 5,000,000, timeout 60 s each.",
+  "patch": "$86=$01,...",
+  "result": "Game crashed: PRG mode changed ($C000 no longer bank 30), RAM filled with $78. Coverage discarded (only runs whose every observed context keeps banks 30/31 fixed were merged).",
+  "evidence": "none retained",
+  "status": "attempted - crash, do not reuse"
+ },
+ {
+  "id": "S13",
+  "milestone": "Later stages 3-6, bosses, final stage (Scorpion Master), ending",
+  "route": "Not reached this round. Suggested: warp to stage maps $45-$48 with $84=2..5 and $06B3=$30 (S03 recipe) then START; locate key/boss flags in RAM.",
+  "patch": null,
+  "result": "pending",
+  "evidence": null,
+  "status": "partially superseded by S15-S18 (redirect r01-a)"
+ },
+ {
+  "id": "S14",
+  "milestone": "Stage starts 3, 4, 6 via stage variable",
+  "route": "Restore 'base'; write $84=N, $06B3=$30, $86=$45/$46/$48, $E6=$FA, $E5=0, $81=4; trace on; inputs _:60, start:5, _:150, right+b:40, up+right:40, b:5, down+right:40, a:5, _:20.",
+  "patch": "$84=2/3/5, $86=$45/$46/$48, $06B3=$30, $E6=$FA, $E5=$00, $81=$04",
+  "result": "Map screen then stage town start with enemies (looks like the stage-1 town graphics); ~12k observed contexts each; no new code bytes beyond static recovery (all observed starts already on the static grid - corroboration).",
+  "evidence": "traces/round1-observed-contexts.json.gz keys obs_st45_2/obs_st46_3/obs_st48_5",
+  "status": "visited (artificial)"
+ },
+ {
+  "id": "S15",
+  "milestone": "Final stage (StageNumber 7 / stage 8) start",
+  "route": "traces/snap_base_title_start.bin, +2 frames; RAM writes mirroring EndStageToSelect (28:$9C9A) final branch; 320 frames; then movement/attack inputs 1600 frames.",
+  "patch": "$0682=$FF,$06B3=$15,$81=4,$E5=$80,$E9=$E1,$EE=0,$0190=0,$04EB=8,$04EC=$19,$04E2=0,$84=7,$0157=$80,$86=$A5,$06F4=$3F",
+  "result": "$15 sequence screen (garbled), then area $63 stage-8 town with enemies, timer 60:00; normal play.",
+  "evidence": "analysis/redirect/r01-a/gameplay-r01a.md; analysis/redirect/r01-a/final_end.bin",
+  "status": "visited (artificial)"
+ },
+ {
+  "id": "S16",
+  "milestone": "Stage-2 boss (Boss2Update)",
+  "route": "S14-style stage 2 start ($84=1,$06B3=$30,$86=$44,$E6=$FA,$E5=0,$81=4; 60 f; START 5 f; 200 f) then BossPhase $06AC=1; 800 frames with B/left inputs.",
+  "patch": "$06AC=1",
+  "result": "BossPhase 1->2; boss with barrel and helpers in the town area (not the real boss room).",
+  "evidence": "analysis/redirect/r01-a/gameplay-r01a.md; analysis/redirect/r01-a/st2_town.bin",
+  "status": "visited (artificial, boss AI only)"
+ },
+ {
+  "id": "S17",
+  "milestone": "Final room (entry $A8) and final boss",
+  "route": "From S15 snapshot: $E9=$A8,$86=$83,$82=8 (entry record 16:$879E = Var82 8, mode 0, area $83),$E5=$80,$81=4; 120 f -> area $83. Then $06AC=1,$017C (PauseFlag)=0; 660 frames right/B.",
+  "patch": "see route",
+  "result": "Area $83 desert room reached (GameState 1); with PauseFlag cleared BossPhase went 1->5 and the screen scrolled right to a building; final boss not yet seen. Direct $E9=$A8 with $E5=0,$E6=$FA crashed (S17a).",
+  "evidence": "analysis/redirect/r01-a/gameplay-r01a.md",
+  "status": "attempted - frontier recorded"
+ },
+ {
+  "id": "S18",
+  "milestone": "Ending / credits",
+  "route": "Writing BossFightCleared outputs ($06B3=$40,$E5=1,$81=5,$E7=$40,$E9=$FE) from S15 -> area $41 black screen.",
+  "patch": "see route",
+  "result": "Not reached. Ending needs final-boss defeat flags (BossPhase $F0, $0159/$015C) in entry $A8 (FinalBossDamage 22:$9B01) then Stage8EntryEvents 28:$9805 / Var82 $14 room.",
+  "evidence": "analysis/redirect/r01-a/gameplay-r01a.md",
+  "status": "attempted - deferred (missing final-boss/ending contract)"
+ },
+ {
+  "id": "S19",
+  "milestone": "Final boss / ending (round-2 review)",
+  "route": "None executed in round 2.",
+  "patch": "n/a",
+  "result": "Deferred: the round-1 redirect attempts (S17/S18) established that forcing BossPhase or BossFightCleared outputs does not place the boss or start the ending; the missing fact is the event that clears PauseFlag and starts BossPhase in area $83 (entry $A8). No new contract was available, so repeating RAM patches would be an unchanged retry. | r02-a: premise corrected - PauseFlag=1 in r01 froom_end.bin is the user Start-pause; see S20.",
+  "evidence": "analysis/redirect/r01-a/gameplay-r01a.md; analysis/leads.json L004",
+  "status": "superseded by S20-S24 (redirect r02-a)"
+ },
+ {
+  "id": "S20",
+  "milestone": "Final room (entry $A8) boss start",
+  "route": "r01-a scratch/froom_end.bin -> Start 4 frames (unpause) -> hold Right ~840 frames",
+  "patch": "none after r01-a artificial final-room entry",
+  "result": "AreaA8ExitCheck sets BossPhase 1 when P1 reaches page 6 X>=$3A; FinalBossInit/Place -> BossPhase 5, HP $48, boss on screen. 1200 frames of B taps did no damage (vulnerable only while MoveScript<4)",
+  "evidence": "analysis/redirect/r02-a/gameplay-r02a.md (A2/A3); scratch/a2_end.bin",
+  "status": "visited (natural from artificial room entry)"
+ },
+ {
+  "id": "S21",
+  "milestone": "Final room boss defeat -> key -> building",
+  "route": "a2_end.bin; patch $0700=1,$0479=$F0; then steer to the key at page 6 X $80 Y $60; hold Up at door 3",
+  "patch": "$0700=1, $0479=$F0 (defeat shortcut only)",
+  "result": "FinalBossDamage path (BossPhase $F0, $0159=1); key spawned and collected; locked door -> entry $A9 area $8E corridor; doors work by standing on the cell and pressing Up (entry $AA area $8D reached)",
+  "evidence": "analysis/redirect/r02-a/gameplay-r02a.md (A4-A6,G2)",
+  "status": "visited (artificial defeat)"
+ },
+ {
+  "id": "S22",
+  "milestone": "Last boss (Boss8) room area $88",
+  "route": "w1_end.bin (stage-8 corridor); door-transition contract $E6=$3A $E9=$BA $E5=1 $81=4",
+  "patch": "door-transition warp; second visit adds SeqTimer $0157=$10",
+  "result": "first visit: dialogue + pitfall -> area $B5 -> area $86 (Var82 $14); second visit (pitfall off): dialogue 'DARN! YOU TURNED OFF THE PITFALL' then Boss8 fight",
+  "evidence": "analysis/redirect/r02-a/gameplay-r02a.md (WB/WD); scratch/wd_end.bin",
+  "status": "visited (artificial warp)"
+ },
+ {
+  "id": "S23",
+  "milestone": "Ending + credits",
+  "route": "wd_end.bin; patch $06FE=1,$0479=$F0,$0491=1",
+  "patch": "Boss8 defeat shortcut",
+  "result": "StartBossDefeat -> BossFightCleared (stage 7) -> entry $FE area $41 -> entry $FC area $AC: sunset ending, scrolling credits, 'the END / PRESENTED BY ROMSTAR' static from ~2100 frames to 9000 frames (no return to title seen)",
+  "evidence": "analysis/redirect/r02-a/gameplay-r02a.md (WE, B8); scratch/cr_m.png, b8b_montage.png",
+  "status": "visited (artificial defeat)"
+ },
+ {
+  "id": "S24",
+  "milestone": "Real boss rooms stages 2-7",
+  "route": "kind-7 arenas $2D/$3C/$51 via entries $52/$68/$3D",
+  "patch": "r01 st2_town.bin + $E6=0 $E9=$3D $E5=1 $81=4",
+  "result": "hung in GameState 4, black screen; correct entry point/context unknown",
+  "evidence": "analysis/redirect/r02-a/gameplay-r02a.md (RB2)",
+  "status": "superseded by S25-S27 (round-3 disassembly; correct exit-record entry points found)"
+ },
+ {
+  "id": "S25",
+  "milestone": "Stage-2 boss arena (StageNumber 1, area $51 kind 7)",
+  "route": "analysis/redirect/r01-a/scratch/st2_town.bin; exit record (stage 1 table) flags $1A entry $3D",
+  "patch": "$E6=$1A $E9=$3D $E5=1 $81=4; then 120 f idle, 6x(20f up+B, 20f B, 20f right+B, 20f left+B)",
+  "result": "Area $51 Var82 8 entry $3D: event script ran (EventScriptActive 1->2->0), BossPhase 0->2; fenced cactus arena with boss and henchmen fighting the player (scratch/x1_1.png, st1arena_0.png). 7044 unique executed ROM offsets, 74 new vs r01/r02 redirect coverage, all in Code.",
+  "evidence": "analysis/round-03/scratch/cov_st1arena.json; analysis/handoffs/round-03-disassembly.md. All patches emulator.memory.write to CPU RAM; ROM untouched; effective prg_banks [28,29,30,31] at sampled frames; tracing capacity 0 (aggregates) from the warp; max_operations 50,000,000 per <=300-frame step. Tool analysis/round-03/tools/run.py; exit records from analysis/round-03/tools/scanexits.py (StageExitTables $AF2B, bank 28/29).",
+  "status": "visited (artificial warp; natural route to the arena not exercised)"
+ },
+ {
+  "id": "S26",
+  "milestone": "Stage-4 boss arena (StageNumber 3, area $2D kind 7)",
+  "route": "traces/snap_base_title_start.bin + S14 recipe ($84=3,$06B3=$30,$86=$46,$E6=$FA,$E5=0,$81=4; 60f, START 5f, 200f) -> scratch/st3_town.bin; exit record (stage 3 table, rec $B54A) cells $18/$19 flags $17 entry $52",
+  "patch": "$E6=$17 $E9=$52 $E5=1 $81=4; 100f, 8x(A 6f, idle 30f), then 4x(up+B,B,right+B,left+B 20f each)",
+  "result": "Area $2D entry $52: AreaEnterKind7 stage-3 script $0D dialogue 'COME MY EAGLES, ATTACK THE INTRUD-' (x3_1.png), BossPhase 4, boss on screen in the forest arena; fight inputs exercised (st3arena_1.png). 8456 unique ROM offsets, 484 new, all in Code.",
+  "evidence": "analysis/round-03/scratch/cov_st3arena.json. All patches emulator.memory.write to CPU RAM; ROM untouched; effective prg_banks [28,29,30,31] at sampled frames; tracing capacity 0 (aggregates) from the warp; max_operations 50,000,000 per <=300-frame step. Tool analysis/round-03/tools/run.py; exit records from analysis/round-03/tools/scanexits.py (StageExitTables $AF2B, bank 28/29).",
+  "status": "visited (artificial warp)"
+ },
+ {
+  "id": "S27",
+  "milestone": "Stage-5 arena (StageNumber 4, area $3C kind 7)",
+  "route": "snap_base_title_start + S14-style ($84=4,$86=$47,...) -> scratch/st4_town.bin; exit record (stage 4 table, rec $B741) flags $26 entry $68",
+  "patch": "$E6=$26 $E9=$68 $E5=1 $81=4; same input schedule as S26 | r03-a fix: also $D3=$41 $D4=$B7 before $81=4",
+  "result": "Area $3C entry $68: event script dialogue 'I AM RIDER OF THE WINDS. COME IN MY TENT AND ...' (x4_1.png); after the dialogue the screen is dark and BossPhase stayed 0 over 708 frames (player walked up to Y $30). Boss fight not started: the tent entry contract is unresolved. 6407 unique offsets, 73 new, all in Code. | r03-a: S27 failure explained: the warp left AreaRecordPtr stale, so ReadAreaEventAndSpawnList read script 0. Rerun with $D3/$D4=$41,$B7 (exit record $B741: 00 00 26 68 0D FF): script $0D ran (dialogue, then EvtCmd_DE); BossPhase 0->4 by frame 100; the boss appears in the tent on its mount and hurts the player (r03-a scratch/s5a_1.png, s5a_2.png). 8545 unique offsets, 362 new, 0 outside Code.",
+  "evidence": "analysis/round-03/scratch/cov_st4arena.json. All patches emulator.memory.write to CPU RAM; ROM untouched; effective prg_banks [28,29,30,31] at sampled frames; tracing capacity 0 (aggregates) from the warp; max_operations 50,000,000 per <=300-frame step. Tool analysis/round-03/tools/run.py; exit records from analysis/round-03/tools/scanexits.py (StageExitTables $AF2B, bank 28/29). | analysis/redirect/r03-a/scratch/cov_s5a.json, s5a_end.bin (fight active), tools/run.py",
+  "status": "visited (artificial warp; fight started) - r03-a"
+ },
+ {
+  "id": "S28",
+  "milestone": "Stage-8 pitfall-off event (script 9, area $87 machine room)",
+  "route": "analysis/redirect/r02-a/scratch/w1_end.bin (stage-8 corridor)",
+  "patch": "$0157=0, $E6=$2D $E9=$B9 $D3/$D4=$15,$BF (exit record $BF15, byte4=9) $E5=1 $81=4; then 40f Up, 20f Right, A presses through the dialogue",
+  "result": "Area $87 Var82 $13: script 9 waited until the player entered the box, played the dialogue and screen effects, and EvtCmd_F9 set SeqTimer $10 (pitfall off) at script pos $38; the script ended at pos $3A. Combined with r02-a WD (SeqTimer bit 4 -> script $0B Boss8 fight), this completes the pitfall-off chain. Natural door route (locked $AD record needs a key) not walked.",
+  "evidence": "analysis/redirect/r03-a/scratch/p8b.bin, p8a_0.png, p8b_*.png; tools/p8.py. RAM writes only; ROM untouched; prg_banks [28,29,30,31] at sampled frames; <=20-frame step calls, max_operations 50,000,000.",
+  "status": "visited (artificial door warp; script behaviour natural from there)"
+ },
+ {
+  "id": "S29",
+  "milestone": "Stage-3 boss (StageNumber 2, entry $DB, area $1A cave)",
+  "route": "traces/snap_base_title_start.bin + S14 recipe ($84=2,$06B3=$30,$86=$45,$E6=$FA,$E5=0,$81=4; 60f, START 5f, 200f) -> analysis/redirect/r04-a/scratch/st2_town.bin; exit record stage-2 table rec $B366 (cells $28/$31, flags $28, entry $DB, script $0D)",
+  "patch": "$E6=$28 $E9=$DB $E5=1 $D3=$66 $D4=$B3 $81=4; 100f idle, 6x(A 6f, idle 30f), 16x 20f (up+B, B, right+B, left+B)",
+  "result": "Area $1A Var82 7 entry $DB: event script ran (EventScriptActive 1->2->0), BossPhase 0->2 by frame 100 (script $0D ends in EvtCmd_DE_StartBossPhase). Cave room (s3a_1.png, s3a_3.png); player did not move under these inputs and no boss sprite was identified on screen, but Boss3 handler code executed (104 offsets in Boss3Update..Boss3PlaceBosses regions 384/386, none fetched before). 6818 unique ROM offsets, 736 not in earlier cov_*.json files, 0 outside Code.",
+  "evidence": "analysis/redirect/r04-a/scratch/cov_s3a.json, s3a_*.png, s3a_end.bin. All patches emulator.memory.write to CPU RAM; ROM untouched; configured binary via run.py serve; prg_banks [28,29,30,31] at sampled frames; tracing capacity 0 (aggregates); max_operations 50,000,000 per <=300-frame step. Tool analysis/redirect/r04-a/tools/run.py.",
+  "status": "visited (artificial warp; boss handler executed, fight not exercised)"
+ },
+ {
+  "id": "S30",
+  "milestone": "Stage 7 (StageNumber 6, vertical horseback auto-scroll) start and Boss7 handler",
+  "route": "traces/snap_base_title_start.bin: $06F4 (StagesCleared)=$1F, $06B3 (ScreenSeqState)=$11; 120f; A 5f, 20f, A 5f, 300f -> stage-select picks StageNumber 6 (first stage not cleared), SeqState12 confirm -> area $7B entry $DF, then messenger-bird message area $B4 (-> analysis/redirect/r04-a/scratch/st6_start.bin). Run s7b: 2x(60f, A 5f) dismisses the message; 1000f of up/left/right+B.",
+  "patch": "$06F4=$1F, $06B3=$11 only (start route natural from the stage-select state). Run s7 (artificial): BossPhase $06AC=1 written while the message was still up.",
+  "result": "Natural stage-select confirm started stage 7: timer 08:00, message 'TO SAM AND LITTLE C: COYOTE JIM IS HIDING ON THE OUTSKIRTS OF TAYLORSTONE ...' (s7_1.png), then vertical scrolling town with enemies on horseback (s7b_2.png). The boss at the top was not reached in 1000 frames. Artificial BossPhase=1 (run s7) -> BossPhase 4 and Boss7 code executed (167 offsets in region 185887..186429) with sprites drawn over the message screen (s7_3.png; artificial, not a fight). s7: 5958 offsets, s7b: 5232; 0 outside Code. Note: the S14 recipe does not apply to StageNumber 6/7 (StageMapAreaIds = 0; $86=$4A crashed, run st6t).",
+  "evidence": "analysis/redirect/r04-a/scratch/cov_s7.json, cov_s7b.json, s7_*.png, s7b_*.png, st6_start.bin, s7b_end.bin, sel2.out, st6t.out. All patches emulator.memory.write to CPU RAM; ROM untouched; configured binary via run.py serve; prg_banks [28,29,30,31] at sampled frames; tracing capacity 0 (aggregates); max_operations 50,000,000 per <=300-frame step. Tool analysis/redirect/r04-a/tools/run.py.",
+  "status": "visited (stage start natural from stage-select state; boss AI only artificial)"
+ },
+ {
+  "id": "S31",
+  "milestone": "Stage-6 bosses (StageNumber 5, Var82 rooms $0D-$0F)",
+  "route": "Stage-select route of S30 with StagesCleared chosen so StageNumber 5 is the first uncleared stage (e.g. $06F4=$0F), then reach Var82 $0D-$0F",
+  "patch": "not run",
+  "result": "Deferred: classification is complete and no open structural question depends on it; reaching the Var82 $0D-$0F rooms needs the stage-6 exit/entry chain (event-script table entry 5 is not cleanly bounded). r05-a: the cited obstacle (entry-5 script block not bounded) is removed statically (L017: Stage6EventScripts $A31E-$A47E, 24 scripts); still deferred because no classification question depends on the boss rooms. r06-a: Var82 $0E rooms reached by artificial warp (S32): area $7A (entry $1F, script $0F) -> F2 -> area $79 (entry $34, script $10); no boss phase started there; the boss rooms $0D/$0F and the stage-6 boss fights remain unvisited.",
+  "evidence": "analysis/handoffs/round-04-redirect.md; analysis/handoffs/round-05-redirect.md",
+  "status": "deferred (partially visited via S32; diminishing prospect, no structural question depends on it)"
+ },
+ {
+  "id": "S32",
+  "milestone": "Stage-6 F2 exit chain (StageNumber 5, Var82 $0E rooms $7A -> $79) and stage-6 area $71 F2 exit",
+  "route": "Restore traces/snap_base_title_start.bin; S14 stage-6 start ($84=5, $06B3=$30, $86=$48, $E6=$FA, $E5=0, $81=4; _:60, start:5, _:150, right:40, _:20). Then warp: $E6=$27, $E9=<entry>, $D3/$D4=<record>, $E5=1, $81=4; press A every 60 frames. Entries: $1F via record $BA49; $8C via record $B8D1. Tool analysis/redirect/r06-a/tools/f2run2.py.",
+  "patch": "$84=5 $06B3=$30 $86=$48 $E6=$FA $E5=0 $81=4; then $E6=$27 $E9=$1F/$8C $D3/$D4=$BA49/$B8D1 $E5=1 $81=4",
+  "result": "Entry $1F: script $0F dialogue then EvtCmd_F2_TakeExit -> ExitRecordPtr $BA50, entry $34 (area $79), AreaEventScript $10 (byte 4 of the 6-byte-format search record). Entry $8C: script 1 -> F2 -> $B8DD, entry $7D (area $62), script $FF (terminator), spawn $00 (next list byte). From the stage-7 snapshot (r04-a st6_start.bin) F2 looped on the stale record because FindExitRecordsForPage failed.",
+  "evidence": "analysis/redirect/r06-a/f2runs.txt; scratch/f2b_89.png, scratch/f28c_40.png. RAM writes only; ROM unchanged; <=30-frame step calls, max_operations 50,000,000.",
+  "status": "visited (artificial warp; script/F2 behaviour natural from there)"
+ }
+]

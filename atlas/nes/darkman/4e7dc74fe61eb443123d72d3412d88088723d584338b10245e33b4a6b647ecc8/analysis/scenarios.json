@@ -1,0 +1,546 @@
+{
+ "version": 1,
+ "common": {
+  "input_api": "emulator.input {buttons:[...], port:1} (full held set; see toolkit NES-001)",
+  "budgets": "emulator.step unit=frame count<=60, max_operations 1e8, timeout 300000 ms; trace enabled capacity 0 kinds [Instruction,ControlFlow,BankSwitch]",
+  "replay_log": "analysis/captures/inputs-round01.log (tools/play.py command syntax: f N frames, t BTN N tap, p/r press/release, w ADDR bytes, load/save snapshot)"
+ },
+ "scenarios": [
+  {
+   "id": "S-boot",
+   "milestone": "power-on to title/legal screens and main menu",
+   "route": "emulator.start; f 660; tap start 5; f 130 -> snapshot 'menu' (analysis/snapshots not kept; replay)",
+   "result": "legal screen, then menu STORY/START/CONTINUE/1 PLAYER/HI SCORE/SOUND/MUSIC",
+   "status": "visited",
+   "evidence": [
+    "analysis/captures/story-menu.png"
+   ]
+  },
+  {
+   "id": "S-story",
+   "milestone": "STORY pages from menu",
+   "route": "from 'menu': tap a 4; f 120; 4x (tap a 4; f 100) -> back to menu with cursor on START = snapshot 'menu2'",
+   "result": "3 illustrated story pages, returns to menu",
+   "status": "visited",
+   "evidence": [
+    "analysis/captures/story-menu.png"
+   ]
+  },
+  {
+   "id": "S-start",
+   "milestone": "START -> 'THE STORY SO FAR' briefing",
+   "route": "from 'menu2': tap a 4; f 350 -> snapshot 'story' (exported analysis/snapshots/story.json)",
+   "result": "briefing text (tightrope instructions)",
+   "status": "visited",
+   "evidence": [
+    "analysis/snapshots/story.json"
+   ]
+  },
+  {
+   "id": "S-level1-natural",
+   "milestone": "natural entry into warehouse level 1 and macro play incl. game over -> name entry -> restart",
+   "route": "from 'story': tap a 4; f 200; then tools/auto.py L1 1800",
+   "result": "played, lost lives, name-entry/high-score screen seen, level restarted",
+   "status": "visited",
+   "evidence": []
+  },
+  {
+   "id": "S-hiscore",
+   "milestone": "HI SCORE menu option",
+   "route": "load menu; 4x (tap down 4; f 25); tap a 4; f 400",
+   "result": "'ENGAGING SYSTEM BIOS RECREATION SYSTEM V1.00 ... PASSWORD ACCEPTED' typed screen",
+   "status": "visited",
+   "evidence": [
+    "analysis/captures/hiscore.png"
+   ]
+  },
+  {
+   "id": "S-menu-options",
+   "milestone": "CONTINUE / 1 PLAYER / SOUND / MUSIC toggles",
+   "route": "quick downs (3-frame taps, 6-frame gaps) moved cursor only partly",
+   "result": "options not exercised; menu needs ~25 frames between moves",
+   "status": "attempted",
+   "evidence": []
+  },
+  {
+   "id": "S-stage00",
+   "milestone": "Warehouse platform section 1 (type0 p0) - 'PLAYER 1 GO!'",
+   "route": "load 'story'; write $0499=0x00; tap a 4; f 150; reads.py 3 frames; macro play ~250-300 frames (tools/stages.py)",
+   "patch": {
+    "address": "$0499",
+    "value": 0,
+    "meaning": "stage index into $F4C4 3-byte table"
+   },
+   "result": "artificial (RAM-patched) visit; observed execution counts as artificial-scenario evidence, not natural reachability",
+   "status": "visited",
+   "evidence": [
+    "scratch shots S00a/b (contact sheets in analysis/captures/)",
+    "analysis/observed-reads.json key stage00"
+   ]
+  },
+  {
+   "id": "S-stage01",
+   "milestone": "vertical pipe/timer section (type0 p1)",
+   "route": "load 'story'; write $0499=0x01; tap a 4; f 150; reads.py 3 frames; macro play ~250-300 frames (tools/stages.py)",
+   "patch": {
+    "address": "$0499",
+    "value": 1,
+    "meaning": "stage index into $F4C4 3-byte table"
+   },
+   "result": "artificial (RAM-patched) visit; observed execution counts as artificial-scenario evidence, not natural reachability",
+   "status": "visited",
+   "evidence": [
+    "scratch shots S01a/b (contact sheets in analysis/captures/)",
+    "analysis/observed-reads.json key stage01"
+   ]
+  },
+  {
+   "id": "S-stage02",
+   "milestone": "warehouse section with enemy (type0 p2)",
+   "route": "load 'story'; write $0499=0x02; tap a 4; f 150; reads.py 3 frames; macro play ~250-300 frames (tools/stages.py)",
+   "patch": {
+    "address": "$0499",
+    "value": 2,
+    "meaning": "stage index into $F4C4 3-byte table"
+   },
+   "result": "artificial (RAM-patched) visit; observed execution counts as artificial-scenario evidence, not natural reachability",
+   "status": "visited",
+   "evidence": [
+    "scratch shots S02a/b (contact sheets in analysis/captures/)",
+    "analysis/observed-reads.json key stage02"
+   ]
+  },
+  {
+   "id": "S-stage03",
+   "milestone": "photo minigame TARGET PAULEY (type1 p1, bank2 $8000)",
+   "route": "load 'story'; write $0499=0x03; tap a 4; f 150; reads.py 3 frames; macro play ~250-300 frames (tools/stages.py)",
+   "patch": {
+    "address": "$0499",
+    "value": 3,
+    "meaning": "stage index into $F4C4 3-byte table"
+   },
+   "result": "artificial (RAM-patched) visit; observed execution counts as artificial-scenario evidence, not natural reachability",
+   "status": "visited",
+   "evidence": [
+    "scratch shots S03a/b (contact sheets in analysis/captures/)",
+    "analysis/observed-reads.json key stage03"
+   ]
+  },
+  {
+   "id": "S-stage04",
+   "milestone": "park/forest platform (type0 p3)",
+   "route": "load 'story'; write $0499=0x04; tap a 4; f 150; reads.py 3 frames; macro play ~250-300 frames (tools/stages.py)",
+   "patch": {
+    "address": "$0499",
+    "value": 4,
+    "meaning": "stage index into $F4C4 3-byte table"
+   },
+   "result": "artificial (RAM-patched) visit; observed execution counts as artificial-scenario evidence, not natural reachability",
+   "status": "visited",
+   "evidence": [
+    "scratch shots S04a/b (contact sheets in analysis/captures/)",
+    "analysis/observed-reads.json key stage04"
+   ]
+  },
+  {
+   "id": "S-stage05",
+   "milestone": "park platform (type0 p4)",
+   "route": "load 'story'; write $0499=0x05; tap a 4; f 150; reads.py 3 frames; macro play ~250-300 frames (tools/stages.py)",
+   "patch": {
+    "address": "$0499",
+    "value": 5,
+    "meaning": "stage index into $F4C4 3-byte table"
+   },
+   "result": "artificial (RAM-patched) visit; observed execution counts as artificial-scenario evidence, not natural reachability",
+   "status": "visited",
+   "evidence": [
+    "scratch shots S05a/b (contact sheets in analysis/captures/)",
+    "analysis/observed-reads.json key stage05"
+   ]
+  },
+  {
+   "id": "S-stage06",
+   "milestone": "park platform (type0 p5)",
+   "route": "load 'story'; write $0499=0x06; tap a 4; f 150; reads.py 3 frames; macro play ~250-300 frames (tools/stages.py)",
+   "patch": {
+    "address": "$0499",
+    "value": 6,
+    "meaning": "stage index into $F4C4 3-byte table"
+   },
+   "result": "artificial (RAM-patched) visit; observed execution counts as artificial-scenario evidence, not natural reachability",
+   "status": "visited",
+   "evidence": [
+    "scratch shots S06a/b (contact sheets in analysis/captures/)",
+    "analysis/observed-reads.json key stage06"
+   ]
+  },
+  {
+   "id": "S-stage07",
+   "milestone": "rope-swing helicopter over street with motorcycle enemy (type2 p0, bank3 $8060)",
+   "route": "load 'story'; write $0499=0x07; tap a 4; f 150; reads.py 3 frames; macro play ~250-300 frames (tools/stages.py)",
+   "patch": {
+    "address": "$0499",
+    "value": 7,
+    "meaning": "stage index into $F4C4 3-byte table"
+   },
+   "result": "artificial (RAM-patched) visit; observed execution counts as artificial-scenario evidence, not natural reachability",
+   "status": "visited",
+   "evidence": [
+    "scratch shots S07a/b (contact sheets in analysis/captures/)",
+    "analysis/observed-reads.json key stage07"
+   ]
+  },
+  {
+   "id": "S-stage08",
+   "milestone": "photo minigame TARGET SKIP (type1 p2)",
+   "route": "load 'story'; write $0499=0x08; tap a 4; f 150; reads.py 3 frames; macro play ~250-300 frames (tools/stages.py)",
+   "patch": {
+    "address": "$0499",
+    "value": 8,
+    "meaning": "stage index into $F4C4 3-byte table"
+   },
+   "result": "artificial (RAM-patched) visit; observed execution counts as artificial-scenario evidence, not natural reachability",
+   "status": "visited",
+   "evidence": [
+    "scratch shots S08a/b (contact sheets in analysis/captures/)",
+    "analysis/observed-reads.json key stage08"
+   ]
+  },
+  {
+   "id": "S-stage09",
+   "milestone": "carnival/funhouse platform (type0 p6)",
+   "route": "load 'story'; write $0499=0x09; tap a 4; f 150; reads.py 3 frames; macro play ~250-300 frames (tools/stages.py)",
+   "patch": {
+    "address": "$0499",
+    "value": 9,
+    "meaning": "stage index into $F4C4 3-byte table"
+   },
+   "result": "artificial (RAM-patched) visit; observed execution counts as artificial-scenario evidence, not natural reachability",
+   "status": "visited",
+   "evidence": [
+    "scratch shots S09a/b (contact sheets in analysis/captures/)",
+    "analysis/observed-reads.json key stage09"
+   ]
+  },
+  {
+   "id": "S-stage10",
+   "milestone": "carnival platform (type0 p7)",
+   "route": "load 'story'; write $0499=0x0a; tap a 4; f 150; reads.py 3 frames; macro play ~250-300 frames (tools/stages.py)",
+   "patch": {
+    "address": "$0499",
+    "value": 10,
+    "meaning": "stage index into $F4C4 3-byte table"
+   },
+   "result": "artificial (RAM-patched) visit; observed execution counts as artificial-scenario evidence, not natural reachability",
+   "status": "visited",
+   "evidence": [
+    "scratch shots S10a/b (contact sheets in analysis/captures/)",
+    "analysis/observed-reads.json key stage10"
+   ]
+  },
+  {
+   "id": "S-stage11",
+   "milestone": "vertical pipe section, purple (type0 p8)",
+   "route": "load 'story'; write $0499=0x0b; tap a 4; f 150; reads.py 3 frames; macro play ~250-300 frames (tools/stages.py)",
+   "patch": {
+    "address": "$0499",
+    "value": 11,
+    "meaning": "stage index into $F4C4 3-byte table"
+   },
+   "result": "artificial (RAM-patched) visit; observed execution counts as artificial-scenario evidence, not natural reachability",
+   "status": "visited",
+   "evidence": [
+    "scratch shots S11a/b (contact sheets in analysis/captures/)",
+    "analysis/observed-reads.json key stage11"
+   ]
+  },
+  {
+   "id": "S-stage12",
+   "milestone": "photo minigame TARGET SMILEY (type1 p3)",
+   "route": "load 'story'; write $0499=0x0c; tap a 4; f 150; reads.py 3 frames; macro play ~250-300 frames (tools/stages.py)",
+   "patch": {
+    "address": "$0499",
+    "value": 12,
+    "meaning": "stage index into $F4C4 3-byte table"
+   },
+   "result": "artificial (RAM-patched) visit; observed execution counts as artificial-scenario evidence, not natural reachability",
+   "status": "visited",
+   "evidence": [
+    "scratch shots S12a/b (contact sheets in analysis/captures/)",
+    "analysis/observed-reads.json key stage12"
+   ]
+  },
+  {
+   "id": "S-stage13",
+   "milestone": "Chinatown platform (type0 p9)",
+   "route": "load 'story'; write $0499=0x0d; tap a 4; f 150; reads.py 3 frames; macro play ~250-300 frames (tools/stages.py)",
+   "patch": {
+    "address": "$0499",
+    "value": 13,
+    "meaning": "stage index into $F4C4 3-byte table"
+   },
+   "result": "artificial (RAM-patched) visit; observed execution counts as artificial-scenario evidence, not natural reachability",
+   "status": "visited",
+   "evidence": [
+    "scratch shots S13a/b (contact sheets in analysis/captures/)",
+    "analysis/observed-reads.json key stage13"
+   ]
+  },
+  {
+   "id": "S-stage14",
+   "milestone": "Chinatown platform (type0 p10)",
+   "route": "load 'story'; write $0499=0x0e; tap a 4; f 150; reads.py 3 frames; macro play ~250-300 frames (tools/stages.py)",
+   "patch": {
+    "address": "$0499",
+    "value": 14,
+    "meaning": "stage index into $F4C4 3-byte table"
+   },
+   "result": "artificial (RAM-patched) visit; observed execution counts as artificial-scenario evidence, not natural reachability",
+   "status": "visited",
+   "evidence": [
+    "scratch shots S14a/b (contact sheets in analysis/captures/)",
+    "analysis/observed-reads.json key stage14"
+   ]
+  },
+  {
+   "id": "S-stage15",
+   "milestone": "Chinatown platform (type0 p11)",
+   "route": "load 'story'; write $0499=0x0f; tap a 4; f 150; reads.py 3 frames; macro play ~250-300 frames (tools/stages.py)",
+   "patch": {
+    "address": "$0499",
+    "value": 15,
+    "meaning": "stage index into $F4C4 3-byte table"
+   },
+   "result": "artificial (RAM-patched) visit; observed execution counts as artificial-scenario evidence, not natural reachability",
+   "status": "visited",
+   "evidence": [
+    "scratch shots S15a/b (contact sheets in analysis/captures/)",
+    "analysis/observed-reads.json key stage15"
+   ]
+  },
+  {
+   "id": "S-stage16",
+   "milestone": "rope-swing helicopter over truck (type2 p1)",
+   "route": "load 'story'; write $0499=0x10; tap a 4; f 150; reads.py 3 frames; macro play ~250-300 frames (tools/stages.py)",
+   "patch": {
+    "address": "$0499",
+    "value": 16,
+    "meaning": "stage index into $F4C4 3-byte table"
+   },
+   "result": "artificial (RAM-patched) visit; observed execution counts as artificial-scenario evidence, not natural reachability",
+   "status": "visited",
+   "evidence": [
+    "scratch shots S16a/b (contact sheets in analysis/captures/)",
+    "analysis/observed-reads.json key stage16"
+   ]
+  },
+  {
+   "id": "S-stage17",
+   "milestone": "photo minigame TARGET DURRANT (type1 p4)",
+   "route": "load 'story'; write $0499=0x11; tap a 4; f 150; reads.py 3 frames; macro play ~250-300 frames (tools/stages.py)",
+   "patch": {
+    "address": "$0499",
+    "value": 17,
+    "meaning": "stage index into $F4C4 3-byte table"
+   },
+   "result": "artificial (RAM-patched) visit; observed execution counts as artificial-scenario evidence, not natural reachability",
+   "status": "visited",
+   "evidence": [
+    "scratch shots S17a/b (contact sheets in analysis/captures/)",
+    "analysis/observed-reads.json key stage17"
+   ]
+  },
+  {
+   "id": "S-stage18",
+   "milestone": "shows 'THE STORY SO FAR' text screen (type0 p12?; display differed - needs check)",
+   "route": "load 'story'; write $0499=0x12; tap a 4; f 150; reads.py 3 frames; macro play ~250-300 frames (tools/stages.py)",
+   "patch": {
+    "address": "$0499",
+    "value": 18,
+    "meaning": "stage index into $F4C4 3-byte table"
+   },
+   "result": "artificial (RAM-patched) visit; observed execution counts as artificial-scenario evidence, not natural reachability",
+   "status": "visited",
+   "evidence": [
+    "scratch shots S18a/b (contact sheets in analysis/captures/)",
+    "analysis/observed-reads.json key stage18"
+   ]
+  },
+  {
+   "id": "S-stage19",
+   "milestone": "construction site platform (type0 p13)",
+   "route": "load 'story'; write $0499=0x13; tap a 4; f 150; reads.py 3 frames; macro play ~250-300 frames (tools/stages.py)",
+   "patch": {
+    "address": "$0499",
+    "value": 19,
+    "meaning": "stage index into $F4C4 3-byte table"
+   },
+   "result": "artificial (RAM-patched) visit; observed execution counts as artificial-scenario evidence, not natural reachability",
+   "status": "visited",
+   "evidence": [
+    "scratch shots S19a/b (contact sheets in analysis/captures/)",
+    "analysis/observed-reads.json key stage19"
+   ]
+  },
+  {
+   "id": "S-stage20",
+   "milestone": "construction site vertical/girders (type0 p14)",
+   "route": "load 'story'; write $0499=0x14; tap a 4; f 150; reads.py 3 frames; macro play ~250-300 frames (tools/stages.py)",
+   "patch": {
+    "address": "$0499",
+    "value": 20,
+    "meaning": "stage index into $F4C4 3-byte table"
+   },
+   "result": "artificial (RAM-patched) visit; observed execution counts as artificial-scenario evidence, not natural reachability",
+   "status": "visited",
+   "evidence": [
+    "scratch shots S20a/b (contact sheets in analysis/captures/)",
+    "analysis/observed-reads.json key stage20"
+   ]
+  },
+  {
+   "id": "S-stage21",
+   "milestone": "construction site platform (type0 p15)",
+   "route": "load 'story'; write $0499=0x15; tap a 4; f 150; reads.py 3 frames; macro play ~250-300 frames (tools/stages.py)",
+   "patch": {
+    "address": "$0499",
+    "value": 21,
+    "meaning": "stage index into $F4C4 3-byte table"
+   },
+   "result": "artificial (RAM-patched) visit; observed execution counts as artificial-scenario evidence, not natural reachability",
+   "status": "visited",
+   "evidence": [
+    "scratch shots S21a/b (contact sheets in analysis/captures/)",
+    "analysis/observed-reads.json key stage21"
+   ]
+  },
+  {
+   "id": "S-stage22",
+   "milestone": "ENDING text 'WELL PLAYED ... shadow of the Darkman' on computer screen (table terminator $FF)",
+   "route": "load 'story'; write $0499=0x16; tap a 4; f 150; reads.py 3 frames; macro play ~250-300 frames (tools/stages.py)",
+   "patch": {
+    "address": "$0499",
+    "value": 22,
+    "meaning": "stage index into $F4C4 3-byte table"
+   },
+   "result": "artificial (RAM-patched) visit; observed execution counts as artificial-scenario evidence, not natural reachability",
+   "status": "visited",
+   "evidence": [
+    "scratch shots S22a/b (contact sheets in analysis/captures/)",
+    "analysis/observed-reads.json key stage22"
+   ]
+  },
+  {
+   "id": "S-r01-song9-loop",
+   "milestone": "Chinatown music (song 9) reaches its order-list loop (cmd F5) and DMC loop (cmd F3)",
+   "route": "load story; w 499 0d; t a 4; f 200; then 30/10-frame steps writing $0496=$37 (PlayerHealth) and $0498=$30 (StageTimer) until $06CF=28 (~frame 5317); run_until pc==$8430 && prg_banks[0]==12; continue until DMC pos $06FB 12->1 (~frame 8662); run_until pc==$88EA",
+   "patch": {
+    "$0499": "0x0D",
+    "$0496": "0x37 repeatedly",
+    "$0498": "0x30 repeatedly"
+   },
+   "result": "matched at frames 5395 ($8430, all 14 instr starts traced x3 channels) and 8661 ($88EA, all 10 instr starts); artificial (RAM-patched); observed execution is artificial-scenario evidence, not natural reachability",
+   "status": "visited",
+   "evidence": [
+    "analysis/redirect/r01/notes-bank6.md",
+    "analysis/redirect/r01/until.py",
+    "analysis/redirect/r01/keepalive.py"
+   ]
+  },
+  {
+   "id": "S-r01-stage18",
+   "milestone": "stage 18 (L006): briefing then construction-site vertical section",
+   "route": "load story; w 499 12; t a 4; f 150; t a 4; f 250",
+   "result": "briefing screen, then vertical girder section with timer HUD; artificial (RAM-patched); observed execution is artificial-scenario evidence, not natural reachability",
+   "status": "visited",
+   "evidence": [
+    "analysis/redirect/r01/captures/r01_s18b.png"
+   ]
+  },
+  {
+   "id": "S-r01-bosses",
+   "milestone": "boss-class enemies types 49/50/51/52 (section-end spawn records in sections 5/7/11/15)",
+   "route": "python3 analysis/redirect/r01/spawn.py STAGE TYPE Y [left]: 6 49 176 | 10 50 88 | 15 51 120 | 21 52 88 left. Writes fake spawn record [cam+-2,Y,TYPE,0,$FF..] at $0100 and SpawnListPtr $2E/$2F=$0100, clears other enemy slots, holds right/left; then newcov.py 10010 14010 120 with button cycle",
+   "patch": {
+    "$0100-$0107": "spawn record",
+    "$002E/$002F": "00 01",
+    "$034B-$0353": "cleared",
+    "$0496/$0498": "keep-alive"
+   },
+   "result": "all four types spawned; HUD portrait switches to the boss face; 76/103/77/77 new bank-4 instruction starts (newcov-boss49..52.json). Natural boss arena (section-end column) NOT reached: walk-right macro dies in pits (camera resets to column 8). artificial (RAM-patched); observed execution is artificial-scenario evidence, not natural reachability",
+   "status": "visited-artificial",
+   "evidence": [
+    "analysis/redirect/r01/captures/r01_boss49.png",
+    "analysis/redirect/r01/captures/r01_boss52.png",
+    "analysis/redirect/r01/newcov-boss49.json",
+    "analysis/redirect/r01/newcov-boss50.json",
+    "analysis/redirect/r01/newcov-boss51.json",
+    "analysis/redirect/r01/newcov-boss52.json"
+   ]
+  },
+  {
+   "id": "S-r01-credits",
+   "milestone": "ending text -> credits -> restart",
+   "route": "load story; w 499 16; t a 4; f 1800; t a 4; f 300; t start 4; f 300; t a 4; f 600 (credits); t a 4; f 400; t a 4; f 400 (first briefing again)",
+   "result": "WELL PLAYED text waits for input; A advances to credits (Ocean / Painting by Numbers; code Mark Rogers, Chris Kerry; graphics Steven Kerry, Jon Beard; sound Jon Dunn); further A returns to the first 'story so far' briefing. artificial (RAM-patched); observed execution is artificial-scenario evidence, not natural reachability",
+   "status": "visited",
+   "evidence": [
+    "analysis/redirect/r01/captures/r01_end3.png",
+    "analysis/redirect/r01/captures/r01_end6.png"
+   ]
+  },
+  {
+   "id": "S-r01-2player",
+   "milestone": "2-player game",
+   "route": "emulator.reset; f 660; t start 5; f 130 (menu); 3x (t down 4; f 25); t a 4 (1 PLAYER -> 2 PLAYER); 2x (t up 4; f 25); t a 4; f 350; t a 4; f 200; w 498 01 (timer kill); f 450",
+   "result": "menu toggles to '2 PLAYER'; game starts with TwoPlayerGame $04E2=1; after the timer death the section restarts with different HUD score colour (player switch plausible, active-player variable not identified)",
+   "status": "visited-partial",
+   "evidence": []
+  },
+  {
+   "id": "S-r01-continue",
+   "milestone": "CONTINUE menu option",
+   "route": "menu; 2x (t down 4; f 25); t a 4 -> ignored with ContinuesLeft $0301=0 (power-on); then w 301 03; w 4a6 0d; t a 4; f 300",
+   "result": "with continues available CONTINUE resumes saved stage ($04A6 -> $0499=$0D, Chinatown briefing) and decrements $0301 (3->2). Natural continues after game over not exercised. Partly artificial (RAM-patched); observed execution is artificial-scenario evidence, not natural reachability",
+   "status": "visited",
+   "evidence": []
+  },
+  {
+   "id": "S-r02-derm-stage-select",
+   "milestone": "built-in stage-select cheat (password 'derm') -> natural CONTINUE start at a chosen stage",
+   "route": "emulator.start; rall; f 660; t start 5; f 130 (menu, cursor STORY); 4x (t down 4; f 25) -> HI SCORE; p right; t a 4 (HiScoreScreen mode 7: Joy1/2 Right held selects $07); f 460; rall; python3 analysis/redirect/r02/derm.py 'd e r m RET' (grid D-pad taps verified via $0531/$0532, A to enter; RET = cell (7,3)); f 200 (stage menu shown); derm.py 'd' (letter -> P1/P2SavedStage = letter-'a'); f 300 (title, cursor on CONTINUE); t a 4; f 300 (briefing); t a 4; f 300",
+   "result": "Password screen 'DARKMAN CONTROL SCREEN / ENTER PASSWORD'; after 'derm' a menu lists ARCADE stages (ABC Warehouse, EFG Central Park, JKL Funhouse, NOP Chinatown, STUV Girders, HQ Helicopter games, W The end messages) and PHOTO stages (D Pauly, I Skip, M Smiley, R Durant), 'ENTER CHOICE A TO V'. Choice 'd' set $04A6=3, $0301=3, $04ED=2; CONTINUE started stage 3 ('THE STORY SO FAR... Pauly' briefing, then TARGET PAULEY photo stage, $0499=3). No RAM patches: natural input route (cheat).",
+   "status": "visited",
+   "evidence": [
+    "analysis/redirect/r02/captures/r02_h1.png",
+    "analysis/redirect/r02/captures/r02_h2.png",
+    "analysis/redirect/r02/captures/r02_h5.png",
+    "scratch/inputs.log (# r02 derm cheat)"
+   ]
+  },
+  {
+   "id": "S-r03-boss49-pitbridge",
+   "milestone": "natural section-end boss record (type 49, section 5 / stage 6 park) reached by walking with an artificial pit bridge",
+   "route": "snapshot.import analysis/snapshots/story.json as 'story'; play.py 'load story; w 499 06; t a 4; f 150; t a 4; f 30' (save s6start, frame 2281); python3 analysis/redirect/r03/float_walk.py s6start 54 49 1500 b0 (hold Right; A 12 frames after 40-frame stall)",
+   "patch": {
+    "$0496": "37 every frame (health keep-alive)",
+    "$0498": "30 every frame (timer keep-alive)",
+    "$00C0/$00CA + $0088/$0089": "while PlayerOnGround $0471=0 and player Y > $B0: Y=$00B0, PlayerSpeedY=0 (pit bridge at the park floor level)"
+   },
+   "result": "Boss type 49 spawned from the section's own spawn record (bank 4 list $8241, record 36 B0 31 00 = column 54) at frame 587 of the walk (emulator frame 2869), CameraColumn 54, 120 Y clamps; arena (tall trees) displayed. Fight NOT completed: in the patched state the player has no floor collision anywhere in the arena (Y written $A0 at X $610-$6A0 falls through to $101 and the life is lost); with the clamp active the player only hovers. Boss HP stayed 10. v3 (also zeroing PlayerSpeedX) is too slow airborne (cam 14 after 1400 frames). Side finding: PlayerState $033F=1 is the ordinary airborne/falling state (entered when walking off the first log at X $73, landing on the floor at Y $B0 returns to 0); death is falling below the screen (Y>$100, lives decremented, section restarts at column 8), so the commentary note '1 = killed/death hop' is too narrow.",
+   "status": "visited-artificial",
+   "evidence": [
+    "analysis/redirect/r03/captures/r03_boss49nat.png",
+    "analysis/redirect/r03/captures/r03_fight49a.png",
+    "analysis/redirect/r03/fight49.txt",
+    "analysis/redirect/r03/fight49b.txt"
+   ]
+  }
+ ],
+ "checklist_unvisited": [
+  "natural (unpatched) progression beyond level 1 - PARTLY RESOLVED r02: derm cheat (S-r02-derm-stage-select) starts any stage a..v by normal input; walking a section to its end is still not exercised",
+  "natural boss arenas at section ends - r03: section-5 boss (type 49) spawned from its natural section-end record by walking with an artificial pit bridge (S-r03-boss49-pitbridge); fight/section-clear not completed (no floor collision in the arena in the patched state; missing fact: column collision buffer contract). Sections 7/11/15 not retried (same obstacle expected). Boss code already classified; coverage only.",
+  "mask/disguise mechanic use (trigger unknown; commentary uncertainty TimerSet vs mask time) - photo stages (briefing: 'the more photos of Pauly taken the more time') feed mask time; trigger still unidentified",
+  "2-player alternation confirmed by RAM (active-player variable unidentified; ActivePlayer label exists in commentary but runtime alternation not exercised)"
+ ]
+}

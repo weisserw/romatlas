@@ -1,0 +1,57 @@
+# Commentary uncertainties
+
+Carry forward relevant phase-1 ambiguities as their regions are reviewed.
+
+## Round 1 commentary (checkpoint pass-001)
+
+Unclassified bytes (phase-1 unknown, explained in source, not reclassified here):
+- $93d7 (1): almost certainly the final button byte of DemoInputScript. ReadJoypad reads the
+  script as (frames, buttons) pairs starting at index 2; the 61-byte table ends on a frames
+  byte ($ff), so the pair needs this byte ($20 = Select). Redirect can reclassify (L-002).
+- $964f, $9bf3-$9bf4 (RTS values), $e7c0 (INY value): unreachable bytes after jmp/rts; probably
+  dead padding/code. $b345-$b347 and $b495-$b497: duplicate `jmp RoomFrameTail` not targeted by
+  PlayerStateTable (L-003).
+
+Tentative names (mechanics are established, game meaning is not):
+- KeyCount ($0565, pickup $48): consumed when walking into type-$0c floor tiles (chain blast);
+  without one the player is hurt (OxygenFastDrain). "Key" is a guess.
+- PowerPieceCount ($0568) / InvincibleTimer ($0569): every 10th pickup $4e starts a timer that
+  suppresses enemy contact; the item's in-game name is unknown.
+- SpecialMode0584 / RoomTimer0585: set by activating a type-$0e room tile; changes controls and
+  animations $13-$16 until the timer expires (maybe a lift/teleport/jetpack).
+- CheckRoomExit branch sense: door (type 7) returns to the floor only once RoomPickupsLeft is 0;
+  while pickups remain a type-$10 tile completes the floor. Coded behaviour; not verified in play.
+- JumpHeight0581, JumpFlag0582/0583, Flag055A, BombAux0579/057A, FloorCounters ($05ec),
+  ObjF_0664, ProbeBase05A4 (no writer found): roles only partly or not identified.
+- Screen descriptor 3: no LoadScreenDescriptor caller with A=3 was found.
+- Sound request values are listed by context only; sounds were not auditioned.
+
+Generic data left unsplit (format partly known, documented at the block head):
+- $83d2-$84ad and the stream data after SoundInstruments ($851e-$90ab).
+- $baed block (palette pointers/palettes, room palettes $bba1, room metatile tables $be84/$bf0b).
+- $c5ac-$c6c8 (before FloorMetatilePtrLo; consumer not identified).
+- $cec4 MetatileTypeIndex / $cf93 TileTypeTable extents.
+- $df9f-$e560 animation pointer tables and 5-byte animation steps.
+- $ed18-$fff9 spawn templates, frame geometry tables, graphics-set metasprites and RLE nametables.
+
+## Round 2 commentary (checkpoint pass-002) - supersedes items above where noted
+
+Resolved by pass-002 (round-1 notes above are historical):
+- $93d7 is now part of DemoInputScript (62 bytes, 31 pairs); last pair ($ff, Select) is a
+  probable fail-safe, not observed in the natural demo probe.
+- $b345/$b495 are Code/Static (UnreachedFrameTail_B345/_B495); reachability still unresolved.
+- Former generic blocks are now labelled sub-regions: palettes/room metatiles ($baed-$bf91),
+  FloorMetatiles ($c5ac), MetatileTypeIndex/TileTypeTable, AnimScripts ($e027), graphics-set
+  tables Set0..Set4, FloorScripts ($f2aa), three RLE nametables.
+
+Still open:
+- $964f, $9bf3-$9bf4, $e7c0 remain unknown (single unreferenced opcode-valued bytes).
+- DataTail_FFB5 ($ffb5-$fff9, 69 bytes, mostly zero): no reader; probably padding.
+- BarTiles $d7ab-$d7b7 (13 bytes after the 6 used entries): no reader found; role unknown.
+- SoundPeriodTable is 14 words ($83b2-$83cd, word 0 unused for rests); SoundTrackTable0-3
+  ($83ce-$84ad) now labelled from SoundTrackTablePtrs.  Note values 14/15 would index into
+  SoundTrackTable0; no bound check exists, presumably unused (L-014; stream grammar still partial).
+- Screen descriptor 3 points at the same 8 bytes as descriptor 2 (L-009); still no A=3 caller.
+- EnemyAI_20 calls ObjectTileProbe with A left over from the ObjAnim compare; only TileDown is
+  used, so the stray second offset appears harmless.
+- Tentative names listed above (KeyCount, PowerPiece, SpecialMode0584, JumpHeight0581, ...) unchanged.

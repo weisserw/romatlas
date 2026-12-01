@@ -1,0 +1,5443 @@
+{
+  "format": "romatlas-nes-map",
+  "version": 1,
+  "image_sha256": "76d5d11fe59da6c4d2096cf498862103122971f4a752ba2177c4ecd758f0adb5",
+  "image_size": 98320,
+  "regions": [
+    {
+      "id": 1,
+      "offset": 0,
+      "length": 16,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "INES_Header",
+      "comment": "",
+      "evidence": "iNES header: 'NES\\x1a', 4x16 KiB PRG, 4x8 KiB CHR, flags6=$10 (mapper 1, horizontal), validated by romatlas inspect.",
+      "views": []
+    },
+    {
+      "id": 2,
+      "offset": 16,
+      "length": 8192,
+      "kind": "Padding",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "PRG_Bank0_Fill",
+      "comment": "",
+      "evidence": "Uniform $FF run (unprogrammed EPROM fill); boundaries checked against adjacent code/vectors; no code or data reference into the run. Entire 8 KiB bank 0 is $FF; continues into bank 1.",
+      "views": []
+    },
+    {
+      "id": 3,
+      "offset": 8208,
+      "length": 8152,
+      "kind": "Padding",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Uniform $FF run (unprogrammed EPROM fill); boundaries checked against adjacent code/vectors; no code or data reference into the run.",
+      "views": []
+    },
+    {
+      "id": 4,
+      "offset": 16360,
+      "length": 7,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Static bank-aware traversal from reset/NMI vectors, task table $FBCC and RTS-dispatch tables (analysis/tools/static_run.py); instruction boundaries contiguous with traced flow; not observed executed in round-1 scenarios. Effective PRG banks [None, None, None, 1].",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 65496,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              null,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "offset": 16367,
+      "length": 27,
+      "kind": "Padding",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Uniform $FF run (unprogrammed EPROM fill); boundaries checked against adjacent code/vectors; no code or data reference into the run.",
+      "views": []
+    },
+    {
+      "id": 6,
+      "offset": 16394,
+      "length": 6,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "Vectors_Bank1",
+      "comment": "",
+      "evidence": "6502 NMI/RESET/IRQ vector words ($FC76, $FFD8, $C0C0) at the end of a 16 KiB PRG bank; identical in all four 16 KiB banks so power-on MMC1 state always reaches the reset stub.",
+      "views": []
+    },
+    {
+      "id": 7,
+      "offset": 16400,
+      "length": 226,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Observed instruction fetches in the recorded scenarios (analysis/scenarios.json) for every instruction; Effective PRG banks [2, 3, 6, 7].",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 32768,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              6,
+              7
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "offset": 16626,
+      "length": 27,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Static bank-aware traversal from reset/NMI vectors, task table $FBCC and RTS-dispatch tables (analysis/tools/static_run.py); instruction boundaries contiguous with traced flow; not observed executed in round-1 scenarios. Effective PRG banks [2, 3, 6, 7].",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 32994,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              6,
+              7
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "offset": 16653,
+      "length": 25,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Observed instruction fetches in the recorded scenarios (analysis/scenarios.json) for every instruction; Effective PRG banks [2, 3, 6, 7].",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 33021,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              6,
+              7
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "offset": 16678,
+      "length": 3,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Static bank-aware traversal from reset/NMI vectors, task table $FBCC and RTS-dispatch tables (analysis/tools/static_run.py); instruction boundaries contiguous with traced flow; not observed executed in round-1 scenarios. Effective PRG banks [2, 3, 6, 7].",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 33046,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              6,
+              7
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "offset": 16681,
+      "length": 64,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Observed instruction fetches in the recorded scenarios (analysis/scenarios.json) for every instruction; Effective PRG banks [2, 3, 6, 7].",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 33049,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              6,
+              7
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "offset": 16745,
+      "length": 3,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Static bank-aware traversal from reset/NMI vectors, task table $FBCC and RTS-dispatch tables (analysis/tools/static_run.py); instruction boundaries contiguous with traced flow; not observed executed in round-1 scenarios. Effective PRG banks [2, 3, 6, 7].",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 33113,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              6,
+              7
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "offset": 16748,
+      "length": 13,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Observed instruction fetches in the recorded scenarios (analysis/scenarios.json) for every instruction; Effective PRG banks [2, 3, 6, 7].",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 33116,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              6,
+              7
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "offset": 16761,
+      "length": 5,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Static bank-aware traversal from reset/NMI vectors, task table $FBCC and RTS-dispatch tables (analysis/tools/static_run.py); instruction boundaries contiguous with traced flow; not observed executed in round-1 scenarios. Effective PRG banks [2, 3, 6, 7].",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 33129,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              6,
+              7
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "offset": 16766,
+      "length": 56,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Observed instruction fetches in the recorded scenarios (analysis/scenarios.json) for every instruction; Effective PRG banks [2, 3, 6, 7].",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 33134,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              6,
+              7
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "offset": 16822,
+      "length": 64,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "SoundCmd_DispatchTable",
+      "comment": "",
+      "evidence": "RTS-dispatch word table (entries = handler-1, pushed hi/lo then RTS); entry count bounded by plausibility of every entry (same 16 KiB bank code targets that decode and are traced) and by the adjacent following code/table; consumer at $819B/$819F; index masked with #$1F => exactly 32 entries ending where handler $81E6 starts.",
+      "views": []
+    },
+    {
+      "id": 17,
+      "offset": 16886,
+      "length": 9,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Observed instruction fetches in the recorded scenarios (analysis/scenarios.json) for every instruction; Effective PRG banks [2, 3, 6, 7].",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 33254,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              6,
+              7
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "offset": 16895,
+      "length": 9,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Static bank-aware traversal from reset/NMI vectors, task table $FBCC and RTS-dispatch tables (analysis/tools/static_run.py); instruction boundaries contiguous with traced flow; not observed executed in round-1 scenarios. Effective PRG banks [2, 3, 6, 7].",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 33263,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              6,
+              7
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "offset": 16904,
+      "length": 85,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Observed instruction fetches in the recorded scenarios (analysis/scenarios.json) for every instruction; Effective PRG banks [2, 3, 6, 7].",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 33272,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              6,
+              7
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "offset": 16989,
+      "length": 20,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Static bank-aware traversal from reset/NMI vectors, task table $FBCC and RTS-dispatch tables (analysis/tools/static_run.py); instruction boundaries contiguous with traced flow; not observed executed in round-1 scenarios. Effective PRG banks [2, 3, 6, 7].",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 33357,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              6,
+              7
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "offset": 17009,
+      "length": 8,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Observed instruction fetches in the recorded scenarios (analysis/scenarios.json) for every instruction; Effective PRG banks [2, 3, 6, 7].",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 33377,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              6,
+              7
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "offset": 17017,
+      "length": 9,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Static bank-aware traversal from reset/NMI vectors, task table $FBCC and RTS-dispatch tables (analysis/tools/static_run.py); instruction boundaries contiguous with traced flow; not observed executed in round-1 scenarios. Effective PRG banks [2, 3, 6, 7].",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 33385,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              6,
+              7
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "offset": 17026,
+      "length": 34,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Observed instruction fetches in the recorded scenarios (analysis/scenarios.json) for every instruction; Effective PRG banks [2, 3, 6, 7].",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 33394,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              6,
+              7
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "offset": 17060,
+      "length": 10,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Static bank-aware traversal from reset/NMI vectors, task table $FBCC and RTS-dispatch tables (analysis/tools/static_run.py); instruction boundaries contiguous with traced flow; not observed executed in round-1 scenarios. Effective PRG banks [2, 3, 6, 7].",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 33428,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              6,
+              7
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 25,
+      "offset": 17070,
+      "length": 19,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Observed instruction fetches in the recorded scenarios (analysis/scenarios.json) for every instruction; Effective PRG banks [2, 3, 6, 7].",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 33438,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              6,
+              7
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 26,
+      "offset": 17089,
+      "length": 6,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Static bank-aware traversal from reset/NMI vectors, task table $FBCC and RTS-dispatch tables (analysis/tools/static_run.py); instruction boundaries contiguous with traced flow; not observed executed in round-1 scenarios. Effective PRG banks [2, 3, 6, 7].",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 33457,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              6,
+              7
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 27,
+      "offset": 17095,
+      "length": 41,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Observed instruction fetches in the recorded scenarios (analysis/scenarios.json) for every instruction; Effective PRG banks [2, 3, 6, 7].",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 33463,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              6,
+              7
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 28,
+      "offset": 17136,
+      "length": 44,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Static bank-aware traversal from reset/NMI vectors, task table $FBCC and RTS-dispatch tables (analysis/tools/static_run.py); instruction boundaries contiguous with traced flow; not observed executed in round-1 scenarios. Effective PRG banks [2, 3, 6, 7].",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 33504,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              6,
+              7
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 29,
+      "offset": 17180,
+      "length": 13,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Observed instruction fetches in the recorded scenarios (analysis/scenarios.json) for every instruction; Effective PRG banks [2, 3, 6, 7].",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 33548,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              6,
+              7
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 30,
+      "offset": 17193,
+      "length": 5,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Static bank-aware traversal from reset/NMI vectors, task table $FBCC and RTS-dispatch tables (analysis/tools/static_run.py); instruction boundaries contiguous with traced flow; not observed executed in round-1 scenarios. Effective PRG banks [2, 3, 6, 7].",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 33561,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              6,
+              7
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 31,
+      "offset": 17198,
+      "length": 132,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Observed instruction fetches in the recorded scenarios (analysis/scenarios.json) for every instruction; Effective PRG banks [2, 3, 6, 7].",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 33566,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              6,
+              7
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 32,
+      "offset": 17330,
+      "length": 3,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Static bank-aware traversal from reset/NMI vectors, task table $FBCC and RTS-dispatch tables (analysis/tools/static_run.py); instruction boundaries contiguous with traced flow; not observed executed in round-1 scenarios. Effective PRG banks [2, 3, 6, 7].",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 33698,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              6,
+              7
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 33,
+      "offset": 17333,
+      "length": 142,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Observed instruction fetches in the recorded scenarios (analysis/scenarios.json) for every instruction; Effective PRG banks [2, 3, 6, 7].",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 33701,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              6,
+              7
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 34,
+      "offset": 17475,
+      "length": 8,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Static bank-aware traversal from reset/NMI vectors, task table $FBCC and RTS-dispatch tables (analysis/tools/static_run.py); instruction boundaries contiguous with traced flow; not observed executed in round-1 scenarios. Effective PRG banks [2, 3, 6, 7].",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 33843,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              6,
+              7
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 35,
+      "offset": 17483,
+      "length": 31,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Observed instruction fetches in the recorded scenarios (analysis/scenarios.json) for every instruction; Effective PRG banks [2, 3, 6, 7].",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 33851,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              6,
+              7
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 36,
+      "offset": 17514,
+      "length": 26,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Static bank-aware traversal from reset/NMI vectors, task table $FBCC and RTS-dispatch tables (analysis/tools/static_run.py); instruction boundaries contiguous with traced flow; not observed executed in round-1 scenarios. Effective PRG banks [2, 3, 6, 7].",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 33882,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              6,
+              7
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 37,
+      "offset": 17540,
+      "length": 372,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Observed instruction fetches in the recorded scenarios (analysis/scenarios.json) for every instruction; Effective PRG banks [2, 3, 6, 7].",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 33908,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              6,
+              7
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 38,
+      "offset": 17912,
+      "length": 11,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Static bank-aware traversal from reset/NMI vectors, task table $FBCC and RTS-dispatch tables (analysis/tools/static_run.py); instruction boundaries contiguous with traced flow; not observed executed in round-1 scenarios. Effective PRG banks [2, 3, 6, 7].",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 34280,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              6,
+              7
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 39,
+      "offset": 17923,
+      "length": 117,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Observed instruction fetches in the recorded scenarios (analysis/scenarios.json) for every instruction; Effective PRG banks [2, 3, 6, 7].",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 34291,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              6,
+              7
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 40,
+      "offset": 18040,
+      "length": 144,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Static bank-aware traversal from reset/NMI vectors, task table $FBCC and RTS-dispatch tables (analysis/tools/static_run.py); instruction boundaries contiguous with traced flow; not observed executed in round-1 scenarios. Effective PRG banks [2, 3, 6, 7].",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 34408,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              6,
+              7
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 41,
+      "offset": 18184,
+      "length": 100,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Observed instruction fetches in the recorded scenarios (analysis/scenarios.json) for every instruction; Effective PRG banks [2, 3, 6, 7].",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 34552,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              6,
+              7
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 42,
+      "offset": 18284,
+      "length": 5158,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "Sound_Data",
+      "comment": "",
+      "evidence": "Sound-driver data for the bank-2 driver ($8006 from NMI, $8009 command entry): pointer/parameter tables read by $801D ($88F4,y), $8028/$802F ($88F6/$88F7,y), $813C ($877B,y), $82F6/$82FC/$8525/$852B/$8689.. ($87F4/$87F5,y), $84D1/$84D6 ($875C/$875D,y), $860D ($8774,y) followed by byte-coded sequences using $E0-$FF command bytes with $FD lo hi links. Not executed in any round-1 scenario (title, menu, all modes, Pass Stamp to level 8, Pad Antics x3, Studios), no static control-flow target or JSR/JMP operand lands inside, and the static bank-aware traversal reaches every observed instruction.",
+      "views": []
+    },
+    {
+      "id": 43,
+      "offset": 23442,
+      "length": 362,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "Pose_Table",
+      "comment": "",
+      "evidence": "Starts with the dance-pose table at $9B82 (2 bytes per pose: hi/lo nibbles = expected Power Pad rows; pointer #$82/#$9B built at $AD7A/$AD7E, index ($49&$7F)*2 at $AD74-$AD93; confirmed by the round-1 autoplay injecting these poses without mistakes). Table end not proven; remainder up to code $9CEC is sparse bit-pattern data of the same style. Not executed in any round-1 scenario (title, menu, all modes, Pass Stamp to level 8, Pad Antics x3, Studios), no static control-flow target or JSR/JMP operand lands inside, and the static bank-aware traversal reaches every observed instruction.",
+      "views": []
+    },
+    {
+      "id": 44,
+      "offset": 23804,
+      "length": 8,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Observed instruction fetches in the recorded scenarios (analysis/scenarios.json) for every instruction; Effective PRG banks [2, 3, 6, 7].",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 40172,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              6,
+              7
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 45,
+      "offset": 23812,
+      "length": 1,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Static bank-aware traversal from reset/NMI vectors, task table $FBCC and RTS-dispatch tables (analysis/tools/static_run.py); instruction boundaries contiguous with traced flow; not observed executed in round-1 scenarios. Effective PRG banks [2, 3, 6, 7].",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 40180,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              6,
+              7
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 46,
+      "offset": 23813,
+      "length": 161,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Observed instruction fetches in the recorded scenarios (analysis/scenarios.json) for every instruction; Effective PRG banks [2, 3, 6, 7].",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 40181,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              6,
+              7
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 47,
+      "offset": 23974,
+      "length": 6,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "RTS-dispatch word table (entries = handler-1, pushed hi/lo then RTS); entry count bounded by plausibility of every entry (same 16 KiB bank code targets that decode and are traced) and by the adjacent following code/table; consumer at $9E10/$9E14 (index $3E, 3 entries).",
+      "views": []
+    },
+    {
+      "id": 48,
+      "offset": 23980,
+      "length": 58,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Static bank-aware traversal from reset/NMI vectors, task table $FBCC and RTS-dispatch tables (analysis/tools/static_run.py); instruction boundaries contiguous with traced flow; not observed executed in round-1 scenarios. Effective PRG banks [2, 3, 6, 7].",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 40348,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              6,
+              7
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 49,
+      "offset": 24038,
+      "length": 49,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Observed instruction fetches in the recorded scenarios (analysis/scenarios.json) for every instruction; Effective PRG banks [2, 3, 6, 7].",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 40406,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              6,
+              7
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 50,
+      "offset": 24087,
+      "length": 18,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Static bank-aware traversal from reset/NMI vectors, task table $FBCC and RTS-dispatch tables (analysis/tools/static_run.py); instruction boundaries contiguous with traced flow; not observed executed in round-1 scenarios. Effective PRG banks [2, 3, 6, 7].",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 40455,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              6,
+              7
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 51,
+      "offset": 24105,
+      "length": 28,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Observed instruction fetches in the recorded scenarios (analysis/scenarios.json) for every instruction; Effective PRG banks [2, 3, 6, 7].",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 40473,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              6,
+              7
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 52,
+      "offset": 24133,
+      "length": 4,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Static bank-aware traversal from reset/NMI vectors, task table $FBCC and RTS-dispatch tables (analysis/tools/static_run.py); instruction boundaries contiguous with traced flow; not observed executed in round-1 scenarios. Effective PRG banks [2, 3, 6, 7].",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 40501,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              6,
+              7
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 53,
+      "offset": 24137,
+      "length": 4,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Observed instruction fetches in the recorded scenarios (analysis/scenarios.json) for every instruction; Effective PRG banks [2, 3, 6, 7].",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 40505,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              6,
+              7
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 54,
+      "offset": 24141,
+      "length": 2,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Static bank-aware traversal from reset/NMI vectors, task table $FBCC and RTS-dispatch tables (analysis/tools/static_run.py); instruction boundaries contiguous with traced flow; not observed executed in round-1 scenarios. Effective PRG banks [2, 3, 6, 7].",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 40509,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              6,
+              7
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 55,
+      "offset": 24143,
+      "length": 10,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Observed instruction fetches in the recorded scenarios (analysis/scenarios.json) for every instruction; Effective PRG banks [2, 3, 6, 7].",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 40511,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              6,
+              7
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 56,
+      "offset": 24153,
+      "length": 6,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Static bank-aware traversal from reset/NMI vectors, task table $FBCC and RTS-dispatch tables (analysis/tools/static_run.py); instruction boundaries contiguous with traced flow; not observed executed in round-1 scenarios. Effective PRG banks [2, 3, 6, 7].",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 40521,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              6,
+              7
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 57,
+      "offset": 24159,
+      "length": 4,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Observed instruction fetches in the recorded scenarios (analysis/scenarios.json) for every instruction; Effective PRG banks [2, 3, 6, 7].",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 40527,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              6,
+              7
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 58,
+      "offset": 24163,
+      "length": 37,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Static bank-aware traversal from reset/NMI vectors, task table $FBCC and RTS-dispatch tables (analysis/tools/static_run.py); instruction boundaries contiguous with traced flow; not observed executed in round-1 scenarios. Effective PRG banks [2, 3, 6, 7].",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 40531,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              6,
+              7
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 59,
+      "offset": 24200,
+      "length": 15,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Observed instruction fetches in the recorded scenarios (analysis/scenarios.json) for every instruction; Effective PRG banks [2, 3, 6, 7].",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 40568,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              6,
+              7
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 60,
+      "offset": 24215,
+      "length": 5,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "5-byte table read by lda $9E87,y at $9E95; bytes between code ending $9E86 and dispatch table $9E8C; non-instruction content (16 12 0E 0A 06 descending step).",
+      "views": []
+    },
+    {
+      "id": 61,
+      "offset": 24220,
+      "length": 6,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "RTS-dispatch word table (entries = handler-1, pushed hi/lo then RTS); entry count bounded by plausibility of every entry (same 16 KiB bank code targets that decode and are traced) and by the adjacent following code/table; consumer at $9D8D/$9D91 (index $3E, 3 entries; handler $9E92 follows directly).",
+      "views": []
+    },
+    {
+      "id": 62,
+      "offset": 24226,
+      "length": 48,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Observed instruction fetches in the recorded scenarios (analysis/scenarios.json) for every instruction; Effective PRG banks [2, 3, 6, 7].",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 40594,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              6,
+              7
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 63,
+      "offset": 24274,
+      "length": 6,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "RTS-dispatch word table (entries = handler-1, pushed hi/lo then RTS); entry count bounded by plausibility of every entry (same 16 KiB bank code targets that decode and are traced) and by the adjacent following code/table; consumer at $9DFE/$9E02 (index $3E, 3 entries; handler $9EC8 follows).",
+      "views": []
+    },
+    {
+      "id": 64,
+      "offset": 24280,
+      "length": 101,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Observed instruction fetches in the recorded scenarios (analysis/scenarios.json) for every instruction; Effective PRG banks [2, 3, 6, 7].",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 40648,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              6,
+              7
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 65,
+      "offset": 24381,
+      "length": 6,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "RTS-dispatch word table (entries = handler-1, pushed hi/lo then RTS); entry count bounded by plausibility of every entry (same 16 KiB bank code targets that decode and are traced) and by the adjacent following code/table; consumer at $9E20/$9E24 (index $3E, 3 entries; handler $9F33 follows).",
+      "views": []
+    },
+    {
+      "id": 66,
+      "offset": 24387,
+      "length": 104,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Observed instruction fetches in the recorded scenarios (analysis/scenarios.json) for every instruction; Effective PRG banks [2, 3, 6, 7].",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 40755,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              6,
+              7
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 67,
+      "offset": 24491,
+      "length": 5,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Static bank-aware traversal from reset/NMI vectors, task table $FBCC and RTS-dispatch tables (analysis/tools/static_run.py); instruction boundaries contiguous with traced flow; not observed executed in round-1 scenarios. Effective PRG banks [2, 3, 6, 7].",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 40859,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              6,
+              7
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 68,
+      "offset": 24496,
+      "length": 9,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Observed instruction fetches in the recorded scenarios (analysis/scenarios.json) for every instruction; Effective PRG banks [2, 3, 6, 7].",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 40864,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              6,
+              7
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 69,
+      "offset": 24505,
+      "length": 43,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Static bank-aware traversal from reset/NMI vectors, task table $FBCC and RTS-dispatch tables (analysis/tools/static_run.py); instruction boundaries contiguous with traced flow; not observed executed in round-1 scenarios. Effective PRG banks [2, 3, 6, 7].",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 40873,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              6,
+              7
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 70,
+      "offset": 24548,
+      "length": 7,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Observed instruction fetches in the recorded scenarios (analysis/scenarios.json) for every instruction; Effective PRG banks [2, 3, 6, 7].",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 40916,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              6,
+              7
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 71,
+      "offset": 24555,
+      "length": 43,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Static bank-aware traversal from reset/NMI vectors, task table $FBCC and RTS-dispatch tables (analysis/tools/static_run.py); instruction boundaries contiguous with traced flow; not observed executed in round-1 scenarios. Effective PRG banks [2, 3, 6, 7].",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 40923,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              6,
+              7
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 72,
+      "offset": 24598,
+      "length": 3,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Observed instruction fetches in the recorded scenarios (analysis/scenarios.json) for every instruction; Effective PRG banks [2, 3, 6, 7].",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 40966,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              6,
+              7
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 73,
+      "offset": 24601,
+      "length": 237,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Static bank-aware traversal from reset/NMI vectors, task table $FBCC and RTS-dispatch tables (analysis/tools/static_run.py); instruction boundaries contiguous with traced flow; not observed executed in round-1 scenarios. Effective PRG banks [2, 3, 6, 7].",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 40969,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              6,
+              7
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 74,
+      "offset": 24838,
+      "length": 33,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Observed instruction fetches in the recorded scenarios (analysis/scenarios.json) for every instruction; Effective PRG banks [2, 3, 6, 7].",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 41206,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              6,
+              7
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 75,
+      "offset": 24871,
+      "length": 65,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Static bank-aware traversal from reset/NMI vectors, task table $FBCC and RTS-dispatch tables (analysis/tools/static_run.py); instruction boundaries contiguous with traced flow; not observed executed in round-1 scenarios. Effective PRG banks [2, 3, 6, 7].",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 41239,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              6,
+              7
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 76,
+      "offset": 24936,
+      "length": 70,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Observed instruction fetches in the recorded scenarios (analysis/scenarios.json) for every instruction; Effective PRG banks [2, 3, 6, 7].",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 41304,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              6,
+              7
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 77,
+      "offset": 25006,
+      "length": 2,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Static bank-aware traversal from reset/NMI vectors, task table $FBCC and RTS-dispatch tables (analysis/tools/static_run.py); instruction boundaries contiguous with traced flow; not observed executed in round-1 scenarios. Effective PRG banks [2, 3, 6, 7].",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 41374,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              6,
+              7
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 78,
+      "offset": 25008,
+      "length": 9,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Observed instruction fetches in the recorded scenarios (analysis/scenarios.json) for every instruction; Effective PRG banks [2, 3, 6, 7].",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 41376,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              6,
+              7
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 79,
+      "offset": 25017,
+      "length": 13,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Static bank-aware traversal from reset/NMI vectors, task table $FBCC and RTS-dispatch tables (analysis/tools/static_run.py); instruction boundaries contiguous with traced flow; not observed executed in round-1 scenarios. Effective PRG banks [2, 3, 6, 7].",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 41385,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              6,
+              7
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 80,
+      "offset": 25030,
+      "length": 136,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Observed instruction fetches in the recorded scenarios (analysis/scenarios.json) for every instruction; Effective PRG banks [2, 3, 6, 7].",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 41398,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              6,
+              7
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 81,
+      "offset": 25166,
+      "length": 5,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Static bank-aware traversal from reset/NMI vectors, task table $FBCC and RTS-dispatch tables (analysis/tools/static_run.py); instruction boundaries contiguous with traced flow; not observed executed in round-1 scenarios. Effective PRG banks [2, 3, 6, 7].",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 41534,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              6,
+              7
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 82,
+      "offset": 25171,
+      "length": 179,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Observed instruction fetches in the recorded scenarios (analysis/scenarios.json) for every instruction; Effective PRG banks [2, 3, 6, 7].",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 41539,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              6,
+              7
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 83,
+      "offset": 25350,
+      "length": 106,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Static bank-aware traversal from reset/NMI vectors, task table $FBCC and RTS-dispatch tables (analysis/tools/static_run.py); instruction boundaries contiguous with traced flow; not observed executed in round-1 scenarios. Effective PRG banks [2, 3, 6, 7].",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 41718,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              6,
+              7
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 84,
+      "offset": 25456,
+      "length": 123,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Observed instruction fetches in the recorded scenarios (analysis/scenarios.json) for every instruction; Effective PRG banks [2, 3, 6, 7].",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 41824,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              6,
+              7
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 85,
+      "offset": 25579,
+      "length": 7,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Static bank-aware traversal from reset/NMI vectors, task table $FBCC and RTS-dispatch tables (analysis/tools/static_run.py); instruction boundaries contiguous with traced flow; not observed executed in round-1 scenarios. Effective PRG banks [2, 3, 6, 7].",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 41947,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              6,
+              7
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 86,
+      "offset": 25586,
+      "length": 23,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Observed instruction fetches in the recorded scenarios (analysis/scenarios.json) for every instruction; Effective PRG banks [2, 3, 6, 7].",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 41954,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              6,
+              7
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 87,
+      "offset": 25609,
+      "length": 50,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Static bank-aware traversal from reset/NMI vectors, task table $FBCC and RTS-dispatch tables (analysis/tools/static_run.py); instruction boundaries contiguous with traced flow; not observed executed in round-1 scenarios. Effective PRG banks [2, 3, 6, 7].",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 41977,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              6,
+              7
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 88,
+      "offset": 25659,
+      "length": 82,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Observed instruction fetches in the recorded scenarios (analysis/scenarios.json) for every instruction; Effective PRG banks [2, 3, 6, 7].",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 42027,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              6,
+              7
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 89,
+      "offset": 25741,
+      "length": 9,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Static bank-aware traversal from reset/NMI vectors, task table $FBCC and RTS-dispatch tables (analysis/tools/static_run.py); instruction boundaries contiguous with traced flow; not observed executed in round-1 scenarios. Effective PRG banks [2, 3, 6, 7].",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 42109,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              6,
+              7
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 90,
+      "offset": 25750,
+      "length": 92,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Observed instruction fetches in the recorded scenarios (analysis/scenarios.json) for every instruction; Effective PRG banks [2, 3, 6, 7].",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 42118,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              6,
+              7
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 91,
+      "offset": 25842,
+      "length": 32,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "32 bytes of 4-byte OAM-style records (Y, tile $C3/$C5, attr $02/$42, X) between code ending $A4E1 and code $A502; brk-heavy, visibly non-instruction; no direct absolute reference found (likely pointer-addressed).",
+      "views": []
+    },
+    {
+      "id": 92,
+      "offset": 25874,
+      "length": 23,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Observed instruction fetches in the recorded scenarios (analysis/scenarios.json) for every instruction; Effective PRG banks [2, 3, 6, 7].",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 42242,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              6,
+              7
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 93,
+      "offset": 25897,
+      "length": 326,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Sequence data in the same command-byte format as the bank-2 music data ($E0-$FF opcodes, $FD xx xx links); read by $9D10 (lda $A519,y), $9EEE.. (lda $A5C3/$A5C9/$A5D5/$A5DD,x) and $A00C; ends where code $A65F (task-1 entry from $8000 jump) begins.",
+      "views": []
+    },
+    {
+      "id": 94,
+      "offset": 26223,
+      "length": 288,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Observed instruction fetches in the recorded scenarios (analysis/scenarios.json) for every instruction; Effective PRG banks [2, 3, 6, 7].",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 42591,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              6,
+              7
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 95,
+      "offset": 26511,
+      "length": 20,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Static bank-aware traversal from reset/NMI vectors, task table $FBCC and RTS-dispatch tables (analysis/tools/static_run.py); instruction boundaries contiguous with traced flow; not observed executed in round-1 scenarios. Effective PRG banks [2, 3, 6, 7].",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 42879,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              6,
+              7
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 96,
+      "offset": 26531,
+      "length": 83,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Observed instruction fetches in the recorded scenarios (analysis/scenarios.json) for every instruction; Effective PRG banks [2, 3, 6, 7].",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 42899,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              6,
+              7
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 97,
+      "offset": 26614,
+      "length": 15,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Static bank-aware traversal from reset/NMI vectors, task table $FBCC and RTS-dispatch tables (analysis/tools/static_run.py); instruction boundaries contiguous with traced flow; not observed executed in round-1 scenarios. Effective PRG banks [2, 3, 6, 7].",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 42982,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              6,
+              7
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 98,
+      "offset": 26629,
+      "length": 39,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Observed instruction fetches in the recorded scenarios (analysis/scenarios.json) for every instruction; Effective PRG banks [2, 3, 6, 7].",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 42997,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              6,
+              7
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 99,
+      "offset": 26668,
+      "length": 5,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Static bank-aware traversal from reset/NMI vectors, task table $FBCC and RTS-dispatch tables (analysis/tools/static_run.py); instruction boundaries contiguous with traced flow; not observed executed in round-1 scenarios. Effective PRG banks [2, 3, 6, 7].",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 43036,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              6,
+              7
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 100,
+      "offset": 26673,
+      "length": 118,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Observed instruction fetches in the recorded scenarios (analysis/scenarios.json) for every instruction; Effective PRG banks [2, 3, 6, 7].",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 43041,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              6,
+              7
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 101,
+      "offset": 26791,
+      "length": 13,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Static bank-aware traversal from reset/NMI vectors, task table $FBCC and RTS-dispatch tables (analysis/tools/static_run.py); instruction boundaries contiguous with traced flow; not observed executed in round-1 scenarios. Effective PRG banks [2, 3, 6, 7].",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 43159,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              6,
+              7
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 102,
+      "offset": 26804,
+      "length": 90,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Observed instruction fetches in the recorded scenarios (analysis/scenarios.json) for every instruction; Effective PRG banks [2, 3, 6, 7].",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 43172,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              6,
+              7
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 103,
+      "offset": 26894,
+      "length": 39,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Static bank-aware traversal from reset/NMI vectors, task table $FBCC and RTS-dispatch tables (analysis/tools/static_run.py); instruction boundaries contiguous with traced flow; not observed executed in round-1 scenarios. Effective PRG banks [2, 3, 6, 7].",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 43262,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              6,
+              7
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 104,
+      "offset": 26933,
+      "length": 25,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Observed instruction fetches in the recorded scenarios (analysis/scenarios.json) for every instruction; Effective PRG banks [2, 3, 6, 7].",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 43301,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              6,
+              7
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 105,
+      "offset": 26958,
+      "length": 7,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Static bank-aware traversal from reset/NMI vectors, task table $FBCC and RTS-dispatch tables (analysis/tools/static_run.py); instruction boundaries contiguous with traced flow; not observed executed in round-1 scenarios. Effective PRG banks [2, 3, 6, 7].",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 43326,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              6,
+              7
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 106,
+      "offset": 26965,
+      "length": 17,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Observed instruction fetches in the recorded scenarios (analysis/scenarios.json) for every instruction; Effective PRG banks [2, 3, 6, 7].",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 43333,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              6,
+              7
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 107,
+      "offset": 26982,
+      "length": 8,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Static bank-aware traversal from reset/NMI vectors, task table $FBCC and RTS-dispatch tables (analysis/tools/static_run.py); instruction boundaries contiguous with traced flow; not observed executed in round-1 scenarios. Effective PRG banks [2, 3, 6, 7].",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 43350,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              6,
+              7
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 108,
+      "offset": 26990,
+      "length": 12,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Observed instruction fetches in the recorded scenarios (analysis/scenarios.json) for every instruction; Effective PRG banks [2, 3, 6, 7].",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 43358,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              6,
+              7
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 109,
+      "offset": 27002,
+      "length": 3,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Static bank-aware traversal from reset/NMI vectors, task table $FBCC and RTS-dispatch tables (analysis/tools/static_run.py); instruction boundaries contiguous with traced flow; not observed executed in round-1 scenarios. Effective PRG banks [2, 3, 6, 7].",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 43370,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              6,
+              7
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 110,
+      "offset": 27005,
+      "length": 6,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Observed instruction fetches in the recorded scenarios (analysis/scenarios.json) for every instruction; Effective PRG banks [2, 3, 6, 7].",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 43373,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              6,
+              7
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 111,
+      "offset": 27011,
+      "length": 7,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Static bank-aware traversal from reset/NMI vectors, task table $FBCC and RTS-dispatch tables (analysis/tools/static_run.py); instruction boundaries contiguous with traced flow; not observed executed in round-1 scenarios. Effective PRG banks [2, 3, 6, 7].",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 43379,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              6,
+              7
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 112,
+      "offset": 27018,
+      "length": 16,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Observed instruction fetches in the recorded scenarios (analysis/scenarios.json) for every instruction; Effective PRG banks [2, 3, 6, 7].",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 43386,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              6,
+              7
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 113,
+      "offset": 27034,
+      "length": 18,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Static bank-aware traversal from reset/NMI vectors, task table $FBCC and RTS-dispatch tables (analysis/tools/static_run.py); instruction boundaries contiguous with traced flow; not observed executed in round-1 scenarios. Effective PRG banks [2, 3, 6, 7].",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 43402,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              6,
+              7
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 114,
+      "offset": 27052,
+      "length": 16,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Observed instruction fetches in the recorded scenarios (analysis/scenarios.json) for every instruction; Effective PRG banks [2, 3, 6, 7].",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 43420,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              6,
+              7
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 115,
+      "offset": 27068,
+      "length": 8,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Static bank-aware traversal from reset/NMI vectors, task table $FBCC and RTS-dispatch tables (analysis/tools/static_run.py); instruction boundaries contiguous with traced flow; not observed executed in round-1 scenarios. Effective PRG banks [2, 3, 6, 7].",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 43436,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              6,
+              7
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 116,
+      "offset": 27076,
+      "length": 21,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Observed instruction fetches in the recorded scenarios (analysis/scenarios.json) for every instruction; Effective PRG banks [2, 3, 6, 7].",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 43444,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              6,
+              7
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 117,
+      "offset": 27097,
+      "length": 12,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Static bank-aware traversal from reset/NMI vectors, task table $FBCC and RTS-dispatch tables (analysis/tools/static_run.py); instruction boundaries contiguous with traced flow; not observed executed in round-1 scenarios. Effective PRG banks [2, 3, 6, 7].",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 43465,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              6,
+              7
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 118,
+      "offset": 27109,
+      "length": 20,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Observed instruction fetches in the recorded scenarios (analysis/scenarios.json) for every instruction; Effective PRG banks [2, 3, 6, 7].",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 43477,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              6,
+              7
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 119,
+      "offset": 27129,
+      "length": 15,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Static bank-aware traversal from reset/NMI vectors, task table $FBCC and RTS-dispatch tables (analysis/tools/static_run.py); instruction boundaries contiguous with traced flow; not observed executed in round-1 scenarios. Effective PRG banks [2, 3, 6, 7].",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 43497,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              6,
+              7
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 120,
+      "offset": 27144,
+      "length": 212,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Observed instruction fetches in the recorded scenarios (analysis/scenarios.json) for every instruction; Effective PRG banks [2, 3, 6, 7].",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 43512,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              6,
+              7
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 121,
+      "offset": 27356,
+      "length": 4,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Static bank-aware traversal from reset/NMI vectors, task table $FBCC and RTS-dispatch tables (analysis/tools/static_run.py); instruction boundaries contiguous with traced flow; not observed executed in round-1 scenarios. Effective PRG banks [2, 3, 6, 7].",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 43724,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              6,
+              7
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 122,
+      "offset": 27360,
+      "length": 27,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Observed instruction fetches in the recorded scenarios (analysis/scenarios.json) for every instruction; Effective PRG banks [2, 3, 6, 7].",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 43728,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              6,
+              7
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 123,
+      "offset": 27387,
+      "length": 10,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Static bank-aware traversal from reset/NMI vectors, task table $FBCC and RTS-dispatch tables (analysis/tools/static_run.py); instruction boundaries contiguous with traced flow; not observed executed in round-1 scenarios. Effective PRG banks [2, 3, 6, 7].",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 43755,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              6,
+              7
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 124,
+      "offset": 27397,
+      "length": 1,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Observed instruction fetches in the recorded scenarios (analysis/scenarios.json) for every instruction; Effective PRG banks [2, 3, 6, 7].",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 43765,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              6,
+              7
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 125,
+      "offset": 27398,
+      "length": 247,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Index and RTS-dispatch tables for the routine-sequencer at $A725-$A7D0 ($AB0C/$AB15, $AB1F/$AB28, $AB38/$AB41, $AAFF/$AB08) plus following byte tables read by $AA48 ($ABBD,x), $AA68 ($AAF6,y), $ACB6/$ACBA ($AB61/$AB62,x); ends where MoveListPtr $ABED starts (round-2 split, lead L005).",
+      "views": []
+    },
+    {
+      "id": 126,
+      "offset": 27645,
+      "length": 26,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "MoveListPtr",
+      "comment": "",
+      "evidence": "13 pointer words read by $A9FF/$AA04 (lda $ABED/$ABEE,x): entries 0-11 are exactly the starts of the 12 zero-terminated move lists $AC13..$AC64 that follow RoutineCounts; entry 12 = $AC75 (start of the following table, list-end sentinel). Ends where RoutineCounts ($AC07, read by $A682) starts. Lead L005 (round-1 redirect r1-a1).",
+      "views": []
+    },
+    {
+      "id": 127,
+      "offset": 27671,
+      "length": 12,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "RoutineCounts",
+      "comment": "",
+      "evidence": "12 per-level routine counts read by $A682 (lda $AC07,x): 04 08 08 10 14 18 30 40 10 20 30 40; each equals 4 x the length (excluding terminator) of the level's move list (MoveListPtr[i]) except Level 3 (2 moves, count $10 = 8 x length): ClassRepeat (file 0x6BA6, index Level*2) is $80 only for Level 3, so each move is danced twice (normal, then mirrored via DanceFlags bit 7); natural Level-3 run counted RoutinesLeft 16 -> 0 with MoveIndex reaching the terminator at 0 (round-2 redirect r2-a1 exp2.log, lead L009). Routine counter loaded by $A682 (round-1 redirect r1-a1, lead L005).",
+      "views": []
+    },
+    {
+      "id": 128,
+      "offset": 27683,
+      "length": 2,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "MoveList_L0",
+      "comment": "",
+      "evidence": "Level 0 move list: zero-terminated move codes; start = MoveListPtr[0] (word at $ABED), terminator $00 immediately followed by MoveListPtr[1]; length x 4 = RoutineCounts[0]. Consumer: move-list loader via MoveListPtr (lda $ABED/$ABEE,x at $A9FF/$AA04). Lead L005 (round-1 redirect r1-a1).",
+      "views": []
+    },
+    {
+      "id": 129,
+      "offset": 27685,
+      "length": 3,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "MoveList_L1",
+      "comment": "",
+      "evidence": "Level 1 move list: zero-terminated move codes; start = MoveListPtr[1] (word at $ABEF), terminator $00 immediately followed by MoveListPtr[2]; length x 4 = RoutineCounts[1]. Consumer: move-list loader via MoveListPtr (lda $ABED/$ABEE,x at $A9FF/$AA04). Lead L005 (round-1 redirect r1-a1).",
+      "views": []
+    },
+    {
+      "id": 130,
+      "offset": 27688,
+      "length": 3,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "MoveList_L2",
+      "comment": "",
+      "evidence": "Level 2 move list: zero-terminated move codes; start = MoveListPtr[2] (word at $ABF1), terminator $00 immediately followed by MoveListPtr[3]; length x 4 = RoutineCounts[2]. Consumer: move-list loader via MoveListPtr (lda $ABED/$ABEE,x at $A9FF/$AA04). Lead L005 (round-1 redirect r1-a1).",
+      "views": []
+    },
+    {
+      "id": 131,
+      "offset": 27691,
+      "length": 3,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "MoveList_L3",
+      "comment": "",
+      "evidence": "Level 3 move list: zero-terminated move codes; start = MoveListPtr[3] (word at $ABF3), terminator $00 immediately followed by MoveListPtr[4]; length x 8 = RoutineCounts[3] (ClassRepeat $80 for Level 3: each move danced normal then mirrored; round-2 redirect r2-a1 exp2.log, lead L009). Consumer: move-list loader via MoveListPtr (lda $ABED/$ABEE,x at $A9FF/$AA04). Lead L005 (round-1 redirect r1-a1).",
+      "views": []
+    },
+    {
+      "id": 132,
+      "offset": 27694,
+      "length": 6,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "MoveList_L4",
+      "comment": "",
+      "evidence": "Level 4 move list: zero-terminated move codes; start = MoveListPtr[4] (word at $ABF5), terminator $00 immediately followed by MoveListPtr[5]; length x 4 = RoutineCounts[4]. Consumer: move-list loader via MoveListPtr (lda $ABED/$ABEE,x at $A9FF/$AA04). Lead L005 (round-1 redirect r1-a1).",
+      "views": []
+    },
+    {
+      "id": 133,
+      "offset": 27700,
+      "length": 7,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "MoveList_L5",
+      "comment": "",
+      "evidence": "Level 5 move list: zero-terminated move codes; start = MoveListPtr[5] (word at $ABF7), terminator $00 immediately followed by MoveListPtr[6]; length x 4 = RoutineCounts[5]. Consumer: move-list loader via MoveListPtr (lda $ABED/$ABEE,x at $A9FF/$AA04). Lead L005 (round-1 redirect r1-a1).",
+      "views": []
+    },
+    {
+      "id": 134,
+      "offset": 27707,
+      "length": 13,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "MoveList_L6",
+      "comment": "",
+      "evidence": "Level 6 move list: zero-terminated move codes; start = MoveListPtr[6] (word at $ABF9), terminator $00 immediately followed by MoveListPtr[7]; length x 4 = RoutineCounts[6]. Consumer: move-list loader via MoveListPtr (lda $ABED/$ABEE,x at $A9FF/$AA04). Lead L005 (round-1 redirect r1-a1).",
+      "views": []
+    },
+    {
+      "id": 135,
+      "offset": 27720,
+      "length": 17,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "MoveList_L7",
+      "comment": "",
+      "evidence": "Level 7 move list: zero-terminated move codes; start = MoveListPtr[7] (word at $ABFB), terminator $00 immediately followed by MoveListPtr[8]; length x 4 = RoutineCounts[7]. Consumer: move-list loader via MoveListPtr (lda $ABED/$ABEE,x at $A9FF/$AA04). Lead L005 (round-1 redirect r1-a1).",
+      "views": []
+    },
+    {
+      "id": 136,
+      "offset": 27737,
+      "length": 5,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "MoveList_L8",
+      "comment": "",
+      "evidence": "Level 8 move list: zero-terminated move codes; start = MoveListPtr[8] (word at $ABFD), terminator $00 immediately followed by MoveListPtr[9]; length x 4 = RoutineCounts[8]. Consumer: move-list loader via MoveListPtr (lda $ABED/$ABEE,x at $A9FF/$AA04). Lead L005 (round-1 redirect r1-a1).",
+      "views": []
+    },
+    {
+      "id": 137,
+      "offset": 27742,
+      "length": 9,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "MoveList_L9",
+      "comment": "",
+      "evidence": "Level 9 move list: zero-terminated move codes; start = MoveListPtr[9] (word at $ABFF), terminator $00 immediately followed by MoveListPtr[10]; length x 4 = RoutineCounts[9]. Consumer: move-list loader via MoveListPtr (lda $ABED/$ABEE,x at $A9FF/$AA04). Lead L005 (round-1 redirect r1-a1).",
+      "views": []
+    },
+    {
+      "id": 138,
+      "offset": 27751,
+      "length": 13,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "MoveList_L10",
+      "comment": "",
+      "evidence": "Level 10 move list: zero-terminated move codes; start = MoveListPtr[10] (word at $AC01), terminator $00 immediately followed by MoveListPtr[11]; length x 4 = RoutineCounts[10]. Consumer: move-list loader via MoveListPtr (lda $ABED/$ABEE,x at $A9FF/$AA04). Lead L005 (round-1 redirect r1-a1).",
+      "views": []
+    },
+    {
+      "id": 139,
+      "offset": 27764,
+      "length": 17,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "MoveList_L11",
+      "comment": "",
+      "evidence": "Level 11 move list: zero-terminated move codes; start = MoveListPtr[11] (word at $AC03), terminator $00 immediately followed by MoveListPtr[12]; length x 4 = RoutineCounts[11]. Consumer: move-list loader via MoveListPtr (lda $ABED/$ABEE,x at $A9FF/$AA04). Lead L005 (round-1 redirect r1-a1).",
+      "views": []
+    },
+    {
+      "id": 140,
+      "offset": 27781,
+      "length": 18,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Byte/word tables read by $AA0F/$AA14 ($AC75/$AC76,x); MoveListPtr[12] also points here as the list-end sentinel; ends at code $AC87.",
+      "views": []
+    },
+    {
+      "id": 141,
+      "offset": 27799,
+      "length": 66,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Observed instruction fetches in the recorded scenarios (analysis/scenarios.json) for every instruction; Effective PRG banks [2, 3, 6, 7].",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 44167,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              6,
+              7
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 142,
+      "offset": 27865,
+      "length": 28,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Static bank-aware traversal from reset/NMI vectors, task table $FBCC and RTS-dispatch tables (analysis/tools/static_run.py); instruction boundaries contiguous with traced flow; not observed executed in round-1 scenarios. Effective PRG banks [2, 3, 6, 7].",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 44233,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              6,
+              7
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 143,
+      "offset": 27893,
+      "length": 86,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Observed instruction fetches in the recorded scenarios (analysis/scenarios.json) for every instruction; Effective PRG banks [2, 3, 6, 7].",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 44261,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              6,
+              7
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 144,
+      "offset": 27979,
+      "length": 33,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Static bank-aware traversal from reset/NMI vectors, task table $FBCC and RTS-dispatch tables (analysis/tools/static_run.py); instruction boundaries contiguous with traced flow; not observed executed in round-1 scenarios. Effective PRG banks [2, 3, 6, 7].",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 44347,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              6,
+              7
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 145,
+      "offset": 28012,
+      "length": 8,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Observed instruction fetches in the recorded scenarios (analysis/scenarios.json) for every instruction; Effective PRG banks [2, 3, 6, 7].",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 44380,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              6,
+              7
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 146,
+      "offset": 28020,
+      "length": 16,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Static bank-aware traversal from reset/NMI vectors, task table $FBCC and RTS-dispatch tables (analysis/tools/static_run.py); instruction boundaries contiguous with traced flow; not observed executed in round-1 scenarios. Effective PRG banks [2, 3, 6, 7].",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 44388,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              6,
+              7
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 147,
+      "offset": 28036,
+      "length": 98,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Observed instruction fetches in the recorded scenarios (analysis/scenarios.json) for every instruction; Effective PRG banks [2, 3, 6, 7].",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 44404,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              6,
+              7
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 148,
+      "offset": 28134,
+      "length": 13,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Static bank-aware traversal from reset/NMI vectors, task table $FBCC and RTS-dispatch tables (analysis/tools/static_run.py); instruction boundaries contiguous with traced flow; not observed executed in round-1 scenarios. Effective PRG banks [2, 3, 6, 7].",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 44502,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              6,
+              7
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 149,
+      "offset": 28147,
+      "length": 32,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Observed instruction fetches in the recorded scenarios (analysis/scenarios.json) for every instruction; Effective PRG banks [2, 3, 6, 7].",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 44515,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              6,
+              7
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 150,
+      "offset": 28179,
+      "length": 7,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Static bank-aware traversal from reset/NMI vectors, task table $FBCC and RTS-dispatch tables (analysis/tools/static_run.py); instruction boundaries contiguous with traced flow; not observed executed in round-1 scenarios. Effective PRG banks [2, 3, 6, 7].",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 44547,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              6,
+              7
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 151,
+      "offset": 28186,
+      "length": 148,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Observed instruction fetches in the recorded scenarios (analysis/scenarios.json) for every instruction; Effective PRG banks [2, 3, 6, 7].",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 44554,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              6,
+              7
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 152,
+      "offset": 28334,
+      "length": 4,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "PadMarkerSprite",
+      "comment": "",
+      "evidence": "One 4-byte sprite piece (dy=$08, dx=$04, tile=$8C, attr=$03) addressed by DrawPadMarkers' pointer and read exactly at +0..+3 by WritePiece ($FAF1/$FB09/$FB1B/$FB25) in a bounded Read trace (round-1 redirect r1-a1 run5.out, lead L002a); the following byte $AEA2 has no reader and stays unknown.",
+      "views": []
+    },
+    {
+      "id": 153,
+      "offset": 28339,
+      "length": 199,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Observed instruction fetches in the recorded scenarios (analysis/scenarios.json) for every instruction; Effective PRG banks [2, 3, 6, 7].",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 44707,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              6,
+              7
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 154,
+      "offset": 28538,
+      "length": 10,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Static bank-aware traversal from reset/NMI vectors, task table $FBCC and RTS-dispatch tables (analysis/tools/static_run.py); instruction boundaries contiguous with traced flow; not observed executed in round-1 scenarios. Effective PRG banks [2, 3, 6, 7].",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 44906,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              6,
+              7
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 155,
+      "offset": 28548,
+      "length": 23,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Observed instruction fetches in the recorded scenarios (analysis/scenarios.json) for every instruction; Effective PRG banks [2, 3, 6, 7].",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 44916,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              6,
+              7
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 156,
+      "offset": 28571,
+      "length": 30,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Static bank-aware traversal from reset/NMI vectors, task table $FBCC and RTS-dispatch tables (analysis/tools/static_run.py); instruction boundaries contiguous with traced flow; not observed executed in round-1 scenarios. Effective PRG banks [2, 3, 6, 7].",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 44939,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              6,
+              7
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 157,
+      "offset": 28601,
+      "length": 35,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Observed instruction fetches in the recorded scenarios (analysis/scenarios.json) for every instruction; Effective PRG banks [2, 3, 6, 7].",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 44969,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              6,
+              7
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 158,
+      "offset": 28636,
+      "length": 2,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Static bank-aware traversal from reset/NMI vectors, task table $FBCC and RTS-dispatch tables (analysis/tools/static_run.py); instruction boundaries contiguous with traced flow; not observed executed in round-1 scenarios. Effective PRG banks [2, 3, 6, 7].",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 45004,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              6,
+              7
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 159,
+      "offset": 28638,
+      "length": 38,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Observed instruction fetches in the recorded scenarios (analysis/scenarios.json) for every instruction; Effective PRG banks [2, 3, 6, 7].",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 45006,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              6,
+              7
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 160,
+      "offset": 28676,
+      "length": 11,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Static bank-aware traversal from reset/NMI vectors, task table $FBCC and RTS-dispatch tables (analysis/tools/static_run.py); instruction boundaries contiguous with traced flow; not observed executed in round-1 scenarios. Effective PRG banks [2, 3, 6, 7].",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 45044,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              6,
+              7
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 161,
+      "offset": 28687,
+      "length": 342,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Observed instruction fetches in the recorded scenarios (analysis/scenarios.json) for every instruction; Effective PRG banks [2, 3, 6, 7].",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 45055,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              6,
+              7
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 162,
+      "offset": 29029,
+      "length": 7,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Static bank-aware traversal from reset/NMI vectors, task table $FBCC and RTS-dispatch tables (analysis/tools/static_run.py); instruction boundaries contiguous with traced flow; not observed executed in round-1 scenarios. Effective PRG banks [2, 3, 6, 7].",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 45397,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              6,
+              7
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 163,
+      "offset": 29036,
+      "length": 6,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "RTS-dispatch word table (entries = handler-1, pushed hi/lo then RTS); entry count bounded by plausibility of every entry (same 16 KiB bank code targets that decode and are traced) and by the adjacent following code/table; consumer at $B145/$B149 (index mode $26, 3 entries; handler $B162 follows).",
+      "views": []
+    },
+    {
+      "id": 164,
+      "offset": 29042,
+      "length": 130,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Observed instruction fetches in the recorded scenarios (analysis/scenarios.json) for every instruction; Effective PRG banks [2, 3, 6, 7].",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 45410,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              6,
+              7
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 165,
+      "offset": 29172,
+      "length": 6,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Static bank-aware traversal from reset/NMI vectors, task table $FBCC and RTS-dispatch tables (analysis/tools/static_run.py); instruction boundaries contiguous with traced flow; not observed executed in round-1 scenarios. Effective PRG banks [2, 3, 6, 7].",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 45540,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              6,
+              7
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 166,
+      "offset": 29178,
+      "length": 175,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Observed instruction fetches in the recorded scenarios (analysis/scenarios.json) for every instruction; Effective PRG banks [2, 3, 6, 7].",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 45546,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              6,
+              7
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 167,
+      "offset": 29353,
+      "length": 4,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "4-byte table read by $B272 (lda $B299,y) and $B28F (cmp $B299,y); between code ending $B298 and code $B29D.",
+      "views": []
+    },
+    {
+      "id": 168,
+      "offset": 29357,
+      "length": 24,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Observed instruction fetches in the recorded scenarios (analysis/scenarios.json) for every instruction; Effective PRG banks [2, 3, 6, 7].",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 45725,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              6,
+              7
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 169,
+      "offset": 29381,
+      "length": 21,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Static bank-aware traversal from reset/NMI vectors, task table $FBCC and RTS-dispatch tables (analysis/tools/static_run.py); instruction boundaries contiguous with traced flow; not observed executed in round-1 scenarios. Effective PRG banks [2, 3, 6, 7].",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 45749,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              6,
+              7
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 170,
+      "offset": 29402,
+      "length": 32,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Observed instruction fetches in the recorded scenarios (analysis/scenarios.json) for every instruction; Effective PRG banks [2, 3, 6, 7].",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 45770,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              6,
+              7
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 171,
+      "offset": 29434,
+      "length": 12,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Six 2-byte parameter pairs read by $B2D9/$B2DC (lda $B2EA,x / ldy $B2EB,x) and passed to $FC58.",
+      "views": []
+    },
+    {
+      "id": 172,
+      "offset": 29446,
+      "length": 56,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Observed instruction fetches in the recorded scenarios (analysis/scenarios.json) for every instruction; Effective PRG banks [2, 3, 6, 7].",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 45814,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              6,
+              7
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 173,
+      "offset": 29502,
+      "length": 75,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "Scene_Table",
+      "comment": "",
+      "evidence": "Scene table: 15 five-byte records read by $B308-$B31C (lda $B32E..$B331,x / ldy $B332,x; x = $4F*5).",
+      "views": []
+    },
+    {
+      "id": 174,
+      "offset": 29577,
+      "length": 84,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Observed instruction fetches in the recorded scenarios (analysis/scenarios.json) for every instruction; Effective PRG banks [2, 3, 6, 7].",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 45945,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              6,
+              7
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 175,
+      "offset": 29661,
+      "length": 8,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "PassStamp_Sequence",
+      "comment": "",
+      "evidence": "Pass Stamp sequence 05 03 09 07 04 08 0A 0C compared by $B05B (cmp $B3CD,y) and read by $B381.",
+      "views": []
+    },
+    {
+      "id": 176,
+      "offset": 29669,
+      "length": 30,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Observed instruction fetches in the recorded scenarios (analysis/scenarios.json) for every instruction; Effective PRG banks [2, 3, 6, 7].",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 46037,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              6,
+              7
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 177,
+      "offset": 29699,
+      "length": 12,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Three 4-byte OAM-style records (Y=$D1, tiles $C8/$D0/$D8, attr, X) between code ending $B3F2 and code $B3FF; visibly non-instruction pattern; no absolute reference found.",
+      "views": []
+    },
+    {
+      "id": 178,
+      "offset": 29711,
+      "length": 76,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Observed instruction fetches in the recorded scenarios (analysis/scenarios.json) for every instruction; Effective PRG banks [2, 3, 6, 7].",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 46079,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              6,
+              7
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 179,
+      "offset": 29787,
+      "length": 9,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Three 3-byte tables read by $B417/$B41D/$B423 (lda $B44B/$B44E/$B451,y).",
+      "views": []
+    },
+    {
+      "id": 180,
+      "offset": 29796,
+      "length": 60,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Observed instruction fetches in the recorded scenarios (analysis/scenarios.json) for every instruction; Effective PRG banks [2, 3, 6, 7].",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 46164,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              6,
+              7
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 181,
+      "offset": 29856,
+      "length": 26,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ModeMenu_Tables",
+      "comment": "",
+      "evidence": "Mode-menu tables: masks $B48F,x (shares first byte with RTS at $B48F), mode map $B492,x, level $B496,x, scene $B49A,x, $B49E,x (read by $AFDA/$AFE0/$AFE5/$B014/$B089/$B0E5/$B0EA).",
+      "views": []
+    },
+    {
+      "id": 182,
+      "offset": 29882,
+      "length": 2862,
+      "kind": "Padding",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Uniform $FF run (unprogrammed EPROM fill); boundaries checked against adjacent code/vectors; no code or data reference into the run.",
+      "views": []
+    },
+    {
+      "id": 183,
+      "offset": 32744,
+      "length": 7,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Static bank-aware traversal from reset/NMI vectors, task table $FBCC and RTS-dispatch tables (analysis/tools/static_run.py); instruction boundaries contiguous with traced flow; not observed executed in round-1 scenarios. Effective PRG banks [None, None, None, 3].",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 65496,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              null,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 184,
+      "offset": 32751,
+      "length": 27,
+      "kind": "Padding",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Uniform $FF run (unprogrammed EPROM fill); boundaries checked against adjacent code/vectors; no code or data reference into the run.",
+      "views": []
+    },
+    {
+      "id": 185,
+      "offset": 32778,
+      "length": 6,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "Vectors_Bank3",
+      "comment": "",
+      "evidence": "6502 NMI/RESET/IRQ vector words ($FC76, $FFD8, $C0C0) at the end of a 16 KiB PRG bank; identical in all four 16 KiB banks so power-on MMC1 state always reaches the reset stub.",
+      "views": []
+    },
+    {
+      "id": 186,
+      "offset": 32784,
+      "length": 121,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Observed instruction fetches in the recorded scenarios (analysis/scenarios.json) for every instruction; Effective PRG banks [4, 5, 6, 7].",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 32768,
+          "context": {
+            "prg_banks": [
+              4,
+              5,
+              6,
+              7
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 187,
+      "offset": 32905,
+      "length": 40,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Byte and word tables read by $8023 (lda $8079,y), $8029/$802C ($8085/$8086,x), $8039/$803C ($809D/$809E,x).",
+      "views": []
+    },
+    {
+      "id": 188,
+      "offset": 32945,
+      "length": 40,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Observed instruction fetches in the recorded scenarios (analysis/scenarios.json) for every instruction; Effective PRG banks [4, 5, 6, 7].",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 32929,
+          "context": {
+            "prg_banks": [
+              4,
+              5,
+              6,
+              7
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 189,
+      "offset": 32985,
+      "length": 6,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Three pointer words read by $80AF/$80B2 (lda $80C9,x / ldy $80CA,x).",
+      "views": []
+    },
+    {
+      "id": 190,
+      "offset": 32991,
+      "length": 48,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Observed instruction fetches in the recorded scenarios (analysis/scenarios.json) for every instruction; Effective PRG banks [4, 5, 6, 7].",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 32975,
+          "context": {
+            "prg_banks": [
+              4,
+              5,
+              6,
+              7
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 191,
+      "offset": 33039,
+      "length": 40,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Twenty pointer words ($88xx/$89xx targets into bank-4 data) read by $80EF/$80F4 (lda $80FF/$8100,x).",
+      "views": []
+    },
+    {
+      "id": 192,
+      "offset": 33079,
+      "length": 199,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Observed instruction fetches in the recorded scenarios (analysis/scenarios.json) for every instruction; Effective PRG banks [4, 5, 6, 7].",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 33063,
+          "context": {
+            "prg_banks": [
+              4,
+              5,
+              6,
+              7
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 193,
+      "offset": 33278,
+      "length": 7698,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "Bank4_GfxData",
+      "comment": "",
+      "evidence": "Bank-4 graphics/screen data: 4-byte records at $81EE (read by $817D-$8190, lda $81EE..$81F1,y), 75-byte screen blocks at $8826+n*$4B addressed through pointer table $80FF, pointer targets $8DF2/$8F5C/$8F8C via $80C9, PPU update strings (address hi/lo, count, tiles) and OAM metasprite records (4-byte Y/tile/attr/X). Not executed in any round-1 scenario (title, menu, all modes, Pass Stamp to level 8, Pad Antics x3, Studios), no static control-flow target or JSR/JMP operand lands inside, and the static bank-aware traversal reaches every observed instruction.",
+      "views": []
+    },
+    {
+      "id": 194,
+      "offset": 40976,
+      "length": 6759,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "Bank5_GfxData",
+      "comment": "",
+      "evidence": "Continuation of bank-4/5 graphics data: OAM metasprite records, tables read by $BCEB ($B867,y) and $BCF9 ($B967,y), and 16-byte NES palette sets ($0F/$30-based colour indices) at $B9C0-$BA66 ending where the reset routine $BA67 starts. Not executed in any round-1 scenario (title, menu, all modes, Pass Stamp to level 8, Pad Antics x3, Studios), no static control-flow target or JSR/JMP operand lands inside, and the static bank-aware traversal reaches every observed instruction.",
+      "views": []
+    },
+    {
+      "id": 195,
+      "offset": 47735,
+      "length": 105,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Observed instruction fetches in the recorded scenarios (analysis/scenarios.json) for every instruction; Effective PRG banks [4, 5, 6, 7].",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 47719,
+          "context": {
+            "prg_banks": [
+              4,
+              5,
+              6,
+              7
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 196,
+      "offset": 47840,
+      "length": 4,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "RamStub_Template",
+      "comment": "",
+      "evidence": "RAM routine template 'sta $4000 / rts' copied by $BA9E-$BAA5 (lda $BACF,y -> $0191..$0194, y=4..1) and executed in RAM at $0191 (observed); skipped in ROM by jmp $FB6A at $BACD. ROM bytes are an upload template, not a ROM execution view.",
+      "views": []
+    },
+    {
+      "id": 197,
+      "offset": 47844,
+      "length": 22,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Observed instruction fetches in the recorded scenarios (analysis/scenarios.json) for every instruction; Effective PRG banks [4, 5, 6, 7].",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 47828,
+          "context": {
+            "prg_banks": [
+              4,
+              5,
+              6,
+              7
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 198,
+      "offset": 47866,
+      "length": 12,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Static bank-aware traversal from reset/NMI vectors, task table $FBCC and RTS-dispatch tables (analysis/tools/static_run.py); instruction boundaries contiguous with traced flow; not observed executed in round-1 scenarios. Effective PRG banks [4, 5, 6, 7].",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 47850,
+          "context": {
+            "prg_banks": [
+              4,
+              5,
+              6,
+              7
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 199,
+      "offset": 47878,
+      "length": 167,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Observed instruction fetches in the recorded scenarios (analysis/scenarios.json) for every instruction; Effective PRG banks [4, 5, 6, 7].",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 47862,
+          "context": {
+            "prg_banks": [
+              4,
+              5,
+              6,
+              7
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 200,
+      "offset": 48045,
+      "length": 8,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Two 4-byte tables read by $BB7B (lda $BB9C,y) and $BB8E (lda $BBA0,y), y=1..4.",
+      "views": []
+    },
+    {
+      "id": 201,
+      "offset": 48053,
+      "length": 46,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Observed instruction fetches in the recorded scenarios (analysis/scenarios.json) for every instruction; Effective PRG banks [4, 5, 6, 7].",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 48037,
+          "context": {
+            "prg_banks": [
+              4,
+              5,
+              6,
+              7
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 202,
+      "offset": 48099,
+      "length": 16,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Static bank-aware traversal from reset/NMI vectors, task table $FBCC and RTS-dispatch tables (analysis/tools/static_run.py); instruction boundaries contiguous with traced flow; not observed executed in round-1 scenarios. Effective PRG banks [4, 5, 6, 7].",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 48083,
+          "context": {
+            "prg_banks": [
+              4,
+              5,
+              6,
+              7
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 203,
+      "offset": 48115,
+      "length": 348,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Observed instruction fetches in the recorded scenarios (analysis/scenarios.json) for every instruction; Effective PRG banks [4, 5, 6, 7].",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 48099,
+          "context": {
+            "prg_banks": [
+              4,
+              5,
+              6,
+              7
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 204,
+      "offset": 48463,
+      "length": 2,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Static bank-aware traversal from reset/NMI vectors, task table $FBCC and RTS-dispatch tables (analysis/tools/static_run.py); instruction boundaries contiguous with traced flow; not observed executed in round-1 scenarios. Effective PRG banks [4, 5, 6, 7].",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 48447,
+          "context": {
+            "prg_banks": [
+              4,
+              5,
+              6,
+              7
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 205,
+      "offset": 48465,
+      "length": 20,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Observed instruction fetches in the recorded scenarios (analysis/scenarios.json) for every instruction; Effective PRG banks [4, 5, 6, 7].",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 48449,
+          "context": {
+            "prg_banks": [
+              4,
+              5,
+              6,
+              7
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 206,
+      "offset": 48485,
+      "length": 643,
+      "kind": "Padding",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Uniform $FF run (unprogrammed EPROM fill); boundaries checked against adjacent code/vectors; no code or data reference into the run.",
+      "views": []
+    },
+    {
+      "id": 207,
+      "offset": 49128,
+      "length": 7,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Static bank-aware traversal from reset/NMI vectors, task table $FBCC and RTS-dispatch tables (analysis/tools/static_run.py); instruction boundaries contiguous with traced flow; not observed executed in round-1 scenarios. Effective PRG banks [None, None, None, 5].",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 65496,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              null,
+              5
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 208,
+      "offset": 49135,
+      "length": 27,
+      "kind": "Padding",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Uniform $FF run (unprogrammed EPROM fill); boundaries checked against adjacent code/vectors; no code or data reference into the run.",
+      "views": []
+    },
+    {
+      "id": 209,
+      "offset": 49162,
+      "length": 6,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "Vectors_Bank5",
+      "comment": "",
+      "evidence": "6502 NMI/RESET/IRQ vector words ($FC76, $FFD8, $C0C0) at the end of a 16 KiB PRG bank; identical in all four 16 KiB banks so power-on MMC1 state always reaches the reset stub.",
+      "views": []
+    },
+    {
+      "id": 210,
+      "offset": 49168,
+      "length": 12913,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "DPCM_Samples",
+      "comment": "",
+      "evidence": "DMC sample data $C000-$F270. Sample table $F800 (rate,?,addr,len x9) gives starts $C000,$C480,$C880,$CC40,$D000,$D640,$D980,$DEC0,$E5C0 and lengths L*16+1; last sample ends exactly at $F270. Contents are 1-bit delta streams (dominant $55/$AA/$00/$FF runs); fixed bank $C000-$FFFF is the only DMC-addressable window. Played via $F83F (writes $4010/$4012/$4013).",
+      "views": []
+    },
+    {
+      "id": 211,
+      "offset": 62081,
+      "length": 1423,
+      "kind": "Padding",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Uniform $FF run (unprogrammed EPROM fill); boundaries checked against adjacent code/vectors; no code or data reference into the run. Begins right after the last DMC sample end ($F271).",
+      "views": []
+    },
+    {
+      "id": 212,
+      "offset": 63504,
+      "length": 63,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "DMC_SampleTable",
+      "comment": "",
+      "evidence": "DMC sample parameter records at $F800 (4 bytes each: $4010 rate, unused, $4012 address, $4013 length; read by $F840/$F846/$F84C) and the 9-entry sound-effect lists $F823/$F82C/$F835 read by $F8A5/$F89F/$F899 (index $0309); $F83E is an unused trailing byte before code $F83F.",
+      "views": []
+    },
+    {
+      "id": 213,
+      "offset": 63567,
+      "length": 25,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Observed instruction fetches in the recorded scenarios (analysis/scenarios.json) for every instruction; Effective PRG banks [None, None, 6, 7].",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 63551,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              6,
+              7
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 214,
+      "offset": 63593,
+      "length": 167,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Observed instruction fetches in the recorded scenarios (analysis/scenarios.json) for every instruction; Effective PRG banks [None, None, 6, 7].",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 63577,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              6,
+              7
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 215,
+      "offset": 63760,
+      "length": 3,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Static bank-aware traversal from reset/NMI vectors, task table $FBCC and RTS-dispatch tables (analysis/tools/static_run.py); instruction boundaries contiguous with traced flow; not observed executed in round-1 scenarios. Effective PRG banks [None, None, 6, 7].",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 63744,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              6,
+              7
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 216,
+      "offset": 63763,
+      "length": 43,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Observed instruction fetches in the recorded scenarios (analysis/scenarios.json) for every instruction; Effective PRG banks [None, None, 6, 7].",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 63747,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              6,
+              7
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 217,
+      "offset": 63806,
+      "length": 16,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Static bank-aware traversal from reset/NMI vectors, task table $FBCC and RTS-dispatch tables (analysis/tools/static_run.py); instruction boundaries contiguous with traced flow; not observed executed in round-1 scenarios. Effective PRG banks [None, None, 6, 7].",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 63790,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              6,
+              7
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 218,
+      "offset": 63822,
+      "length": 57,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Observed instruction fetches in the recorded scenarios (analysis/scenarios.json) for every instruction; Effective PRG banks [None, None, 6, 7].",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 63806,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              6,
+              7
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 219,
+      "offset": 63879,
+      "length": 15,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Static bank-aware traversal from reset/NMI vectors, task table $FBCC and RTS-dispatch tables (analysis/tools/static_run.py); instruction boundaries contiguous with traced flow; not observed executed in round-1 scenarios. Effective PRG banks [None, None, 6, 7].",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 63863,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              6,
+              7
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 220,
+      "offset": 63894,
+      "length": 4,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Observed instruction fetches in the recorded scenarios (analysis/scenarios.json) for every instruction; Effective PRG banks [None, None, 6, 7].",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 63878,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              6,
+              7
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 221,
+      "offset": 63898,
+      "length": 16,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "PowerPad_BitMap",
+      "comment": "",
+      "evidence": "Power Pad bit-to-button map: 16 bytes indexed by $F977/$F97D (lda $F989,y, y=16..1); low 2 bits = byte index into $10-$12, upper bits = button mask.",
+      "views": []
+    },
+    {
+      "id": 222,
+      "offset": 63914,
+      "length": 37,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Static bank-aware traversal from reset/NMI vectors, task table $FBCC and RTS-dispatch tables (analysis/tools/static_run.py); instruction boundaries contiguous with traced flow; not observed executed in round-1 scenarios. Includes hand-reviewed entry fragment (see analysis/investigation.md). Effective PRG banks [None, None, 6, 7].",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 63898,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              6,
+              7
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 223,
+      "offset": 63951,
+      "length": 156,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Observed instruction fetches in the recorded scenarios (analysis/scenarios.json) for every instruction; Effective PRG banks [None, None, 6, 7].",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 63935,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              6,
+              7
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 224,
+      "offset": 64107,
+      "length": 10,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Static bank-aware traversal from reset/NMI vectors, task table $FBCC and RTS-dispatch tables (analysis/tools/static_run.py); instruction boundaries contiguous with traced flow; not observed executed in round-1 scenarios. Includes hand-reviewed entry fragment (see analysis/investigation.md). Effective PRG banks [None, None, 6, 7].",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 64091,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              6,
+              7
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 225,
+      "offset": 64117,
+      "length": 81,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Observed instruction fetches in the recorded scenarios (analysis/scenarios.json) for every instruction; Effective PRG banks [None, None, 6, 7].",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 64101,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              6,
+              7
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 226,
+      "offset": 64198,
+      "length": 31,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Static bank-aware traversal from reset/NMI vectors, task table $FBCC and RTS-dispatch tables (analysis/tools/static_run.py); instruction boundaries contiguous with traced flow; not observed executed in round-1 scenarios. Effective PRG banks [None, None, 6, 7].",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 64182,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              6,
+              7
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 227,
+      "offset": 64229,
+      "length": 197,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Observed instruction fetches in the recorded scenarios (analysis/scenarios.json) for every instruction; Effective PRG banks [None, None, 6, 7].",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 64213,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              6,
+              7
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 228,
+      "offset": 64426,
+      "length": 5,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Static bank-aware traversal from reset/NMI vectors, task table $FBCC and RTS-dispatch tables (analysis/tools/static_run.py); instruction boundaries contiguous with traced flow; not observed executed in round-1 scenarios. Effective PRG banks [None, None, 6, 7].",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 64410,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              6,
+              7
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 229,
+      "offset": 64431,
+      "length": 45,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Observed instruction fetches in the recorded scenarios (analysis/scenarios.json) for every instruction; Effective PRG banks [None, None, 6, 7].",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 64415,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              6,
+              7
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 230,
+      "offset": 64476,
+      "length": 12,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "Task_Table",
+      "comment": "",
+      "evidence": "Cooperative task table at $FBCC (3 records: entry lo/hi, MMC1 PRG value: $8000/6, $8000/5, $8003/5) read by $FBB4/$FBBA/$FB9F, followed by 3 bytes ($FBD5, read by $BADA lda $FBD5,y).",
+      "views": []
+    },
+    {
+      "id": 231,
+      "offset": 64488,
+      "length": 144,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Observed instruction fetches in the recorded scenarios (analysis/scenarios.json) for every instruction; Effective PRG banks [None, None, 6, 7].",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 64472,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              6,
+              7
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 232,
+      "offset": 64632,
+      "length": 2,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Static bank-aware traversal from reset/NMI vectors, task table $FBCC and RTS-dispatch tables (analysis/tools/static_run.py); instruction boundaries contiguous with traced flow; not observed executed in round-1 scenarios. Effective PRG banks [None, None, 6, 7].",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 64616,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              6,
+              7
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 233,
+      "offset": 64634,
+      "length": 215,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Observed instruction fetches in the recorded scenarios (analysis/scenarios.json) for every instruction; Effective PRG banks [None, None, 6, 7].",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 64618,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              6,
+              7
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 234,
+      "offset": 64849,
+      "length": 20,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Static bank-aware traversal from reset/NMI vectors, task table $FBCC and RTS-dispatch tables (analysis/tools/static_run.py); instruction boundaries contiguous with traced flow; not observed executed in round-1 scenarios. Includes hand-reviewed entry fragment (see analysis/investigation.md). Effective PRG banks [None, None, 6, 7].",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 64833,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              6,
+              7
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 235,
+      "offset": 64869,
+      "length": 20,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Observed instruction fetches in the recorded scenarios (analysis/scenarios.json) for every instruction; Effective PRG banks [None, None, 6, 7].",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 64853,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              6,
+              7
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 236,
+      "offset": 64889,
+      "length": 535,
+      "kind": "Padding",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Uniform $FF run (unprogrammed EPROM fill); boundaries checked against adjacent code/vectors; no code or data reference into the run.",
+      "views": []
+    },
+    {
+      "id": 237,
+      "offset": 65424,
+      "length": 22,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Observed instruction fetches in the recorded scenarios (analysis/scenarios.json) for every instruction; Effective PRG banks [None, None, 6, 7].",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 65408,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              6,
+              7
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 238,
+      "offset": 65446,
+      "length": 66,
+      "kind": "Padding",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Uniform $FF run (unprogrammed EPROM fill); boundaries checked against adjacent code/vectors; no code or data reference into the run.",
+      "views": []
+    },
+    {
+      "id": 239,
+      "offset": 65512,
+      "length": 7,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Observed instruction fetches in the recorded scenarios (analysis/scenarios.json) for every instruction; Effective PRG banks [None, None, 6, 7].",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 65496,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              6,
+              7
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 240,
+      "offset": 65519,
+      "length": 27,
+      "kind": "Padding",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Uniform $FF run (unprogrammed EPROM fill); boundaries checked against adjacent code/vectors; no code or data reference into the run.",
+      "views": []
+    },
+    {
+      "id": 241,
+      "offset": 65546,
+      "length": 6,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "Vectors_Bank7",
+      "comment": "",
+      "evidence": "6502 NMI/RESET/IRQ vector words ($FC76, $FFD8, $C0C0) at the end of a 16 KiB PRG bank; identical in all four 16 KiB banks so power-on MMC1 state always reaches the reset stub.",
+      "views": []
+    },
+    {
+      "id": 242,
+      "offset": 65552,
+      "length": 32768,
+      "kind": "Image",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "CHR_ROM",
+      "comment": "",
+      "evidence": "CHR ROM area declared by the iNES header (32 KiB at file $10010); PPU pattern tables (2bpp tiles) selected through MMC1 CHR registers $A000/$C000 via $FD2D/$FD41.",
+      "views": []
+    },
+    {
+      "id": 243,
+      "offset": 28338,
+      "length": 1,
+      "kind": "Data",
+      "provenance": "Manual",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "USER-DIRECTED FALLBACK (batch exception, 2026-11-30): generic Data, meaning unknown. Not an observed or statically proven data role. Prior redirect reviews (r1-a1, r2-a1, r3-a1) found no reference, read or fetch; code-vs-data ambiguity ($AEA2 (PRG bank 3), lone $60 byte after PadMarkerSprite $AE9E-$AEA1 and before observed code $AEA3; could be a stray RTS or a data byte) remained unresolved. Marked Data by explicit user authorization for <=10 residual bytes; see analysis/progress.md 'Manual residual fallback'.",
+      "views": []
+    },
+    {
+      "id": 244,
+      "offset": 63592,
+      "length": 1,
+      "kind": "Data",
+      "provenance": "Manual",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "USER-DIRECTED FALLBACK (batch exception, 2026-11-30): generic Data, meaning unknown. Not an observed or statically proven data role. Prior redirect reviews (r1-a1, r2-a1, r3-a1) found no reference, read or fetch; code-vs-data ambiguity ($F858 (fixed PRG bank 7), lone $60 byte between observed code ending $F857 and observed code $F859; could be an unreachable RTS or a data byte) remained unresolved. Marked Data by explicit user authorization for <=10 residual bytes; see analysis/progress.md 'Manual residual fallback'.",
+      "views": []
+    }
+  ],
+  "next_id": 245
+}

@@ -1,0 +1,204 @@
+{
+ "version": 1,
+ "notes": "Round 1 (disassembly). Inputs use emulator.input {buttons:[...],port:1} (full held set; see TK-001). Helpers: analysis/evidence/round-01/tools/h.py (frames/tap), play.py, route.py. Tracing (capacity 0, aggregates) runs ~3 fps; untraced ~33 fps. Snapshot file: traces/round-01-prompt.snap.json (YES/NO stage prompt, same build only). Round 2 redirect (r02-redirect-a): own bridge tools in analysis/redirect/r02-redirect-a/tools (rpcd.py socket /tmp/ra-r02.sock, s.py helpers).",
+ "routes": {
+  "boot_to_title": "emulator.start; no input; step 2472 frames -> title 'PRESS START' (snapshot 'title').",
+  "title_to_select": "From title: tap start (hold 4, wait 120), then 7x tap start (hold 4, wait 50) -> stage-select map (frame ~2974).",
+  "select_to_prompt": "From select: tap a (4/60), tap a (4/90), 4x tap a (4/80) -> 'YES A BUTTON / NO B BUTTON' prompt; RAM $31 = highlighted stage (0 on this route).",
+  "prompt_to_stage_k": "At prompt: emulator.memory.write $31=[k] (artificial), tap a (4/200) -> stage k loaded (bank context [10,11,14,15] at load).",
+  "stage_play": "play.py: 8-10 cycles of {right 24, right+a 8, right+a+b 8, b 4, idle 4; every 3rd: down+b 6, up+a 4, select 4; every 4th: left 30, left+a 10}.",
+  "boss_room_k": "From prompt snapshot: $31=k, tap a (4/200), 60 frames, write SectionWarp $5B = LoadSection boss section (stage 0 -> $02, stage 6 -> $0E; even sections $02-$0C carry music $0F and match boss spawn positions), 300 frames.",
+  "boss_defeat": "In a boss room once the boss handler runs BossFlashUpdate: write BossDamage $EE=$10 -> BossDefeated -> type $4F -> PS $15 -> PS $11."
+ },
+ "milestones": [
+  {
+   "id": "S01",
+   "milestone": "Boot copyright, intro cutscenes, title",
+   "route": "boot_to_title",
+   "status": "visited",
+   "result": "Observed banks 4/5, 10/11, 14/15, sound bank 6.",
+   "artificial": false
+  },
+  {
+   "id": "S02",
+   "milestone": "Story briefing and stage-select map",
+   "route": "title_to_select",
+   "status": "visited",
+   "result": "Select map, cursor, briefing text.",
+   "artificial": false
+  },
+  {
+   "id": "S03",
+   "milestone": "Stage 0 bridge (natural pick)",
+   "route": "select_to_prompt + tap a",
+   "status": "visited",
+   "result": "Gameplay; bank 12/13 object code first executed.",
+   "artificial": false
+  },
+  {
+   "id": "S04",
+   "milestone": "Stage 1 city (Wolfduck, natural pick in first session)",
+   "route": "select (cursor moved by time) + a",
+   "status": "visited",
+   "artificial": false,
+   "result": "Visited in the first serve session; that session's trace was lost when the bridge process died, so stage-1 coverage in the map comes from the artificial S05-style route ($31=1)."
+  },
+  {
+   "id": "S05",
+   "milestone": "Stages 2-6 (sewer, tower, woods, girders/clouds, ship)",
+   "route": "prompt_to_stage_k k=2..6 + stage_play",
+   "status": "visited",
+   "result": "Each loaded and played ~700 frames; bank 13 code grew in stages 3-4, bank 12 in 6.",
+   "artificial": true
+  },
+  {
+   "id": "S06",
+   "milestone": "Player death and respawn",
+   "route": "stage 5 snapshot, hold right 60 frames x5 (falls in water)",
+   "status": "visited",
+   "artificial": true,
+   "result": "Death/respawn executed (stage entered artificially)."
+  },
+  {
+   "id": "S07",
+   "milestone": "Pause / gas-weapon menu",
+   "route": "stage 1 snapshot, tap start, down/right, start, select, b",
+   "status": "visited",
+   "artificial": true
+  },
+  {
+   "id": "S08",
+   "milestone": "Game-over screen (CONTINUE A / STAGE SELECT B)",
+   "route": "prompt_to_stage_k with k=8 (invalid stage) -> game-over menu; B returns to stage select; A continues into a black screen",
+   "status": "visited",
+   "artificial": true,
+   "result": "Game-over/continue menu code executed via invalid stage value, not natural game over."
+  },
+  {
+   "id": "S09",
+   "milestone": "$31=7",
+   "route": "prompt_to_stage_k k=7",
+   "status": "attempted",
+   "result": "Game returned to the boot copyright screen with $31=0 (soft reset path)."
+  },
+  {
+   "id": "S10",
+   "milestone": "Natural game over (lives exhausted)",
+   "route": "repeat falls in stage 5",
+   "status": "attempted",
+   "result": "Second-life falls not reproduced in 720 frames; deferred."
+  },
+  {
+   "id": "S11",
+   "milestone": "Boss fights / stage clear",
+   "status": "deferred",
+   "reason": "No RAM contract yet for screen/section progress; spawn lists are per-stage pointer tables at bank 8 $81F3-$8238 keyed on camera ($FB/$FC/$FD). See lead L-001."
+  },
+  {
+   "id": "S12",
+   "milestone": "Final F.O.W.L. stage, ending and credits",
+   "status": "deferred",
+   "reason": "Needs cleared-stage mask or post-boss transition; not identified in round 1. See lead L-001/L-002."
+  },
+  {
+   "id": "S11",
+   "milestone": "Stage clear scene, bonus tally, return to map",
+   "route": "prompt_to_stage_k k=0, 60 frames, write PlayerState $50=$11",
+   "status": "visited",
+   "artificial": true,
+   "result": "$D8D1 -> $9A00 -> $D8F2 scroll loop -> $9B00 tally -> $D95D (round-1 redirect E2)",
+   "evidence": "analysis/redirect/r01-redirect-a/findings.json"
+  },
+  {
+   "id": "S12",
+   "milestone": "Final-stage ending scene",
+   "route": "prompt_to_stage_k k=6, write $50=$11, tap Start between steps",
+   "status": "attempted",
+   "artificial": true,
+   "result": "$D86C -> $A900 text -> LoadStage $0B -> $9280 ending scene executed; scene waits on object states and did not finish within ~1000 traced frames; credits not reached. Next: untraced stepping ~3000 frames.",
+   "evidence": "analysis/redirect/r01-redirect-a/findings.json",
+   "note_r02": "Completed in r02-redirect-a S17 (natural final-boss defeat path, artificial damage)."
+  },
+  {
+   "id": "S13",
+   "milestone": "Boss door transition text",
+   "route": "prompt_to_stage_k k=0, write $50=$14, tap Start",
+   "status": "visited",
+   "artificial": true,
+   "result": "$D9B2 -> $D9DE -> $9E00/$AA00 text -> RTS $DA03",
+   "evidence": "analysis/redirect/r01-redirect-a/findings.json"
+  },
+  {
+   "id": "S14",
+   "milestone": "Boss section (stage 0)",
+   "route": "prompt_to_stage_k k=0, 60 frames, write $5B=$11 $9C=$12 $66=$F0, 150 frames",
+   "status": "visited",
+   "artificial": true,
+   "result": "Section $11 loaded; bank-1 object types $5D/$5E/$69 active; boss fight/defeat not played.",
+   "evidence": "analysis/redirect/r01-redirect-a/findings.json",
+   "note_r02": "r02-redirect-a: section $11 is a timed survival room (type $5E controller, TIME counter), not the boss room; on expiry it warps to PendingSectionWarp $12. See S16 for the real boss."
+  },
+  {
+   "id": "S15",
+   "milestone": "Timed survival room (door index 1)",
+   "route": "stage 0, $5B=$11 $9C=$12 $66=$F0; optional $05F2=$71 to shorten",
+   "status": "visited",
+   "artificial": true,
+   "result": "type $5E timer room; on expiry warp to section $12",
+   "evidence": "analysis/redirect/r02-redirect-a/findings.json"
+  },
+  {
+   "id": "S16",
+   "milestone": "Stage 0 boss fight and defeat",
+   "route": "boss_room_k k=0 section $02; boss_defeat",
+   "status": "visited",
+   "artificial": true,
+   "result": "boss $51 (+$50/$52); defeat chain $4F -> PS $15 victory pose -> PS $11 -> stage-clear scene; 271 Static starts fetched",
+   "evidence": "analysis/redirect/r02-redirect-a/observed-new.json",
+   "snapshot": "analysis/redirect/r02-redirect-a/evidence/bossroom0.snap.json"
+  },
+  {
+   "id": "S17",
+   "milestone": "Final boss, ending and terminal screen",
+   "route": "boss_room_k k=6 section $0E; after 130 frames ObjTimer2[slot of type $61]=7, move it to X $70/Y player-8, tap B (real shot = 8th hit, BossPhase); wait for $62 to land (snapshot); boss_defeat; tap Start every ~30 frames during text",
+   "status": "visited",
+   "artificial": true,
+   "result": "BossPhase/$62 descent, defeat, FinalStageClear text + Hooter scene, StageIndex $0B EndingScene, GameHalt=$FF; final 'THE END' screen persists (1800+ frames, Start ignored); no credits or return to title",
+   "evidence": "analysis/redirect/r02-redirect-a/findings.json",
+   "snapshot": "analysis/redirect/r02-redirect-a/evidence/st6landed.snap.json"
+  },
+  {
+   "id": "S18",
+   "milestone": "Bosses of stages 1-5",
+   "status": "deferred",
+   "reason": "Same contract (sections $04-$0C, BossDamage $EE) and shared BossFlashUpdate/BossDefeated code already observed; individual boss AIs (types $54,$57,$4A,$49 and stage-5 boss) would only add artificial-observation provenance to already-classified Static code. Recipe: boss_room_k with section 2k+2, then boss_defeat."
+  },
+  {
+   "id": "S19",
+   "milestone": "Boss-room entry by the game's own screen-flag warp (stage 0)",
+   "route": "st0 (prompt snapshot, $31=0, A); $5B=$01, run_until PC $E3EA, write $22=$23=$31 $FB=$0520=2 $FD=$0500=15; 60 frames; hold right + A (14 frames) jumps",
+   "status": "visited",
+   "artificial": true,
+   "result": "Artificial placement only; the warp itself is natural: at X=212 the game set SectionWarp=SectionId=$02 (ProbeTileCollision_SectionWarp fetched), LoadSection(2), boss $50/$51/$52 active.",
+   "evidence": "analysis/redirect/r03-redirect-a/evidence/n5-n6-boss-entry.log"
+  },
+  {
+   "id": "S20",
+   "milestone": "All sound ids 0-63 played (driver sweep)",
+   "route": "st0; per id write SndQueue[$DA] and advance $DA; 30 frames each; trace aggregate",
+   "status": "visited",
+   "artificial": true,
+   "result": "SndReadByte high-window path never fetched",
+   "evidence": "analysis/redirect/r03-redirect-a/evidence/n7-sound-sweep.json"
+  },
+  {
+   "id": "S21",
+   "milestone": "Ending scene actor capture",
+   "route": "import r02 st6landed.snap.json, $EE=$10, Start taps during text, 40-60 frame steps",
+   "status": "visited",
+   "artificial": true,
+   "result": "Rider on purple motorcycle ($2F->$B3), small object ($AE), road dashes ($C6), thrown rider ($B4), then THE END",
+   "evidence": "analysis/redirect/r03-redirect-a/evidence/n8-ending.log"
+  }
+ ]
+}

@@ -1,0 +1,169 @@
+{
+ "version": 1,
+ "notes": "Round 1. Input: standard controller port 1 via emulator.input {port:1,buttons:[...]}; Power Pad presses are ARTIFICIAL: run_until PC=$F906 then emulator.memory.write ram $10-$12 (button n -> byte (n-1)//4, bit 8>>((n-1)%4)); autoplay = same injection with the pose expected by the judge at $ADB4 (table $9B82 indexed by $49). Scripts: analysis/tools/batch2.py, batch3.py, ses.py. Traced segments use trace.configure enabled capacity 0 (aggregate coverage only). Frames are NTSC frames via emulator.step unit frame. Coverage union saved to scratch/observed.json (disposable) and merged into map provenance. Round 1 redirect (r1-a1): analysis/redirect/r1-a1/exp1.py scenarios (menu snapshot rebuilt from boot); traced windows kept short (tracing ~15x slower); coverage union in analysis/redirect/r1-a1/cov_union.json and observed_merged.json.",
+ "milestones": [
+  {
+   "milestone": "boot + title demo",
+   "route": "emulator.start; 240 frames traced",
+   "result": "title screen, attract dance ($25=1)",
+   "status": "visited",
+   "evidence": "batch2 'title'"
+  },
+  {
+   "milestone": "mode menu",
+   "route": "title + controller Start (4 frames) + 30 frames",
+   "result": "WHICH WOULD YOU LIKE? menu ($25=2); snapshot 'menu' (session-local; scratch/menu.snap exported earlier at frame 264)",
+   "status": "visited",
+   "evidence": "batch2 'menu'"
+  },
+  {
+   "milestone": "Dance Aerobics level 1 intro/warm-up",
+   "route": "menu; pad $10=$08 (button 1) 1 frame; 60 frames; pad $11=$06 (buttons 6+7) 30 frames; autoplay 600 traced",
+   "result": "WARM UP EXERCISE, instructor animation ($25=5,$26=0,$29=0)",
+   "status": "visited",
+   "evidence": "batch2 'dance_auto'"
+  },
+  {
+   "milestone": "Dance Aerobics judged phase (FOLLOW ME)",
+   "route": "as above, autoplay 2400 untraced then 600 traced",
+   "result": "FOLLOW ME judged phase reached after ~2400 untraced autoplay frames; 600 traced autoplay frames kept mistakes counter $2A=10 (no mistakes) => pose table $9B82 semantics confirmed.",
+   "status": "visited",
+   "evidence": "analysis/evidence/round-001/batch3.log (l1_follow_*)"
+  },
+  {
+   "milestone": "pause / abort",
+   "route": "dance started; controller Start, Start, Select",
+   "result": "$24 bit6 set ($24=64) abort path",
+   "status": "visited",
+   "evidence": "batch2 'pause_select'"
+  },
+  {
+   "milestone": "Pass Stamp -> level 8",
+   "route": "menu; pad button 2 ($10=$04); stamps 5,3,9,7,4,8,10 (1 frame each + release, 20 frames apart); button 6 confirm; 120 frames",
+   "result": "LEVEL 8 night studio, REMAINING 64 ROUTINES ($29=7,$28=64,$4F=4). Natural built-in shortcut (pad presses injected).",
+   "status": "visited",
+   "evidence": "batch2 'passstamp7', scratch/b2_passstamp7.png"
+  },
+  {
+   "milestone": "Pass Stamp wrong code",
+   "route": "stamps 1,2 then button 6",
+   "result": "level stays 1 ($29=0)",
+   "status": "visited",
+   "evidence": "batch2 'passstamp_bad'"
+  },
+  {
+   "milestone": "Pad Antics: Tune Up / Mat Melodies / Ditto",
+   "route": "menu; button 3 ($10=$02); 60 frames; button 1/2/3; 360 frames of injected pad presses",
+   "result": "each game entered ($26=1, $29=$80/$81/$82)",
+   "status": "visited",
+   "evidence": "batch2 'antics0..2'"
+  },
+  {
+   "milestone": "Aerobic Studios 5 / 20",
+   "route": "menu; button 4 ($10=$01); 60 frames; button 1 or 4; 60 frames; stand 6+7; autoplay 400",
+   "result": "studio songs started ($26=2, $29=8 / 11)",
+   "status": "visited",
+   "evidence": "batch2 'studio0','studio3'"
+  },
+  {
+   "milestone": "Dance with random wrong steps",
+   "route": "dance start; injected pad button every 6 frames for 400 frames",
+   "result": "no new coverage beyond earlier warm-up",
+   "status": "visited",
+   "evidence": "batch2 'dance_random'"
+  },
+  {
+   "milestone": "Level clear / ending",
+   "route": "Pass Stamp to level 8, stand 6+7, autoplay 2400 untraced (l8_follow); ARTIFICIAL emulator.memory.write ram $28=[1]; autoplay 300 => $28=0; then 300 autoplay + 600 frames traced",
+   "result": "Level 8 remaining 0 -> 'RELAX AND ENJOY.' end sequence (instructor gone, level/remaining boxes cleared). Level 1 with $28=1 took ~2400 frames to reach 0, continued with FOLLOW ME (no level-up seen within 900 traced frames). Post-ending state not observed.",
+   "status": "visited (artificial)",
+   "evidence": "analysis/evidence/round-001/batch3.log, b2_end_l8_after.png"
+  },
+  {
+   "milestone": "Mistakes / fail path",
+   "route": "l1_follow snapshot, no pad input, 900 traced frames",
+   "result": "$2A mistakes-remaining 10 -> 6; game continues",
+   "status": "visited",
+   "evidence": "analysis/evidence/round-001/batch3.log, b2_l1_fail.png"
+  },
+  {
+   "milestone": "Level 8 judged phase",
+   "route": "Pass Stamp level 8 + autoplay 2400 untraced + 600 traced",
+   "result": "night studio, no mistakes",
+   "status": "visited",
+   "evidence": "b2_l8_follow_auto.png"
+  },
+  {
+   "milestone": "Natural level clear / credits after end sequence",
+   "route": "not attempted beyond 900 frames",
+   "result": "Superseded by r1-a1 entries below (natural level clear, ending, post-ending title).",
+   "status": "visited (round 1 redirect; see new entries)",
+   "evidence": "lead L006; analysis/redirect/r1-a1/run4.out"
+  },
+  {
+   "milestone": "Session end via controller Select (all modes)",
+   "route": "menu snapshot (boot 240f + Start); pad choice injected (mode 0: $10=$08; antics: $10=$02 then $08; studio: $10=$01 then $08, stand $11=$06 30f); 120f; controller Select 4f; 200f traced; untraced until $25 leaves 6; 160f traced",
+   "result": "Mode 0: Result_Mode0 'passed' (Level 0->1), results screen ~840f, replay at state 5. Mode 1 (Pad Antics): Result_Mode1 -> title (state 1). Mode 2 (Studio): Result_Mode2 -> results -> level select (state 3). $B14E-$B154 executed in all.",
+   "status": "visited",
+   "evidence": "analysis/redirect/r1-a1/run4.out (sel_dance/sel_antics/sel_studio)",
+   "round": "1 redirect r1-a1"
+  },
+  {
+   "milestone": "Natural level clear (level 1)",
+   "route": "menu; $10=$08; 60f; stand $11=$06 30f; then frames in 100f chunks with ARTIFICIAL emulator.memory.write ram $2A=[10] after each chunk (no pad input); last 1000f snapshot reloaded and traced to the end",
+   "result": "Class completes when move list ends (~15600 frames): 'CONGRATULATIONS! YOU COMPLETED THIS LEVEL. WRITE DOWN THIS LEVEL AND YOUR PASS STAMP' (pass 5, class 1); Level 0->1; replay after ~620f. PhaseEnd_SessionDone ($A9F8) observed.",
+   "status": "visited (artificial mistakes refresh)",
+   "evidence": "analysis/redirect/r1-a1/run4.out, analysis/redirect/r1-a1/natural_l1_result.png",
+   "round": "1 redirect r1-a1"
+  },
+  {
+   "milestone": "Fail path to results",
+   "route": "menu; $10=$08; stand 6+7; no input; 400f chunks untraced, last chunk traced",
+   "result": "MistakesLeft 0 after ~6400f -> failed results ($24 bit5) -> replay same level (state 4).",
+   "status": "visited",
+   "evidence": "analysis/redirect/r1-a1/run4.out (fail_l1)",
+   "round": "1 redirect r1-a1"
+  },
+  {
+   "milestone": "Ending (Aerobic Superstar crown)",
+   "route": "Pass Stamp 5,3,9,7,4,8,10 + button 6 (level 8); stand 6+7; 120f; controller Select -> ending. Alternative natural class end: ARTIFICIAL ram $44 (MoveIndex)=[15] 20f after start + $2A=[10] refresh -> class ends after the last move (~4500f)",
+   "result": "'HERE IS YOUR AEROBIC SUPERSTAR CROWN!' screen (GameMode 3, music $1A); persists >4000 frames without input.",
+   "status": "visited",
+   "evidence": "analysis/redirect/r1-a1/ending_crown.png, analysis/redirect/r1-a1/end_mi_crown.png, analysis/redirect/r1-a1/run3.out, analysis/redirect/r1-a1/run5.out",
+   "round": "1 redirect r1-a1"
+  },
+  {
+   "milestone": "Post-ending",
+   "route": "ending screen + controller Select (4f) + 200f",
+   "result": "Returns to title (state 0 -> 1, GameMode 0, Level kept 7). No credits sequence.",
+   "status": "visited",
+   "evidence": "analysis/redirect/r1-a1/after_ending_title.png, analysis/redirect/r1-a1/run4.out (end_leave)",
+   "round": "1 redirect r1-a1"
+  },
+  {
+   "milestone": "Higher-class natural play (levels 2-8 full classes)",
+   "route": "not run in full (level 8 = 64 routines, ~32000+ frames)",
+   "result": "Representative class end covered by level 1 natural and level 8 MoveIndex shortcut",
+   "status": "deferred (diminishing value; Level 3 repeat class now played naturally in r2-a1, Level 7 end via MoveIndex shortcut in r1-a1; Levels 1,2,4-6 and Studio 8-11 differ only in move-list data bounded by L005/L009)",
+   "evidence": "lead L005 move-list proof",
+   "round": "1 redirect r1-a1"
+  },
+  {
+   "milestone": "Natural Level-3 class (Pass Stamp 3 stamps, ClassRepeat class) to completion",
+   "route": "boot, menu, Pass Stamp (injected pad buttons 5,3,9 then 6), Start dance; ARTIFICIAL $2A=10 every 100 frames; ~22000 frames",
+   "result": "RoutinesLeft 16->0 with MoveIndex 0 (8 routines) then 1 (8 routines); terminator reached at RoutinesLeft 0; CONGRATULATIONS / PASS 7 CLASS 4 screen",
+   "status": "visited",
+   "evidence": "analysis/redirect/r2-a1/exp2.log, r2a1_l3_result.png",
+   "round": "2 redirect r2-a1"
+  },
+  {
+   "milestone": "Level-0 class end with ROM Read trace on MoveVariantPtrs[0]",
+   "route": "boot, menu, Dance Aerobics (injected pad 4), ARTIFICIAL $2A refresh; traced frames 14563-14963",
+   "result": "class ended normally; 0 reads of file 0x6C85-0x6C86",
+   "status": "visited",
+   "evidence": "analysis/redirect/r2-a1/exp3.log",
+   "round": "2 redirect r2-a1"
+  }
+ ],
+ "coverage_summary": "Union of traced segments: 3543 unique ROM instruction starts (bank2 945, bank3 1466, bank4 197, bank5 361, bank7 574) + RAM $0191/$0194. Every observed instruction is also reached by the static traversal."
+}

@@ -1,0 +1,184 @@
+[
+ {
+  "milestone": "Boot: license + title (Cyberball, (c)1991 Atari Games/Tengen, presented by Jaleco)",
+  "route": "emulator.start; 700 frames",
+  "status": "visited",
+  "result": "Title reached ~frame 800; banks 10/11 then 4/5 active",
+  "evidence": "analysis/evidence/round1/observed-contextual-roots.json"
+ },
+ {
+  "milestone": "Main menu (Players 1/2-DUEL/2-TEAM, Level ROOKIE/ADVANCED, OPTIONS)",
+  "route": "title + start (6 frames) + ~300 frames",
+  "status": "visited",
+  "result": "Menu ignores input ~2 s while PCM speech plays with NMI masked (bank6 $8064 loop)",
+  "evidence": "same"
+ },
+ {
+  "milestone": "Options screen (highlight per team, sound, music toggles)",
+  "route": "menu: down x2 (6f press, 20f gap), a; toggles right/left/down; start returns",
+  "status": "visited",
+  "result": "banks 2/3 mapped for screen",
+  "evidence": "same"
+ },
+ {
+  "milestone": "1P ROOKIE game: kickoff, receive, offense play select, live plays",
+  "route": "menu start; a on kickoff prompts; a/b + directions",
+  "status": "visited",
+  "result": "Play-select screen (PASS/OPTION/RUN, ball COOL/WARM), field scrolling, clock running",
+  "evidence": "same"
+ },
+ {
+  "milestone": "2-DUEL ADVANCED: team select for both ports, defense play select (ZONE/NICKEL/BLITZ/PREVENT)",
+  "route": "menu: up,right,up,right, start; P1 up+left+a; P2 up+right+a (port 2)",
+  "status": "visited",
+  "result": "Team select (Crush/Invasion/Thunder/Machine); defense set screen reached by autoplay seed 1 (1500 frames)",
+  "evidence": "analysis/snapshots/duel_start.snap (same-build snapshot at 2-duel kickoff dialog)"
+ },
+ {
+  "milestone": "Halftime / quarter end",
+  "route": "Load analysis/snapshots/duel_start.snap (emulator.snapshot.import), write RAM via emulator.memory.write, then random two-port inputs (analysis/redirect/r1-a/tools/lib.py auto, seed 3; tools/exp.py NAME PATCHES SEED TOTAL TRACE_FROM); patches $0669=00 $0670=05 (clock 0:05) [+ $0673=02 for period 3]; exp.py e1 / e2",
+  "status": "visited",
+  "reason": null,
+  "result": "Artificial: clock ran out at frame ~924, play ended ~1020, 'END OF PERIOD' scoreboard (6 period columns) at ~1216, Period $0673 0->1 (e1) and 2->3 (e2); with Period 3 the ShowFinalScoreScreen path ($C1C5 static region, bank 3 $BC00 screen) executed (screen faded quickly because random buttons skip it). Next period kickoff follows.",
+  "evidence": [
+   "analysis/redirect/r1-a/evidence/e1.log",
+   "analysis/redirect/r1-a/evidence/e1_end_of_period.png",
+   "analysis/redirect/r1-a/evidence/e2.log",
+   "analysis/redirect/r1-a/evidence/e1.ctx.json.gz",
+   "analysis/redirect/r1-a/evidence/e2.ctx.json.gz"
+  ]
+ },
+ {
+  "milestone": "Team funds / upgrade shop",
+  "route": "duel_start.snap + patches $069C=00,$069D=02 (FundsA=$0200), $00DC=02 $00DD=02 (QbCondition<3); random inputs seed 3; exp.py e4b (trace from 700)",
+  "status": "visited",
+  "reason": null,
+  "result": "Artificial: after the offense play select, OfferRobotUpgrade ran (static $D7FB region 111 B observed). Random inputs did not buy (funds unchanged); purchase branch not exercised. The shop is a between-plays upgrade offer, not a separate menu.",
+  "evidence": [
+   "analysis/redirect/r1-a/evidence/e4b.log",
+   "analysis/redirect/r1-a/evidence/e4b.ctx.json.gz"
+  ]
+ },
+ {
+  "milestone": "Game end / win-loss / championship ending",
+  "route": "Load analysis/snapshots/duel_start.snap (emulator.snapshot.import), write RAM via emulator.memory.write, then random two-port inputs (analysis/redirect/r1-a/tools/lib.py auto, seed 3; tools/exp.py NAME PATCHES SEED TOTAL TRACE_FROM); patches $0669=00 $0670=05 $0673=05 $06CA=06 (side A leads 6-0); exp.py e3 then tools/cont.py e3b from its end snapshot",
+  "status": "visited",
+  "reason": null,
+  "result": "Artificial: at 0:00 in period index 5 with unequal score, RemoveLosingRobots/crane removed side B robots one by one (~1500 frames, bank 12 $8C9B region executed), PeriodEndScreen -> Period 6 -> MatchOver=1 -> MainLoop_GameOver ($E0E0) -> ReturnToTitleIfOver ($F9CC) -> title menu. No separate championship/ending screen exists on this path (2-DUEL).",
+  "evidence": [
+   "analysis/redirect/r1-a/evidence/e3.log",
+   "analysis/redirect/r1-a/evidence/e3_crane.png",
+   "analysis/redirect/r1-a/evidence/e3b.log",
+   "analysis/redirect/r1-a/evidence/e3b_title_after_game_end.png",
+   "analysis/redirect/r1-a/evidence/e3.ctx.json.gz",
+   "analysis/redirect/r1-a/evidence/e3b.ctx.json.gz"
+  ]
+ },
+ {
+  "milestone": "2-TEAM mode",
+  "route": "Natural inputs (no RAM patch): emulator.start, 1400 frames idle, right (8f hold, 40f gap) x2 on PLAYERS row, start (6f, 400f wait), then random inputs both ports seed 11 for 1500 frames untraced, traced 450 frames seed 12 (tools/e8.py). Note: menu input is ignored before ~frame 1300 (PCM speech).",
+  "status": "visited",
+  "reason": null,
+  "result": "PlayerMode $0650=2; team select and kickoff, live play with clock running (2:50); 338 B of static code observed in the traced window.",
+  "evidence": [
+   "analysis/redirect/r1-a/evidence/e8.log",
+   "analysis/redirect/r1-a/evidence/e8_2team_play.png",
+   "analysis/redirect/r1-a/evidence/e8.ctx.json.gz"
+  ]
+ },
+ {
+  "milestone": "Ball explosion + crane (BallHeat reaches 6)",
+  "route": "Load analysis/snapshots/duel_start.snap (emulator.snapshot.import), write RAM via emulator.memory.write, then random two-port inputs (analysis/redirect/r1-a/tools/lib.py auto, seed 3; tools/exp.py NAME PATCHES SEED TOTAL TRACE_FROM); patches $00DC=00 $00DD=00 $06B4=05; exp.py e5",
+  "status": "visited",
+  "result": "Artificial: AdvanceDown incremented BallHeat to 6 -> ExplodeBall/ExplosionAnimation -> CraneClearsBall (crane sprite carries the wreck); bank 14 $DD12 and bank 12 $8C9B/$91B6/$9273 regions executed. QbCondition 0 did not trigger ReplaceRobotSequence within 1300 frames (see robot-replacement entry).",
+  "evidence": [
+   "analysis/redirect/r1-a/evidence/e5.log",
+   "analysis/redirect/r1-a/evidence/e5_crane_after_explosion.png",
+   "analysis/redirect/r1-a/evidence/e5.ctx.json.gz"
+  ]
+ },
+ {
+  "milestone": "Attract demo",
+  "route": "boot, idle (tools/e7.py)",
+  "status": "visited",
+  "result": "see 2-TEAM/demo entry; demo = 1P coach/team selection driven by DemoInputTable",
+  "evidence": [
+   "analysis/redirect/r1-a/evidence/e7.log"
+  ]
+ },
+ {
+  "milestone": "Reserve quarterback replacement (QbCondition 0)",
+  "route": "continue from e5 end snapshot, rewrite $00DC=00 $00DD=00, inputs seed 7 every 10 frames (tools/e6.py 450 1000)",
+  "status": "visited",
+  "result": "Artificial: next MainLoop iteration runs ReplaceRobotSequence: 'RESERVE QUARTERBACK REPLACES DESTROYED ROBOT! MATERIAL: PLASTIC SPEED: SLOW' (bank 2 $B400 screen), $00DD 0->4; static $D8DC region 94 B observed.",
+  "evidence": [
+   "analysis/redirect/r1-a/evidence/e6.log",
+   "analysis/redirect/r1-a/evidence/e6_reserve_qb_screen.png",
+   "analysis/redirect/r1-a/evidence/e6.ctx.json.gz"
+  ]
+ },
+ {
+  "milestone": "Round-2 disassembly: no new gameplay run",
+  "route": "n/a",
+  "status": "deferred",
+  "result": "All listed milestones already visited (round 1 + r1-a). Remaining candidate (upgrade purchase branch, ~100 B static, recipe e4b patches + press A at the offer after frame ~800) judged a small gain; not run in pass-002. Disk ~1.9 GB free.",
+  "evidence": [
+   "analysis/handoffs/round-2-disassembly.md"
+  ]
+ },
+ {
+  "milestone": "Upgrade purchase (YES on the team-funds offer)",
+  "route": "Artificial: emulator.start + snapshot.import analysis/snapshots/duel_start.snap; memory.write $069C=00,02 (FundsA=$0200) $00DC=02,02 (QbCondition A/B=2); random 2-port inputs (lib.auto choices, seed 3) stepped by emulator.run_until PC==$D84B (max step*12000 ops); 150 idle frames; trace aggregates on; port 1: left 8f, release 8f, A 8f, release 8f; 150 frames. Script analysis/redirect/r2-a/tools/e9.py 3",
+  "status": "visited",
+  "result": "Offer reached ~frame 1082 (ActivePlayer 0, 2-DUEL). Screen 'BLUE TEAM SPEND $30,000 TO UPGRADE SMOKING PLAYER? YES/NO', TEAM FUNDS $51200. After left+A: FundsA $0200->$00D4, QbCondition $DC 2->5. 125 B Static code observed (lead R2-1). RAM-patched: execution evidence only, not natural reachability.",
+  "evidence": [
+   "analysis/redirect/r2-a/evidence/e9.log",
+   "analysis/redirect/r2-a/evidence/e9_upgrade_offer_left_selected.png",
+   "analysis/redirect/r2-a/evidence/e9_end.png",
+   "analysis/redirect/r2-a/evidence/e9.ctx.json.gz",
+   "analysis/redirect/r2-a/evidence/e9-coverage.txt"
+  ]
+ },
+ {
+  "milestone": "1P / championship ending (later-game terminal screen)",
+  "route": "Static review (no run): MainLoop_GameOver $E0E0 -> ReturnToTitleIfOver (no PlayerMode test) -> TitleScreen",
+  "status": "unavailable",
+  "reason": "No mode-specific ending or championship path exists in code; every mode returns to the title after the match-over crane/scoreboard sequence already visited (r1-a e3/e3b). 1P differs only by the opposing-coach select (visited in attract demo e7).",
+  "result": "Reviewed in round-2 redirect r2-a (notes Q5).",
+  "evidence": [
+   "analysis/redirect/r2-a/notes.md",
+   "analysis/redirect/r1-a/evidence/e3b.log"
+  ]
+ },
+ {
+  "milestone": "Round-3 disassembly gameplay review",
+  "route": "none run",
+  "status": "deferred",
+  "reason": "All milestones already visited or recorded unavailable (rounds 1-2); remaining Static code is statically connected or unreferenced, further play would change provenance only at ~1 traced frame/s (TK-002). Upgrade purchase e9 evidence reused for R2-1 (no re-run).",
+  "result": "No new scenarios in pass-003.",
+  "evidence": [
+   "analysis/handoffs/round-3-disassembly.md"
+  ]
+ },
+ {
+  "milestone": "Pre-kickoff yard-marker sweep with sound effect 2 (round-3 redirect check)",
+  "route": "Natural (no RAM patch, no input): emulator.start + snapshot.import analysis/snapshots/duel_start.snap; run_until PC==$AA77 (ShowYardMarkerSprites, reached without buttons); step 1 frame at a time logging $AF/$B0, $06D0/$06D1; second run logs PlaySfx ($C270) entries. Scripts analysis/redirect/r3-a/tools/sfx2.py, sfx2b.py",
+  "status": "visited",
+  "result": "Effect 2 started at entry, step 2 at frame 61, replaced at frame 154 (PlaySfx 0 from YardMarkers_Done, then 0/$0A); step 3 ($92FB) never ran. Next PlaySfx A=5 at frame 710.",
+  "evidence": [
+   "analysis/redirect/r3-a/evidence/sfx2.log",
+   "analysis/redirect/r3-a/evidence/sfx2b.log",
+   "analysis/redirect/r3-a/notes.md"
+  ]
+ },
+ {
+  "milestone": "Round-3 redirect later-game/ending review",
+  "route": "Static review of scenarios.json (no new route)",
+  "status": "deferred",
+  "reason": "Every later-game milestone visited (halftime, game end/crane, upgrade purchase, reserve QB, explosion/crane, 2-TEAM, attract) and the ending is unavailable by code (MainLoop_GameOver mode-independent, r2-a Q5); no new shortcut exists.",
+  "result": "No further gameplay needed.",
+  "evidence": [
+   "analysis/redirect/r3-a/notes.md"
+  ]
+ }
+]

@@ -1,0 +1,55 @@
+# Commentary progress
+
+Prepared verified baseline. All semantic review entries are pending.
+
+## Round 1 commentary (checkpoint pass-001, 2026-12-01)
+
+Scope: the whole current source (525 phase-1 regions; 531 review entries incl. 6 unknown
+ranges). Status: current-source readability pass complete; final editorial audit pending.
+
+Method: commentary/source/game.asm is rebuilt deterministically from the frozen
+commentary/before/game.asm plus annotation files workspace tools/cmt/ann/*.txt by
+tools/cmt/gen.py (labels, branch names, RAM/hardware/constant symbols, block and inline
+comments, data label splits; exact bytes preserved). tools/cmt/review.py refreshes
+review.json. To continue: edit ann/*.txt, run `python3 tools/cmt/gen.py`, then
+`python3 /root/romatlas/scripts/commentary.py verify .` and `read .`.
+
+Results:
+- 460 global labels (every jsr target and every code-region entry named; no Sub_/region_
+  names left), 672 local branch labels (descriptive where meaningful; ~85 mechanical
+  @loop/@skip/@return), ~200 RAM/hardware symbols and button/pickup/joypad constants;
+  no raw RAM operands remain except page bases in the reset RAM clear.
+- Headers for all routines and data tables; inline comments in long routines.
+- Major systems explained: sound driver, NMI/hooks, status split, VRAM queue, text,
+  attract demo, title/level select/intro, floor phase (tiles, push blocks, doors,
+  elevator, bombs/detonators), room phase (player state machine, pickups, enemies and
+  generators, camera, room scripts read from CHR ROM), object animation engine,
+  metasprite drawing, scripts (34 opcodes), fades, scoring.
+- review.json: all 531 entries reviewed with summaries/source locations, 646 units;
+  editorial_audit left pending (final acceptance only).
+- Verification: commentary.py verify -> byte_identical true (commentary/verification.json);
+  reading-after.asm refreshed.
+
+Unresolved: see uncertainties.md.
+
+## Round 2 (checkpoint pass-002)
+
+- Map/state changed (pass-001 -> pass-002), so the whole round-1 commentary was preserved in
+  analysis/round-1/commentary/ (plus tools/cmt snapshot in analysis/round-1/tools-cmt/) and
+  commentary/ was re-prepared from pass-002 (569 scaffold entries).  Annotations are keyed by CPU
+  address, so round-1 names/comments/review carried over; affected records were revised.
+- Changed regions: DemoInputScript grows to 62 bytes (stale $93d7 note removed); new code
+  UnreachedFrameTail_B345/_B495; 40+ new data sub-regions labelled with map names (BgPalettePtrHi,
+  BgPalettes, SpritePalettes, RoomMetatiles, FloorMetatiles (was MetatileData_C5AC),
+  AnimScripts, Set0FrameSizes..Set4Metasprites, Set3FrameWidths (was FrameWidths),
+  Set3FrameHeights, FloorScripts, DataTail_FFB5) with format headers.
+- Fixes: EnemyAI_20 probe offsets $08/$ff (were a false ElevatorHighNametableRle+263 pointer);
+  CheckTargetsFilled/RestoreTargetsOpened door tables (were DoubleLineTiles+461) now
+  DoorKindMetatiles-1 / DoorNeighbourMetatiles-1 via new gen.py 'O' operand directive;
+  RoomPalettes and SpawnTemplates immediate bases symbolised; PickJumpHeight header formula
+  corrected; GfxSet table split into 7 named tables; SoundPeriodTable/SoundTrackTable0-3 split
+  (L-014 conflict resolved in commentary); 13 remaining generic @loop/@skip labels renamed;
+  headers added for 9 small tables; raw RAM addresses in prose replaced by symbols.
+- review.json: 569/569 entries reviewed, 674 units; editorial_audit pending.
+- Verification: commentary.py verify -> ok, byte_identical true (game.asm sha256 e6e7ad85...);
+  reading-after.asm refreshed with read.
