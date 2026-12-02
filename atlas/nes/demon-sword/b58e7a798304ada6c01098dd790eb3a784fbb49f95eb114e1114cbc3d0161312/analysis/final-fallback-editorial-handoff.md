@@ -1,0 +1,11 @@
+# Final fallback editorial acceptance
+
+Accepted current-source readability and final editorial review for pass-004-user-fallback. Supported `python3 /root/romatlas/scripts/commentary.py audit .` passed: ok=true, byte_identical=true, 824 reviewed scaffold entries, 1079 reviewed unit records, editorial_audit=true. Audit performed a fresh supported verification and refreshed reading-after.asm after the last source edit.
+
+Reused sound prior accepted reviews, including the 697 meaningful units and 382 local fragment records. Inspected the complete round03 source diff, the fallback's predecessor/independent resource successor, shared-return dependency and IRQ comparison. Corrected one stale IRQ comparison in source and eight stale summary instances across four dependent inventory entries/units. No line counts or source references shifted. Current review partitions exactly match current map; state, checkpoint pass-004, frozen commentary baseline and phase1-state match current. No pending entries, units or readability ranges remain.
+
+Mapping totals are 32,805 Code, 98,283 Data, 131,072 Image: 262,160 bytes and zero map gaps. Physical [111280,111281), PRG13/CPU $B2A0 under [12,13,14,15], is the sole Manual user fallback. Its $60 is preserved exactly; empty return versus resource constant remains unresolved. Map coverage is complete under the user's exception; evidence-backed structural roles cover 262,159 bytes. No new structural proof, semantics or natural reachability is claimed.
+
+Current uncertainties and progress supersede the pre-fallback terminal coverage claim. The complete historical prior tree and prior handoffs remain unchanged. Coordinator owns final handoff and archive-options document selection; no archive execution or deletion performed.
+
+Exact evidence: analysis/fallback-round03/final-editorial-evidence.json and commentary/audit.json. ROM SHA256 b58e7a798304ada6c01098dd790eb3a784fbb49f95eb114e1114cbc3d0161312. game.asm SHA256 a2d3b3429a36d80548d0494033f91d44e9b0a242595d3938e41243ffa0a6e48b; symbols.inc d682e4d611db4d388ad6fca5c07fcaf540d8d0111b459bbb9895a159e01418b7. No blockers. No new toolkit issues; existing NES-001 remains in analysis/toolkit-issues.md. No ROM/toolkit/map/state changes, research, execution experiments, publication, archive or deletion.

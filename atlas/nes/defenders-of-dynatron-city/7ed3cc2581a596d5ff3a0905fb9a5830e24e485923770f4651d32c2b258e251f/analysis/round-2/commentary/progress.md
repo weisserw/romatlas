@@ -1,0 +1,53 @@
+# Commentary progress
+
+(Round-1 record carried from analysis/round-1/commentary/progress.md; round-1 paths now refer to that preserved copy.)
+
+## Round 1 (2026-12-02) - complete for current classified source
+- Prepared from checkpoint pass-001 (prepare verified the frozen before/ byte-identical).
+- Method: hand-written annotation files commentary/notes/*.ann (RAM/hardware symbols, routine and
+  branch labels, block comments, notes, data labels, unknown-block notes) applied to the frozen
+  before/game.asm by analysis/tools/commentate.py (labels/operand spellings/comments only; every
+  rebuild verified byte-identical).  analysis/tools/review_update.py fills review.json from the result.
+  To continue editing, either edit the .ann files and re-run commentate.py, or edit source/ directly
+  (then the .ann files are only history - do not re-run the tool over hand edits).
+- Coverage: all 513 code regions (25,527 B, banks 3/5/8/9/10/11/12/13/14/15): 1715 code labels
+  (12 mechanical branch names), 325 routine/block comments, 232 RAM/hardware equates, 43 named
+  ROM data tables (CPU-anchored labels), 46 resolved cross-bank call targets; every code run has a
+  header or continuation note.  All data blocks carry a note (with code consumers when found); all
+  unknown blocks carry a boundary/uncertainty note, 11 with concrete leads.
+- review.json: all 1450 scaffold entries reviewed with summary/source; 322 routine units plus
+  per-region part units; editorial_audit left pending (final acceptance only).
+- Verification: commentary.py verify -> byte_identical true (commentary/verification.json);
+  reading copy refreshed (commentary/reading-after.asm).
+- Unresolved: see uncertainties.md and the round-1 commentary handoff (redirect questions).
+
+## Round 2 (2026-12-02) - complete for current classified source (checkpoint pass-002)
+- Map changed (pass-001 -> pass-002), so the whole round-1 commentary/ was moved to
+  analysis/round-1/commentary/ (preserved, not edited) and commentary/ was re-prepared from pass-002
+  (prepare: byte_identical true; 1567 scaffold entries).
+- Carry-forward: commentary/notes/*.ann copied and re-applied to the new before/ by
+  analysis/tools/commentate.py.  All round-1 labels/heads/notes still landed on instruction starts
+  (code classification only grew); 1069 scaffold entries with identical (offset,length,kind) keep
+  round-1 review credit (`carried_from`), the rest were reviewed this round (`reviewed_in`).
+- Stale round-1 text invalidated and rewritten where the new code changed it: 11 unknown-block
+  lead notes (now code/data), call notes to $BF50/$AE5B/$BA8A/$BEC8/$BE10, heads of
+  RunVramQueue/VramJob_Copy4, ResetVramAddrAndSplit, ThinkType12_CallBank1, ScriptCmd28_InitObject2,
+  CallBank11Ba8a, ScriptDrainPower, ScriptKnockedBack, ScriptPlayerJump, RemoveObjectWithSound,
+  Type11 fragments, CollectItem fragments (ex HeroMsgFragment_*), ShowEnding, CheckStageClear,
+  Mode7 tail, BuildHeroPanel, IRQ vectors, UpdateSplitScroll, PlayStyle/HeroItemBits symbols.
+- New commentary (files 20-23): bank 1 type-12 controller; bank 8 InteriorMain (mode 0) and
+  PlatformMain (mode 1) with exits/guards/items/rooms/level scripts; city-map markers across the
+  bank 8/9 seam; bank 9 CityMapMain (mode 6), map cursor, Mode7Main/HeroSelectSetup, ending tail,
+  text-list rows, ShowHeroPage; bank 11 BuildSplitSceneRow/DrawSpritePicture; bank 12 flight
+  movement and MoveObjXWithWalls; bank 13 ScriptItemPickup, ChooseAnimType11, NudgeHeroDepth; bank
+  14 VramJob_Copy16, SpawnTypeF8Object, CollectItem/RandomItemBonus/PickBonusMessage; bank 15
+  AnimEndNoChange, ApplyTargetPalette, IrqVector_Scroll0/IrqResetScroll.  ~90 data tables named.
+- Tool changes (workspace-local): commentate.py handles BIT-skip branch targets (Label+1, `bit`
+  keeps numeric operand with a "BIT skip" note), branches into data (bank 1 anomaly), a `raw`
+  directive for RAM reused as scratch ($DE/$DF), and gap-aware "Continues X" notes;
+  review_update.py carries round-1 review credit by physical range and locates every entry.
+- Totals: 2078 code labels (0 address-only; 296 owner-qualified Skip/Loop/Return branch names),
+  243 RAM/hardware symbols, 384 block comments, 380 routine units in review.json.
+- Verification: commentary.py verify -> ok, byte_identical true (commentary/verification.json);
+  reading copy refreshed (commentary/reading-after.asm).
+- Deferred: none for classified source.  Unknown bytes keep notes; editorial_audit pending.

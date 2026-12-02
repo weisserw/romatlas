@@ -1,0 +1,98 @@
+{
+  "version": 1,
+  "round": "r001",
+  "input_schema": "NES emulator.input buttons array, port1/2; releases buttons:[]; reassert after snapshot import",
+  "prg_context": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "milestones": [
+    {
+      "milestone": "startup/title/attract cockpit",
+      "status": "visited",
+      "route": "Reset then cumulative frame advancement to1470; initial button/pressed calls were ignored; no gameplay-input claim for these routes.",
+      "evidence": [
+        "analysis/evidence/r001-release.ppm",
+        "analysis/evidence/r001-cheat.snapshot"
+      ],
+      "trace": "3,071 unique startup instructions; aggregate_dropped=0; detail capacity0 intentional"
+    },
+    {
+      "milestone": "accepted Start and cheat unlock",
+      "status": "visited",
+      "route": "analysis/scratch/actual.py: import r001-later.snapshot; port1 Start60 frames/release60; port2 Down+Select with B3 pulses of3 frames and releases3, release3. Unlock RAM38=39=3.",
+      "evidence": [
+        "analysis/evidence/r001-actual1-ram.json",
+        "analysis/evidence/r001-actual-contexts.json"
+      ],
+      "natural": true
+    },
+    {
+      "milestone": "initial sideview transition / next stage",
+      "status": "visited",
+      "route": "actual.py port2 Right+A+Start3/release90 up to10 times; traces at1,2,4,8 with port1Right+A5/release2.",
+      "result": "03D pointer switched EC38/EE74; stage5F advanced0->1. Short transition captures alone not proof of complete stage visits.",
+      "evidence": [
+        "analysis/evidence/r001-actual4-ram.json",
+        "analysis/evidence/r001-actual.snapshot"
+      ]
+    },
+    {
+      "milestone": "stage3 and stage7 active cavern",
+      "status": "visited",
+      "artificial": true,
+      "route": "analysis/scratch/shortcut.py: restore actual.snapshot separately, release both ports; RAM5F=stage-1,18=41,3B=CD,3C=FF; advance300(max20M ticks,10s). Then visit.py restore respective stage snapshot, right+A up to600frames(max50M ticks,20s), trace5frames after.",
+      "result": "Different arrival planets and active patterned cavern gameplay with objects, shooting/collisions and life decrement; stage values3/7 confirmed.",
+      "evidence": [
+        "analysis/evidence/r001-stage3.snapshot",
+        "analysis/evidence/r001-stage7.snapshot",
+        "analysis/evidence/r001-visit3.ppm",
+        "analysis/evidence/r001-visit7.ppm",
+        "analysis/evidence/r001-visit3-contexts.json",
+        "analysis/evidence/r001-visit7-contexts.json"
+      ]
+    },
+    {
+      "milestone": "boss/final terminal ending",
+      "status": "visited",
+      "artificial": true,
+      "route": "analysis/redirect/r001-a/final-encounter.py restores success-exit.snapshot, patches84=75,3B=E9,3C=BD,18=1; fixed PRGbanks[0,1,2,3], ROM unchanged. Main initializer supplies0692=80. Three bounded120frame requests, middle Fire, yielded0693=3. Resume encounter.snapshot with both ports released via ending-home.py and ending-home2.py; bounded calls may timeout and still advance state.",
+      "result": "Visually inspected welcome and HOME AGAIN ending messages. Artificial progression and accepted Fire established this scenario; natural full-game victory not claimed. Trace-enabled continuation requests timed out; captured outputs are actual, requested frame counts are not completion claims.",
+      "evidence": [
+        "analysis/redirect/r001-a/final-encounter-patches.json",
+        "analysis/redirect/r001-a/encounter.snapshot",
+        "analysis/redirect/r001-a/terminal.png",
+        "analysis/redirect/r001-a/after-home.png",
+        "analysis/redirect/r001-a/after-home-ram.json",
+        "analysis/redirect/r001-a/after-home-contexts.json",
+        "analysis/redirect/r001-a/after-home-trace-summary.json"
+      ],
+      "deferred_reason": "No further ending visit needed for this structural batch; exhaustive credits and natural full-game route remain unproven.",
+      "attempt_history": [
+        {
+          "milestone": "boss/final terminal ending",
+          "status": "attempted",
+          "artificial": true,
+          "route": "ending.py then ending2.py from visit7.snapshot and ending.snapshot; patches exact in r001-ending-patches.json/r001-ending2-patches.json. 03A6=80,064A=1,0640=04AA=0,064B=0650-1 then0650; run180 then60 bounded frames.",
+          "result": "First reached last scroll position; revised boundary test exited cavern and wrapped stage7->0 with FFCD transition. No ending/credits or boss defeat demonstrated.",
+          "evidence": [
+            "analysis/evidence/r001-ending2.ppm",
+            "analysis/evidence/r001-ending2-ram.json",
+            "analysis/evidence/r001-ending2.snapshot"
+          ],
+          "deferred_reason": "Need actual final victory/boss terminal contract; forcing scroll completion instead follows wrap transition."
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "pass": "redirect-r002-a",
+      "status": "representative_progression_reviewed",
+      "evidence": "analysis/redirect/r002-a/rejection-review.md",
+      "result": "Later active caverns and artificial welcome/HOME AGAIN ending already visited. No newly identified unvisited milestone with supported untried shortcut; no unchanged replay. Natural complete progression/exhaustive credits unproved."
+    }
+  ]
+}

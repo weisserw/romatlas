@@ -1,0 +1,7 @@
+# Isolated residual after proposed batch
+
+Current map still7,801 unknown. Conditional residual if all proposals accepted: physical$7DBC..$7DBD (one byte$60), CPU$FDAC, fixed PRG banks[0,1,2,3]. ledger.json enumerates the actual current complement with neighbors/dispositions.
+
+Claim tested: a second RTS atFDAC is a standalone intentional no-op handler, or padding/Data. Primary bytes/xrefs: unknown-inspection.txt final range; FD92..FDAC configure pulse1 and return atFDAB (closure.json); next independently established Code beginsFDAD. FDAC has no direct source reference and no little-endian AC FD pair in PRG. The latter rules out that narrow encoded-pointer pattern, not all indirect/code references. No valid consumer contract or independent selector/entry was found forFDAC. The preceding return does not fall through, and a one-byte uniformity claim supplies no useful noncode structure. Strongest competing interpretations are deliberate no-op versus unused padding; both match all known observations.
+
+Inference remains insufficient for this byte. Artificial execution atFDAC would merely execute RTS from a debugger-chosen entry and would not discriminate the interpretations. No arbitrary PC experiment proposed. This is a localized residual assessment, not terminal whole-task exhaustion: the large ready batch still needs disassembly review and full current-source commentary, followed by redirect reassessment using accepted/rejected outcomes. No archive/final acceptance requested.

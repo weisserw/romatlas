@@ -1,0 +1,13 @@
+# Disassembly round03 — user-directed residual fallback
+
+ROM classification: 100.00% (262160 / 262160 bytes classified; 0 bytes unknown).
+
+This metric includes one explicitly user-directed Manual Data fallback; evidence-backed structural classification remains 262159 bytes plus one authorized ambiguous byte. This is mapping completion under the user's exception, not a newly proved structural role.
+
+Before mutation, independently calculated the entire physical internal-map complement: exactly [111280,111281) = [0x1B2B0,0x1B2B1), length1, byte $60. The <=10-byte authorization condition passed; no other byte was annotated. Physical PRG13; CPU $B2A0 under effective banks [12,13,14,15]. User explicitly authorized generic Data, unknown meaning, Manual provenance for this residual. Supported map.annotate added region824, retaining all prior823 regions exactly. Comment/evidence explicitly distinguish user fallback from structural proof. Empty RTS versus adjacent resource constant remains unresolved; prior reference/consumer/neighbor/split-producer/stack investigation is reused in redirect/r02-lone-return/rejection-review.md and round02/unresolved-byte-review.md. No research reopened, no Observed/Static upgrade claimed.
+
+Internal map validated, state saved, current map exported. Fresh checkpoint **pass-004-user-fallback** validates and rebuilds byte-identically; verification ../pass-004-user-fallback-verification.json, map ../../maps/pass-004-user-fallback.json, source ../../generated/pass-004-user-fallback. ROM SHA256 unchanged. Counts and every bank: counts.json; precondition pre-complement.json; successful API transcript rpc.json. Totals Code32805, Data98283, Image131072; only PRG13 changes to5923 Code/2269 Data/0 unknown. No execution run or coverage increment. Existing NES-001 only; no new toolkit issues (../toolkit-issues.md).
+
+Technical attempt: generic shared protocol spelling was rejected transactionally before mutation; NES requires title-case enums and full region id. Before correction a checkpoint pass-003-fallback was inadvertently made from unchanged prior map; preserved as historical, byte-identical but NOT the accepted fallback checkpoint. pass-004-user-fallback supersedes it. No state corruption, ROM/toolkit changes, cleanup, archive, publication, commentary, or redirect performed.
+
+Next sequential commentary worker must reconcile the new source/map and update the fallback byte's explanation, preserving prior commentary and evidence. Editorial acceptance and whole-project completion are not claimed by this disassembly pass. Historical terminal incomplete records remain preserved and superseded only as to map coverage by the explicit user exception.

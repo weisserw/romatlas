@@ -1,0 +1,11 @@
+# Round 01 commentary handoff
+
+Current-source readability complete, with no remaining naming/comment gaps in currently classified code/data. Full scope: 422 code fragments / 7,096 bytes, 19 data regions / 82,147 bytes and 131,072 CHR bytes, plus explanatory boundary notes for all 153 unknown intervals. All 595 scaffold entries reviewed; 37 compact units. Original source generation and structural classification are unchanged. Final editorial/archive audit intentionally remains pending.
+
+Source: commentary/source/game.asm and symbols.inc; refreshed expanded copy commentary/reading-after.asm. Examples include descriptive object collision/pose names, per-field object/projectile arrays, audio event commands and 21-byte track layout, stack-consuming inline dispatch, mapper selector save/restore, 240-pixel vertical pages, PPU queue format and metasprite priority rotation. Replicated bootstraps retain distinct physical labels and local branch identities.
+
+Unresolved meanings are documented mechanically rather than invented: enemy identity/event IDs; exact generic resource schemas and consumers; individual CHR tile identities; some object state names; unknown target implementations/table extents; special stage-index 7 attack condition. See commentary/uncertainties.md for bounded redirect proposals (tiny negation/high-nibble helpers, dispatcher/bank-call tables, stage-7 condition). These questions introduce no accepted classification. No source-readability backlog remains; whole-ROM classification still has exactly 41,845 unknown bytes across 153 ranges (analysis/round01/counts.json).
+
+Fresh byte-identical verification: commentary/verification.json; scope and immutable-input/map/state checks: analysis/round01/commentary-scope-check.json. Source hashes recorded by verification; reading copy refreshed immediately afterward. Review inventory: commentary/review.json. Structural checkpoint: maps/pass-001.json, generated/pass-001, analysis/pass-001-verification.json (84.04%, 220,315 / 262,160 classified).
+
+All ROM/source/assets/traces remain local. Preserved frozen commentary/before, baseline metadata, all analysis history and analysis/coordinator/archive-contract.md. No archive, publish, deletion/cleanup, structural annotation or toolkit edits. The coordinator may proceed to redirect.

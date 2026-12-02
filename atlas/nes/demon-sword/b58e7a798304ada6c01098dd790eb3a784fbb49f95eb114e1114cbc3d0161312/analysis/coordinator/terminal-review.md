@@ -1,0 +1,13 @@
+# Coordinator terminal rejection review
+
+Accepted terminal-incomplete research assessment at pass-002 after inspecting analysis/redirect/r02-lone-return/rejection-review.md, primary-checks.json, primary-source.txt, and stack-producers.json, and the disassembly unresolved-byte review. This is a reasoning review, not an inference from hashes or attempt counts.
+
+Exact residual is physical [0x1B2B0,0x1B2B1), byte $60, PRG13 / CPU $B2A0 under [12,13,14,15]. Preceding DEX/BPL/RTS completes the saved-palette loop; next six-byte descriptors have B2A1/B2E9 producers and a consumer multiplying index by six. Those independently constrain neighbors but do not give this byte a field role, instruction entry, or modular state contract.
+
+The original contiguous-pointer negative was correctly narrowed: no A0B2 rules out that representation only. Inspected dispatcher excerpts load adjacent target fields; stack excerpts preserve values, consume inline bases or discard callers without synthesizing this return destination. No supported split/computed/adjusted-return producer emerged. The single 9FB2 resource occurrence supplies no stack consumer. Arbitrary alternative representations are not disproved, but no concrete producer or discriminating experiment was identified.
+
+Strongest competing claims are an empty/redundant RTS and a resource-adjacent byte constant/separator. Proximity and legal one-byte decoding fit both. Neither positive non-code pattern nor independent static routine semantics distinguishes them. Generic data does not require a consumer/schema, and code does not require natural execution/caller; the review imposes neither unsupported prerequisite. Accepted IRQ RTI and other single returns have actual vector or local control contracts. This ambiguity is localized to one byte and does not invalidate neighboring classifications.
+
+Forced execution would only demonstrate RTS mechanics. Broad replay has no byte-specific discriminating link; representative later states and artificial ending marker are already observed. No corrected inference or useful revised method follows from the primary evidence. Accept terminal incomplete without another unchanged investigation loop; reopen if a concrete producer/contract or discriminating format constraint appears. This is not blocked work and not whole-ROM success.
+
+Final editorial acceptance still required at this review time. Coordinator identified stale source prose claiming palette-loop continuation was unclassified even though pass-002 classifies it; returned that concrete issue to final editorial acceptance. Historical primary-source excerpts remain preserved, not overwritten. Archive document selection and final verification remain separate gates.

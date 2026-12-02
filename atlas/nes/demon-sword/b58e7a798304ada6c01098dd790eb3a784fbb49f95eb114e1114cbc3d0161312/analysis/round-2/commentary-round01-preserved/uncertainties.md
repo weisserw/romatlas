@@ -1,0 +1,11 @@
+# Reviewed limits
+
+All 422 currently classified code fragments have behavior prose and descriptive entries/branches. RAM, object-array fields, hardware registers and consumer-supported table roles are named consistently. Neutral shared scratch and unknown RAM names remain where a unique game meaning is not established; local comments state mechanical uses. These are explained uncertainties, not skipped review.
+
+The 153 unknown physical intervals (41,845 bytes) remain opaque with source boundary notes. Table equates name consumer roles without asserting table extents or changing classification. Generic PRG resources retain the prior full pattern/boundary inspection; exact record schemas and natural selectors are unresolved. CHR is planar tile storage, without per-tile identity claims.
+
+Object state bits have mechanical meanings (active/sign, facing, disabled masks, timers, pose/curve selectors), but individual enemy identities, special-state game names and all event IDs are unresolved. The $c0/$c1 scratch bytes are a title stream pointer and a projectile-state array in different modes. Audio command dispatch, 21-byte records and APU output mechanics are established; tune identities and all sequence formats beyond currently classified consumers are not.
+
+Banked service wrappers preserve the MMC1 selector shadow and result A/flags. A selector is not a physical 8 KiB index. CPU aliases and replicated reset stubs retain physical suffixes; bootstrap loop branches point into their own physical copy. Targets whose code is unknown remain explicit unresolved equates, even when a bounded inspection suggests a small helper.
+
+Redirect proposals: (1) Inspect/recover the small negation/high-nibble helpers at CPU $e250/$e257 (physical $1e260/$1e267), connected via collision consumers and the $c19e forwarder; raw local bytes show two's-complement negation and four right shifts, but no structural change was made here. (2) Decode inline dispatcher and banked-call pointer tables with their index domains, especially CPU $c088 and $fdf3 tables. (3) Resolve stage-7 special attack check at physical $1d173..$1d19c: ordinary progression previously bounded stage 0..6, so this may be a special state rather than an eighth natural stage. These are bounded questions, not accepted new structure.

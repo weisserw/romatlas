@@ -1,0 +1,165 @@
+[
+ {
+  "id": "S1-title",
+  "milestone": "Power-on, title screen",
+  "route": "emulator.start; step 1000 frames (round1/play2.py)",
+  "result": "Title 'DEFENDER II' (HAL America 1988) displayed",
+  "evidence": "natural coverage cov_natural (scratch); analysis/round1/natural-inputs.json",
+  "status": "visited",
+  "round": 1
+ },
+ {
+  "id": "S2-attract",
+  "milestone": "Attract/demo mode",
+  "route": "idle on title ~900 frames",
+  "result": "Demo play with ship/enemy rendered; input script table $C903 consumed by $CEF4",
+  "evidence": "round1 screenshots (scratch, not retained); listing $CEF4",
+  "status": "visited",
+  "round": 1
+ },
+ {
+  "id": "S3-game-start",
+  "milestone": "1-player game, wave 1 play",
+  "route": "select tap (4f) then start held 10f at frame ~1034; 40 steps of random-seeded (seed 2) left/right/up/down holds with A taps, B tap every 8 steps, pause/unpause at step 20, down+A at step 30",
+  "result": "Ship moves/fires, enemies spawn, enemy shots kill idle ship; pause toggles via Start ($3B)",
+  "evidence": "analysis/round1/natural-inputs.json, analysis/round1/play2.py",
+  "status": "superseded",
+  "round": 1,
+  "correction_redirect_r1": "Round-1 run had no controller input (TI-3); this was the attract demo, not a real game. Superseded by S9-S11."
+ },
+ {
+  "id": "S4-death",
+  "milestone": "Player death and respawn",
+  "route": "idle in wave 1 (~600 frames)",
+  "result": "$3E lives decrement 4->3->2, respawn sequence",
+  "evidence": "RAM watch in round 1 (untraced probe from game_start snapshot)",
+  "status": "visited",
+  "round": 1,
+  "correction_redirect_r1": "Round-1 run had no controller input (TI-3); this was the attract demo, not a real game. Superseded by S9-S11."
+ },
+ {
+  "id": "S5-game-over",
+  "milestone": "Game over -> title",
+  "route": "ARTIFICIAL: from in-game state write ram $3E=0, step 900 frames",
+  "result": "Next death ends game, returns to title; 40 new instruction starts (all inside static code) fetched only in this artificial scenario",
+  "evidence": "analysis/round1/play3.py; cov_all (scratch)",
+  "status": "visited",
+  "round": 1,
+  "artificial": true,
+  "correction_redirect_r1": "Round-1 run had no controller input (TI-3); this was the attract demo, not a real game. Superseded by S9-S11."
+ },
+ {
+  "id": "S6-wave-complete",
+  "milestone": "Wave completion / ATTACK WAVE COMPLETED / BONUS screen",
+  "route": "ARTIFICIAL: ram $5A=0 and $F4 written to byte 0 of slots $0400+$20n (n<10) and $0560+$20n (n<4)",
+  "result": "Attempt A (from game_start+300f): $EE became $20 but no progress within 720 frames; attempt B (after natural run): $EE stayed 0 within 600 frames. Wave text present in PPU data $EE02.. but not displayed | REDIRECT r1-a: in a real game (GameActive=1) the patch applied after StartNewWave runs WaveEndSequence: $EE $20->0 (11 frames/step), 'ATTACK WAVE 1 COMPLETED BONUS x 200' screen, wave 2 starts (Var37=3). | ROUND 2: reached NATURALLY (S12, waves 1-6 completed by controller input only).",
+  "evidence": "analysis/redirect/r1-a/artificial-progression-log.txt; analysis/redirect/r1-a/shots/wave1-completed-bonus.png",
+  "status": "visited",
+  "round": 1,
+  "deferred_reason": "Countdown contract for $EE (wave-complete timer) unknown; see lead L1-wave-complete",
+  "artificial": true
+ },
+ {
+  "id": "S7-later-waves",
+  "milestone": "Wave 2+ enemies (baiters, bombers, pods/swarmers), smart bomb, hyperspace",
+  "route": "ARTIFICIAL: repeat S6 patch per wave from natural game start snapshot (analysis/redirect/r1-a/artificial-progression-scenario.py)",
+  "result": "Waves 2-5 reached; DifficultyTier 1..3 (cap 3); EnemiesToSpawn 2*tier+15; flat late terrain from wave 4; smart bombs used; bonus ship at 20,000 (Score+1 patched to $02: Lives+1, bombs refilled to 6); stargate warp via StargateTimer $DC=$80; special groups Obj0540 (saucer chasing ship), Obj05E0/0600 pair, Obj0620 pair spawned with WaveClock $EC=$40 and population below TierSpecialLimit",
+  "evidence": "analysis/redirect/r1-a/artificial-progression-log.txt; analysis/redirect/r1-a/artificial-special-groups-log.txt; analysis/redirect/r1-a/shots/wave4-late-terrain.png; analysis/redirect/r1-a/shots/obj0540-saucer.png",
+  "status": "visited",
+  "round": 1,
+  "artificial": true
+ },
+ {
+  "id": "S8-two-player",
+  "milestone": "2-player mode",
+  "route": "NATURAL: Select x3 on the menu (MenuCursor 3 = 2P game B), Start; random inputs (analysis/redirect/r1-a/natural-2p-gameB-scenario.py, inputs analysis/redirect/r1-a/natural-2p-gameB-inputs.json)",
+  "result": "2P game B (tier 1 start): player turn hand-overs on ship loss, P1 game over screen (ScreenGameOverP1 $D264 fetched), stargate warp reached naturally ($D44D fetched); run capped at 9570 frames with P2 on last ship",
+  "evidence": "analysis/redirect/r1-a/natural-2p-gameB-log.txt; analysis/redirect/r1-a/natural-2p-gameB-vs-pass-001.txt",
+  "status": "visited",
+  "round": 1
+ },
+ {
+  "id": "S9-real-1p-game",
+  "milestone": "Real 1P game A from the menu, play, pause, smart bombs, deaths, natural game over -> title",
+  "route": "NATURAL: emulator.input {port:1,buttons:[...]}; 120 frames, Start 6f (menu), 60f, Start 6f; random d-pad/A play, B every 10 steps, pause at step ~40 (analysis/redirect/r1-a/natural-1p-gameA-scenario.py)",
+  "result": "GameActive=1; 3 ships, 6 bombs; natural game over at frame ~5500 then title; 4668 instruction starts fetched (all at static starts); deterministic replay verified (replayA.log)",
+  "evidence": "analysis/redirect/r1-a/natural-1p-gameA-inputs.json; analysis/redirect/r1-a/natural-1p-gameA-coverage.json; analysis/redirect/r1-a/replayA.log",
+  "status": "visited",
+  "round": 1
+ },
+ {
+  "id": "S10-ending",
+  "milestone": "Ending / credits",
+  "route": "static inspection of StartNewWave/WaveEndSequence",
+  "result": "No ending exists in code: waves repeat with tier capped at 3; game over is the only terminal state",
+  "evidence": "analysis/redirect/r1-a/static-findings.md#SF-6",
+  "status": "unavailable",
+  "round": 1
+ },
+ {
+  "id": "S11-falling-humanoid",
+  "milestone": "Humanoid dropped by a shot lander / caught by ship",
+  "route": "natural play",
+  "result": "UpdateFallingHumanoid body $DFFD-$E028 not fetched in any scenario",
+  "evidence": "analysis/redirect/r1-a/never-fetched-after-all-scenarios.txt",
+  "status": "visited",
+  "deferred_reason": "rare interaction requiring a lander shot while carrying; code already structurally classified; no classification question depends on it",
+  "round": 1,
+  "note_round2": "Not re-evaluated individually; see analysis/round2/static-code-after-pass-002.txt for the code still not fetched naturally.",
+  "note_round2_redirect": "UpdateFallingHumanoid $DFFD-$E028 is no longer in the Static list after pass-002 (fetched in natural scenario C). Scenario C also has 17 natural humanoid abductions (16 by off-screen landers), natural-C-monitor.json."
+ },
+ {
+  "id": "S12-natural-waves-bot",
+  "milestone": "Natural wave completion and progression to waves 2-7 (tier 3, late terrain), bonus screens, deaths/respawn, bonus ship",
+  "route": "NATURAL (controller input only, no RAM writes): boot 120f, Start 6f, 60f, Start 6f (1P game A); then a RAM-reading aiming bot (reads ship/enemy/bullet positions, chooses held buttons: align Y, face target, tap A, B when crowded or threatened); search used in-session snapshot retries on death per 240-frame chunk, but the saved log is one continuous power-on input sequence (analysis/round2/natural-1p-bot-inputs.json, 7406 events, 15262 frames; scripts analysis/round2/natural-1p-bot-boot.py, natural-1p-bot-scenario.py; helpers analysis/redirect/r1-a/lib.py, play.py)",
+  "result": "Waves 1-6 completed naturally (WaveEndSequence, ATTACK WAVE COMPLETED/BONUS screen), wave 7 started at frame ~15200; tier 3 from wave 4; score 47,100; humanoids abducted (Humanoids 8->4). Traced replay from power-on (analysis/round2/replay-traced.py) is deterministic: RAM state matched the search log at frames 1342/3022/9778/13702/14662. 5157 instruction starts fetched (all at static instruction starts), 451 not fetched by natural A/B; 391 of the 432 previously artificial-only starts are now natural.",
+  "evidence": "analysis/round2/natural-1p-bot-replay-log.txt; analysis/round2/natural-1p-bot-coverage.json; analysis/round2/natural-1p-bot-vs-pass-001.txt; analysis/round2/natural-ABC-union-vs-pass-001.txt",
+  "status": "visited",
+  "round": 2
+ },
+ {
+  "id": "S13-natural-obj0540",
+  "milestone": "Natural spawn of the Obj0540 special (saucer chaser) so SteerObj0540 body $D86E-$D8CA runs naturally",
+  "route": "NATURAL attempt: continue from the S12 frame-14662 state with passive play (no firing, random dodging, snapshot retries) so WaveClock $EC runs down (analysis/round2/natural-passive-attempt.py)",
+  "result": "WaveClock fell 243->69 over ~2200 frames without Obj0540 spawning; on the last reserve ship every retry died at frame 16822 (game would end). Obj0540 body remains artificial-only (41 instruction starts).",
+  "evidence": "analysis/round2/natural-passive-attempt.py (log summarised in analysis/handoffs/round-2-disassembly.md)",
+  "status": "visited",
+  "deferred_reason": "Needs passive survival until WaveClock < TierSpecialTime with reserve ships; low value (41 starts, provenance only; code already classified). Retry from an earlier wave start with lives in reserve.",
+  "round": 2,
+  "round2_redirect": {
+   "route": "NATURAL: power-on -> scenario C inputs (analysis/round2/natural-1p-bot-inputs.json) to frame 7000 (wave 4, tier 3, reserve ships) -> passive no-fire drifting with death retries (l7search.py); full input log natural-obj0540-inputs.json",
+   "result": "Obj0540 materialised at ~frame 7900 and flew on screen (small saucer, screenshot); SteerObj0540 body fetched naturally (40 of 42 starts). Scenario C itself also spawned the Obj0620 pair and (tier 3) the Obj05E0/Obj0600 pair naturally; its 2 SpawnObj0540 calls were refused by StartMaterialize.",
+   "evidence": [
+    "analysis/redirect/r2-a/natural-obj0540-inputs.json",
+    "analysis/redirect/r2-a/natural-obj0540-trace-log.txt",
+    "analysis/redirect/r2-a/natural-obj0540-vs-pass-002.txt",
+    "analysis/redirect/r2-a/natural-obj0540-frame8217.png",
+    "analysis/redirect/r2-a/natural-C-monitor.json"
+   ]
+  }
+ },
+ {
+  "id": "S14-menu-up-and-p2-game-over",
+  "milestone": "Menu cursor moved with Up; player-2 GAME OVER ending a 2P game B (both players out -> title)",
+  "route": "NATURAL: analysis/redirect/r2-a/menuup.py (power-on, Start, Up on the menu); natural-2p-p2gameover-inputs.json (r1-a scenario B to frame 9570, then seeded random play to frame 10190)",
+  "result": "MenuCursor 0 -> 3 on Up; P2 GAME OVER screen, game-B high-score save, GameActive -> 0 at frame 10190. Fetched $D235-$D238, $CBA9, $D16C, $D331-$D347 (0 fetches outside code).",
+  "evidence": [
+   "analysis/redirect/r2-a/menuup-vs-pass-002.txt",
+   "analysis/redirect/r2-a/natural-2p-p2gameover-vs-pass-002.txt",
+   "analysis/redirect/r2-a/p2over.log"
+  ],
+  "status": "visited",
+  "round": 2
+ },
+ {
+  "id": "S15-game-start-music",
+  "milestone": "Game-start tune (song 0) at the second Start press",
+  "route": "NATURAL: analysis/redirect/r2-a/song0.py",
+  "result": "@song0Reset fetched, then MusicIndex[0] and song-0 header $FE5D-$FE61 read (stream $FE71).",
+  "evidence": [
+   "analysis/redirect/r2-a/song0-result.json"
+  ],
+  "status": "visited",
+  "round": 2
+ }
+]

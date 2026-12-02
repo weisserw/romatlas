@@ -1,0 +1,247 @@
+{
+ "version": 1,
+ "notes": "Round 1 disassembly. Input via emulator.input {\"buttons\":[...]} (full held set; [] releases) - see TK-001. Frame stepping: emulator.step unit=frame. Tracing on costs ~3 fps vs ~27 fps off; traced segments were dumped to traces/obs-*.json before each trace.clear. Helper scripts: scratch/tools (h.py, play.py). | round1-redirect: progression RAM contract in analysis/handoffs/round1-redirect.md; scenario scripts analysis/redirect/r1-redirect-a/batch1.py/batch2.py (traced, ~1-3 fps). | round2-disassembly: scenarios S18-S24 (analysis/round2/batch3.py), all yielded 0 new executed unknown bytes - gameplay easy gains exhausted for now. | round2-redirect: S25-S27 (analysis/redirect/r2-redirect-a/batch4.py). Level change during play: write CurrentLevel $80 while the mode loop runs (LevelAtStart $73 differs) -> supported reload; works for mode 1 ($10->$12) and mode 0 ($21->$15). | round4 redirect: blimp destroyed by ObjVelA[4]:=$20 patch -> chapter 2 (S28/S29).",
+ "milestones": [
+  {
+   "id": "S1-boot-title",
+   "status": "visited",
+   "route": "power on, no input, 1080 frames traced (JVC/Lucasfilm credits, logo), then ~1000 frames untraced to title art",
+   "result": "credits -> Lucasfilm logo -> title art. Start on title only works with buttons form.",
+   "evidence": "traces/obs-seg01-boot-title.json"
+  },
+  {
+   "id": "S2-hero-select",
+   "status": "visited",
+   "route": "title: buttons [start] 8 frames; select cycles heroes (Jet Headstrong first, Radium Dog after ~6 presses)",
+   "result": "hero select screen, select cycles hero, start confirms",
+   "evidence": "traces/obs-seg02-select-ch1.json"
+  },
+  {
+   "id": "S3-newspaper-chapter1-intro",
+   "status": "visited",
+   "route": "hero select: [start]; newspaper 'ROBOT RAMPAGE': [a]; chapter card 'CHAPTER ONE CRIME IN THE STREETS': [start]",
+   "result": "chapter one objectives: destroy robots, collect interior items, destroy blimp, collect supercharger",
+   "evidence": "traces/obs-seg02-select-ch1.json; snapshot traces/snap-ch1-start.json (emulator.snapshot.import, same binary)"
+  },
+  {
+   "id": "S4-chapter1-streets",
+   "status": "visited",
+   "route": "from snap-ch1-start: alternate right / right+b / right+a ~950 frames",
+   "result": "scrolls past DOC building, High School, to Mega Mall where scrolling stops; robots not destroyed by tried attacks; 'YOU ARE ON C STREET' message with up+a",
+   "evidence": "traces/obs-seg02-select-ch1.json"
+  },
+  {
+   "id": "S5-pause-menu-hero-switch",
+   "status": "visited",
+   "route": "in gameplay [select] opens menu (hero row, MAP, SUPERCHARGERS, CASH); [down] moves to MAP; [right]+[a] on hero row switches hero; [start] exits",
+   "result": "menu and second hero (purple) exercised; MAP selection did not open with [a] in tried timing",
+   "evidence": "traces/obs-seg03-menu-hero2.json, traces/obs-seg04-menu-hero-switch.json"
+  },
+  {
+   "id": "S6-building-interior",
+   "status": "visited",
+   "route": "[up] / [up,right] / [up,a] at Mega Mall doors",
+   "result": "hero moves onto sidewalk; no interior entered | round1-redirect: entered via S10 (needs the current section cleared: GetStageValue & $C430[LevelSection]; front edge + [up])",
+   "evidence": "none retained"
+  },
+  {
+   "id": "S7-death-or-timeout",
+   "status": "attempted",
+   "route": "idle 2500 frames untraced at Mega Mall; artificial: RAM $07FE:=$03,$00 (artificial)",
+   "result": "no death; $07FE is not the HUD counter (HUD showed 0293 afterwards). Abandoned.",
+   "evidence": "none retained"
+  },
+  {
+   "id": "S8-later-chapters-blimp-boss-ending",
+   "status": "attempted",
+   "route": "needs chapter/progress RAM contract",
+   "result": "not reached; chapter variable unknown, chapter text not plain/offset ASCII in PRG | round1-redirect: ending, blimp scene, interiors, platform levels reached by RAM patches (S9-S16). Not reached: chapter 2+ streets (next-level table $B40E: $10,$28,$1E,$02,$38 via story pages), boss fights, blimp destruction. Next: story page index 3 ($07F6:=$83 -> level $28) or 7/8 for other streets. | round 2: ending reached artificially (S15); later sewer/factory levels $25/$3D visited (S20/S23); bosses and blimp destruction not reached (S24 attempt). | round2 redirect: factory level $12 scripted sequence completed artificially (S25, LEVEL CLEAR), blimp split scene rebuilt (S26), interior $15 boss spawn path executed (S27). Still not reached: blimp destruction, boss defeat, natural chapter completion.",
+   "evidence": "see leads L-005"
+  },
+  {
+   "id": "S9-street-section-clear-city-map",
+   "status": "visited",
+   "route": "from traces/snap-ch1-start.json (chapter 1 street, level $1E) loaded via emulator.snapshot.import; RAM writes with emulator.memory.write (artificial); all frames at emulator.step unit=frame; write $0601,$0602:=0 (no enemies) and $F5:=0 (quota 0); ~60 frames",
+   "result": "SpawnStreetEnemies stage-end path: message $0A, ChangeLevel to level 8 (LevelMode 6 = city map screen, A-F streets, Mega Mall/Proto Cola/Sewer plant), then back to $1E with StageValueA bit for the section set and StageIndex+1",
+   "evidence": "analysis/redirect/r1-redirect-a/evidence/cov-e1-section-clear.json; scratch frame e1-mode6"
+  },
+  {
+   "id": "S10-building-interior",
+   "status": "visited",
+   "route": "from traces/snap-ch1-start.json (chapter 1 street, level $1E) loaded via emulator.snapshot.import; RAM writes with emulator.memory.write (artificial); all frames at emulator.step unit=frame; write $F4:=$FF (all sections cleared), player $0620:=$98,$0640:=1 (column $33), $0660:=2 (front edge); hold [up] ~20 frames -> natural CheckLevelExit to level $21",
+   "result": "LevelMode 0 interior hallway (F.B.I. door, enemies) with fade-in; walked/attacked 360 frames. Snapshot analysis/redirect/r1-redirect-a/evidence/snap-lvl21-interior.json",
+   "evidence": "analysis/redirect/r1-redirect-a/evidence/cov-A-interior21.json"
+  },
+  {
+   "id": "S11-other-interiors-direct-patch",
+   "status": "attempted",
+   "route": "from traces/snap-ch1-start.json (chapter 1 street, level $1E) loaded via emulator.snapshot.import; RAM writes with emulator.memory.write (artificial); all frames at emulator.step unit=frame; direct writes $7F:=$1E,$80:=$0F or $22,$03C0:=level,$0620:=$30,$0640:=0,$0660:=$28,$06A0:=$78,$0A:=0 (fields CheckLevelExit_Skip writes)",
+   "result": "Mode 0 handler runs, but the screen ended black/garbled (camera/fade not set as by FadeAndPlaceCamera); code coverage still gained. Prefer the natural door route of S10 for visuals.",
+   "evidence": "analysis/redirect/r1-redirect-a/evidence/cov-G-interior0F.json, cov-I-interior22.json"
+  },
+  {
+   "id": "S12-sewer-platform-levels",
+   "status": "visited",
+   "route": "from traces/snap-ch1-start.json (chapter 1 street, level $1E) loaded via emulator.snapshot.import; RAM writes with emulator.memory.write (artificial); all frames at emulator.step unit=frame; write $80:=1 (story level) and $07F6:=$80 (page 0 -> level 3) or $81 (page 1 -> level $10); ~170 frames then press [a] on the page",
+   "result": "Newspaper page then LevelMode 1 platform levels: level 3 sewer, level $10 Proto Cola vats factory (ladders/platforms); played 400-900 frames",
+   "evidence": "analysis/redirect/r1-redirect-a/evidence/cov-B-story-to-level3.json, cov-H-level3-long.json, cov-J-level10.json"
+  },
+  {
+   "id": "S13-urgent-blimp-message",
+   "status": "visited",
+   "route": "from traces/snap-ch1-start.json (chapter 1 street, level $1E) loaded via emulator.snapshot.import; RAM writes with emulator.memory.write (artificial); all frames at emulator.step unit=frame; write $F4:=$FF,$F5:=$C0 (all sections complete)",
+   "result": "CheckStageClear -> level 0 page \"URGENT MESSAGE FROM DDC HQ: BLIMP SIGHTED ON C STREET...\" (~550 frames) then back to $1E",
+   "evidence": "analysis/redirect/r1-redirect-a/evidence/cov-F-urgent-msg.json"
+  },
+  {
+   "id": "S14-blimp-split-screen",
+   "status": "visited",
+   "route": "S13 then hold [left] ~250 frames to camera 0",
+   "result": "UpdateSplitScroll starts split mode (SplitMode $A0..), blimp visible top-right, IRQ split handler $FE9C/$FF8A runs; blimp not destroyed in 700 frames of mixed inputs",
+   "evidence": "analysis/redirect/r1-redirect-a/evidence/cov-E-blimp.json"
+  },
+  {
+   "id": "S15-ending-credits",
+   "status": "visited",
+   "route": "from traces/snap-ch1-start.json (chapter 1 street, level $1E) loaded via emulator.snapshot.import; RAM writes with emulator.memory.write (artificial); all frames at emulator.step unit=frame; write $80:=1, $07F6:=$85; press [a] on page",
+   "result": "StoryMain -> ShowEnding: hero pictures with credits (\"DESIGNED BY GARY WINNICK\" etc.), then ResetMain -> title -> hero select (mode 7) -> page $86 -> roster (level 7). Artificial: ending reached by story-page patch, not by finishing the game.",
+   "evidence": "analysis/redirect/r1-redirect-a/evidence/cov-C-ending.json"
+  },
+  {
+   "id": "S16-hero-select-mode7",
+   "status": "visited",
+   "route": "from traces/snap-ch1-start.json (chapter 1 street, level $1E) loaded via emulator.snapshot.import; RAM writes with emulator.memory.write (artificial); all frames at emulator.step unit=frame; write $80:=$44",
+   "result": "LevelMode 7 entry $A6CA and $A61C executed (were unclassified despite round-1 visit)",
+   "evidence": "analysis/redirect/r1-redirect-a/evidence/cov-D-heroselect44.json"
+  },
+  {
+   "id": "S17-later-chapter-streets",
+   "status": "visited",
+   "route": "from snap-ch1-start: $80:=1, $07F6:=$83 (-> level $28) or $88 (-> level $38 \"5TH AVE\" with Sewer Plant); [a] on the page; untraced",
+   "result": "Street levels of later chapters load and scroll (level $38 shows Sewer Plant, taxi). Untraced: no new coverage captured (street mode 2 code is mostly classified).",
+   "evidence": "scratch frame street-88 (not retained)"
+  },
+  {
+   "id": "S18-page82",
+   "status": "visited",
+   "route": "round 2 disassembly: analysis/round2/batch3.py <name>; snapshot traces/snap-ch1-start.json imported and saved as ch1; RAM patches artificial; traced; budgets in script; evidence analysis/round2/evidence/cov-<name>.json and batch3.log; $80:=1,$07F6:=$82; 170 frames; [a]; 500 frames PAT2",
+   "result": "Story page then level $10 (Proto Cola factory, LevelMode 1); 0 new unknown bytes executed",
+   "evidence": "analysis/round2/evidence/cov-K-page82.json"
+  },
+  {
+   "id": "S19-page87",
+   "status": "visited",
+   "route": "round 2 disassembly: analysis/round2/batch3.py <name>; snapshot traces/snap-ch1-start.json imported and saved as ch1; RAM patches artificial; traced; budgets in script; evidence analysis/round2/evidence/cov-<name>.json and batch3.log; $80:=1,$07F6:=$87; 170 frames; [a]; 500 frames PAT2",
+   "result": "Story page then level $02 (street, LevelMode 2); 0 new bytes",
+   "evidence": "analysis/round2/evidence/cov-M-page87.json"
+  },
+  {
+   "id": "S20-level3D-sewer",
+   "status": "visited",
+   "route": "round 2 disassembly: analysis/round2/batch3.py <name>; snapshot traces/snap-ch1-start.json imported and saved as ch1; RAM patches artificial; traced; budgets in script; evidence analysis/round2/evidence/cov-<name>.json and batch3.log; lvl($3D) patch ($7F=$1E,$80=$3C0=$3D,$620=$30,$640=0,$660=$28,$6A0=$78,$0A=0); 120+600 frames",
+   "result": "Last LevelMode-1 level: sewer screen \"YOU ARE IN THE SEWERS\" renders and plays; 0 new bytes",
+   "evidence": "analysis/round2/evidence/cov-N-level3D.json"
+  },
+  {
+   "id": "S21-level45-interior",
+   "status": "attempted",
+   "route": "round 2 disassembly: analysis/round2/batch3.py <name>; snapshot traces/snap-ch1-start.json imported and saved as ch1; RAM patches artificial; traced; budgets in script; evidence analysis/round2/evidence/cov-<name>.json and batch3.log; lvl($45); 120+500 frames",
+   "result": "Last LevelMode-0 level: handler runs, screen garbled (direct patch, as S11); 0 new bytes",
+   "evidence": "analysis/round2/evidence/cov-O-level45.json"
+  },
+  {
+   "id": "S22-level07-roster",
+   "status": "visited",
+   "route": "round 2 disassembly: analysis/round2/batch3.py <name>; snapshot traces/snap-ch1-start.json imported and saved as ch1; RAM patches artificial; traced; budgets in script; evidence analysis/round2/evidence/cov-<name>.json and batch3.log; lvl($07); 120 frames; [a]/[right]/[start] 300 frames",
+   "result": "LevelMode 5 roster ran then returned to street $1E; 0 new bytes",
+   "evidence": "analysis/round2/evidence/cov-P-level07-roster.json"
+  },
+  {
+   "id": "S23-level25",
+   "status": "visited",
+   "route": "round 2 disassembly: analysis/round2/batch3.py <name>; snapshot traces/snap-ch1-start.json imported and saved as ch1; RAM patches artificial; traced; budgets in script; evidence analysis/round2/evidence/cov-<name>.json and batch3.log; lvl($25); 120+500 frames",
+   "result": "LevelMode 1 level $25 plays; 0 new bytes",
+   "evidence": "analysis/round2/evidence/cov-R-level25.json"
+  },
+  {
+   "id": "S24-blimp-fight",
+   "status": "attempted",
+   "route": "round 2 disassembly: analysis/round2/batch3.py <name>; snapshot traces/snap-ch1-start.json imported and saved as ch1; RAM patches artificial; traced; budgets in script; evidence analysis/round2/evidence/cov-<name>.json and batch3.log; $F4:=$FF,$F5:=$C0; 560 frames; [a]; [left] 300 frames; 900 frames attack pattern",
+   "result": "Urgent-message page then street; camera only reached $70 (split blimp scene not re-entered; S14 needed a longer [left] hold); blimp not fought; 0 new bytes. Retry: hold [left] until camera 0 then attack. | round2 redirect: superseded by S26 (hold [left] in steps until CameraX==0, 360 frames).",
+   "evidence": "analysis/round2/evidence/cov-Q-blimp-fight.json"
+  },
+  {
+   "id": "S25-level12-factory-scripted-sequence",
+   "status": "visited",
+   "route": "round2 redirect: analysis/redirect/r2-redirect-a/batch4.py (helpers; daemon analysis/tools/daemon.py); RAM patches artificial (emulator.memory.write), ROM unchanged; all frames via emulator.step unit=frame; from snapshot ch1 (traces/snap-ch1-start.json): $80:=1,$07F6:=$81, 170 frames, [a] 8 frames, 300 frames (level $10 factory); then write $80:=$12 during play (LevelAtStart $73 differs -> PlatformFrameLoop fades out and LevelLoop loads level $12 normally), 500 frames; snapshot saved in-session as lvl12; then $0601-$061F:=0, $070B:=$C0 (state ClearAllObjectsAndPlay produces after touching the level-$12 special object); traced 400 idle + 900 frames mixed inputs",
+   "result": "Level12Script ran: camera scrolled to $02FF, object 2 (type 12, ThinkType12 in bank 1 via ThinkType12_CallBank1) entered, messages, left and re-entered, Var70B $C0->$D0..$E2->0, \"LEVEL CLEAR\" shown. Executed 18 previously unknown bytes ($C926-$C928, $C93D-$C94B; L-022). Direct lvl($12) patch from the street (T1) gave a black screen - use the level-change route.",
+   "evidence": "analysis/redirect/r2-redirect-a/evidence/cov-T3-level12-script.json; analysis/redirect/r2-redirect-a/evidence/batch4.log"
+  },
+  {
+   "id": "S26-blimp-split-scene-build",
+   "status": "visited",
+   "route": "round2 redirect: analysis/redirect/r2-redirect-a/batch4.py (helpers; daemon analysis/tools/daemon.py); RAM patches artificial (emulator.memory.write), ROM unchanged; all frames via emulator.step unit=frame; from ch1: $F4:=$FF,$F5:=$C0; 560 frames; [a] 6 frames; hold [left] in 30-frame steps until CameraX ($13/$14)==0 (360 frames); then traced 400 frames FIGHT pattern",
+   "result": "SplitMode 1 -> $A0: BuildSplitSceneRow (bank 11) drew the split scene; blimp scene with robots shown. Executed $C26F-$C273 (L-022). Blimp not destroyed (no damage mechanism identified; ProgressFlags bit7 still clear).",
+   "evidence": "analysis/redirect/r2-redirect-a/evidence/cov-T4-blimp-split.json; frame scratch/frames/r2r-T4-blimp-split.png (not retained)"
+  },
+  {
+   "id": "S27-interior15-boss-spawn",
+   "status": "visited",
+   "route": "round2 redirect: analysis/redirect/r2-redirect-a/batch4.py (helpers; daemon analysis/tools/daemon.py); RAM patches artificial (emulator.memory.write), ROM unchanged; all frames via emulator.step unit=frame; import analysis/redirect/r1-redirect-a/evidence/snap-lvl21-interior.json (interior $21); write $80:=$15 during play (normal level change -> \"Suds n Duds\" interior loads), 240 frames; then $0607:=0 (slot 7 empty), $070D:=1 (GuardSpawnsLeft); traced 300+500 frames",
+   "result": "SpawnInteriorGuard (bank 8 $8B8F, previously Static) executed the level-$15 last-guard path (boss: music $88, CHR $21): slot 7 type 5, GuardSpawnsLeft 0, Var704 $18. Boss not defeated within budget; 0 unknown bytes executed.",
+   "evidence": "analysis/redirect/r2-redirect-a/evidence/cov-T5-int15-boss.json"
+  },
+  {
+   "id": "R3-no-new-gameplay",
+   "status": "deferred",
+   "route": "round 3 disassembly: no new gameplay run",
+   "result": "Not run: residual 10 unknown bytes are 1-2 byte tails with no known entry; S1-S27 traces (incl. r2-redirect cov-T3..T5) executed none of them, and all milestones with a known shortcut are visited (ending S15, level $12 clear S25, blimp split S26, interior boss spawn S27). Remaining unvisited: blimp destruction / boss defeat (missing fact: blimp reward-object spawn condition) - redirect question, adds coverage only.",
+   "evidence": "analysis/handoffs/round3-disassembly.md"
+  },
+  {
+   "id": "R3R-gameplay-status",
+   "status": "deferred",
+   "route": "round3 redirect: no emulator run",
+   "result": "Not run. Remaining unvisited: blimp destruction (static contract found: script 22 'Other' path in bank 12 sets ProgressFlags |= $82, Var705=1, page $87 when the falling special object is touched - page $87 already visited in S19; missing fact is how the blimp spawns that object / is damaged) and interior boss defeat (S27 spawned boss, defeat condition not identified). Not attempted because none of the 7 residual runs lies on any control-flow path (no reference of any kind, no dispatch-table entry), so gameplay coverage cannot plausibly fetch them; residuals $C8D1/$E764 resolved statically (L-024/L-025). A future coverage attempt: spawn the ScriptSpecialObject (commentary \"Script 22\") object in the blimp street level and touch it (object type/selector still to be derived).",
+   "evidence": "analysis/handoffs/round3-redirect.md"
+  },
+  {
+   "id": "R4-gameplay-status",
+   "status": "deferred",
+   "route": "round4 disassembly: no emulator run",
+   "result": "Not run. Both ready leads (L-024, L-025) were resolved statically from primary bytes; the 7 remaining unknown bytes (L-026) lie on no known control-flow path, so ordinary gameplay coverage cannot plausibly fetch them. Unvisited milestones unchanged from R3R-gameplay-status (blimp destruction, interior boss defeat, ending).",
+   "evidence": [
+    "analysis/handoffs/round4-disassembly.md"
+   ]
+  },
+  {
+   "id": "S28-blimp-destruction-chapter1-clear",
+   "status": "visited",
+   "route": "round4 redirect: analysis/redirect/r4-redirect-a/blimp.py (daemon analysis/tools/daemon.py); ROM unchanged; RAM patches artificial (emulator.memory.write); frames via emulator.step unit=frame. import traces/snap-ch1-start.json; $F4:=$FF,$F5:=$C0; 560 frames; [a] 6 frames; hold [left] in 30-frame steps until CameraX ($13/$14)==0 (360 frames) + 120 idle (blimp split scene, bank ctx 8/9/14/15; slot 4 type $F8 = ScriptSpecialObject hovering blimp part, ObjVelA $0324 = 0). Trace on; write $0324:=$20 (ObjVelA[4] = TouchHandler8 damage cap, artificial); 90 frames; then hold [right]/[left] toward slot-4 X plus [up] while ObjDepth $0660 > 4 (object depth set 0 by Solo path; ObjectsTouch needs depth within $0A); touch at frame 140; 30+300 frames, [a] 8 frames, 400 frames",
+   "result": "ScriptSpecialObject Solo path: object fell (ObjHeightPos -> $76, X -> $CF), ProgressFlags |= $02; touch -> ProgressFlags $82, Var705=1, Var7F6=$87, message $0C, sound $5E; ChangeLevel to story level 1 (page $87), then level 7 card 'CHAPTER TWO MALL OF TERROR' (goals: destroy Robosaurs, shop special items, destroy Atom Ed, collect supercharger). Damage itself artificial (hit accumulation via TouchHandler8 not exercised); everything after the patch ran naturally. Coverage: 0 instruction bytes in Unknown, 0 instruction starts inside Data regions (3595 contexts).",
+   "evidence": [
+    "analysis/redirect/r4-redirect-a/evidence/blimp.log",
+    "analysis/redirect/r4-redirect-a/evidence/cov-U2-blimp-destroy.json",
+    "analysis/redirect/r4-redirect-a/evidence/snap-chapter2-card.json"
+   ]
+  },
+  {
+   "id": "S29-chapter2-start",
+   "status": "visited",
+   "route": "round4 redirect: analysis/redirect/r4-redirect-a/blimp.py (daemon analysis/tools/daemon.py); ROM unchanged; RAM patches artificial (emulator.memory.write); frames via emulator.step unit=frame. from S28 end (snapshot analysis/redirect/r4-redirect-a/evidence/snap-chapter2-card.json): untraced [start] 8 frames, 400 frames",
+   "result": "Chapter 2 street level $02 (Mega Mall exterior, taxi) loaded via the normal chapter transition; ProgressFlags $80. Untraced (street code already classified; level $02 was visited in S19 via page $87 patch).",
+   "evidence": [
+    "analysis/redirect/r4-redirect-a/evidence/blimp.log"
+   ]
+  },
+  {
+   "id": "R4R-gameplay-status",
+   "status": "deferred",
+   "route": "round4 redirect: one bounded shortcut attempt (S28/S29)",
+   "result": "Blimp destruction / chapter-1 completion reached with one ObjVelA patch (S28) and natural chapter-2 transition (S29). Still not reached: interior/chapter boss defeat (S27 spawned the level-$15 boss; 'destroy Atom Ed' chapter-2 goal), natural ending (ending screens visited artificially in S15). Deferred: budget for this round's single shortcut attempt used; missing fact for a boss shortcut is the boss defeat counter (Obj540 vs $B1E0[StageIndex] limit via AddHitDamage is a candidate, unverified). No residual unknown byte was executed in any run; residuals lie on no control-flow path.",
+   "evidence": [
+    "analysis/handoffs/round4-redirect.md"
+   ]
+  }
+ ]
+}

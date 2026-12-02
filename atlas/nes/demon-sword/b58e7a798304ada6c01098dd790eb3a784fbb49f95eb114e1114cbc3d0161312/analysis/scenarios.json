@@ -1,0 +1,170 @@
+{
+  "version": 1,
+  "round": 1,
+  "game": "Demon Sword (USA probable; title confirmed)",
+  "input_schema": {
+    "port": 1,
+    "buttons": "full held-button array; [] releases all"
+  },
+  "snapshots_local": true,
+  "scenarios": [
+    {
+      "id": "R01-S01",
+      "milestone": "Boot/title",
+      "status": "visited",
+      "route": "Fresh boot180 frames; earlier no-op button/pressed attempts followed additional intro waits; ready title by frame1422.",
+      "evidence": [
+        "round01/startup.png",
+        "round01/entered.png",
+        "round01/ready.snapshot"
+      ],
+      "artificial": false
+    },
+    {
+      "id": "R01-S02",
+      "milestone": "Bamboo Forest / mechanics / pause",
+      "status": "visited",
+      "route": "Import game.snapshot at frame1578; buttons[start]2 frames, []120 frames, trace4 frames => correct-game.snapshot frame1704. Natural mechanics from this snapshot: [right,a]4; [right,up,b]4; [start]4; []4. Last release leaves pause active; no successful resume claimed.",
+      "evidence": [
+        "round01/correct-game.png",
+        "round01/natural-mechanics.ppm",
+        "round01/natural-contexts.json",
+        "round01/progression.py"
+      ],
+      "artificial": false
+    },
+    {
+      "id": "R01-S03",
+      "milestone": "Stage2 / Temple-like scenery",
+      "status": "visited",
+      "route": "Import correct-game.snapshot; buttons[]; RAM57=02, RAM7D=02,RAM7E=08; PC=DDEE,SP=FF;180 frames untraced; [right,a,up]4 traced frames. Effective gameplay banks2,3,14,15.",
+      "evidence": [
+        "round01/fixed-stage-2.png",
+        "round01/fixed-stage-2.snapshot",
+        "round01/stage-fix.py"
+      ],
+      "artificial": true,
+      "result": "Distinct temple scenery and jumping/sword motion observed; HUD imperfect, initialization not fully faithful."
+    },
+    {
+      "id": "R01-S04",
+      "milestone": "World3 / Stage4",
+      "status": "visited",
+      "route": "Corrected route: import analysis/round01/correct-game.snapshot; release buttons; RAM $57=04,$7D=02,$7E=08; PC=$DDEE,SP=$FF. 180 frames (max_operations=8000000,timeout_ms=20000), then [right,up,a] four traced frames (200000 operations/10000ms), capacity500. See redirect/r01-static-contracts/runtime.py. Earlier DDF5 route remains failed history.",
+      "evidence": [
+        "round01/stage-4.png",
+        "round01/progression.py",
+        "redirect/r01-static-contracts/stage4.png",
+        "redirect/r01-static-contracts/runtime.py",
+        "redirect/r01-static-contracts/stage4-contexts.json"
+      ],
+      "artificial": true,
+      "result": "Corrected earlier DDEE initializer reached distinct snow/mountain scene with right/up/A mechanics; artificial, HUD imperfect.",
+      "history": [
+        {
+          "id": "R01-S04",
+          "milestone": "World3 / Stage4",
+          "status": "attempted",
+          "route": "Restore correct-game.snapshot; RAM57=04,RAM7D=02,RAM7E=08; PC=DDF5,SP=FF;3 traced+120 untraced+5 mechanics frames.",
+          "evidence": [
+            "round01/stage-4.png",
+            "round01/progression.py",
+            "redirect/r01-static-contracts/stage4.png",
+            "redirect/r01-static-contracts/runtime.py",
+            "redirect/r01-static-contracts/stage4-contexts.json"
+          ],
+          "artificial": true,
+          "result": "Banks4,5,14,15 and selector4 confirmed, but stale forest/incorrect graphics; cannot claim successful stage4 scenery. Earlier DDEE entry fixed stage2/final; stage4 repeat deferred to redirect with corrected recipe."
+        }
+      ]
+    },
+    {
+      "id": "R01-S05",
+      "milestone": "Final stage6 / Fortress",
+      "status": "visited",
+      "route": "Same earlier DDEE initialization as S03 but RAM57=06;180+4 frames; banks6,7,14,15.",
+      "evidence": [
+        "round01/fixed-stage-6.png",
+        "round01/fixed-stage-6.snapshot",
+        "round01/stage-fix.py"
+      ],
+      "artificial": true,
+      "result": "Distinct fortress scenery and representative movement/attack; imperfect HUD."
+    },
+    {
+      "id": "R01-S06",
+      "milestone": "Final-completion / ending script",
+      "status": "visited",
+      "route": "Corrected route: fixed-stage-6.snapshot, release buttons, one operation; RAM $44=$85,PC=$DE73,SP=$FF. ending-contract-runtime.py runs three120-frame chunks then two traced frames; scene-frontier.py and scene-retry.py retain bounded timer progression to scene3-frontier.snapshot. scene-counter-shortcut.py patches RAM $0404/$0405/$0410=01 and runs four60-frame chunks to shortcut-3.snapshot. scene-finish-probe.py patches $0404=01 then at most six30-frame chunks (1400000 operations/20000ms each), exports finish.snapshot and terminal marker. Exact intermediate budgets and contexts remain in scripts/logs; earlier direct DF1A failure retained in history.",
+      "evidence": [
+        "round01/ending.py",
+        "round01/ending-enter.json",
+        "round01/ending-0.png",
+        "round01/ending-1.png",
+        "redirect/r01-static-contracts/finish.png",
+        "redirect/r01-static-contracts/finish.snapshot",
+        "redirect/r01-static-contracts/scene-counter-shortcut.py",
+        "redirect/r01-static-contracts/scene-finish-probe.py",
+        "redirect/r01-static-contracts/ending-contract-runtime.py",
+        "redirect/r01-static-contracts/scene-frontier.py",
+        "redirect/r01-static-contracts/scene-retry.py"
+      ],
+      "artificial": true,
+      "result": "DE73 completion preamble RAM44=85 and documented nested timer shortcuts reach terminal white \u5b8c on black. Artificial scenario; natural route/credits/fidelity not claimed.",
+      "history": [
+        {
+          "id": "R01-S06",
+          "milestone": "Final-completion / ending script",
+          "status": "attempted",
+          "route": "Import fixed-stage-6.snapshot; buttons[]; finish1 CPU operation; PC=DF1A,SP=FF;3 traced frames, then two180-frame untraced waits with screenshots. Third wait process ended143 before final trace/snapshot export.",
+          "evidence": [
+            "round01/ending.py",
+            "round01/ending-enter.json",
+            "round01/ending-0.png",
+            "round01/ending-1.png",
+            "redirect/r01-static-contracts/finish.png",
+            "redirect/r01-static-contracts/finish.snapshot",
+            "redirect/r01-static-contracts/scene-counter-shortcut.py",
+            "redirect/r01-static-contracts/scene-finish-probe.py"
+          ],
+          "artificial": true,
+          "result": "Distinct script/scene transition executed, but no confirmed ending/credits. Missing ending-script prerequisites; do not infer completion."
+        }
+      ]
+    },
+    {
+      "id": "R01-S07",
+      "milestone": "Boss/gate runtime and special-stage entry",
+      "status": "deferred",
+      "reason": "Static special-stage7/8 producers and required retained slot/base-stage/entry-coordinate fields were identified. Representative later areas and artificial terminal marker visited. With only unrelated unanchored RTS remaining, no concrete discriminating structural prospect justifies forcing more boss/gate variants; exact source contracts and saved frontier remain resumable.",
+      "history": [
+        {
+          "id": "R01-S07",
+          "milestone": "Bosses, gates/dungeon, stages1/3/5, full ending",
+          "status": "deferred",
+          "reason": "Current pass achieved representative start, temple and final-stage states. Remaining dispatch/script/progression contracts need redirect rather than long blind gameplay; use preserved initialized snapshots and investigate E4E2,Y selectors and stage-handler state."
+        },
+        {
+          "status": "partially_visited",
+          "milestone": "Bosses, gates/dungeon, stages1/3/5, full ending",
+          "reason": "Current pass achieved representative start, temple and final-stage states. Remaining dispatch/script/progression contracts need redirect rather than long blind gameplay; use preserved initialized snapshots and investigate E4E2,Y selectors and stage-handler state.",
+          "result": "Terminal ending and corrected stage4 visited. Specialstage7/8 producers established. Gate runtime needs retained slot/base-stage/entry coordinates; variants1/3/5 deferred with diminished byte prospects."
+        }
+      ],
+      "evidence": [
+        "redirect/r01-static-contracts/stage-special-contract.md"
+      ],
+      "result": "Terminal ending and corrected stage4 visited. Specialstage7/8 producers established. Gate runtime needs retained slot/base-stage/entry coordinates; variants1/3/5 deferred with diminished byte prospects."
+    },
+    {
+      "id": "R01-S08",
+      "milestone": "Later stage variants1/3/5",
+      "status": "attempted",
+      "artificial": true,
+      "route": "later-stages.py timeout20s during corrected stage1 initial120frames under concurrent jobs; no variant visit/exclusion.",
+      "evidence": [
+        "redirect/r01-static-contracts/later-stages.py"
+      ]
+    }
+  ]
+}

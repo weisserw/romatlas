@@ -1,0 +1,15 @@
+# Commentary uncertainties
+
+Current-source readability is complete for pass-003-manual-fallback. All 65,552 bytes are assigned: 22,278 Code and 43,274 Data, with zero Unknown. Exactly 65,551 bytes have structural evidence; physical $7DBC..$7DBD (CPU $FDAC) is one explicitly user-directed Manual generic Data fallback of unknown meaning. Its $60 encoding still admits an intentional empty RTS routine or padding; the assignment is not proof of noncode, execution or reachability. Its boundary and uncertainty are explained in source.
+
+RAM arrays remain mode dependent: cockpit packed-decimal coordinates/projection and cavern screen positions, velocity and collision reuse storage. Scratch and unknown fields retain mechanical or numeric names. The indexed zero-page word helper uses operand bases $00/$01 without establishing scroll semantics for its caller.
+
+Sound selector structure is now established: seven effect pointers at B7D1 and six modulation pointers at B364. B370 keeps Y=4 by consuming the embedded LDY bytes as BIT's operand; B373 instead executes LDY #2 and joins B375. Exact song/effect names and every internal music resource schema remain unresolved. Noise pointer slot zero overlaps unused last-record padding, so resource schemas are not globally disjoint. Source comments describe these limitations beside the resources.
+
+Both enemy pointer families have 24 entries. The primary four-bit spawn producer does not bound all enemy types: a secondary producer supplies type $13. Initializers, movement, periodic firing and overlapping phase arrays are explained mechanically; exact art/enemy identities and natural selector frequencies remain unresolved. Terrain data includes the sixteen-byte palette and seven 256-byte tile-pattern pages; exact art meanings remain unknown.
+
+The proven CHR bank-2 program copies physical C1E2..C46F to RAM 0470..06FD with exclusive endpoint 06FE. It remains a documented Data block because uploaded instruction-view generation is unsupported (NES-002). Diagnostic decoding established calls to CopyChrNametableAndPalette and InitializeCockpitWorld without converting the CHR payload into unsupported generated code.
+
+Ending evidence now includes welcome/home output after deliberate artificial altitude and encounter setup. AdvanceStageOrExit wraps stage seven to zero; altitude and encounter state independently select later progression. Source comments explain the initializer's altitude boundary and special encounter messages. This is neither natural full-game completion nor exhaustive ending/credits coverage. Reuse the exact patches, timeout/frame distinctions and bounded context pagination in analysis/redirect/r001-a/findings.md; do not replay unchanged.
+
+Existing NES-001/NES-002 toolkit reports remain unchanged. No new toolkit defect was found. Final editorial acceptance is complete; see editorial-audit.md. Assignment completion includes the explicit Manual exception and does not establish structural proof for that byte or authorize archive execution.
