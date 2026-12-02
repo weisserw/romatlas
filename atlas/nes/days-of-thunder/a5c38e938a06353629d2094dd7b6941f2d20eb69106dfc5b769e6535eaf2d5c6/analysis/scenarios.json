@@ -1,0 +1,136 @@
+{
+ "version": 1,
+ "notes": "Round 1. Inputs use emulator.input {buttons:[...], port:1} (full held set; see toolkit-issues TI-001). Helpers: tools/cli.py (frames/press/hold/duty/capture_reads/dump_contexts), tools/route.py. Tracing duty-cycled (trace N of every 100 frames) because of TI-003. Snapshots (same-build, local only): analysis/evidence/round1/snapshots/. Coverage: analysis/evidence/round1/observed.json; data reads: analysis/evidence/round1/reads.json.",
+ "milestones": [
+  {
+   "id": "S-001",
+   "milestone": "Boot, legal/credit screens, intro cars, title",
+   "status": "visited",
+   "natural": true,
+   "route": "emulator.start; no input; frames 0-300 fully traced, 300-1600 traced 20/100 duty.",
+   "result": "Copyright/Paramount, Mindscape/Beam credits, Days of Thunder logo + car 46 animation, 'PRESS START TO PLAY'. Title snapshot frame 1567 -> snapshots/title.json.",
+   "evidence": "observed.json (banks 10,14,15,2,13)"
+  },
+  {
+   "id": "S-002",
+   "milestone": "Daytona intro cutscene + qualifying map",
+   "status": "visited",
+   "natural": true,
+   "route": "title.json: press Start 4 frames, +60; 900 frames (traced 30/100); press Start -> qualifying track view.",
+   "result": "Daytona Beach arena with biker; QUALIFYING map with scrolling Harry text; track view.",
+   "evidence": "observed.json"
+  },
+  {
+   "id": "S-003",
+   "milestone": "Qualifying driving (Daytona)",
+   "status": "visited",
+   "natural": true,
+   "route": "hold A 120 frames traced, then A with 15/150 duty for 900 frames.",
+   "result": "Lap/time HUD, 3D track view, speed/rpm gauges.",
+   "evidence": "observed.json"
+  },
+  {
+   "id": "S-004",
+   "milestone": "Qualifying finish -> race preview",
+   "status": "visited",
+   "natural": false,
+   "route": "tools/route.py to_race(): during qualifying write $0463=4 (lap, BCD), keep A held until $0463 rolls to 0 (<=4000 frames).",
+   "result": "Race preview map 'DAYTONA BEACH', PLACE 08, 'THIS RACE IS 12 LAPS'.",
+   "evidence": "snapshots/race_run.json"
+  },
+  {
+   "id": "S-005",
+   "milestone": "Race with 15 AI cars (Daytona)",
+   "status": "visited",
+   "natural": true,
+   "route": "race preview: press A, hold A 150 frames traced; A+left 60, A+right 60, B 30, A 60 traced.",
+   "result": "Traffic, PLACE indicator, collisions; unique instructions rose 5.9k -> 11k.",
+   "evidence": "observed.json; reads.json tag race"
+  },
+  {
+   "id": "S-006",
+   "milestone": "Race end, post-race cutscene, Race Results, Series Cup standings",
+   "status": "visited",
+   "natural": false,
+   "route": "race_run.json: write $0463=$12, $005A-$0061=$12 x8, $0261-$0268=$12 x8; hold A until 'RACE OVER'; then press A every 200 frames (duty 25/100).",
+   "result": "Cole/car cutscene text, RACE RESULTS (Daytona), SERIES CUP table, Atlanta intro, Atlanta qualifying. Snapshot race_over.json (just before end), atlanta.json.",
+   "evidence": "observed.json; tools/advance.py run (2400 frames)"
+  },
+  {
+   "id": "S-007",
+   "milestone": "Atlanta qualifying (second track)",
+   "status": "visited",
+   "natural": false,
+   "route": "continuation of S-006 with A presses.",
+   "result": "Different track colours/geometry; data reads from banks 9/11/12.",
+   "evidence": "reads.json tag atl_qual"
+  },
+  {
+   "id": "S-008",
+   "milestone": "Pit stop",
+   "status": "visited",
+   "natural": false,
+   "route": "race_run.json: write $0222=1 (pit flag tested by race loop bank15 $F116 -> $F21A -> farcall bank7 $BF71). tools/experiments/pit.py, pit2.py.",
+   "result": "Pit screen (crew, car, timer, PLACE/LAP) shown; car drives straight through and back to track (manual: entering too fast zooms through). Bank 7 ~640+ instruction starts observed; crew actions not exercised. Round 2: crew-handler code observed in redirect r1-a1 artificial pit test (speed $0201=$80) now classified (L-001).",
+   "evidence": "observed.json bank 7; lead L-001",
+   "redirect_r1_a1": {
+    "route": "race_run.json; write $0222=1; write $0201=$80 every 5 frames while holding B for 200 frames (PitStopLoop drive-through test: PlayerSpeed>=$96); idle 120; then B/D-pad/A presses (tools in analysis/redirect/r1-a1/tools/pit_stop.py + pit_crew.py; trace only around presses); 8 A presses, Start x3, 600 frames",
+    "result": "Car stopped in the pit, crew members moved and serviced the car, pit ended and race resumed (LAP 02). 561 instruction starts observed in bank-7 unknown gaps (artificial scenario; not natural reachability).",
+    "evidence": "analysis/redirect/r1-a1/observed_pit.json"
+   }
+  },
+  {
+   "id": "S-009",
+   "milestone": "Final race result -> Series ending 'The End'",
+   "status": "visited",
+   "natural": false,
+   "route": "race_over.json: write $028D=7 (race number, final), $005A-$0061 and $0261-$0268 = $12; press A every 200 frames (tools/experiments/ending.py, ending_tr.py traced 30/100).",
+   "result": "Cutscene text ending '...LUCK TRICKLE.', SERIES CUP, then Days of Thunder logo with 'The End'.",
+   "evidence": "analysis/evidence/round1/ending_montage.png, ending_the_end.png; snapshots/ending.json"
+  },
+  {
+   "id": "S-010",
+   "milestone": "Later tracks (Talladega, Dover, Pocono, Michigan, Phoenix) qualifying/race",
+   "status": "visited",
+   "natural": false,
+   "route": "race_over.json snapshot: write $028D=N (1,4,5 tried), $005A-$0061 and $0261-$0268=$12; press A 4 frames every 184 frames x12-16 (trace off), sampling emulator.state prg_banks every 18 frames; then hold A 1200 frames (analysis/evidence/round2/tools/talladega.py, drive.py).",
+   "result": "Round 2: after RACE OVER the next race loaded: $028D/$028E = 02/00, 05/05, 06/02 -> qualifying views with distinct sky/track colours (third, sixth and seventh races; track names not read from screen). Sampled PRG mappings during these screens/qualifying: (14,13,1|2,15),(14,12,10,15),(14,8|9,12,15); bank 6 never sampled. No unknown bytes involved.",
+   "evidence": "analysis/evidence/round2/talladega_qual_race3.png, race5_qual.png, race6_qual.png"
+  },
+  {
+   "id": "S-011",
+   "milestone": "Poor-performance time trial",
+   "status": "visited",
+   "natural": false,
+   "route": "analysis/redirect/r2-a1/tools/timetrial.py: race_over.json (Daytona, RaceNumber 0) write $02B0=$0F (-> PerformanceB), $02B5=$10 (player place 16), $005A-$0061/$0261-$0268=$12; press A 4 frames every 200 frames x6 -> RaceNumber 9. Then tools/tt_finish.py 4: hold A, $0463=$04, $058F=$54.",
+   "result": "Telegram \"sponsor angry ... must complete time trials ... average lap speed of 15:0 seconds\", TIME TRIAL preview (oval, solo), solo driving with TIME/BEST HUD, prg_banks (14,9|8,12,15); after lap patch: telegram \"OK YOU PASSED TIME TRIALS ... average time of 11:0\", TimeTrialStage 1, series continued with race 1 qualifying. Failure branch (message 3 -> title) not visited.",
+   "evidence": "analysis/redirect/r2-a1/frames/tt_telegram.png, tt_preview.png, tt_passed.png; timetrial.json; tt_finish.json; snapshot analysis/redirect/r2-a1/timetrial_start.json"
+  },
+  {
+   "id": "S-012",
+   "milestone": "Natural (unpatched) race finish",
+   "status": "deferred",
+   "natural": true,
+   "route": "Requires driving a full 12-lap race manually; RAM lap patch (S-006) already exercises the same race-over/results path.",
+   "result": "Not attempted: no unknown bytes or unvisited transition depend on it; artificial finish already visits race-over, results, standings, ending."
+  },
+  {
+   "id": "S-013",
+   "milestone": "Time trial failure branch",
+   "status": "visited",
+   "natural": false,
+   "route": "analysis/redirect/r3-a1/tools/tt_fail.py 30 then tt_fail_cont.py 10: import analysis/redirect/r2-a1/timetrial_start.json; hold A 60 f; write $0463=$04, $058F=$54 once; write TotalTime $047B/$047C=$00,$7F every 100 f until TimeTrialStage=3; then release A and press A 4 f every 200 f.",
+   "result": "Failure telegram 'THATS THE LAST STRAW ... NOT COMPETITIVE STOP YOU ARE FIRED' (TimeTrialStage 3, bank 13 MessageScreenMain), then GAME OVER (scene 0), then title screen (prg_banks [14,10,10,15]).",
+   "evidence": "analysis/redirect/r3-a1/tt_fail.json, tt_fail_montage.png"
+  },
+  {
+   "id": "S-014",
+   "milestone": "Bank 6 / bank 1 runtime sighting (cutscene screens, cockpit, PCM speech)",
+   "status": "visited",
+   "natural": false,
+   "route": "race_over.json + laps $005A-$0061,$0261-$0268=$12; A every 200 f (r3-a1 tools/bank6_watch.py, pcm_sample.py)",
+   "result": "Bank 6 mapped at $C000 and read by the RLE decoder (offsets $0E76-$1332, $1AE0-$1E67); bank 1 mapped at $C000 during PlayScenePcm. Supersedes 'bank 6 never sampled mapped'.",
+   "evidence": "analysis/redirect/r3-a1/bank6_watch.json (partial stream, 590 s bound), pcm_sample.json"
+  }
+ ]
+}
