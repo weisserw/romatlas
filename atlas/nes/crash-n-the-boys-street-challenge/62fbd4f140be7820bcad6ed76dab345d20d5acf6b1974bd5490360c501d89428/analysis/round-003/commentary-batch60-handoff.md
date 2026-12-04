@@ -1,0 +1,11 @@
+# Round003 commentary continuation — NOT complete
+
+Resume SAME commentary phase; no prepare/reconcile/historical source-script reruns, redirect or audit. pass003262142/262160classified18unknown unchanged. Preserve valid source/review/evidence.
+
+Batch60 reviewed2sections421Code+47Data: scene card direct PPU rectangle copy, group decimal total and selected actor feature overlays plus connected caption/address/source data. Common setup stale prose reconciled. Direct reads require disabled rendering/NMI and increment1. Source in PPU pattern memory advances width; destination advances32 per row. Main8x8 copy to2082 followed by two3byte strips23C8/23D0. Choice2 adds16x8 actor copy208E. Choice directory has7sources, actor directory5sources. Reenable rendering/NMI before queuing total at21E6/2227/2267; top4 actor feature bits choose15tile paired rows at208E+64*bitindex. Features clear bits leave background unchanged; each set bit updates sound once then waits transfer completion. Meanings of feature bits/caption remain unresolved. Source addresses are PPU, not CPU aliases or physical PRG pointers.
+
+Worker59/60 reviewed6sections935Code+85Data. Cumulative678/803 reviewed33318Code+21315Data. Pending125=5644Code+1816Data; banks14/15 remain.8affected prose pending. Fresh byte-identical verify/read passed, refreshed rectangle/overlay source inspected. Exact ledgers/frontier synchronized.
+
+Next bank14 physical119777..119781 CPUD3D1 depth-clear tail,119837..119846 CPUD40D horizontal subtraction high tail,119856..119866 CPUD420 acceleration high tail,119963 CPUD48B etc; enumerate exact remaining-ranges. Primary caller bodies immediately preceding tails are already reviewed; preserve valid prose and reconcile only concrete staleness. Previous batch59 stable total/rank sorts and result transfer rows;58 sprite tile remap/roster data;57 fade commit/frame delay;56 CPU-vs-PPU scene command streams. Source hashes game.asmfcf7856027bc7166b04b37a13a8fd132da5f1b7e9c766da9d0c96ed3a1df9df7;symbols.incfb2ca03b9fbd0ff7909602b4bb689d0beb1078b92436c613bacd3ddf2e5c9f81.
+
+SAME phase incomplete checkpoint. No structural/map/state/ROM/toolkit edits, runtime probe, archive/deletion/publication. ALL remaining readability and final fresh verify/read required for phase success.

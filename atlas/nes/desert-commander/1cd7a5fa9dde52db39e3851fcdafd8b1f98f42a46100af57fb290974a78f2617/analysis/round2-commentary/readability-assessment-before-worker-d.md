@@ -1,0 +1,5 @@
+# Current-source readability — in progress
+
+Readability remains incomplete. Exact reviewed fragments and183 remaining ranges are in checkpoint.json. All370 inherited classified regions preserve valid credit. Current source has422 semantic units and19908 reviewed code bytes;13067 code bytes and8971 classified non-code bytes remain pending. Corrected code51924..51988 is explained;101300..101458 remains ahead. Twelve unknown bytes retain honest boundary notes.
+
+Bank-zero/one and bank-three source plus bank-two/four data containers now have routine, control-flow and format explanations. Bank-five presentation and formation setup is reviewed through83316. Later combat, bank-six and fixed-upper helpers remain pending. Names distinguish sprite indexes from OAM byte offsets and separate contextual scratch roles. Unresolved visual identities, anomalous bank-one loops and alternate menu-selector data are explicit. Fresh supported verification is byte-identical and the reading copy is refreshed, supporting continuation only. Current-source readability and final editorial acceptance remain separate pending gates.

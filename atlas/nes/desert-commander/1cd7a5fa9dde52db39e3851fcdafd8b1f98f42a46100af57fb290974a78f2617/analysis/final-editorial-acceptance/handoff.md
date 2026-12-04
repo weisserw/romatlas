@@ -1,0 +1,11 @@
+# Final editorial acceptance handoff
+
+Current-source readability and final editorial review accepted; structural classification remains terminal INCOMPLETE at 262153/262160, seven Unknown bytes in five ranges. No classification change or new research claim. Coordinator rejection review remains applicable.
+
+Preserved the complete preceding commentary tree. Fixed the source-location convention (1485 inherited references), and the supported audit exposed 210 Code scaffold rows lacking local unit attachments despite valid global coverage. Added exact continuation records linked to existing reviewed semantic units; all715 originals retained,925 total records/1905 valid locations. Reproducible inventory checks confirm exact32975 Code bytes and matching physical/bank fragment contexts, current map/state/baseline/manifest and unchanged frozen before. No generic whole-source reread claim.
+
+Concrete source fixes consolidate22 repeated scratch disclaimers into one contextual-alias note, replace three stale numeric viewport-bound operands with existing symbols, and name two local branches by behavior. Line count and byte values preserved. Targeted mechanics/uncertainty checks and limits are documented in commentary/editorial-audit.md. Fresh supported audit passed ok=true/byte_identical=true and refreshed reading-after. Read-only archive.editorial_status returns complete=true; no archive execution.
+
+Source SHA6b8b1d24c85fac26bb416b28e6c825945f686bd26513a80c4f3a6add12beb52a; map/state remain6f0dd4d3cbd72fd47a08f9c83c30c8027144eb0ac4a69943f161a9c2462f5fec. See checkpoint.json,inventory-check.json,audit.json,verification.json. Residual9720+1,84172+1,84229+1,100081+3,104226+1 remains honest Unknown; no whole-ROM completion. Existing NES-001 retained; no new toolkit issues found. No toolkit changes, cleanup/deletion, archive/publication or goal-status action. Archive options are for coordinator handling.
+
+Coordinator archive-readiness follow-up reconciled stale generated source/mapping.json to the current validated pass004 map after preserving its earlier copy. Maintained assembly is unchanged. Supported audit was rerun successfully; read-only ROM-free editorial recipe validation now passes. No archive lifecycle was called. See generated-mapping-reconciliation.json and ../archive-recipe-check.json.

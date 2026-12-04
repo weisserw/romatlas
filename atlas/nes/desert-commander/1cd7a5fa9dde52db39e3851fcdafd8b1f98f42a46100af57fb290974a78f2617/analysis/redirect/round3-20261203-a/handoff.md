@@ -1,0 +1,3 @@
+# Round 3 redirect handoff
+
+Ready R3-R01: physical131078+4, generic Static Data proposal only. [Results and corrected reasoning](results.md), [proposal](proposal.json), [primary evidence](vector-primary.json), [exact residuals](residual-ledger.json), [checkpoint](checkpoint.json). Accepted classification unchanged262149/262160 with11unknown; proposed4 would leave7 if independently accepted. Input source readability complete; fresh configured-binary verification passes byte-identical. No terminal exhaustion or full-ROM completion claim. Source/map/state/ROM unchanged. Independent disassembly review then full current-source commentary and redirect; final editorial audit remains pending.

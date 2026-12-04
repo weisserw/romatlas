@@ -1,0 +1,11 @@
+# Round003 commentary continuation — NOT complete
+
+Resume SAME commentary phase; no prepare/reconcile/historical source-script reruns, redirect or audit. pass003262142/262160classified18unknown unchanged. Preserve valid source/review/evidence.
+
+Batch61 reviewed11sections157Code+2Data: four motion clear/subtract/acceleration tails, scaled parameter resource-cost tail, packed-decimal group total increment/decrement and actor-to-group lookup, input-counter return/offset table. Reused actor motion, group and parameter symbols. Decimal increment caps99; decrement has no zero clamp (00->F9). Identity resolves through0310[X]&7F then030B[identity]&7F; caller Y restored from ActorIndexB for increment/decrement. Cost uses byte products/highByte+1,bias and2*(127-local), column3 minimum5, subtract resource floor0. Input top nibble remaps0..2 unchanged,3->4,4->3,5..15->4, base0/5; only positive counters decrement. Decrement result A=FF; mask miss0; empty/negative return current value.
+
+Worker59..61 reviewed17sections1092Code+87Data. Cumulative689/803 reviewed33475Code+21317Data. Pending114=5487Code+1814Data; banks14/15 remain.8affected prose pending. Fresh byte-identical verify/read passed; refreshed motion/BCD/counter bodies inspected. Exact ledgers/frontier synchronized. No toolkit issues found.
+
+Next bank14 physical120608..120611 CPUD710 animation tail,120621..120624 CPUD71D state return tail,120641..120803 CPUD731 helper family,120882 CPUD822 etc; enumerate authoritative remaining-ranges. Read connected primary callers/consumers and preserve valid review. Prior batch60 direct PPU card rectangles,7choice/5actor source directories and queued total/feature overlays; batch59 stable total/rank sorts and result rows;58 sprite tile remap/roster data;57 fade commit/frame delay;56 CPU-vs-PPU scene streams. Corrected batch60 next alias:119963 was stale; first pending now120608 CPUD710.
+
+Source hashes game.asmce93c252fe46d4a64bbf4cec26f9a4f4a7c294013e4be3388f04191d557f178e;symbols.inc60042100e998e761200e1c021e707ed29042319ad51638674a95a1501a671941. Context-boundary SAME phase incomplete checkpoint. No structural/map/state/ROM/toolkit edits, runtime probe, archive/deletion/publication. ALL remaining readability and final fresh verify/read required for phase success.

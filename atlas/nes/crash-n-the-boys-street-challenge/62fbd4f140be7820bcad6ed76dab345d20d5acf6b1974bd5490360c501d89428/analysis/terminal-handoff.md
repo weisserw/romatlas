@@ -1,0 +1,15 @@
+# Terminal workflow handoff — justified INCOMPLETE
+
+ROM classification: 99.99% (262145 / 262160 bytes classified; 15 bytes unknown).
+
+The coordinator workflow has reached its documented terminal incomplete handoff after separate sequential commentary, redirect, disassembly, commentary, redirect and final editorial workers. ROM classification is NOT complete. This is a reasoned stopping decision, not blocked work or a claim that future evidence cannot help.
+
+Final checkpoint: maps/pass-004.json, identical to maps/current.json and analysis/state.json. Readable assembly and symbols: commentary/source/game.asm and symbols.inc; refreshed reading copy: commentary/reading-after.asm. These and all ROM-derived assets/state remain local. Only the supported ROM-free portable mapping is a sharing deliverable; no publication is authorized or performed.
+
+Exact remaining physical offset/length pairs:53502/1,76321/1,96524/3,121004/1,123281/3,124471/6. Effective CPU views, bytes and neighbors: analysis/redirect/r004-a/unknown-ledger.json. Per-bank Code/Data/Unknown counts: analysis/round-004/metrics.json. 62506 Code bytes;2107 classified regions all have evidence. Provenance totals:14014 Observed bytes and248131 Static bytes. Observed provenance/execution coverage remains separate from static classification; no new execution was claimed for the FD46 correction.
+
+The prior overbroad FD46 rejection was corrected through independent disassembly and commentary, adding3 Static Code bytes. Remaining rejections were localized and reviewed against primary bytes, compatible static contracts and generic-data alternatives. No useful corrected inference/test remains on the current premises. Stopping rationale: analysis/redirect/r004-a/rejection-review.md and analysis/coordinator-rejection-review.md. Reopen on concrete new evidence or justified corrected inference; do not replay unchanged exhausted methods automatically. Saved gameplay milestones include five Practice systems and initialized office-ending/terminal routes; natural season victory, shop interior and intermediate scoreboard are not claimed.
+
+Current-source readability and final editorial acceptance complete:2113 scaffold entries,2200 units,zero backlog. commentary/editorial-audit.md records targeted final scope and metadata repairs. commentary/audit.json proves full inventory acceptance and fresh byte-identical rebuilding. Configured store/map validation passed; original ROM hash unchanged. Final evidence: analysis/final-editorial-evidence.json and analysis/coordinator-completion-audit.json.
+
+Archive preparation only: archive-options.json explicitly selects final/historical analysis and commentary documents, and omits duplicated historical instruction files. analysis/archive-document-selection-check.json accounts for all unrecognized Markdown under the inspected scripts/archive.py contract. Final conclusions and handoffs are selected. No archive execution, cleanup/deletion, toolkit edits or publication occurred. No toolkit issues found; analysis/toolkit-issues.md retained locally under its dedicated contract.

@@ -1,0 +1,5 @@
+# Redirect r002-a
+Input pass-002, 200049 classified / 62111 unknown, readability complete.
+Reopen continuation barriers using independently checked return contracts (new method versus prior conservative call stop). C0B4 is RAM/PPU cache plus MMC3 mirroring only; C0AE is RAM-only RTS. C033 requires tracing scene setup and descendants. Result saved state proves [12,13,14,15] in artificial settled scenario; verify dispatch bank contract separately before broad propagation. Stop at mapper changes, inline stack consumers and unresolved indirect writes/calls, following concrete dependencies until diminishing prospects. Independently inspect residual noncode patterns and supported table consumers after connected batch. ROM/map/source unchanged. Disk 2.2GiB free; no deletion authorized.
+
+Status: interrupted same-phase context checkpoint, not redirect complete. Current final candidate package32646bytes; bounded graph queue empty. Next concrete actor-indirect consumers/remaining sparse domains in round-002-redirect-handoff.md; resume from immutable decode-cache.json and primary evidence. No accepted structural changes.

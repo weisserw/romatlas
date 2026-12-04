@@ -1,0 +1,11 @@
+# Round003 commentary continuation — NOT complete
+
+Resume SAME commentary phase. No prepare/reconcile/historical source-writing script reruns, redirect or audit. Classification262142/262160 with18unknown unchanged. Preserve prior sound source/review/evidence.
+
+Cumulative570/803new sections reviewed=27394Code+19094Data. Pending233=11568Code+4037Data; exact commentary-remaining-ranges.json/frontier/assessment synchronized. Banks0/2/3/6/7/8/9/11/12 complete. First pending bank13 physical106736..106782 CPUA0E0 then remaining13/14/15. 15affected prose notes pending. Full current-source readability incomplete.
+
+Batch35 reviewed10sections101Code+5Data: first scripted actor approach/event-pose/plain/random-sound states and shared terminal/counter continuations. Approach initializes counter64 then overwrites it with0 before use; subtracts144 from X pair. Event pose five bytesFF/97/90/FF/FF and low-seven-bit7F suppression explained. Random low5bits0 requests sound2A then always ticks script/draw. Duration0 holds, FF requests pending0 and returns without a frame load. Ordinary expiry advances step/reset counter but emits OLD pair frame on that tick because Y is unchanged. Corrected stale bank9 alias at A439 to bank13 duration directory+1. Reconciled2stale prose notes. Fresh byte-identical verify/read refreshed and selected entries inspected.
+
+Primary evidence read: complete shared signed-step helper/script interpreter at physical107446..107592, fixed enqueue at115150..115167, random generator and sound-wrapper source. Directory bytes107592..107752 and nearby states read as consumers only; pending bodies retain no review credit. Next A0E0 copies actorX-1 X minus144, depth pair and height low+12 before clearing script state; read complete coupled consumer before review.
+
+Prior contracts remain analysis/round-003/commentary-batch34/33/32/31/30/29/28/27/26/23/21/20/19-handoff.md and analysis/redirect/r002-a/contracts.md. Physically scope aliases; fixed storage does not prove lowerbank context. Source hashes game.asme239b58b1386cb8f0dc3f63b8fecb763b1f71d3a0c7be0886dfe481f73f7aab1;symbols.inc8ee26652eede28a20157ffc6a6d4f5ac1e106734f343d748f03bfc427791f377. SAME-phase incomplete; all remaining current source plus final fresh verify/read required. No structural/map/state/ROM/toolkit edits, runtime probe, archive/deletion/publication.

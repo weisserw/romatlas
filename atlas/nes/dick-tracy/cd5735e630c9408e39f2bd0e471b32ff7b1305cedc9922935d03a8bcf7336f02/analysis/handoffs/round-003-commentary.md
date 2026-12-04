@@ -1,0 +1,11 @@
+# Round 003 commentary handoff
+
+Current-source readability complete on authoritative map/state 49b2e3ba39fb32c8798df0f47caf955b1f42f0e9917eed27b0be75b1e7bf8917; classification remains 131074/131088 (14 unknown bytes, 13 intervals), not whole-ROM completion. Entire prior commentary preserved at analysis/round-003/commentary-round-002 before fresh baseline. Existing sound code/names/comments/review reused by physical identity; no unchanged whole-source reread.
+
+Five new Data slices integrated: 400F(1), C008(2), C00F(1), 1000E(2), 1400E(2). Bank-end/dimension and relative-offset consumer constraints explained without fill-purpose, whole-table-domain or natural-selection claims. Four requested stale summaries plus twelve older partial-classification contradictions repaired after bounded affected-path reads. Source inventory/gap consistency reviewed across all currently classified source; no deferred readability ranges. 12010 Code/383 Data/13 Unknown scaffold records reviewed; 1134 distinct units, 12413 repeated attachments, all Code entries owning units. Source paths game.asm:N; exact scaffold and containing-unit anchors validated.
+
+Corrected T001 buttons-array and artificial movement/jump/pickup/safe/final-arrest-to-ending outcomes incorporated in overview/uncertainties. Earlier ineffective inputs do not establish negative mechanics results. Natural interior entry/exit and unassisted final combat remain unresolved; see analysis/redirect/round-002-a/gameplay-results.md. No new gameplay executed.
+
+Fresh byte-identical verify/read passed; commentary/verification.json is authoritative for final hashes. Actual toolkit audit metadata predicates reproduced read-only except reserved final editorial status; analysis/round-003/commentary-metadata-validation.json passes with 12406 exact scaffold anchors and 25953 checked source-location occurrences. Final editorial acceptance/audit reserved for coordinator, audit not invoked. T001 remains; no new toolkit issue/edit, map/classification change, archive/publication/deletion/cleanup/commit.
+
+Next: independent redirect review of residual14-byte structural ambiguity/stopping rationale, then final acceptance only when coordinator authorizes. Exact residual identities in analysis/round-003/final-unknown.json. No productive commentary continuation deferred.

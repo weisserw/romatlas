@@ -1,0 +1,12 @@
+# Round003 commentary continuation — NOT complete
+
+Resume SAME commentary phase. No prepare/reconcile, redirect or final audit. Pass003 unchanged262142/262160classified,18unknown. Preserve historical source and valid prior credit; NEVER rerun historical source-writing scripts.
+
+Cumulative327/803new sections reviewed=16039Code+16586Data. Banks0/2/3/6/7/11 complete. Batch14 reviewed6sections510Code+28Data auxiliary states and chain origin/override/release control. Exact pending476sections=22923Code+6545Data in commentary-remaining-ranges.json; frontier and assessment agree. Begin bank8 physical69230..69257, then remaining8/9/12/13/14/15.33stale dependency notes pending; reconcile actual bodies as read.
+
+Latest mechanics: auxiliary slots10/11 have states0..2; state1 random launch velocity is002B minus high byte of doubledRandom*76. Phase accumulator adds signed origin phase; actor2 state2 freezes origin addition. Excluded phase48..BF clamps to48/C0 if spacing high nonzero; otherwise releases actor2 and possibly primary actor. Override decay tests sum of bytes, not OR; positive override high increments. Actor8 saved height pair is fraction/low. Release clamps negative deltas before division2; horizontal high>=6 clears HEIGHT fraction. Geometric game identity and035D units unresolved.
+
+Prior attached/tracker exact mechanics in commentary-batch13-handoff.md. Bank8 earlier exact mechanics and primary evidence: commentary-batch12-handoff.md. Prior bank7 quirks: commentary-batch11-handoff.md and source/uncertainties. Primary prior contracts analysis/redirect/r002-a/contracts.md and actor/nested-tables-vetted.json. Preserve9553sets/955Cclears04;061A CHRregister4;C006reloads2..5;8B32/8BF4 sparse animation payload holes;81D7 LDY overwrites sign flags;815C clears067C twice;A62F partnerX plus slot;PRG6 90EEunknown;PRG8 isolated928ARTS;PRG12 lookup ends887F followed by code;E0FD/B96AData;C0B1/BB49 flag pruning;FA53[0,1,14,15],FA58[12,1,14,15],FA60[12,13,14,15]. Fixed storage does not establish arbitrary lower-bank context.
+
+
+Fresh batch14 verify ok=true/byte_identical=true, ROM hash unchanged. Source game.asm0c292e3ad314ffab434489535e96e360ec68a17ddaf39aa905a8a1c3cb8a3eca;symbols.incfb0668aee7f578711fd92ad75476880927294cbca863b921e521577dbf9d56e1. Reading refreshed/inspected. All current-source readability and final fresh verification/read remain required before ordinary redirect. Same-phase checkpoint, NOT success/readiness. No toolkit/ROM/map/state change, runtime probe, audit, redirect, cleanup/deletion/archive/publication.

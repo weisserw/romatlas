@@ -1,0 +1,13 @@
+# Round003 commentary continuation — NOT complete
+
+Resume SAME commentary phase. No prepare/reconcile, redirect or final audit. Classification unchanged262142/262160,18unknown; editorial_audit pending. Preserve historical handoffs and commentary-prior. Never rerun historical source-writing batch scripts over maintained source.
+
+Cumulative268/803new sections reviewed=11743Code+15113Data, preserving valid prior credit. Banks0/2/3/6/11 complete; linked bank7 sequences/helpers retain credit. Batch09 reviewed22sections978Code+126Data: auxiliary actor groupsA/B/C transition/initializer/update/animation structures, bouncing motion, paired lift/follower and the actor2 launch-velocity preparation. Roles are mechanical, with game identities unresolved. ABC callers select slots2/3,4/5,6..9 and10..15; per-state ownership must respect each helper's own slot contract.
+
+Concrete corrections: movement helper predicts motion then restores saved X/depth low+fraction/height, except boundary-rejected X. Depth high is NOT saved/restored. Result18=horizontal-boundary rejection;19=player-separation rejection, not depth rejection. Depth clamp cancels outward velocity but saved depth low/fraction is restored. Contest input updates actor frame, not controller latch. Fixed Motion_integrate integrates all three coordinates. Exact lower bank context remains [6,7,14,15].
+
+EXACT remaining535sections=27219Code+8018Data: analysis/round-003/commentary-remaining-ranges.json. Full ledger commentary-frontier.json, assessment synchronized. Start physical61819..61833 ($B16B), then remaining bank7/8/9/12/13/14/15.36 stale prior prose records pending in commentary-affected-prose.json; reconcile alongside their new bodies. Full current-source readability is incomplete; this is a same-phase bounded checkpoint.
+
+Primary contracts: analysis/redirect/r002-a/contracts.md and actor/nested-tables-vetted.json. Preserve prior quirks9553sets/955Cclears04;061A CHRregister4;C006reloads2..5;8B32/8BF4 sparse payload holes;81D7 LDY overwrites sign flags;815C clears067C twice;A62F partnerX plus slot;90EEunknown;PRG8 isolated928ARTS;PRG12 lookup ends887F;E0FD/B96AData;C0B1/BB49 pruning;FA53[0,1,14,15],FA58[12,1,14,15],FA60[12,13,14,15]. Fixed storage does not establish lower-bank context. Bank11 quirks/B8FCunknown preserved.
+
+Fresh batch09 verify ok=true/byte_identical=true; ROM unchanged. Source game.asm198f0d86aa59ae5f3d96d2bbbf7944f7e2e6dbde067886cd8bbb2f69b1c54d71;symbols.inc4ddde817f4e9311b35505e7cd9d5c8c3e11a958b95fae5d379498cf664f2950f. Reading refreshed. No toolkit/ROM/map/state changes, runtime probe, audit, redirect, cleanup/deletion/archive/publication. All remaining readability and fresh final verify/read required before ordinary redirect.

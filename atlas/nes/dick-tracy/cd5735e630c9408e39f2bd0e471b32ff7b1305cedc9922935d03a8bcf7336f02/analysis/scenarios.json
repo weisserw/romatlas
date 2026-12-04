@@ -1,0 +1,374 @@
+{
+  "version": 1,
+  "scenarios": [
+    {
+      "id": "R001-NATURAL",
+      "milestone": "title, opening conversation, office/case-one briefing, city driving and walking",
+      "status": "visited",
+      "route": [
+        {
+          "buttons": [],
+          "frames": 82,
+          "note": "180 requested, 30000ms timeout; saved title.snapshot at actual frame82"
+        },
+        {
+          "buttons": [],
+          "frames": 60
+        },
+        {
+          "buttons": [
+            "start"
+          ],
+          "frames": 2
+        },
+        {
+          "buttons": [],
+          "frames": 60
+        },
+        {
+          "buttons": [],
+          "frames": 400,
+          "trace": false
+        },
+        {
+          "buttons": [
+            "start"
+          ],
+          "frames": 2
+        },
+        {
+          "buttons": [],
+          "frames": 40
+        },
+        {
+          "buttons": [
+            "start"
+          ],
+          "frames": 2
+        },
+        {
+          "buttons": [],
+          "frames": 40
+        },
+        {
+          "buttons": [
+            "a"
+          ],
+          "frames": 2
+        },
+        {
+          "buttons": [],
+          "frames": 10
+        },
+        {
+          "repeat": 2,
+          "buttons": [
+            "a"
+          ],
+          "press_frames": 2,
+          "release_frames": 10
+        },
+        {
+          "buttons": [],
+          "frames": 20
+        },
+        {
+          "repeat": 3,
+          "buttons": [
+            "a"
+          ],
+          "press_frames": 2,
+          "release_frames": 10
+        },
+        {
+          "buttons": [],
+          "frames": 15
+        },
+        {
+          "buttons": [
+            "right",
+            "b"
+          ],
+          "frames": 40
+        },
+        {
+          "buttons": [],
+          "frames": 0
+        },
+        {
+          "repeat": 2,
+          "buttons": [
+            "a"
+          ],
+          "press_frames": 2,
+          "release_frames": 10
+        },
+        {
+          "buttons": [],
+          "frames": 12
+        },
+        {
+          "buttons": [
+            "right",
+            "b"
+          ],
+          "frames": 25
+        },
+        {
+          "buttons": [],
+          "frames": 67,
+          "trace": false,
+          "note": "120 requested, operation budget exhausted at actual frame963"
+        },
+        {
+          "buttons": [],
+          "frames": 15
+        },
+        {
+          "buttons": [
+            "up",
+            "b"
+          ],
+          "frames": 25
+        },
+        {
+          "buttons": [
+            "select"
+          ],
+          "frames": 2
+        },
+        {
+          "buttons": [],
+          "frames": 10
+        },
+        {
+          "buttons": [
+            "left"
+          ],
+          "frames": 20
+        },
+        {
+          "buttons": [],
+          "frames": 0
+        }
+      ],
+      "observed_result": "Title Dick Tracy; office THE BOGUS BUCKS case, then city at frame963; walking sprite beside car at frame1035. Car movement/interior route still uncertain.",
+      "evidence": [
+        "analysis/round-001/contexts.json",
+        "analysis/round-001/natural-summary.json",
+        "analysis/round-001/current.ppm.png",
+        "analysis/round-001/walk1035.ppm.png"
+      ],
+      "snapshots": [
+        "analysis/round-001/title.snapshot.json",
+        "analysis/round-001/city978.snapshot.json"
+      ]
+    },
+    {
+      "id": "R001-SAFE",
+      "milestone": "later cases via continue safe",
+      "status": "attempted",
+      "route": "Restore frame82 title.snapshot; release all inputs; trace off 522 frames to604, trace on; Right2/release10, A2/release10; idle25 to653. Further safe selection experiment ongoing.",
+      "observed_result": "Right+A then Down+A snapshot alternatives returned opening conversation; snapshots were inside pending title transition. Safe UI route not established. Replaced for progression by independently supported next-case transition and scene effect.",
+      "evidence": [
+        "analysis/round-001/safe653.snapshot.json",
+        "analysis/round-001/password-handler.json",
+        "analysis/round-001/safe-caller.json"
+      ]
+    },
+    {
+      "id": "R001-INTERIOR",
+      "milestone": "side-view location combat",
+      "status": "visited",
+      "reason": "Artificial interior initialization succeeded; mechanics only attempted.",
+      "route": "Artificial supported initializer: restore city978.snapshot; release inputs; step operation1; save interior-clean; RAM $0453=[1], PC=$D1C9, step20 frames three times (budgets10M operations/10000ms). No ROM patches.",
+      "context": {
+        "prg_banks": [
+          12,
+          13,
+          14,
+          15
+        ]
+      },
+      "observed_result": "Frame1038 visually displays 5TH & B FLOPHOUSE side-view interior. Right+A15 then B10, separate right+B15/right+A15/up20 continuation attempted; saved screenshots identical, so successful movement/jump/combat/exit not established. Accepted instruction contexts exist in artificial scenario.",
+      "evidence": [
+        "analysis/redirect/round-001-a/interior-calls.json",
+        "analysis/redirect/round-001-a/interior85.ppm.png",
+        "analysis/redirect/round-001-a/interior-continuation-calls.json",
+        "analysis/redirect/round-001-a/interior-fresh.json"
+      ],
+      "snapshot": "analysis/redirect/round-001-a/interior60.snapshot.json"
+    },
+    {
+      "id": "R001-ENDING",
+      "milestone": "final arrest, ending and terminal screen",
+      "status": "visited",
+      "reason": "Artificial ending scene visited via R001-ENDING-PATCH; natural final arrest unresolved."
+    },
+    {
+      "id": "R001-CASE5-PATCH",
+      "milestone": "final case setup and briefing",
+      "status": "visited",
+      "route": "Restore office744.snapshot.json; release buttons; operation step1 to instruction boundary; export pre-shortcut; clear trace; memory.write ram $064E=[3]; registers.set PC=$F8B9; step30 to774,20 to794; A2/release10 twice to818; continuation ongoing. A2/release10 twice to842; idle15 to857.",
+      "context": {
+        "prg_banks": [
+          12,
+          13,
+          14,
+          15
+        ]
+      },
+      "observed_result": "Actual accepted execution set $064E=4, initialized case flags, and displayed BANKS ALOT / 8TH & C BANK KNOCKED OVER BY MASKED GUNMEN at frame857. Artificial setup.",
+      "evidence": [
+        "analysis/round-001/case-transition.json",
+        "analysis/round-001/case-init.json",
+        "analysis/round-001/case5-shortcut.ppm.png",
+        "analysis/round-001/case5-857.ppm.png",
+        "analysis/round-001/case5-857.snapshot.json"
+      ],
+      "snapshot": "analysis/round-001/pre-shortcut.snapshot.json"
+    },
+    {
+      "id": "R001-ENDING-PATCH",
+      "milestone": "ending and terminal screen",
+      "status": "visited",
+      "route": "Continue case5-857.snapshot state, buttons released. memory.write ram $002B=[14]; step35 frames to892. Scene effect is independently supported by final-case transition branch CPU $F8B9->$F8D1, which loads14 and stores$2B. A2/release10 plus idle20 to924 tested post-ending input.",
+      "context": {
+        "prg_banks": [
+          12,
+          13,
+          14,
+          15
+        ]
+      },
+      "observed_result": "Actual post-edit execution displayed newspaper TRACY BLASTS BIG BOY BEHIND BARS, CITY SAFE ONCE AGAIN and GAME OVER. Artificial scene visit, no completed criminal arrest or natural ending reachability claimed.",
+      "evidence": [
+        "analysis/round-001/case-transition.json",
+        "analysis/round-001/ending892.ppm.png",
+        "analysis/round-001/ending892.snapshot.json"
+      ],
+      "patches": [
+        {
+          "address": 43,
+          "bytes": [
+            14
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R002-INTERIOR-CONTROLS",
+      "milestone": "side-view movement and jump",
+      "status": "visited",
+      "route": "Import round001-a/interior60; operation1; save clean; RAM046F=1,049C=3; buttons=[right]8 then [right,a]8,[b]8,[up]8; frame budgets max3M operations/10000ms; release=[]",
+      "observed_result": "Artificial player X49->53 then61,Y224->194 visible jump. B/Up flags received; no hit or exit claim. Spawn refresh and resetFF eligibility alternatives produced no additional actor.",
+      "context": {
+        "prg_banks": [
+          12,
+          13,
+          14,
+          15
+        ]
+      },
+      "evidence": [
+        "analysis/redirect/round-002-a/player-buttons-calls.json",
+        "analysis/redirect/round-002-a/jump.png",
+        "analysis/redirect/round-002-a/mechanics-calls.json",
+        "analysis/redirect/round-002-a/respawn-calls.json"
+      ],
+      "snapshot": "analysis/redirect/round-002-a/player-buttons.snapshot.json"
+    },
+    {
+      "id": "R002-CASE5-INTERIOR",
+      "milestone": "later-case bank interior and enemy mechanic",
+      "status": "visited",
+      "route": "Save restored initialized interior; RAM064E=4,0453=30, PC=D1C9 at instruction boundary; setup six8frame+16frame calls then buttons=[right,a]8,[b]8; release=[]",
+      "observed_result": "Artificial8TH & C BANK; player type3 and active enemy type21; jump Y224->200. No combat hit, arrest or natural route claim.",
+      "evidence": [
+        "analysis/redirect/round-002-a/final-location-calls.json",
+        "analysis/redirect/round-002-a/final-continuation-calls.json",
+        "analysis/redirect/round-002-a/final-settled.png"
+      ],
+      "snapshot": "analysis/redirect/round-002-a/final-tested.snapshot.json"
+    },
+    {
+      "id": "R002-RITZ-PICKUP",
+      "milestone": "Club Ritz container opening and resource pickup",
+      "status": "visited",
+      "route": "Restore supported case4/location32 initialized save with evidence0612..0616=1; actor30 at102,72. Save clean; playerX047E=80,Y048D=72; Right+B6/release2/B6/idle6; wait24 then same position and Right+B6. All calls max3M operations/10000ms.",
+      "observed_result": "Artificial actual type30->23; finite timer expires; slot14 consumed and ResourceModeThreeCount0665 changes0->50. No action/timer/resource counter patched.",
+      "evidence": [
+        "analysis/redirect/round-002-a/ritz-contact-calls.json",
+        "analysis/redirect/round-002-a/ritz-pickup-calls.json"
+      ],
+      "snapshot": "analysis/redirect/round-002-a/ritz-pickup.snapshot.json"
+    },
+    {
+      "id": "R002-SAFE-UI",
+      "milestone": "Continue safe accepts case5 combination",
+      "status": "visited",
+      "route": "Import ending892; request scene2 viaRAM002B=2; settle until0771=FF; selected030D=7,215,47 in turn; buttons[A]4/release[]4 each.",
+      "observed_result": "Artificial actual digits[7,215,47], state1/timer27/next2success,CaseIndex4. Initial32frame initialization miss and2frame edge misses preserved. Natural titleContinue route unverified.",
+      "evidence": [
+        "analysis/redirect/round-002-a/safe-calls.json",
+        "analysis/redirect/round-002-a/safe-gated-calls.json",
+        "analysis/redirect/round-002-a/safe-edges-calls.json"
+      ],
+      "snapshot": "analysis/redirect/round-002-a/safe-edges-case5.snapshot.json"
+    },
+    {
+      "id": "R002-FINAL-ARREST",
+      "milestone": "final boss damage transition, arrest success and ending",
+      "status": "visited",
+      "route": "RestoreRitz initialized snapshot. Camera0456=[52,4],045D=0; spawn eligibility05A6=32FF,refresh06F5=1. Actual descriptor type41 spawns slot13 at36,224. Save; HitCount0676=12 =>actualSubstate073D1; finite animation skip056B=3,057A=1 =>actualscene9. Corrected buttonsRight4/release4/A4/release16/A4/release16; settle24/A4/release24; settle24/A4/release24; terminalsettle24. No injected actor/type/PC/scene for boss/arrest/ending transition.",
+      "observed_result": "Artificial actual arrest choice returnsMessageId62(case4success),A dispatches11->13->14. Final settled terminal capture in terminal-calls.json/arrest-terminal.png. Camera-only viewport background stale; unassisted progression/defeat not established. Initial wrong type41=>9707 assumption corrected againstprimary84A1 index41=>96CE; failed contact attempts not conversation-handler rejection.",
+      "evidence": [
+        "analysis/redirect/round-002-a/far-edge-calls.json",
+        "analysis/redirect/round-002-a/boss-damage-calls.json",
+        "analysis/redirect/round-002-a/boss-animation-calls.json",
+        "analysis/redirect/round-002-a/arrest-calls.json",
+        "analysis/redirect/round-002-a/arrest-final-calls.json",
+        "analysis/redirect/round-002-a/arrest-ending-calls.json",
+        "analysis/redirect/round-002-a/terminal-calls.json"
+      ],
+      "snapshot": "analysis/redirect/round-002-a/arrest-terminal.snapshot.json"
+    }
+  ],
+  "phase_reviews": [
+    {
+      "pass_id": "round-002-disassembly",
+      "method": "Reuse primary captures and accepted roots; no unchanged replay",
+      "milestones_reviewed": [
+        "title/office/city natural",
+        "case5 briefing artificial",
+        "ending/terminal artificial",
+        "location1 interior artificial"
+      ],
+      "new_observed_origins_accepted": 197,
+      "new_observed_bytes": 462,
+      "evidence": "analysis/redirect/round-001-a/interior-fresh.json",
+      "limits": "Successful interior movement/jump/combat/exit and natural final arrest remain unverified. No new shortcut with understood dependent state was required to classify the reviewed connected static batch; further mechanics contract belongs to redirect."
+    },
+    {
+      "pass_id": "round-002-redirect-a",
+      "controller_contract": {
+        "method": "emulator.input",
+        "params": {
+          "buttons": [
+            "right"
+          ],
+          "port": 1
+        },
+        "release": {
+          "buttons": []
+        }
+      },
+      "historical_limit": "Known round001 redirect interior scripts used ineffective button/pressed form; captures/fetches preserved, intended-input negatives invalidated. Original initial-disassembly API input log unavailable.",
+      "evidence": [
+        "analysis/toolkit-issues.md",
+        "analysis/redirect/round-002-a/player-buttons-calls.json"
+      ],
+      "outcome": "Corrected artificial movement/jump, later interiors, container/pickup, safe-case5 acceptance and final arrest->ending route; no natural upgrade. T001 and wrong actor-pointer premise corrected; primary captures preserved."
+    }
+  ]
+}

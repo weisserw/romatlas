@@ -1,0 +1,9 @@
+# Round003 commentary continuation — NOT complete
+
+Resume SAME commentary phase; no prepare/reconcile/historical source-script reruns, redirect or audit. pass003262142/262160classified18unknown unchanged. Preserve valid source/review/evidence.
+
+Batch69 reviewed4sections75Code+44Data: roster state dispatcher,22 inline CPU words and named wrapper entries0..21. Read all connected bank13 primary consumers and prior fixed route/count/event handlers. Calls retain physical pair6 (banks12/13) contract; wrappers do not switch banks. Named B4A9 supported interior completion-dialogue entry: state21 preserves counts/descriptors instead of repeating B482 automatic marking. Existing bank13 review credit preserved, added compact supported-entry unit. Three unknown bytes between E180return and E184 remain unknown with existing honest note.
+
+Cumulative725/803 reviewed35625Code+21754Data. Pending78=3337Code+1377Data, all bank15.5affected prose pending. Fresh byte-identical verify/read passed; refreshed directory/wrappers and supported interior entry inspected. Exact ledgers synchronized. Batch68 highlighted three single writes versus fourth staged DD byte, span FF then repeatedA0/gap55/0A and five-index event remap; preserve these mechanics.
+
+Next Bank15 physical123490 CPUE252 commit/init/update family;123589CPUE2B5 and123607CPUE2C7 pipeline tails,123648CPUE2F0 next initialization. Read associated event state tables and fixed E6E6 consumer before naming. Source hashes game.asm2427725dc3d74c8edc43c6601f2a55304fdd785cfa5d4f661892cc6f1935cf10;symbols.inc57b34fff754da9938da0cc3369441649ff82ee0a1fba5d100f0e5a0d6bf9f163. SAME phase incomplete checkpoint. No structural/map/state/ROM/toolkit edits, runtime probe, archive/deletion/publication. ALL remaining readability and final fresh verify/read required for phase success. Reserve final editorial audit.

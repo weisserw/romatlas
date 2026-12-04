@@ -1,0 +1,9 @@
+# Round003 commentary continuation — NOT complete
+
+Resume SAME commentary phase. No prepare/reconcile/historical source-writing script reruns, redirect or audit. Classification262142/262160 with18unknown unchanged. Preserve sound source/review/evidence.
+
+Cumulative634/803 new sections reviewed=30652Code+20454Data. Pending169=8310Code+2677Data. Exact commentary-remaining-ranges.json/frontier/assessment synchronized. Banks0/2/3/6/7/8/9/11/12 complete. First pending bank13 physical112604..112753 CPUB7CC, then remaining13/14/15.14affected prose notes pending. Full current-source readability incomplete.
+
+Batch47 reviewed2sections238Code+8Data: manual group assignment, bit7 automatic descriptors, cancel/clamp/restore, modulo-four availability searches and controller/input-priority scanner. Seven masks A/B/Left/Right/Start/Up/Down; ordinal7 means no action, eighth zero mask is unused. Outside mode2 in state3 controller parity follows assigned count; otherwise0329 parity. Move requires an available group; no full-roster loop escape. Fresh byte-identical verify/read refreshed and inspected after restoring accidentally symbolized .org. Source hashes game.asm7f051edd03d7c1b4c0aaaff488b5af912e0f6798ad46c0cf8207e7797378c828;symbols.ince04c7ef99b17460f80aa69e9a072fef4a3492ade8301b3e2b15d7c62b8ce4464.
+
+Primary prior contracts: commentary-batch46/45/44/43/42/41/40/39/38/37/36/35/34/33/32/31/30/29/28/27/26/23/21/20/19-handoff.md and analysis/redirect/r002-a/contracts.md. Candidate helper19 is winner ordinal (later ties);18 independently reads original X+3. Batch40 random scan: caller loads2A/2B, bank12 helper reads28/29; do not assert directory connection. Next read112604 dialogue/transition handlers then exact remaining frontier. No structural/map/state/ROM/toolkit edits, runtime probe, archive/deletion/publication. This is an incomplete same-phase checkpoint; all current-source readability and final fresh verify/read remain required.

@@ -1,0 +1,9 @@
+# Round003 commentary continuation — NOT complete
+
+Resume SAME commentary phase; no prepare/reconcile/historical source-script reruns, redirect or audit. pass003262142/262160classified18unknown unchanged. Preserve valid source/review/evidence.
+
+Batch65 reviewed4sections426Code+223Data: five-record caption/pair/framed-pair strips; five columns across four numeric rows; persistent group*5values and bank13 parameter rows1..3at stride4; decimal leading blank conversion and direct PPU addressing. Named meaningful internal routines/branches/scratch and split the data container into column/row arrays, three source directories and records plus the earlier group8tile directory. Bank13 AD12 contract requires physical pair6(banks12/13); no local switch. Exact tile-strip game meanings remain uncertain. Read the existing decimal conversion and bank13 group directory and retained their sound prose.
+
+Cumulative705/803 reviewed34265Code+21570Data. Pending98=4697Code+1561Data; banks14/15 remain.7affected prose pending. Fresh byte-identical verify/read passed; refreshed row helpers, array bounds and all directory/record slices inspected. Exact ledgers/frontier synchronized. No toolkit issues found.
+
+Next Bank14 physical121792..122014 CPUDBB0 roster screen builder/fade finish/scene reset/input dispatch;122014 inline words,122030 CPUDC9E selection/dialogue handlers and122382data; then remaining14/15. Read connected primary callers/consumers and preserve valid review. Source hashes game.asma9ced0933dd713c736e980c1730175dc76255767196d31af17303fe75cb30dd2;symbols.incb13005dc620d78ff4c77ea8ee880ab5e2f75d759805da54efd974f1cc1b3fee7. Context-boundary SAME phase incomplete checkpoint. No structural/map/state/ROM/toolkit edits, runtime probe, archive/deletion/publication. ALL remaining readability and final fresh verify/read required for phase success.

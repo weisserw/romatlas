@@ -1,0 +1,178 @@
+[
+ {
+  "id": "S-001",
+  "milestone": "Boot: Ultra/Konami/Cinemaware credits, title, intro text, character select",
+  "route": "emulator.start; 120 frames traced (credits); untraced ~1000 frames to title/intro (intro auto-advances); character select reached at about frame 4570. Snapshot traces/round1/snap_charsel.json.",
+  "inputs_note": "NES emulator.input requires {buttons:[...],port:1}; button/pressed form is silently ignored (toolkit TI-001).",
+  "result": "Observed execution of reset/NMI/picture loader/text interpreter in fixed bank 15.",
+  "evidence": [
+   "traces/round1/frames/f120.png",
+   "traces/round1/frames/b2.png",
+   "traces/round1/frames/c6.png",
+   "traces/round1/observed-contexts.json"
+  ],
+  "status": "visited"
+ },
+ {
+  "id": "S-002",
+  "milestone": "Select Wilfred, Sherwood Forest story, Robin Hood picture, status screen, main map menu (Oct 1149)",
+  "route": "From S-001 character select: A (select Wilfred), then A x4 with ~120-frame waits. Snapshot traces/round1/snap_menu1.json (main menu, cursor on Go Raiding).",
+  "result": "Main menu: Tournament, Conquest, Go Raiding, Buy Army, Read Map, Pass. Mostly untraced navigation.",
+  "evidence": [
+   "traces/round1/frames/d3.png",
+   "traces/round1/frames/d4.png"
+  ],
+  "status": "visited"
+ },
+ {
+  "id": "S-003",
+  "milestone": "Tournament: announcement, lord choice, trumpeter picture, jousting field, first-person and side-view joust, loss text, return to menu (Nov)",
+  "route": "menu1: Up, Up, A; then A with 200-240 frame waits; joust with A presses and random held directions (seeded random, seed 1) ~1000 frames traced; untraced presses afterwards until 'A long day' and menu.",
+  "result": "Observed code in fixed bank and 16K bank 11 (8K 22/23) and bank 13; picture loads 5 and 11 confirmed by ROM data-read stream (CHR 8192 bytes, screen record 1058 bytes).",
+  "evidence": [
+   "traces/round1/frames/t5.png",
+   "traces/round1/frames/j1_x.png",
+   "traces/round1/frames/j2_b.png",
+   "traces/round1/rom-data-reads-tournament-runs.json"
+  ],
+  "status": "visited (joust not won)"
+ },
+ {
+  "id": "S-004",
+  "milestone": "Go Raiding: castle selection and sword fight",
+  "route": "menu1: A ('Select a castle to raid'), hold Right 26 frames, hold Down 43 frames (pointer to about x=164,y=123), A -> castle picture. Snapshot traces/round1/snap_raid_start.json. Traced: 150 frames, A, then 24 seeded-random inputs (seed 2).",
+  "result": "Raid sword-fight screen with two fighters and energy bars observed; outcome not driven to completion.",
+  "evidence": [
+   "traces/round1/frames/ptr3.png",
+   "traces/round1/frames/raid_2.png"
+  ],
+  "status": "visited (fight not completed)"
+ },
+ {
+  "id": "S-005",
+  "milestone": "Conquest submenu and Transfer Forces screen",
+  "route": "menu1: Up, A (Read map/Move army/Transfer/Done), Down, A -> Transfer Forces (garrison at Cumbria). Traced.",
+  "result": "Screen reached; Right/Left/Up/Down/A/B and A-holds did not change garrison/army counts (input contract unknown). | r1-a1: ConquestMenu transfer rows use Right/Left to move units (TransferCountStep), A to leave the row.",
+  "evidence": [
+   "traces/round1/frames/m_c2.png"
+  ],
+  "status": "visited (r1-a1: transfer/move contract understood; army moved via RAM-patched army)"
+ },
+ {
+  "id": "S-006",
+  "milestone": "Buy Army screen",
+  "route": "menu1: Down, A. With RAM patch $05D7=99 (gold) treasure shows 99.",
+  "result": "Cursor moves between rows; no input tried (A, Right, A+Right, B, long A) changed purchase counts. | r1-a1: contract = A on row (zone 0 soldiers/1 knights/2 catapults/3 castles/4 done), then Right adds, Left removes, A exits; pointer had been on Catapults (cost 15) with 11 gold. With $05D7=200, Right bought 7 catapults (BuyCounts $0643=7).",
+  "evidence": [
+   "traces/round1/frames/montage1.png",
+   "traces/redirect-r1a1/buy_army_counts.png"
+  ],
+  "status": "visited (r1-a1)"
+ },
+ {
+  "id": "S-007",
+  "milestone": "Pass month / AI turns / next status screen",
+  "route": "menu1: Down x3, A, then A x6 with 100-frame waits. Traced.",
+  "result": "November 1149 status (gold 14) and menu; AI lords' territory flags change between turns.",
+  "evidence": [
+   "traces/round1/frames/montage2.png"
+  ],
+  "status": "visited"
+ },
+ {
+  "id": "S-008",
+  "milestone": "Late-game / ending shortcut attempt",
+  "route": "menu1 snapshot; emulator.memory.write $063D=200 (month index, artificial); Pass; A x5. Untraced.",
+  "result": "Status screen shows no month name and year 1149; no time-limit ending. Month index is not a progression shortcut. Ending requires territory/lord state not yet identified.",
+  "evidence": [
+   "traces/round1/frames/late1.png"
+  ],
+  "status": "attempted; deferred (needs RAM contract for territory ownership)"
+ },
+ {
+  "id": "S-009",
+  "milestone": "Siege (catapult), field battle, rescue, ending",
+  "route": "Not reached: needs catapults/army (S-005/S-006 input obstacle) or RAM contract for army counts and territory ownership.",
+  "result": "",
+  "evidence": [],
+  "status": "superseded by S-010..S-012 (visited with RAM patches)"
+ },
+ {
+  "id": "S-010",
+  "milestone": "Field battle (attack on an enemy-held territory)",
+  "route": "snap_move (Move Army pointer menu; patches LordSoldiers $0593=60, LordKnights $0599=20, LordCatapults $059F=6) + patches TerritoryOwner $B8=$03, TerritorySoldiers $0558=40, TerritoryKnights $056B=5; set PointerX/Y $C8/$C9 = BannerX/Y[4] (120,72), A; safe-passage dialog: hold Down 6 frames, A (ATTACK); A through text. Snapshot traces/redirect-r1a1/snap_fb1.json (artificial). Captured 1200 frames (seeded random inputs).",
+  "result": "Battle screen with options (Fierce attack/Hold ground/Bombard/Outflank/Retreat), rounds to victory, rescue-a-lady event offered once; untraced run reached \"Battles rage across the land\" and next month.",
+  "evidence": [
+   "traces/redirect-r1a1/field_battle_montage.png",
+   "analysis/redirect/r1-a1/captures.md"
+  ],
+  "status": "visited (artificial state)"
+ },
+ {
+  "id": "S-011",
+  "milestone": "Siege (catapult) of an enemy castle",
+  "route": "snap_move + patch LordTerritory $058D=4; pick territory 5 (lord 3 castle) via pointer write (136,88), A; Down 6 + A (ATTACK). Snapshot traces/redirect-r1a1/snap_siege1.json (artificial). Captured 1500 frames random inputs.",
+  "result": "\"The Siege\" text, castle picture, Load ammunition menu (Greek fire/Disease/Boulders, days remaining), catapult scene (scene 2, bank 14) and the siege battle. Observed fetches in bank 14 natives $9648-$9686.",
+  "evidence": [
+   "traces/redirect-r1a1/siege_montage.png",
+   "analysis/redirect/r1-a1/captures.md"
+  ],
+  "status": "visited (artificial state)"
+ },
+ {
+  "id": "S-012",
+  "milestone": "Ending (victory) and return to title",
+  "route": "snap_menu1 + patch TerritoryOwner[11,13,15] ($BF,$C1,$C3) = $80 (player-owned castles = LordHomeTerritories+3..5); Down x3, A (Pass). Snapshot traces/redirect-r1a1/snap_end_pre.json. EndOfTurnUpdate sets GameOver, EndingScore=1. Captured 1300 frames.",
+  "result": "\"Your war is over\" map, Final Victory and Crown-found texts, coronation picture 10 with shape set 17 / scene 11 (\"The End\" animation), then title picture 19 and a new campaign.",
+  "evidence": [
+   "traces/redirect-r1a1/ending_montage.png",
+   "analysis/redirect/r1-a1/captures.md"
+  ],
+  "status": "visited (artificial state)"
+ },
+ {
+  "id": "S-013",
+  "milestone": "Ending variants: lost (EndingScore 0) and another Saxon crowned (2)",
+  "route": "snap_end_pre + lose: owners $BF=$C4,$C1=$C1,$C3=$C5,$B5=$C3,$B8=$07 (player has no territory); saxon: owners of 11/13/15 = $C3 (lord 3, Saxon). Pass. Captured 400 frames each.",
+  "result": "Both variants ran Ending in bank 12 (observed fetches: lose path $9A61-$9A78 Text_LastBattle/Text_EscapeWithRobin; Saxon path $9A7B-$9A88 Text_AnotherSaxonCrowned) and returned to the title/intro.",
+  "evidence": [
+   "analysis/redirect/r1-a1/captures.md"
+  ],
+  "status": "visited (artificial state)"
+ },
+ {
+  "id": "S-014",
+  "milestone": "Rescue-a-lady event (field battle montage option 'Rescue her')",
+  "route": "From traces/redirect-r1a1/snap_fb1.json (artificial field-battle state), point at 'Rescue her' when it is offered (pointer coordinates not recorded).",
+  "result": "Not run in round 2. Its code (RescuePortrait, scene/shape set 16) and data are already classified statically (L-009/L-010). A run would only add Observed provenance. None of the 361 remaining unknown bytes is referenced from any classified code (refscan.py), so no classification gain is expected.",
+  "evidence": [
+   "analysis/handoffs/round-1-redirect.md",
+   "analysis/scripts/round2/refscan.py"
+  ],
+  "status": "deferred (no expected classification gain; optional for execution coverage)",
+  "round2_redirect": "r2-a1 reconsidered and kept deferred: none of the 361 unknown bytes lies on the rescue path (RescuePortrait, scene/shape set 16 are classified); the remaining candidates are decided by static structure (analysis/redirect/r2-a1/proposals.json), and an artificial or natural run could only add Observed provenance to already-classified code. The lost/other-Saxon endings (S-013) already exercised the game-over paths without fetching bank 12 $96FA (\"PRESS BUTTON TO RESTART\").",
+  "round3_redirect": "r3-a1 kept it deferred. Scene 7 (rescued maiden) has no open question: its frame table $A24A is covered by the static walk with no adjacent residue, and no classification is in doubt on the rescue path. A run would only add Observed provenance."
+ },
+ {
+  "id": "R2-NOTE",
+  "milestone": "Round 2 disassembly gameplay review",
+  "route": "No new emulator runs. Reused round-1 observed contexts (traces/round1/observed-contexts.json) and the r1-a1 captures (traces/redirect-r1a1/captures/cov_*.json, reads_*.json) as fetch/read evidence for verification.",
+  "result": "All ordinary milestones are already visited: boot, menus, tournament, raid, conquest/transfer, buy army, pass month, field battle, siege, all three endings and title (S-001..S-013, the later ones in artificial state). The remaining unknown bytes have no reference, so further play is not expected to fetch them.",
+  "evidence": [
+   "analysis/handoffs/round-2-disassembly.md"
+  ],
+  "status": "reviewed"
+ },
+ {
+  "id": "S-015",
+  "milestone": "Siege catapult shot with each ammunition (Greek fire / disease / boulders)",
+  "route": "traces/redirect-r1a1/snap_siege1.json; press A (4 frames, 120 wait) and A (4, 90) to reach LOAD AMMUNITION; write pointer RAM $C8/$C9 = (112,110) Greek fire, (112,118) disease or (112,126) boulders; wait 2 frames; press A (4, 30); then 900 frames of r1-a1 segs_random (seed 1). Recipe: analysis/redirect/r3-a1/tools/ftsample.py siege_greek|siege_disease|siege_boulder (the 'siege' plan = boulders by default).",
+  "result": "SiegeShotType 1 / 2 set by the game's own menu (ammo 2,1,6 decremented). Scene 2 used frame table $9588 (Greek fire), $95A8 (disease) or $9598 (boulders), each up to frame 15. Only the pointer position is artificial.",
+  "evidence": [
+   "analysis/redirect/r3-a1/ft_siege_greek_s1.json",
+   "analysis/redirect/r3-a1/ft_siege_disease_s1.json",
+   "analysis/redirect/r3-a1/ft_siege_s1.json"
+  ],
+  "status": "visited (natural menu choice; pointer RAM positioned)"
+ }
+]

@@ -1,0 +1,3 @@
+# Final editorial acceptance pending for Manual fallback baseline
+
+Prior accepted editorial record and full commentary are preserved at analysis/round-5-user-fallback-commentary/prior-commentary/editorial-audit.md. The current baseline has 262160 classified bytes and zero Unknown bytes, including seven user-directed Manual generic Data bytes with unresolved meaning. Current-source readability reconciliation is recorded in analysis/user-fallback-commentary/; separate final editorial acceptance must review it and run the supported audit. No current-baseline final audit has been run in this phase.

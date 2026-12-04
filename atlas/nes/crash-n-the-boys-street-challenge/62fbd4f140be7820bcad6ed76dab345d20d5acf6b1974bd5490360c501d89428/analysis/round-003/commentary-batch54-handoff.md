@@ -1,0 +1,11 @@
+# Round003 commentary continuation — NOT complete
+
+Resume SAME commentary phase. No prepare/reconcile/historical source-script reruns, redirect or audit. pass003262142/262160classified18unknown unchanged. Preserve sound source/review/evidence.
+
+Batch54 reviewed5sections53Code+46Data. Transfer A fills15tiles F0..FE at22A8; transfer B copies19tiles from source offsets0/19 at22A6. Both wait until NMI marks high address byte negative; caller owns increment mode. Returns Y15 or entryY+19; established ending caller behavior preserved. Two19tile rows (second allFF), visible wording unresolved. Camera envelope16,1,8,1,4,1,2,0 indexed by globalFrame/4, no local bound; ending resets frame and transitions on zero. Clipped sprite tail joins attributes/X completion and preserves saved-pair restoration. Stale fill/copy/clipping prose reconciled. Explicit CPU aliases avoid reloc identity mismatch; initial clipped JMP mismatch corrected. Fresh byte-identical verify/read passed and reading inspected.
+
+Cumulative657/803 reviewed31840Code+20790Data. Pending146=7122Code+2341Data. Remaining banks14/15;13affected prose entries pending. Exact frontier/remaining/assessment synchronized. Next bank14 physical115621..115637 CPUC395 data, then exact remaining ranges. Full current-source readability incomplete.
+
+Primary contracts analysis/redirect/r002-a/contracts.md and batch53/52/51..47 handoffs remain valid: C1CF saves pair then selects2 and restores through C2FB; C9F2 collision and CC24 dialogue restore pairs; CHR-only fixed helpers preserve lower PRG. Fixed E01C/E0DD/F682 remain pending15. BD95/BE09 numeric calls retain bank-context caveats. Candidate helper19 winner ordinal,18 independent originalX+3. Random scan caller2A/2B versus helper28/29 remains unresolved. Batch53 contest031E/F count losses, ties favor0; F025 packed decimal counter returns original groupY. Source hashes game.asm 0fd76e39124cc8bf25e8a0f66a69a9a15096954f2bac851a35ddec64f92d8b13; symbols.inc 3c6227c5ee7f7a31741561cd11018ac518b3c15181f27c88e0c2367cc9af1727.
+
+SAME phase incomplete checkpoint. No structural/map/state/ROM/toolkit edits, runtime probe, archive/deletion/publication. All remaining readability and final fresh verify/read required for phase success.

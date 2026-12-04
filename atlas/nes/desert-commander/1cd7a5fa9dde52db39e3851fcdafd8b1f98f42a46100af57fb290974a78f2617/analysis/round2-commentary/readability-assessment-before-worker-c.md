@@ -1,0 +1,5 @@
+# Current-source readability — in progress
+
+Readability remains incomplete. Exact reviewed subfragments and289 remaining ranges are recorded in checkpoint.json; partial row coverage is not semantic completion. All370 inherited classified regions preserve valid credit. Current source has321 semantic units and16,380 reviewed code bytes. Remaining16,595 code bytes and38,184 classified non-code bytes require substantive commentary. Both corrected code islands51924..51988 and101300..101458 remain ahead. Twelve unknown bytes retain honest notes.
+
+Bank-zero and the first4,140 bytes of bank-one physical storage now have routine/branch/format explanations, shared RAM symbols and bank-aware control names. Game meanings remain tentative where only mechanics are established, particularly secondary control field semantics and anomalous loops. Latest fresh supported verification is byte-identical; the reading copy is refreshed. These support continuation only. Current-source readability gate and later editorial acceptance remain pending.
