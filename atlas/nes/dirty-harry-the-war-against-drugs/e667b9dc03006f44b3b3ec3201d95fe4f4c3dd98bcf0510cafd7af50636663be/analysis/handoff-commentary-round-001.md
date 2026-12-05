@@ -1,0 +1,15 @@
+# Commentary round001 handoff
+
+Status: full current-source readability complete; ROM classification remains incomplete and nonterminal. Final editorial acceptance remains pending.
+
+Input [pass-001 map](../maps/pass-001.json), [internal state](state.json), [phase verification](pass-001-verification.json). Frozen comparison [baseline](../commentary/baseline.json), [before](../commentary/before/game.asm) retained. Current map/state classification unchanged:304607/393232 bytes (77.46%),16012 code,88625 unknown.
+
+Covered scope: the complete0..393232 physical partition,2,210 reviewed regions;7,147 accepted instructions in PRG6/8/9/12/13/29/30/31,163 code units and20 named data units. Every classified data interval and all463 unknown intervals have source-local notes. [Coverage](commentary-round-001/coverage.json), [review inventory](../commentary/review.json). No pending current-source readability ranges. Sound paired-bank context, physical-bank-prefixed code symbols,258 shared RAM/hardware aliases,35 level-local aliases, input/bytecode constants and state-dependent field reuse are documented. Unknown game identities retain mechanical names or numeric IDs.
+
+Examples in [readable source](../commentary/source/game.asm): B06_SelectSpawnList line865; B08_TestPlayerRectangle line4599; B13_DecodePulse1 line6473; B29_ExpandColumnRecords line7612; B30_ApplyPlayerDamage line12474; B31_EditPassword line14424; B31_CreateInlineTask / YieldTask lines16520/16564; B31_PlayPcm line16628. Comments explain scanner stride/termination, packed action phases, music commands/instruments, column expansion, collision/resource arithmetic, password repeat/wrap, inline-word/stack contracts, rendering/OAM and MMC3/PCM mechanics. Generated fragmentation and exact size qualifiers remain intact.
+
+Limits / redirect questions: [uncertainties](../commentary/uncertainties.md). Enemy/action/item names, many tile IDs, sample endpoints and unknown inline/script bounds remain unresolved. Existing completion-task/room-subarea contract and residual data leads remain promising. New bounded question: accepted BRK at CPU$d022, physical$3d032, is adjacent to world-event coordinate content; inspect its accepted discovery root and table boundaries for a crossing before retaining/correcting classification. PRG6$9016 compares$80 after masking$3f; impossible condition documented literally, not repaired. No structural changes made in commentary.
+
+Fresh [verification](../commentary/verification.json): byte_identical=true. Source SHA25679172499526ccb2a4a350a1c0b617b7b09a8fe0a74ccabf4430d42e3e4188472. [Reading copy](../commentary/reading-after.asm) refreshed after final edit; input SHA256 unchanged. Map equals frozen commentary baseline. Verification measures fidelity, not classification or complete gameplay behavior.
+
+Toolkit: [issues](toolkit-issues.md), NES-001 confirmed documentation/input-validation issue, no blockers and no new issue this phase. No toolkit edits, final audit, redirect/disassembly, cleanup, publication or archive. All source/assets/evidence remain local.

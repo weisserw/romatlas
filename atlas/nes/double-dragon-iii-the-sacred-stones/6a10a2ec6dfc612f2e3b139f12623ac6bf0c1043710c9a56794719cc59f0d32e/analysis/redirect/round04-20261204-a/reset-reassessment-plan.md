@@ -1,0 +1,7 @@
+# Corrected E316 claim, before fresh checks
+
+Prior: round03 reset-fragment.json/reset-footer.json and findings.md treated absent EF98 return and lack of a matched ordered two-target phrase as insufficient code evidence. Primary EF98 terminal loop is sound; treating its nonreturn as veto of static continuation, or requiring motion-tail proof form for all stubs, is too broad.
+
+Revised exact claim: physical [123686,123689), CPU E316, banks [12,13,14,15], Static Code JMP FF84, an ending/reboot clause adjacent to the accepted JSR EF98. No actual return, observed fetch, natural use or original generation claim. Combine accepted preceding code/call boundary, independently recognized ending semantics, following independent E319 entry, fixed bank15 identity and reset's SEI/LDX FF/TXS then boot initialization. Reset target imposes no ordinary return-frame contract. Compare literal data/template competitor: does any independently established consumer/record boundary explain it better than the coherent ending-call/reset clause? Absence of a data consumer alone is not proof.
+
+Check immutable six-byte JSR/JMP phrase; fresh decode candidate/target, actual vectors, full reset continuation and EF98 terminal endpoint. Stop if target identity/context or reset contract contradicts, candidate borrows adjacent instruction/data bytes, or local competing format has equal explanatory support. Otherwise return narrow3byte proposal. Footer FFF7 is separate and not automatically accepted by this argument.

@@ -1,0 +1,13 @@
+# Round 2 redirect handoff — incomplete proposal
+
+Input/current checkpoint `maps/pass-002-final.json`, SHA256 `6fda4fa410d81497a9145f6ebf4357067070e25aa60640316393fa41e736354a`. Current-source readability gate was complete before redirect. Research only: zero proposed/accepted bytes, zero map/source changes. Classification remains 131076/131088 (99.99%); 12 Unknown bytes in six fragments.
+
+Exact residuals: [5729,5730), [12737,12740), [13158,13161), [17069,17072), [74366,74367), [114130,114131). Current independently recomputed complement, actual bank/CPU identities, accepted neighbors and source excerpts: `analysis/redirect/r02-20261204-source-reassessment/unknown-ledger.json`. ROM/source/checkpoint hashes are recorded in `verification.json` alongside it.
+
+Retrieved the prior decisive residual primary/rejection artifacts and independent disassembly review before reassessing new commented source. Tested reasoning rather than replaying gameplay: five contiguous immediate-return bodies (0,2,3,6,15) strongly suggest a historical terrain return-two routine; symmetric dead-tail JMPs share an established speed-clear return. Neither interpretation was rejected merely because no live caller is known. The actual nineteen-word classifier table omits return-two, complete neighboring control paths terminate before each residual, and the family/symmetry patterns do not supply an independent layout/entry constraint. Isolated RTS bytes remain equally unsupported as code or generic data. No arbitrary-PC test would discriminate these claims.
+
+Compact per-claim rejection review for coordinator inspection: `analysis/redirect/r02-20261204-source-reassessment/rejection-review.json`; raw table/family: `terrain-family-primary.json`; independent avenue dispositions: `avenues.md`. The strongest competing code interpretations and precise negative scopes are retained. The prior verdict is not treated as irrevocable. Coordinator must inspect the combined inference before accepting this terminal-incomplete proposal.
+
+`analysis/leads.json` preserves all history and adds blocked `R02-RESIDUAL-TERMINALS`; ready list empty. No useful improved test remains identified, no productive work was interrupted, and no empty disassembly/commentary cycle is proposed. Further semantic completeness research inside already classified containers is not a structural prerequisite. Saved natural/artificial representative gameplay and actual ending evidence remains reusable; no unchanged route was replayed.
+
+Toolkit/binary, ROM, map, state and source remain unchanged; no archive/delete/cleanup/publish action. Final editorial audit and all coordinator acceptance gates remain pending separately.

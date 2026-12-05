@@ -1,0 +1,297 @@
+{
+  "version": 1,
+  "scenarios": [
+    {
+      "id": "startup600",
+      "milestone": "producer and animated title",
+      "status": "visited",
+      "route": [
+        {
+          "buttons": [],
+          "frames": 600,
+          "max_operations": 30000000,
+          "timeout_ms": 30000,
+          "trace": false
+        }
+      ],
+      "evidence": [
+        "evidence/title600.png",
+        "evidence/startup600.snapshot.json"
+      ],
+      "result": "DOUBLE DRAGON title animation"
+    },
+    {
+      "id": "early-start",
+      "milestone": "main menu",
+      "status": "attempted",
+      "route": [
+        {
+          "from": "startup600.snapshot.json",
+          "buttons": [
+            "start"
+          ],
+          "frames": 1
+        },
+        {
+          "buttons": [],
+          "frames": 60
+        }
+      ],
+      "result": "still animated title frame661",
+      "evidence": [
+        "evidence/after-start.snapshot.json",
+        "evidence/after-start.png"
+      ]
+    },
+    {
+      "id": "settled-title-menu",
+      "milestone": "mode menu and story",
+      "status": "visited",
+      "route": "startup600; Start1/release60; wait600 traceoff; Select1/release15; Start1/release60; Start1/release60; Start1/release60; 8x Start1/release10; wait180 traceoff",
+      "result": "mission1 USA map frame1728",
+      "evidence": [
+        "evidence/start1338.png",
+        "evidence/game1399.png",
+        "evidence/story1460.png",
+        "evidence/game1728.png",
+        "evidence/play-route.json"
+      ]
+    },
+    {
+      "id": "usa-dojo",
+      "milestone": "USA dojo combat",
+      "status": "visited",
+      "route": "post-story1548 wait180 traceoff; right+a60 traceon",
+      "result": "USA dojo Billy with enemies and HUD; clean snapshot combat1788",
+      "evidence": [
+        "evidence/combat1788.png",
+        "evidence/combat1788.snapshot.json"
+      ]
+    },
+    {
+      "id": "f6-shortcut",
+      "status": "attempted",
+      "milestone": "level completion",
+      "patch": {
+        "address": 246,
+        "bytes": [
+          1
+        ]
+      },
+      "result": "advanced dojo dialog, did not change stage; external cheat mismatch rejected",
+      "evidence": [
+        "evidence/skip1848.png"
+      ]
+    },
+    {
+      "id": "ending-flag",
+      "status": "visited",
+      "milestone": "ending narrative",
+      "route": "restorecombat1788; releaseinputs;RAM$35=1;30frames traceon;240frames traceoff",
+      "result": "ending text says PrincessNoiram defeated; artificial direct branch, not successful natural campaign",
+      "evidence": [
+        "evidence/complete-flag.png",
+        "evidence/complete-flag.snapshot.json"
+      ]
+    },
+    {
+      "id": "stage-loader-v1",
+      "status": "attempted",
+      "milestone": "China/Japan/Italy/Egypt reinitialization",
+      "result": "all frozen atB889; entry called with wrong switched bank4/5; no successful later-stage visit; no code classified from frozen targets",
+      "evidence": [
+        "evidence/stage-experiments.json",
+        "evidence/direct-stages.log"
+      ]
+    },
+    {
+      "id": "stage-loader-v2",
+      "status": "attempted",
+      "milestone": "China",
+      "result": "successful China forest; corrected effective12/13 banks",
+      "recipe": "same exact RAM/register patches, root snapshot game1728 instead ofcombat1788",
+      "evidence": [
+        "evidence/china-v2.png",
+        "evidence/contexts-china-v2.json"
+      ]
+    },
+    {
+      "id": "round01-boss-form",
+      "milestone": "scripted finalroom opponent and next form",
+      "status": "visited",
+      "artificial": true,
+      "route": "Restore finalroom;4x60released frames,12traced right/a/b frames;one supported wavecounterclear only underF6=3 predicate,90releasedframes.",
+      "result": "Kind1Astate71 opponent visible, next kind1AstateF1 form; no natural defeat claimed.",
+      "evidence": [
+        "redirect/round01-20261204-a/boss-3.png",
+        "redirect/round01-20261204-a/boss-wave-0.png",
+        "redirect/round01-20261204-a/boss-contexts.json",
+        "redirect/round01-20261204-a/findings.md"
+      ]
+    }
+  ],
+  "progression_checklist": [
+    {
+      "milestone": "USA dojo and combat inputs",
+      "status": "visited",
+      "route": "natural title/menu/story route; right+a60",
+      "evidence": [
+        "evidence/combat1788.png",
+        "evidence/combat1788.snapshot.json"
+      ]
+    },
+    {
+      "milestone": "China forest",
+      "status": "visited",
+      "route": "corrected bank12/13 loaderF3=3;90init+30right/a/b",
+      "evidence": [
+        "evidence/china-v2.png",
+        "evidence/stage-experiments-v2.json"
+      ]
+    },
+    {
+      "milestone": "Japan village",
+      "status": "visited",
+      "route": "corrected loaderF3=5;90init+30right/a/b",
+      "evidence": [
+        "evidence/japan-v2.png",
+        "evidence/stage-experiments-v3.json"
+      ]
+    },
+    {
+      "milestone": "Italy ruins",
+      "status": "visited",
+      "route": "corrected loaderF3=8;90init+30right/a/b",
+      "evidence": [
+        "evidence/italy-v2.png",
+        "evidence/stage-experiments-v3.json"
+      ]
+    },
+    {
+      "milestone": "Egypt platform gap",
+      "status": "visited",
+      "route": "corrected loaderF3=10;90init+30right/a/b",
+      "evidence": [
+        "evidence/egypt-v2.png",
+        "evidence/stage-experiments-v3.json"
+      ]
+    },
+    {
+      "milestone": "final room",
+      "status": "visited",
+      "route": "corrected loaderF3=14,mission4;90init+30right/a/b",
+      "evidence": [
+        "evidence/final-room.png",
+        "evidence/stage-experiments-final.json"
+      ]
+    },
+    {
+      "milestone": "boss activation and representative scripted forms",
+      "status": "visited",
+      "artificial": true,
+      "scenario_id": "round01-boss-form",
+      "route": "Restore finalroom;4x60released frames,12traced right/a/b frames;one supported wavecounterclear only underF6=3 predicate,90releasedframes.",
+      "result": "Kind1Astate71 opponent visible, next kind1AstateF1 form; no natural defeat claimed.",
+      "evidence": [
+        "redirect/round01-20261204-a/boss-3.png",
+        "redirect/round01-20261204-a/boss-wave-0.png",
+        "redirect/round01-20261204-a/boss-contexts.json",
+        "redirect/round01-20261204-a/findings.md"
+      ],
+      "history": [
+        {
+          "milestone": "boss activation/defeat",
+          "status": "deferred",
+          "reason": "final room initialized, boss not spawned in representative30frame exercise; need event/progression flags rather than arbitrary RAM guesses"
+        }
+      ],
+      "natural_defeat": "not established; this representative artificial visit does not claim defeat"
+    },
+    {
+      "milestone": "ending narrative",
+      "status": "visited",
+      "route": "restorecleancombat;RAM35=1;30traceframes;10Start1/release10",
+      "evidence": [
+        "evidence/complete-flag.png",
+        "evidence/ending-terminal.png",
+        "evidence/ending-route.json"
+      ]
+    },
+    {
+      "milestone": "credits/terminal return",
+      "status": "visited",
+      "reason": "Timed EF98 ending sequence advanced through panels/credits using understoodB6 wait-counter shortcut, reaching stable The End screen; artificial. No return from terminalloop expected.",
+      "history": [
+        {
+          "status": "attempted",
+          "reason": "Start1/release10x10 leaves same first narrative; need longer confirmed timer or advance input, redirect",
+          "evidence": [
+            "evidence/ending-route.json"
+          ]
+        }
+      ],
+      "route": "redirect/round01-20261204-a/ending_probe.py",
+      "evidence": [
+        "redirect/round01-20261204-a/ending-probe-v3-log.json",
+        "redirect/round01-20261204-a/ending-v3-19.png",
+        "redirect/round01-20261204-a/ending-v3-after.snapshot.json"
+      ]
+    }
+  ],
+  "recovery": "initial helper session trace lost; no annotations use it; atomic transport fixed; snapshots retained after replay",
+  "candidate_shortcuts": [
+    {
+      "id": "F6",
+      "status": "rejected",
+      "reason": "external cheat advanced dialogue, not completion in this ROM; do not repeat unchanged"
+    },
+    {
+      "id": "ending35",
+      "status": "verified",
+      "recipe": "RAM35=1 in clean combat; source main-tail-decode and complete-decode"
+    }
+  ],
+  "loader_contract": {
+    "clean_snapshot": "evidence/game1728.snapshot.json",
+    "required_prg_banks": [
+      12,
+      13,
+      14,
+      15
+    ],
+    "prepare": "release buttons; step one complete operation to instruction boundary",
+    "patches": [
+      {
+        "address": 53,
+        "bytes": [
+          64
+        ]
+      },
+      {
+        "address": 243,
+        "bytes": [
+          "stage:3/5/8/10/14"
+        ]
+      },
+      {
+        "address": 1135,
+        "bytes": [
+          "mission:1/2/3/4/4"
+        ]
+      },
+      {
+        "address": 508,
+        "bytes": [
+          153,
+          226
+        ]
+      }
+    ],
+    "registers": {
+      "pc": 58142,
+      "stack": 251
+    },
+    "explanation": "E31E checks35bit6 to preserveF3, initializes dependent state; synthetic JSR returnE299 resumes mainE29A. Source game-init-decode/stage-loader-tail and stage-experiments*. RAM edits/artificial execution do not demonstrate natural progression.",
+    "budget": "90frames traceoff, max4500000 operations/15000ms;30right+a+b traceon, max1500000/15000ms; releasebuttons after exercise"
+  }
+}

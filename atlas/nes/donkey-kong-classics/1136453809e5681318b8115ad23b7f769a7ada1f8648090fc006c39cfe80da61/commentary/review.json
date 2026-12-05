@@ -1,0 +1,5733 @@
+{
+  "version": 1,
+  "image_size": 49168,
+  "regions": [
+    {
+      "id": "region-1",
+      "offset": 0,
+      "length": 16,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "Parsed iNES header: NES magic, 2 PRG units, 2 CHR units, mapper 3, vertical mirroring; inspection verified physical section boundaries.",
+        "label": "CartridgeHeader"
+      },
+      "status": "reviewed",
+      "summary": "iNES header: two 16 KiB PRG units, two 8 KiB CHR banks, mapper 3 (CNROM), vertical mirroring, no trainer/battery. Physical offsets below include this sixteen-byte header.",
+      "source": [
+        "game.asm:649"
+      ],
+      "units": [
+        {
+          "name": "CartridgeHeader",
+          "offset": 0,
+          "length": 16,
+          "status": "reviewed",
+          "summary": "iNES header: two 16 KiB PRG units, two 8 KiB CHR banks, mapper 3 (CNROM), vertical mirroring, no trainer/battery. Physical offsets below include this sixteen-byte header.",
+          "source": [
+            "game.asm:649"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "region-25",
+      "offset": 16,
+      "length": 1950,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "Mixed indexed parameter/pointer and display/object-record pool. Inspected boundaries, byte patterns and available graph references/consumers (analysis/static-vector-graph.json; analysis/scratch/code.txt). Content comprises repeated structured parameters/display or audio values rather than instruction flow; no conflicting code graph or observed fetch. Whole interval classified as data only; individual schemas and complete semantic subobject extents unclaimed.",
+        "label": "GameOneDataPool"
+      },
+      "status": "reviewed",
+      "summary": "DK mixed parameter/display pool, physical [$0010,$07AE). Indexed consumers resolve pointers, collision bounds, floor thresholds, sprite templates, difficulty rows and display records. For example SelectDkDisplayStream uses $84A7 and LoadDkObjectRecords uses $85A6. Repeated bounded records and display parameters support non-code classification; this coarse pool is not one recovered schema. Original data remains an incbin so uncertain subobject extents are not invented.",
+      "source": [
+        "game.asm:660"
+      ],
+      "units": [
+        {
+          "name": "GameOneDataPool",
+          "offset": 16,
+          "length": 1950,
+          "status": "reviewed",
+          "summary": "DK mixed parameter/display pool, physical [$0010,$07AE). Indexed consumers resolve pointers, collision bounds, floor thresholds, sprite templates, difficulty rows and display records. For example SelectDkDisplayStream uses $84A7 and LoadDkObjectRecords uses $85A6. Repeated bounded records and display parameters support non-code classification; this coarse pool is not one recovered schema. Original data remains an incbin so uncertain subobject extents are not invented.",
+          "source": [
+            "game.asm:660"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "region-5",
+      "offset": 1966,
+      "length": 3527,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 34718,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                2,
+                3
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "Static control-flow closure from inspected reset/NMI/IRQ vectors in fixed CNROM PRG [0,1,2,3]; direct calls/branches and ordinary return continuations. Sound indexed-data barrier blocks infeasible constant-branch fallthrough. See analysis/static-vector-graph.json. Structural code; natural reachability unclaimed.",
+        "label": null
+      },
+      "status": "reviewed",
+      "summary": "Reviewed all classified instructions and meaningful entry/control-flow blocks in this interval; routine and branch symbols, shared/scope-specific RAM aliases and mechanics are explained in source. Subsystems: SelectDkDisplayStream, DkNmiFrame, InitializeDkGame, AdvanceDkGameOver, AdvanceDkStageIntro, InitializeDkActors, LoadDkObjectRecords, AdvanceDkRescue, UpdateDkPlay, HandleDkPause, AllocateDkPointSprites, CheckDkStageCompletion, AdvanceDkDeath, ReadDkMovementInput, DispatchDkPlayerState, TestDkPlayerSupport, MoveDkPlayerOnLadder, AdvanceDkPlayerJump.",
+      "source": [
+        "game.asm:668",
+        "game.asm:730",
+        "game.asm:800",
+        "game.asm:884",
+        "game.asm:992",
+        "game.asm:1241",
+        "game.asm:1305",
+        "game.asm:1338",
+        "game.asm:1565",
+        "game.asm:1676",
+        "game.asm:1754",
+        "game.asm:1844",
+        "game.asm:1919",
+        "game.asm:2028",
+        "game.asm:2055",
+        "game.asm:2226",
+        "game.asm:2333",
+        "game.asm:2599"
+      ],
+      "units": [
+        {
+          "name": "SelectDkDisplayStream",
+          "offset": 1966,
+          "length": 88,
+          "status": "reviewed",
+          "summary": "A is a byte offset into the display-pointer pool. Tail-call the shared PPU stream interpreter through Work0/Work1.",
+          "source": [
+            "game.asm:668"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 34718
+        },
+        {
+          "name": "DkNmiFrame",
+          "offset": 2054,
+          "length": 125,
+          "status": "reviewed",
+          "summary": "Service DK display and sound, then choose title, initialization, play or completion work. Save only A and restore NMI enable before RTI; the interrupted idle/random loop does not require X/Y preservation.",
+          "source": [
+            "game.asm:730"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 34806
+        },
+        {
+          "name": "InitializeDkGame",
+          "offset": 2179,
+          "length": 169,
+          "status": "reviewed",
+          "summary": "Initialize mode, player records, score scratch and stage/lives. Demo mode takes a shorter path with one life and a separate scene timer.",
+          "source": [
+            "game.asm:800"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 34931
+        },
+        {
+          "name": "AdvanceDkGameOver",
+          "offset": 2348,
+          "length": 173,
+          "status": "reviewed",
+          "summary": "Dispatch selected countdown values to clear, redraw and load the next scene. Two-player mode retains independent stage/loop/life records.",
+          "source": [
+            "game.asm:884"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 35100
+        },
+        {
+          "name": "AdvanceDkStageIntro",
+          "offset": 2521,
+          "length": 412,
+          "status": "reviewed",
+          "summary": "Run countdown-driven stage setup and HUD work. Timer $73 loads graphics and stage parameters; $62 enables active simulation.",
+          "source": [
+            "game.asm:992"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 35273
+        },
+        {
+          "name": "InitializeDkActors",
+          "offset": 2933,
+          "length": 122,
+          "status": "reviewed",
+          "summary": "Clear transient actor state, establish player defaults and save progress. Barrels and elevators receive separate initial position/timer values.",
+          "source": [
+            "game.asm:1241"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 35685
+        },
+        {
+          "name": "LoadDkObjectRecords",
+          "offset": 3055,
+          "length": 51,
+          "status": "reviewed",
+          "summary": "Read six-byte stage records through a stage-selected pointer. The first five bytes feed scratch parameters, the sixth selects the shared object writer; $FE terminates.",
+          "source": [
+            "game.asm:1305"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 35807
+        },
+        {
+          "name": "AdvanceDkRescue",
+          "offset": 3106,
+          "length": 392,
+          "status": "reviewed",
+          "summary": "Run the countdown-controlled rivet rescue scene, then commit bonus and clear completion state. The eight-rivet count gates entry from the DK frame driver.",
+          "source": [
+            "game.asm:1338"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 35858
+        },
+        {
+          "name": "UpdateDkPlay",
+          "offset": 3498,
+          "length": 208,
+          "status": "reviewed",
+          "summary": "Run pause/debounce handling, player and stage mechanics, transient effects and completion checks. Demo Select exits to title; paused frames suppress simulation.",
+          "source": [
+            "game.asm:1565"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 36250
+        },
+        {
+          "name": "HandleDkPause",
+          "offset": 3706,
+          "length": 123,
+          "status": "reviewed",
+          "summary": "Use Start edge state plus a debounce timer to toggle pause. Preserve the music request while paused and blink the rendering-mask sprite bit.",
+          "source": [
+            "game.asm:1676"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 36458
+        },
+        {
+          "name": "AllocateDkPointSprites",
+          "offset": 3829,
+          "length": 134,
+          "status": "reviewed",
+          "summary": "Find one of two free popup pairs, place it from scratch coordinates and assign a three-tick lifetime. Score/HUD work preserves caller X/Y.",
+          "source": [
+            "game.asm:1754"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 36581
+        },
+        {
+          "name": "CheckDkStageCompletion",
+          "offset": 3963,
+          "length": 116,
+          "status": "reviewed",
+          "summary": "Barrels/elevators compare player progress with stage thresholds; rivets require all eight flags. Advance stages, skip selector two, and wrap stage five to one while incrementing the loop.",
+          "source": [
+            "game.asm:1844"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 36715
+        },
+        {
+          "name": "AdvanceDkDeath",
+          "offset": 4079,
+          "length": 181,
+          "status": "reviewed",
+          "summary": "Animate death using sprite tiles and a delay timer, save progress and choose game over, another life or the other player.",
+          "source": [
+            "game.asm:1919"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 36831
+        },
+        {
+          "name": "ReadDkMovementInput",
+          "offset": 4260,
+          "length": 37,
+          "status": "reviewed",
+          "summary": "Select the active controller and retain its direction nibble for player movement.",
+          "source": [
+            "game.asm:2028"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 37012
+        },
+        {
+          "name": "DispatchDkPlayerState",
+          "offset": 4297,
+          "length": 295,
+          "status": "reviewed",
+          "summary": "Dispatch grounded, ladder, jump, fall and hammer states. Ground motion can change state and immediately re-enter the matching handler.",
+          "source": [
+            "game.asm:2055"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 37049
+        },
+        {
+          "name": "TestDkPlayerSupport",
+          "offset": 4592,
+          "length": 179,
+          "status": "reviewed",
+          "summary": "Select standing/jumping collision dimensions, then test stage platforms. Barrels use repeated sloped records; elevators additionally test moving platforms. Return the hit flag.",
+          "source": [
+            "game.asm:2226"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 37344
+        },
+        {
+          "name": "MoveDkPlayerOnLadder",
+          "offset": 4771,
+          "length": 457,
+          "status": "reviewed",
+          "summary": "Dispatch up/down movement. Separate rung and endpoint animation sequences keep X aligned; a support hit restores grounded state.",
+          "source": [
+            "game.asm:2333"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 37523
+        },
+        {
+          "name": "AdvanceDkPlayerJump",
+          "offset": 5228,
+          "length": 265,
+          "status": "reviewed",
+          "summary": "Cadence-gated jump physics update Y, alternate horizontal steps and test support. Landing enters a short pose delay; an excessive fall enters death.",
+          "source": [
+            "game.asm:2599"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 37980
+        }
+      ]
+    },
+    {
+      "id": "region-21",
+      "offset": 5493,
+      "length": 71,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 38245,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                2,
+                3
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "Bounded sprite extraction helper: LDX=0, LDY=$60, loop reads OAM shadow $0200,Y with stride8 to $90 and writes 3-byte records $0460,X; calls established sprite/record helpers and returns A=1 through RTS. All branch targets align and bounds end at RTS. Calling selection unresolved.",
+        "label": "BuildSpriteCollisionRecords"
+      },
+      "status": "reviewed",
+      "summary": "Reviewed all classified instructions and meaningful entry/control-flow blocks in this interval; routine and branch symbols, shared/scope-specific RAM aliases and mechanics are explained in source. Subsystems: TestDkHazardSprites.",
+      "source": [
+        "game.asm:2753"
+      ],
+      "units": [
+        {
+          "name": "TestDkHazardSprites",
+          "offset": 5493,
+          "length": 71,
+          "status": "reviewed",
+          "summary": "Build collision records from six visible OAM objects and test the player against them; a hit changes the player to falling state.",
+          "source": [
+            "game.asm:2753"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 38245
+        }
+      ]
+    },
+    {
+      "id": "region-6",
+      "offset": 5564,
+      "length": 2729,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 38316,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                2,
+                3
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "Static control-flow closure from inspected reset/NMI/IRQ vectors in fixed CNROM PRG [0,1,2,3]; direct calls/branches and ordinary return continuations. Sound indexed-data barrier blocks infeasible constant-branch fallthrough. See analysis/static-vector-graph.json. Structural code; natural reachability unclaimed.",
+        "label": null
+      },
+      "status": "reviewed",
+      "summary": "Reviewed all classified instructions and meaningful entry/control-flow blocks in this interval; routine and branch symbols, shared/scope-specific RAM aliases and mechanics are explained in source. Subsystems: AdvanceDkPlayerFall, AdvanceDkHammer, TestDkHammerPickup, ScanDkCollisionRecords, TestDkRepeatedPlatforms, TestDkHorizontalLimit, SetDkCadenceMasks, UpdateDkBarrels, DispatchDkBarrelState, RollDkBarrel, DropDkBarrelOnLadder, AdvanceDkSpecialBarrel, ChooseDkHammerBarrelDrop, TestDkBarrelCadence, FindDkFloorFromY, ChooseDkBarrelLadder.",
+      "source": [
+        "game.asm:2799",
+        "game.asm:2827",
+        "game.asm:3009",
+        "game.asm:3103",
+        "game.asm:3175",
+        "game.asm:3247",
+        "game.asm:3300",
+        "game.asm:3337",
+        "game.asm:3369",
+        "game.asm:3497",
+        "game.asm:3642",
+        "game.asm:3840",
+        "game.asm:4091",
+        "game.asm:4201",
+        "game.asm:4239",
+        "game.asm:4344"
+      ],
+      "units": [
+        {
+          "name": "AdvanceDkPlayerFall",
+          "offset": 5564,
+          "length": 47,
+          "status": "reviewed",
+          "summary": "Advance the player down two pixels and draw the falling pose. Contact with platform geometry terminates in death state.",
+          "source": [
+            "game.asm:2799"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 38316
+        },
+        {
+          "name": "AdvanceDkHammer",
+          "offset": 5611,
+          "length": 313,
+          "status": "reviewed",
+          "summary": "While the hammer timer remains active, move horizontally, update swinging poses and construct the hammer hitbox. Obstruction can force a stationary swing sequence.",
+          "source": [
+            "game.asm:2827"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 38363
+        },
+        {
+          "name": "TestDkHammerPickup",
+          "offset": 5924,
+          "length": 173,
+          "status": "reviewed",
+          "summary": "At eligible floors and stage X bounds, test one of two available hammer sprites. Save music state and record the pickup only on a geometry hit.",
+          "source": [
+            "game.asm:3009"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 38676
+        },
+        {
+          "name": "ScanDkCollisionRecords",
+          "offset": 6097,
+          "length": 109,
+          "status": "reviewed",
+          "summary": "Scan three-byte records: origin X/Y and an offset into the bounds pool. $FE terminates. Return one on the first accepted overlap, zero at exhaustion.",
+          "source": [
+            "game.asm:3103"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 38849
+        },
+        {
+          "name": "TestDkRepeatedPlatforms",
+          "offset": 6206,
+          "length": 118,
+          "status": "reviewed",
+          "summary": "Choose a floor record group, then test a bounded repeated platform pattern. Each failed cell advances X by its record stride and decrements Y; $FE ends the group.",
+          "source": [
+            "game.asm:3175"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 38958
+        },
+        {
+          "name": "TestDkHorizontalLimit",
+          "offset": 6324,
+          "length": 86,
+          "status": "reviewed",
+          "summary": "Compare the intended horizontal direction with stage-specific limits and special floor restrictions. Return one when movement is blocked.",
+          "source": [
+            "game.asm:3247"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 39076
+        },
+        {
+          "name": "SetDkCadenceMasks",
+          "offset": 6410,
+          "length": 48,
+          "status": "reviewed",
+          "summary": "Use A as both cadence masks before entering the common counter test; callers may instead set one mask and enter at SetDkSecondCadenceMask.",
+          "source": [
+            "game.asm:3300"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 39162
+        },
+        {
+          "name": "UpdateDkBarrels",
+          "offset": 6458,
+          "length": 54,
+          "status": "reviewed",
+          "summary": "Count objects by floor, then scan nine barrel slots. Spawn into hidden slots when the release timer expires; dispatch active slot states separately.",
+          "source": [
+            "game.asm:3337"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 39210
+        },
+        {
+          "name": "DispatchDkBarrelState",
+          "offset": 6512,
+          "length": 223,
+          "status": "reviewed",
+          "summary": "Select release, roll, ladder-drop, edge-fall, special-path or temporary movement behavior from the current barrel state.",
+          "source": [
+            "game.asm:3369"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 39264
+        },
+        {
+          "name": "RollDkBarrel",
+          "offset": 6735,
+          "length": 260,
+          "status": "reviewed",
+          "summary": "Move horizontally by floor parity, apply floor slope and animate. At selected X positions choose ladder drops according to randomized controls and floor occupancy; reaching an edge enters a fall state.",
+          "source": [
+            "game.asm:3497"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 39487
+        },
+        {
+          "name": "DropDkBarrelOnLadder",
+          "offset": 6995,
+          "length": 346,
+          "status": "reviewed",
+          "summary": "Move down one pixel per accepted cadence, alternate ladder tiles and return to rolling at the recorded target Y.",
+          "source": [
+            "game.asm:3642"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 39747
+        },
+        {
+          "name": "AdvanceDkSpecialBarrel",
+          "offset": 7341,
+          "length": 436,
+          "status": "reviewed",
+          "summary": "Subtypes select different Y milestone lists and lateral paths. A milestone can pause descent, reverse subtype-three drift, or begin the final turn sequence.",
+          "source": [
+            "game.asm:3840"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 40093
+        },
+        {
+          "name": "ChooseDkHammerBarrelDrop",
+          "offset": 7777,
+          "length": 164,
+          "status": "reviewed",
+          "summary": "During hammer mode, a crowded floor can select a rolling barrel for a temporary drop. Derive the target Y from its X cell and current position.",
+          "source": [
+            "game.asm:4091"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 40529
+        },
+        {
+          "name": "TestDkBarrelCadence",
+          "offset": 7941,
+          "length": 50,
+          "status": "reviewed",
+          "summary": "Advance this barrel's phase counter modulo sixteen and apply caller masks to the two eight-phase halves. Return a Boolean update permission.",
+          "source": [
+            "game.asm:4201"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 40693
+        },
+        {
+          "name": "FindDkFloorFromY",
+          "offset": 7991,
+          "length": 152,
+          "status": "reviewed",
+          "summary": "Scan stage-specific descending Y thresholds. Return a one-based floor identifier, or seven after the $FF terminator.",
+          "source": [
+            "game.asm:4239"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 40743
+        },
+        {
+          "name": "ChooseDkBarrelLadder",
+          "offset": 8143,
+          "length": 150,
+          "status": "reviewed",
+          "summary": "Select floor-specific ladder coordinates and target Y values. A matching helper deliberately discards its own return address to return directly from this selection routine.",
+          "source": [
+            "game.asm:4344"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 40895
+        }
+      ]
+    },
+    {
+      "id": "region-22",
+      "offset": 8293,
+      "length": 34,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 41045,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                2,
+                3
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "Self-contained OAM-shadow loop: X=0,Y=$20, ten slots stride16; $FF sentinel clears $68,X otherwise calls established $9F27 transformer. Counter bounds and RTS fix exact extent. Natural caller unresolved.",
+        "label": "BuildSpriteSlotFlags"
+      },
+      "status": "reviewed",
+      "summary": "Reviewed all classified instructions and meaningful entry/control-flow blocks in this interval; routine and branch symbols, shared/scope-specific RAM aliases and mechanics are explained in source. Subsystems: RefreshDkBarrelFloors.",
+      "source": [
+        "game.asm:4451"
+      ],
+      "units": [
+        {
+          "name": "RefreshDkBarrelFloors",
+          "offset": 8293,
+          "length": 34,
+          "status": "reviewed",
+          "summary": "Recompute floor identifiers for ten OAM actor positions; hidden actors receive zero.",
+          "source": [
+            "game.asm:4451"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 41045
+        }
+      ]
+    },
+    {
+      "id": "region-7",
+      "offset": 8327,
+      "length": 4832,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 41079,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                2,
+                3
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "Static control-flow closure from inspected reset/NMI/IRQ vectors in fixed CNROM PRG [0,1,2,3]; direct calls/branches and ordinary return continuations. Sound indexed-data barrier blocks infeasible constant-branch fallthrough. See analysis/static-vector-graph.json. Structural code; natural reachability unclaimed.",
+        "label": null
+      },
+      "status": "reviewed",
+      "summary": "Reviewed all classified instructions and meaningful entry/control-flow blocks in this interval; routine and branch symbols, shared/scope-specific RAM aliases and mechanics are explained in source. Subsystems: CountDkFloorOccupancy, AnimateDkOilFire, UpdateDkFireActors, DispatchDkFireState, MoveDkFireHorizontally, MoveDkFireOnLadder, InitializeDkFire, ChooseDkFireBarrelLadder, ConstrainDkFireToFloor, TestDkMissingRivetEdge, MoveDkElevatorPlatforms, UpdateDkSprings, AnimateDkKong, PrepareDkPlayerSprite, AnimateDkStageBackground, UpdateDkBonusTimer, ReadDkDemoScript, CheckDkCollisions, CheckDkHammerHits, CheckDkFixedHazards, AnimateDkDestroyedActor, CheckDkCollectibles, IntegrateDkVerticalMotion, DkBarrelOamOffset, LoadDkCollisionBounds, DrawDkPlayerTile, WriteDkCompositeSprite, ClearDkNametable, QueueDkNumericFields, SubtractDkDecimalAmount, AddDkPackedDecimalByte, CompareDkDecimalRecords, TickDkTimers, QueueDkSingleTile.",
+      "source": [
+        "game.asm:4480",
+        "game.asm:4516",
+        "game.asm:4562",
+        "game.asm:4624",
+        "game.asm:4797",
+        "game.asm:4900",
+        "game.asm:5062",
+        "game.asm:5209",
+        "game.asm:5289",
+        "game.asm:5413",
+        "game.asm:5542",
+        "game.asm:5723",
+        "game.asm:5852",
+        "game.asm:5922",
+        "game.asm:5974",
+        "game.asm:6093",
+        "game.asm:6117",
+        "game.asm:6160",
+        "game.asm:6249",
+        "game.asm:6397",
+        "game.asm:6440",
+        "game.asm:6503",
+        "game.asm:6643",
+        "game.asm:6694",
+        "game.asm:6718",
+        "game.asm:6816",
+        "game.asm:6869",
+        "game.asm:7080",
+        "game.asm:7111",
+        "game.asm:7228",
+        "game.asm:7330",
+        "game.asm:7393",
+        "game.asm:7469",
+        "game.asm:7487"
+      ],
+      "units": [
+        {
+          "name": "CountDkFloorOccupancy",
+          "offset": 8327,
+          "length": 52,
+          "status": "reviewed",
+          "summary": "Clear seven floor counters, count ten actor floor identifiers and include the player. Hammer mode counts the player twice for the crowding test.",
+          "source": [
+            "game.asm:4480"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 41079
+        },
+        {
+          "name": "AnimateDkOilFire",
+          "offset": 8379,
+          "length": 75,
+          "status": "reviewed",
+          "summary": "After the activation flag is set, initialize the oil-fire sprite and alternate its two tile pairs on a countdown.",
+          "source": [
+            "game.asm:4516"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 41131
+        },
+        {
+          "name": "UpdateDkFireActors",
+          "offset": 8454,
+          "length": 107,
+          "status": "reviewed",
+          "summary": "Scan a stage-dependent count of fire actors. Spawn only in supported stages and after timers permit; dispatch active actors and periodically reset their direction-choice flags.",
+          "source": [
+            "game.asm:4562"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 41206
+        },
+        {
+          "name": "DispatchDkFireState",
+          "offset": 8561,
+          "length": 280,
+          "status": "reviewed",
+          "summary": "Decode the low state nibble into idle, horizontal movement, ladder motion or initialization. Randomized choices retain a last horizontal direction for sprite orientation.",
+          "source": [
+            "game.asm:4624"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 41313
+        },
+        {
+          "name": "MoveDkFireHorizontally",
+          "offset": 8841,
+          "length": 179,
+          "status": "reviewed",
+          "summary": "Move left or right, apply stage slope/edge corrections and retest the floor. Clamp or stop at bounds, then choose fire tiles and orientation.",
+          "source": [
+            "game.asm:4797"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 41593
+        },
+        {
+          "name": "MoveDkFireOnLadder",
+          "offset": 9020,
+          "length": 285,
+          "status": "reviewed",
+          "summary": "Choose speed masks from state and difficulty, then follow per-stage ladder endpoints. Motion alternates animation tiles and returns to horizontal state at the destination.",
+          "source": [
+            "game.asm:4900"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 41772
+        },
+        {
+          "name": "InitializeDkFire",
+          "offset": 9305,
+          "length": 238,
+          "status": "reviewed",
+          "summary": "Handle spawn states. Barrels emerge from the oil container; rivets choose a randomized position on the side opposite the player.",
+          "source": [
+            "game.asm:5062"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 42057
+        },
+        {
+          "name": "ChooseDkFireBarrelLadder",
+          "offset": 9543,
+          "length": 127,
+          "status": "reviewed",
+          "summary": "For the barrels stage, recognize four X positions and set each actor's ladder Y endpoints; unmatched positions return to idle.",
+          "source": [
+            "game.asm:5209"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 42295
+        },
+        {
+          "name": "ConstrainDkFireToFloor",
+          "offset": 9670,
+          "length": 203,
+          "status": "reviewed",
+          "summary": "Recompute the actor floor and dispatch stage-specific X/slope limits. Barrels follow sloped floors; elevators and rivets have separate edge and missing-rivet checks.",
+          "source": [
+            "game.asm:5289"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 42422
+        },
+        {
+          "name": "TestDkMissingRivetEdge",
+          "offset": 9873,
+          "length": 196,
+          "status": "reviewed",
+          "summary": "Select the pair of rivet flags for the actor's floor and compare its X with the corresponding edge thresholds. Return zero at an unsafe removed-rivet edge.",
+          "source": [
+            "game.asm:5413"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 42625
+        },
+        {
+          "name": "MoveDkElevatorPlatforms",
+          "offset": 10069,
+          "length": 333,
+          "status": "reviewed",
+          "summary": "Move three platforms up and three down on randomized cadence. Carry the supported player with the matching group, change attributes at height thresholds and recycle hidden platforms at endpoints.",
+          "source": [
+            "game.asm:5542"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 42821
+        },
+        {
+          "name": "UpdateDkSprings",
+          "offset": 10402,
+          "length": 222,
+          "status": "reviewed",
+          "summary": "Scan three spring objects, advance the horizontal/vertical launch path and tile pose, and recycle or hide objects past the final Y segment.",
+          "source": [
+            "game.asm:5723"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 43154
+        },
+        {
+          "name": "AnimateDkKong",
+          "offset": 10624,
+          "length": 110,
+          "status": "reviewed",
+          "summary": "On a delayed cadence, alternate Kong's sprite tiles for four phases, then restart the longer idle timer.",
+          "source": [
+            "game.asm:5852"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 43376
+        },
+        {
+          "name": "PrepareDkPlayerSprite",
+          "offset": 10734,
+          "length": 57,
+          "status": "reviewed",
+          "summary": "Select player OAM offset zero and set the common two-by-two sprite dimensions.",
+          "source": [
+            "game.asm:5922"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 43486
+        },
+        {
+          "name": "AnimateDkStageBackground",
+          "offset": 10791,
+          "length": 176,
+          "status": "reviewed",
+          "summary": "Use scene/release timers to alternate stage-specific background records. Set sound and HUD flags when an animation record is queued.",
+          "source": [
+            "game.asm:5974"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 43543
+        },
+        {
+          "name": "UpdateDkBonusTimer",
+          "offset": 10967,
+          "length": 36,
+          "status": "reviewed",
+          "summary": "When the bonus delay expires, subtract a decimal unit and queue the bonus display. A zero bonus enters player death.",
+          "source": [
+            "game.asm:6093"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 43719
+        },
+        {
+          "name": "ReadDkDemoScript",
+          "offset": 11003,
+          "length": 79,
+          "status": "reviewed",
+          "summary": "Initialize a scripted-input cursor, then hold each command for its duration. Command five starts a jump unless hammer mode suppresses it.",
+          "source": [
+            "game.asm:6117"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 43755
+        },
+        {
+          "name": "CheckDkCollisions",
+          "offset": 11082,
+          "length": 150,
+          "status": "reviewed",
+          "summary": "Prepare player bounds, check stage hazards and fire actors, then check fixed stage danger geometry.",
+          "source": [
+            "game.asm:6160"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 43834
+        },
+        {
+          "name": "CheckDkHammerHits",
+          "offset": 11232,
+          "length": 262,
+          "status": "reviewed",
+          "summary": "Construct the current hammer hitbox and scan relevant actors. On a hit save its coordinates, clear actor floor state and start the destruction animation.",
+          "source": [
+            "game.asm:6249"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 43984
+        },
+        {
+          "name": "CheckDkFixedHazards",
+          "offset": 11494,
+          "length": 71,
+          "status": "reviewed",
+          "summary": "Resolve stage-specific fixed hazard bounds and test the player. Elevators have a second fixed danger origin and restrict the test to grounded state.",
+          "source": [
+            "game.asm:6397"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 44246
+        },
+        {
+          "name": "AnimateDkDestroyedActor",
+          "offset": 11565,
+          "length": 109,
+          "status": "reviewed",
+          "summary": "Play a ten-frame tile sequence in the hit actor's slot, change its attributes, then hide it and award the corresponding point popup.",
+          "source": [
+            "game.asm:6440"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 44317
+        },
+        {
+          "name": "CheckDkCollectibles",
+          "offset": 11674,
+          "length": 249,
+          "status": "reviewed",
+          "summary": "On eligible update phases, match player coordinates against rivets or three bonus items. Mark first collections, erase background tiles and award points; removed rivets can later cause falling.",
+          "source": [
+            "game.asm:6503"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 44426
+        },
+        {
+          "name": "IntegrateDkVerticalMotion",
+          "offset": 11923,
+          "length": 99,
+          "status": "reviewed",
+          "summary": "Initialize or advance a per-object fixed-point vertical accumulator. Subtract launch velocity and add accumulated acceleration into scratch Y; A selects the motion slot and X is preserved.",
+          "source": [
+            "game.asm:6643"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 44675
+        },
+        {
+          "name": "DkBarrelOamOffset",
+          "offset": 12022,
+          "length": 19,
+          "status": "reviewed",
+          "summary": "Convert the barrel index to a sixteen-byte OAM offset after three reserved composite slots.",
+          "source": [
+            "game.asm:6694"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 44774
+        },
+        {
+          "name": "LoadDkCollisionBounds",
+          "offset": 12041,
+          "length": 136,
+          "status": "reviewed",
+          "summary": "Select a bounds record from the DK pool and calculate reference rectangle edges around scratch X/Y.",
+          "source": [
+            "game.asm:6718"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 44793
+        },
+        {
+          "name": "DrawDkPlayerTile",
+          "offset": 12177,
+          "length": 38,
+          "status": "reviewed",
+          "summary": "Set the player tile, copy its OAM origin and draw it facing the remembered horizontal direction.",
+          "source": [
+            "game.asm:6816"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 44929
+        },
+        {
+          "name": "WriteDkCompositeSprite",
+          "offset": 12215,
+          "length": 286,
+          "status": "reviewed",
+          "summary": "Preserve A/X/Y and scratch $00,$05..$09. Work4 is the OAM low pointer with page $02; Work2 is base tile, Work3 packs rows/columns. Selector A chooses normal, flipped, hide-grid or hide-linear behavior.",
+          "source": [
+            "game.asm:6869"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 44967
+        },
+        {
+          "name": "ClearDkNametable",
+          "offset": 12501,
+          "length": 56,
+          "status": "reviewed",
+          "summary": "Write 1024 blank tiles to $2000 and explicitly zero the 64 attribute bytes at $23C0. Rendering must already be disabled.",
+          "source": [
+            "game.asm:7080"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 45253
+        },
+        {
+          "name": "QueueDkNumericFields",
+          "offset": 12557,
+          "length": 171,
+          "status": "reviewed",
+          "summary": "Consume the caller's bit mask and queue each requested numeric display field.",
+          "source": [
+            "game.asm:7111"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 45309
+        },
+        {
+          "name": "SubtractDkDecimalAmount",
+          "offset": 12728,
+          "length": 165,
+          "status": "reviewed",
+          "summary": "Select subtraction for the shared signed packed-decimal accumulator.",
+          "source": [
+            "game.asm:7228"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 45480
+        },
+        {
+          "name": "AddDkPackedDecimalByte",
+          "offset": 12893,
+          "length": 82,
+          "status": "reviewed",
+          "summary": "Perform two decimal digit additions using binary 6502 arithmetic; carry links adjacent packed-decimal bytes.",
+          "source": [
+            "game.asm:7330"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 45645
+        },
+        {
+          "name": "CompareDkDecimalRecords",
+          "offset": 12975,
+          "length": 119,
+          "status": "reviewed",
+          "summary": "Compare selected signed packed-decimal records and optionally copy a winning value into the high-score record. Selector bits choose source/destination and whether to continue across records.",
+          "source": [
+            "game.asm:7393"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 45727
+        },
+        {
+          "name": "TickDkTimers",
+          "offset": 13094,
+          "length": 22,
+          "status": "reviewed",
+          "summary": "Decrement ten short timers each frame and seven additional timers on the divided cadence; zero timers remain zero.",
+          "source": [
+            "game.asm:7469"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 45846
+        },
+        {
+          "name": "QueueDkSingleTile",
+          "offset": 13116,
+          "length": 43,
+          "status": "reviewed",
+          "summary": "Append a one-tile PPU record at Work0/Work1 with tile Y and a zero terminator, checking capacity at each byte.",
+          "source": [
+            "game.asm:7487"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 45868
+        }
+      ]
+    },
+    {
+      "id": "region-26",
+      "offset": 13159,
+      "length": 2582,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "Mixed PPU palette/update streams, object layouts, pointer and indexed parameter records. Inspected boundaries, byte patterns and available graph references/consumers (analysis/static-vector-graph.json; analysis/scratch/code.txt). Content comprises repeated structured parameters/display or audio values rather than instruction flow; no conflicting code graph or observed fetch. Whole interval classified as data only; individual schemas and complete semantic subobject extents unclaimed.",
+        "label": "GameTwoDataPool"
+      },
+      "status": "reviewed",
+      "summary": "Jr mixed parameter/display pool, physical [$3367,$3D7D), between QueueDkSingleTile return and JrNmiFrame. Contains palette/display prefixes, stage difficulty rows, five-byte sprite templates, geometry-pointer lists, demo input sequences and the command dispatch table. Consumers include InitializeJrActors, LoadJrCountedDifficultyRow, QueryJrStageGeometry and DrainJrCommandQueue. Individual complete subobject bounds remain partly unresolved; indexed references and repeated data layouts support the coarse non-code boundary.",
+      "source": [
+        "game.asm:7515"
+      ],
+      "units": [
+        {
+          "name": "GameTwoDataPool",
+          "offset": 13159,
+          "length": 2582,
+          "status": "reviewed",
+          "summary": "Jr mixed parameter/display pool, physical [$3367,$3D7D), between QueueDkSingleTile return and JrNmiFrame. Contains palette/display prefixes, stage difficulty rows, five-byte sprite templates, geometry-pointer lists, demo input sequences and the command dispatch table. Consumers include InitializeJrActors, LoadJrCountedDifficultyRow, QueryJrStageGeometry and DrainJrCommandQueue. Individual complete subobject bounds remain partly unresolved; indexed references and repeated data layouts support the coarse non-code boundary.",
+          "source": [
+            "game.asm:7515"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "region-8",
+      "offset": 15741,
+      "length": 10653,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 48493,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                2,
+                3
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "Static control-flow closure from inspected reset/NMI/IRQ vectors in fixed CNROM PRG [0,1,2,3]; direct calls/branches and ordinary return continuations. Sound indexed-data barrier blocks infeasible constant-branch fallthrough. See analysis/static-vector-graph.json. Structural code; natural reachability unclaimed.",
+        "label": null
+      },
+      "status": "reviewed",
+      "summary": "Reviewed all classified instructions and meaningful entry/control-flow blocks in this interval; routine and branch symbols, shared/scope-specific RAM aliases and mechanics are explained in source. Subsystems: JrNmiFrame, InitializeJrGame, AdvanceJrGameOver, AdvanceJrStageIntro, InitializeJrActors, InitializeJrStageMechanics, DrawJrStageTemplateGroup, InitializeJrSpringboards, InitializeJrElectricalPlatforms, InitializeJrKeys, DrawJrStageActor, LoadJrPrimaryDifficultyParameters, LoadJrCountedDifficultyRow, UpdateJrPlay, HandleJrPause, ReadJrMovementInput, UpdateJrStageMechanics, AdvanceJrDeath, CheckJrStageCompletion, AdvanceJrCompletion, AdvanceJrCageRescue, AdvanceJrDestroyedActor, EnterJrPlayerState, PrepareJrPlayerBounds, CheckJrPlayerHazards, UpdateJrPlayerMotion, TestJrActiveWeapon, ScanJrSmallActorBounds, MoveJrGrounded, MoveJrClimbing, MoveJrJumping, MoveJrFalling, MoveJrWalking, DispatchJrSingleGripMovement, DispatchJrDoubleGripMovement, IntegrateJrJump, CheckJrCollectibleRecords, ApplyJrMovementRestriction, AlignJrSingleGrip, LandJrPlayer, ContinueJrDeathFall, AnimateJrBackgroundCue, AdvanceJrWeaponFall, UpdateJrSmallActors, SpawnJrSmallActor, MoveJrSmallActorHorizontally, ChooseJrSmallActorTurn, UpdateJrVineSecondaryActors, SpawnJrVineSecondaryActor, FallJrSecondaryActor, AdvanceJrAuxiliaryDrop, AdvanceJrSpringboard, MoveJrSpringboardPlatforms, CacheJrLinkedPlatformBounds, UpdateJrKeys, UpdateJrElectricalActors, UpdateJrLargeActors, SpawnJrLargeActor, AdvanceJrLargeActorEntry, ChooseJrElectricalTurn, ClassifyJrPathDirection, TestJrClimbableGeometry, TestJrCommandCadence, IntegrateJrVerticalMotion, DrawJrPlayerPose, WriteJrCompositeSprite, SetJrReferenceBounds, TestJrBoundsOverlap, RetireJrPointSprites, CheckJrJumpOverScore, ScoreJrDestroyedActor, ReadJrDemoScript, UpdateJrBonusTimer, DrainJrCommandQueue, EnqueueJrCommand, FlushPpuQueue, UploadOamBuffer, ClearNametable, WritePpuStreamRecord, InterpretPpuStream, QueueJrNumericFields, QueuePpuTileRectangle, CheckPpuQueueCapacity, SubtractJrDecimalAmount, AddJrPackedDecimalByte.",
+      "source": [
+        "game.asm:7523",
+        "game.asm:7614",
+        "game.asm:7695",
+        "game.asm:7800",
+        "game.asm:8017",
+        "game.asm:8102",
+        "game.asm:8152",
+        "game.asm:8184",
+        "game.asm:8232",
+        "game.asm:8252",
+        "game.asm:8280",
+        "game.asm:8349",
+        "game.asm:8429",
+        "game.asm:8480",
+        "game.asm:8562",
+        "game.asm:8628",
+        "game.asm:8725",
+        "game.asm:8758",
+        "game.asm:8819",
+        "game.asm:8844",
+        "game.asm:8936",
+        "game.asm:9129",
+        "game.asm:9220",
+        "game.asm:9281",
+        "game.asm:9321",
+        "game.asm:9504",
+        "game.asm:9527",
+        "game.asm:9630",
+        "game.asm:9732",
+        "game.asm:9750",
+        "game.asm:9792",
+        "game.asm:9849",
+        "game.asm:9894",
+        "game.asm:9994",
+        "game.asm:10231",
+        "game.asm:10328",
+        "game.asm:10368",
+        "game.asm:10483",
+        "game.asm:10526",
+        "game.asm:10589",
+        "game.asm:10636",
+        "game.asm:10694",
+        "game.asm:10748",
+        "game.asm:10783",
+        "game.asm:10886",
+        "game.asm:10988",
+        "game.asm:11124",
+        "game.asm:11242",
+        "game.asm:11325",
+        "game.asm:11458",
+        "game.asm:11550",
+        "game.asm:11605",
+        "game.asm:11765",
+        "game.asm:11898",
+        "game.asm:12015",
+        "game.asm:12177",
+        "game.asm:12334",
+        "game.asm:12515",
+        "game.asm:12560",
+        "game.asm:12627",
+        "game.asm:12692",
+        "game.asm:12750",
+        "game.asm:12918",
+        "game.asm:12940",
+        "game.asm:12980",
+        "game.asm:13006",
+        "game.asm:13262",
+        "game.asm:13361",
+        "game.asm:13398",
+        "game.asm:13499",
+        "game.asm:13581",
+        "game.asm:13643",
+        "game.asm:13708",
+        "game.asm:13735",
+        "game.asm:13776",
+        "game.asm:13795",
+        "game.asm:13807",
+        "game.asm:13816",
+        "game.asm:13857",
+        "game.asm:13901",
+        "game.asm:13914",
+        "game.asm:13991",
+        "game.asm:14052",
+        "game.asm:14065",
+        "game.asm:14166"
+      ],
+      "units": [
+        {
+          "name": "JrNmiFrame",
+          "offset": 15741,
+          "length": 141,
+          "status": "reviewed",
+          "summary": "Preserve A/X/Y and scratch $00..$07, service shared PPU/input/sound work and dispatch Jr title, initialization, play or rescue. Restore NMI enable and all saved registers before RTI.",
+          "source": [
+            "game.asm:7523"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 48493
+        },
+        {
+          "name": "InitializeJrGame",
+          "offset": 15882,
+          "length": 156,
+          "status": "reviewed",
+          "summary": "Initialize the selected mode, player records, stage, loop/difficulty and lives. Demo mode uses one life and a separate countdown; ordinary play enables the APU.",
+          "source": [
+            "game.asm:7614"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 48634
+        },
+        {
+          "name": "AdvanceJrGameOver",
+          "offset": 16038,
+          "length": 174,
+          "status": "reviewed",
+          "summary": "Dispatch countdown values to clear/redraw screens and handle the other player's saved stage. Demo completion returns to title.",
+          "source": [
+            "game.asm:7695"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 48790
+        },
+        {
+          "name": "AdvanceJrStageIntro",
+          "offset": 16212,
+          "length": 353,
+          "status": "reviewed",
+          "summary": "Drive countdown-based screen and object setup. At the final threshold initialize gameplay and clear the scene timer.",
+          "source": [
+            "game.asm:7800"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 48964
+        },
+        {
+          "name": "InitializeJrActors",
+          "offset": 16565,
+          "length": 156,
+          "status": "reviewed",
+          "summary": "Clear transient zero-page actor state, load stage geometry and object templates, consume the pending life decrement and initialize stage-specific actors at clamped difficulty.",
+          "source": [
+            "game.asm:8017"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 49317
+        },
+        {
+          "name": "InitializeJrStageMechanics",
+          "offset": 16721,
+          "length": 102,
+          "status": "reviewed",
+          "summary": "Dispatch vines, springboards, electrical platforms or chains/keys setup and choose the stage music request.",
+          "source": [
+            "game.asm:8102"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 49473
+        },
+        {
+          "name": "DrawJrStageTemplateGroup",
+          "offset": 16823,
+          "length": 44,
+          "status": "reviewed",
+          "summary": "Scan triples of tile/dimensions/OAM-offset, separated by $FF. Y chooses which template group to draw.",
+          "source": [
+            "game.asm:8152"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 49575
+        },
+        {
+          "name": "InitializeJrSpringboards",
+          "offset": 16867,
+          "length": 92,
+          "status": "reviewed",
+          "summary": "Set vine/spring coordinates, copy three 64-byte motion record blocks, add terminators and choose the difficulty-dependent timer.",
+          "source": [
+            "game.asm:8184"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 49619
+        },
+        {
+          "name": "InitializeJrElectricalPlatforms",
+          "offset": 16959,
+          "length": 29,
+          "status": "reviewed",
+          "summary": "Initialize the platform state sentinel, timing fields and six enabled flags, then select the stage parameter pointer.",
+          "source": [
+            "game.asm:8232"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 49711
+        },
+        {
+          "name": "InitializeJrKeys",
+          "offset": 16988,
+          "length": 46,
+          "status": "reviewed",
+          "summary": "Initialize chain/keys actors, copying six position pairs to RAM and staging geometry for the key display.",
+          "source": [
+            "game.asm:8252"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 49740
+        },
+        {
+          "name": "DrawJrStageActor",
+          "offset": 17034,
+          "length": 97,
+          "status": "reviewed",
+          "summary": "Resolve the stage-dependent origin, choose the fixed template at OAM offset $50 and draw without flip.",
+          "source": [
+            "game.asm:8280"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 49786
+        },
+        {
+          "name": "LoadJrPrimaryDifficultyParameters",
+          "offset": 17131,
+          "length": 102,
+          "status": "reviewed",
+          "summary": "Select an eight-byte block using difficulty and stage, store actor count and copy seven parameters into RAM.",
+          "source": [
+            "game.asm:8349"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 49883
+        },
+        {
+          "name": "LoadJrCountedDifficultyRow",
+          "offset": 17233,
+          "length": 73,
+          "status": "reviewed",
+          "summary": "Read a four-byte descriptor containing row stride, payload length and source pointer. Select the difficulty row, store its count and copy the bounded payload.",
+          "source": [
+            "game.asm:8429"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 49985
+        },
+        {
+          "name": "UpdateJrPlay",
+          "offset": 17306,
+          "length": 151,
+          "status": "reviewed",
+          "summary": "Handle demo exit, pause/debounce and active actor dispatch. Run player motion, hazards, scoring and completion checks; destruction/death take separate update paths.",
+          "source": [
+            "game.asm:8480"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 50058
+        },
+        {
+          "name": "HandleJrPause",
+          "offset": 17457,
+          "length": 104,
+          "status": "reviewed",
+          "summary": "Use Start edge state and debounce timer to toggle pause, preserve music and blink the sprite-mask bit. Springboard motion has extra pause/resume setup.",
+          "source": [
+            "game.asm:8562"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 50209
+        },
+        {
+          "name": "ReadJrMovementInput",
+          "offset": 17561,
+          "length": 136,
+          "status": "reviewed",
+          "summary": "Map the selected controller's direction nibble to movement commands one through four; A starts a jump when the player is not in the restricted state.",
+          "source": [
+            "game.asm:8628"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 50313
+        },
+        {
+          "name": "UpdateJrStageMechanics",
+          "offset": 17697,
+          "length": 63,
+          "status": "reviewed",
+          "summary": "Update common motion/collision services and dispatch the distinct stage systems. Death state prevents the remaining stage updates.",
+          "source": [
+            "game.asm:8725"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 50449
+        },
+        {
+          "name": "AdvanceJrDeath",
+          "offset": 17760,
+          "length": 100,
+          "status": "reviewed",
+          "summary": "Run timed death motion and the terminal sound/sprite test. Save player progress, then select game over, another life or the other player.",
+          "source": [
+            "game.asm:8758"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 50512
+        },
+        {
+          "name": "CheckJrStageCompletion",
+          "offset": 17860,
+          "length": 36,
+          "status": "reviewed",
+          "summary": "Stages one through three test the exit geometry. The fourth stage requires six completed keys and uses completion state six for the cage rescue.",
+          "source": [
+            "game.asm:8819"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 50612
+        },
+        {
+          "name": "AdvanceJrCompletion",
+          "offset": 17896,
+          "length": 155,
+          "status": "reviewed",
+          "summary": "Guide the player toward the stage exit while continuing mechanics. Ordinary stages select completion sound and advance; the final rescue wraps to stage one and increments difficulty.",
+          "source": [
+            "game.asm:8844"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 50648
+        },
+        {
+          "name": "AdvanceJrCageRescue",
+          "offset": 18051,
+          "length": 325,
+          "status": "reviewed",
+          "summary": "Initialize the rescue, award bonus, then dispatch countdown bands to palette/template setup, cage/Kong display and falling actors. Countdown exhaustion allows the next loop.",
+          "source": [
+            "game.asm:8936"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 50803
+        },
+        {
+          "name": "AdvanceJrDestroyedActor",
+          "offset": 18376,
+          "length": 163,
+          "status": "reviewed",
+          "summary": "Dispatch the actor destruction sequence between initialization and animated phases using its transient flag.",
+          "source": [
+            "game.asm:9129"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 51128
+        },
+        {
+          "name": "EnterJrPlayerState",
+          "offset": 18539,
+          "length": 108,
+          "status": "reviewed",
+          "summary": "When state changes, clear movement residue and initialize standing, climbing, jumping, falling or death fields. Jump/fall transitions save starting Y for landing safety.",
+          "source": [
+            "game.asm:9220"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 51291
+        },
+        {
+          "name": "PrepareJrPlayerBounds",
+          "offset": 18647,
+          "length": 63,
+          "status": "reviewed",
+          "summary": "Select collision dimensions from player state, facing and single/double-grip mode. Save the resulting reference bounds in $05FC..$05FF for other mechanics.",
+          "source": [
+            "game.asm:9281"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 51399
+        },
+        {
+          "name": "CheckJrPlayerHazards",
+          "offset": 18710,
+          "length": 274,
+          "status": "reviewed",
+          "summary": "First allow an active weapon to destroy hazards. Otherwise refresh player bounds and run the stage-specific enemy, platform and springboard contact tests.",
+          "source": [
+            "game.asm:9321"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 51462
+        },
+        {
+          "name": "UpdateJrPlayerMotion",
+          "offset": 18984,
+          "length": 38,
+          "status": "reviewed",
+          "summary": "Refresh player bounds, dispatch grounded, climbing, jumping or falling mechanics, then test collectable weapon/fruit records.",
+          "source": [
+            "game.asm:9504"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 51736
+        },
+        {
+          "name": "TestJrActiveWeapon",
+          "offset": 19022,
+          "length": 155,
+          "status": "reviewed",
+          "summary": "When the falling/active weapon slot exists, build its reference bounds and check stage-specific small/large hazards. Save the struck actor index and destruction class.",
+          "source": [
+            "game.asm:9527"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 51774
+        },
+        {
+          "name": "ScanJrSmallActorBounds",
+          "offset": 19177,
+          "length": 150,
+          "status": "reviewed",
+          "summary": "For X actors at eight-byte OAM strides, choose dimensions from actor state and test visible sprites. Return overlap and preserve the matching OAM offset in Y.",
+          "source": [
+            "game.asm:9630"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 51929
+        },
+        {
+          "name": "MoveJrGrounded",
+          "offset": 19327,
+          "length": 28,
+          "status": "reviewed",
+          "summary": "Check vine/ladder geometry first, then supporting platforms. No support enters falling; a geometry hit enters climbing; supported horizontal motion uses the common walking path.",
+          "source": [
+            "game.asm:9732"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 52079
+        },
+        {
+          "name": "MoveJrClimbing",
+          "offset": 19355,
+          "length": 72,
+          "status": "reviewed",
+          "summary": "Align the player on initial entry, test direction restrictions and select single- or double-grip climbing. Losing climbable geometry enters falling.",
+          "source": [
+            "game.asm:9750"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 52107
+        },
+        {
+          "name": "MoveJrJumping",
+          "offset": 19427,
+          "length": 87,
+          "status": "reviewed",
+          "summary": "Test climbable geometry, perform jump-over scoring and check landing after the early jump phase. Ceiling contact or bottom-of-screen ends the jump; otherwise integrate free flight.",
+          "source": [
+            "game.asm:9792"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 52179
+        },
+        {
+          "name": "MoveJrFalling",
+          "offset": 19514,
+          "length": 79,
+          "status": "reviewed",
+          "summary": "Check landing and fatal bottom boundary, then advance downward by the current fall speed. A drop threshold triggers the pending sound and determines safe versus fatal landing.",
+          "source": [
+            "game.asm:9849"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 52266
+        },
+        {
+          "name": "MoveJrWalking",
+          "offset": 19593,
+          "length": 154,
+          "status": "reviewed",
+          "summary": "Apply left/right fixed-point displacement, update walking animation only when its X phase changes, and draw using the remembered facing.",
+          "source": [
+            "game.asm:9894"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 52345
+        },
+        {
+          "name": "DispatchJrSingleGripMovement",
+          "offset": 19747,
+          "length": 350,
+          "status": "reviewed",
+          "summary": "Vertical input climbs; horizontal input tests clearance before turning or changing grip.",
+          "source": [
+            "game.asm:9994"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 52499
+        },
+        {
+          "name": "DispatchJrDoubleGripMovement",
+          "offset": 20097,
+          "length": 148,
+          "status": "reviewed",
+          "summary": "Horizontal commands choose facing and return to single grip; vertical commands move the double-grip pose.",
+          "source": [
+            "game.asm:10231"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 52849
+        },
+        {
+          "name": "IntegrateJrJump",
+          "offset": 20245,
+          "length": 66,
+          "status": "reviewed",
+          "summary": "Integrate vertical motion through the fixed-point helper and add optional horizontal drift from the command and fractional accumulator, then draw the airborne pose.",
+          "source": [
+            "game.asm:10328"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 52997
+        },
+        {
+          "name": "CheckJrCollectibleRecords",
+          "offset": 20311,
+          "length": 190,
+          "status": "reviewed",
+          "summary": "Scan enabled seven-byte collectible records through a stage pointer. On overlap hide its background/object, copy bounds/animation fields and activate the weapon/fruit sprite with score setup.",
+          "source": [
+            "game.asm:10368"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 53063
+        },
+        {
+          "name": "ApplyJrMovementRestriction",
+          "offset": 20501,
+          "length": 52,
+          "status": "reviewed",
+          "summary": "Test restricting geometry; on overlap restore the previous movement command and save its restriction result.",
+          "source": [
+            "game.asm:10483"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 53253
+        },
+        {
+          "name": "AlignJrSingleGrip",
+          "offset": 20553,
+          "length": 93,
+          "status": "reviewed",
+          "summary": "Select the relevant climbable X coordinate when leaving double grip, draw the single-grip pose and retain grip mode one.",
+          "source": [
+            "game.asm:10526"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 53305
+        },
+        {
+          "name": "LandJrPlayer",
+          "offset": 20646,
+          "length": 82,
+          "status": "reviewed",
+          "summary": "Align Y above the support edge, redraw standing pose, reset vertical motion parameters and request landing sound.",
+          "source": [
+            "game.asm:10589"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 53398
+        },
+        {
+          "name": "ContinueJrDeathFall",
+          "offset": 20728,
+          "length": 97,
+          "status": "reviewed",
+          "summary": "Move death pose down two pixels until the bottom threshold, then commit the player/life transition.",
+          "source": [
+            "game.asm:10636"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 53480
+        },
+        {
+          "name": "AnimateJrBackgroundCue",
+          "offset": 20825,
+          "length": 89,
+          "status": "reviewed",
+          "summary": "Use a divided timer to queue one of two short stage background records. The resulting flag suppresses collectible/hazard interactions during the write phase.",
+          "source": [
+            "game.asm:10694"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 53577
+        },
+        {
+          "name": "AdvanceJrWeaponFall",
+          "offset": 20914,
+          "length": 54,
+          "status": "reviewed",
+          "summary": "Move the active weapon/fruit sprite down two pixels until the lower boundary, then hide it and clear its active selector.",
+          "source": [
+            "game.asm:10748"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 53666
+        },
+        {
+          "name": "UpdateJrSmallActors",
+          "offset": 20968,
+          "length": 180,
+          "status": "reviewed",
+          "summary": "Scan the configured small actors, create hidden entries and test geometry to choose vertical/horizontal motion or reversal. A shared launch index identifies the newly entering actor.",
+          "source": [
+            "game.asm:10783"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 53720
+        },
+        {
+          "name": "SpawnJrSmallActor",
+          "offset": 21148,
+          "length": 164,
+          "status": "reviewed",
+          "summary": "When its prerequisites and shared launch slot permit, create the small actor at its fixed entry position and clear movement residue.",
+          "source": [
+            "game.asm:10886"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 53900
+        },
+        {
+          "name": "MoveJrSmallActorHorizontally",
+          "offset": 21312,
+          "length": 222,
+          "status": "reviewed",
+          "summary": "Gate movement using player-relative height and random bytes, apply directional fractional X motion and alternate the walking tiles.",
+          "source": [
+            "game.asm:10988"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 54064
+        },
+        {
+          "name": "ChooseJrSmallActorTurn",
+          "offset": 21534,
+          "length": 187,
+          "status": "reviewed",
+          "summary": "Once per contact, choose a new direction using three random comparisons, geometry and player position. Compensate X when switching sprite orientation classes.",
+          "source": [
+            "game.asm:11124"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 54286
+        },
+        {
+          "name": "UpdateJrVineSecondaryActors",
+          "offset": 21721,
+          "length": 133,
+          "status": "reviewed",
+          "summary": "Scan secondary actors, decrement spawn delays or dispatch left/right/falling motion. Choose tile and dimensions from orientation before writing sprites.",
+          "source": [
+            "game.asm:11242"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 54473
+        },
+        {
+          "name": "SpawnJrVineSecondaryActor",
+          "offset": 21854,
+          "length": 232,
+          "status": "reviewed",
+          "summary": "Respect release delay, active count and a single spawn gate. Initialize coordinates and select direction using the player's X and a random threshold.",
+          "source": [
+            "game.asm:11325"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 54606
+        },
+        {
+          "name": "FallJrSecondaryActor",
+          "offset": 22086,
+          "length": 142,
+          "status": "reviewed",
+          "summary": "Move down using fractional speed; beyond the terminal height hide the actor, decrement active count and clear state.",
+          "source": [
+            "game.asm:11458"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 54838
+        },
+        {
+          "name": "AdvanceJrAuxiliaryDrop",
+          "offset": 22228,
+          "length": 89,
+          "status": "reviewed",
+          "summary": "Move the stage's auxiliary sprite down one pixel to its endpoint, then hide it and clear the active flag.",
+          "source": [
+            "game.asm:11550"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 54980
+        },
+        {
+          "name": "AdvanceJrSpringboard",
+          "offset": 22317,
+          "length": 280,
+          "status": "reviewed",
+          "summary": "Detect entry/exit from the springboard contact region, set bounce physics and animate compression/rebound tiles. Button/random checks can select a stronger launch.",
+          "source": [
+            "game.asm:11605"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 55069
+        },
+        {
+          "name": "MoveJrSpringboardPlatforms",
+          "offset": 22597,
+          "length": 226,
+          "status": "reviewed",
+          "summary": "Scan three moving platform assemblies, reverse direction at their endpoints, update sprite positions and refresh the geometry caches used by actor movement/collision.",
+          "source": [
+            "game.asm:11765"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 55349
+        },
+        {
+          "name": "CacheJrLinkedPlatformBounds",
+          "offset": 22823,
+          "length": 198,
+          "status": "reviewed",
+          "summary": "Build and retain the linked-platform collision rectangles; when disabled, zero their cached geometry. Preserve the platform index.",
+          "source": [
+            "game.asm:11898"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 55575
+        },
+        {
+          "name": "UpdateJrKeys",
+          "offset": 23021,
+          "length": 243,
+          "status": "reviewed",
+          "summary": "Skip during the background-write phase; scan six key coordinate pairs, test their contact and advance lifted keys toward the upper endpoint.",
+          "source": [
+            "game.asm:12015"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 55773
+        },
+        {
+          "name": "UpdateJrElectricalActors",
+          "offset": 23264,
+          "length": 260,
+          "status": "reviewed",
+          "summary": "For each actor, resolve its path descriptor and clamp Y into the current path band. Classify its path direction, choose difficulty speed and update/draw its position and pose.",
+          "source": [
+            "game.asm:12177"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 56016
+        },
+        {
+          "name": "UpdateJrLargeActors",
+          "offset": 23524,
+          "length": 292,
+          "status": "reviewed",
+          "summary": "Scan the configured OAM group, classify each actor's current path segment and dispatch horizontal, downward or entry movement. Hidden slots can spawn new actors subject to shared timing gates.",
+          "source": [
+            "game.asm:12334"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 56276
+        },
+        {
+          "name": "SpawnJrLargeActor",
+          "offset": 23816,
+          "length": 69,
+          "status": "reviewed",
+          "summary": "When shared timers permit, reload the spawn delay and initialize origin/tile from the stage parameters.",
+          "source": [
+            "game.asm:12515"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 56568
+        },
+        {
+          "name": "AdvanceJrLargeActorEntry",
+          "offset": 23885,
+          "length": 119,
+          "status": "reviewed",
+          "summary": "Outside electrical mode, follow the entry's tile-dependent Y path. Electrical mode uses a timed flashing pose before releasing the actor into its path and restarting the delay.",
+          "source": [
+            "game.asm:12560"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 56637
+        },
+        {
+          "name": "ChooseJrElectricalTurn",
+          "offset": 24004,
+          "length": 103,
+          "status": "reviewed",
+          "summary": "At selected path junctions and player height, use random thresholds to defer, turn or queue an additional actor. A tracked actor flashes for a bounded delay before release.",
+          "source": [
+            "game.asm:12627"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 56756
+        },
+        {
+          "name": "ClassifyJrPathDirection",
+          "offset": 24107,
+          "length": 83,
+          "status": "reviewed",
+          "summary": "A counted path record contains alternating X/Y endpoints. Find the matching Y segment and compare X with its endpoints; return the horizontal/vertical movement class, preserving caller registers.",
+          "source": [
+            "game.asm:12692"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 56859
+        },
+        {
+          "name": "TestJrClimbableGeometry",
+          "offset": 24190,
+          "length": 247,
+          "status": "reviewed",
+          "summary": "Select the climbable-geometry query while preserving caller scratch origin/pointer.",
+          "source": [
+            "game.asm:12750"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 56942
+        },
+        {
+          "name": "TestJrCommandCadence",
+          "offset": 24437,
+          "length": 35,
+          "status": "reviewed",
+          "summary": "Reload a selected countdown when the movement command changes or expires. Otherwise decrement it and return zero until the next permitted action.",
+          "source": [
+            "game.asm:12918"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 57189
+        },
+        {
+          "name": "IntegrateJrVerticalMotion",
+          "offset": 24472,
+          "length": 64,
+          "status": "reviewed",
+          "summary": "A chooses a two-byte motion slot; preserve X. Initialize fractional position/acceleration, then subtract launch velocity and add accumulated acceleration into scratch Y.",
+          "source": [
+            "game.asm:12940"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 57224
+        },
+        {
+          "name": "DrawJrPlayerPose",
+          "offset": 24536,
+          "length": 25,
+          "status": "reviewed",
+          "summary": "Use A as orientation, set four-row/two-column dimensions and player OAM offset $10, then draw the prepared tile/origin.",
+          "source": [
+            "game.asm:12980"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 57288
+        },
+        {
+          "name": "WriteJrCompositeSprite",
+          "offset": 24561,
+          "length": 353,
+          "status": "reviewed",
+          "summary": "Preserve A/X/Y, scratch origin and $05..$09. Work2 is tile, Work3 packs rows/columns and Work4 is the OAM offset. Selector chooses ordinary, horizontal flip, vertical flip, hidden grid or linear attributes.",
+          "source": [
+            "game.asm:13006"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 57313
+        },
+        {
+          "name": "SetJrReferenceBounds",
+          "offset": 24914,
+          "length": 121,
+          "status": "reviewed",
+          "summary": "Calculate the reference rectangle from scratch origin and a four-byte offset record.",
+          "source": [
+            "game.asm:13262"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 57666
+        },
+        {
+          "name": "TestJrBoundsOverlap",
+          "offset": 25035,
+          "length": 52,
+          "status": "reviewed",
+          "summary": "Compare inclusive horizontal and vertical rectangle extents; return one for overlap and zero for separation.",
+          "source": [
+            "game.asm:13361"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 57787
+        },
+        {
+          "name": "RetireJrPointSprites",
+          "offset": 25087,
+          "length": 159,
+          "status": "reviewed",
+          "summary": "Hide expired point-popup pairs at two OAM subranges; one active weapon tile class restricts the available pair count.",
+          "source": [
+            "game.asm:13398"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 57839
+        },
+        {
+          "name": "CheckJrJumpOverScore",
+          "offset": 25246,
+          "length": 140,
+          "status": "reviewed",
+          "summary": "In middle stages, test a facing-selected jump-over rectangle against large hazards once per jump. Save the popup origin on a first hit and restore player bounds afterward.",
+          "source": [
+            "game.asm:13499"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 57998
+        },
+        {
+          "name": "ScoreJrDestroyedActor",
+          "offset": 25386,
+          "length": 101,
+          "status": "reviewed",
+          "summary": "Choose increasing score classes for consecutive destroyed actors associated with the same collectible; position the popup above the temporary effect.",
+          "source": [
+            "game.asm:13581"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 58138
+        },
+        {
+          "name": "ReadJrDemoScript",
+          "offset": 25487,
+          "length": 101,
+          "status": "reviewed",
+          "summary": "Initialize scripted input, then hold each command for its encoded duration. Command five enters jump; zero duration loads the next command pair.",
+          "source": [
+            "game.asm:13643"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 58239
+        },
+        {
+          "name": "UpdateJrBonusTimer",
+          "offset": 25588,
+          "length": 41,
+          "status": "reviewed",
+          "summary": "On expiry, subtract one packed-decimal bonus unit and queue its display. Zero bonus enters player death state.",
+          "source": [
+            "game.asm:13708"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 58340
+        },
+        {
+          "name": "DrainJrCommandQueue",
+          "offset": 25629,
+          "length": 69,
+          "status": "reviewed",
+          "summary": "When no PPU record is pending, consume two-byte ring commands. The high selector nibble chooses a handler pointer; synthesize a return to this dispatcher and jump indirectly so handlers can RTS to the next command.",
+          "source": [
+            "game.asm:13735"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 58381
+        },
+        {
+          "name": "EnqueueJrCommand",
+          "offset": 25698,
+          "length": 29,
+          "status": "reviewed",
+          "summary": "Append A and Work1 into the two-byte command ring if the slot is empty, then wrap its write cursor at $2E.",
+          "source": [
+            "game.asm:13776"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 58450
+        },
+        {
+          "name": "FlushPpuQueue",
+          "offset": 25727,
+          "length": 20,
+          "status": "reviewed",
+          "summary": "Interpret the PPU stream staged at $0331, then reset its cursor and first terminator byte.",
+          "source": [
+            "game.asm:13795"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 58479
+        },
+        {
+          "name": "UploadOamBuffer",
+          "offset": 25747,
+          "length": 11,
+          "status": "reviewed",
+          "summary": "Reset OAM address and DMA the complete sprite buffer from CPU page $02.",
+          "source": [
+            "game.asm:13807"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 58499
+        },
+        {
+          "name": "ClearNametable",
+          "offset": 25758,
+          "length": 69,
+          "status": "reviewed",
+          "summary": "Choose a nametable from Work1, fill its 1024 bytes with Work0 and zero its attribute area. Set the PPU increment mode to one; rendering must already be disabled.",
+          "source": [
+            "game.asm:13816"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 58510
+        },
+        {
+          "name": "WritePpuStreamRecord",
+          "offset": 25827,
+          "length": 60,
+          "status": "reviewed",
+          "summary": "Record header is PPU high/low address plus control/count byte: bit seven chooses increment 32, bit six chooses repeated versus literal payload, low six bits give count. Advance Work0/Work1 to the next record.",
+          "source": [
+            "game.asm:13857"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 58579
+        },
+        {
+          "name": "InterpretPpuStream",
+          "offset": 25887,
+          "length": 20,
+          "status": "reviewed",
+          "summary": "Reset PPU address latch, then write records through Work0/Work1 until the zero high-address terminator. Restore scroll X/Y afterward; the stream updates the PPU control shadow's increment bit.",
+          "source": [
+            "game.asm:13901"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 58639
+        },
+        {
+          "name": "QueueJrNumericFields",
+          "offset": 25907,
+          "length": 126,
+          "status": "reviewed",
+          "summary": "Consume a bitmask of requested display fields and append each selected field's descriptor/digits to the PPU queue.",
+          "source": [
+            "game.asm:13914"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 58659
+        },
+        {
+          "name": "QueuePpuTileRectangle",
+          "offset": 26033,
+          "length": 96,
+          "status": "reviewed",
+          "summary": "Preserve X/Y. Work2/Work3 begins with packed row/column counts followed by column-major tiles; append one vertical-increment PPU record per column, advancing destination X each column.",
+          "source": [
+            "game.asm:13991"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 58785
+        },
+        {
+          "name": "CheckPpuQueueCapacity",
+          "offset": 26129,
+          "length": 18,
+          "status": "reviewed",
+          "summary": "If full, terminate at the last committed cursor, remove the nested helper return address and restore caller registers through the rectangle writer's exit.",
+          "source": [
+            "game.asm:14052"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 58881
+        },
+        {
+          "name": "SubtractJrDecimalAmount",
+          "offset": 26147,
+          "length": 165,
+          "status": "reviewed",
+          "summary": "Select subtraction for the shared signed packed-decimal accumulator.",
+          "source": [
+            "game.asm:14065"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 58899
+        },
+        {
+          "name": "AddJrPackedDecimalByte",
+          "offset": 26312,
+          "length": 82,
+          "status": "reviewed",
+          "summary": "Add two decimal nibbles with explicit decimal correction and return carry to the next packed byte.",
+          "source": [
+            "game.asm:14166"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 59064
+        }
+      ]
+    },
+    {
+      "id": "region-23",
+      "offset": 26394,
+      "length": 119,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 59146,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                2,
+                3
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "Static four-field packed-score comparison/copy routine. Input selector $00 splits source and destination indices into four-byte arrays at $20/$24, compares three trailing fields through established $E6D9, conditionally copies, and loops by -4 under selector bit3; all branches form aligned closed graph with RTS. $04 records result. Natural caller unresolved.",
+        "label": "CompareCopyPackedRecords"
+      },
+      "status": "reviewed",
+      "summary": "Reviewed all classified instructions and meaningful entry/control-flow blocks in this interval; routine and branch symbols, shared/scope-specific RAM aliases and mechanics are explained in source. Subsystems: CompareJrDecimalRecords. Final redirect established the static QueueJrHudRefresh command $30/$F9 selection route; the frozen phase-1 caller reservation is historical, not a current lack-of-selector conclusion.",
+      "source": [
+        "game.asm:14232"
+      ],
+      "units": [
+        {
+          "name": "CompareJrDecimalRecords",
+          "offset": 26394,
+          "length": 119,
+          "status": "reviewed",
+          "summary": "Compare signed packed-decimal records and optionally update the high-score record, using selector bits for source/destination and record iteration. Statically selected by QueueJrHudRefresh command $30/$F9 through table word $B703; exact runtime dispatch not newly observed.",
+          "source": [
+            "game.asm:14232"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 59146
+        }
+      ]
+    },
+    {
+      "id": "region-9",
+      "offset": 26513,
+      "length": 182,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 59265,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                2,
+                3
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "Static control-flow closure from inspected reset/NMI/IRQ vectors in fixed CNROM PRG [0,1,2,3]; direct calls/branches and ordinary return continuations. Sound indexed-data barrier blocks infeasible constant-branch fallthrough. See analysis/static-vector-graph.json. Structural code; natural reachability unclaimed.",
+        "label": null
+      },
+      "status": "reviewed",
+      "summary": "Reviewed all classified instructions and meaningful entry/control-flow blocks in this interval; routine and branch symbols, shared/scope-specific RAM aliases and mechanics are explained in source. Subsystems: TickJrTimers, QueueJrSingleTile, AdvanceRandomState, ReadControllers.",
+      "source": [
+        "game.asm:14312",
+        "game.asm:14330",
+        "game.asm:14359",
+        "game.asm:14382"
+      ],
+      "units": [
+        {
+          "name": "TickJrTimers",
+          "offset": 26513,
+          "length": 22,
+          "status": "reviewed",
+          "summary": "Decrement four short timers every frame and five additional timers on a divided cadence; zero timers stay zero.",
+          "source": [
+            "game.asm:14312"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 59265
+        },
+        {
+          "name": "QueueJrSingleTile",
+          "offset": 26535,
+          "length": 51,
+          "status": "reviewed",
+          "summary": "Preserve X/Y while appending a one-tile PPU record and zero terminator; check capacity before committing each byte.",
+          "source": [
+            "game.asm:14330"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 59287
+        },
+        {
+          "name": "AdvanceRandomState",
+          "offset": 26586,
+          "length": 33,
+          "status": "reviewed",
+          "summary": "Shift the eight-byte pseudo-random state right, feeding back the XOR of bit one from its first two bytes. The caller must seed a nonzero state.",
+          "source": [
+            "game.asm:14359"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 59338
+        },
+        {
+          "name": "ReadControllers",
+          "offset": 26619,
+          "length": 76,
+          "status": "reviewed",
+          "summary": "Strobe both standard controllers and read their eight serial button bits into paired raw/filtered button bytes.",
+          "source": [
+            "game.asm:14382"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 59371
+        }
+      ]
+    },
+    {
+      "id": "region-27",
+      "offset": 26695,
+      "length": 1408,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "PPU update and layout streams with $3F00 palette prefix, repeated address/count/tile records and zero terminators. Inspected boundaries, byte patterns and available graph references/consumers (analysis/static-vector-graph.json; analysis/scratch/code.txt). Content comprises repeated structured parameters/display or audio values rather than instruction flow; no conflicting code graph or observed fetch. Whole interval classified as data only; individual schemas and complete semantic subobject extents unclaimed.",
+        "label": "SharedDisplayStreams"
+      },
+      "status": "reviewed",
+      "summary": "Shared PPU stream pool, physical [$6847,$6DC7), ending exactly at Reset. Palette records start with $3F00 and encoded count/control followed by tile bytes. Indirect constant pointers in the stage/title callers enter this pool through InterpretPpuStream. Mixtures of literal and repeated records explain its non-instruction content; not every original stream boundary or tile meaning is recovered.",
+      "source": [
+        "game.asm:14439"
+      ],
+      "units": [
+        {
+          "name": "SharedDisplayStreams",
+          "offset": 26695,
+          "length": 1408,
+          "status": "reviewed",
+          "summary": "Shared PPU stream pool, physical [$6847,$6DC7), ending exactly at Reset. Palette records start with $3F00 and encoded count/control followed by tile bytes. Indirect constant pointers in the stage/title callers enter this pool through InterpretPpuStream. Mixtures of literal and repeated records explain its non-instruction content; not every original stream boundary or tile meaning is recovered.",
+          "source": [
+            "game.asm:14439"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "region-10",
+      "offset": 28103,
+      "length": 575,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 60855,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                2,
+                3
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "Static control-flow closure from inspected reset/NMI/IRQ vectors in fixed CNROM PRG [0,1,2,3]; direct calls/branches and ordinary return continuations. Sound indexed-data barrier blocks infeasible constant-branch fallthrough. See analysis/static-vector-graph.json. Structural code; natural reachability unclaimed.",
+        "label": null
+      },
+      "status": "reviewed",
+      "summary": "Reviewed all classified instructions and meaningful entry/control-flow blocks in this interval; routine and branch symbols, shared/scope-specific RAM aliases and mechanics are explained in source. Subsystems: Reset, NmiDispatch, IrqReturn, UpdateTitleMenu, EnterDkFromMenu, HandleTitleButtons, QueueSelectedGameTitle.",
+      "source": [
+        "game.asm:14448",
+        "game.asm:14519",
+        "game.asm:14561",
+        "game.asm:14567",
+        "game.asm:14616",
+        "game.asm:14646",
+        "game.asm:14701"
+      ],
+      "units": [
+        {
+          "name": "Reset",
+          "offset": 28103,
+          "length": 136,
+          "status": "reviewed",
+          "summary": "Disable decimal mode/interrupts, wait for two vblanks and initialize stack/CHR bank. A three-byte RAM signature selects cold clearing versus the retained-state reset. Initialize PPU/sound/title state, then run the pseudo-random generator forever between NMIs.",
+          "source": [
+            "game.asm:14448"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 60855
+        },
+        {
+          "name": "NmiDispatch",
+          "offset": 28239,
+          "length": 77,
+          "status": "reviewed",
+          "summary": "Dispatch DK or Jr using the game/state byte's top bits. Title mode preserves A/X/Y, services OAM/PPU/input/sound and updates the menu before restoring NMI enable.",
+          "source": [
+            "game.asm:14519"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 60991
+        },
+        {
+          "name": "IrqReturn",
+          "offset": 28316,
+          "length": 1,
+          "status": "reviewed",
+          "summary": "The IRQ vector points to this bare RTI, also used as the end of the title-mode interrupt restore sequence.",
+          "source": [
+            "game.asm:14561"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 61068
+        },
+        {
+          "name": "UpdateTitleMenu",
+          "offset": 28317,
+          "length": 85,
+          "status": "reviewed",
+          "summary": "On first entry disable rendering, select title CHR bank, draw title and mode choices and initialize attract timing. Later frames process selection or enter the alternating game demo when idle timing expires.",
+          "source": [
+            "game.asm:14567"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 61069
+        },
+        {
+          "name": "EnterDkFromMenu",
+          "offset": 28402,
+          "length": 40,
+          "status": "reviewed",
+          "summary": "Y selects demo versus ordinary play. Initialize DK title/life/mode state and set the interrupt selector to DK.",
+          "source": [
+            "game.asm:14616"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 61154
+        },
+        {
+          "name": "HandleTitleButtons",
+          "offset": 28442,
+          "length": 100,
+          "status": "reviewed",
+          "summary": "On idle expiry enter the alternating attract demo. Otherwise Start/A/B accept the selected game, Select toggles game, left/right select game and up/down cycle four mode choices.",
+          "source": [
+            "game.asm:14646"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 61194
+        },
+        {
+          "name": "QueueSelectedGameTitle",
+          "offset": 28542,
+          "length": 136,
+          "status": "reviewed",
+          "summary": "Append the selected game's 17-byte title record and rebuild its selection sprites.",
+          "source": [
+            "game.asm:14701"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 61294
+        }
+      ]
+    },
+    {
+      "id": "region-28",
+      "offset": 28678,
+      "length": 8,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "Indexed menu positioning byte constants read by $EFCC/$EFD5/$EFE1. Inspected boundaries, byte patterns and available graph references/consumers (analysis/static-vector-graph.json; analysis/scratch/code.txt). Content comprises repeated structured parameters/display or audio values rather than instruction flow; no conflicting code graph or observed fetch. Whole interval classified as data only; individual schemas and complete semantic subobject extents unclaimed.",
+        "label": "MenuPositionConstants"
+      },
+      "status": "reviewed",
+      "summary": "Eight menu coordinates: two X pairs selected by game, then four cursor Y positions selected by mode. DrawTitleSelectionSprites bounds the consumers to two game and four mode entries.",
+      "source": [
+        "game.asm:14769"
+      ],
+      "units": [
+        {
+          "name": "MenuPositionConstants",
+          "offset": 28678,
+          "length": 8,
+          "status": "reviewed",
+          "summary": "Eight menu coordinates: two X pairs selected by game, then four cursor Y positions selected by mode. DrawTitleSelectionSprites bounds the consumers to two game and four mode entries.",
+          "source": [
+            "game.asm:14769"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "region-11",
+      "offset": 28686,
+      "length": 5,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 61438,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                2,
+                3
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "Static control-flow closure from inspected reset/NMI/IRQ vectors in fixed CNROM PRG [0,1,2,3]; direct calls/branches and ordinary return continuations. Sound indexed-data barrier blocks infeasible constant-branch fallthrough. See analysis/static-vector-graph.json. Structural code; natural reachability unclaimed.",
+        "label": null
+      },
+      "status": "reviewed",
+      "summary": "Reviewed all classified instructions and meaningful entry/control-flow blocks in this interval; routine and branch symbols, shared/scope-specific RAM aliases and mechanics are explained in source. Subsystems: SelectChrPatternBank.",
+      "source": [
+        "game.asm:14777"
+      ],
+      "units": [
+        {
+          "name": "SelectChrPatternBank",
+          "offset": 28686,
+          "length": 5,
+          "status": "reviewed",
+          "summary": "Use A as bank index and write to a ROM address whose stored byte equals that value, avoiding CNROM bus conflicts. Only the two selector entries are supported by this contract.",
+          "source": [
+            "game.asm:14777"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 61438
+        }
+      ]
+    },
+    {
+      "id": "region-29",
+      "offset": 28691,
+      "length": 2,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "Two CHR bank selector bytes read through indexed load at $EFFF. Inspected boundaries, byte patterns and available graph references/consumers (analysis/static-vector-graph.json; analysis/scratch/code.txt). Content comprises repeated structured parameters/display or audio values rather than instruction flow; no conflicting code graph or observed fetch. Whole interval classified as data only; individual schemas and complete semantic subobject extents unclaimed.",
+        "label": "ChrBankSelectors"
+      },
+      "status": "reviewed",
+      "summary": "CNROM bus-conflict-safe selector bytes zero/one. SelectChrPatternBank uses the bank value as both write data and offset into these equal-valued ROM bytes; these are data despite being mapper write destinations.",
+      "source": [
+        "game.asm:14788"
+      ],
+      "units": [
+        {
+          "name": "ChrBankSelectors",
+          "offset": 28691,
+          "length": 2,
+          "status": "reviewed",
+          "summary": "CNROM bus-conflict-safe selector bytes zero/one. SelectChrPatternBank uses the bank value as both write data and offset into these equal-valued ROM bytes; these are data despite being mapper write destinations.",
+          "source": [
+            "game.asm:14788"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "region-12",
+      "offset": 28693,
+      "length": 146,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 61445,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                2,
+                3
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "Static control-flow closure from inspected reset/NMI/IRQ vectors in fixed CNROM PRG [0,1,2,3]; direct calls/branches and ordinary return continuations. Sound indexed-data barrier blocks infeasible constant-branch fallthrough. See analysis/static-vector-graph.json. Structural code; natural reachability unclaimed.",
+        "label": null
+      },
+      "status": "reviewed",
+      "summary": "Reviewed all classified instructions and meaningful entry/control-flow blocks in this interval; routine and branch symbols, shared/scope-specific RAM aliases and mechanics are explained in source. Subsystems: ReadTitleController, ClearGameRamPreservePpu, ResetGameRamPreservePpu, ClearTransientGameRam.",
+      "source": [
+        "game.asm:14796",
+        "game.asm:14835",
+        "game.asm:14859",
+        "game.asm:14873"
+      ],
+      "units": [
+        {
+          "name": "ReadTitleController",
+          "offset": 28693,
+          "length": 62,
+          "status": "reviewed",
+          "summary": "Read controller one, derive newly pressed bits and maintain held-button repeat with an initial $30-frame delay followed by $10-frame repeats.",
+          "source": [
+            "game.asm:14796"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 61445
+        },
+        {
+          "name": "ClearGameRamPreservePpu",
+          "offset": 28755,
+          "length": 36,
+          "status": "reviewed",
+          "summary": "Preserve PPU control/mask shadows while clearing zero page and RAM pages $03..$07; page $01 retains reset signature/menu state and page $02 is handled by sprite clearing.",
+          "source": [
+            "game.asm:14835"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 61507
+        },
+        {
+          "name": "ResetGameRamPreservePpu",
+          "offset": 28791,
+          "length": 16,
+          "status": "reviewed",
+          "summary": "Preserve PPU shadows around the selective reset that retains sound state at $F0..$FF and upper RAM $0680..$06FF.",
+          "source": [
+            "game.asm:14859"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 61543
+        },
+        {
+          "name": "ClearTransientGameRam",
+          "offset": 28807,
+          "length": 32,
+          "status": "reviewed",
+          "summary": "Zero pages $03,$04,$05,$07, zero-page $00..$EF and RAM $0600..$067F, retaining the remaining ranges.",
+          "source": [
+            "game.asm:14873"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 61559
+        }
+      ]
+    },
+    {
+      "id": "region-30",
+      "offset": 28839,
+      "length": 894,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "Mixed palette/title PPU streams and sound parameter tables with indexed consumers in pulse/sound routines. Inspected boundaries, byte patterns and available graph references/consumers (analysis/static-vector-graph.json; analysis/scratch/code.txt). Content comprises repeated structured parameters/display or audio values rather than instruction flow; no conflicting code graph or observed fetch. Whole interval classified as data only; individual schemas and complete semantic subobject extents unclaimed.",
+        "label": "TitleAndSoundData"
+      },
+      "status": "reviewed",
+      "summary": "Mixed title display records and sound lookup data, physical [$70A7,$7425). Title menu copies seventeen-byte records from $F25D. Sound uses paired timer bytes at $F390/$F391 and duration values at $F3EA, $F409 and $F410. PPU address/count prefixes and indexed note/duration consumers support data throughout; the pool does not claim one uniform record format or recovered musical naming.",
+      "source": [
+        "game.asm:14901"
+      ],
+      "units": [
+        {
+          "name": "TitleAndSoundData",
+          "offset": 28839,
+          "length": 894,
+          "status": "reviewed",
+          "summary": "Mixed title display records and sound lookup data, physical [$70A7,$7425). Title menu copies seventeen-byte records from $F25D. Sound uses paired timer bytes at $F390/$F391 and duration values at $F3EA, $F409 and $F410. PPU address/count prefixes and indexed note/duration consumers support data throughout; the pool does not claim one uniform record format or recovered musical naming.",
+          "source": [
+            "game.asm:14901"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "region-13",
+      "offset": 29733,
+      "length": 92,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 62485,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                2,
+                3
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "Static control-flow closure from inspected reset/NMI/IRQ vectors in fixed CNROM PRG [0,1,2,3]; direct calls/branches and ordinary return continuations. Sound indexed-data barrier blocks infeasible constant-branch fallthrough. See analysis/static-vector-graph.json. Structural code; natural reachability unclaimed.",
+        "label": null
+      },
+      "status": "reviewed",
+      "summary": "Reviewed all classified instructions and meaningful entry/control-flow blocks in this interval; routine and branch symbols, shared/scope-specific RAM aliases and mechanics are explained in source. Subsystems: UpdateSound, HighestSoundRequestBit, StartDkPulseEffect.",
+      "source": [
+        "game.asm:14910",
+        "game.asm:14955",
+        "game.asm:14967"
+      ],
+      "units": [
+        {
+          "name": "UpdateSound",
+          "offset": 29733,
+          "length": 70,
+          "status": "reviewed",
+          "summary": "Choose DK or Jr sound driver from the game selector. DK configures the APU frame counter, dispatches requests, clears one-frame effect flags and advances a bounded pitch modulation value.",
+          "source": [
+            "game.asm:14910"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 62485
+        },
+        {
+          "name": "HighestSoundRequestBit",
+          "offset": 29803,
+          "length": 9,
+          "status": "reviewed",
+          "summary": "For a nonzero request byte A, shift left until its highest set bit is found and return its zero-based selector in Y. Bit zero also returns selector zero.",
+          "source": [
+            "game.asm:14955"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 62555
+        },
+        {
+          "name": "StartDkPulseEffect",
+          "offset": 29812,
+          "length": 13,
+          "status": "reviewed",
+          "summary": "Store duration A and sweep/pitch phase Y, set default sweep $7F and write pulse-one control from X.",
+          "source": [
+            "game.asm:14967"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 62564
+        }
+      ]
+    },
+    {
+      "id": "region-35",
+      "offset": 29825,
+      "length": 3,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 62577,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                2,
+                3
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "Static alternate helper entry $F471: JSR $F46A invokes the established STX $4000/STY $4001/RTS writer, preserving A. Its balanced call returns directly to established $F474, which selects pulse channel X=0, transfers preserved A to Y, reads the two-byte note-period table at $F390/$F391, writes $4002/$4003 and RTS to original caller. The supported entry contract is A=valid note-table byte index, X=pulse control, Y=sweep value, valid subroutine return stack. Matching register flow, independent established helper contracts, balanced stack and exact surrounding routine boundaries establish this three-byte code prologue; this is stronger than legal decoding alone. No actual caller or natural reachability claimed. See analysis/scratch/code.txt $7474..$7497 and static-vector-graph.json.",
+        "label": "ConfigurePulseAndPitch"
+      },
+      "status": "reviewed",
+      "summary": "Reviewed all classified instructions and meaningful entry/control-flow blocks in this interval; routine and branch symbols, shared/scope-specific RAM aliases and mechanics are explained in source. Subsystems: ConfigurePulseAndPitch.",
+      "source": [
+        "game.asm:14985"
+      ],
+      "units": [
+        {
+          "name": "ConfigurePulseAndPitch",
+          "offset": 29825,
+          "length": 3,
+          "status": "reviewed",
+          "summary": "Static alternative entry: call the control/sweep writer with X/Y, preserve note index A, then fall through into the independently targeted pulse-one period setter. Its natural caller remains unresolved; the composed stack/register contract supports the three-byte prologue.",
+          "source": [
+            "game.asm:14985"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 62577
+        }
+      ]
+    },
+    {
+      "id": "region-14",
+      "offset": 29828,
+      "length": 71,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 62580,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                2,
+                3
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "Static control-flow closure from inspected reset/NMI/IRQ vectors in fixed CNROM PRG [0,1,2,3]; direct calls/branches and ordinary return continuations. Sound indexed-data barrier blocks infeasible constant-branch fallthrough. See analysis/static-vector-graph.json. Structural code; natural reachability unclaimed.",
+        "label": null
+      },
+      "status": "reviewed",
+      "summary": "Reviewed all classified instructions and meaningful entry/control-flow blocks in this interval; routine and branch symbols, shared/scope-specific RAM aliases and mechanics are explained in source. Subsystems: SetPulseOnePitch, SetPulseTwoPitch, DecodeSoundDuration, ReduceSoundValue, SilencePulseOne.",
+      "source": [
+        "game.asm:14998",
+        "game.asm:15015",
+        "game.asm:15030",
+        "game.asm:15049",
+        "game.asm:15065"
+      ],
+      "units": [
+        {
+          "name": "SetPulseOnePitch",
+          "offset": 29828,
+          "length": 20,
+          "status": "reviewed",
+          "summary": "Select pulse-one timer registers and use A as an index into the paired period-byte table. A zero low byte leaves the timer unchanged and returns zero.",
+          "source": [
+            "game.asm:14998"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 62580
+        },
+        {
+          "name": "SetPulseTwoPitch",
+          "offset": 29848,
+          "length": 17,
+          "status": "reviewed",
+          "summary": "Write caller Y to pulse-two sweep, select its timer offset and enter the common period setter.",
+          "source": [
+            "game.asm:15015"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 62600
+        },
+        {
+          "name": "DecodeSoundDuration",
+          "offset": 29865,
+          "length": 17,
+          "status": "reviewed",
+          "summary": "Retain encoded note X and rotate its duration bits into a three-bit selector, then add the current duration-table base.",
+          "source": [
+            "game.asm:15030"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 62617
+        },
+        {
+          "name": "ReduceSoundValue",
+          "offset": 29882,
+          "length": 11,
+          "status": "reviewed",
+          "summary": "Return Y minus floor(Y/8); used by pitch-envelope decay.",
+          "source": [
+            "game.asm:15049"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 62634
+        },
+        {
+          "name": "SilencePulseOne",
+          "offset": 29893,
+          "length": 6,
+          "status": "reviewed",
+          "summary": "Write the silent pulse-one control value $90.",
+          "source": [
+            "game.asm:15065"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 62645
+        }
+      ]
+    },
+    {
+      "id": "region-36",
+      "offset": 29899,
+      "length": 14,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "14-byte sound parameter lookup with an initial special value followed by increasing entries indexed at $F4DF and $F4EE. Inspected boundaries, byte patterns and available graph references/consumers (analysis/static-vector-graph.json; analysis/scratch/code.txt). Content comprises repeated structured parameters/display or audio values rather than instruction flow; no conflicting code graph or observed fetch. Whole interval classified as data only; individual schemas and complete semantic subobject extents unclaimed.",
+        "label": "SoundPitchSteps"
+      },
+      "status": "reviewed",
+      "summary": "Fourteen pulse-envelope lookup values; first is a special start value and the following entries increase. AdvanceDkPulseRise uses a bounded evolving phase index. These are timer steps, not instruction bytes; the exact audible effect name is unresolved.",
+      "source": [
+        "game.asm:15076"
+      ],
+      "units": [
+        {
+          "name": "SoundPitchSteps",
+          "offset": 29899,
+          "length": 14,
+          "status": "reviewed",
+          "summary": "Fourteen pulse-envelope lookup values; first is a special start value and the following entries increase. AdvanceDkPulseRise uses a bounded evolving phase index. These are timer steps, not instruction bytes; the exact audible effect name is unresolved.",
+          "source": [
+            "game.asm:15076"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "region-15",
+      "offset": 29913,
+      "length": 254,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 62665,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                2,
+                3
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "Static control-flow closure from inspected reset/NMI/IRQ vectors in fixed CNROM PRG [0,1,2,3]; direct calls/branches and ordinary return continuations. Sound indexed-data barrier blocks infeasible constant-branch fallthrough. See analysis/static-vector-graph.json. Structural code; natural reachability unclaimed.",
+        "label": null
+      },
+      "status": "reviewed",
+      "summary": "Reviewed all classified instructions and meaningful entry/control-flow blocks in this interval; routine and branch symbols, shared/scope-specific RAM aliases and mechanics are explained in source. Subsystems: EndDkPulseEffect, StartDkPulseRise, StartDkPulseDecay, DispatchDkSoundRequests, StartDkPulseFlutter, StartDkRandomPulse.",
+      "source": [
+        "game.asm:15084",
+        "game.asm:15091",
+        "game.asm:15130",
+        "game.asm:15172",
+        "game.asm:15198",
+        "game.asm:15241"
+      ],
+      "units": [
+        {
+          "name": "EndDkPulseEffect",
+          "offset": 29913,
+          "length": 9,
+          "status": "reviewed",
+          "summary": "Clear pulse-effect state and sequence selector, then initialize the shared sequence descriptor at selector eight.",
+          "source": [
+            "game.asm:15084"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 62665
+        },
+        {
+          "name": "StartDkPulseRise",
+          "offset": 29922,
+          "length": 57,
+          "status": "reviewed",
+          "summary": "Store request class, initialize pulse duration/control and enter the rising-pitch envelope.",
+          "source": [
+            "game.asm:15091"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 62674
+        },
+        {
+          "name": "StartDkPulseDecay",
+          "offset": 29979,
+          "length": 59,
+          "status": "reviewed",
+          "summary": "Initialize the pulse request/duration/control and decay value before entering the envelope.",
+          "source": [
+            "game.asm:15130"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 62731
+        },
+        {
+          "name": "DispatchDkSoundRequests",
+          "offset": 30038,
+          "length": 39,
+          "status": "reviewed",
+          "summary": "Prioritize continuing/new pulse effects from the shifted request bits; sequence activity can suppress lower-priority pulse requests. Continue into triangle/music processing afterward.",
+          "source": [
+            "game.asm:15172"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 62790
+        },
+        {
+          "name": "StartDkPulseFlutter",
+          "offset": 30077,
+          "length": 56,
+          "status": "reviewed",
+          "summary": "Initialize duration and cycling sweep phase, set the starting pitch and enter the flutter update.",
+          "source": [
+            "game.asm:15198"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 62829
+        },
+        {
+          "name": "StartDkRandomPulse",
+          "offset": 30133,
+          "length": 34,
+          "status": "reviewed",
+          "summary": "Initialize a short pulse request using the modulation value as its initial timer.",
+          "source": [
+            "game.asm:15241"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 62885
+        }
+      ]
+    },
+    {
+      "id": "region-4",
+      "offset": 30167,
+      "length": 26,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "Sound parameter bytes indexed by LDY $F5C6,X and LDY $F5D6,X. Preceding LDX #$41; BNE $F595 is unconditional, so apparent fallthrough is infeasible. Independent real code begins file $75F1 via BNE $F5E1 from $F609. Exact enclosing non-code interval bounded by this branch and code entry.",
+        "label": "SoundEffectParameters"
+      },
+      "status": "reviewed",
+      "summary": "Twenty-six pulse-effect sweep/control bytes, physical [$75D7,$75F1). AdvanceDkRandomPulse indexes from $F5C6 and AdvanceDkPulseFlutter from $F5D6. The preceding LDX #$41 / BNE jumps to ApplyDkPulseFlutter, making the apparent linear fallthrough impossible. The following independently targeted accent routine starts at $F5E1. Different consumer bases share this pool; no single table length beyond this coarse data interval is asserted.",
+      "source": [
+        "game.asm:15275"
+      ],
+      "units": [
+        {
+          "name": "SoundEffectParameters",
+          "offset": 30167,
+          "length": 26,
+          "status": "reviewed",
+          "summary": "Twenty-six pulse-effect sweep/control bytes, physical [$75D7,$75F1). AdvanceDkRandomPulse indexes from $F5C6 and AdvanceDkPulseFlutter from $F5D6. The preceding LDX #$41 / BNE jumps to ApplyDkPulseFlutter, making the apparent linear fallthrough impossible. The following independently targeted accent routine starts at $F5E1. Different consumer bases share this pool; no single table length beyond this coarse data interval is asserted.",
+          "source": [
+            "game.asm:15275"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "region-16",
+      "offset": 30193,
+      "length": 486,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 62945,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                2,
+                3
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "Static control-flow closure from inspected reset/NMI/IRQ vectors in fixed CNROM PRG [0,1,2,3]; direct calls/branches and ordinary return continuations. Sound indexed-data barrier blocks infeasible constant-branch fallthrough. See analysis/static-vector-graph.json. Structural code; natural reachability unclaimed.",
+        "label": null
+      },
+      "status": "reviewed",
+      "summary": "Reviewed all classified instructions and meaningful entry/control-flow blocks in this interval; routine and branch symbols, shared/scope-specific RAM aliases and mechanics are explained in source. Subsystems: StartDkPulseTwoAccent, UpdateDkTriangleEffects, UpdateDkMusic, UpdateDkSequence, LoadDkSequenceDescriptor, AdvanceDkPulseOneSequence, AdvanceDkPulseTwoSequence, StopDkSequence, PlayDkPulseTwoNote, AdvanceDkTriangleSequence.",
+      "source": [
+        "game.asm:15282",
+        "game.asm:15302",
+        "game.asm:15387",
+        "game.asm:15431",
+        "game.asm:15445",
+        "game.asm:15470",
+        "game.asm:15504",
+        "game.asm:15516",
+        "game.asm:15538",
+        "game.asm:15562"
+      ],
+      "units": [
+        {
+          "name": "StartDkPulseTwoAccent",
+          "offset": 30193,
+          "length": 29,
+          "status": "reviewed",
+          "summary": "Initialize the pulse-two accent duration and pitch/sweep, then enter its volume decay.",
+          "source": [
+            "game.asm:15282"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 62945
+        },
+        {
+          "name": "UpdateDkTriangleEffects",
+          "offset": 30222,
+          "length": 123,
+          "status": "reviewed",
+          "summary": "Continue or select pulse-two/triangle effects according to channel occupancy and effect flags; music/sequences have priority over triangle-only effects.",
+          "source": [
+            "game.asm:15302"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 62974
+        },
+        {
+          "name": "UpdateDkMusic",
+          "offset": 30345,
+          "length": 77,
+          "status": "reviewed",
+          "summary": "When sequence channel ownership permits, initialize or advance the requested triangle music stream. Encoded durations come from a lookup; zero notes restart its request-selected stream.",
+          "source": [
+            "game.asm:15387"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 63097
+        },
+        {
+          "name": "UpdateDkSequence",
+          "offset": 30422,
+          "length": 15,
+          "status": "reviewed",
+          "summary": "Initialize new sequence requests or advance existing pulse/triangle channels. The sequence descriptor supplies duration base, stream pointer and per-channel cursors.",
+          "source": [
+            "game.asm:15431"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 63174
+        },
+        {
+          "name": "LoadDkSequenceDescriptor",
+          "offset": 30437,
+          "length": 52,
+          "status": "reviewed",
+          "summary": "Read the descriptor's duration base, stream pointer and channel cursors; initialize countdowns and sequence-active state.",
+          "source": [
+            "game.asm:15445"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 63189
+        },
+        {
+          "name": "AdvanceDkPulseOneSequence",
+          "offset": 30489,
+          "length": 61,
+          "status": "reviewed",
+          "summary": "When the pulse-one countdown expires, read an optional duration prefix and pitch, then select control/sweep from sequence ownership.",
+          "source": [
+            "game.asm:15470"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 63241
+        },
+        {
+          "name": "AdvanceDkPulseTwoSequence",
+          "offset": 30550,
+          "length": 17,
+          "status": "reviewed",
+          "summary": "For an active request, advance pulse-two encoded notes when its countdown expires.",
+          "source": [
+            "game.asm:15504"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 63302
+        },
+        {
+          "name": "StopDkSequence",
+          "offset": 30567,
+          "length": 32,
+          "status": "reviewed",
+          "summary": "Silence pulse one/two, clear sequence cursors and busy flag, and stop triangle unless a separate triangle effect still owns it.",
+          "source": [
+            "game.asm:15516"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 63319
+        },
+        {
+          "name": "PlayDkPulseTwoNote",
+          "offset": 30599,
+          "length": 40,
+          "status": "reviewed",
+          "summary": "Decode duration and pitch, apply default sweep and choose one of three volume bands from the duration.",
+          "source": [
+            "game.asm:15538"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 63351
+        },
+        {
+          "name": "AdvanceDkTriangleSequence",
+          "offset": 30639,
+          "length": 40,
+          "status": "reviewed",
+          "summary": "Read the next encoded triangle note when its countdown expires, derive/clamp the linear-counter value and write its pitch.",
+          "source": [
+            "game.asm:15562"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 63391
+        }
+      ]
+    },
+    {
+      "id": "region-32",
+      "offset": 30679,
+      "length": 416,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "Sound sequencer offset/record and note byte streams; 5-byte field consumers at $F6D5..$F6EE and later data indexing. Inspected boundaries, byte patterns and available graph references/consumers (analysis/static-vector-graph.json; analysis/scratch/code.txt). Content comprises repeated structured parameters/display or audio values rather than instruction flow; no conflicting code graph or observed fetch. Whole interval classified as data only; individual schemas and complete semantic subobject extents unclaimed.",
+        "label": "SoundSequenceDataOne"
+      },
+      "status": "reviewed",
+      "summary": "DK sound descriptor/index/note pool, physical [$77D7,$7977). A request selector indexes $F7C7, then five-byte descriptors supply duration base, stream pointer and channel cursors. Encoded notes combine pitch and duration bits; zero marks termination/restart according to the consumer. Triangle-music request indices are at $F93B. These consumers support structured sound data; original composition names and every substream boundary remain unresolved.",
+      "source": [
+        "game.asm:15595"
+      ],
+      "units": [
+        {
+          "name": "SoundSequenceDataOne",
+          "offset": 30679,
+          "length": 416,
+          "status": "reviewed",
+          "summary": "DK sound descriptor/index/note pool, physical [$77D7,$7977). A request selector indexes $F7C7, then five-byte descriptors supply duration base, stream pointer and channel cursors. Encoded notes combine pitch and duration bits; zero marks termination/restart according to the consumer. Triangle-music request indices are at $F93B. These consumers support structured sound data; original composition names and every substream boundary remain unresolved.",
+          "source": [
+            "game.asm:15595"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "region-17",
+      "offset": 31095,
+      "length": 57,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 63847,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                2,
+                3
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "Static control-flow closure from inspected reset/NMI/IRQ vectors in fixed CNROM PRG [0,1,2,3]; direct calls/branches and ordinary return continuations. Sound indexed-data barrier blocks infeasible constant-branch fallthrough. See analysis/static-vector-graph.json. Structural code; natural reachability unclaimed.",
+        "label": null
+      },
+      "status": "reviewed",
+      "summary": "Reviewed all classified instructions and meaningful entry/control-flow blocks in this interval; routine and branch symbols, shared/scope-specific RAM aliases and mechanics are explained in source. Subsystems: UpdateJrSound.",
+      "source": [
+        "game.asm:15603"
+      ],
+      "units": [
+        {
+          "name": "UpdateJrSound",
+          "offset": 31095,
+          "length": 57,
+          "status": "reviewed",
+          "summary": "Configure the APU frame counter, dispatch Jr sound requests and clear one-frame effect flags. Advance a bounded modulation byte used by randomized pulse/triangle effects.",
+          "source": [
+            "game.asm:15603"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 63847
+        }
+      ]
+    },
+    {
+      "id": "region-24",
+      "offset": 31152,
+      "length": 2,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 63904,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                2,
+                3
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "LDY #$7F prologue of adjacent pulse-register writer STX $4000/STY $4001/RTS. Same explicit pulse-sweep default and writer contract as known $F468 helper. No natural caller claim.",
+        "label": "SetPulseSweepDefault"
+      },
+      "status": "reviewed",
+      "summary": "Reviewed all classified instructions and meaningful entry/control-flow blocks in this interval; routine and branch symbols, shared/scope-specific RAM aliases and mechanics are explained in source. Subsystems: SetPulseSweepDefault.",
+      "source": [
+        "game.asm:15643"
+      ],
+      "units": [
+        {
+          "name": "SetPulseSweepDefault",
+          "offset": 31152,
+          "length": 2,
+          "status": "reviewed",
+          "summary": "Static two-byte default-sweep prologue for the adjacent register writer. Y becomes $7F; X supplies pulse control and A is preserved. Natural entry selection remains unresolved.",
+          "source": [
+            "game.asm:15643"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 63904
+        }
+      ]
+    },
+    {
+      "id": "region-18",
+      "offset": 31154,
+      "length": 158,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 63906,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                2,
+                3
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "Static control-flow closure from inspected reset/NMI/IRQ vectors in fixed CNROM PRG [0,1,2,3]; direct calls/branches and ordinary return continuations. Sound indexed-data barrier blocks infeasible constant-branch fallthrough. See analysis/static-vector-graph.json. Structural code; natural reachability unclaimed.",
+        "label": null
+      },
+      "status": "reviewed",
+      "summary": "Reviewed all classified instructions and meaningful entry/control-flow blocks in this interval; routine and branch symbols, shared/scope-specific RAM aliases and mechanics are explained in source. Subsystems: WriteJrPulseOneControlSweep, StartJrPulseTwoEffect, StartJrTriangleEffect, StartJrPulseOneEffect, SetJrPulseTwoPitch, SilenceJrPulseOne, DecodeJrSoundDuration, ReduceJrSoundValue, IncreaseJrDacLevel, HighestJrSoundRequestBit.",
+      "source": [
+        "game.asm:15654",
+        "game.asm:15660",
+        "game.asm:15674",
+        "game.asm:15686",
+        "game.asm:15717",
+        "game.asm:15729",
+        "game.asm:15742",
+        "game.asm:15761",
+        "game.asm:15782",
+        "game.asm:15800"
+      ],
+      "units": [
+        {
+          "name": "WriteJrPulseOneControlSweep",
+          "offset": 31154,
+          "length": 7,
+          "status": "reviewed",
+          "summary": "Write X/Y to pulse-one control/sweep and preserve A.",
+          "source": [
+            "game.asm:15654"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 63906
+        },
+        {
+          "name": "StartJrPulseTwoEffect",
+          "offset": 31161,
+          "length": 18,
+          "status": "reviewed",
+          "summary": "Store duration, pitch and request class, then initialize pulse-two control and sweep.",
+          "source": [
+            "game.asm:15660"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 63913
+        },
+        {
+          "name": "StartJrTriangleEffect",
+          "offset": 31179,
+          "length": 18,
+          "status": "reviewed",
+          "summary": "Store duration, pitch and effect class; enable triangle control and set the high timer.",
+          "source": [
+            "game.asm:15674"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 63931
+        },
+        {
+          "name": "StartJrPulseOneEffect",
+          "offset": 31197,
+          "length": 31,
+          "status": "reviewed",
+          "summary": "Store pulse duration and request class. If class is zero, initialize default sweep/control before setting pitch.",
+          "source": [
+            "game.asm:15686"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 63949
+        },
+        {
+          "name": "SetJrPulseTwoPitch",
+          "offset": 31228,
+          "length": 11,
+          "status": "reviewed",
+          "summary": "Select pulse-two timer registers and apply note index A.",
+          "source": [
+            "game.asm:15717"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 63980
+        },
+        {
+          "name": "SilenceJrPulseOne",
+          "offset": 31239,
+          "length": 10,
+          "status": "reviewed",
+          "summary": "Select zero volume and write the silent pulse-one control value.",
+          "source": [
+            "game.asm:15729"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 63991
+        },
+        {
+          "name": "DecodeJrSoundDuration",
+          "offset": 31249,
+          "length": 17,
+          "status": "reviewed",
+          "summary": "Retain encoded note in X and rotate its duration bits into the three-bit duration-table selector.",
+          "source": [
+            "game.asm:15742"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 64001
+        },
+        {
+          "name": "ReduceJrSoundValue",
+          "offset": 31266,
+          "length": 11,
+          "status": "reviewed",
+          "summary": "Return Y minus floor(Y/8), preserving the sound engine's integer envelope behavior.",
+          "source": [
+            "game.asm:15761"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 64018
+        },
+        {
+          "name": "IncreaseJrDacLevel",
+          "offset": 31277,
+          "length": 26,
+          "status": "reviewed",
+          "summary": "Increment the retained DAC level toward $80 and write half its value to the DMC direct-load register. No sample DMA is started.",
+          "source": [
+            "game.asm:15782"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 64029
+        },
+        {
+          "name": "HighestJrSoundRequestBit",
+          "offset": 31303,
+          "length": 9,
+          "status": "reviewed",
+          "summary": "For nonzero request A, return the highest set bit's selector in Y using repeated shifts.",
+          "source": [
+            "game.asm:15800"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 64055
+        }
+      ]
+    },
+    {
+      "id": "region-33",
+      "offset": 31312,
+      "length": 8,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "Eight repeated pulse control bytes indexed by $FA88. Inspected boundaries, byte patterns and available graph references/consumers (analysis/static-vector-graph.json; analysis/scratch/code.txt). Content comprises repeated structured parameters/display or audio values rather than instruction flow; no conflicting code graph or observed fetch. Whole interval classified as data only; individual schemas and complete semantic subobject extents unclaimed.",
+        "label": "PulseControlParameters"
+      },
+      "status": "reviewed",
+      "summary": "Eight sweep-register values indexed by the low three bits of the Jr pulse-effect countdown. AdvanceJrPulseSweep supplies the finite index domain.",
+      "source": [
+        "game.asm:15815"
+      ],
+      "units": [
+        {
+          "name": "PulseControlParameters",
+          "offset": 31312,
+          "length": 8,
+          "status": "reviewed",
+          "summary": "Eight sweep-register values indexed by the low three bits of the Jr pulse-effect countdown. AdvanceJrPulseSweep supplies the finite index domain.",
+          "source": [
+            "game.asm:15815"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "region-19",
+      "offset": 31320,
+      "length": 1005,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 64072,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                2,
+                3
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "Static control-flow closure from inspected reset/NMI/IRQ vectors in fixed CNROM PRG [0,1,2,3]; direct calls/branches and ordinary return continuations. Sound indexed-data barrier blocks infeasible constant-branch fallthrough. See analysis/static-vector-graph.json. Structural code; natural reachability unclaimed.",
+        "label": null
+      },
+      "status": "reviewed",
+      "summary": "Reviewed all classified instructions and meaningful entry/control-flow blocks in this interval; routine and branch symbols, shared/scope-specific RAM aliases and mechanics are explained in source. Subsystems: StopJrPulseEffects, StartJrPulseAccent, StartJrPulseSweep, StartJrPulseDecay, DispatchJrPulseRequests, StartJrShortPulse, StartJrSteppedPulse, StartJrLongSteppedPulse, StartJrModulatedPulse, StartJrPulseTwoDecay, StartJrPulseTwoRise, DispatchJrSecondaryRequests, StartJrNoiseEffect, StartJrTriangleRise, StartJrTriangleDecay, UpdateJrTriangleMusic, StartJrRandomTriangle, UpdateJrSequence, StartJrSequence, AdvanceJrPulseOneSequence, AdvanceJrPulseTwoSequence, StopJrSequence, PlayJrPulseTwoSequenceNote, AdvanceJrTriangleSequence.",
+      "source": [
+        "game.asm:15823",
+        "game.asm:15830",
+        "game.asm:15847",
+        "game.asm:15873",
+        "game.asm:15901",
+        "game.asm:15953",
+        "game.asm:15968",
+        "game.asm:15986",
+        "game.asm:16016",
+        "game.asm:16039",
+        "game.asm:16072",
+        "game.asm:16113",
+        "game.asm:16139",
+        "game.asm:16183",
+        "game.asm:16207",
+        "game.asm:16242",
+        "game.asm:16314",
+        "game.asm:16352",
+        "game.asm:16361",
+        "game.asm:16391",
+        "game.asm:16428",
+        "game.asm:16439",
+        "game.asm:16454",
+        "game.asm:16473"
+      ],
+      "units": [
+        {
+          "name": "StopJrPulseEffects",
+          "offset": 31320,
+          "length": 9,
+          "status": "reviewed",
+          "summary": "Clear pulse-one effect state and both Jr pulse/sequence ownership fields with input A, normally zero.",
+          "source": [
+            "game.asm:15823"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 64072
+        },
+        {
+          "name": "StartJrPulseAccent",
+          "offset": 31329,
+          "length": 24,
+          "status": "reviewed",
+          "summary": "Initialize an eight-tick pulse accent, custom sweep/control and starting pitch.",
+          "source": [
+            "game.asm:15830"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 64081
+        },
+        {
+          "name": "StartJrPulseSweep",
+          "offset": 31353,
+          "length": 40,
+          "status": "reviewed",
+          "summary": "Initialize a long pulse effect using default sweep and a fixed starting pitch.",
+          "source": [
+            "game.asm:15847"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 64105
+        },
+        {
+          "name": "StartJrPulseDecay",
+          "offset": 31393,
+          "length": 40,
+          "status": "reviewed",
+          "summary": "Initialize a short pulse decay using duration/pitch setters and an initial low-period value $FE.",
+          "source": [
+            "game.asm:15873"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 64145
+        },
+        {
+          "name": "DispatchJrPulseRequests",
+          "offset": 31433,
+          "length": 74,
+          "status": "reviewed",
+          "summary": "Respect sequence ownership, then prioritize eight continuing/new request bits. Each effect returns through shared triangle/music and sequence processing.",
+          "source": [
+            "game.asm:15901"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 64185
+        },
+        {
+          "name": "StartJrShortPulse",
+          "offset": 31507,
+          "length": 17,
+          "status": "reviewed",
+          "summary": "Initialize the twelve-tick short pulse and enter its fixed control/sweep envelope.",
+          "source": [
+            "game.asm:15953"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 64259
+        },
+        {
+          "name": "StartJrSteppedPulse",
+          "offset": 31524,
+          "length": 25,
+          "status": "reviewed",
+          "summary": "Initialize the ten-tick stepped pulse and its starting note.",
+          "source": [
+            "game.asm:15968"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 64276
+        },
+        {
+          "name": "StartJrLongSteppedPulse",
+          "offset": 31549,
+          "length": 35,
+          "status": "reviewed",
+          "summary": "Initialize a twenty-one-tick pulse with the lower starting note.",
+          "source": [
+            "game.asm:15986"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 64301
+        },
+        {
+          "name": "StartJrModulatedPulse",
+          "offset": 31584,
+          "length": 30,
+          "status": "reviewed",
+          "summary": "Store the request class and twelve-tick duration before entering the modulation envelope.",
+          "source": [
+            "game.asm:16016"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 64336
+        },
+        {
+          "name": "StartJrPulseTwoDecay",
+          "offset": 31614,
+          "length": 45,
+          "status": "reviewed",
+          "summary": "Initialize pulse-two duration and a high starting pitch before the staged decay envelope.",
+          "source": [
+            "game.asm:16039"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 64366
+        },
+        {
+          "name": "StartJrPulseTwoRise",
+          "offset": 31659,
+          "length": 53,
+          "status": "reviewed",
+          "summary": "Initialize a shorter pulse-two rising pitch effect.",
+          "source": [
+            "game.asm:16072"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 64411
+        },
+        {
+          "name": "DispatchJrSecondaryRequests",
+          "offset": 31712,
+          "length": 36,
+          "status": "reviewed",
+          "summary": "Prioritize continuing/new pulse-two and noise requests using the secondary effect flag bits.",
+          "source": [
+            "game.asm:16113"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 64464
+        },
+        {
+          "name": "StartJrNoiseEffect",
+          "offset": 31748,
+          "length": 64,
+          "status": "reviewed",
+          "summary": "Initialize noise duration and period phase, write noise control and length counter, then enter its envelope.",
+          "source": [
+            "game.asm:16139"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 64500
+        },
+        {
+          "name": "StartJrTriangleRise",
+          "offset": 31812,
+          "length": 28,
+          "status": "reviewed",
+          "summary": "Initialize a triangle envelope with pitch $18 and the current selector, then advance proportional pitch growth.",
+          "source": [
+            "game.asm:16183"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 64564
+        },
+        {
+          "name": "StartJrTriangleDecay",
+          "offset": 31840,
+          "length": 46,
+          "status": "reviewed",
+          "summary": "Initialize a repeating triangle decay with a twelve-tick duration and pitch $6F.",
+          "source": [
+            "game.asm:16207"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 64592
+        },
+        {
+          "name": "UpdateJrTriangleMusic",
+          "offset": 31886,
+          "length": 116,
+          "status": "reviewed",
+          "summary": "Respect sequence ownership, detect a new music request and choose either a special triangle envelope or the request-selected note stream. Zero notes restart the stream.",
+          "source": [
+            "game.asm:16242"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 64638
+        },
+        {
+          "name": "StartJrRandomTriangle",
+          "offset": 32002,
+          "length": 62,
+          "status": "reviewed",
+          "summary": "Record its effect class and initialize the short random-note countdown.",
+          "source": [
+            "game.asm:16314"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 64754
+        },
+        {
+          "name": "UpdateJrSequence",
+          "offset": 32064,
+          "length": 12,
+          "status": "reviewed",
+          "summary": "Start a requested shared sequence, continue an active one or fall back to secondary effect requests.",
+          "source": [
+            "game.asm:16352"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 64816
+        },
+        {
+          "name": "StartJrSequence",
+          "offset": 32076,
+          "length": 68,
+          "status": "reviewed",
+          "summary": "Decode the request selector and load duration base, stream pointer and channel cursors; initialize channel timers, sweeps and active state.",
+          "source": [
+            "game.asm:16361"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 64828
+        },
+        {
+          "name": "AdvanceJrPulseOneSequence",
+          "offset": 32144,
+          "length": 66,
+          "status": "reviewed",
+          "summary": "On expiry read an optional duration prefix and pitch, choose control by channel ownership and reload the pulse-one countdown.",
+          "source": [
+            "game.asm:16391"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 64896
+        },
+        {
+          "name": "AdvanceJrPulseTwoSequence",
+          "offset": 32210,
+          "length": 20,
+          "status": "reviewed",
+          "summary": "Advance the second pulse stream for an active sequence; its independent cursor/countdown uses the same encoded stream.",
+          "source": [
+            "game.asm:16428"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 64962
+        },
+        {
+          "name": "StopJrSequence",
+          "offset": 32230,
+          "length": 16,
+          "status": "reviewed",
+          "summary": "Silence pulse one, clear sequence cursors/active state and stop triangle control.",
+          "source": [
+            "game.asm:16439"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 64982
+        },
+        {
+          "name": "PlayJrPulseTwoSequenceNote",
+          "offset": 32246,
+          "length": 32,
+          "status": "reviewed",
+          "summary": "Decode duration and pitch, write pulse-two timer and select a volume band from the note duration.",
+          "source": [
+            "game.asm:16454"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 64998
+        },
+        {
+          "name": "AdvanceJrTriangleSequence",
+          "offset": 32278,
+          "length": 47,
+          "status": "reviewed",
+          "summary": "Decrease the DAC level, advance encoded triangle notes at countdown expiry and derive/clamp the linear-counter value before setting pitch.",
+          "source": [
+            "game.asm:16473"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 65030
+        }
+      ]
+    },
+    {
+      "id": "region-34",
+      "offset": 32325,
+      "length": 450,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "Second sound sequencer offset/record and note streams, indexed 5-byte field consumers at $FD45..$FD5E; repeated note patterns and terminal FF run end before known JMP stub. Inspected boundaries, byte patterns and available graph references/consumers (analysis/static-vector-graph.json; analysis/scratch/code.txt). Content comprises repeated structured parameters/display or audio values rather than instruction flow; no conflicting code graph or observed fetch. Whole interval classified as data only; individual schemas and complete semantic subobject extents unclaimed.",
+        "label": "SoundSequenceDataTwo"
+      },
+      "status": "reviewed",
+      "summary": "Jr sequence descriptor/index/note pool, physical [$7E45,$8007). StartJrSequence resolves five-byte descriptors through $FE35; triangle music uses request-selected cursors at $FFA8 into $FFAE. Duration and pitch consumers follow the same encoded-note convention with zero termination/restart. The final bound is the separately targeted SoundUpdateTrampoline, before the hardware vectors.",
+      "source": [
+        "game.asm:16508"
+      ],
+      "units": [
+        {
+          "name": "SoundSequenceDataTwo",
+          "offset": 32325,
+          "length": 450,
+          "status": "reviewed",
+          "summary": "Jr sequence descriptor/index/note pool, physical [$7E45,$8007). StartJrSequence resolves five-byte descriptors through $FE35; triangle music uses request-selected cursors at $FFA8 into $FFAE. Duration and pitch consumers follow the same encoded-note convention with zero termination/restart. The final bound is the separately targeted SoundUpdateTrampoline, before the hardware vectors.",
+          "source": [
+            "game.asm:16508"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "region-20",
+      "offset": 32775,
+      "length": 3,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 65527,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                2,
+                3
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "Static control-flow closure from inspected reset/NMI/IRQ vectors in fixed CNROM PRG [0,1,2,3]; direct calls/branches and ordinary return continuations. Sound indexed-data barrier blocks infeasible constant-branch fallthrough. See analysis/static-vector-graph.json. Structural code; natural reachability unclaimed.",
+        "label": null
+      },
+      "status": "reviewed",
+      "summary": "Reviewed all classified instructions and meaningful entry/control-flow blocks in this interval; routine and branch symbols, shared/scope-specific RAM aliases and mechanics are explained in source. Subsystems: SoundUpdateTrampoline.",
+      "source": [
+        "game.asm:16516"
+      ],
+      "units": [
+        {
+          "name": "SoundUpdateTrampoline",
+          "offset": 32775,
+          "length": 3,
+          "status": "reviewed",
+          "summary": "Fixed tail jump to the game-selecting sound driver; both game and title interrupt paths use this entry.",
+          "source": [
+            "game.asm:16516"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "cpu_address": 65527
+        }
+      ]
+    },
+    {
+      "id": "region-3",
+      "offset": 32778,
+      "length": 6,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "6502 hardware vector words; fixed PRG context maps NMI=$EE3F, reset=$EDB7, IRQ=$EE8C to inspected executable handlers.",
+        "label": "HardwareVectors"
+      },
+      "status": "reviewed",
+      "summary": "Three little-endian CPU vectors: NMI $EE3F, reset $EDB7, IRQ $EE8C. Fixed PRG maps physical banks [0,1,2,3] at CPU $8000/$A000/$C000/$E000.",
+      "source": [
+        "game.asm:16524"
+      ],
+      "units": [
+        {
+          "name": "HardwareVectors",
+          "offset": 32778,
+          "length": 6,
+          "status": "reviewed",
+          "summary": "Three little-endian CPU vectors: NMI $EE3F, reset $EDB7, IRQ $EE8C. Fixed PRG maps physical banks [0,1,2,3] at CPU $8000/$A000/$C000/$E000.",
+          "source": [
+            "game.asm:16524"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "region-2",
+      "offset": 32784,
+      "length": 16384,
+      "kind": "Image",
+      "phase1": {
+        "views": [],
+        "evidence": "Declared CHR ROM section of CNROM image, two physical 8KiB pattern-table banks. Separate PPU graphics storage, outside CPU PRG execution windows.",
+        "label": "ChrPatternBanks"
+      },
+      "status": "reviewed",
+      "summary": "Two complete 8 KiB CHR pattern banks selected by CNROM. Tile patterns use NES planar two-bit pixels (sixteen bytes per tile); this physical image region is distinct from CPU-visible PRG and RAM. Selection differs between title/game display paths; exhaustive tile-to-object naming remains unresolved.",
+      "source": [
+        "game.asm:16533"
+      ],
+      "units": [
+        {
+          "name": "ChrPatternBanks",
+          "offset": 32784,
+          "length": 16384,
+          "status": "reviewed",
+          "summary": "Two complete 8 KiB CHR pattern banks selected by CNROM. Tile patterns use NES planar two-bit pixels (sixteen bytes per tile); this physical image region is distinct from CPU-visible PRG and RAM. Selection differs between title/game display paths; exhaustive tile-to-object naming remains unresolved.",
+          "source": [
+            "game.asm:16533"
+          ]
+        }
+      ]
+    }
+  ],
+  "editorial_audit": {
+    "status": "reviewed",
+    "notes": "Final coordinator acceptance reuses full-source review credit (35 regions/248 units). Targeted checks covered scoped RAM aliases, branch names, indirect command/stack contracts, PPU record formats, data boundaries, sound alternative entry, and explicit uncertainty. Redirect finding R1-JR-COMPARATOR-DISPATCH corrected the comparator source note, uncertainty record and current review summary without instruction or line-count changes. No remaining known readability gaps. See editorial-audit.md; final byte-identical audit required."
+  }
+}

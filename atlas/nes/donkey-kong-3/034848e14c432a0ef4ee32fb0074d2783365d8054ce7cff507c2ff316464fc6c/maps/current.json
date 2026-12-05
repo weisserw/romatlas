@@ -1,0 +1,1327 @@
+{
+  "format": "romatlas-nes-map",
+  "version": 1,
+  "image_sha256": "034848e14c432a0ef4ee32fb0074d2783365d8054ce7cff507c2ff316464fc6c",
+  "image_size": 24592,
+  "regions": [
+    {
+      "id": 1,
+      "offset": 0,
+      "length": 16,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "INesHeader",
+      "comment": "",
+      "evidence": "iNES magic and independently parsed physical dimensions.",
+      "views": []
+    },
+    {
+      "id": 2,
+      "offset": 16400,
+      "length": 8192,
+      "kind": "Image",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ChrPatterns",
+      "comment": "",
+      "evidence": "Dedicated 8 KiB CHR ROM physical storage, mapper 0; PPU pattern backing, separate from CPU PRG.",
+      "views": []
+    },
+    {
+      "id": 3,
+      "offset": 16394,
+      "length": 6,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "InterruptVectors",
+      "comment": "",
+      "evidence": "Final three PRG words NMI/reset/IRQ $C08D/$C000/$C000; validated reset and NMI entry contracts.",
+      "views": []
+    },
+    {
+      "id": 4,
+      "offset": 285,
+      "length": 28,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "MainStateDispatch",
+      "comment": "",
+      "evidence": "JSR $C3C6 consumes return address; A*2 indexes fourteen inline words. Next independently decoded instruction begins $C129, RAM $3B state selector. No fallthrough.",
+      "views": []
+    },
+    {
+      "id": 5,
+      "offset": 418,
+      "length": 16,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "MenuStateDispatch",
+      "comment": "",
+      "evidence": "Correction of initial five-word partial slice: eight little-endian handler words at $C192-$C1A1, bounded by separately referenced routine $C1A2. Selector RAM $3C; $C3C6 pops caller return address and indexes A*2. Last three targets $CA60/$CA6E/$CAEB are coherent menu/demo handlers. No fallthrough.",
+      "views": []
+    },
+    {
+      "id": 6,
+      "offset": 8424,
+      "length": 24,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "EnemyStateDispatch",
+      "comment": "",
+      "evidence": "At $E0D5 JSR $C3C6 consumes inline words selected by object field $0401,X. Twelve consecutive handler pointers end at $E0F0, followed by bounded small parameter data. All targets independently coherent object handlers; no fallthrough.",
+      "views": []
+    },
+    {
+      "id": 7,
+      "offset": 5671,
+      "length": 220,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "SpritePatternParameters",
+      "comment": "",
+      "evidence": "Bounded repeated $0F/$10/$1F pattern parameter records, referenced at $D617/$D6EF; preceding BNE after nonzero LDA excludes fallthrough; independent routine begins $D6F3. Specific record schema unresolved.",
+      "views": []
+    },
+    {
+      "id": 8,
+      "offset": 5962,
+      "length": 32,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "StageSpriteTemplate",
+      "comment": "",
+      "evidence": "Loop at physical $173E copies exactly $20 bytes from CPU $D73A into OAM shadow $02E0; four-byte sprite records, adjacent RTS and next routine delimit.",
+      "views": []
+    },
+    {
+      "id": 9,
+      "offset": 10859,
+      "length": 6,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ProjectileParameters",
+      "comment": "",
+      "evidence": "Six inline parameter bytes $4D,$4C,$FF,$4B,$FF,$4B between nonzero-flag BPL branch and independent LDY routine; preceding STA preserves known nonnegative A=$47. Checked adjacent control flow.",
+      "views": []
+    },
+    {
+      "id": 10,
+      "offset": 14723,
+      "length": 24,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "PulsePeriodParameters",
+      "comment": "",
+      "evidence": "24 bytes of little-endian pulse periods indexed by the sound consumer at $F8F4/$F900. Prior LDA=$9A / LDY=$06 / BNE excludes fallthrough; next LDX=$81 routine independently referenced.",
+      "views": []
+    },
+    {
+      "id": 11,
+      "offset": 15044,
+      "length": 134,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "SoundEnvelopeParameters",
+      "comment": "",
+      "evidence": "Small repeated bounded envelope values in four contiguous parameter sequences, referenced by sound routines; preceding BNE from known nonzero X context is not ordinary data fallthrough. Next LDX=$08 sound routine independently referenced; schema unresolved.",
+      "views": []
+    },
+    {
+      "id": 12,
+      "offset": 16,
+      "length": 269,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "Code_0010",
+      "comment": "",
+      "evidence": "Bank-aware reset/NMI or inline-dispatch handler control graph; manually inspected full decoded connected routines in analysis/round-001/code-inspection.txt. Exact instruction boundaries checked against discovery, data barriers and consistent official-opcode flow. Static structure; natural execution is separate.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 49152,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "offset": 313,
+      "length": 105,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "Code_0139",
+      "comment": "",
+      "evidence": "Bank-aware reset/NMI or inline-dispatch handler control graph; manually inspected full decoded connected routines in analysis/round-001/code-inspection.txt. Exact instruction boundaries checked against discovery, data barriers and consistent official-opcode flow. Static structure; natural execution is separate.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 49449,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "offset": 434,
+      "length": 101,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "Code_01B2",
+      "comment": "",
+      "evidence": "Bank-aware reset/NMI or inline-dispatch handler control graph; manually inspected full decoded connected routines in analysis/round-001/code-inspection.txt. Exact instruction boundaries checked against discovery, data barriers and consistent official-opcode flow. Static structure; natural execution is separate.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 49570,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "offset": 543,
+      "length": 1346,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "Code_021F",
+      "comment": "",
+      "evidence": "Bank-aware reset/NMI or inline-dispatch handler control graph; manually inspected full decoded connected routines in analysis/round-001/code-inspection.txt. Exact instruction boundaries checked against discovery, data barriers and consistent official-opcode flow. Static structure; natural execution is separate.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 49679,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "offset": 1893,
+      "length": 779,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "Code_0765",
+      "comment": "",
+      "evidence": "Bank-aware reset/NMI or inline-dispatch handler control graph; manually inspected full decoded connected routines in analysis/round-001/code-inspection.txt. Exact instruction boundaries checked against discovery, data barriers and consistent official-opcode flow. Static structure; natural execution is separate.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 51029,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "offset": 2821,
+      "length": 656,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "Code_0B05",
+      "comment": "",
+      "evidence": "Bank-aware reset/NMI or inline-dispatch handler control graph; manually inspected full decoded connected routines in analysis/round-001/code-inspection.txt. Exact instruction boundaries checked against discovery, data barriers and consistent official-opcode flow. Static structure; natural execution is separate.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 51957,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "offset": 3516,
+      "length": 143,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "Code_0DBC",
+      "comment": "",
+      "evidence": "Bank-aware reset/NMI or inline-dispatch handler control graph; manually inspected full decoded connected routines in analysis/round-001/code-inspection.txt. Exact instruction boundaries checked against discovery, data barriers and consistent official-opcode flow. Static structure; natural execution is separate. Round002 independently excludes former table overdecode; see analysis/disassembly-round-002.md.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 52652,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "offset": 3719,
+      "length": 269,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "Code_0E87",
+      "comment": "",
+      "evidence": "Bank-aware reset/NMI or inline-dispatch handler control graph; manually inspected full decoded connected routines in analysis/round-001/code-inspection.txt. Exact instruction boundaries checked against discovery, data barriers and consistent official-opcode flow. Static structure; natural execution is separate.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 52855,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "offset": 4033,
+      "length": 105,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "Code_0FC1",
+      "comment": "",
+      "evidence": "Bank-aware reset/NMI or inline-dispatch handler control graph; manually inspected full decoded connected routines in analysis/round-001/code-inspection.txt. Exact instruction boundaries checked against discovery, data barriers and consistent official-opcode flow. Static structure; natural execution is separate.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 53169,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "offset": 4147,
+      "length": 145,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "Code_1033",
+      "comment": "",
+      "evidence": "Bank-aware reset/NMI or inline-dispatch handler control graph; manually inspected full decoded connected routines in analysis/round-001/code-inspection.txt. Exact instruction boundaries checked against discovery, data barriers and consistent official-opcode flow. Static structure; natural execution is separate.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 53283,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "offset": 4376,
+      "length": 191,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "Code_1118",
+      "comment": "",
+      "evidence": "Bank-aware reset/NMI or inline-dispatch handler control graph; manually inspected full decoded connected routines in analysis/round-001/code-inspection.txt. Exact instruction boundaries checked against discovery, data barriers and consistent official-opcode flow. Static structure; natural execution is separate.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 53512,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "offset": 4583,
+      "length": 253,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "Code_11E7",
+      "comment": "",
+      "evidence": "Bank-aware reset/NMI or inline-dispatch handler control graph; manually inspected full decoded connected routines in analysis/round-001/code-inspection.txt. Exact instruction boundaries checked against discovery, data barriers and consistent official-opcode flow. Static structure; natural execution is separate.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 53719,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "offset": 4866,
+      "length": 195,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "Code_1302",
+      "comment": "",
+      "evidence": "Bank-aware reset/NMI or inline-dispatch handler control graph; manually inspected full decoded connected routines in analysis/round-001/code-inspection.txt. Exact instruction boundaries checked against discovery, data barriers and consistent official-opcode flow. Static structure; natural execution is separate.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 54002,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 25,
+      "offset": 5093,
+      "length": 578,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "Code_13E5",
+      "comment": "",
+      "evidence": "Bank-aware reset/NMI or inline-dispatch handler control graph; manually inspected full decoded connected routines in analysis/round-001/code-inspection.txt. Exact instruction boundaries checked against discovery, data barriers and consistent official-opcode flow. Static structure; natural execution is separate.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 54229,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 26,
+      "offset": 5891,
+      "length": 71,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "Code_1703",
+      "comment": "",
+      "evidence": "Bank-aware reset/NMI or inline-dispatch handler control graph; manually inspected full decoded connected routines in analysis/round-001/code-inspection.txt. Exact instruction boundaries checked against discovery, data barriers and consistent official-opcode flow. Static structure; natural execution is separate.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 55027,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 27,
+      "offset": 5994,
+      "length": 526,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "Code_176A",
+      "comment": "",
+      "evidence": "Bank-aware reset/NMI or inline-dispatch handler control graph; manually inspected full decoded connected routines in analysis/round-001/code-inspection.txt. Exact instruction boundaries checked against discovery, data barriers and consistent official-opcode flow. Static structure; natural execution is separate.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 55130,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 28,
+      "offset": 6562,
+      "length": 422,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "Code_19A2",
+      "comment": "",
+      "evidence": "Bank-aware reset/NMI or inline-dispatch handler control graph; manually inspected full decoded connected routines in analysis/round-001/code-inspection.txt. Exact instruction boundaries checked against discovery, data barriers and consistent official-opcode flow. Static structure; natural execution is separate.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 55698,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 29,
+      "offset": 7514,
+      "length": 387,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "Code_1D5A",
+      "comment": "",
+      "evidence": "Bank-aware reset/NMI or inline-dispatch handler control graph; manually inspected full decoded connected routines in analysis/round-001/code-inspection.txt. Exact instruction boundaries checked against discovery, data barriers and consistent official-opcode flow. Static structure; natural execution is separate.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 56650,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 30,
+      "offset": 7909,
+      "length": 515,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "Code_1EE5",
+      "comment": "",
+      "evidence": "Bank-aware reset/NMI or inline-dispatch handler control graph; manually inspected full decoded connected routines in analysis/round-001/code-inspection.txt. Exact instruction boundaries checked against discovery, data barriers and consistent official-opcode flow. Static structure; natural execution is separate.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 57045,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 31,
+      "offset": 8480,
+      "length": 251,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "Code_2120",
+      "comment": "",
+      "evidence": "Bank-aware reset/NMI or inline-dispatch handler control graph; manually inspected full decoded connected routines in analysis/round-001/code-inspection.txt. Exact instruction boundaries checked against discovery, data barriers and consistent official-opcode flow. Static structure; natural execution is separate. Round002 independently excludes former table overdecode; see analysis/disassembly-round-002.md.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 57616,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 32,
+      "offset": 8736,
+      "length": 186,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "Code_2220",
+      "comment": "",
+      "evidence": "Bank-aware reset/NMI or inline-dispatch handler control graph; manually inspected full decoded connected routines in analysis/round-001/code-inspection.txt. Exact instruction boundaries checked against discovery, data barriers and consistent official-opcode flow. Static structure; natural execution is separate.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 57872,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 33,
+      "offset": 8931,
+      "length": 438,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "Code_22E3",
+      "comment": "",
+      "evidence": "Bank-aware reset/NMI or inline-dispatch handler control graph; manually inspected full decoded connected routines in analysis/round-001/code-inspection.txt. Exact instruction boundaries checked against discovery, data barriers and consistent official-opcode flow. Static structure; natural execution is separate.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 58067,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 34,
+      "offset": 9431,
+      "length": 242,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "Code_24D7",
+      "comment": "",
+      "evidence": "Bank-aware reset/NMI or inline-dispatch handler control graph; manually inspected full decoded connected routines in analysis/round-001/code-inspection.txt. Exact instruction boundaries checked against discovery, data barriers and consistent official-opcode flow. Static structure; natural execution is separate.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 58567,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 35,
+      "offset": 9725,
+      "length": 367,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "Code_25FD",
+      "comment": "",
+      "evidence": "Bank-aware reset/NMI or inline-dispatch handler control graph; manually inspected full decoded connected routines in analysis/round-001/code-inspection.txt. Exact instruction boundaries checked against discovery, data barriers and consistent official-opcode flow. Static structure; natural execution is separate.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 58861,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 36,
+      "offset": 10197,
+      "length": 153,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "Code_27D5",
+      "comment": "",
+      "evidence": "Bank-aware reset/NMI or inline-dispatch handler control graph; manually inspected full decoded connected routines in analysis/round-001/code-inspection.txt. Exact instruction boundaries checked against discovery, data barriers and consistent official-opcode flow. Static structure; natural execution is separate.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 59333,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 37,
+      "offset": 10362,
+      "length": 497,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "Code_287A",
+      "comment": "",
+      "evidence": "Bank-aware reset/NMI or inline-dispatch handler control graph; manually inspected full decoded connected routines in analysis/round-001/code-inspection.txt. Exact instruction boundaries checked against discovery, data barriers and consistent official-opcode flow. Static structure; natural execution is separate.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 59498,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 38,
+      "offset": 10865,
+      "length": 510,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "Code_2A71",
+      "comment": "",
+      "evidence": "Bank-aware reset/NMI or inline-dispatch handler control graph; manually inspected full decoded connected routines in analysis/round-001/code-inspection.txt. Exact instruction boundaries checked against discovery, data barriers and consistent official-opcode flow. Static structure; natural execution is separate.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 60001,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 39,
+      "offset": 14384,
+      "length": 20,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "Code_3830",
+      "comment": "",
+      "evidence": "Bank-aware reset/NMI or inline-dispatch handler control graph; manually inspected full decoded connected routines in analysis/round-001/code-inspection.txt. Exact instruction boundaries checked against discovery, data barriers and consistent official-opcode flow. Static structure; natural execution is separate.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 63520,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 40,
+      "offset": 14406,
+      "length": 317,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "Code_3846",
+      "comment": "",
+      "evidence": "Bank-aware reset/NMI or inline-dispatch handler control graph; manually inspected full decoded connected routines in analysis/round-001/code-inspection.txt. Exact instruction boundaries checked against discovery, data barriers and consistent official-opcode flow. Static structure; natural execution is separate.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 63542,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 41,
+      "offset": 14747,
+      "length": 297,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "Code_399B",
+      "comment": "",
+      "evidence": "Bank-aware reset/NMI or inline-dispatch handler control graph; manually inspected full decoded connected routines in analysis/round-001/code-inspection.txt. Exact instruction boundaries checked against discovery, data barriers and consistent official-opcode flow. Static structure; natural execution is separate.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 63883,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 42,
+      "offset": 15178,
+      "length": 345,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "Code_3B4A",
+      "comment": "",
+      "evidence": "Bank-aware reset/NMI or inline-dispatch handler control graph; manually inspected full decoded connected routines in analysis/round-001/code-inspection.txt. Exact instruction boundaries checked against discovery, data barriers and consistent official-opcode flow. Static structure; natural execution is separate.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 64314,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 43,
+      "offset": 2672,
+      "length": 14,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "MenuDemoInitialize",
+      "comment": "",
+      "evidence": "Inline menu table target $CA60; calls existing supported initialization then clears demo counters and advances menu state.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 51808,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 44,
+      "offset": 2686,
+      "length": 64,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "MenuDemoPoll",
+      "comment": "",
+      "evidence": "Continuation and menu table target $CA6E; coherent input/demo control flow, bounded by adjacent data script.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 51822,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 45,
+      "offset": 2811,
+      "length": 10,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "MenuDemoFinish",
+      "comment": "",
+      "evidence": "Menu table target $CAEB; coherent fallthrough initialization and return.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 51947,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 46,
+      "offset": 14404,
+      "length": 2,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "SoundPulseZero",
+      "comment": "",
+      "evidence": "LDX #0 entry immediately preceding supported pulse-register helper at $F836; calling precondition A holds encoded period, Y auxiliary. Static entry contract; natural caller unresolved.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 63540,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 47,
+      "offset": 535,
+      "length": 8,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ControllerMenuParameters",
+      "comment": "",
+      "evidence": "Physical [0x217,0x21f): four spaced OAM cursor positions followed by four identical masks. Compared nearby decoded code, indexed references and boundary instructions in code-inspection.txt; repeated non-instruction format, no conflicting accepted code. Generic structural data classification; finer schema/semantic extents unresolved, not assumed from export fallback.",
+      "views": []
+    },
+    {
+      "id": 48,
+      "offset": 1889,
+      "length": 4,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "RoundTimingParameters",
+      "comment": "",
+      "evidence": "Physical [0x761,0x765): four small bounded parameters referenced by indexed arena setup. Compared nearby decoded code, indexed references and boundary instructions in code-inspection.txt; repeated non-instruction format, no conflicting accepted code. Generic structural data classification; finer schema/semantic extents unresolved, not assumed from export fallback.",
+      "views": []
+    },
+    {
+      "id": 49,
+      "offset": 2750,
+      "length": 61,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "DemoInputScript",
+      "comment": "",
+      "evidence": "Physical [0xabe,0xafb): CPU $CAAE,Y reader consumes input/duration pairs; $AA sentinel at final byte; begins after RTS and ends at independently referenced handler. Compared nearby decoded code, indexed references and boundary instructions in code-inspection.txt; repeated non-instruction format, no conflicting accepted code. Generic structural data classification; finer schema/semantic extents unresolved, not assumed from export fallback.",
+      "views": []
+    },
+    {
+      "id": 50,
+      "offset": 3477,
+      "length": 39,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "MotionParameters",
+      "comment": "",
+      "evidence": "Physical [0xd95,0xdbc): small signed delta runs and paired increments terminated by $AA. Compared nearby decoded code, indexed references and boundary instructions in code-inspection.txt; repeated non-instruction format, no conflicting accepted code. Generic structural data classification; finer schema/semantic extents unresolved, not assumed from export fallback.",
+      "views": []
+    },
+    {
+      "id": 51,
+      "offset": 3659,
+      "length": 60,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "PlatformIntervalTable",
+      "comment": "",
+      "evidence": "CPU CE3B..CE76: five groups at X bases 00/0C/18/24/30; CDD5 count4/stride3 consumes Y,minX,exclusiveMaxX. CE39 BNE after LDX30 cannot fall through; CE77 independently called powerup initializer bounds right edge. Static structural table, not observed execution. Independent verification: analysis/round-002/independent-checks.json and analysis/disassembly-round-002.md.",
+      "views": []
+    },
+    {
+      "id": 52,
+      "offset": 3988,
+      "length": 45,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "EnemyMotionParameters",
+      "comment": "",
+      "evidence": "Physical [0xf94,0xfc1): small signed delta sequences and parameter pairs ending $AA. Compared nearby decoded code, indexed references and boundary instructions in code-inspection.txt; repeated non-instruction format, no conflicting accepted code. Generic structural data classification; finer schema/semantic extents unresolved, not assumed from export fallback.",
+      "views": []
+    },
+    {
+      "id": 53,
+      "offset": 4138,
+      "length": 9,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "EnemySpawnParameters",
+      "comment": "",
+      "evidence": "Physical [0x102a,0x1033): small repeated index/count fields. Compared nearby decoded code, indexed references and boundary instructions in code-inspection.txt; repeated non-instruction format, no conflicting accepted code. Generic structural data classification; finer schema/semantic extents unresolved, not assumed from export fallback.",
+      "views": []
+    },
+    {
+      "id": 54,
+      "offset": 4292,
+      "length": 84,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "EnemyTrajectoryParameters",
+      "comment": "",
+      "evidence": "Physical [0x10c4,0x1118): three repeated four-field sequences with $AA terminators. Compared nearby decoded code, indexed references and boundary instructions in code-inspection.txt; repeated non-instruction format, no conflicting accepted code. Generic structural data classification; finer schema/semantic extents unresolved, not assumed from export fallback.",
+      "views": []
+    },
+    {
+      "id": 55,
+      "offset": 4567,
+      "length": 16,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "DifficultyParameters",
+      "comment": "",
+      "evidence": "Physical [0x11d7,0x11e7): bounded repeated small numeric domain. Compared nearby decoded code, indexed references and boundary instructions in code-inspection.txt; repeated non-instruction format, no conflicting accepted code. Generic structural data classification; finer schema/semantic extents unresolved, not assumed from export fallback.",
+      "views": []
+    },
+    {
+      "id": 56,
+      "offset": 4836,
+      "length": 30,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "AnimationParameters",
+      "comment": "",
+      "evidence": "Physical [0x12e4,0x1302): alternating small selectors and high-bit flags, separated by $FF controls. Compared nearby decoded code, indexed references and boundary instructions in code-inspection.txt; repeated non-instruction format, no conflicting accepted code. Generic structural data classification; finer schema/semantic extents unresolved, not assumed from export fallback.",
+      "views": []
+    },
+    {
+      "id": 57,
+      "offset": 5061,
+      "length": 32,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "SpriteTemplates",
+      "comment": "",
+      "evidence": "Physical [0x13c5,0x13e5): eight four-byte records matching NES OAM coordinate/tile/attribute layout. Compared nearby decoded code, indexed references and boundary instructions in code-inspection.txt; repeated non-instruction format, no conflicting accepted code. Generic structural data classification; finer schema/semantic extents unresolved, not assumed from export fallback.",
+      "views": []
+    },
+    {
+      "id": 58,
+      "offset": 6520,
+      "length": 42,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "AnimationRecordData",
+      "comment": "",
+      "evidence": "Physical [0x1978,0x19a2): bounded repeated small fields and $AA record sentinels. Compared nearby decoded code, indexed references and boundary instructions in code-inspection.txt; repeated non-instruction format, no conflicting accepted code. Generic structural data classification; finer schema/semantic extents unresolved, not assumed from export fallback.",
+      "views": []
+    },
+    {
+      "id": 59,
+      "offset": 6984,
+      "length": 530,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "StageTileData",
+      "comment": "",
+      "evidence": "Physical [0x1b48,0x1d5a): long repeated tile-index sequences; indexed graphics consumers in neighboring routines; independent following routine boundary. Compared nearby decoded code, indexed references and boundary instructions in code-inspection.txt; repeated non-instruction format, no conflicting accepted code. Generic structural data classification; finer schema/semantic extents unresolved, not assumed from export fallback.",
+      "views": []
+    },
+    {
+      "id": 60,
+      "offset": 7901,
+      "length": 8,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "EnemyTimingParameters",
+      "comment": "",
+      "evidence": "Physical [0x1edd,0x1ee5): eight monotonically decreasing timing values. Compared nearby decoded code, indexed references and boundary instructions in code-inspection.txt; repeated non-instruction format, no conflicting accepted code. Generic structural data classification; finer schema/semantic extents unresolved, not assumed from export fallback.",
+      "views": []
+    },
+    {
+      "id": 61,
+      "offset": 8448,
+      "length": 32,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "EnemyStateParameters",
+      "comment": "",
+      "evidence": "Physical [0x2100,0x2120): bounded small value records immediately after object dispatch table. Compared nearby decoded code, indexed references and boundary instructions in code-inspection.txt; repeated non-instruction format, no conflicting accepted code. Generic structural data classification; finer schema/semantic extents unresolved, not assumed from export fallback.",
+      "views": []
+    },
+    {
+      "id": 62,
+      "offset": 8731,
+      "length": 5,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "PlantTargetXCoordinates",
+      "comment": "",
+      "evidence": "CPU E20B..E20F: five X coordinates40/60/80/A0/C0. E1EE reader indexes Y0..4: count5 and repeated ADC34 carry search; exhaustive byte-domain arithmetic confirms domain, decrement/wrap preserves it. Independent E210 arrival routine bounds right edge. Zero-player-X fallthrough has no supported RTI stack contract; no global nonzero-X or natural reachability claim. Independent verification: analysis/round-002/independent-checks.json and analysis/disassembly-round-002.md.",
+      "views": []
+    },
+    {
+      "id": 63,
+      "offset": 8922,
+      "length": 9,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "EnemyMotionScript",
+      "comment": "",
+      "evidence": "Physical [0x22da,0x22e3): small signed position steps and $AA terminator. Compared nearby decoded code, indexed references and boundary instructions in code-inspection.txt; repeated non-instruction format, no conflicting accepted code. Generic structural data classification; finer schema/semantic extents unresolved, not assumed from export fallback.",
+      "views": []
+    },
+    {
+      "id": 64,
+      "offset": 9369,
+      "length": 62,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "EnemyDeltaParameters",
+      "comment": "",
+      "evidence": "Physical [0x2499,0x24d7): signed delta pairs followed by bounded coordinate sequences. Compared nearby decoded code, indexed references and boundary instructions in code-inspection.txt; repeated non-instruction format, no conflicting accepted code. Generic structural data classification; finer schema/semantic extents unresolved, not assumed from export fallback.",
+      "views": []
+    },
+    {
+      "id": 65,
+      "offset": 9673,
+      "length": 52,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "TrajectoryLookupData",
+      "comment": "",
+      "evidence": "Physical [0x25c9,0x25fd): paired monotonic coordinates ending repeated $FF. Compared nearby decoded code, indexed references and boundary instructions in code-inspection.txt; repeated non-instruction format, no conflicting accepted code. Generic structural data classification; finer schema/semantic extents unresolved, not assumed from export fallback.",
+      "views": []
+    },
+    {
+      "id": 66,
+      "offset": 10092,
+      "length": 105,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "AnimationStreamData",
+      "comment": "",
+      "evidence": "Physical [0x276c,0x27d5): pointer/parameter prefix followed by repeated low-domain graphic values; layout not fully recovered. Compared nearby decoded code, indexed references and boundary instructions in code-inspection.txt; repeated non-instruction format, no conflicting accepted code. Generic structural data classification; finer schema/semantic extents unresolved, not assumed from export fallback.",
+      "views": []
+    },
+    {
+      "id": 67,
+      "offset": 10350,
+      "length": 12,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "EnemyMotionRecordData",
+      "comment": "",
+      "evidence": "Physical [0x286e,0x287a): four three-byte position/count/signed-step records. Compared nearby decoded code, indexed references and boundary instructions in code-inspection.txt; repeated non-instruction format, no conflicting accepted code. Generic structural data classification; finer schema/semantic extents unresolved, not assumed from export fallback.",
+      "views": []
+    },
+    {
+      "id": 68,
+      "offset": 11375,
+      "length": 3009,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "GameDisplayAndStageData",
+      "comment": "",
+      "evidence": "Physical [0x2c6f,0x3830): stage consumer at $C710 uses nine-byte records from $EC69; repeated graphics records, pointer arrays and PPU command streams continue to independently referenced audio initialization at $F820; full range visually inspected in data-inspection.txt. Compared nearby decoded code, indexed references and boundary instructions in code-inspection.txt; repeated non-instruction format, no conflicting accepted code. Generic structural data classification; finer schema/semantic extents unresolved, not assumed from export fallback.",
+      "views": []
+    },
+    {
+      "id": 69,
+      "offset": 15523,
+      "length": 871,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "MusicSequenceData",
+      "comment": "",
+      "evidence": "Physical [0x3ca3,0x400a): repeated note/duration control streams with $7E rests and high-bit controls, followed by bounded duration and little-endian period lookup values; indexed audio consumers checked; ends at hardware vectors. Compared nearby decoded code, indexed references and boundary instructions in code-inspection.txt; repeated non-instruction format, no conflicting accepted code. Generic structural data classification; finer schema/semantic extents unresolved, not assumed from export fallback.",
+      "views": []
+    }
+  ],
+  "next_id": 70
+}

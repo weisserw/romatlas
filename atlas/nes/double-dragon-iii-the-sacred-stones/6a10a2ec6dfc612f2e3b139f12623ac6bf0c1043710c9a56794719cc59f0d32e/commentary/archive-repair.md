@@ -1,0 +1,11 @@
+# Archive repair
+
+The archive rejected commentary/source/mapping.json because it differed from the reproducible final baseline. The carried source tree retained pre-fallback mapping metadata: seven accepted Manual Data records were absent and next_id was stale. All other fields and all pre-existing regions were identical. This was stale metadata, not a new classification decision.
+
+Backed up the original file at analysis/archive-repair-backups/commentary/source/mapping.json, then reconciled only that source-side mapping metadata with commentary/before/mapping.json, independently checked against commentary/baseline.json and maps/current.json. Frozen baselines, annotated assembly, constants, ROM bytes, review credit, labels, comments and historical evidence were not edited. The seven physical ranges are exactly those already accepted in analysis/manual-fallback-final-handoff.md. Their meaning and overlapping-prefix interpretations remain unresolved; no additional structural proof is claimed.
+
+Added this report to archive-options.json; retained every existing document selection and omission. No toolkit changes, disassembly restart or research were needed.
+
+Reviewed all seven metadata additions against the accepted final handoff and their existing annotated source boundary notes. Existing interior Code entries and uncertainty explanations remain intact. The strict commentary.py audit passed: ok=true, byte_identical=true, editorial_audit=true, 1394 reviewed regions and 1669 nested unit records. Assembly hashes match the accepted final handoff; no review credit was added. The audit refreshed verification and the reading copy.
+
+The disposable archive probe at /tmp/romatlas-archive-probe-xxx2mi62/archive passed with ok=true, exact_source=true, byte_identical=true and editorial_complete=true. It reconstructed the exact authoritative source tree and rebuilt against the original ROM. Full command and output are recorded locally in analysis/archive-repair-probe.json. Document coverage and original ROM identity were also checked. Residual limitations remain those in the final handoff: eight Manual fallback bytes carry unknown meaning and no new structural proof, NES-001 remains unresolved, and full game/hardware compatibility and natural reachability are not claimed.

@@ -1,0 +1,7 @@
+# Manual fallback final editorial acceptance
+
+All-current-source readability is complete. Reused the valid whole-source review of 1853 scaffold entries and 788 unique meaningful units (1361 attached unit records). Reviewed changed physical [12469,12475) and [238504,238506), adjacent terminal jumps/entries, inventory and global notes. No older readability backlog or new affected code dependency was found. Useful routine, branch, RAM, field and constant naming remains intact.
+
+Both additions are USER DIRECTED Manual generic Data, UNKNOWN MEANING, under the explicit batch exception. Source notes explain their exact bytes, boundaries and competing interpretations; no specific format, consumer, Static/Observed proof, execution or natural reachability is asserted. The map is fully classified (262160 bytes, zero unknown), while these eight bytes retain structural ambiguity. Other semantic limitations remain in uncertainties.md.
+
+The entire previous commentary is preserved under analysis/round-manual-fallback/commentary before baseline refresh; its final editorial record remains historical. Current baseline/state, 1853-entry scaffold and source references are reconciled. Source byte directives and instructions are unchanged. Fresh readability verification and reading refresh passed. Final supported strict audit and post-audit verification are recorded in analysis/manual-fallback-editorial. No research, toolkit changes, archive, cleanup or publication occurred.

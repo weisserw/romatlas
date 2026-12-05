@@ -1,0 +1,11 @@
+# Archive repair
+
+The archive rejected `mapping.json` because the independently maintained source tree still carried the pre-fallback map, whereas the frozen generation baseline already included the two authorized Manual Data records. A changed JSON asset cannot be represented as editorial assembly edits or a ROM slice by the archive contract.
+
+Backed up the original source mapping and archive options under `analysis/archive-repair-backups/`. Reconciled only `commentary/source/mapping.json` with the existing frozen `commentary/before/mapping.json`, after checking that the only differences were the two existing final Manual Data records and their next-ID counter. The repaired mapping equals `commentary/baseline.json`. No assembly, labels, comments, ROM bytes, frozen baseline, classification, review credit or historical evidence was changed or regenerated. Archive options now select this document; all prior selections and omissions remain intact.
+
+Reviewed both affected physical ranges, [12469,12475) and [238504,238506), their neighboring boundaries and existing source notes (game.asm lines 8297–8301 and 31940–31944). They already explain the Manual exception and unresolved code-versus-data roles. The metadata repair brings the source map into agreement with those reviewed explanations and final conclusions; it establishes no new semantic or reachability claim.
+
+Verification: the supported strict commentary audit is recorded in `analysis/archive-repair-audit.json`; it rebuilds the source byte-identically and refreshes the reading copy. The disposable archive probe result is recorded in `analysis/archive-repair-probe.json`. Acceptance requires ok, exact_source, byte_identical and editorial_complete all true. The probe restores and rebuilds the exact source tree using the original ROM and configured binary. No real atlas destination is used.
+
+Residual limitations remain those of the final manual-fallback handoff and commentary uncertainties: the eight manually classified bytes still have unknown meaning and unresolved physical roles. Existing gameplay and hardware coverage limits are unchanged. Internal state, ROM, source, extracted assets and backups remain local; only the supported ROM-free archive is emitted to the disposable probe destination. No toolkit changes or renewed disassembly/research were needed.

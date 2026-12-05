@@ -1,0 +1,11 @@
+# Round 2 disassembly handoff
+
+ROM classification: 99.99% (24589 / 24592 bytes classified; 3 bytes unknown).
+
+One pass complete, incomplete: accepted170 Static code bytes, residual3 at physical[$0696,$0699), CPU[$C686,$C689), banks[0,1,0,1]. Fresh maps/round2-disassembly.json = maps/current.json = analysis/state.json SHA256 4b375ca05c2255e9298f8c97d0f2097a4af53f3ca57389ea87a490ac7db01a7f. analysis/round2-disassembly-verification.json ok=true/byte_identical=true; generated/round2-disassembly is new checkpoint. ROM unchanged.
+
+R1-L01 accepted119 signed-BCD reducer; R1-L02 accepted47 one-tile queue serializer under cursor0..58 normal-path contract; R1-L03b accepted4 sequential composite wrapper. Independent review analysis/round2/review.md and exact census analysis/round2/census.json. Important correction for commentary: redirect incorrectly said F305 PLA/TAX/RTS; actual accepted helper PLA/TAY/PLA/TAX/RTS restores TWO saved registers. L02 saves only X, so overflow cannot be claimed balanced under ordinary call. Its complete bounded normal serializer contract supports Static code independently. Actual caller/capacity guarantee unresolved; do not invent a caller or claim safe overflow.
+
+C686 retained unknown after fresh rejection review: known variable and boundaries plus one DEC/RTS insufficiently discriminate isolated routine from opaque bytes. Missing caller alone is not veto (L02 accepted without caller); no distinct consumer arm/shared-tail contract here. Direct entry tests mechanics only. Redirect may review strongest narrow inference; do not repeat same direct-entry experiment.
+
+Current readable source commentary/source/game.asm preserved SHA256 c2c596734ca3dc82b8d2b709efebf6503f0e2448780c61ec18d54e7efdccd725; next commentary must catch up170 newly classified bytes and correct any copied overflow assertion. Old source/maps/evidence not overwritten. Leads/scenarios/progress/investigation updated; ready leads consumed except localized C686. No obvious further unknown connected structures. Reused round1 redirect initialized addition/multiplication/division and terminal-to-title artificial scenarios, no repeated gameplay. No toolkit changes/new issues; existing NES-001 in analysis/toolkit-issues.md. About29GiB free, retained redirect46MiB. No publication/archive/cleanup.

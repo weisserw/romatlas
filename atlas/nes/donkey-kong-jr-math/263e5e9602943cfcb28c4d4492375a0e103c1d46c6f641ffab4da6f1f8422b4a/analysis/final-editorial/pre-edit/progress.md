@@ -1,0 +1,9 @@
+# Round 2 current-source commentary — complete
+
+All current classified source meets naming/comment standards. Preserved 360 valid previously reviewed routine/block units and their prose; inspected the full 18-entry physical inventory for changed boundaries, raw operands, unknown notes and affected dependencies. Added three units covering all 170 newly classified code bytes: sequential composite wrapper, signed-BCD reducer and bounded one-tile serializer. There is no remaining readability backlog; unchanged sound source was reused without a mandatory reread.
+
+Corrected the shared queue capacity contract: F305 restores Y and X; F4A3 saves X only. The serializer supports cursor 0..58 normal operation; actual caller/capacity guarantee and overflow return safety remain unresolved. Only physical [$0696,$0699) stays unknown, with an honest local boundary note. Mixed table semantics, audio event names and IRQ intent remain localized uncertainties, not unread work.
+
+Fresh verification ok=true/byte_identical=true; source SHA256 8f78351dd58f0ce5ac9f959987cc56591be9f7f0924ad8a2fb185159b300e5c7. Reading copy refreshed. Current map/state/baseline hash 4b375ca05c2255e9298f8c97d0f2097a4af53f3ca57389ea87a490ac7db01a7f; input unchanged. 18 scaffold entries and 363 meaningful units reviewed; zero raw non-immediate numeric instruction operands. Scope: analysis/commentary-round2/scope-assessment.json. Entire prior commentary retained at analysis/round-2/commentary-prior. Final editorial audit remains pending for terminal checks; no audit run here.
+
+Classification remains 24589/24592 (99.99%), 3 unknown; this successful readability handoff does not establish whole-ROM completion. No new toolkit issues; existing confirmed NES-001 has a workaround and no blocker (analysis/toolkit-issues.md). About 29GiB free. No toolkit/input/structural changes, publication, archive acceptance or cleanup.

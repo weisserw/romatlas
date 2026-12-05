@@ -1,0 +1,11 @@
+# Round006 commentary handoff — complete current-source readability
+
+Current-source readability is complete for262152/262160 classified bytes. Classification remains INCOMPLETE:8 unknown bytes in2 fragments. All1853 scaffold entries and788 meaningful units have reviewed explanations and current source locations. No readability gaps remain. Sound review across the whole inventory was reused;1849 unchanged physical fragments were carried without a cosmetic reread.
+
+The entire previous commentary is preserved at analysis/round-006/commentary-history/round-005, including prior history. Supported preparation refreshed the frozen baseline. Bank6 FF98 now explains the complete stored eight-byte select-main veneer and corrected final JMP229293..229296. Bank7 FFA8 supplies the normalized counterpart: six invariant bytes, only the self-entry operand shifted10hex. Both independent bank0 continuations jump8B45; A survives, X0, no stack. Source distinguishes stored structure from mapper-selected fetches and natural use. The FF suffix begins229296 and has32 bytes;229295 is the JMP high operand. Bank7 inherited tail wording was corrected as an affected dependency.
+
+Unknown12469..12475 (bank0 B0A5,00 C7 D6 D7 80 80) and238504..238506 (bank7 A398,18 19) retain explicit contextual notes and competing Data/unentered-code possibilities. Natural reserved-service use, original graphics/audio identities, selector coverage and generic Data grouping remain unresolved meanings, without deferred readability.
+
+Fresh verification is byte-identical and reading-after.asm refreshed. Source SHAbd00dcb2392d7de511dd6cf19269dfefc7a5fed7305296db6e63a399a3f851e0. Map/state/baseline SHA12b743557789c247390e4b21090ca02a5f2475b245f86e26e069bc7081bdfbb5. Input unchanged. Full partition, reviewed statuses/locations, reading exactness, source verification binding and preserved prior source checked in analysis/round-006/commentary-consistency.json.
+
+No blockers or live handles. Existing NES-001 workaround remains sufficient; no new toolkit issue. No redirect, final audit, archive, cleanup, toolkit edit or publication. Final editorial acceptance awaits the terminal redirect decision; this phase does not establish whole-ROM classification.

@@ -1,0 +1,1 @@
+Round004 disassembly COMPLETE as one pass; ROM INCOMPLETE. 262147/262160classified;13unknown/sixfragments.141claims accepted; map validated/save/export/checkpoint byte-identical. No live handles. Next full current-source commentary then redirect; detailed residual review analysis/round-004/residual.json. No terminal exhaustion asserted.

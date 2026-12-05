@@ -1,0 +1,31 @@
+# Redirect round003 frontier
+Phase: redirect. Input maps/pass-003.json / maps/current, state SHA256 0f20e46fcfab8fae9797b3302c47533e7162f9244049b765fa1a9067552fe424. Source SHA256 31c4d9ef3324f04dbac2fe789e12448a6bacad571f1a18fab4c5a137527deabf. 393215 classified /393232;17 unknown in9 fragments. Readability complete; editorial pending.
+
+Method: retrieve exact residual primary source and reference/successor evidence; distinguish role from reachability. Review local template/stack contracts, generic-data alternatives, bounded references and narrower claims independently. In particular review companion animation $eefa JMP as possible redundant continuation after tailcall, rather than requiring natural caller; compare coherent cases and exact dispatch. Review five RTS with repeated local no-op/termination context without assuming lone opcode proves code.
+
+Already retrieved: round002-boundaries remaining-review.json, source-windows.txt and current game.asm windows; counts.json. No new proposal yet. Remaining: retrieve reference and successors primary records, examine dispatch and ending primary contract, record exact dispositions/rejection review; update leads/handoff. No server started. No map/source/ROM mutation.
+
+## Runtime in progress
+Concrete revised progression method: supported terminal task $f137, reached via clean stage2 player scheduler continuation, rather than speculative victory latch or repeating failed boss hit. terminal-probe.py starts configured server, imports level3-ready, preserves music/player tasks and clears others, exact saved-PC/flags/delay patches in terminal-patches.json; five bounded frame calls180+4x300. Primary RPC/results saved at each boundary; no server state committed.
+
+Structural strongest question: $eefa repeats exact JMP$eea8 shared by other three statically dispatched companion pose cases. Unlike generic lone jump, dispatcher establishes four pose-case boundaries; helper+inline words establish preceding sprite blocks and next case entry$eefd independently; opcode target is common yield loop. Competing interpretation numeric filler/dead assembled fragment remains to assess; $eef7 tailcall flip returns scheduler rather than $eefa, so no false fallthrough claimed.
+
+First terminal probe180frame call hit documented30s timeout; client erroneously exited before preserving post-timeout state. Server stopped0; RPC primary retained. No negative game inference. Corrected capture method v2 tolerates timeout and always captures state/ram/frame, starts with24frames and60frame segments; exact same entry hypothesis, changed instrumentation and bounds.
+
+## Checkpoint: terminal graphics reached; method adjusted
+V2 captured0..4, actual24+4x60frames: fixed taskPC F15A→F182→F1D5 and distinct gun/white-suit terminal graphics terminal-4.png. Natural victory remains unproved. Process externally terminated143 after checkpoint4; no final state export. V3 improves interruption durability (snapshot+coverage every24frame boundary) and bypasses explicitly supported scheduler delays via exact live active-task delay0 edits, recorded each step. No arbitrary RAM sweep.
+BA95 narrower Data hypothesis caveat: ordinary setup at$b940 stores1/$1d before loop; encodedbase BA95 does not prove index0/DF a data cell. Need not inherit triple rejection, but this concrete competing origin-minus-one model blocks immediate onebyte proposal. EEFA template evidence saved companion-template.json.
+
+## V3 closed; V4 continuation
+V3 completed10x24frames and server stopped0. Snapshots terminal-v3-0..9.snapshot.json durable. Initial traced24frames prove actual terminal entry; later traces disabled to avoid expensive unchanged timing. V3 reached PCM-owned pause atF1DF, descriptor9/requestFF, mainPCFE87 inside sample loop; expected scheduler gate, not freeze. Snapshot9 is exact continuation. V4 imports it (does not repeat earlier graphics), patches active PCM countEA/EB=1/0, descriptor0534=49 (next57 record is actual63sentinel), postdelay07AE=0; this lets existing return/increment/sentinel cleanup run. Exact patches terminal-v4-pcm-patches.json, raw descriptor matrix inspected. V4 bounded24frame segments and delay-only patches saved at each boundary.
+Structural review/proposal and localized rejection review now durable in structural-review.md; ledger exact.
+
+## Completed productive checkpoint / writes closed
+V4 restored exact V3snapshot9 and completed actualPCM sentinel cleanup; descriptor0/request63. Inventory PRESSSTART screen positively visited. V5 restored V4snapshot7, Start3/release240 progressed terminal task through reset: old tasks cleared,053c0, startup portrait cinematic shown terminal-v5-2.png. V3/V4/V5/decode servers stopped0. No further useful progression test required for this broad representative route; naturaldefeat/fullaudio remain separate limits.
+Combined3byteStaticCode proposal ready, exact actual17byteledger unchanged. BA95narrower extension not proposed due origin-minus-one competing contract. Structural/rejection review complete; independent disassembly next. All writes finished; handoff analysis/handoff-redirect-round-003.md.
+
+## Reopened coordinator consistency challenge
+Before disassembly, reconsider bounded fiveRTS island$a1e1..$a1e5. Prior rejection demanded finite service-domain proof; corrected narrower claim is uniform no-opCode block between independently established endpoints with four accepted return entries. No selector/domain or actual caller claim needed. Compare finite repeated-role evidence consistently withEEFA template, retrieve exact fourprimary accepted references and source endpoints, and append correction/proposal or reasoned rejection. Runtime complete; no replay.
+
+## Final corrected combined checkpoint
+Coordinator consistency review resolves$a1e3 as supported1byteStaticCode proposal from boundedfiveRTS island: four independent acceptedentryroles+endpoints+uniformity; finite service-domain requirement withdrawn. Exactprimaryroots andfreshdecode saved. Initialrejection preserved; correction appendedstructural-review.md. Finalbatchproposal-batch-v2.json proposes4bytes total (EEFA3+RTScenter1);actual17unknown unchanged,13/7wouldremain. Leads/pass/handoff amended. Runtimeendpointcomplete; no replay. Allwritesfinished; allownedserversstopped.

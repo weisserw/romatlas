@@ -1,0 +1,14 @@
+# Redirect round 001 handoff
+
+Research complete on pass-001; final editorial acceptance pending. No structural proposal or map/source mutation. Exact internal-map complement: **40,976 classified / 0 unknown**, 79 nonoverlapping ranges, NROM effective PRG banks [0,1,2,3]. [Residual ledger](redirect/round-001-static-audit/residual-ledger.json).
+
+Two ready **editorial-only** leads in [leads.json](leads.json), suitable for direct editorial acceptance work without an empty disassembly cycle:
+
+- **R001**: CPU $E725..$E74B / physical [$6735,$675C), pattern-tail comment incorrectly calls X a shift count. ASL's zero branch bypasses the final carry increment: X=max(popcount(OR)-1,0), so restart iff the OR of sixteen bytes has at least five set bits. Exhaustive 256-value static check preserved; no runtime/reachability claim.
+- **R002**: CPU $F69C..$F7C8 / physical [$76AC,$77D9), debug prose reverses axes: Left/Right selects fields, Up/Down edits. Display entry $F74C is RTS; configuration jumps stop there. Rendering body $F74D onward needs a separate entry contract; do not imply ordinary entry renders. Natural caller remains unresolved and no dead-code claim follows.
+
+Controller candidate resolved by independent serializer and action consumers: A=$01/drill, B=$02/pump. Source constants agree; generic mixed-input gameplay routes are not isolated control evidence. No need to reinterpret source from button prose.
+
+[Findings/triage and rejection reasoning](redirect/round-001-static-audit/findings.md) addresses audio identities, viewer natural entry, aggregate ownership, actor/tile identity and broad gameplay. Existing active-round and final-rollover routes are retained in scenarios; no repeated arbitrary gameplay/state sweep. Exact game meanings/purpose remain honest semantic limits, not unknown classification. No promising actionable structural continuation identified. Correct R001/R002 and all dependent summaries/reading copies, independently review, run fresh byte-identical verification and final acceptance audit. Neither earlier readability review flags nor this research establishes final editorial completion.
+
+Primary evidence: [immutable backing bytes](redirect/round-001-static-audit/bytes.json), [pattern source](redirect/round-001-static-audit/pattern.txt), [256-value result](redirect/round-001-static-audit/pattern-domain.json), [viewer source](redirect/round-001-static-audit/viewer.txt), [reproducer](redirect/round-001-static-audit/research.py). Input SHA-256 unchanged (`1bb89959ba8366a6610c820f7d42a8f59374b0d719741f0f95ce0e92700e71d7`). Prior commentary verification retained; no new rebuild was needed because source stayed unchanged. No toolkit issues found. No archive, publication, deletion, toolkit changes or ROM changes. Disk free approximately 29 GiB; scratch 4 KiB; cited evidence preserved.

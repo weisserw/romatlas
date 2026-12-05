@@ -1,0 +1,153 @@
+{
+  "version": 1,
+  "round": 1,
+  "phase": "redirect",
+  "trace_policy": "Bounded capacity1000 initially then0; aggregates cumulative across named snapshot branches, not a forward timeline; dropped detail expected. Requests JSONL contains exact inputs and budgets after natural entry.",
+  "milestones": [
+    {
+      "milestone": "copyright/title",
+      "status": "visited",
+      "reachability": "natural",
+      "recipe": "start emulator; frame request180 timeout10s stopped26; request60 timeout10s stopped54; trace disabled frame240 =>294; Start pressed2f/released; frame120 =>416; frame600 =>1016",
+      "evidence": [
+        "evidence/round-01/startup.png",
+        "evidence/round-01/start-pressed.png",
+        "evidence/round-01/menu.snapshot"
+      ]
+    },
+    {
+      "milestone": "normal cave gameplay (selector1)",
+      "status": "visited",
+      "reachability": "natural",
+      "recipe": "At frame1016 Start pressed2f/released then45f =>1063; save entry. right+A60f, release both; B15f/release.",
+      "evidence": [
+        "evidence/round-01/entry.snapshot",
+        "evidence/round-01/game-entry.png",
+        "evidence/round-01/cavern1-play.ppm"
+      ]
+    },
+    {
+      "milestone": "middle cave selector4",
+      "status": "visited",
+      "reachability": "artificial",
+      "recipe": "Restore entry; release A/B/right; write RAM7=[4], RAM0=[33,131];40f init;right+A30f then releases.",
+      "observed": "Changed cave layout/palette and depth460; movement exercised.",
+      "evidence": [
+        "evidence/round-01/cavern4-entry.png",
+        "evidence/round-01/cavern4-play.ppm",
+        "evidence/round-01/stage-init-decode.json"
+      ]
+    },
+    {
+      "milestone": "late cave selector7",
+      "status": "visited",
+      "reachability": "artificial",
+      "recipe": "Restore entry; release A/right; RAM7=[7],RAM0=[33,131];40f init;left+A20f/release.",
+      "observed": "Distinct pillars/late cave depth916, execution accepted after patch. Ordinal cave numbering not proven.",
+      "evidence": [
+        "evidence/round-01/cavern7-entry.png",
+        "evidence/round-01/cavern7-play.ppm"
+      ]
+    },
+    {
+      "milestone": "selector8 / ending shortcut attempt",
+      "status": "attempted",
+      "reachability": "artificial",
+      "recipe": "Restore entry; release A/right; RAM7=[8],RAM0=[33,131];40f init;right+A30f/release.",
+      "observed": "Black screen and PC$E9F8/$E9FB in banks12..15. Not successful gameplay or ending. Potential out-of-domain selector; do not retry unchanged.",
+      "evidence": [
+        "evidence/round-01/cavern8-entry.png",
+        "evidence/round-01/cavern8.snapshot"
+      ]
+    },
+    {
+      "milestone": "bonus room",
+      "status": "visited",
+      "reachability": "artificial",
+      "recipe": "Restore entry; release left/A; RAM7=[129],RAM0=[33,131];40f init;right20f/release.",
+      "observed": "BONUS text and goblets displayed, score changed to1000; movement exercised.",
+      "evidence": [
+        "evidence/round-01/bonus-attempt.png",
+        "evidence/round-01/bonus-play.ppm",
+        "evidence/round-01/bonus.snapshot"
+      ]
+    },
+    {
+      "milestone": "ending/credits",
+      "status": "visited",
+      "attempt_history": [
+        {
+          "round": 1,
+          "phase": "disassembly",
+          "status": "deferred",
+          "reason": "Selector8 did not initialize; actual exit/completion contract is unresolved. Investigate stage7 completion and bank3 state handlers; avoid arbitrary PC entry without initialized contract."
+        }
+      ],
+      "reachability": "artificial",
+      "recipe": "Restoreclean-cave7.snapshot (entryRAM7=7,RAM0=8321,40frames), releasebuttons, setRAM0=[40,254] for supportedFE28endinginit. Use20framecalls max10mops timeout10s traceoff; exactjournal/scripts retained.",
+      "observed": "Temple/fountain ending, CONGRATULATIONS / LOSTCITY, finalTOBECONTINUED message. Source-predicted stage15counter37 ->stage16counter80 ->0400bit20 completed; within161f continuation activeframehandler changedFE54->89E8 and title/highscore screen returned.",
+      "evidence": [
+        "/root/romatlas-batch/14603a1ec59f3ce277194056b7626a755c1c284d9358eb29903a98509331a4ba/workspace/analysis/redirect/r01-20261204-structural/ending-experiment-plan.json",
+        "/root/romatlas-batch/14603a1ec59f3ce277194056b7626a755c1c284d9358eb29903a98509331a4ba/workspace/analysis/redirect/r01-20261204-structural/ending-resumed-7.png",
+        "/root/romatlas-batch/14603a1ec59f3ce277194056b7626a755c1c284d9358eb29903a98509331a4ba/workspace/analysis/redirect/r01-20261204-structural/ending-text.png",
+        "/root/romatlas-batch/14603a1ec59f3ce277194056b7626a755c1c284d9358eb29903a98509331a4ba/workspace/analysis/redirect/r01-20261204-structural/ending-final-message.png",
+        "/root/romatlas-batch/14603a1ec59f3ce277194056b7626a755c1c284d9358eb29903a98509331a4ba/workspace/analysis/redirect/r01-20261204-structural/ending-terminal.png",
+        "/root/romatlas-batch/14603a1ec59f3ce277194056b7626a755c1c284d9358eb29903a98509331a4ba/workspace/analysis/redirect/r01-20261204-structural/ending-terminal-result.json",
+        "/root/romatlas-batch/14603a1ec59f3ce277194056b7626a755c1c284d9358eb29903a98509331a4ba/workspace/analysis/redirect/r01-20261204-structural/ending-terminal.snapshot"
+      ],
+      "limitations": "Artificialendingentry establishes this scenario, not ordinarygamecompletion. No fullhardware/gamecompatibility claim."
+    },
+    {
+      "milestone": "boss/encounter systems",
+      "status": "attempted",
+      "reason": "No distinctboss entry/acceptancecontract was identified fromthis source evidence. Arbitraryactorstateforcing wouldnot establish thatmilestone; exhaustiveencounterpermutations are not required.",
+      "attempt_history": [
+        {
+          "phase": "disassembly",
+          "status": "deferred",
+          "reason": "Caves and bonus representative visits done; special encounter triggers require late progression/consumer research."
+        }
+      ],
+      "recipe": "Representative specialcaves3/6 initializedwithsupported8321handler; right+A20frames thenB10frames after40frameinit, releases reasserted.",
+      "observed": "Distinctlayouts andresponsivegameplay exercised; special15-byte actorinitializers recovered. No separatelyidentifiedbossdepiction verified.",
+      "evidence": [
+        "/root/romatlas-batch/14603a1ec59f3ce277194056b7626a755c1c284d9358eb29903a98509331a4ba/workspace/analysis/redirect/r01-20261204-structural/special-3-play.png",
+        "/root/romatlas-batch/14603a1ec59f3ce277194056b7626a755c1c284d9358eb29903a98509331a4ba/workspace/analysis/redirect/r01-20261204-structural/special-6-play.png",
+        "/root/romatlas-batch/14603a1ec59f3ce277194056b7626a755c1c284d9358eb29903a98509331a4ba/workspace/analysis/redirect/r01-20261204-structural/helper-tail-data.json"
+      ]
+    },
+    {
+      "milestone": "special cave selector3",
+      "status": "visited",
+      "reachability": "artificial",
+      "recipe": "Restoreentry.snapshot; releaseA/B/left/right/start; RAM7=[3],RAM0=[33,131];2*20framesinit;right+A20frames;release;B10frames;release. Per-call10mops/10s,traceoff.",
+      "observed": "Distinctcavelayout, movement/actioninputs exercised. Ordinallevelnumbering/bossidentity notasserted.",
+      "evidence": [
+        "/root/romatlas-batch/14603a1ec59f3ce277194056b7626a755c1c284d9358eb29903a98509331a4ba/workspace/analysis/redirect/r01-20261204-structural/special-3-state.json",
+        "/root/romatlas-batch/14603a1ec59f3ce277194056b7626a755c1c284d9358eb29903a98509331a4ba/workspace/analysis/redirect/r01-20261204-structural/special-3-play.png",
+        "/root/romatlas-batch/14603a1ec59f3ce277194056b7626a755c1c284d9358eb29903a98509331a4ba/workspace/analysis/redirect/r01-20261204-structural/special-3.snapshot",
+        "/root/romatlas-batch/14603a1ec59f3ce277194056b7626a755c1c284d9358eb29903a98509331a4ba/workspace/analysis/redirect/r01-20261204-structural/progression_more.py"
+      ]
+    },
+    {
+      "milestone": "special cave selector6",
+      "status": "visited",
+      "reachability": "artificial",
+      "recipe": "Restoreentry.snapshot; releaseA/B/left/right/start; RAM7=[6],RAM0=[33,131];2*20framesinit;right+A20frames;release;B10frames;release. Per-call10mops/10s,traceoff.",
+      "observed": "Distinctcavelayout, movement/actioninputs exercised. Ordinallevelnumbering/bossidentity notasserted.",
+      "evidence": [
+        "/root/romatlas-batch/14603a1ec59f3ce277194056b7626a755c1c284d9358eb29903a98509331a4ba/workspace/analysis/redirect/r01-20261204-structural/special-6-state.json",
+        "/root/romatlas-batch/14603a1ec59f3ce277194056b7626a755c1c284d9358eb29903a98509331a4ba/workspace/analysis/redirect/r01-20261204-structural/special-6-play.png",
+        "/root/romatlas-batch/14603a1ec59f3ce277194056b7626a755c1c284d9358eb29903a98509331a4ba/workspace/analysis/redirect/r01-20261204-structural/special-6.snapshot",
+        "/root/romatlas-batch/14603a1ec59f3ce277194056b7626a755c1c284d9358eb29903a98509331a4ba/workspace/analysis/redirect/r01-20261204-structural/progression_more.py"
+      ]
+    }
+  ],
+  "redirect_attempt": "/root/romatlas-batch/14603a1ec59f3ce277194056b7626a755c1c284d9358eb29903a98509331a4ba/workspace/analysis/redirect/r01-20261204-structural",
+  "redirect_notes": [
+    "Priorselector8blackloader failure ispreserved; no unchangedretry.",
+    "Initialtrace-heavy120frameendingcall timedout aftersuccessful40framecapture; resumed withtraceoff20framecalls.",
+    "ending-completed.snapshot isintermediate stage15 despiteits historicalfilename; ending-terminal.snapshot andending-terminal-result.json proveactualreturn.",
+    "Firstterminalcaptureafterimportrequiredarenderedframe; correctedread-onlyrequestbyadvancingoneframe. Notanemulator/gamefailure."
+  ]
+}

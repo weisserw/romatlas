@@ -1,0 +1,150 @@
+{
+  "version": 1,
+  "round": 1,
+  "context": {
+    "prg_banks": [
+      0,
+      1,
+      0,
+      1
+    ]
+  },
+  "routes_script": "analysis/round1/progress-game.py",
+  "milestones": [
+    {
+      "id": "title",
+      "status": "visited",
+      "route": "Reset idle80; Select 0/1/2 times 2frames + release2; Start2; idle180; right/up/A/left10 each",
+      "result": "Title initialized at frame80",
+      "evidence": [
+        "analysis/round1/boot.png"
+      ],
+      "reachability": "natural"
+    },
+    {
+      "id": "calculate-a",
+      "status": "visited",
+      "route": "Reset idle80; Select 0/1/2 times 2frames + release2; Start2; idle180; right/up/A/left10 each",
+      "result": "Active beginner calculation; target +25 and characters/vines visible",
+      "evidence": [
+        "analysis/round1/played-a.png"
+      ],
+      "reachability": "natural"
+    },
+    {
+      "id": "calculate-b",
+      "status": "visited",
+      "route": "Reset idle80; Select 0/1/2 times 2frames + release2; Start2; idle180; right/up/A/left10 each",
+      "result": "Active advanced calculation; target -774, initial player values -150",
+      "evidence": [
+        "analysis/round1/played-b.png"
+      ],
+      "reachability": "natural"
+    },
+    {
+      "id": "exercise-menu",
+      "status": "visited",
+      "route": "Reset idle80; Select 0/1/2 times 2frames + release2; Start2; idle180; right/up/A/left10 each",
+      "result": "Exercise problem-type selection menu visited",
+      "evidence": [
+        "analysis/round1/played-exercise.png"
+      ],
+      "reachability": "natural"
+    },
+    {
+      "id": "exercise-problem",
+      "status": "visited",
+      "route": "analysis/redirect/round1-contracts-20261204/exercise-v3.py",
+      "result": "Supported mode3/type1 transition generated visible47+26 with computed/expected73, count1 phase6; bounded right/up/A/left/B exercised.",
+      "evidence": [
+        "analysis/redirect/round1-contracts-20261204/gameplay-results.md",
+        "analysis/redirect/round1-contracts-20261204/v3-initialized.png",
+        "analysis/redirect/round1-contracts-20261204/v3-mechanics.png",
+        "analysis/redirect/round1-contracts-20261204/v3-initialized-emulator.memory.json"
+      ],
+      "reachability": "artificial",
+      "patch": {
+        "041f": 1,
+        "004a": 3,
+        "0039": 122,
+        "0048": 0,
+        "00ea": 1,
+        "00ec": 5
+      }
+    },
+    {
+      "id": "calculation-five-apple-win",
+      "status": "visited",
+      "route": "analysis/round1/win-shortcut.py",
+      "patch": {
+        "ram_05c7": [
+          4
+        ],
+        "ram_01fc": [
+          116,
+          196
+        ],
+        "registers": {
+          "pc": 57572,
+          "x": 0,
+          "stack": 251
+        }
+      },
+      "result": "Artificial award call succeeded: victory pose/jump visible at left WIN after50frames; artificial true, no claim natural win route. RAM counter>=5 path resets counters and selects timed transition.",
+      "reachability": "artificial",
+      "evidence": [
+        "analysis/round1/win.png",
+        "analysis/round1/win-state.json",
+        "analysis/round1/win-summary.json"
+      ]
+    },
+    {
+      "id": "exercise-ten-problem-terminal",
+      "status": "visited",
+      "reachability": "artificial",
+      "route": "analysis/redirect/round1-contracts-20261204/terminal.py and terminal-finish.py",
+      "result": "Patch count10 phase30 delay0 followed actual accepted session result transition; timer shortcut85/divider0 then actual title reset, count0 and frame-enable0. No claim ten natural solves or credits.",
+      "evidence": [
+        "analysis/redirect/round1-contracts-20261204/gameplay-results.md",
+        "analysis/redirect/round1-contracts-20261204/terminal-transition.png",
+        "analysis/redirect/round1-contracts-20261204/terminal-finished.png",
+        "analysis/redirect/round1-contracts-20261204/terminal-finished-emulator.memory.json"
+      ]
+    },
+    {
+      "id": "bosses-credits",
+      "status": "unavailable",
+      "reason": "Game observed arithmetic modes; no evidence for conventional levels/bosses/credits. Calculation five-apple victory and ten-problem exercise summary are relevant terminal milestones."
+    },
+    {
+      "id": "exercise-multiplication",
+      "status": "visited",
+      "reachability": "artificial",
+      "route": "analysis/redirect/round1-contracts-20261204/arithmetic-variants.py",
+      "result": "Valid type5 phase5 generation from initialized snapshot, then right/A/B; visible2x3, computed6",
+      "evidence": [
+        "analysis/redirect/round1-contracts-20261204/variant-5.png",
+        "analysis/redirect/round1-contracts-20261204/variant-5-emulator.memory.json",
+        "analysis/redirect/round1-contracts-20261204/gameplay-results.md"
+      ]
+    },
+    {
+      "id": "exercise-division",
+      "status": "visited",
+      "reachability": "artificial",
+      "route": "analysis/redirect/round1-contracts-20261204/arithmetic-variants.py",
+      "result": "Valid type9 phase5 generation from initialized snapshot, then right/A/B; visible52/1 long division, transformed layout12",
+      "evidence": [
+        "analysis/redirect/round1-contracts-20261204/variant-9.png",
+        "analysis/redirect/round1-contracts-20261204/variant-9-emulator.memory.json",
+        "analysis/redirect/round1-contracts-20261204/gameplay-results.md"
+      ]
+    }
+  ],
+  "round2_review": {
+    "status": "reused",
+    "evidence": "analysis/redirect/round1-contracts-20261204/gameplay-results.md",
+    "result": "Successful initialized addition/multiplication/division and session exit-to-title routes reviewed; artificial provenance preserved. No changed gameplay question; no repeated scenarios.",
+    "structural_evidence": "analysis/round2/review.md"
+  }
+}

@@ -1,0 +1,7 @@
+# Final editorial user-fallback handoff
+
+Final acceptance PASS: independent targeted human/source review, strict supported audit, separate fresh byte-identical verify and refreshed read. Source SHA256 384ec85ae0585c4ae2333ad62d936881a91dcd70c5fe377724328bed0da41337. All 18 inventory entries/363 meaningful units reviewed; exact prior unit/source-link credit retained, full physical partition has no gaps or overlaps. All 17 evidence-backed regions unchanged; sole source delta is two honest boundary comments. No pending readability/editorial frontier.
+
+Annotation 100% (24592 bytes), evidence-backed classification 24589 bytes. Physical [1686,1689), CPU [C686,C689), mirror [8686,8689), effective banks [0,1,0,1] is explicit user-directed Manual generic Data. Meaning and alternative-entry/code-data ambiguity remain unresolved; no new evidence/reachability claim. Existing dispatch, serializer bounds/overflow and other uncertainties retained.
+
+Human/source-linked acceptance: commentary/editorial-audit.md. Current hashes, independent inventory invariants and gate results: analysis/final-editorial-user-fallback/acceptance-evidence.json. Prior acceptance records preserved under their original locations; current pre-acceptance metadata saved in analysis/final-editorial-user-fallback/pre-acceptance/. Historical earlier incomplete/unknown claims in commentary/progress.md explicitly marked superseded. ROM unchanged; no toolkit/map/source-code edits, new issues, archive execution, deletion, research or publication. All source/assets remain local.

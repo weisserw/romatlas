@@ -1,0 +1,452 @@
+{
+  "version": 1,
+  "phase": "disassembly-round-001",
+  "bank_context": {
+    "prg_banks": [
+      0,
+      1,
+      2,
+      3
+    ]
+  },
+  "tracing": {
+    "enabled": true,
+    "kinds": [
+      "Instruction"
+    ],
+    "capacity": 0,
+    "note": "Detail drops intentional; aggregate_dropped=0 in retained final batches."
+  },
+  "milestones": [
+    {
+      "milestone": "Title/menu",
+      "status": "visited",
+      "route": {
+        "inputs": [
+          {
+            "buttons": [],
+            "frames": 60
+          },
+          {
+            "buttons": [
+              "start"
+            ],
+            "frames": 2
+          },
+          {
+            "buttons": [],
+            "frames": 60
+          },
+          {
+            "buttons": [
+              "right",
+              "a"
+            ],
+            "frames": 60
+          },
+          {
+            "buttons": [
+              "right",
+              "b"
+            ],
+            "frames": 120
+          },
+          {
+            "buttons": [
+              "right",
+              "a",
+              "b"
+            ],
+            "frames": 120
+          },
+          {
+            "buttons": [],
+            "frames": 60
+          }
+        ]
+      },
+      "observed_result": "Early Start during title scroll ineffective; settled title identifies Dig Dug II.",
+      "evidence": [
+        "analysis/disassembly-round-001/runtime-0.png",
+        "analysis/disassembly-round-001/runtime-3.png",
+        "analysis/disassembly-round-001/runtime.snapshot.json"
+      ],
+      "artificial": false
+    },
+    {
+      "milestone": "Built-in round select",
+      "status": "visited",
+      "route": {
+        "snapshot": "analysis/disassembly-round-001/runtime.snapshot.json",
+        "inputs": [
+          {
+            "buttons": [
+              "select",
+              "a",
+              "start"
+            ],
+            "frames": 2
+          },
+          {
+            "buttons": [],
+            "frames": 20
+          }
+        ]
+      },
+      "observed_result": "READY round selection; maxima RAM $05F2/$05F3=71.",
+      "evidence": [
+        "analysis/disassembly-round-001/level-select.snapshot.json",
+        "analysis/disassembly-round-001/level-select-ram.json"
+      ],
+      "artificial": false
+    },
+    {
+      "milestone": "Round 1 active gameplay",
+      "status": "visited",
+      "route": {
+        "snapshot": "analysis/disassembly-round-001/level-select.snapshot.json",
+        "inputs": [
+          {
+            "buttons": [
+              "a"
+            ],
+            "frames": 2
+          },
+          {
+            "buttons": [],
+            "frames": 260
+          },
+          {
+            "buttons": [
+              "right",
+              "a"
+            ],
+            "frames": 20
+          },
+          {
+            "buttons": [
+              "down",
+              "b"
+            ],
+            "frames": 20
+          },
+          {
+            "buttons": [
+              "left",
+              "a"
+            ],
+            "frames": 20
+          }
+        ]
+      },
+      "observed_result": "Active island and player/enemies confirmed; 128 expanded terrain cells match physical round 1 record.",
+      "evidence": [
+        "analysis/disassembly-round-001/play-1.snapshot.json",
+        "analysis/disassembly-round-001/play-1-0.png",
+        "analysis/disassembly-round-001/runtime-verification.json"
+      ],
+      "artificial": false
+    },
+    {
+      "milestone": "Round 15 active gameplay",
+      "status": "visited",
+      "route": {
+        "snapshot": "analysis/disassembly-round-001/level-select.snapshot.json",
+        "patches": [
+          {
+            "space": "ram",
+            "address": 601,
+            "bytes": [
+              14
+            ]
+          }
+        ],
+        "inputs": [
+          {
+            "buttons": [
+              "a"
+            ],
+            "frames": 2
+          },
+          {
+            "buttons": [],
+            "frames": 120
+          }
+        ],
+        "ready_patch": {
+          "space": "ram",
+          "address": 557,
+          "bytes": [
+            1
+          ]
+        },
+        "after_patch": [
+          {
+            "buttons": [],
+            "frames": 20
+          },
+          {
+            "buttons": [
+              "right",
+              "a"
+            ],
+            "frames": 5
+          },
+          {
+            "buttons": [
+              "down",
+              "b"
+            ],
+            "frames": 5
+          },
+          {
+            "buttons": [
+              "left",
+              "a"
+            ],
+            "frames": 5
+          }
+        ],
+        "execution_budget": {
+          "chunk_frames": 20,
+          "max_operations": 1000000,
+          "timeout_ms": 30000
+        }
+      },
+      "observed_result": "Distinct island, initialized enemies and movement/pump/drill input exercise confirmed. All 128 terrain cells match chosen physical record. HUD round number was drawn before patch and can remain stale.",
+      "evidence": [
+        "analysis/disassembly-round-001/finish-15.snapshot.json",
+        "analysis/disassembly-round-001/runtime-verification.json"
+      ],
+      "artificial": true
+    },
+    {
+      "milestone": "Round 40 active gameplay",
+      "status": "visited",
+      "route": {
+        "snapshot": "analysis/disassembly-round-001/level-select.snapshot.json",
+        "patches": [
+          {
+            "space": "ram",
+            "address": 601,
+            "bytes": [
+              39
+            ]
+          }
+        ],
+        "inputs": [
+          {
+            "buttons": [
+              "a"
+            ],
+            "frames": 2
+          },
+          {
+            "buttons": [],
+            "frames": 120
+          }
+        ],
+        "ready_patch": {
+          "space": "ram",
+          "address": 557,
+          "bytes": [
+            1
+          ]
+        },
+        "after_patch": [
+          {
+            "buttons": [],
+            "frames": 20
+          },
+          {
+            "buttons": [
+              "right",
+              "a"
+            ],
+            "frames": 5
+          },
+          {
+            "buttons": [
+              "down",
+              "b"
+            ],
+            "frames": 5
+          },
+          {
+            "buttons": [
+              "left",
+              "a"
+            ],
+            "frames": 5
+          }
+        ],
+        "execution_budget": {
+          "chunk_frames": 20,
+          "max_operations": 1000000,
+          "timeout_ms": 30000
+        }
+      },
+      "observed_result": "Distinct island, initialized enemies and movement/pump/drill input exercise confirmed. All 128 terrain cells match chosen physical record. HUD round number was drawn before patch and can remain stale.",
+      "evidence": [
+        "analysis/disassembly-round-001/finish-40.snapshot.json",
+        "analysis/disassembly-round-001/runtime-verification.json"
+      ],
+      "artificial": true
+    },
+    {
+      "milestone": "Round 72 active gameplay",
+      "status": "visited",
+      "route": {
+        "snapshot": "analysis/disassembly-round-001/level-select.snapshot.json",
+        "patches": [
+          {
+            "space": "ram",
+            "address": 601,
+            "bytes": [
+              71
+            ]
+          }
+        ],
+        "inputs": [
+          {
+            "buttons": [
+              "a"
+            ],
+            "frames": 2
+          },
+          {
+            "buttons": [],
+            "frames": 0
+          }
+        ],
+        "ready_patch": {
+          "space": "ram",
+          "address": 557,
+          "bytes": [
+            1
+          ]
+        },
+        "after_patch": [
+          {
+            "buttons": [],
+            "frames": 20
+          },
+          {
+            "buttons": [
+              "right",
+              "a"
+            ],
+            "frames": 20
+          },
+          {
+            "buttons": [
+              "down",
+              "b"
+            ],
+            "frames": 20
+          },
+          {
+            "buttons": [
+              "left",
+              "a"
+            ],
+            "frames": 20
+          }
+        ],
+        "execution_budget": {
+          "chunk_frames": 20,
+          "max_operations": 1000000,
+          "timeout_ms": 30000
+        }
+      },
+      "observed_result": "Distinct island, initialized enemies and movement/pump/drill input exercise confirmed. All 128 terrain cells match chosen physical record. HUD round number was drawn before patch and can remain stale.",
+      "evidence": [
+        "analysis/disassembly-round-001/play-72.snapshot.json",
+        "analysis/disassembly-round-001/runtime-verification.json"
+      ],
+      "artificial": true
+    },
+    {
+      "milestone": "Round 72 rollover/terminal route",
+      "status": "visited",
+      "route": {
+        "snapshot": "analysis/disassembly-round-001/play-72.snapshot.json",
+        "patches": [
+          {
+            "space": "ram",
+            "address": 603,
+            "bytes": [
+              1
+            ]
+          },
+          {
+            "space": "ram",
+            "address": 559,
+            "bytes": [
+              0
+            ]
+          },
+          {
+            "space": "ram",
+            "address": 556,
+            "bytes": [
+              0
+            ]
+          }
+        ],
+        "inputs": [
+          {
+            "buttons": [],
+            "frames": 10
+          },
+          {
+            "buttons": [
+              "right",
+              "a"
+            ],
+            "frames": 5
+          },
+          {
+            "buttons": [
+              "down",
+              "b"
+            ],
+            "frames": 5
+          },
+          {
+            "buttons": [
+              "left",
+              "a"
+            ],
+            "frames": 5
+          }
+        ]
+      },
+      "observed_result": "Normal C8CF round-clear transition wraps selector 71 to 0, clears remembered maximum and sets difficulty flag $05F5=$10; Round 1 READY appears, no ending in this transition.",
+      "evidence": [
+        "analysis/disassembly-round-001/finish-rollover.snapshot.json",
+        "analysis/disassembly-round-001/finish-rollover.png",
+        "analysis/disassembly-round-001/runtime-verification.json"
+      ],
+      "artificial": true
+    },
+    {
+      "milestone": "Other bosses/ending/credits",
+      "status": "unavailable",
+      "route": {},
+      "observed_result": "No separate boss/credits route identified. Practical final-round shortcut and rollover tested; no exhaustive absence claim.",
+      "evidence": [
+        "analysis/disassembly-round-001/runtime-verification.json"
+      ],
+      "artificial": false
+    },
+    {
+      "milestone": "Death/game-over/two-player variations",
+      "status": "deferred",
+      "route": {},
+      "observed_result": "Additional permutations deferred to semantic work: no structural unknowns remain; broad representative rounds and terminal rollover already exercised.",
+      "evidence": [],
+      "artificial": false
+    }
+  ]
+}

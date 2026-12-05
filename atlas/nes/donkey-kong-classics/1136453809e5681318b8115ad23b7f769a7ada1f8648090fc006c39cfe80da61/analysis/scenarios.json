@@ -1,0 +1,587 @@
+{
+  "version": 1,
+  "history": [
+    {
+      "id": "r1-startup",
+      "milestone": "Compilation title and Donkey Kong selection",
+      "route": [
+        {
+          "buttons": [],
+          "frames": 38
+        },
+        {
+          "buttons": [
+            "start"
+          ],
+          "frames": 1
+        },
+        {
+          "buttons": [],
+          "frames": 67
+        }
+      ],
+      "observed_result": "Title confirms Donkey Kong Classics; blank transition at frame106, gameplay not yet confirmed",
+      "status": "attempted",
+      "evidence": [
+        "analysis/scratch/title.png",
+        "analysis/scratch/game2.png"
+      ],
+      "context": {
+        "prg_banks": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      "notes": "First stepping calls timed out after partial progress. Replaying bounded standalone batch with durable snapshot exports."
+    },
+    {
+      "milestone": "DK later platforms and rescue/loop",
+      "status": "deferred",
+      "reason": "Investigate stage/transition RAM contracts after active gameplay established"
+    },
+    {
+      "milestone": "DK Jr four stages and rescue/loop",
+      "status": "deferred",
+      "reason": "Select second title and investigate stage/transition RAM contracts"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "r1-dk1",
+      "milestone": "DK barrels",
+      "status": "visited",
+      "artificial": false,
+      "context": {
+        "prg_banks": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      "route": [
+        {
+          "snapshot": "analysis/dk-stage1.snapshot.json"
+        },
+        {
+          "buttons": [
+            "start"
+          ],
+          "frames": 10
+        },
+        {
+          "buttons": [],
+          "frames": 180
+        },
+        {
+          "buttons": [
+            "a"
+          ],
+          "frames": 10
+        },
+        {
+          "buttons": [],
+          "frames": 180
+        }
+      ],
+      "observed_result": "Active barrels stage rendered. Subsequent right60 moved sprite X; jumping/climbing exercised in representative audit. First 2-frame Start pulse was missed.",
+      "evidence": [
+        "analysis/after-start.snapshot.json",
+        "analysis/release.png",
+        "analysis/dk-right.ppm",
+        "analysis/dk-observed.json"
+      ]
+    },
+    {
+      "id": "r1-dk3",
+      "milestone": "DK elevators",
+      "status": "visited",
+      "artificial": true,
+      "context": {
+        "prg_banks": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      "route": [
+        {
+          "snapshot": "analysis/after-start.snapshot.json",
+          "buttons": []
+        },
+        {
+          "patches": [
+            {
+              "address": 83,
+              "bytes": [
+                3
+              ]
+            },
+            {
+              "address": 79,
+              "bytes": [
+                0
+              ]
+            },
+            {
+              "address": 67,
+              "bytes": [
+                115
+              ]
+            }
+          ]
+        },
+        {
+          "buttons": [],
+          "frames": 180
+        },
+        {
+          "buttons": [
+            "right",
+            "a"
+          ],
+          "frames": 30
+        },
+        {
+          "buttons": [
+            "up"
+          ],
+          "frames": 30
+        }
+      ],
+      "observed_result": "Distinct stage rendered and mechanics executed. Stage3 used timer73 and retained old background remnants; improved stage4 timer75 includes clear. No natural progression claim.",
+      "evidence": [
+        "analysis/dk-stage3.snapshot.json",
+        "analysis/dk-stage3.png"
+      ]
+    },
+    {
+      "id": "r1-dk4",
+      "milestone": "DK rivets",
+      "status": "visited",
+      "artificial": true,
+      "context": {
+        "prg_banks": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      "route": [
+        {
+          "snapshot": "analysis/after-start.snapshot.json",
+          "buttons": []
+        },
+        {
+          "patches": [
+            {
+              "address": 83,
+              "bytes": [
+                4
+              ]
+            },
+            {
+              "address": 79,
+              "bytes": [
+                0
+              ]
+            },
+            {
+              "address": 67,
+              "bytes": [
+                117
+              ]
+            }
+          ]
+        },
+        {
+          "buttons": [],
+          "frames": 240
+        },
+        {
+          "buttons": [
+            "right",
+            "a"
+          ],
+          "frames": 30
+        },
+        {
+          "buttons": [],
+          "frames": 0
+        }
+      ],
+      "observed_result": "Distinct stage rendered and mechanics executed. Stage3 used timer73 and retained old background remnants; improved stage4 timer75 includes clear. No natural progression claim.",
+      "evidence": [
+        "analysis/dk-rivets.snapshot.json",
+        "analysis/dk-rivets.png"
+      ]
+    },
+    {
+      "id": "r1-dk-rescue",
+      "milestone": "DK rescue and loop",
+      "status": "visited",
+      "artificial": true,
+      "context": {
+        "prg_banks": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      "route": [
+        {
+          "snapshot": "analysis/dk-rivets.snapshot.json",
+          "buttons": []
+        },
+        {
+          "patches": [
+            {
+              "address": 193,
+              "bytes": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "buttons": [],
+          "frames": 120,
+          "repeat": 5
+        }
+      ],
+      "observed_result": "Completion scanner ran: stage4->1 and loop0->1; falling Kong/heart rescue rendered. Earlier patches9A=1/044F=8 bypassed prerequisite stage increment and were unsuccessful; preserved in dk-rivet-rescue-results.json.",
+      "evidence": [
+        "analysis/dk-true-rescue-results.json",
+        "analysis/dk-true-rescue-4.png",
+        "analysis/dk-true-rescue.snapshot.json"
+      ]
+    },
+    {
+      "id": "r1-jr1",
+      "milestone": "DK Jr vines",
+      "status": "visited",
+      "artificial": false,
+      "context": {
+        "prg_banks": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      "route": [
+        {
+          "snapshot": "analysis/title.snapshot.json",
+          "buttons": [
+            "right"
+          ],
+          "frames": 10
+        },
+        {
+          "buttons": [],
+          "frames": 10
+        },
+        {
+          "buttons": [
+            "start"
+          ],
+          "frames": 10
+        },
+        {
+          "buttons": [],
+          "frames": 240
+        }
+      ],
+      "observed_result": "Menu selected Jr and active first vines stage rendered; climbing exercised in representative audit.",
+      "evidence": [
+        "analysis/jr-selection.png",
+        "analysis/jr-stage1.png",
+        "analysis/jr-stage1.snapshot.json"
+      ]
+    },
+    {
+      "id": "r1-jr2",
+      "milestone": "DK Jr springboard/vines",
+      "status": "visited",
+      "artificial": true,
+      "context": {
+        "prg_banks": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      "route": [
+        {
+          "snapshot": "analysis/jr-stage1.snapshot.json",
+          "buttons": []
+        },
+        {
+          "patches": [
+            {
+              "address": 74,
+              "bytes": [
+                2
+              ]
+            },
+            {
+              "address": 70,
+              "bytes": [
+                0
+              ]
+            },
+            {
+              "address": 57,
+              "bytes": [
+                117
+              ]
+            }
+          ]
+        },
+        {
+          "buttons": [],
+          "frames": 240
+        },
+        {
+          "buttons": [
+            "right",
+            "a"
+          ],
+          "frames": 30
+        },
+        {
+          "buttons": [
+            "up"
+          ],
+          "frames": 30
+        },
+        {
+          "buttons": [],
+          "frames": 0
+        }
+      ],
+      "observed_result": "Distinct initialized stage rendered; movement/jump/climb input executed.",
+      "evidence": [
+        "analysis/jr-later-results.json",
+        "analysis/jr-stage2.png",
+        "analysis/jr-stage2.snapshot.json"
+      ]
+    },
+    {
+      "id": "r1-jr3",
+      "milestone": "DK Jr electrical platforms",
+      "status": "visited",
+      "artificial": true,
+      "context": {
+        "prg_banks": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      "route": [
+        {
+          "snapshot": "analysis/jr-stage1.snapshot.json",
+          "buttons": []
+        },
+        {
+          "patches": [
+            {
+              "address": 74,
+              "bytes": [
+                3
+              ]
+            },
+            {
+              "address": 70,
+              "bytes": [
+                0
+              ]
+            },
+            {
+              "address": 57,
+              "bytes": [
+                117
+              ]
+            }
+          ]
+        },
+        {
+          "buttons": [],
+          "frames": 240
+        },
+        {
+          "buttons": [
+            "right",
+            "a"
+          ],
+          "frames": 30
+        },
+        {
+          "buttons": [
+            "up"
+          ],
+          "frames": 30
+        },
+        {
+          "buttons": [],
+          "frames": 0
+        }
+      ],
+      "observed_result": "Distinct initialized stage rendered; movement/jump/climb input executed.",
+      "evidence": [
+        "analysis/jr-later-results.json",
+        "analysis/jr-stage3.png",
+        "analysis/jr-stage3.snapshot.json"
+      ]
+    },
+    {
+      "id": "r1-jr4",
+      "milestone": "DK Jr keys/chains",
+      "status": "visited",
+      "artificial": true,
+      "context": {
+        "prg_banks": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      "route": [
+        {
+          "snapshot": "analysis/jr-stage1.snapshot.json",
+          "buttons": []
+        },
+        {
+          "patches": [
+            {
+              "address": 74,
+              "bytes": [
+                4
+              ]
+            },
+            {
+              "address": 70,
+              "bytes": [
+                0
+              ]
+            },
+            {
+              "address": 57,
+              "bytes": [
+                117
+              ]
+            }
+          ]
+        },
+        {
+          "buttons": [],
+          "frames": 240
+        },
+        {
+          "buttons": [
+            "right",
+            "a"
+          ],
+          "frames": 30
+        },
+        {
+          "buttons": [
+            "up"
+          ],
+          "frames": 30
+        },
+        {
+          "buttons": [],
+          "frames": 0
+        }
+      ],
+      "observed_result": "Distinct initialized stage rendered; movement/jump/climb input executed.",
+      "evidence": [
+        "analysis/jr-later-results.json",
+        "analysis/jr-stage4.png",
+        "analysis/jr-stage4.snapshot.json"
+      ]
+    },
+    {
+      "id": "r1-jr-rescue",
+      "milestone": "DK Jr rescue and loop",
+      "status": "visited",
+      "artificial": true,
+      "context": {
+        "prg_banks": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      "route": [
+        {
+          "snapshot": "analysis/jr-stage4.snapshot.json",
+          "buttons": []
+        },
+        {
+          "patches": [
+            {
+              "address": 83,
+              "bytes": [
+                6
+              ]
+            }
+          ]
+        },
+        {
+          "buttons": [],
+          "frames": 120,
+          "repeat": 6
+        }
+      ],
+      "observed_result": "Key completion consumer entered rescue; cage opened/reunion rendered, stage4->1 and loop0->1, next-loop vines stage shown.",
+      "evidence": [
+        "analysis/jr-rescue-results.json",
+        "analysis/jr-rescue-2.png",
+        "analysis/jr-rescue-5.png",
+        "analysis/jr-rescue.snapshot.json"
+      ]
+    }
+  ],
+  "attempts": [
+    {
+      "id": "r1-invalid-stage2",
+      "status": "attempted",
+      "recipe": "DK $53=2,$4F=0,$43=$73 from after-start snapshot",
+      "result": "Barrel-like unsupported configuration. Engine $8FB5 explicitly skips selector2; no visit claim. Do not repeat.",
+      "evidence": [
+        "analysis/dk-stage2.png",
+        "analysis/dk-later-results.json"
+      ]
+    },
+    {
+      "id": "r1-partial-trace-timeouts",
+      "status": "attempted",
+      "result": "180/240-frame trace-heavy calls timed out with partial progress. Replaced by untraced progression and 1-frame Instruction aggregates; all scratch retained."
+    }
+  ],
+  "audit": {
+    "recipe": "For each seven milestone snapshots: disable tracing, import, reassert Up, clear trace, enable Instruction aggregate capacity0, frame1 timeout5000, disable, page coverage1000.",
+    "evidence": "analysis/representative-coverage-audit.json",
+    "summary": "analysis/execution-summary.json",
+    "detail_drop_note": "capacity0 intentionally retains no detail; aggregate instruction coverage retained and fully paged."
+  }
+}

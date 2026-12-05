@@ -1,0 +1,11 @@
+# Game familiarization
+
+Rendered title: Donkey Kong Classics, ©1981/1983 Nintendo, compilation ©1988. Mapper 3/CNROM, fixed 32KiB PRG; version/region not independently established.
+
+Manual transcription consulted 2026-12-04: https://www.world-of-nintendo.com/manuals/nes/donkey_kong_classics.shtml (Nintendo manual; transcription provenance uncertain). Select or control pad chooses game and A/B difficulty/player count; Start or A/B begins. A jumps, directions move/climb; Start pauses. DK has three rounds (barrels, elevators, rivets), rescuing Pauline loops at greater difficulty. DK Jr has four rounds; first three reach key, fourth push six keys to release cage, then loops. No distinct credits/finite ending claimed. These route/controls facts are external hypotheses pending runtime confirmation.
+
+Runtime startup/menu shown. First 2-frame Start pulse did not leave menu; 10-frame Start hold triggered RAM PC=$003B, consistent with game switching/copy setup; subsequent output under inspection. Use longer press and explicit release. Snapshots, input recipes and exact results belong in scenarios.json.
+
+Round1 confirmed runtime: all three playable DK layouts and four Jr layouts rendered and exercised with movement/jump/climb input. DK internal stage values are 1,3,4: $8FB5 increments and explicitly skips2. Artificial selector2 is not a valid milestone. DK $53 is stage, $54 loop, $4F active, $43 transition timer; choosing timer $75 includes screen clear ($73 alone leaves remnants). Jr $4A stage, $4B loop, $46 active, $39 transition timer; use $75 for screen clear and standard setup. These recipes initialize stage state through the game's existing transitions rather than merely changing display numbers.
+
+Artificial terminal milestones confirmed: DK rivet flags $C1..$C8=1 trigger inspected completion scanner at $8F82, stage rolls from4 to1 and loop increments0->1; rescue image shows falling Donkey Kong, Pauline/Mario heart. Jr completed-key count $53=6 triggers $C5B4, then cage rescue and stage4->1/loop0->1; final frame is stage1 with increased loop. Natural traversal of these endings is not claimed. These games loop; no separate credits expected from the manual. Input/replay and snapshots in scenarios.json.

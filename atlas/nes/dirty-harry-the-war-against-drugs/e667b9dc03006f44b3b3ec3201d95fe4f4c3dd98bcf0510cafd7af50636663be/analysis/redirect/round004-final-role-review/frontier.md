@@ -1,0 +1,7 @@
+# Redirect round004 frontier
+Phase: redirect research only. Input pass004/map/state afcf7e2568a2772c73c6814398e7191b2f728077a820b4fa4bf2976dd39442ad; source 208e296bd3894a85169f4e68ef294a55ab682bebabe4206d3e0f32c2090256f9. Current readability complete; final editorial pending.
+Exact residual: [66882,66885), [123284,123285), [237909,237910), [238074,238075), [238241,238242), [244387,244390), [253576,253579): 13 bytes / 7 fragments.
+Plan: retrieve decisive primary source/control artifacts; reassess isolated returns as possible retained epilogue template separately from accepted bounded return island; reassess BA95 byte using true entry selectors and independent motion representation, with exact counterexample scope. No arbitrary execution or unchanged replay. A supported bounded local template or an independent numeric endpoint would justify a proposal; repeated legal opcode alone will not. Stop a method when it only restates missing entry/format evidence. Preserve prior outcomes and finish compact rejection review before any terminal recommendation.
+
+## Outcome
+Completed localized primary-grounded role review and revised zero-writer continuation method. No ready proposal; recommend terminal INCOMPLETE pending coordinator inspection of rejection-review.md. Exact actual/proposed residual13bytes unchanged. No interrupted productive frontier remains. All writes finished; no server started.

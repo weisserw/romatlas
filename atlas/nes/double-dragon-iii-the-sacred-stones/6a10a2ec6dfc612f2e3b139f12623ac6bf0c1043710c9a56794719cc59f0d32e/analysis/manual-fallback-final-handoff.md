@@ -1,0 +1,13 @@
+# Final handoff — complete under explicit residual fallback
+
+ROM classification: **100.00% (262160 / 262160 bytes classified; 0 bytes unknown)**. Separately, 262152 bytes retain prior evidence-backed classification and exactly eight bytes are user-authorized Manual generic Data with unknown meaning. This is classification accounting under the explicit batch exception, not new structural proof.
+
+Exact physical half-open fallback ranges: [67031,67032), [73570,73571), [73667,73668), [77164,77166), [116290,116291), [118013,118014), [123263,123264). The user authorized this fallback only after verifying the exact complement was at most ten bytes. Prior isolated RTS/scalar, FF, scalar/unofficial-opcode, isolated-zero and overlapping-prefix ambiguities remain documented. NES-001 remains unfixed and overlapping-code interpretation work remains resumable; both interior Code entries survive. No other blocker was bypassed.
+
+Separate sequential disassembly and commentary workers completed. All current-source readability is complete: 1394 reviewed scaffold rows, 887 unique meaningful units, 1669 nested unit records. Seven rows reconciled, 1387 unchanged. Prior commentary preserved in round-6/commentary, prior coordinator audits in pre-fallback-coordinator. Targeted final editorial review, coordinator inspection of all seven changed notes, strict documented audit, fresh byte-identical verification and refreshed reading copy passed. No remaining readability or editorial frontier.
+
+Fresh checkpoint pass-006-manual-fallback; map/state/frozen commentary baseline/checkpoint SHA256 51327b49204a66c25660f10413b6c7311855aa98797660724601b9971c68b8d0. Original ROM SHA256 remains 6a10a2ec6dfc612f2e3b139f12623ac6bf0c1043710c9a56794719cc59f0d32e. Code/Data/Image counts: 44651/86437/131072.
+
+Evidence: manual-fallback/conclusions.md, manual-fallback-handoff.md, manual-fallback-commentary-handoff.md, round06-commentary/final-checks.json, round06-commentary/coordinator-source-review.json, final-structural-validation.json, ../commentary/editorial-audit.md, ../commentary/audit.json, ../commentary/verification.json and pass-006-manual-fallback-verification.json. Previous terminal research review and broad progression evidence remain preserved; no residual research resumed.
+
+archive-options.json explicitly retains final fallback conclusions and handoffs; archive-document-selection-audit.json accounts for every Markdown under analysis/ and commentary/. Duplicate instruction snapshots are omitted from selection only; nothing deleted. No archive, cleanup, publication or toolkit change. Internal ROM/source/assets/state/traces stay local. Full hardware compatibility, natural reachability and complete game semantics are not claimed.

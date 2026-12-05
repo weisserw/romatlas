@@ -1,0 +1,1 @@
+Ready combined proposal R03-Q01,3StaticCode/0accepted; independent disassembly next. Findings.md fully preserves corrected6byte-pair evidence and remaining-avenue review. Current17Unknown/10intervals; if accepted14Unknown/9intervals,2NES001-blocked and12otherambiguous. No productive investigation interrupted or unknown semantics declaredData. No terminalROM/exhaustion claim.

@@ -1,0 +1,723 @@
+{
+  "format": "romatlas-nes-map",
+  "version": 1,
+  "image_sha256": "1136453809e5681318b8115ad23b7f769a7ada1f8648090fc006c39cfe80da61",
+  "image_size": 49168,
+  "regions": [
+    {
+      "id": 1,
+      "offset": 0,
+      "length": 16,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "CartridgeHeader",
+      "comment": "",
+      "evidence": "Parsed iNES header: NES magic, 2 PRG units, 2 CHR units, mapper 3, vertical mirroring; inspection verified physical section boundaries.",
+      "views": []
+    },
+    {
+      "id": 2,
+      "offset": 32784,
+      "length": 16384,
+      "kind": "Image",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ChrPatternBanks",
+      "comment": "",
+      "evidence": "Declared CHR ROM section of CNROM image, two physical 8KiB pattern-table banks. Separate PPU graphics storage, outside CPU PRG execution windows.",
+      "views": []
+    },
+    {
+      "id": 3,
+      "offset": 32778,
+      "length": 6,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "HardwareVectors",
+      "comment": "",
+      "evidence": "6502 hardware vector words; fixed PRG context maps NMI=$EE3F, reset=$EDB7, IRQ=$EE8C to inspected executable handlers.",
+      "views": []
+    },
+    {
+      "id": 4,
+      "offset": 30167,
+      "length": 26,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "SoundEffectParameters",
+      "comment": "",
+      "evidence": "Sound parameter bytes indexed by LDY $F5C6,X and LDY $F5D6,X. Preceding LDX #$41; BNE $F595 is unconditional, so apparent fallthrough is infeasible. Independent real code begins file $75F1 via BNE $F5E1 from $F609. Exact enclosing non-code interval bounded by this branch and code entry.",
+      "views": []
+    },
+    {
+      "id": 5,
+      "offset": 1966,
+      "length": 3527,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Static control-flow closure from inspected reset/NMI/IRQ vectors in fixed CNROM PRG [0,1,2,3]; direct calls/branches and ordinary return continuations. Sound indexed-data barrier blocks infeasible constant-branch fallthrough. See analysis/static-vector-graph.json. Structural code; natural reachability unclaimed.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 34718,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "offset": 5564,
+      "length": 2729,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Static control-flow closure from inspected reset/NMI/IRQ vectors in fixed CNROM PRG [0,1,2,3]; direct calls/branches and ordinary return continuations. Sound indexed-data barrier blocks infeasible constant-branch fallthrough. See analysis/static-vector-graph.json. Structural code; natural reachability unclaimed.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 38316,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "offset": 8327,
+      "length": 4832,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Static control-flow closure from inspected reset/NMI/IRQ vectors in fixed CNROM PRG [0,1,2,3]; direct calls/branches and ordinary return continuations. Sound indexed-data barrier blocks infeasible constant-branch fallthrough. See analysis/static-vector-graph.json. Structural code; natural reachability unclaimed.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 41079,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "offset": 15741,
+      "length": 10653,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Static control-flow closure from inspected reset/NMI/IRQ vectors in fixed CNROM PRG [0,1,2,3]; direct calls/branches and ordinary return continuations. Sound indexed-data barrier blocks infeasible constant-branch fallthrough. See analysis/static-vector-graph.json. Structural code; natural reachability unclaimed.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 48493,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "offset": 26513,
+      "length": 182,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Static control-flow closure from inspected reset/NMI/IRQ vectors in fixed CNROM PRG [0,1,2,3]; direct calls/branches and ordinary return continuations. Sound indexed-data barrier blocks infeasible constant-branch fallthrough. See analysis/static-vector-graph.json. Structural code; natural reachability unclaimed.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 59265,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "offset": 28103,
+      "length": 575,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Static control-flow closure from inspected reset/NMI/IRQ vectors in fixed CNROM PRG [0,1,2,3]; direct calls/branches and ordinary return continuations. Sound indexed-data barrier blocks infeasible constant-branch fallthrough. See analysis/static-vector-graph.json. Structural code; natural reachability unclaimed.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 60855,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "offset": 28686,
+      "length": 5,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Static control-flow closure from inspected reset/NMI/IRQ vectors in fixed CNROM PRG [0,1,2,3]; direct calls/branches and ordinary return continuations. Sound indexed-data barrier blocks infeasible constant-branch fallthrough. See analysis/static-vector-graph.json. Structural code; natural reachability unclaimed.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 61438,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "offset": 28693,
+      "length": 146,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Static control-flow closure from inspected reset/NMI/IRQ vectors in fixed CNROM PRG [0,1,2,3]; direct calls/branches and ordinary return continuations. Sound indexed-data barrier blocks infeasible constant-branch fallthrough. See analysis/static-vector-graph.json. Structural code; natural reachability unclaimed.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 61445,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "offset": 29733,
+      "length": 92,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Static control-flow closure from inspected reset/NMI/IRQ vectors in fixed CNROM PRG [0,1,2,3]; direct calls/branches and ordinary return continuations. Sound indexed-data barrier blocks infeasible constant-branch fallthrough. See analysis/static-vector-graph.json. Structural code; natural reachability unclaimed.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 62485,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "offset": 29828,
+      "length": 71,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Static control-flow closure from inspected reset/NMI/IRQ vectors in fixed CNROM PRG [0,1,2,3]; direct calls/branches and ordinary return continuations. Sound indexed-data barrier blocks infeasible constant-branch fallthrough. See analysis/static-vector-graph.json. Structural code; natural reachability unclaimed.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 62580,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "offset": 29913,
+      "length": 254,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Static control-flow closure from inspected reset/NMI/IRQ vectors in fixed CNROM PRG [0,1,2,3]; direct calls/branches and ordinary return continuations. Sound indexed-data barrier blocks infeasible constant-branch fallthrough. See analysis/static-vector-graph.json. Structural code; natural reachability unclaimed.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 62665,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "offset": 30193,
+      "length": 486,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Static control-flow closure from inspected reset/NMI/IRQ vectors in fixed CNROM PRG [0,1,2,3]; direct calls/branches and ordinary return continuations. Sound indexed-data barrier blocks infeasible constant-branch fallthrough. See analysis/static-vector-graph.json. Structural code; natural reachability unclaimed.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 62945,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "offset": 31095,
+      "length": 57,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Static control-flow closure from inspected reset/NMI/IRQ vectors in fixed CNROM PRG [0,1,2,3]; direct calls/branches and ordinary return continuations. Sound indexed-data barrier blocks infeasible constant-branch fallthrough. See analysis/static-vector-graph.json. Structural code; natural reachability unclaimed.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 63847,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "offset": 31154,
+      "length": 158,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Static control-flow closure from inspected reset/NMI/IRQ vectors in fixed CNROM PRG [0,1,2,3]; direct calls/branches and ordinary return continuations. Sound indexed-data barrier blocks infeasible constant-branch fallthrough. See analysis/static-vector-graph.json. Structural code; natural reachability unclaimed.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 63906,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "offset": 31320,
+      "length": 1005,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Static control-flow closure from inspected reset/NMI/IRQ vectors in fixed CNROM PRG [0,1,2,3]; direct calls/branches and ordinary return continuations. Sound indexed-data barrier blocks infeasible constant-branch fallthrough. See analysis/static-vector-graph.json. Structural code; natural reachability unclaimed.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 64072,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "offset": 32775,
+      "length": 3,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Static control-flow closure from inspected reset/NMI/IRQ vectors in fixed CNROM PRG [0,1,2,3]; direct calls/branches and ordinary return continuations. Sound indexed-data barrier blocks infeasible constant-branch fallthrough. See analysis/static-vector-graph.json. Structural code; natural reachability unclaimed.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 65527,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "offset": 5493,
+      "length": 71,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "BuildSpriteCollisionRecords",
+      "comment": "",
+      "evidence": "Bounded sprite extraction helper: LDX=0, LDY=$60, loop reads OAM shadow $0200,Y with stride8 to $90 and writes 3-byte records $0460,X; calls established sprite/record helpers and returns A=1 through RTS. All branch targets align and bounds end at RTS. Calling selection unresolved.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 38245,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "offset": 8293,
+      "length": 34,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "BuildSpriteSlotFlags",
+      "comment": "",
+      "evidence": "Self-contained OAM-shadow loop: X=0,Y=$20, ten slots stride16; $FF sentinel clears $68,X otherwise calls established $9F27 transformer. Counter bounds and RTS fix exact extent. Natural caller unresolved.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 41045,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "offset": 26394,
+      "length": 119,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "CompareCopyPackedRecords",
+      "comment": "",
+      "evidence": "Static four-field packed-score comparison/copy routine. Input selector $00 splits source and destination indices into four-byte arrays at $20/$24, compares three trailing fields through established $E6D9, conditionally copies, and loops by -4 under selector bit3; all branches form aligned closed graph with RTS. $04 records result. Natural caller unresolved.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 59146,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "offset": 31152,
+      "length": 2,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "SetPulseSweepDefault",
+      "comment": "",
+      "evidence": "LDY #$7F prologue of adjacent pulse-register writer STX $4000/STY $4001/RTS. Same explicit pulse-sweep default and writer contract as known $F468 helper. No natural caller claim.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 63904,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 25,
+      "offset": 16,
+      "length": 1950,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "GameOneDataPool",
+      "comment": "",
+      "evidence": "Mixed indexed parameter/pointer and display/object-record pool. Inspected boundaries, byte patterns and available graph references/consumers (analysis/static-vector-graph.json; analysis/scratch/code.txt). Content comprises repeated structured parameters/display or audio values rather than instruction flow; no conflicting code graph or observed fetch. Whole interval classified as data only; individual schemas and complete semantic subobject extents unclaimed.",
+      "views": []
+    },
+    {
+      "id": 26,
+      "offset": 13159,
+      "length": 2582,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "GameTwoDataPool",
+      "comment": "",
+      "evidence": "Mixed PPU palette/update streams, object layouts, pointer and indexed parameter records. Inspected boundaries, byte patterns and available graph references/consumers (analysis/static-vector-graph.json; analysis/scratch/code.txt). Content comprises repeated structured parameters/display or audio values rather than instruction flow; no conflicting code graph or observed fetch. Whole interval classified as data only; individual schemas and complete semantic subobject extents unclaimed.",
+      "views": []
+    },
+    {
+      "id": 27,
+      "offset": 26695,
+      "length": 1408,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "SharedDisplayStreams",
+      "comment": "",
+      "evidence": "PPU update and layout streams with $3F00 palette prefix, repeated address/count/tile records and zero terminators. Inspected boundaries, byte patterns and available graph references/consumers (analysis/static-vector-graph.json; analysis/scratch/code.txt). Content comprises repeated structured parameters/display or audio values rather than instruction flow; no conflicting code graph or observed fetch. Whole interval classified as data only; individual schemas and complete semantic subobject extents unclaimed.",
+      "views": []
+    },
+    {
+      "id": 28,
+      "offset": 28678,
+      "length": 8,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "MenuPositionConstants",
+      "comment": "",
+      "evidence": "Indexed menu positioning byte constants read by $EFCC/$EFD5/$EFE1. Inspected boundaries, byte patterns and available graph references/consumers (analysis/static-vector-graph.json; analysis/scratch/code.txt). Content comprises repeated structured parameters/display or audio values rather than instruction flow; no conflicting code graph or observed fetch. Whole interval classified as data only; individual schemas and complete semantic subobject extents unclaimed.",
+      "views": []
+    },
+    {
+      "id": 29,
+      "offset": 28691,
+      "length": 2,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ChrBankSelectors",
+      "comment": "",
+      "evidence": "Two CHR bank selector bytes read through indexed load at $EFFF. Inspected boundaries, byte patterns and available graph references/consumers (analysis/static-vector-graph.json; analysis/scratch/code.txt). Content comprises repeated structured parameters/display or audio values rather than instruction flow; no conflicting code graph or observed fetch. Whole interval classified as data only; individual schemas and complete semantic subobject extents unclaimed.",
+      "views": []
+    },
+    {
+      "id": 30,
+      "offset": 28839,
+      "length": 894,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "TitleAndSoundData",
+      "comment": "",
+      "evidence": "Mixed palette/title PPU streams and sound parameter tables with indexed consumers in pulse/sound routines. Inspected boundaries, byte patterns and available graph references/consumers (analysis/static-vector-graph.json; analysis/scratch/code.txt). Content comprises repeated structured parameters/display or audio values rather than instruction flow; no conflicting code graph or observed fetch. Whole interval classified as data only; individual schemas and complete semantic subobject extents unclaimed.",
+      "views": []
+    },
+    {
+      "id": 32,
+      "offset": 30679,
+      "length": 416,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "SoundSequenceDataOne",
+      "comment": "",
+      "evidence": "Sound sequencer offset/record and note byte streams; 5-byte field consumers at $F6D5..$F6EE and later data indexing. Inspected boundaries, byte patterns and available graph references/consumers (analysis/static-vector-graph.json; analysis/scratch/code.txt). Content comprises repeated structured parameters/display or audio values rather than instruction flow; no conflicting code graph or observed fetch. Whole interval classified as data only; individual schemas and complete semantic subobject extents unclaimed.",
+      "views": []
+    },
+    {
+      "id": 33,
+      "offset": 31312,
+      "length": 8,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "PulseControlParameters",
+      "comment": "",
+      "evidence": "Eight repeated pulse control bytes indexed by $FA88. Inspected boundaries, byte patterns and available graph references/consumers (analysis/static-vector-graph.json; analysis/scratch/code.txt). Content comprises repeated structured parameters/display or audio values rather than instruction flow; no conflicting code graph or observed fetch. Whole interval classified as data only; individual schemas and complete semantic subobject extents unclaimed.",
+      "views": []
+    },
+    {
+      "id": 34,
+      "offset": 32325,
+      "length": 450,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "SoundSequenceDataTwo",
+      "comment": "",
+      "evidence": "Second sound sequencer offset/record and note streams, indexed 5-byte field consumers at $FD45..$FD5E; repeated note patterns and terminal FF run end before known JMP stub. Inspected boundaries, byte patterns and available graph references/consumers (analysis/static-vector-graph.json; analysis/scratch/code.txt). Content comprises repeated structured parameters/display or audio values rather than instruction flow; no conflicting code graph or observed fetch. Whole interval classified as data only; individual schemas and complete semantic subobject extents unclaimed.",
+      "views": []
+    },
+    {
+      "id": 35,
+      "offset": 29825,
+      "length": 3,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ConfigurePulseAndPitch",
+      "comment": "",
+      "evidence": "Static alternate helper entry $F471: JSR $F46A invokes the established STX $4000/STY $4001/RTS writer, preserving A. Its balanced call returns directly to established $F474, which selects pulse channel X=0, transfers preserved A to Y, reads the two-byte note-period table at $F390/$F391, writes $4002/$4003 and RTS to original caller. The supported entry contract is A=valid note-table byte index, X=pulse control, Y=sweep value, valid subroutine return stack. Matching register flow, independent established helper contracts, balanced stack and exact surrounding routine boundaries establish this three-byte code prologue; this is stronger than legal decoding alone. No actual caller or natural reachability claimed. See analysis/scratch/code.txt $7474..$7497 and static-vector-graph.json.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 62577,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 36,
+      "offset": 29899,
+      "length": 14,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "SoundPitchSteps",
+      "comment": "",
+      "evidence": "14-byte sound parameter lookup with an initial special value followed by increasing entries indexed at $F4DF and $F4EE. Inspected boundaries, byte patterns and available graph references/consumers (analysis/static-vector-graph.json; analysis/scratch/code.txt). Content comprises repeated structured parameters/display or audio values rather than instruction flow; no conflicting code graph or observed fetch. Whole interval classified as data only; individual schemas and complete semantic subobject extents unclaimed.",
+      "views": []
+    }
+  ],
+  "next_id": 37
+}

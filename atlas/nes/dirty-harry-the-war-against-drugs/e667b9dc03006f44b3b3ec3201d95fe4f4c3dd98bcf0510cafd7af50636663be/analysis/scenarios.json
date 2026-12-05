@@ -1,0 +1,175 @@
+{
+  "version": 1,
+  "phase": "redirect-round-003",
+  "budget": {
+    "step_max_operations": 30000000,
+    "timeout_ms": 30000,
+    "typical_trace_frames": "8\u201360",
+    "detail_capacity": 0
+  },
+  "scenarios": [
+    {
+      "id": "R001-START",
+      "milestone": "Startup cinematic, title, credits and password menu",
+      "status": "visited",
+      "route": "Boot180 traced timed out after101 frames; release/advance to988; correct buttons:[start]3,[]90,[start]3,[]60",
+      "result": "Cinematic portrait, copyright, credits and password menu captured; presses beforeframe988 were ineffective legacy fields.",
+      "evidence": [
+        "round-001/rpc.jsonl",
+        "round-001/password-menu.snapshot.json"
+      ]
+    },
+    {
+      "id": "R001-L1",
+      "milestone": "Level1 street combat",
+      "status": "visited",
+      "route": "Menu Start3 release285, right+B30",
+      "result": "Street scene, player movement and punch/shoot input sampled naturally; no RAM edits.",
+      "evidence": [
+        "round-001/level1-action.png",
+        "round-001/level1-ready.snapshot.json"
+      ]
+    },
+    {
+      "id": "R001-L2",
+      "milestone": "Level2 docks and combat",
+      "status": "visited",
+      "route": "Restore menu; buttons[]; RAM $0625..629=[13,9,19,20,25]; Start3 release270; right+A30 then right+B30",
+      "result": "Docks scene and distinct encounter observed; artificial password-buffer shortcut.",
+      "evidence": [
+        "round-001/level2-ready.png",
+        "round-001/level2-action.png",
+        "round-001/level2-ready.snapshot.json"
+      ]
+    },
+    {
+      "id": "R001-L3",
+      "milestone": "Level3 island waterfront and building",
+      "status": "visited",
+      "route": "Restore menu; buttons[]; RAM $0625..629=[2,9,18,4,0]; Start3 release270; right+B12, A+B12,select2,release2; restore level3; right180,up30,release90,right+B8",
+      "result": "Island boat scene then player moved right to building wall/ladder; enemies and attack animation. Up attempt did not enter building. Select sample did not display inventory; not claimed visited.",
+      "evidence": [
+        "round-001/level3-ready.png",
+        "round-001/level3-progress.png",
+        "round-001/level3-building.png",
+        "round-001/level3-ready.snapshot.json"
+      ]
+    },
+    {
+      "id": "R001-INVENTORY",
+      "milestone": "Inventory / alternate weapons",
+      "status": "attempted",
+      "route": "Level3 select2/release2",
+      "result": "No inventory displayed. Investigate supported controls/cooldown rather than interpreting written state as successful mechanic.",
+      "evidence": [
+        "round-001/level3-inventory.png"
+      ],
+      "attempt_history": [
+        {
+          "attempt": "redirect-round-003",
+          "result": "Inventory actually visited through terminal taskStartgate; original Select attempt remains negative.",
+          "evidence": "redirect/round003-residual-contracts/terminal-v4-7.png"
+        }
+      ]
+    },
+    {
+      "id": "R001-BOSS-END",
+      "milestone": "Bosses, final encounter and ending",
+      "status": "attempted",
+      "route": "Sourced BIRD shortcut reached final level; bounded right/up approach attempted. Inspected stage variable and completion-task code.",
+      "result": "Redirect recovered source-supported rooftop special-opponent transition and visited it artificially after clearing stale old-bank tasks. Boss-associated combat sampled; no defeat or ending observed. Final-stage subareas1,5,6 visited through supported initializer. See new detailed scenario entries; external stages0..2 remain distinct from internal banks7/9/15.",
+      "evidence": [
+        "round-001/password-check.json",
+        "round-001/level3-building.png"
+      ]
+    },
+    {
+      "id": "R001-ROOM-SUB1",
+      "milestone": "External stage2 internal subarea initializer1",
+      "status": "visited",
+      "route": "Restore level3-ready; clear buttons; patch subarea$07e2=1; player saved task PC$eba0, flags$80 delay0. Exact patch artifact. Initializer increments subarea; attack/right sampled24frames.",
+      "result": "Cave room rendered, internal bank7/area6, subarea1\u21922.",
+      "evidence": [
+        "redirect/round001-contracts/room-sub1-patches.json",
+        "redirect/round001-contracts/room-sub1-action.png",
+        "redirect/round001-contracts/room-sub1-state.json"
+      ]
+    },
+    {
+      "id": "R001-ROOM-SUB5",
+      "milestone": "External stage2 internal subarea initializer5",
+      "status": "visited",
+      "route": "Restore level3-ready; clear buttons; patch subarea$07e2=5; player saved task PC$eba0, flags$80 delay0. Exact patch artifact. Initializer increments subarea; attack/right sampled24frames.",
+      "result": "Interior corridor and opponent rendered, internal bank9/area5, subarea5\u21926.",
+      "evidence": [
+        "redirect/round001-contracts/room-sub5-patches.json",
+        "redirect/round001-contracts/room-sub5-action.png",
+        "redirect/round001-contracts/room-sub5-state.json"
+      ]
+    },
+    {
+      "id": "R001-ROOM-SUB6",
+      "milestone": "External stage2 internal subarea initializer6",
+      "status": "visited",
+      "route": "Restore level3-ready; clear buttons; patch subarea$07e2=6; player saved task PC$eba0, flags$80 delay0. Exact patch artifact. Initializer increments subarea; attack/right sampled24frames.",
+      "result": "Further corridor/armed encounter rendered, internal bank9/area5, subarea6\u21927. Saved reusable snapshot and contextual coverage.",
+      "evidence": [
+        "redirect/round001-contracts/room-sub6-patches.json",
+        "redirect/round001-contracts/room-sub6-action.png",
+        "redirect/round001-contracts/room-sub6-state.json",
+        "redirect/round001-contracts/room-sub6.snapshot.json"
+      ]
+    },
+    {
+      "id": "R001-BANK15-ROOFTOP",
+      "milestone": "Stage0 rooftop special-opponent/boss-associated system",
+      "status": "visited",
+      "route": "Restore level1-ready, area0/world$032A, player taskPC$cde0. First attempt retained stale bank6 actors and froze; corrected attempt clears active switchable actor task flags excluding reserved player and music, then repeats exact comparator contract.60+24frames nofreeze; movement/attack sampled.",
+      "result": "Internalbank15 activated; jumping martial opponent rendered on rooftop. Opponent slot15 health$078f=8. Reusable corrected snapshot. Artificial route, no natural reachability or opponent proper name asserted.",
+      "evidence": [
+        "redirect/round001-contracts/boss-cleanup-patches.json",
+        "redirect/round001-contracts/boss-cleanup-step.json",
+        "redirect/round001-contracts/boss-cleanup-action.png",
+        "redirect/round001-contracts/boss-cleanup.snapshot.json",
+        "redirect/round001-contracts/runtime-data-conflicts.json"
+      ],
+      "attempt_history": [
+        {
+          "method": "Direct comparator/player-task shortcut without old actor cleanup",
+          "result": "Failed/frozen; boss-step.json and boss-ram.json show old8bxx PCs interpreted underbank15."
+        },
+        {
+          "method": "Source-supported stale-switchable-actor cleanup precondition",
+          "result": "Succeeded; nonfrozen, distinct opponent rendered and combat inputs sampled."
+        }
+      ]
+    },
+    {
+      "id": "R001-BOSS-DEFEAT-END",
+      "milestone": "Boss defeat and ending",
+      "status": "attempted",
+      "route": "Restore corrected boss snapshot; set verified opponent health$078f8\u21921, player16px left at sameY; right+B60frames. Exact patches retained.",
+      "result": "Nonfrozen encounter continues; health remains1 and no progression/ending. Low-health shortcut did not satisfy contact/hit precondition. No supported victory latch recovered. Further arbitrary HP/PC/state forcing deferred; three-entry stage initializer does not support stage2\u21923 as ending shortcut.",
+      "evidence": [
+        "redirect/round001-contracts/boss-health-patches.json",
+        "redirect/round001-contracts/boss-health-action.json",
+        "redirect/round001-contracts/boss-health-ram.json",
+        "redirect/round001-contracts/boss-health.png",
+        "redirect/round001-contracts/boss-health.snapshot.json"
+      ]
+    },
+    {
+      "id": "R003-TERMINAL-SEQUENCE",
+      "milestone": "Terminal graphic sequence, inventory Start gate and cinematic restart",
+      "status": "visited",
+      "route": "Import clean stage2; fixed bank31 terminal taskF137 in player slot; clear other nonmusic tasks. Delay counters0, active PCMremaining1/descriptor49\u219257sentinel/postdelay0, then actualStart3/release240. Exact staged snapshots/patches retained.",
+      "result": "Distinct gun/white-suit terminal graphics, inventory PRESS START and startup portrait observed. Artificial route/timing/audio shortcuts; naturalvictory and completeaudio unresolved. No residual opcode fetches in selected traced segments.",
+      "evidence": [
+        "redirect/round003-residual-contracts/terminal-results.json",
+        "redirect/round003-residual-contracts/terminal-4.png",
+        "redirect/round003-residual-contracts/terminal-v4-7.png",
+        "redirect/round003-residual-contracts/terminal-v5-2.png"
+      ]
+    }
+  ]
+}

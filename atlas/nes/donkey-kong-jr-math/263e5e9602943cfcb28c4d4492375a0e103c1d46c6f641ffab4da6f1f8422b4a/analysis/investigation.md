@@ -1,0 +1,53 @@
+# Investigation ledger
+
+## Round 1 disassembly
+
+Verified baseline and round1-disassembly checkpoint byte-identical. Static graph rooted in reset $C41E/NMI $C4A9 supports 13,413 code bytes in seven contiguous intervals; exact decoded review analysis/round1/code-review.json, 6,586 instruction starts, no overlaps. Physical offsets include header. NROM context [0,1,0,1]; $C000/$E000 aliases physical banks 0/1.
+
+Rejected discovery IRQ-root extension: $FFF0 maps to physical $4000, a data-table tail; legal decode led to ASL/NOP/BRK without a routine contract. Ten bytes classified data from repeated audio table and bounded vectors, not code. Pointer/vector values alone are insufficient.
+
+Non-code inspection: $10-$42D includes repeated records and indexed consumer references C173/C179/C196/C1C0/C255/C293/C320; generic Data because schemas mixed/unresolved. $3554-$3A6B begins $3F00 PPU palette stream and repeated display record/pointer patterns, between controller reader RTS and APU setup. $3B10-$3B71 contains period/duration constants with explicit audio indexed consumers. $3EBA-$4009 has repeated sequence/control records and FEAA/FFB9 audio indexed consumers. All inspected for conflict with graph; no accepted code starts inside. CHR declared pattern ROM and header/vector structures classified separately.
+
+Residual candidate code: R1-L01 physical $3426-$349C, R1-L02 $34B3-$34E1, R1-L03 $0696-$0698 and $16D8-$16DB. Candidates not accepted merely for legal decoding; inspect indirect queue dispatch at $3186 and adjacent control contracts. No failed lead history existed.
+
+Runtime evidence: initial button/pressed routes did not press buttons; NES-001 issue. Corrected array input visited title and active Calculate A/B, Exercise selection. played artifacts/snapshots distinguish active initialized state from early loading frames. No artificial reachability claimed. Later round/win/difficulty/terminal state contracts remain unresolved. Need arithmetic compare/round-state consumers, not arbitrary state flag patching. Follow-up should exploit established mode transitions and preserve snapshots.
+
+Runtime follow-up: Calculate A/B active captures confirmed; natural input routes exercise movement/jump and initialized signed arithmetic states. Artificial five-apple win verified with understood award routine $E0E4, X=0, RAM05C7=4, stack return C475 at01FC/01FD, stackFB; 50-frame bounded observation yields win.png victory pose and artificial=true. Before/after snapshots and exact script preserved. This verifies award/terminal-transition mechanics without asserting natural five-win reachability. Natural trace aggregate played-summary records 1,309 unique physical instruction starts, win-summary 1,002 (artificial), separate sessions; not additive or classification percentage. Aggregate dropped=0; detail capacity0 intentionally drops details. Full coverage list first-page limitation documented in handoff; summaries are exact session counts.
+
+Exercise follow-up outcome: menu visited naturally; right-selection plus pause correction entered a platform-only scene, but no problem digits after bounded120right/120idle/240idle and representative up/left/B inputs. See exercise-settled.png/snapshot/state and scenarios.json. Do not claim fully initialized problem or successful later ten-problem completion. Missing selector/initialization contract warrants redirect; further unchanged long play has reduced prospect. Calculation alternate mode and supported artificial victory supplied independent broad progression evidence. No emulator/toolkit defect inferred from this unresolved game state.
+
+## Round 1 redirect — 2026-12-04
+Input map/state 7a277522fe4b61b410ee29154e2b78291882e4dc3329b00e6aef4fe1c17f1f1f; source c2c596734ca3dc82b8d2b709efebf6503f0e2448780c61ec18d54e7efdccd725. Research analysis/redirect/round1-contracts-20261204/plan.md and contracts.md. Combined proposals R1-L01 119-byte signed-BCD reducer (known $30/$F9 command), R1-L02 47-byte one-tile queue serializer (complete normal/overflow stack contract), R1-L03b four-byte mode-zero composite wrapper. The remaining three-byte DEC39/RTS candidate is separated in contracts.md; no direct-execution test would discriminate its structural uncertainty. Exact complement in unknown-ledger.json. No classifications changed.
+
+Exercise R1-G01: source identified missing mode3 gate and one-based selector domain. Prior patch mode2 prevented generator invocation; mode3/type0 enters placeholder table and is outside natural selector contract. Correct mode3/type1 + supported $7A transition initialized problem 47+26, expected/result73 and count1. Bounded controls exercised. Reusable initialized snapshot and route exercise-v3.py retained. Terminal and representative multiplication/division trials ongoing; final outcomes recorded in handoff-redirect-round1.md. Other current-source uncertainties (sound associations, mixed-data original subobjects, semantic result flags) do not have a concrete residual-ROM target or new discriminating structural method; accepted generic data already has specific consumer views where supported.
+
+Completed gameplay outcomes: valid initialization and addition, multiplication and division variants visited with bounded controls. Ten-question session-exit contract followed, then slow-countdown source-grounded shortcut85/divider0 reached title/count0/frame-enable0. All artificial; no natural ten solves claim. See attempt/gameplay-results.md. Combined proposal170 bytes ready for independent disassembly; no active experiment remains. C686 exact three-byte structural ambiguity deferred with scoped competing interpretation in contracts.md, not a broad absence-of-caller veto.
+
+## Round 2 disassembly — independent reviewed batch
+
+ROM classification: 99.99% (24589 / 24592 bytes classified; 3 bytes unknown).
+
+Accepted170 Static code bytes: R1-L01 signed-BCD reducer119; R1-L02 one-tile serializer47 under cursor0..58 normal-path precondition; R1-L03b sequential composite wrapper4. Independent review analysis/round2/review.md corrects redirect overflow premise: F305 restores Y AND X while L02 saves X only; no supported overflow-abort claim. Normal producer/consumer/control/stack agreement still independently supports its static code role. Natural reachability not claimed.
+
+Only residual physical[$0696,$0699), CPU[$C686,$C689):3 bytes DEC39/RTS remain structurally ambiguous; independent narrow rejection review preserved. No arbitrary execution test would discriminate opaque bytes from isolated one-operation routine. Connected downstream structures are already classified. Reused successful representative artificial gameplay/terminal routes; no redundant experiment.
+
+iNES header: 16 classified, 0 unknown (0..16).
+PRG bank0: 8189 classified, 3 unknown (16..8208).
+PRG bank1: 8192 classified, 0 unknown (8208..16400).
+CHR bank0: 8192 classified, 0 unknown (16400..24592).
+
+Fresh map.validate succeeded; round2-disassembly checkpoint byte_identical=true and ok=true. Map/state SHA256 4b375ca05c2255e9298f8c97d0f2097a4af53f3ca57389ea87a490ac7db01a7f; exact census analysis/round2/census.json. ROM unchanged. Prior readable commentary/source/game.asm preserved with hash c2c596734ca3dc82b8d2b709efebf6503f0e2448780c61ec18d54e7efdccd725; new170 bytes need commentary catch-up. No toolkit changes or new issues; existing NES-001 remains in analysis/toolkit-issues.md. Incomplete structural classification. Historical maps/source/evidence retained. Handoff analysis/handoff-disassembly-round2.md.
+
+## Round2 residual reasoning review (2026-12-04)
+
+See analysis/redirect/round2-residual-review-20261204/plan.md, primary-audit.json, rejection-review.md and frontier.md. New combination of existing evidence considered exact boundaries, semantic agreement with known countdown and identical local suffixes, direct/alias targets and RTS-minus-one hypotheses. C685 raw occurrence is LDY#85 / DEC F1 crossing in audio code, not a new pointer;8685 occurrences are established tile records/instruction bytes. No actual counterexample falsifies code: the surviving issue is insufficient discrimination from opaque bytes. No data pattern supports fallback. All3 bytes retained unknown; no proposed bytes/ready lead. Independent current semantic questions assessed against existing primary artifacts; no useful new structural discriminator. Prior initialized arithmetic/terminal gameplay retained without replay. Coordinator must inspect compact rejection review before accepting incomplete stop; any corrected useful inference resumes redirect directly.
+
+## User-authorized residual fallback disassembly — 2026-12-04
+
+ROM classification: 100.00% (24592 / 24592 bytes classified; 0 bytes unknown).
+
+This is annotation coverage under the explicit user-directed exception, not evidence-backed whole-ROM structural completion: 24589 bytes retain evidence-backed classification, and exactly3 bytes are Manual generic Data of unknown meaning. Exact before-census independently verified sole complement physical[0x0696,0x0699) = decimal offset1686 length3, CPU[C686,C689), mirror[8686,8689), effective PRG banks[0,1,0,1]; within the explicit at-most-10 residual-byte authorization. Applied through supported map.annotate with Manual provenance and explicit ambiguity/evidence limits. Prior reviews, timer semantics, pointer checks and terminal rejection remain valid and preserved; the fallback does not claim non-code evidence, a specific format, consumer, intended routine, or reachability. No repeated experiment or new structural inference.
+
+Per-bank annotation classified/unknown: header16/0; PRG bank0 8192/0 (8189 evidence-backed +3 Manual fallback); PRG bank1 8192/0; CHR bank0 8192/0. Evidence-backed total remains24589/24592 (99.99%). Internal map validated, saved and exported; maps/current.json, analysis/state.json and maps/user-fallback-disassembly.json all SHA256 b8e84842070b3bccbb9d13da4f25dc69d3c8cf956c7fdf94a5ecc840dbc8048e. Fresh generated/user-fallback-disassembly checkpoint verification ok=true and byte_identical=true (analysis/user-fallback-disassembly-verification.json). Input hash unchanged. Exact before/after complement, supported API operations and invariants: analysis/user-fallback-disassembly/.
+
+Commentary source preserved unchanged SHA256 02acbe9762c5f266c634e9d52843c3f2a525ebe76714506f09480f0cd9da03e2 for the separate commentary phase; prior editorial acceptance predates this map. No commentary, toolkit edit, archive, deletion, or publication performed. Existing NES-001 remains in analysis/toolkit-issues.md with workaround/no blocker; no new toolkit issues found. All historical evidence/checkpoints retained. Handoff: analysis/handoff-disassembly-user-fallback.md.

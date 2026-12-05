@@ -1,0 +1,101 @@
+[
+  {
+    "id": "R001-title",
+    "milestone": "title/menu",
+    "status": "visited",
+    "route": "Reset; bounded advance to frame35, then title retained through frame161. Start buttons array held frames161-164, then released.",
+    "result": "Donkey Kong 3 menu; single-player A launched. Earlier button/pressed requests were ineffective, not actual input.",
+    "evidence": [
+      "round-001/start.ppm.png",
+      "round-001/rpc.jsonl"
+    ]
+  },
+  {
+    "id": "R001-blue",
+    "milestone": "round01 blue arena / spray",
+    "status": "visited",
+    "route": "Correct Start at frame161; advance3 then30 then90 frames. At frame284 hold buttons [a,up] for bounded60 frame request.",
+    "result": "Intact round01; Donkey Kong moves upward under spray. Natural gameplay only.",
+    "evidence": [
+      "round-001/stage1.ppm.png",
+      "round-001/spray.ppm.png",
+      "round-001/rpc.jsonl"
+    ]
+  },
+  {
+    "id": "R001-skip-state4",
+    "milestone": "direct stage4 shortcut",
+    "status": "attempted",
+    "route": "Restore game-start.snapshot, reassert buttons []; patch RAM $60=9/27/126, $61=2/4/15, $3B=4; hold [a,up], max100frames/5Moperations/30s each.",
+    "result": "Corrupted screen state; prerequisite handler3 skipped. Do not count as arena visits. Retry superseded by R001-stage3. Actual fetches artificial.",
+    "evidence": [
+      "round-001/round2.ppm.png",
+      "round-001/direct-rpc.jsonl"
+    ]
+  },
+  {
+    "id": "R001-yellow",
+    "milestone": "yellow arena / round02",
+    "status": "visited",
+    "route": "Import game-start.snapshot; save clean; each test restores clean and reasserts []. RAM $60=9,$61=1,$3B=3; hold [a,up]; request90frames/5Moperations/30s, timeout at frame277.",
+    "result": "Intact yellow arena with R=02; spray/up mechanics exercised. Artificial state, not natural progression.",
+    "evidence": [
+      "round-001/arena-yellow.ppm.png",
+      "round-001/arena-yellow.snapshot",
+      "round-001/direct-rpc.jsonl"
+    ]
+  },
+  {
+    "id": "R001-grey",
+    "milestone": "grey platforms/red vines / round04",
+    "status": "visited",
+    "route": "Same clean state3 recipe; RAM $60=27,$61=3,$3B=3. [a,up], 90frames/5Moperations/30s; frame284.",
+    "result": "Intact third distinct arena layout, R=04. Artificial progression.",
+    "evidence": [
+      "round-001/arena-grey.ppm.png",
+      "round-001/arena-grey.snapshot",
+      "round-001/direct-rpc.jsonl"
+    ]
+  },
+  {
+    "id": "R001-late",
+    "milestone": "round15 later enemy parameters",
+    "status": "visited",
+    "route": "Same clean state3 recipe; RAM $60=126,$61=14,$3B=3. [a,up], 90frames/5Moperations/30s, timeout at frame282.",
+    "result": "Intact blue arena R=15; stage script includes later enemy counts. Representative early interaction only; no claim every enemy spawned.",
+    "evidence": [
+      "round-001/late-round.ppm.png",
+      "round-001/late-round.snapshot",
+      "round-001/direct-rpc.jsonl"
+    ]
+  },
+  {
+    "id": "R001-ending",
+    "milestone": "ending/credits",
+    "status": "unavailable",
+    "route": "Reviewed NES instruction booklet and CPU $C710 stage-script sentinel branch.",
+    "result": "Booklet describes three repeating arenas; local sentinel $AA loops script cursor to $7E. No separate ending/credits route established; not forced by speculative PC edits.",
+    "evidence": [
+      "gameplay.md",
+      "round-001/code-inspection.txt"
+    ]
+  },
+  {
+    "id": "R001-multiplayer",
+    "milestone": "two-player / game B",
+    "status": "deferred",
+    "result": "Single-player A and all three arena layouts already cover main systems; mode permutations are not required for this structural pass."
+  },
+  {
+    "id": "R001-game-over",
+    "milestone": "GAME OVER terminal screen",
+    "status": "visited",
+    "route": "Import arena-grey.snapshot, reassert buttons []; patch RAM $90=1,$43=0,$3B=9 (supported life-accounting handler). Request90 frames/5Moperations/30s; timeout preserves state at frame366.",
+    "result": "Intact GAME OVER overlay with R04; artificial terminal transition, not natural death reachability.",
+    "evidence": [
+      "round-001/game-over.ppm.png",
+      "round-001/game-over.snapshot",
+      "round-001/direct-rpc.jsonl"
+    ]
+  }
+]

@@ -1,0 +1,7 @@
+# Final static candidate review
+
+6,942 supported roots from durable observed contexts and existing code views, static-only traversal in chunks <=1000 roots/max15000 instructions. 9,932 contextual candidates;3,376 new physical bytes. No overlapping new instruction decodes; no candidate paths enter any annotated non-code bank (zero data-barrier diagnostics);22 repeated indirect-dispatch diagnostics remain unresolved. Direct successors/call/mapper stops retained.
+
+Inspection rejected false fallthrough at physical1828D (ISC FF FF) and18290 (RTI) after LDA#0/STA/BEQ, and1830B BRK after complementary BEQ/BNE tests. Both are actually adjacent non-code tables; legal decode alone does not justify them. Exclude these four newly proposed bytes from static code; the neighboring RTI byte was already outside the new candidate set and also remains unclassified. Surrounding consumer names/extent remain redirect work. Remaining paths show coherent official6502 branches, indexed object state, stack-saving calls, arithmetic and returns, tied to validated supported roots. Classification is structural Static; natural selection is unresolved.
+
+Data-bank cross-check: this expanded bank-aware closure yielded no branches into annotated data banks0-3/6-7 or conflicting code islands. That check supplements positive repeated-record/tile/coordinate patterns and full-byte visual inspection; it is not absence-of-execution evidence. Specific schemas are not claimed.

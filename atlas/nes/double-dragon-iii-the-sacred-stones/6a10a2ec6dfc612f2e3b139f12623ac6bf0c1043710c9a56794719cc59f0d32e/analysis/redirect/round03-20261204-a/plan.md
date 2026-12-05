@@ -1,0 +1,3 @@
+Round03 redirect; input pass-003-disassembly, map 5cf47332bf3103ad388859b8ac3241fc60cd3208d7bb9d2934cee7bedf1ea2ef. Current-source readability complete. 17 Unknown bytes in10intervals. Research only.
+
+Review strongest residual claims against exact primary source, preserving old outcomes. Test narrower E16F zero/data boundary and independently combined reset-stub/stack/vector context; compare isolated JMP/RTS/FF/1450 alternatives. Reopen only with corrected inference or discriminating method; no arbitrary state/replay. Two overlap prefixes remain NES-001 separately. Save primary excerpts, combined constraints and compact rejection review for coordinator before any terminal decision.

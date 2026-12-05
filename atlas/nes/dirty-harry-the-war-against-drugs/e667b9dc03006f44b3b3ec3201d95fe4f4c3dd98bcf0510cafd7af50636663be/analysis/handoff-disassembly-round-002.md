@@ -1,0 +1,17 @@
+# Disassembly round002 handoff
+
+Complete ONE productive disassembly pass; ROM incomplete.
+
+ROM classification: 99.42% (390939 / 393232 bytes classified; 2293 bytes unknown).
+
+Input pass-001 retained; output [pass-002](../maps/pass-002.json), [state](state.json), [verification](pass-002-verification.json). State/current/checkpoint identical SHA256 `4a8b85574fd5235ad0916511b79baf5588297f88f710147202a293da9dfd84bd`; ROM unchanged `e667b9dc03006f44b3b3ec3201d95fe4f4c3dd98bcf0510cafd7af50636663be`. map.validate ok, fresh generated/pass-002 byte-identical rebuild passed.
+
+Accepted all independently reviewed sized proposal:86,267 previously unknown bytes =25,908 code+60,359 noncode. Added corrected-boss supplement65 bytes =47 code+18 noncode; corrected1 prior Static BRK to Data. Total net new classification86,332;41,966 code,348,973 noncode. [Independent review](disassembly-round-002/structural-review.md) documents primary helper/stack contracts, mapper transitions, rooted static versus observed claims, generic-data bounded inspection and exact event sentinel correction. [Decode audit](disassembly-round-002/decode-review.json):11,278 exact proposed instruction matches, zero mismatches; supplemental18 actual artificial roots plus1 Static branch continuation. Static targets are not labeled observed.
+
+Excluded/rejected support: bank12-graph.json and bank12-corrected-graph.json (invalid constant-bank premise), frozen stale-task shortcut's eight wrong-bank sample roots. Their historical evidence remains. No sized proposal subset rejected after independent review; specific meanings remain generic where schemas/endpoints are unproved. Corrected sound wrapper and paired-bank contexts, four-byte sprite record contract, inline word/negative palette payload boundaries preserved. New inline task word physical245258..245260 points to already independently established$a218; following16 pointer-data bytes stop at independently observed245277.
+
+Residual112 bank-split intervals/2,293 bytes: {'PRG06': 81, 'PRG07': 8, 'PRG08': 61, 'PRG09': 43, 'PRG15': 2, 'PRG29': 530, 'PRG30': 460, 'PRG31': 1108}. [Exact counts and complement](disassembly-round-002/counts.json). Small isolated returns/veneers, mixed boundary fragments and code-like intervals lack a discriminating structural contract. No terminal exhaustion review claimed. Ready leads marked verified structural scope in leads.json; R001-END-TRANSITION does not claim ending reached. Next full current-source commentary, then redirect on actual accepted residual. Previous commentary remains intact but describes pass-001. Sprite consumer comment at$fa91 must change five→four bytes per record; old BRK/table uncertainty must be refreshed.
+
+Gameplay: reused valid recorded evidence covering external stages0/1/2, subarea1/5/6 interiors and corrected nonfrozen rooftop martial opponent system. Prior targeted health/contact test did not defeat opponent or advance; ending unvisited. No new gameplay replay, no arbitrary final stage2→3, no natural reachability claim for artificial states. Concrete progression latch remains unresolved and belongs to future targeted redirect, not broad unchanged replay.
+
+Toolkit: no new toolkit issues found; existing NES-001 unchanged/no blocker ([report](toolkit-issues.md)). No toolkit/source/commentary edits, cleanup, publication or archive. Full source readability/editorial acceptance remains separate.

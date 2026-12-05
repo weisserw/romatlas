@@ -1,0 +1,4444 @@
+{
+  "version": 1,
+  "image_size": 40976,
+  "regions": [
+    {
+      "id": "region-36",
+      "offset": 0,
+      "length": 16,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "Validated iNES header identifies 32 KiB PRG, 8 KiB CHR, mapper 0.",
+        "label": "INesHeader"
+      },
+      "status": "reviewed",
+      "summary": "iNES header: 32 KiB PRG, 8 KiB CHR, mapper 0, vertical mirroring.",
+      "source": [
+        "game.asm:12"
+      ],
+      "units": [
+        {
+          "name": "INesHeader",
+          "offset": 0,
+          "length": 16,
+          "status": "reviewed",
+          "summary": "iNES header: 32 KiB PRG, 8 KiB CHR, mapper 0, vertical mirroring.",
+          "source": [
+            "game.asm:14"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "region-42",
+      "offset": 16,
+      "length": 144,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "72 little-endian round-terrain pointers read by AE59 using zero-based $0259 doubled; bounded round domain 0..71 is clamped/wrapped by E8DB/C8EA. Pointers span 8090..9DF6 at exactly 106-byte intervals. Reviewed physical boundaries and all decoded direct references; see analysis/disassembly-round-001/data-review.json.",
+        "label": "RoundTerrainPointers"
+      },
+      "status": "reviewed",
+      "summary": "72 little-endian pointers, indexed by twice RoundIndex. Each record has 91 explicit terrain bytes and 15 packed edge bytes; implicit borders expand the first part to 128 cells.",
+      "source": [
+        "game.asm:17"
+      ],
+      "units": [
+        {
+          "name": "RoundTerrainPointers",
+          "offset": 16,
+          "length": 144,
+          "status": "reviewed",
+          "summary": "72 little-endian pointers, indexed by twice RoundIndex. Each record has 91 explicit terrain bytes and 15 packed edge bytes; implicit borders expand the first part to 128 cells.",
+          "source": [
+            "game.asm:17"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "region-43",
+      "offset": 160,
+      "length": 7632,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "72 fixed 106-byte records, independently bounded by pointer stride and following table at 9E60; AE59 reads selected record into terrain buffers $0400/$0480 with implicit borders and packed fields. Repeated 80/81 cell content agrees with consumer. Reviewed physical boundaries and all decoded direct references; see analysis/disassembly-round-001/data-review.json.",
+        "label": "RoundTerrainRecords"
+      },
+      "status": "reviewed",
+      "summary": "72 records of exactly 106 bytes. Four two-bit fields share each packed byte; the consumer supplies border/closed edge entries. See LoadRoundTerrain and the independent extent proof in analysis/disassembly-round-001/data-review.json.",
+      "source": [
+        "game.asm:23"
+      ],
+      "units": [
+        {
+          "name": "RoundTerrainRecords",
+          "offset": 160,
+          "length": 7632,
+          "status": "reviewed",
+          "summary": "72 records of exactly 106 bytes. Four two-bit fields share each packed byte; the consumer supplies border/closed edge entries. See LoadRoundTerrain and the independent extent proof in analysis/disassembly-round-001/data-review.json.",
+          "source": [
+            "game.asm:23"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "region-44",
+      "offset": 7792,
+      "length": 144,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "Second 72-entry little-endian round pointer table at CPU 9E60, indexed by doubled $0259 in E81B and D82F; exact domain from round clamp/rollover and first payload address 9EF0. Reviewed physical boundaries and all decoded direct references; see analysis/disassembly-round-001/data-review.json.",
+        "label": "RoundObjectPointers"
+      },
+      "status": "reviewed",
+      "summary": "72 little-endian pointers to variable-length object records. InitializeRoundActors reads counts, movement/timer parameters and spawn cell indices; ChooseRoundSpawnCells checks positions against current terrain.",
+      "source": [
+        "game.asm:30"
+      ],
+      "units": [
+        {
+          "name": "RoundObjectPointers",
+          "offset": 7792,
+          "length": 144,
+          "status": "reviewed",
+          "summary": "72 little-endian pointers to variable-length object records. InitializeRoundActors reads counts, movement/timer parameters and spawn cell indices; ChooseRoundSpawnCells checks positions against current terrain.",
+          "source": [
+            "game.asm:30"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "region-45",
+      "offset": 7936,
+      "length": 1597,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "Variable-length object/round records behind 9E60 pointers plus adjacent repeated palette/constant blocks. E81B reads bounded record header and D82F/EA D3 consume fields; reset reads palette/initialization constants near A509/A529. Generic aggregate data, no exact subrecord layout asserted. Reviewed physical boundaries and all decoded direct references; see analysis/disassembly-round-001/data-review.json.",
+        "label": "RoundObjectsAndPresentationData"
+      },
+      "status": "reviewed",
+      "summary": "Aggregate object records and presentation bytes. Consumer-confirmed record fields are documented at InitializeRoundActors; this aggregate also includes the initial palette/OAM seed and RAM signature. Exact internal ownership of every remaining byte is unresolved.",
+      "source": [
+        "game.asm:37"
+      ],
+      "units": [
+        {
+          "name": "RoundObjectsAndPresentationData",
+          "offset": 7936,
+          "length": 1597,
+          "status": "reviewed",
+          "summary": "Aggregate object records and presentation bytes. Consumer-confirmed record fields are documented at InitializeRoundActors; this aggregate also includes the initial palette/OAM seed and RAM signature. Exact internal ownership of every remaining byte is unresolved.",
+          "source": [
+            "game.asm:37"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "region-1",
+      "offset": 9533,
+      "length": 996,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 42285,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                2,
+                3
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "Validated reset/NMI vector control-flow closure; reviewed 8146 decoded instructions, only official instructions, no overlaps; NROM fixed slots [0,1,2,3]. See analysis/disassembly-round-001/static-all.json and static-decoded.json. Reachability of unexecuted branches not asserted.",
+        "label": "ResetInitialize"
+      },
+      "status": "reviewed",
+      "summary": "Readability reviewed: ResetInitialize, MainFrameLoop, NmiTransferAndSplitScroll, BeginFrameAndReadControllers. Routine contracts, meaningful algorithm forks and consistent RAM/control operands are explained in source; static classification does not assert natural use.",
+      "source": [
+        "game.asm:44"
+      ],
+      "units": [
+        {
+          "name": "ResetInitialize",
+          "offset": 9533,
+          "length": 176,
+          "status": "reviewed",
+          "summary": "Disable interrupts/decimal arithmetic, wait for two vblanks and initialize the stack. Preserve scores/options only when the four-byte RAM signature agrees; clear remaining RAM, seed palettes/OAM and initialize sound before entering the frame loop. IRQ deliberately shares this reset vector.",
+          "source": [
+            "game.asm:51"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "MainFrameLoop",
+          "offset": 9709,
+          "length": 364,
+          "status": "reviewed",
+          "summary": "Wait for the NMI frame latch, perform PPU/input work, then dispatch title/READY/script/gameplay state. During play, run terrain, actors, pump, scoring and sprite builders in fixed order; transition timers and remaining enemies decide the next screen.",
+          "source": [
+            "game.asm:153"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "NmiTransferAndSplitScroll",
+          "offset": 10073,
+          "length": 106,
+          "status": "reviewed",
+          "summary": "Preserve A/X/Y and DMA OAM page PlayerOneScoreDigits+3. When foreground has released the frame latch, synchronize against sprite-zero hit to install the playfield scroll after the fixed HUD; process sound and release the next foreground frame. Both hit waits depend on valid rendering state.",
+          "source": [
+            "game.asm:322"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "BeginFrameAndReadControllers",
+          "offset": 10179,
+          "length": 350,
+          "status": "reviewed",
+          "summary": "Flush queued PPU changes, install the fixed HUD view, advance timers unless paused, then restore playfield scrolling at sprite-zero hit. Read eight serial bits from both controllers, select the active player, apply demo input and hide the previous OAM entries. Timer pairs count down with borrow; actor states below two remain stable.",
+          "source": [
+            "game.asm:385"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-46",
+      "offset": 10529,
+      "length": 10,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "Non-code constants/lookup data between complete control-flow routines: repeated small-value, mask, signed-delta, palette/tile or pointer patterns; inspected indexed consumers and neighboring code. Specific complete format/meaning unresolved; generic data only, no unsupported layout claim. Reviewed physical boundaries and all decoded direct references; see analysis/disassembly-round-001/data-review.json.",
+        "label": null
+      },
+      "status": "reviewed",
+      "summary": "Five thresholds for the high of the two compared decimal score digits. Five paired low decimal threshold digits; the threshold index prevents duplicate awards.",
+      "source": [
+        "game.asm:572"
+      ],
+      "units": [
+        {
+          "name": "DataRange_02921",
+          "offset": 10529,
+          "length": 10,
+          "status": "reviewed",
+          "summary": "Five thresholds for the high of the two compared decimal score digits. Five paired low decimal threshold digits; the threshold index prevents duplicate awards.",
+          "source": [
+            "game.asm:572"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "region-2",
+      "offset": 10539,
+      "length": 277,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 43291,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                2,
+                3
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "Validated reset/NMI vector control-flow closure; reviewed 8146 decoded instructions, only official instructions, no overlaps; NROM fixed slots [0,1,2,3]. See analysis/disassembly-round-001/static-all.json and static-decoded.json. Reachability of unexecuted branches not asserted.",
+        "label": null
+      },
+      "status": "reviewed",
+      "summary": "Readability reviewed: UpdateDecimalScoresAndAwards, HandlePauseEdge. Routine contracts, meaningful algorithm forks and consistent RAM/control operands are explained in source; static classification does not assert natural use.",
+      "source": [
+        "game.asm:580"
+      ],
+      "units": [
+        {
+          "name": "UpdateDecimalScoresAndAwards",
+          "offset": 10539,
+          "length": 209,
+          "status": "reviewed",
+          "summary": "Convert the zero-based round to two display digits during READY. Add six unpacked decimal award digits to the active score, propagate decimal carry and copy a new high score. Compare threshold digits to award lives once per threshold; exact scoring events are handled by callers.",
+          "source": [
+            "game.asm:587"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "HandlePauseEdge",
+          "offset": 10748,
+          "length": 68,
+          "status": "reviewed",
+          "summary": "Use the newly pressed Start bit from controller one. Only active gameplay with no transition/death/READY locks may toggle pause; queue the pause sound and clear sound mode when resuming.",
+          "source": [
+            "game.asm:718"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-47",
+      "offset": 10816,
+      "length": 638,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "Non-code constants/lookup data between complete control-flow routines: repeated small-value, mask, signed-delta, palette/tile or pointer patterns; inspected indexed consumers and neighboring code. Specific complete format/meaning unresolved; generic data only, no unsupported layout claim. Reviewed physical boundaries and all decoded direct references; see analysis/disassembly-round-001/data-review.json.",
+        "label": null
+      },
+      "status": "reviewed",
+      "summary": "Palette variants, screen stream pointers and compressed presentation streams. DrawPresentationScreen selects and decodes these; no complete per-stream schema is claimed for the aggregate.",
+      "source": [
+        "game.asm:755"
+      ],
+      "units": [
+        {
+          "name": "DataRange_02A40",
+          "offset": 10816,
+          "length": 638,
+          "status": "reviewed",
+          "summary": "Palette variants, screen stream pointers and compressed presentation streams. DrawPresentationScreen selects and decodes these; no complete per-stream schema is claimed for the aggregate.",
+          "source": [
+            "game.asm:755"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "region-3",
+      "offset": 11454,
+      "length": 409,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 44206,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                2,
+                3
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "Validated reset/NMI vector control-flow closure; reviewed 8146 decoded instructions, only official instructions, no overlaps; NROM fixed slots [0,1,2,3]. See analysis/disassembly-round-001/static-all.json and static-decoded.json. Reachability of unexecuted branches not asserted.",
+        "label": null
+      },
+      "status": "reviewed",
+      "summary": "Readability reviewed: DrawPresentationScreen. Routine contracts, meaningful algorithm forks and consistent RAM/control operands are explained in source; static classification does not assert natural use.",
+      "source": [
+        "game.asm:762"
+      ],
+      "units": [
+        {
+          "name": "DrawPresentationScreen",
+          "offset": 11454,
+          "length": 409,
+          "status": "reviewed",
+          "summary": "Skip an already drawn screen. Disable rendering, upload a selected palette and four compressed name-table chunks. $FF toggles literal/repeat modes and doubled $FF ends a chunk; append player/round/life/score fields, mark the screen initialized and restore PPU control.",
+          "source": [
+            "game.asm:768"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-48",
+      "offset": 11863,
+      "length": 4,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "Non-code constants/lookup data between complete control-flow routines: repeated small-value, mask, signed-delta, palette/tile or pointer patterns; inspected indexed consumers and neighboring code. Specific complete format/meaning unresolved; generic data only, no unsupported layout claim. Reviewed physical boundaries and all decoded direct references; see analysis/disassembly-round-001/data-review.json.",
+        "label": null
+      },
+      "status": "reviewed",
+      "summary": "Four masks select each two-bit field before the terrain loader shifts it into the edge representation.",
+      "source": [
+        "game.asm:989"
+      ],
+      "units": [
+        {
+          "name": "DataRange_02E57",
+          "offset": 11863,
+          "length": 4,
+          "status": "reviewed",
+          "summary": "Four masks select each two-bit field before the terrain loader shifts it into the edge representation.",
+          "source": [
+            "game.asm:989"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "region-4",
+      "offset": 11867,
+      "length": 201,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 44619,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                2,
+                3
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "Validated reset/NMI vector control-flow closure; reviewed 8146 decoded instructions, only official instructions, no overlaps; NROM fixed slots [0,1,2,3]. See analysis/disassembly-round-001/static-all.json and static-decoded.json. Reachability of unexecuted branches not asserted.",
+        "label": null
+      },
+      "status": "reviewed",
+      "summary": "Readability reviewed: LoadRoundTerrain, ReloadSurvivingRound. Routine contracts, meaningful algorithm forks and consistent RAM/control operands are explained in source; static classification does not assert natural use.",
+      "source": [
+        "game.asm:995"
+      ],
+      "units": [
+        {
+          "name": "LoadRoundTerrain",
+          "offset": 11867,
+          "length": 179,
+          "status": "reviewed",
+          "summary": "When no enemies and no initialized scene remain, select one of 72 terrain records. Expand 91 explicit cells into the 128-byte grid with implicit $81 borders, then unpack four two-bit fields per byte into the edge grid. Render terrain/edges, choose spawns and initialize actors.",
+          "source": [
+            "game.asm:1002"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "ReloadSurvivingRound",
+          "offset": 12046,
+          "length": 22,
+          "status": "reviewed",
+          "summary": "For a continuing round whose display needs rebuilding, retain the current terrain arrays and redraw them before resetting actor positions. This is distinct from decoding a fresh round record.",
+          "source": [
+            "game.asm:1111"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-49",
+      "offset": 12068,
+      "length": 72,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "Non-code constants/lookup data between complete control-flow routines: repeated small-value, mask, signed-delta, palette/tile or pointer patterns; inspected indexed consumers and neighboring code. Specific complete format/meaning unresolved; generic data only, no unsupported layout claim. Reviewed physical boundaries and all decoded direct references; see analysis/disassembly-round-001/data-review.json.",
+        "label": null
+      },
+      "status": "reviewed",
+      "summary": "Round-indexed palette component tables. RenderTerrainAndAttributes selects difficulty and terrain variants while preserving most palette-shadow entries.",
+      "source": [
+        "game.asm:1124"
+      ],
+      "units": [
+        {
+          "name": "DataRange_02F24",
+          "offset": 12068,
+          "length": 72,
+          "status": "reviewed",
+          "summary": "Round-indexed palette component tables. RenderTerrainAndAttributes selects difficulty and terrain variants while preserving most palette-shadow entries.",
+          "source": [
+            "game.asm:1124"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "region-5",
+      "offset": 12140,
+      "length": 260,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 44892,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                2,
+                3
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "Validated reset/NMI vector control-flow closure; reviewed 8146 decoded instructions, only official instructions, no overlaps; NROM fixed slots [0,1,2,3]. See analysis/disassembly-round-001/static-all.json and static-decoded.json. Reachability of unexecuted branches not asserted.",
+        "label": null
+      },
+      "status": "reviewed",
+      "summary": "Readability reviewed: RenderTerrainAndAttributes, QueueTerrainMetatileAddress. Routine contracts, meaningful algorithm forks and consistent RAM/control operands are explained in source; static classification does not assert natural use.",
+      "source": [
+        "game.asm:1130"
+      ],
+      "units": [
+        {
+          "name": "RenderTerrainAndAttributes",
+          "offset": 12140,
+          "length": 195,
+          "status": "reviewed",
+          "summary": "Disable rendering during the full redraw. Select round/difficulty palette variants, draw each non-border terrain metatile, then fill attribute bytes derived from neighboring terrain. Restore the normal PPU increment mode; initialization later enables display.",
+          "source": [
+            "game.asm:1136"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "QueueTerrainMetatileAddress",
+          "offset": 12335,
+          "length": 65,
+          "status": "reviewed",
+          "summary": "Preserve X/Y. Convert the terrain cell index in the selected queue slot into a PPU address; compute the name-table crossing flag used by the four-by-four tile writer. Grid indices use low three bits for vertical placement and higher bits for horizontal placement.",
+          "source": [
+            "game.asm:1240"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-50",
+      "offset": 12400,
+      "length": 2112,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "Non-code constants/lookup data between complete control-flow routines: repeated small-value, mask, signed-delta, palette/tile or pointer patterns; inspected indexed consumers and neighboring code. Specific complete format/meaning unresolved; generic data only, no unsupported layout claim. Reviewed physical boundaries and all decoded direct references; see analysis/disassembly-round-001/data-review.json.",
+        "label": null
+      },
+      "status": "reviewed",
+      "summary": "Ordinary terrain pattern pointers followed by special-cell patterns and 16-byte tile blocks; QueueTerrainMetatileTiles is the consumer. Aggregate boundaries do not assert one homogeneous table. Pointer pairs for special terrain values $80 and above after the consumer doubles the byte with eight-bit wrap.",
+      "source": [
+        "game.asm:1284"
+      ],
+      "units": [
+        {
+          "name": "DataRange_03070",
+          "offset": 12400,
+          "length": 2112,
+          "status": "reviewed",
+          "summary": "Ordinary terrain pattern pointers followed by special-cell patterns and 16-byte tile blocks; QueueTerrainMetatileTiles is the consumer. Aggregate boundaries do not assert one homogeneous table. Pointer pairs for special terrain values $80 and above after the consumer doubles the byte with eight-bit wrap.",
+          "source": [
+            "game.asm:1284"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "region-6",
+      "offset": 14512,
+      "length": 198,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 47264,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                2,
+                3
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "Validated reset/NMI vector control-flow closure; reviewed 8146 decoded instructions, only official instructions, no overlaps; NROM fixed slots [0,1,2,3]. See analysis/disassembly-round-001/static-all.json and static-decoded.json. Reachability of unexecuted branches not asserted.",
+        "label": null
+      },
+      "status": "reviewed",
+      "summary": "Readability reviewed: QueueTerrainMetatileTiles, RebuildEdgeConnectivity. Routine contracts, meaningful algorithm forks and consistent RAM/control operands are explained in source; static classification does not assert natural use.",
+      "source": [
+        "game.asm:1295"
+      ],
+      "units": [
+        {
+          "name": "QueueTerrainMetatileTiles",
+          "offset": 14512,
+          "length": 79,
+          "status": "reviewed",
+          "summary": "Preserve X/Y. Select a 16-byte tile pattern from either the special-cell or ordinary edge-pattern pointer table. Normalize duplicated terrain edge bits, then copy the pattern into one of two pending metatile buffers.",
+          "source": [
+            "game.asm:1301"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "RebuildEdgeConnectivity",
+          "offset": 14591,
+          "length": 119,
+          "status": "reviewed",
+          "summary": "Walk interior terrain cells and OR each encoded edge into its adjoining edge-grid entries. Special $80-family cells contribute no normal cut edges. Neighbor offsets reflect the eight-cell grid stride.",
+          "source": [
+            "game.asm:1356"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-51",
+      "offset": 14710,
+      "length": 4,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "Non-code constants/lookup data between complete control-flow routines: repeated small-value, mask, signed-delta, palette/tile or pointer patterns; inspected indexed consumers and neighboring code. Specific complete format/meaning unresolved; generic data only, no unsupported layout claim. Reviewed physical boundaries and all decoded direct references; see analysis/disassembly-round-001/data-review.json.",
+        "label": null
+      },
+      "status": "reviewed",
+      "summary": "Four signed byte deltas for neighboring cut-work tests.",
+      "source": [
+        "game.asm:1418"
+      ],
+      "units": [
+        {
+          "name": "DataRange_03976",
+          "offset": 14710,
+          "length": 4,
+          "status": "reviewed",
+          "summary": "Four signed byte deltas for neighboring cut-work tests.",
+          "source": [
+            "game.asm:1418"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "region-7",
+      "offset": 14714,
+      "length": 166,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 47466,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                2,
+                3
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "Validated reset/NMI vector control-flow closure; reviewed 8146 decoded instructions, only official instructions, no overlaps; NROM fixed slots [0,1,2,3]. See analysis/disassembly-round-001/static-all.json and static-decoded.json. Reachability of unexecuted branches not asserted.",
+        "label": null
+      },
+      "status": "reviewed",
+      "summary": "Readability reviewed: SealFullySurroundedEdgeCells, ResetPpuAddressAfterPalette, RenderAllEdgeTiles, QueueEdgeTileAddress. Routine contracts, meaningful algorithm forks and consistent RAM/control operands are explained in source; static classification does not assert natural use.",
+      "source": [
+        "game.asm:1423"
+      ],
+      "units": [
+        {
+          "name": "SealFullySurroundedEdgeCells",
+          "offset": 14714,
+          "length": 58,
+          "status": "reviewed",
+          "summary": "At the post-cut $EE state, scan usable edge cells. If all four neighboring cut-work entries are present, mark the edge cell $30; borders and the last two vertical positions are excluded.",
+          "source": [
+            "game.asm:1429"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "ResetPpuAddressAfterPalette",
+          "offset": 14772,
+          "length": 17,
+          "status": "reviewed",
+          "summary": "Write the palette base then zero the PPU address latch, avoiding a stale palette address before subsequent name-table work.",
+          "source": [
+            "game.asm:1467"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "RenderAllEdgeTiles",
+          "offset": 14789,
+          "length": 44,
+          "status": "reviewed",
+          "summary": "Visit usable edge-grid entries below $20, convert their positions, select their four-tile patterns and write them to the PPU. Fully removed/closed entries need no normal edge rendering.",
+          "source": [
+            "game.asm:1479"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "QueueEdgeTileAddress",
+          "offset": 14833,
+          "length": 47,
+          "status": "reviewed",
+          "summary": "Preserve X/Y. Convert the edge-grid index to a two-by-two tile PPU address in the selected update slot; the row pair starts at the terrain seam offset.",
+          "source": [
+            "game.asm:1507"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-52",
+      "offset": 14880,
+      "length": 128,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "Non-code constants/lookup data between complete control-flow routines: repeated small-value, mask, signed-delta, palette/tile or pointer patterns; inspected indexed consumers and neighboring code. Specific complete format/meaning unresolved; generic data only, no unsupported layout claim. Reviewed physical boundaries and all decoded direct references; see analysis/disassembly-round-001/data-review.json.",
+        "label": null
+      },
+      "status": "reviewed",
+      "summary": "Four tile IDs per edge value, copied to the selected edge update buffer.",
+      "source": [
+        "game.asm:1541"
+      ],
+      "units": [
+        {
+          "name": "DataRange_03A20",
+          "offset": 14880,
+          "length": 128,
+          "status": "reviewed",
+          "summary": "Four tile IDs per edge value, copied to the selected edge update buffer.",
+          "source": [
+            "game.asm:1541"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "region-8",
+      "offset": 15008,
+      "length": 77,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 47760,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                2,
+                3
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "Validated reset/NMI vector control-flow closure; reviewed 8146 decoded instructions, only official instructions, no overlaps; NROM fixed slots [0,1,2,3]. See analysis/disassembly-round-001/static-all.json and static-decoded.json. Reachability of unexecuted branches not asserted.",
+        "label": null
+      },
+      "status": "reviewed",
+      "summary": "Readability reviewed: QueueEdgeTilePattern, FindPlayerEdgeCell. Routine contracts, meaningful algorithm forks and consistent RAM/control operands are explained in source; static classification does not assert natural use.",
+      "source": [
+        "game.asm:1546"
+      ],
+      "units": [
+        {
+          "name": "QueueEdgeTilePattern",
+          "offset": 15008,
+          "length": 34,
+          "status": "reviewed",
+          "summary": "Preserve X/Y. Multiply the edge cell value by four and copy its four tile IDs into the selected edge update slot.",
+          "source": [
+            "game.asm:1551"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "FindPlayerEdgeCell",
+          "offset": 15042,
+          "length": 43,
+          "status": "reviewed",
+          "summary": "Preserve Y. Combine player screen X with scroll/name-table selection and screen Y to identify the edge-grid cell beneath the player; return that cell in EdgeCellIndex.",
+          "source": [
+            "game.asm:1581"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-53",
+      "offset": 15085,
+      "length": 64,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "Non-code constants/lookup data between complete control-flow routines: repeated small-value, mask, signed-delta, palette/tile or pointer patterns; inspected indexed consumers and neighboring code. Specific complete format/meaning unresolved; generic data only, no unsupported layout claim. Reviewed physical boundaries and all decoded direct references; see analysis/disassembly-round-001/data-review.json.",
+        "label": null
+      },
+      "status": "reviewed",
+      "summary": "Four 16-byte facing parameter groups: edge acceptance mask, cell deltas and terrain/edge bit masks. StartDrillCut walks the selected group; exact original field names are unavailable.",
+      "source": [
+        "game.asm:1614"
+      ],
+      "units": [
+        {
+          "name": "DataRange_03AED",
+          "offset": 15085,
+          "length": 64,
+          "status": "reviewed",
+          "summary": "Four 16-byte facing parameter groups: edge acceptance mask, cell deltas and terrain/edge bit masks. StartDrillCut walks the selected group; exact original field names are unavailable.",
+          "source": [
+            "game.asm:1614"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "region-9",
+      "offset": 15149,
+      "length": 170,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 47901,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                2,
+                3
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "Validated reset/NMI vector control-flow closure; reviewed 8146 decoded instructions, only official instructions, no overlaps; NROM fixed slots [0,1,2,3]. See analysis/disassembly-round-001/static-all.json and static-decoded.json. Reachability of unexecuted branches not asserted.",
+        "label": null
+      },
+      "status": "reviewed",
+      "summary": "Readability reviewed: StartDrillCut. Routine contracts, meaningful algorithm forks and consistent RAM/control operands are explained in source; static classification does not assert natural use.",
+      "source": [
+        "game.asm:1620"
+      ],
+      "units": [
+        {
+          "name": "StartDrillCut",
+          "offset": 15149,
+          "length": 170,
+          "status": "reviewed",
+          "summary": "Ignore a new cut while another cut is active. Use facing-specific masks/deltas to test the target seam, set corresponding terrain/edge bits and queue both sides for redraw. Start the $F0 cut countdown only after the seam is accepted.",
+          "source": [
+            "game.asm:1626"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-54",
+      "offset": 15319,
+      "length": 8,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "Non-code constants/lookup data between complete control-flow routines: repeated small-value, mask, signed-delta, palette/tile or pointer patterns; inspected indexed consumers and neighboring code. Specific complete format/meaning unresolved; generic data only, no unsupported layout claim. Reviewed physical boundaries and all decoded direct references; see analysis/disassembly-round-001/data-review.json.",
+        "label": null
+      },
+      "status": "reviewed",
+      "summary": "Four facing-dependent X deltas; adjacent four bytes provide Y deltas for segment motion. Four facing-dependent Y deltas paired with PumpHorizontalDeltas.",
+      "source": [
+        "game.asm:1722"
+      ],
+      "units": [
+        {
+          "name": "DataRange_03BD7",
+          "offset": 15319,
+          "length": 8,
+          "status": "reviewed",
+          "summary": "Four facing-dependent X deltas; adjacent four bytes provide Y deltas for segment motion. Four facing-dependent Y deltas paired with PumpHorizontalDeltas.",
+          "source": [
+            "game.asm:1722"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "region-10",
+      "offset": 15327,
+      "length": 828,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 48079,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                2,
+                3
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "Validated reset/NMI vector control-flow closure; reviewed 8146 decoded instructions, only official instructions, no overlaps; NROM fixed slots [0,1,2,3]. See analysis/disassembly-round-001/static-all.json and static-decoded.json. Reachability of unexecuted branches not asserted.",
+        "label": null
+      },
+      "status": "reviewed",
+      "summary": "Readability reviewed: UpdatePumpAndHitTests, UpdatePlayerActions. Routine contracts, meaningful algorithm forks and consistent RAM/control operands are explained in source; static classification does not assert natural use.",
+      "source": [
+        "game.asm:1730"
+      ],
+      "units": [
+        {
+          "name": "UpdatePumpAndHitTests",
+          "offset": 15327,
+          "length": 429,
+          "status": "reviewed",
+          "summary": "Ignore paused frames and cancel pumping during transition/death locks. A new B-bit press in the packed controller byte starts a three-segment pump extension; advance it along facing and test nearby enemies or the special actor. Hits inflate a target, set a hold timer and cancel extension; every fourth countdown tick retracts unused segments. Packed bit $02 is the pump trigger here; external button labels must follow the controller packing.",
+          "source": [
+            "game.asm:1738"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "UpdatePlayerActions",
+          "offset": 15756,
+          "length": 399,
+          "status": "reviewed",
+          "summary": "Queue music according to enemy pressure, then handle player death/recovery. During free movement, clear collision stops, probe terrain at grid alignment, and use the action bit to align with a drillable seam before starting a cut. Otherwise dispatch the directional nibble through the 16-entry movement table.",
+          "source": [
+            "game.asm:1983"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-55",
+      "offset": 16155,
+      "length": 32,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "Exactly 16 little-endian targets indexed by masked upper input nibble, right-shifted three times to even X=0..30. BF0B/BF0C read pair and JMP($001C) consumes it; following handlers begin BF2B. Reviewed physical boundaries and all decoded direct references; see analysis/disassembly-round-001/data-review.json.",
+        "label": "InputDirectionDispatchPointers"
+      },
+      "status": "reviewed",
+      "summary": "16 little-endian movement destinations indexed by the upper input nibble. Some destinations are compact Y-preference handlers; others enter the direct movement paths.",
+      "source": [
+        "game.asm:2207"
+      ],
+      "units": [
+        {
+          "name": "InputDirectionDispatchPointers",
+          "offset": 16155,
+          "length": 32,
+          "status": "reviewed",
+          "summary": "16 little-endian movement destinations indexed by the upper input nibble. Some destinations are compact Y-preference handlers; others enter the direct movement paths.",
+          "source": [
+            "game.asm:2207"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "region-39",
+      "offset": 16187,
+      "length": 54,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 48939,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                2,
+                3
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "Nibble control dispatcher at BF08 masks upper four input bits and indexes exact 16-entry BF0B table; handlers compare Y and transfer to existing movement branches. Full static connected closure reviewed. Evidence: analysis/disassembly-round-001/connected-static.json and final-code-16187.json.",
+        "label": "InputDirectionHandlers"
+      },
+      "status": "reviewed",
+      "summary": "Readability reviewed: InputDirectionHandlers. Routine contracts, meaningful algorithm forks and consistent RAM/control operands are explained in source; static classification does not assert natural use.",
+      "source": [
+        "game.asm:2213"
+      ],
+      "units": [
+        {
+          "name": "InputDirectionHandlers",
+          "offset": 16187,
+          "length": 54,
+          "status": "reviewed",
+          "summary": "Mixed-direction selectors resolve against the caller Y movement preference and jump to one of four movement bodies or the alignment fallback. These are static dispatch entries; selection of every input combination was not observed.",
+          "source": [
+            "game.asm:2219"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-11",
+      "offset": 16241,
+      "length": 2410,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 48993,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                2,
+                3
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "Validated reset/NMI vector control-flow closure; reviewed 8146 decoded instructions, only official instructions, no overlaps; NROM fixed slots [0,1,2,3]. See analysis/disassembly-round-001/static-all.json and static-decoded.json. Reachability of unexecuted branches not asserted.",
+        "label": null
+      },
+      "status": "reviewed",
+      "summary": "Readability reviewed: ResolveAlignedMovement, MovePlayerUp, MovePlayerDown, MovePlayerLeft, MovePlayerRight, ProbeActorTerrainStops, ProbeCellInterior, ProbeVerticalSeam, ProbeHorizontalSeam, ProbeTerrainCorner, BuildPlayerSprites, BuildPumpSprites, UpdateEnemyProjectiles, TrackActorHorizontalCarry, TrackActorHorizontalBorrow, BuildEnemySprites. Routine contracts, meaningful algorithm forks and consistent RAM/control operands are explained in source; static classification does not assert natural use.",
+      "source": [
+        "game.asm:2247"
+      ],
+      "units": [
+        {
+          "name": "ResolveAlignedMovement",
+          "offset": 16241,
+          "length": 44,
+          "status": "reviewed",
+          "summary": "Resolve no/ambiguous directional input from subcell position and previous facing. Near a cell boundary choose the aligned axis; otherwise retain facing to avoid diagonal movement through a seam.",
+          "source": [
+            "game.asm:2253"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "MovePlayerUp",
+          "offset": 16285,
+          "length": 45,
+          "status": "reviewed",
+          "summary": "Apply the current vertical speed unless the upper collision stop equals the player position. Reduce a fast step to one at the subcell boundary and record facing one.",
+          "source": [
+            "game.asm:2282"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "MovePlayerDown",
+          "offset": 16330,
+          "length": 45,
+          "status": "reviewed",
+          "summary": "Apply the current vertical speed unless the lower collision stop equals the player position. Reduce a fast step to one at the subcell boundary and record facing zero.",
+          "source": [
+            "game.asm:2311"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "MovePlayerLeft",
+          "offset": 16375,
+          "length": 77,
+          "status": "reviewed",
+          "summary": "Subtract horizontal speed; when centered on screen, move the scroll/name-table selector instead of player X. Honor the left collision stop and record facing three.",
+          "source": [
+            "game.asm:2340"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "MovePlayerRight",
+          "offset": 16452,
+          "length": 78,
+          "status": "reviewed",
+          "summary": "Add horizontal speed; when centered on screen, move the scroll/name-table selector instead of player X. Honor the right collision stop and record facing two.",
+          "source": [
+            "game.asm:2389"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "ProbeActorTerrainStops",
+          "offset": 16530,
+          "length": 57,
+          "status": "reviewed",
+          "summary": "Calculate the actor cell, then select the interior, vertical seam, horizontal seam or corner collision probe according to world alignment. A temporarily held actor bypasses probing until its timer permits movement.",
+          "source": [
+            "game.asm:2439"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "ProbeCellInterior",
+          "offset": 16587,
+          "length": 118,
+          "status": "reviewed",
+          "summary": "Use terrain edge masks to set four stop coordinates and high obstacle bits. Player and enemy masks differ by one low bit; enemy obstacle flags feed route selection.",
+          "source": [
+            "game.asm:2475"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "ProbeVerticalSeam",
+          "offset": 16705,
+          "length": 133,
+          "status": "reviewed",
+          "summary": "Test both sides of a vertical seam for actor stop coordinates. Neighbor special-cell patterns can block movement even when the current cell has no corresponding edge bit.",
+          "source": [
+            "game.asm:2535"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "ProbeHorizontalSeam",
+          "offset": 16838,
+          "length": 170,
+          "status": "reviewed",
+          "summary": "Inspect current/below/diagonal cells along a horizontal seam. Set vertical stops, accumulate enemy route flags, or force a vertical turn when an enemy is already constrained.",
+          "source": [
+            "game.asm:2603"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "ProbeTerrainCorner",
+          "offset": 17008,
+          "length": 186,
+          "status": "reviewed",
+          "summary": "Combine four surrounding cells at a grid corner. Special-cell shapes and edge masks determine all stops; constrained enemies may immediately change horizontal facing.",
+          "source": [
+            "game.asm:2693"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "BuildPlayerSprites",
+          "offset": 17194,
+          "length": 443,
+          "status": "reviewed",
+          "summary": "Select player tiles from death/recovery, pump, drill and walking animation states. Direction controls vertical flipping and tile order; write the two eight-by-sixteen sprites at OAM offset $10, including hidden entries for offscreen/dead phases.",
+          "source": [
+            "game.asm:2790"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "BuildPumpSprites",
+          "offset": 17637,
+          "length": 212,
+          "status": "reviewed",
+          "summary": "Build up to three pump segments in the alternating OAM half. Direction selects a vertical or horizontal layout and flip flags; a held inflated enemy makes the pump tip oscillate by one pixel.",
+          "source": [
+            "game.asm:3047"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "UpdateEnemyProjectiles",
+          "offset": 17849,
+          "length": 382,
+          "status": "reviewed",
+          "summary": "For projectile-capable enemies, advance the attack timer and build the directional projectile strips. Test the strip against the player after the startup period; contact starts player death and consumes a life unless the protection flag is set.",
+          "source": [
+            "game.asm:3166"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "TrackActorHorizontalCarry",
+          "offset": 18231,
+          "length": 29,
+          "status": "reviewed",
+          "summary": "After adding X/scroll delta, update the actor signed screen-page extension when crossing the byte boundary. Previous X is supplied in Work0; zero and signed wrap cases are handled separately.",
+          "source": [
+            "game.asm:3389"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "TrackActorHorizontalBorrow",
+          "offset": 18260,
+          "length": 29,
+          "status": "reviewed",
+          "summary": "After subtracting X/scroll delta, update the actor signed screen-page extension when crossing the byte boundary. This complements the carry helper and preserves offscreen direction.",
+          "source": [
+            "game.asm:3413"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "BuildEnemySprites",
+          "offset": 18289,
+          "length": 362,
+          "status": "reviewed",
+          "summary": "Walk enemy slots in reverse. Select tiles/palette from species, terrain mode, attack and recovery states, then rank actors by screen Y to choose OAM priority. Offscreen page flags hide sprites while preserving logical coordinates.",
+          "source": [
+            "game.asm:3437"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-56",
+      "offset": 18651,
+      "length": 4,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "Non-code constants/lookup data between complete control-flow routines: repeated small-value, mask, signed-delta, palette/tile or pointer patterns; inspected indexed consumers and neighboring code. Specific complete format/meaning unresolved; generic data only, no unsupported layout claim. Reviewed physical boundaries and all decoded direct references; see analysis/disassembly-round-001/data-review.json.",
+        "label": null
+      },
+      "status": "reviewed",
+      "summary": "Four low PPU address bytes used when clearing READY presentation fields.",
+      "source": [
+        "game.asm:3649"
+      ],
+      "units": [
+        {
+          "name": "DataRange_048DB",
+          "offset": 18651,
+          "length": 4,
+          "status": "reviewed",
+          "summary": "Four low PPU address bytes used when clearing READY presentation fields.",
+          "source": [
+            "game.asm:3649"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "region-12",
+      "offset": 18655,
+      "length": 326,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 51407,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                2,
+                3
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "Validated reset/NMI vector control-flow closure; reviewed 8146 decoded instructions, only official instructions, no overlaps; NROM fixed slots [0,1,2,3]. See analysis/disassembly-round-001/static-all.json and static-decoded.json. Reachability of unexecuted branches not asserted.",
+        "label": null
+      },
+      "status": "reviewed",
+      "summary": "Readability reviewed: AdvanceRoundAndScreenState. Routine contracts, meaningful algorithm forks and consistent RAM/control operands are explained in source; static classification does not assert natural use.",
+      "source": [
+        "game.asm:3654"
+      ],
+      "units": [
+        {
+          "name": "AdvanceRoundAndScreenState",
+          "offset": 18655,
+          "length": 326,
+          "status": "reviewed",
+          "summary": "Handle requested round, life and demonstration transitions. A cleared round increments the zero-based selector; after 71 it wraps to zero, clears the remembered maximum and sets the active player difficulty increment to $10. Configure READY/script/game-over timers and redraw the presentation screen.",
+          "source": [
+            "game.asm:3661"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-57",
+      "offset": 18981,
+      "length": 74,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "Non-code constants/lookup data between complete control-flow routines: repeated small-value, mask, signed-delta, palette/tile or pointer patterns; inspected indexed consumers and neighboring code. Specific complete format/meaning unresolved; generic data only, no unsupported layout claim. Reviewed physical boundaries and all decoded direct references; see analysis/disassembly-round-001/data-review.json.",
+        "label": null
+      },
+      "status": "reviewed",
+      "summary": "Formation pointers, actor counts/coordinates and queued tile-update triples. InitializeScriptActors chooses by round bits; individual aggregate boundaries remain conservative.",
+      "source": [
+        "game.asm:3831"
+      ],
+      "units": [
+        {
+          "name": "DataRange_04A25",
+          "offset": 18981,
+          "length": 74,
+          "status": "reviewed",
+          "summary": "Formation pointers, actor counts/coordinates and queued tile-update triples. InitializeScriptActors chooses by round bits; individual aggregate boundaries remain conservative.",
+          "source": [
+            "game.asm:3831"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "region-13",
+      "offset": 19055,
+      "length": 204,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 51807,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                2,
+                3
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "Validated reset/NMI vector control-flow closure; reviewed 8146 decoded instructions, only official instructions, no overlaps; NROM fixed slots [0,1,2,3]. See analysis/disassembly-round-001/static-all.json and static-decoded.json. Reachability of unexecuted branches not asserted.",
+        "label": null
+      },
+      "status": "reviewed",
+      "summary": "Readability reviewed: InitializeScriptActors, UpdateIntroScriptMode. Routine contracts, meaningful algorithm forks and consistent RAM/control operands are explained in source; static classification does not assert natural use.",
+      "source": [
+        "game.asm:3838"
+      ],
+      "units": [
+        {
+          "name": "InitializeScriptActors",
+          "offset": 19055,
+          "length": 141,
+          "status": "reviewed",
+          "summary": "Clear actor states and choose an intro/demo coordinate record using round bit $10 and the final-round exception. Record begins with total actor count and species boundary, followed by Y coordinates then X coordinates. Some variants also seed tile updates and script sound requests.",
+          "source": [
+            "game.asm:3845"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "UpdateIntroScriptMode",
+          "offset": 19196,
+          "length": 63,
+          "status": "reviewed",
+          "summary": "Run only mode four. When its timer expires, return to gameplay setup; otherwise choose one of three scripted actor sequences by round bits and the round-72 exception.",
+          "source": [
+            "game.asm:3923"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-58",
+      "offset": 19259,
+      "length": 36,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "Non-code constants/lookup data between complete control-flow routines: repeated small-value, mask, signed-delta, palette/tile or pointer patterns; inspected indexed consumers and neighboring code. Specific complete format/meaning unresolved; generic data only, no unsupported layout claim. Reviewed physical boundaries and all decoded direct references; see analysis/disassembly-round-001/data-review.json.",
+        "label": null
+      },
+      "status": "reviewed",
+      "summary": "Direction sequences, duration bytes and movement deltas consumed by RunFinalRoundIntroScript. This is a gameplay presentation sequence, not evidence of credits.",
+      "source": [
+        "game.asm:3958"
+      ],
+      "units": [
+        {
+          "name": "DataRange_04B3B",
+          "offset": 19259,
+          "length": 36,
+          "status": "reviewed",
+          "summary": "Direction sequences, duration bytes and movement deltas consumed by RunFinalRoundIntroScript. This is a gameplay presentation sequence, not evidence of credits.",
+          "source": [
+            "game.asm:3958"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "region-14",
+      "offset": 19295,
+      "length": 259,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 52047,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                2,
+                3
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "Validated reset/NMI vector control-flow closure; reviewed 8146 decoded instructions, only official instructions, no overlaps; NROM fixed slots [0,1,2,3]. See analysis/disassembly-round-001/static-all.json and static-decoded.json. Reachability of unexecuted branches not asserted.",
+        "label": null
+      },
+      "status": "reviewed",
+      "summary": "Readability reviewed: RunFinalRoundIntroScript. Routine contracts, meaningful algorithm forks and consistent RAM/control operands are explained in source; static classification does not assert natural use.",
+      "source": [
+        "game.asm:3964"
+      ],
+      "units": [
+        {
+          "name": "RunFinalRoundIntroScript",
+          "offset": 19295,
+          "length": 259,
+          "status": "reviewed",
+          "summary": "Advance a timed direction script over all actors. Phases hold the player, pause ordinary motion, rotate direction and eventually trigger the scripted death pose. Exact timing/directions come from adjacent tables; this does not imply an ending or credits.",
+          "source": [
+            "game.asm:3970"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-59",
+      "offset": 19554,
+      "length": 160,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "Non-code constants/lookup data between complete control-flow routines: repeated small-value, mask, signed-delta, palette/tile or pointer patterns; inspected indexed consumers and neighboring code. Specific complete format/meaning unresolved; generic data only, no unsupported layout claim. Reviewed physical boundaries and all decoded direct references; see analysis/disassembly-round-001/data-review.json.",
+        "label": null
+      },
+      "status": "reviewed",
+      "summary": "Two direction sequences, phase durations and facing deltas for the alternate actor demonstration.",
+      "source": [
+        "game.asm:4104"
+      ],
+      "units": [
+        {
+          "name": "DataRange_04C62",
+          "offset": 19554,
+          "length": 160,
+          "status": "reviewed",
+          "summary": "Two direction sequences, phase durations and facing deltas for the alternate actor demonstration.",
+          "source": [
+            "game.asm:4104"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "region-15",
+      "offset": 19714,
+      "length": 180,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 52466,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                2,
+                3
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "Validated reset/NMI vector control-flow closure; reviewed 8146 decoded instructions, only official instructions, no overlaps; NROM fixed slots [0,1,2,3]. See analysis/disassembly-round-001/static-all.json and static-decoded.json. Reachability of unexecuted branches not asserted.",
+        "label": null
+      },
+      "status": "reviewed",
+      "summary": "Readability reviewed: RunAlternateIntroScript. Routine contracts, meaningful algorithm forks and consistent RAM/control operands are explained in source; static classification does not assert natural use.",
+      "source": [
+        "game.asm:4109"
+      ],
+      "units": [
+        {
+          "name": "RunAlternateIntroScript",
+          "offset": 19714,
+          "length": 180,
+          "status": "reviewed",
+          "summary": "Advance phase durations, switch to a second actor layout at phase nine, then move actors with table-driven directions and deltas. Selected phases hold movement; later enemy phases add an extra vertical step.",
+          "source": [
+            "game.asm:4115"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-60",
+      "offset": 19894,
+      "length": 17,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "Non-code constants/lookup data between complete control-flow routines: repeated small-value, mask, signed-delta, palette/tile or pointer patterns; inspected indexed consumers and neighboring code. Specific complete format/meaning unresolved; generic data only, no unsupported layout claim. Reviewed physical boundaries and all decoded direct references; see analysis/disassembly-round-001/data-review.json.",
+        "label": null
+      },
+      "status": "reviewed",
+      "summary": "Thirteen timed phase durations followed by four direction deltas for the pump demonstration.",
+      "source": [
+        "game.asm:4215"
+      ],
+      "units": [
+        {
+          "name": "DataRange_04DB6",
+          "offset": 19894,
+          "length": 17,
+          "status": "reviewed",
+          "summary": "Thirteen timed phase durations followed by four direction deltas for the pump demonstration.",
+          "source": [
+            "game.asm:4215"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "region-16",
+      "offset": 19911,
+      "length": 322,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 52663,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                2,
+                3
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "Validated reset/NMI vector control-flow closure; reviewed 8146 decoded instructions, only official instructions, no overlaps; NROM fixed slots [0,1,2,3]. See analysis/disassembly-round-001/static-all.json and static-decoded.json. Reachability of unexecuted branches not asserted.",
+        "label": null
+      },
+      "status": "reviewed",
+      "summary": "Readability reviewed: RunPumpIntroScript. Routine contracts, meaningful algorithm forks and consistent RAM/control operands are explained in source; static classification does not assert natural use.",
+      "source": [
+        "game.asm:4220"
+      ],
+      "units": [
+        {
+          "name": "RunPumpIntroScript",
+          "offset": 19911,
+          "length": 322,
+          "status": "reviewed",
+          "summary": "Timed sequence moves player/enemy actors, initializes pump coordinates, simulates pump button presses and demonstrates inflation. Render through the ordinary actor builders; clear queued pump sounds on exit.",
+          "source": [
+            "game.asm:4226"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-61",
+      "offset": 20233,
+      "length": 14,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "Non-code constants/lookup data between complete control-flow routines: repeated small-value, mask, signed-delta, palette/tile or pointer patterns; inspected indexed consumers and neighboring code. Specific complete format/meaning unresolved; generic data only, no unsupported layout claim. Reviewed physical boundaries and all decoded direct references; see analysis/disassembly-round-001/data-review.json.",
+        "label": null
+      },
+      "status": "reviewed",
+      "summary": "Neighbor offsets and directional input masks used by CheckPlayerSpecialTerrainMode.",
+      "source": [
+        "game.asm:4394"
+      ],
+      "units": [
+        {
+          "name": "DataRange_04F09",
+          "offset": 20233,
+          "length": 14,
+          "status": "reviewed",
+          "summary": "Neighbor offsets and directional input masks used by CheckPlayerSpecialTerrainMode.",
+          "source": [
+            "game.asm:4394"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "region-17",
+      "offset": 20247,
+      "length": 654,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 52999,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                2,
+                3
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "Validated reset/NMI vector control-flow closure; reviewed 8146 decoded instructions, only official instructions, no overlaps; NROM fixed slots [0,1,2,3]. See analysis/disassembly-round-001/static-all.json and static-decoded.json. Reachability of unexecuted branches not asserted.",
+        "label": null
+      },
+      "status": "reviewed",
+      "summary": "Readability reviewed: CheckPlayerSpecialTerrainMode, ApplyActorTerrainDamage, CheckEnemyPlayerContact, FindActorTerrainCell. Routine contracts, meaningful algorithm forks and consistent RAM/control operands are explained in source; static classification does not assert natural use.",
+      "source": [
+        "game.asm:4399"
+      ],
+      "units": [
+        {
+          "name": "CheckPlayerSpecialTerrainMode",
+          "offset": 20247,
+          "length": 216,
+          "status": "reviewed",
+          "summary": "Probe the player cell and adjacent shapes with alignment tolerances. Allowed direction bits keep the special terrain mode active; otherwise clear it. The special-cell geometry, rather than absence of execution, establishes these constraints.",
+          "source": [
+            "game.asm:4405"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "ApplyActorTerrainDamage",
+          "offset": 20463,
+          "length": 184,
+          "status": "reviewed",
+          "summary": "Probe the selected actor cell. Contact with cut/removed terrain starts the $48 recovery/fall state unless a species-specific special-cell exception turns the actor and clears its attack timer. Player contact also queues its terrain sound.",
+          "source": [
+            "game.asm:4535"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "CheckEnemyPlayerContact",
+          "offset": 20647,
+          "length": 142,
+          "status": "reviewed",
+          "summary": "Reject recovery, pause/death, inflation and offscreen actors. Compare absolute X/Y distances against six/nine pixels; contact starts player death, clears music requests and decrements lives unless protection is active.",
+          "source": [
+            "game.asm:4637"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "FindActorTerrainCell",
+          "offset": 20789,
+          "length": 112,
+          "status": "reviewed",
+          "summary": "Combine selected actor coordinates, sprite extent, horizontal scroll and signed page extension into the terrain-grid cell. Output ActorTerrainCell is shared by collision and enemy routing; actor zero uses no page extension.",
+          "source": [
+            "game.asm:4716"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-62",
+      "offset": 20901,
+      "length": 16,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "Non-code constants/lookup data between complete control-flow routines: repeated small-value, mask, signed-delta, palette/tile or pointer patterns; inspected indexed consumers and neighboring code. Specific complete format/meaning unresolved; generic data only, no unsupported layout claim. Reviewed physical boundaries and all decoded direct references; see analysis/disassembly-round-001/data-review.json.",
+        "label": null
+      },
+      "status": "reviewed",
+      "summary": "Four neighbor deltas, reverse directions and masks used by the cut boundary graph walker.",
+      "source": [
+        "game.asm:4792"
+      ],
+      "units": [
+        {
+          "name": "DataRange_051A5",
+          "offset": 20901,
+          "length": 16,
+          "status": "reviewed",
+          "summary": "Four neighbor deltas, reverse directions and masks used by the cut boundary graph walker.",
+          "source": [
+            "game.asm:4792"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "region-18",
+      "offset": 20917,
+      "length": 758,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 53669,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                2,
+                3
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "Validated reset/NMI vector control-flow closure; reviewed 8146 decoded instructions, only official instructions, no overlaps; NROM fixed slots [0,1,2,3]. See analysis/disassembly-round-001/static-all.json and static-decoded.json. Reachability of unexecuted branches not asserted.",
+        "label": null
+      },
+      "status": "reviewed",
+      "summary": "Readability reviewed: TraceDrillCutBoundary, SelectSmallerCutIsland, MarkCutBoundaryForRemoval. Routine contracts, meaningful algorithm forks and consistent RAM/control operands are explained in source; static classification does not assert natural use.",
+      "source": [
+        "game.asm:4797"
+      ],
+      "units": [
+        {
+          "name": "TraceDrillCutBoundary",
+          "offset": 20917,
+          "length": 320,
+          "status": "reviewed",
+          "summary": "At cut state $EF, clear path/edge work and follow the newly cut edge through connectivity masks. Keep path positions and remaining branches, detect loop closure and backtrack on exhausted branches. A successful closure queues the cut sound and terminates the path; failure clears the cut state.",
+          "source": [
+            "game.asm:4804"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "SelectSmallerCutIsland",
+          "offset": 21237,
+          "length": 347,
+          "status": "reviewed",
+          "summary": "At state $EE, normalize the traced path, remove redundant reverse segments and build scanline crossings. Toggle inside parity across each grid row to mark candidate cells, then choose the smaller land-cell set by comparing its size with the total. One-cell removals set the special bonus flag and scoring request.",
+          "source": [
+            "game.asm:4978"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "MarkCutBoundaryForRemoval",
+          "offset": 21584,
+          "length": 91,
+          "status": "reviewed",
+          "summary": "While the cut countdown is between $DE and $EE, process up to eight path cells per frame. Queue visible edge updates before converting path entries to closed/removed markers; finish by setting state $DE.",
+          "source": [
+            "game.asm:5189"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-63",
+      "offset": 21675,
+      "length": 24,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "Non-code constants/lookup data between complete control-flow routines: repeated small-value, mask, signed-delta, palette/tile or pointer patterns; inspected indexed consumers and neighboring code. Specific complete format/meaning unresolved; generic data only, no unsupported layout claim. Reviewed physical boundaries and all decoded direct references; see analysis/disassembly-round-001/data-review.json.",
+        "label": null
+      },
+      "status": "reviewed",
+      "summary": "Four edge-neighbor deltas followed by terrain shape rewrite patterns used by AnimateCutTerrainRemoval.",
+      "source": [
+        "game.asm:5243"
+      ],
+      "units": [
+        {
+          "name": "DataRange_054AB",
+          "offset": 21675,
+          "length": 24,
+          "status": "reviewed",
+          "summary": "Four edge-neighbor deltas followed by terrain shape rewrite patterns used by AnimateCutTerrainRemoval.",
+          "source": [
+            "game.asm:5243"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "region-19",
+      "offset": 21699,
+      "length": 591,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 54451,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                2,
+                3
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "Validated reset/NMI vector control-flow closure; reviewed 8146 decoded instructions, only official instructions, no overlaps; NROM fixed slots [0,1,2,3]. See analysis/disassembly-round-001/static-all.json and static-decoded.json. Reachability of unexecuted branches not asserted.",
+        "label": null
+      },
+      "status": "reviewed",
+      "summary": "Readability reviewed: AnimateCutTerrainRemoval, DecodeCutSweepCell, QueueCutAttributeColumn. Routine contracts, meaningful algorithm forks and consistent RAM/control operands are explained in source; static classification does not assert natural use.",
+      "source": [
+        "game.asm:5249"
+      ],
+      "units": [
+        {
+          "name": "AnimateCutTerrainRemoval",
+          "offset": 21699,
+          "length": 480,
+          "status": "reviewed",
+          "summary": "Use the countdown nibbles as a column/phase cursor. Visit removal-mask cells and adjacent shapes, replace terrain edge variants and queue redraws on both sides. At sweep milestones skip empty columns; final phases rebuild edge connectivity and stop cut sounds.",
+          "source": [
+            "game.asm:5255"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "DecodeCutSweepCell",
+          "offset": 22179,
+          "length": 21,
+          "status": "reviewed",
+          "summary": "Rearrange the cut countdown nibbles into the terrain-grid index used by the removal sweep. Carry follows the original rotate sequence; no arithmetic simplification is assumed.",
+          "source": [
+            "game.asm:5521"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "QueueCutAttributeColumn",
+          "offset": 22200,
+          "length": 90,
+          "status": "reviewed",
+          "summary": "At the sixteen-tick sweep boundaries, queue fourteen attribute updates for the affected terrain column. When the final column settles, rebuild connectivity, clear cut sounds and leave state two for the final countdown.",
+          "source": [
+            "game.asm:5539"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-64",
+      "offset": 22290,
+      "length": 16,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "Non-code constants/lookup data between complete control-flow routines: repeated small-value, mask, signed-delta, palette/tile or pointer patterns; inspected indexed consumers and neighboring code. Specific complete format/meaning unresolved; generic data only, no unsupported layout claim. Reviewed physical boundaries and all decoded direct references; see analysis/disassembly-round-001/data-review.json.",
+        "label": null
+      },
+      "status": "reviewed",
+      "summary": "Two eight-byte palette-mask sets combine neighboring terrain classes in QueueTerrainAttribute.",
+      "source": [
+        "game.asm:5596"
+      ],
+      "units": [
+        {
+          "name": "DataRange_05712",
+          "offset": 22290,
+          "length": 16,
+          "status": "reviewed",
+          "summary": "Two eight-byte palette-mask sets combine neighboring terrain classes in QueueTerrainAttribute.",
+          "source": [
+            "game.asm:5596"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "region-20",
+      "offset": 22306,
+      "length": 677,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 55058,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                2,
+                3
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "Validated reset/NMI vector control-flow closure; reviewed 8146 decoded instructions, only official instructions, no overlaps; NROM fixed slots [0,1,2,3]. See analysis/disassembly-round-001/static-all.json and static-decoded.json. Reachability of unexecuted branches not asserted.",
+        "label": null
+      },
+      "status": "reviewed",
+      "summary": "Readability reviewed: QueueTerrainAttribute, AnimateTerrainAttributes, InitializeRoundActors, ExpandSecondsToTicks. Routine contracts, meaningful algorithm forks and consistent RAM/control operands are explained in source; static classification does not assert natural use.",
+      "source": [
+        "game.asm:5601"
+      ],
+      "units": [
+        {
+          "name": "QueueTerrainAttribute",
+          "offset": 22306,
+          "length": 132,
+          "status": "reviewed",
+          "summary": "Preserve X/Y. Classify two vertically neighboring terrain cells into palette quadrants, combine their attribute masks and queue one PPU attribute byte. Frame bit $10 alternates the variant for animated terrain.",
+          "source": [
+            "game.asm:5607"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "AnimateTerrainAttributes",
+          "offset": 22438,
+          "length": 60,
+          "status": "reviewed",
+          "summary": "When no cut is active, update terrain attribute entries every sixteen frames. A rotating seed chooses variants across sixteen grid positions, producing periodic terrain palette animation.",
+          "source": [
+            "game.asm:5691"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "InitializeRoundActors",
+          "offset": 22498,
+          "length": 459,
+          "status": "reviewed",
+          "summary": "Clear transient timers, actor flags and pump segments. Read selected variable-length object record: species counts, speed/timing parameters and cell positions. Apply difficulty increments, choose valid spawns, establish scroll/player centering and initialize actor coordinates before releasing PPU rendering.",
+          "source": [
+            "game.asm:5733"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "ExpandSecondsToTicks",
+          "offset": 22957,
+          "length": 26,
+          "status": "reviewed",
+          "summary": "Read one object-record timing byte and multiply by sixty into Work2/Work3 using an eight-step shift/add product. Caller copies the little-endian result into the relevant timer pair.",
+          "source": [
+            "game.asm:5987"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-65",
+      "offset": 22983,
+      "length": 4,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "Non-code constants/lookup data between complete control-flow routines: repeated small-value, mask, signed-delta, palette/tile or pointer patterns; inspected indexed consumers and neighboring code. Specific complete format/meaning unresolved; generic data only, no unsupported layout claim. Reviewed physical boundaries and all decoded direct references; see analysis/disassembly-round-001/data-review.json.",
+        "label": null
+      },
+      "status": "reviewed",
+      "summary": "Four direction masks used when choosing a temporarily held enemy.",
+      "source": [
+        "game.asm:6007"
+      ],
+      "units": [
+        {
+          "name": "DataRange_059C7",
+          "offset": 22983,
+          "length": 4,
+          "status": "reviewed",
+          "summary": "Four direction masks used when choosing a temporarily held enemy.",
+          "source": [
+            "game.asm:6007"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "region-21",
+      "offset": 22987,
+      "length": 1980,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 55739,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                2,
+                3
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "Validated reset/NMI vector control-flow closure; reviewed 8146 decoded instructions, only official instructions, no overlaps; NROM fixed slots [0,1,2,3]. See analysis/disassembly-round-001/static-all.json and static-decoded.json. Reachability of unexecuted branches not asserted.",
+        "label": null
+      },
+      "status": "reviewed",
+      "summary": "Readability reviewed: UpdateEnemyMovement, RouteEnemyWhenRightOfPlayer, RouteEnemyWhenLeftOfPlayer, RouteEnemyWhenAbovePlayer, RouteEnemyWhenBelowPlayer, MoveEnemyDown, MoveEnemyUp, MoveEnemyRight, MoveEnemyLeft. Routine contracts, meaningful algorithm forks and consistent RAM/control operands are explained in source; static classification does not assert natural use.",
+      "source": [
+        "game.asm:6012"
+      ],
+      "units": [
+        {
+          "name": "UpdateEnemyMovement",
+          "offset": 22987,
+          "length": 483,
+          "status": "reviewed",
+          "summary": "For each enemy, compensate screen X for scroll, update terrain damage/contact and reject recovery/inflated/attacking states. At grid alignment probe routes, avoid actor overlap and choose movement toward/away from the player according to species, timers and obstacle flags. The four movement tails apply speed and update facing/page extension.",
+          "source": [
+            "game.asm:6019"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "RouteEnemyWhenRightOfPlayer",
+          "offset": 23470,
+          "length": 396,
+          "status": "reviewed",
+          "summary": "Choose a route when the enemy is right of the player in world X. Consider current facing, four terrain stops and near-player alignment; blocked directions may set a short terrain-mode counter before taking an orthogonal route.",
+          "source": [
+            "game.asm:6286"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "RouteEnemyWhenLeftOfPlayer",
+          "offset": 23866,
+          "length": 393,
+          "status": "reviewed",
+          "summary": "Choose the mirrored route when the enemy is left of the player. Species and obstacle flags still constrain turns; projectile-capable actors may start an attack instead of moving when vertically aligned.",
+          "source": [
+            "game.asm:6506"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "RouteEnemyWhenAbovePlayer",
+          "offset": 24259,
+          "length": 232,
+          "status": "reviewed",
+          "summary": "Choose a route toward decreasing screen Y, considering offscreen horizontal page and current facing before testing stops. A blocked direct route chooses a horizontal alternative.",
+          "source": [
+            "game.asm:6723"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "RouteEnemyWhenBelowPlayer",
+          "offset": 24491,
+          "length": 228,
+          "status": "reviewed",
+          "summary": "Choose a route toward increasing screen Y, mirroring the other vertical preference while retaining the same obstacle and offscreen-page checks.",
+          "source": [
+            "game.asm:6849"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "MoveEnemyDown",
+          "offset": 24719,
+          "length": 58,
+          "status": "reviewed",
+          "summary": "Choose species/terrain-mode speed, reduce it to one near a cell boundary, add screen Y and set facing zero; continue with the next actor.",
+          "source": [
+            "game.asm:6973"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "MoveEnemyUp",
+          "offset": 24777,
+          "length": 58,
+          "status": "reviewed",
+          "summary": "Choose species/terrain-mode speed, reduce it to one near a cell boundary, subtract screen Y and set facing one; continue with the next actor.",
+          "source": [
+            "game.asm:7008"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "MoveEnemyRight",
+          "offset": 24835,
+          "length": 66,
+          "status": "reviewed",
+          "summary": "Choose species/terrain-mode speed, add screen X, maintain signed page extension and set facing two; continue with the next actor.",
+          "source": [
+            "game.asm:7043"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "MoveEnemyLeft",
+          "offset": 24901,
+          "length": 66,
+          "status": "reviewed",
+          "summary": "Choose species/terrain-mode speed, subtract screen X, maintain signed page extension and set facing three; continue with the next actor.",
+          "source": [
+            "game.asm:7082"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-66",
+      "offset": 24967,
+      "length": 8,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "Non-code constants/lookup data between complete control-flow routines: repeated small-value, mask, signed-delta, palette/tile or pointer patterns; inspected indexed consumers and neighboring code. Specific complete format/meaning unresolved; generic data only, no unsupported layout claim. Reviewed physical boundaries and all decoded direct references; see analysis/disassembly-round-001/data-review.json.",
+        "label": null
+      },
+      "status": "reviewed",
+      "summary": "Four X deltas followed by four Y deltas for the selected enemy arc.",
+      "source": [
+        "game.asm:7120"
+      ],
+      "units": [
+        {
+          "name": "DataRange_06187",
+          "offset": 24967,
+          "length": 8,
+          "status": "reviewed",
+          "summary": "Four X deltas followed by four Y deltas for the selected enemy arc.",
+          "source": [
+            "game.asm:7120"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "region-22",
+      "offset": 24975,
+      "length": 356,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 57727,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                2,
+                3
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "Validated reset/NMI vector control-flow closure; reviewed 8146 decoded instructions, only official instructions, no overlaps; NROM fixed slots [0,1,2,3]. See analysis/disassembly-round-001/static-all.json and static-decoded.json. Reachability of unexecuted branches not asserted.",
+        "label": null
+      },
+      "status": "reviewed",
+      "summary": "Readability reviewed: UpdateHeldEnemyArc, UpdateEnemyInflation. Routine contracts, meaningful algorithm forks and consistent RAM/control operands are explained in source; static classification does not assert natural use.",
+      "source": [
+        "game.asm:7125"
+      ],
+      "units": [
+        {
+          "name": "UpdateHeldEnemyArc",
+          "offset": 24975,
+          "length": 108,
+          "status": "reviewed",
+          "summary": "Move the temporarily selected enemy during the last $17 ticks of its hold timer. Facing selects horizontal/vertical deltas; a timer-shaped vertical offset produces an arc. At expiration clear the hold and start recovery state $19.",
+          "source": [
+            "game.asm:7131"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "UpdateEnemyInflation",
+          "offset": 25083,
+          "length": 248,
+          "status": "reviewed",
+          "summary": "A held pump input advances the selected enemy inflation stage after the shared cooldown. Other enemies deflate on individual timers. Stage four becomes a pop animation, queues score according to direction/species, and finally marks the actor removed; terrain damage cancels inflation.",
+          "source": [
+            "game.asm:7201"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-67",
+      "offset": 25331,
+      "length": 10,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "Non-code constants/lookup data between complete control-flow routines: repeated small-value, mask, signed-delta, palette/tile or pointer patterns; inspected indexed consumers and neighboring code. Specific complete format/meaning unresolved; generic data only, no unsupported layout claim. Reviewed physical boundaries and all decoded direct references; see analysis/disassembly-round-001/data-review.json.",
+        "label": null
+      },
+      "status": "reviewed",
+      "summary": "Inflation tile offsets and extra OAM placement offsets consumed by BuildInflatedEnemySprites. Some indexed bases use the byte immediately before this aggregate; retain exact operand bases.",
+      "source": [
+        "game.asm:7329"
+      ],
+      "units": [
+        {
+          "name": "DataRange_062F3",
+          "offset": 25331,
+          "length": 10,
+          "status": "reviewed",
+          "summary": "Inflation tile offsets and extra OAM placement offsets consumed by BuildInflatedEnemySprites. Some indexed bases use the byte immediately before this aggregate; retain exact operand bases.",
+          "source": [
+            "game.asm:7329"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "region-23",
+      "offset": 25341,
+      "length": 1162,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 58093,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                2,
+                3
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "Validated reset/NMI vector control-flow closure; reviewed 8146 decoded instructions, only official instructions, no overlaps; NROM fixed slots [0,1,2,3]. See analysis/disassembly-round-001/static-all.json and static-decoded.json. Reachability of unexecuted branches not asserted.",
+        "label": null
+      },
+      "status": "reviewed",
+      "summary": "Readability reviewed: BuildInflatedEnemySprites, CheckPatternTailAndRestart, CheckControllerScoreProtectionCode. Routine contracts, meaningful algorithm forks and consistent RAM/control operands are explained in source; static classification does not assert natural use.",
+      "source": [
+        "game.asm:7336"
+      ],
+      "units": [
+        {
+          "name": "BuildInflatedEnemySprites",
+          "offset": 25341,
+          "length": 1080,
+          "status": "reviewed",
+          "summary": "Render enlarged inflation/pop states with extra OAM pairs ranked by actor Y. Stage and species choose tile count/palette; facing orders the horizontal pieces. Signed offscreen page and edge clipping hide individual pieces rather than wrapping them across the screen.",
+          "source": [
+            "game.asm:7342"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "CheckPatternTailAndRestart",
+          "offset": 26421,
+          "length": 39,
+          "status": "reviewed",
+          "summary": "Read sixteen PPU pattern bytes at $1FF0 and OR them. ASL zero-check skips the final carry increment, so X=max(popcount minus one,0); restart through reset iff at least five bits are set. Intended hardware/protection purpose is unresolved.",
+          "source": [
+            "game.asm:7926"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "CheckControllerScoreProtectionCode",
+          "offset": 26460,
+          "length": 43,
+          "status": "reviewed",
+          "summary": "Enable the persistent protection flag only for score digits exactly two, zero-based round fourteen, controller-one byte one and controller-two byte two. Already enabled protection bypasses the check. No natural activation route is claimed.",
+          "source": [
+            "game.asm:7954"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-68",
+      "offset": 26503,
+      "length": 136,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "Non-code constants/lookup data between complete control-flow routines: repeated small-value, mask, signed-delta, palette/tile or pointer patterns; inspected indexed consumers and neighboring code. Specific complete format/meaning unresolved; generic data only, no unsupported layout claim. Reviewed physical boundaries and all decoded direct references; see analysis/disassembly-round-001/data-review.json.",
+        "label": null
+      },
+      "status": "reviewed",
+      "summary": "Ready-formation coordinate pointers and coordinate sequences used by ResetActorsToReadyFormation. The encoded pointer bases are biased six bytes before this aggregate; selected counts supply the index. A biased base does not prove that preceding code is itself a pointer table.",
+      "source": [
+        "game.asm:7980"
+      ],
+      "units": [
+        {
+          "name": "DataRange_06787",
+          "offset": 26503,
+          "length": 136,
+          "status": "reviewed",
+          "summary": "Ready-formation coordinate pointers and coordinate sequences used by ResetActorsToReadyFormation. The encoded pointer bases are biased six bytes before this aggregate; selected counts supply the index. A biased base does not prove that preceding code is itself a pointer table.",
+          "source": [
+            "game.asm:7980"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "region-24",
+      "offset": 26639,
+      "length": 93,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 59391,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                2,
+                3
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "Validated reset/NMI vector control-flow closure; reviewed 8146 decoded instructions, only official instructions, no overlaps; NROM fixed slots [0,1,2,3]. See analysis/disassembly-round-001/static-all.json and static-decoded.json. Reachability of unexecuted branches not asserted.",
+        "label": null
+      },
+      "status": "reviewed",
+      "summary": "Readability reviewed: ResetActorsToReadyFormation. Routine contracts, meaningful algorithm forks and consistent RAM/control operands are explained in source; static classification does not assert natural use.",
+      "source": [
+        "game.asm:7988"
+      ],
+      "units": [
+        {
+          "name": "ResetActorsToReadyFormation",
+          "offset": 26639,
+          "length": 93,
+          "status": "reviewed",
+          "summary": "Clear enemy flags/attacks, recover species counts from the round object record and select formation coordinate pointers by total enemy count. Copy coordinates into enemy slots for the READY screen.",
+          "source": [
+            "game.asm:7994"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-69",
+      "offset": 26732,
+      "length": 8,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "Non-code constants/lookup data between complete control-flow routines: repeated small-value, mask, signed-delta, palette/tile or pointer patterns; inspected indexed consumers and neighboring code. Specific complete format/meaning unresolved; generic data only, no unsupported layout claim. Reviewed physical boundaries and all decoded direct references; see analysis/disassembly-round-001/data-review.json.",
+        "label": null
+      },
+      "status": "reviewed",
+      "summary": "Four low PPU addresses followed by four replacement tile bytes for round-selection presentation.",
+      "source": [
+        "game.asm:8044"
+      ],
+      "units": [
+        {
+          "name": "DataRange_0686C",
+          "offset": 26732,
+          "length": 8,
+          "status": "reviewed",
+          "summary": "Four low PPU addresses followed by four replacement tile bytes for round-selection presentation.",
+          "source": [
+            "game.asm:8044"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "region-25",
+      "offset": 26740,
+      "length": 811,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 59492,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                2,
+                3
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "Validated reset/NMI vector control-flow closure; reviewed 8146 decoded instructions, only official instructions, no overlaps; NROM fixed slots [0,1,2,3]. See analysis/disassembly-round-001/static-all.json and static-decoded.json. Reachability of unexecuted branches not asserted.",
+        "label": null
+      },
+      "status": "reviewed",
+      "summary": "Readability reviewed: UpdateTitleAndRoundSelect, ChooseRoundSpawnCells. Routine contracts, meaningful algorithm forks and consistent RAM/control operands are explained in source; static classification does not assert natural use.",
+      "source": [
+        "game.asm:8049"
+      ],
+      "units": [
+        {
+          "name": "UpdateTitleAndRoundSelect",
+          "offset": 26740,
+          "length": 585,
+          "status": "reviewed",
+          "summary": "Dispatch by screen mode. READY allows bounded round selection up to remembered progress and confirms with action bits. Title scroll accepts Start/Select combinations, including the all-round unlock chord; timeout enters the scripted attract sequence. Reset mode-specific flags and draw presentation screens at transitions.",
+          "source": [
+            "game.asm:8056"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "ChooseRoundSpawnCells",
+          "offset": 27325,
+          "length": 226,
+          "status": "reviewed",
+          "summary": "Read cell positions from the selected object record, retaining established surviving actors where applicable. Invalid/special cells choose a bounded interior candidate using the evolving seed; reject impassable terrain and occupied cells before storing spawn indices. The search assumes a valid round offers a free cell.",
+          "source": [
+            "game.asm:8351"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-70",
+      "offset": 27551,
+      "length": 19,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "Non-code constants/lookup data between complete control-flow routines: repeated small-value, mask, signed-delta, palette/tile or pointer patterns; inspected indexed consumers and neighboring code. Specific complete format/meaning unresolved; generic data only, no unsupported layout claim. Reviewed physical boundaries and all decoded direct references; see analysis/disassembly-round-001/data-review.json.",
+        "label": null
+      },
+      "status": "reviewed",
+      "summary": "Round-indexed decimal score award values for bonus pickups; low five round bits are clamped to fifteen.",
+      "source": [
+        "game.asm:8485"
+      ],
+      "units": [
+        {
+          "name": "DataRange_06B9F",
+          "offset": 27551,
+          "length": 19,
+          "status": "reviewed",
+          "summary": "Round-indexed decimal score award values for bonus pickups; low five round bits are clamped to fifteen.",
+          "source": [
+            "game.asm:8485"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "region-26",
+      "offset": 27570,
+      "length": 423,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 60322,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                2,
+                3
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "Validated reset/NMI vector control-flow closure; reviewed 8146 decoded instructions, only official instructions, no overlaps; NROM fixed slots [0,1,2,3]. See analysis/disassembly-round-001/static-all.json and static-decoded.json. Reachability of unexecuted branches not asserted.",
+        "label": null
+      },
+      "status": "reviewed",
+      "summary": "Readability reviewed: UpdateBonusActor. Routine contracts, meaningful algorithm forks and consistent RAM/control operands are explained in source; static classification does not assert natural use.",
+      "source": [
+        "game.asm:8491"
+      ],
+      "units": [
+        {
+          "name": "UpdateBonusActor",
+          "offset": 27570,
+          "length": 423,
+          "status": "reviewed",
+          "summary": "After three completed cuts, or the special extra-life trigger, choose an interior land cell near the median of remaining terrain. Convert to screen coordinates, track scrolling and lifetime, test terrain recovery and player pickup, then queue score or a life. Actor slot eleven is separate from regular enemies.",
+          "source": [
+            "game.asm:8498"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-71",
+      "offset": 27993,
+      "length": 32,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "Non-code constants/lookup data between complete control-flow routines: repeated small-value, mask, signed-delta, palette/tile or pointer patterns; inspected indexed consumers and neighboring code. Specific complete format/meaning unresolved; generic data only, no unsupported layout claim. Reviewed physical boundaries and all decoded direct references; see analysis/disassembly-round-001/data-review.json.",
+        "label": null
+      },
+      "status": "reviewed",
+      "summary": "Two sixteen-byte tile sets for uncollected and collected bonus presentation.",
+      "source": [
+        "game.asm:8744"
+      ],
+      "units": [
+        {
+          "name": "DataRange_06D59",
+          "offset": 27993,
+          "length": 32,
+          "status": "reviewed",
+          "summary": "Two sixteen-byte tile sets for uncollected and collected bonus presentation.",
+          "source": [
+            "game.asm:8744"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "region-27",
+      "offset": 28025,
+      "length": 693,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 60777,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                2,
+                3
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "Validated reset/NMI vector control-flow closure; reviewed 8146 decoded instructions, only official instructions, no overlaps; NROM fixed slots [0,1,2,3]. See analysis/disassembly-round-001/static-all.json and static-decoded.json. Reachability of unexecuted branches not asserted.",
+        "label": null
+      },
+      "status": "reviewed",
+      "summary": "Readability reviewed: BuildBonusActorSprites, UpdateCutSpecialActor, BuildCutSpecialActorSprites, AccumulateCutEnemyAwards. Routine contracts, meaningful algorithm forks and consistent RAM/control operands are explained in source; static classification does not assert natural use.",
+      "source": [
+        "game.asm:8749"
+      ],
+      "units": [
+        {
+          "name": "BuildBonusActorSprites",
+          "offset": 28025,
+          "length": 256,
+          "status": "reviewed",
+          "summary": "Choose bonus/pickup/recovery tiles from round-index tables and emit two sprites at OAM $88. Pickup score rises vertically; signed screen-page status hides offscreen pieces. The extra-life variant draws one principal sprite.",
+          "source": [
+            "game.asm:8755"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "UpdateCutSpecialActor",
+          "offset": 28281,
+          "length": 200,
+          "status": "reviewed",
+          "summary": "A one-cell cut bonus flag spawns actor twelve from the selected removal-mask cell. Track scroll and an upward acceleration phase, then countdown recovery/hide states. Pump collision can alter its state; the exact character identity is not inferred here.",
+          "source": [
+            "game.asm:8905"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "BuildCutSpecialActorSprites",
+          "offset": 28481,
+          "length": 175,
+          "status": "reviewed",
+          "summary": "Select two-sprite animation from the special actor state and acceleration, including a distinct round/cut-count palette variant. Emit at OAM offset eight and hide when its signed page is offscreen.",
+          "source": [
+            "game.asm:9023"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "AccumulateCutEnemyAwards",
+          "offset": 28656,
+          "length": 62,
+          "status": "reviewed",
+          "summary": "At cut state $DE, mark one of two pending award counters active. During the removal sweep count enemies in terrain-damage state $48 into that award; later display code converts the count into score and tiles.",
+          "source": [
+            "game.asm:9126"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-72",
+      "offset": 28718,
+      "length": 30,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "Non-code constants/lookup data between complete control-flow routines: repeated small-value, mask, signed-delta, palette/tile or pointer patterns; inspected indexed consumers and neighboring code. Specific complete format/meaning unresolved; generic data only, no unsupported layout claim. Reviewed physical boundaries and all decoded direct references; see analysis/disassembly-round-001/data-review.json.",
+        "label": null
+      },
+      "status": "reviewed",
+      "summary": "Count-indexed score and banner tile data. Encoded indexed bases immediately before this data span are retained exactly; no independent entry zero is inferred.",
+      "source": [
+        "game.asm:9165"
+      ],
+      "units": [
+        {
+          "name": "DataRange_0702E",
+          "offset": 28718,
+          "length": 30,
+          "status": "reviewed",
+          "summary": "Count-indexed score and banner tile data. Encoded indexed bases immediately before this data span are retained exactly; no independent entry zero is inferred.",
+          "source": [
+            "game.asm:9165"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "region-28",
+      "offset": 28748,
+      "length": 575,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 61500,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                2,
+                3
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "Validated reset/NMI vector control-flow closure; reviewed 8146 decoded instructions, only official instructions, no overlaps; NROM fixed slots [0,1,2,3]. See analysis/disassembly-round-001/static-all.json and static-decoded.json. Reachability of unexecuted branches not asserted.",
+        "label": null
+      },
+      "status": "reviewed",
+      "summary": "Readability reviewed: BuildCutAwardBanner, SwapTwoPlayerRoundState, UpdateInitialScrollReveal. Routine contracts, meaningful algorithm forks and consistent RAM/control operands are explained in source; static classification does not assert natural use.",
+      "source": [
+        "game.asm:9171"
+      ],
+      "units": [
+        {
+          "name": "BuildCutAwardBanner",
+          "offset": 28748,
+          "length": 215,
+          "status": "reviewed",
+          "summary": "Consume one pending cut-enemy count to choose score digits and a banner tile. Position it near the player, slide horizontally by three pixels per unpaused frame, cycle palette and clear the pending award after it leaves the display.",
+          "source": [
+            "game.asm:9177"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "SwapTwoPlayerRoundState",
+          "offset": 28963,
+          "length": 156,
+          "status": "reviewed",
+          "summary": "If two-player mode changes the active player, exchange lives, round, enemy counts, cut counters, spawn/status arrays and $F0 bytes of terrain state with the inactive player copy. Score banks remain separate; a scratch byte implements each swap.",
+          "source": [
+            "game.asm:9298"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "UpdateInitialScrollReveal",
+          "offset": 29119,
+          "length": 204,
+          "status": "reviewed",
+          "summary": "During the initial reveal, find first/last non-border terrain columns and move scroll toward their bounds, compensating player X. Restore the saved player Y and hide the player while the reveal crosses an offscreen boundary.",
+          "source": [
+            "game.asm:9367"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-73",
+      "offset": 29323,
+      "length": 8,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "Non-code constants/lookup data between complete control-flow routines: repeated small-value, mask, signed-delta, palette/tile or pointer patterns; inspected indexed consumers and neighboring code. Specific complete format/meaning unresolved; generic data only, no unsupported layout claim. Reviewed physical boundaries and all decoded direct references; see analysis/disassembly-round-001/data-review.json.",
+        "label": null
+      },
+      "status": "reviewed",
+      "summary": "Four Y deltas then four X deltas used to bounce remaining actors on the game-over screen.",
+      "source": [
+        "game.asm:9492"
+      ],
+      "units": [
+        {
+          "name": "DataRange_0728B",
+          "offset": 29323,
+          "length": 8,
+          "status": "reviewed",
+          "summary": "Four Y deltas then four X deltas used to bounce remaining actors on the game-over screen.",
+          "source": [
+            "game.asm:9492"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "region-29",
+      "offset": 29331,
+      "length": 529,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 62083,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                2,
+                3
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "Validated reset/NMI vector control-flow closure; reviewed 8146 decoded instructions, only official instructions, no overlaps; NROM fixed slots [0,1,2,3]. See analysis/disassembly-round-001/static-all.json and static-decoded.json. Reachability of unexecuted branches not asserted.",
+        "label": null
+      },
+      "status": "reviewed",
+      "summary": "Readability reviewed: UpdateGameOverScreen, RememberMaximumRound, IntegrateMovementSpeeds, FlushTerrainMetatile, FlushEdgeTile. Routine contracts, meaningful algorithm forks and consistent RAM/control operands are explained in source; static classification does not assert natural use.",
+      "source": [
+        "game.asm:9497"
+      ],
+      "units": [
+        {
+          "name": "UpdateGameOverScreen",
+          "offset": 29331,
+          "length": 193,
+          "status": "reviewed",
+          "summary": "In mode five, animate remaining actors until the timer or Start expires. A surviving second player resumes setup; otherwise preserve difficulty options, reset title mode and remember the maximum reached round.",
+          "source": [
+            "game.asm:9503"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "RememberMaximumRound",
+          "offset": 29524,
+          "length": 15,
+          "status": "reviewed",
+          "summary": "Update the current player remembered round only when the current zero-based selector is at least as large as the old maximum.",
+          "source": [
+            "game.asm:9606"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "IntegrateMovementSpeeds",
+          "offset": 29539,
+          "length": 115,
+          "status": "reviewed",
+          "summary": "Add fractional speed accumulators to per-round parameters and extract whole-pixel steps for player/enemy motion. Remaining enemy count and pressure timers select alternate parameters; retain the fractional remainder for future frames.",
+          "source": [
+            "game.asm:9618"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "FlushTerrainMetatile",
+          "offset": 29654,
+          "length": 156,
+          "status": "reviewed",
+          "summary": "Preserve X/Y. Write sixteen queued tiles as two-by-two pairs over four PPU rows. Address-crossing flags select the adjacent name table when needed; clear the queue address on completion. Slot selector chooses one of two buffers.",
+          "source": [
+            "game.asm:9688"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "FlushEdgeTile",
+          "offset": 29810,
+          "length": 50,
+          "status": "reviewed",
+          "summary": "Preserve X/Y. Write a queued two-by-two edge pattern, incrementing the low PPU address for the second column and restoring it afterward. Unlike the terrain writer this leaves queue ownership to its caller.",
+          "source": [
+            "game.asm:9791"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-74",
+      "offset": 29860,
+      "length": 56,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "Non-code constants/lookup data between complete control-flow routines: repeated small-value, mask, signed-delta, palette/tile or pointer patterns; inspected indexed consumers and neighboring code. Specific complete format/meaning unresolved; generic data only, no unsupported layout claim. Reviewed physical boundaries and all decoded direct references; see analysis/disassembly-round-001/data-review.json.",
+        "label": null
+      },
+      "status": "reviewed",
+      "summary": "Attract-mode input bytes followed by matching duration bytes, consumed by ApplyAttractInputScript.",
+      "source": [
+        "game.asm:9826"
+      ],
+      "units": [
+        {
+          "name": "DataRange_074A4",
+          "offset": 29860,
+          "length": 56,
+          "status": "reviewed",
+          "summary": "Attract-mode input bytes followed by matching duration bytes, consumed by ApplyAttractInputScript.",
+          "source": [
+            "game.asm:9826"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "region-30",
+      "offset": 29916,
+      "length": 44,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 62668,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                2,
+                3
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "Validated reset/NMI vector control-flow closure; reviewed 8146 decoded instructions, only official instructions, no overlaps; NROM fixed slots [0,1,2,3]. See analysis/disassembly-round-001/static-all.json and static-decoded.json. Reachability of unexecuted branches not asserted.",
+        "label": null
+      },
+      "status": "reviewed",
+      "summary": "Readability reviewed: ApplyAttractInputScript. Routine contracts, meaningful algorithm forks and consistent RAM/control operands are explained in source; static classification does not assert natural use.",
+      "source": [
+        "game.asm:9831"
+      ],
+      "units": [
+        {
+          "name": "ApplyAttractInputScript",
+          "offset": 29916,
+          "length": 44,
+          "status": "reviewed",
+          "summary": "Only in attract mode with no hold timer, advance a duration-indexed script and replace movement/action bits while retaining Start/Select. Real controller reads therefore still terminate the demonstration.",
+          "source": [
+            "game.asm:9837"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-75",
+      "offset": 29960,
+      "length": 24,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "Non-code constants/lookup data between complete control-flow routines: repeated small-value, mask, signed-delta, palette/tile or pointer patterns; inspected indexed consumers and neighboring code. Specific complete format/meaning unresolved; generic data only, no unsupported layout claim. Reviewed physical boundaries and all decoded direct references; see analysis/disassembly-round-001/data-review.json.",
+        "label": null
+      },
+      "status": "reviewed",
+      "summary": "Pause/protection message tiles consumed by the frame HUD writer.",
+      "source": [
+        "game.asm:9860"
+      ],
+      "units": [
+        {
+          "name": "DataRange_07508",
+          "offset": 29960,
+          "length": 24,
+          "status": "reviewed",
+          "summary": "Pause/protection message tiles consumed by the frame HUD writer.",
+          "source": [
+            "game.asm:9860"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "region-31",
+      "offset": 29984,
+      "length": 396,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 62736,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                2,
+                3
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "Validated reset/NMI vector control-flow closure; reviewed 8146 decoded instructions, only official instructions, no overlaps; NROM fixed slots [0,1,2,3]. See analysis/disassembly-round-001/static-all.json and static-decoded.json. Reachability of unexecuted branches not asserted.",
+        "label": null
+      },
+      "status": "reviewed",
+      "summary": "Readability reviewed: FlushFramePpuUpdates, WriteSixScoreDigits. Routine contracts, meaningful algorithm forks and consistent RAM/control operands are explained in source; static classification does not assert natural use.",
+      "source": [
+        "game.asm:9865"
+      ],
+      "units": [
+        {
+          "name": "FlushFramePpuUpdates",
+          "offset": 29984,
+          "length": 361,
+          "status": "reviewed",
+          "summary": "Drain pending terrain and edge updates with a per-state bound, then consume up to sixteen attribute/name-table byte writes. Draw paused text, score digits, round or life icons as screen mode permits; restore PPU control masking before HUD writes.",
+          "source": [
+            "game.asm:9871"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "WriteSixScoreDigits",
+          "offset": 30345,
+          "length": 35,
+          "status": "reviewed",
+          "summary": "Write six unpacked decimal digits backward from the selected score bank. Leading zeroes become blank tile $FE until the first significant digit; at least the last digit remains visible.",
+          "source": [
+            "game.asm:10072"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-40",
+      "offset": 30380,
+      "length": 301,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 63132,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                2,
+                3
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "Standalone coherent input/configuration and PPU display pair: edge-detects $2F against $05FF, bounds selector $05F9 to 0..2 and edits $05FA/$05FB, then companion writes selected hexadecimal values to PPU $2007 and restores $2000. Structured branches and RTS contracts establish static code; natural caller remains unresolved. Evidence: analysis/disassembly-round-001/connected-static.json and final-code-30380.json.",
+        "label": "DebugConfigurationAndDisplay"
+      },
+      "status": "reviewed",
+      "summary": "Readability reviewed: DebugConfigurationAndDisplay, DisabledDebugMemoryDisplay, DebugMemoryRenderingBody. Routine contracts, meaningful algorithm forks and consistent RAM/control operands are explained in source; static classification does not assert natural use.",
+      "source": [
+        "game.asm:10099"
+      ],
+      "units": [
+        {
+          "name": "DebugConfigurationAndDisplay",
+          "offset": 30380,
+          "length": 176,
+          "status": "reviewed",
+          "summary": "Edge-detect controller two. Left/right selects low address nibble, high nibble or RAM page zero through seven; up/down edits and wraps. All exits target the disabled display RTS. Natural caller is unresolved.",
+          "source": [
+            "game.asm:10105"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "DisabledDebugMemoryDisplay",
+          "offset": 30556,
+          "length": 1,
+          "status": "reviewed",
+          "summary": "Disabled display entry at CPU $F74C is RTS; configuration exits return without rendering.",
+          "source": [
+            "game.asm:10195"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "DebugMemoryRenderingBody",
+          "offset": 30557,
+          "length": 124,
+          "status": "reviewed",
+          "summary": "Separate rendering body at CPU $F74D displays page/address and dereferenced RAM byte as hexadecimal tiles, blinks the selected field and restores PPU control. Requires its own entry contract; natural caller is unresolved.",
+          "source": [
+            "game.asm:10201"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-32",
+      "offset": 30681,
+      "length": 347,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 63433,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                2,
+                3
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "Validated reset/NMI vector control-flow closure; reviewed 8146 decoded instructions, only official instructions, no overlaps; NROM fixed slots [0,1,2,3]. See analysis/disassembly-round-001/static-all.json and static-decoded.json. Reachability of unexecuted branches not asserted.",
+        "label": null
+      },
+      "status": "reviewed",
+      "summary": "Readability reviewed: InitializeAudioEngine, UpdateAudioEngine, ProcessAudioRequest, ContinueAudioStream, DispatchAudioCommand. Routine contracts, meaningful algorithm forks and consistent RAM/control operands are explained in source; static classification does not assert natural use.",
+      "source": [
+        "game.asm:10268"
+      ],
+      "units": [
+        {
+          "name": "InitializeAudioEngine",
+          "offset": 30681,
+          "length": 33,
+          "status": "reviewed",
+          "summary": "Disable APU channels and frame IRQ, clear forty sound requests and mark twenty-two voice ownership slots free ($80). Audio runs from local stream data; no DMC sample asset is inferred.",
+          "source": [
+            "game.asm:10274"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "UpdateAudioEngine",
+          "offset": 30714,
+          "length": 103,
+          "status": "reviewed",
+          "summary": "Commit pending channel register groups and DAC/channel-enable shadows to the APU. Release voice owners whose request cleared, then process either forty normal requests or one alternate-mode request. Fade the DAC toward zero when triangle/noise are absent; apply the mute mask at frame end.",
+          "source": [
+            "game.asm:10298"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "ProcessAudioRequest",
+          "offset": 30817,
+          "length": 101,
+          "status": "reviewed",
+          "summary": "Map request to voice slot, arbitrate ownership by request priority and initialize new stream positions. Expired note timers read bytes until a note/rest: negative bytes set duration, $60 rests, $61..$6F dispatch commands and $70..$7F change volume/DAC. Build frequency/register shadows for a new note.",
+          "source": [
+            "game.asm:10366"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "ContinueAudioStream",
+          "offset": 30918,
+          "length": 95,
+          "status": "reviewed",
+          "summary": "Reload the current request stream pointer before applying rest/duration state. This helper tail-jumps into the shared timer/channel-mask logic and returns through the caller stack; the stop command deliberately removes one return level before entering this path.",
+          "source": [
+            "game.asm:10428"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "DispatchAudioCommand",
+          "offset": 31013,
+          "length": 15,
+          "status": "reviewed",
+          "summary": "Double the low command nibble and indirect-jump through ten command pointers. Stream operands are fetched by ReadAudioStreamByte; selector validity comes from the stream contract, not a runtime bounds check.",
+          "source": [
+            "game.asm:10494"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-76",
+      "offset": 31028,
+      "length": 20,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "Ten adjacent little-endian handler pointers F938..F9AB consumed by F915 dispatcher. Following handler bodies structurally independently reviewed; full selector natural domain unresolved, so no broader command-language extent claim. Reviewed physical boundaries and all decoded direct references; see analysis/disassembly-round-001/data-review.json.",
+        "label": "AudioCommandDispatchPointers"
+      },
+      "status": "reviewed",
+      "summary": "Ten little-endian audio command pointers. Dispatch indexes from a two-byte-biased base; decoded command bodies include deliberate return-stack unwinding and shared tails.",
+      "source": [
+        "game.asm:10504"
+      ],
+      "units": [
+        {
+          "name": "AudioCommandDispatchPointers",
+          "offset": 31028,
+          "length": 20,
+          "status": "reviewed",
+          "summary": "Ten little-endian audio command pointers. Dispatch indexes from a two-byte-biased base; decoded command bodies include deliberate return-stack unwinding and shared tails.",
+          "source": [
+            "game.asm:10504"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "region-41",
+      "offset": 31048,
+      "length": 129,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 63800,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                2,
+                3
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "Audio dispatcher F915 doubles command and reads pointers F922/F923; these ten compact handlers fetch stream operands through FA4C, update channel arrays, implement conditional/loop commands and return with established interpreter stack contract. Reviewed complete handler bodies. Evidence: analysis/disassembly-round-001/connected-static.json and final-code-31048.json.",
+        "label": "AudioCommandHandlers"
+      },
+      "status": "reviewed",
+      "summary": "Readability reviewed: StopAudioRequest, SetAudioVoiceControl, SetAudioSweepShadow, StartAudioRequestFromStream, ClearAudioLoopCounter, AudioLoopJumpUntilEqual, AudioLoopJumpWhenEqual, SetAudioStreamPosition, TestAudioLoopCounter, SetAudioLengthGate, ClearAudioLengthGate. Routine contracts, meaningful algorithm forks and consistent RAM/control operands are explained in source; static classification does not assert natural use.",
+      "source": [
+        "game.asm:10510"
+      ],
+      "units": [
+        {
+          "name": "StopAudioRequest",
+          "offset": 31048,
+          "length": 17,
+          "status": "reviewed",
+          "summary": "Clear current request and voice ownership, discard the command-dispatch return address and tail-jump to the shared rest path. The two PLA instructions deliberately unwind one nested JSR.",
+          "source": [
+            "game.asm:10516"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "SetAudioVoiceControl",
+          "offset": 31065,
+          "length": 7,
+          "status": "reviewed",
+          "summary": "Read one stream operand into the voice control shadow, preserving the byte exactly for channel register generation.",
+          "source": [
+            "game.asm:10528"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "SetAudioSweepShadow",
+          "offset": 31072,
+          "length": 6,
+          "status": "reviewed",
+          "summary": "Read one stream operand into the temporary sweep/length register shadow for this note.",
+          "source": [
+            "game.asm:10534"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "StartAudioRequestFromStream",
+          "offset": 31078,
+          "length": 10,
+          "status": "reviewed",
+          "summary": "Read a request index and set its request byte to one; ownership arbitration occurs on a subsequent request update.",
+          "source": [
+            "game.asm:10541"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "ClearAudioLoopCounter",
+          "offset": 31088,
+          "length": 10,
+          "status": "reviewed",
+          "summary": "Read a counter index and clear that shared audio loop counter.",
+          "source": [
+            "game.asm:10549"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "AudioLoopJumpUntilEqual",
+          "offset": 31098,
+          "length": 7,
+          "status": "reviewed",
+          "summary": "Increment/test the packed loop counter operand. If unequal, fetch the next byte as a jump position; on equality skip that byte and continue. The alternate entry reverses the equality decision.",
+          "source": [
+            "game.asm:10559"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "AudioLoopJumpWhenEqual",
+          "offset": 31105,
+          "length": 9,
+          "status": "reviewed",
+          "summary": "Use the packed counter helper, jumping on equality and skipping the jump operand otherwise.",
+          "source": [
+            "game.asm:10565"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "SetAudioStreamPosition",
+          "offset": 31114,
+          "length": 7,
+          "status": "reviewed",
+          "summary": "Read a stream byte and replace this voice stream position. This supports explicit jumps as well as loop-control shared tails.",
+          "source": [
+            "game.asm:10574"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "TestAudioLoopCounter",
+          "offset": 31121,
+          "length": 25,
+          "status": "reviewed",
+          "summary": "Read a packed operand: low nibble indexes a shared counter, high nibble is the comparison count. Increment counter and return comparison flags to the conditional command bodies.",
+          "source": [
+            "game.asm:10581"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "SetAudioLengthGate",
+          "offset": 31146,
+          "length": 17,
+          "status": "reviewed",
+          "summary": "Read a nonzero gate value, store it per voice and clear control bit $20. The register writer tests this gate against the channel mask to decide whether to suppress the length-load bit.",
+          "source": [
+            "game.asm:10600"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "ClearAudioLengthGate",
+          "offset": 31163,
+          "length": 14,
+          "status": "reviewed",
+          "summary": "Clear the per-voice gate and set control bit $20, then return to bytecode processing.",
+          "source": [
+            "game.asm:10610"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-33",
+      "offset": 31177,
+      "length": 45,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 63929,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                2,
+                3
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "Validated reset/NMI vector control-flow closure; reviewed 8146 decoded instructions, only official instructions, no overlaps; NROM fixed slots [0,1,2,3]. See analysis/disassembly-round-001/static-all.json and static-decoded.json. Reachability of unexecuted branches not asserted.",
+        "label": null
+      },
+      "status": "reviewed",
+      "summary": "Readability reviewed: DecodeAudioPitch. Routine contracts, meaningful algorithm forks and consistent RAM/control operands are explained in source; static classification does not assert natural use.",
+      "source": [
+        "game.asm:10619"
+      ],
+      "units": [
+        {
+          "name": "DecodeAudioPitch",
+          "offset": 31177,
+          "length": 45,
+          "status": "reviewed",
+          "summary": "Noise uses the note byte directly as the low timer byte. Tonal channels index twelve period words using the upper note bits, then shift the big-endian period by the low three octave bits; return high/low APU timer shadows.",
+          "source": [
+            "game.asm:10625"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-77",
+      "offset": 31222,
+      "length": 24,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "Twelve descending 16-bit period values consumed by F9C6/F9CB indexed loads, used for audio register state; data bounded by following routine FA00. Reviewed physical boundaries and all decoded direct references; see analysis/disassembly-round-001/data-review.json.",
+        "label": "AudioFrequencyWords"
+      },
+      "status": "reviewed",
+      "summary": "Twelve big-endian timer period words for tonal notes. DecodeAudioPitch shifts high/low shadows by the low three note bits; these are not CPU little-endian pointers.",
+      "source": [
+        "game.asm:10656"
+      ],
+      "units": [
+        {
+          "name": "AudioFrequencyWords",
+          "offset": 31222,
+          "length": 24,
+          "status": "reviewed",
+          "summary": "Twelve big-endian timer period words for tonal notes. DecodeAudioPitch shifts high/low shadows by the low three note bits; these are not CPU little-endian pointers.",
+          "source": [
+            "game.asm:10656"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "region-34",
+      "offset": 31246,
+      "length": 74,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 63998,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                2,
+                3
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "Validated reset/NMI vector control-flow closure; reviewed 8146 decoded instructions, only official instructions, no overlaps; NROM fixed slots [0,1,2,3]. See analysis/disassembly-round-001/static-all.json and static-decoded.json. Reachability of unexecuted branches not asserted.",
+        "label": null
+      },
+      "status": "reviewed",
+      "summary": "Readability reviewed: BuildAudioRegisterShadow, SelectAudioRequestStream. Routine contracts, meaningful algorithm forks and consistent RAM/control operands are explained in source; static classification does not assert natural use.",
+      "source": [
+        "game.asm:10662"
+      ],
+      "units": [
+        {
+          "name": "BuildAudioRegisterShadow",
+          "offset": 31246,
+          "length": 49,
+          "status": "reviewed",
+          "summary": "Map the stream channel to its four APU register shadows, copy voice control/sweep/timer bytes and apply the length gate. Mark this channel group pending for the next hardware commit.",
+          "source": [
+            "game.asm:10668"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "SelectAudioRequestStream",
+          "offset": 31295,
+          "length": 25,
+          "status": "reviewed",
+          "summary": "Use request index to select its stream pointer, read its channel byte and translate that to a channel enable mask. The pointer and mask remain in shared zero-page audio work for subsequent commands.",
+          "source": [
+            "game.asm:10699"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-78",
+      "offset": 31320,
+      "length": 4,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "Non-code constants/lookup data between complete control-flow routines: repeated small-value, mask, signed-delta, palette/tile or pointer patterns; inspected indexed consumers and neighboring code. Specific complete format/meaning unresolved; generic data only, no unsupported layout claim. Reviewed physical boundaries and all decoded direct references; see analysis/disassembly-round-001/data-review.json.",
+        "label": null
+      },
+      "status": "reviewed",
+      "summary": "Four channel-enable bits selected by the channel byte at the start of a sound stream.",
+      "source": [
+        "game.asm:10715"
+      ],
+      "units": [
+        {
+          "name": "DataRange_07A58",
+          "offset": 31320,
+          "length": 4,
+          "status": "reviewed",
+          "summary": "Four channel-enable bits selected by the channel byte at the start of a sound stream.",
+          "source": [
+            "game.asm:10715"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "region-35",
+      "offset": 31324,
+      "length": 9,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 64076,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                2,
+                3
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "Validated reset/NMI vector control-flow closure; reviewed 8146 decoded instructions, only official instructions, no overlaps; NROM fixed slots [0,1,2,3]. See analysis/disassembly-round-001/static-all.json and static-decoded.json. Reachability of unexecuted branches not asserted.",
+        "label": null
+      },
+      "status": "reviewed",
+      "summary": "Readability reviewed: ReadAudioStreamByte. Routine contracts, meaningful algorithm forks and consistent RAM/control operands are explained in source; static classification does not assert natural use.",
+      "source": [
+        "game.asm:10720"
+      ],
+      "units": [
+        {
+          "name": "ReadAudioStreamByte",
+          "offset": 31324,
+          "length": 9,
+          "status": "reviewed",
+          "summary": "Fetch at the per-voice stream cursor and advance the cursor modulo 256. Streams are indexed by an eight-bit position; callers provide a valid request stream pointer.",
+          "source": [
+            "game.asm:10725"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-79",
+      "offset": 31333,
+      "length": 1445,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "Pointer, note/control and repeated stream data following audio routines; FA33 and F856 load indexed table words/values; repeated bounded motifs and byte distributions support non-code. Exact individual stream boundaries/semantics deferred; no code/control target conflicts in reviewed closure. Reviewed physical boundaries and all decoded direct references; see analysis/disassembly-round-001/data-review.json.",
+        "label": "AudioStreamsAndTables"
+      },
+      "status": "reviewed",
+      "summary": "Request stream pointers, request-to-voice mapping and audio bytecode. The command interpreter documents token classes; exact musical identities and natural use of each request remain unresolved.",
+      "source": [
+        "game.asm:10732"
+      ],
+      "units": [
+        {
+          "name": "AudioStreamsAndTables",
+          "offset": 31333,
+          "length": 1445,
+          "status": "reviewed",
+          "summary": "Request stream pointers, request-to-voice mapping and audio bytecode. The command interpreter documents token classes; exact musical identities and natural use of each request remain unresolved.",
+          "source": [
+            "game.asm:10732"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "region-37",
+      "offset": 32778,
+      "length": 6,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "Three 16-bit little-endian hardware vectors at CPU FFFA-FFFF, validated target reset/NMI routines.",
+        "label": "InterruptVectors"
+      },
+      "status": "reviewed",
+      "summary": "Little-endian vectors: NMI $A749, reset $A52D, IRQ $A52D. IRQ intentionally restarts initialization.",
+      "source": [
+        "game.asm:10739"
+      ],
+      "units": [
+        {
+          "name": "InterruptVectors",
+          "offset": 32778,
+          "length": 6,
+          "status": "reviewed",
+          "summary": "Little-endian vectors: NMI $A749, reset $A52D, IRQ $A52D. IRQ intentionally restarts initialization.",
+          "source": [
+            "game.asm:10739"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "region-38",
+      "offset": 32784,
+      "length": 8192,
+      "kind": "Image",
+      "phase1": {
+        "views": [],
+        "evidence": "Header-declared 8 KiB CHR ROM, PPU pattern tile backing, separate non-executable address space; title rendering confirmed runtime.",
+        "label": "ChrTilePatterns"
+      },
+      "status": "reviewed",
+      "summary": "Fixed 8 KiB CHR ROM: 512 NES two-bit tiles, sixteen bytes per tile. Each tile has eight low-plane rows then eight high-plane rows; PPU pattern selection and sprite/name-table consumers determine appearance. Individual art identities are unresolved; no per-tile character names are invented.",
+      "source": [
+        "game.asm:10745"
+      ],
+      "units": [
+        {
+          "name": "ChrTilePatterns",
+          "offset": 32784,
+          "length": 8192,
+          "status": "reviewed",
+          "summary": "Fixed 8 KiB CHR ROM: 512 NES two-bit tiles, sixteen bytes per tile. Each tile has eight low-plane rows then eight high-plane rows; PPU pattern selection and sprite/name-table consumers determine appearance. Individual art identities are unresolved; no per-tile character names are invented.",
+          "source": [
+            "game.asm:10750"
+          ]
+        }
+      ]
+    }
+  ],
+  "editorial_audit": {
+    "status": "reviewed",
+    "notes": "Final independent acceptance reused sound round-001 source review; checked redirect primary bytes and local instructions. Corrected R001 set-bit predicate, R002 axes and disabled RTS/body distinction, replaced understood viewer direction masks, updated all affected inventory/source references. Generic aggregates retain bounded consumer review and honest schema limits. No pending readability ranges. Acceptance evidence: analysis/final-acceptance-handoff.md."
+  }
+}

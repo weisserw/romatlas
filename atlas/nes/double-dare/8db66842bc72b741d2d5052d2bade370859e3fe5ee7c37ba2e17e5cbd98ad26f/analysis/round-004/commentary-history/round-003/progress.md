@@ -1,0 +1,11 @@
+# Round003 commentary complete; final editorial acceptance pending
+
+Current classified-source readability is complete for260843/262160 bytes (99.50%);1317 unknown bytes in133 fragments remain structurally unresolved. All1839 scaffold records and665 meaningful inventory units have reviewed explanatory coverage. This is a commentary gate, not whole-ROM classification or final editorial acceptance.
+
+Preserved the entire prior commentary at analysis/round-003/commentary-history/round-002, then used supported prepare against pass-003-disassembly-verified. Carried1458 exact unchanged physical fragments and sound review credit. Added105 distinct code-span explanations (12190 bytes),143 Data-span notes (63946 bytes), meaningful routine/helper and major flow names, shared RAM/object/hardware operands and64 consumer lookup symbols. Reconciled19 inherited continuation/bank-return comments plus template/pose/HUD dependencies; all source locations refreshed.133 unknown notes provide their own bank/neighbor context.
+
+Reviewed mechanics include scene construction and question wrapping, automatic response selection, prize tiles/attributes/message/object tuples, conditional shared bank-call returns, audio commands and source records, dynamic animation/row tables, challenge gauge controls, fixed-point launch/catch/contact/scoring and timer paths. Unknown game identities, original internal graphic/audio grouping and complete natural selector domains remain explicit; see uncertainties.md. No classified readability gaps remain.
+
+Fresh handoff verify is byte-identical. Source SHA923a839582c86d3862252b16f7e8dae73637d72dc55ad7eca24e3af3b084d668; reading SHA12163972f5a1597024d831ee836e1f083d5ea7ae03eb7a6fb68ab6a9c2f75f33. Exact source is present in refreshed reading-after.asm; verification hash matches. Current map/state/frozen baseline SHA48cc703014669234c66fea3aec4ae4607f3bbafb6e1cea4cf332516934f8e208. Input ROM unchanged. See analysis/round-003/commentary-consistency.json and verification.json.
+
+No final audit, redirect, toolkit edits, archive/publish or cleanup performed. Final editorial audit remains pending. Existing NES-001 input documentation/API mismatch remains, with buttons-array workaround; zero new toolkit findings and no blockers. No live RPC/emulator handle.

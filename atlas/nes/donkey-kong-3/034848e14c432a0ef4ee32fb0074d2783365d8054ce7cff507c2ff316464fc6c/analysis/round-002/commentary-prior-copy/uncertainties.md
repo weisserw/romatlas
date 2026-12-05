@@ -1,0 +1,9 @@
+# Investigated limitations
+
+The current-source pass explains mechanics throughout the classified source. Actor names are working interpretations from player input, shared object layouts and consumers; they are not original developer names. Scratch aliases describe common uses and are deliberately reused. Most generic tables retain prior bounded consumer/boundary investigation in source rather than speculative per-byte schemas. Audio cue identities, exact note encoding, individual sprite identities and full natural reachability remain unresolved meanings.
+
+## Concrete structural question for subsequent independent review
+
+CPU [$CE3B,$CE77), physical [3659,3719), is accessed as five groups of four triples (Y, minimum X, exclusive maximum X). `FindPlatformInterval` at $CDD5 compares target Y with $CE3B,X and candidate X with $CE3C,X/$CE3D,X, iterating four triples. `CheckPlayerPlatform` chooses X=$0C/$18; `CheckCrawlerPlatform` chooses X=$24/$30; initial player bounds use X=0. These consumers support a 60-byte platform interval table.
+
+The current frozen baseline calls physical [3659,3682) Code, while [3682,3719) is Data (`CompositeSpriteParameters`). The code view decodes the initial 23 bytes into TYA/LSR/CLV/unofficial NOP/BRK-like sequences. No intended entry to this sequence was established during commentary. Its exact bytes/mechanical listing are retained and warned about locally, with `PlatformIntervalY/MinX/MaxX` CPU aliases. This is a classification concern, not an omitted readability range. Supported evidence is the original `analysis/round-001/code-inspection.txt`, current `commentary/source/game.asm` around `FindPlatformInterval`, and `analysis/state.json` physical regions. A bounded independent static check of incoming control edges and consumer limits should determine whether the first 23 bytes should become Data and whether the existing generic label should change. No redirect or map mutation was performed here.

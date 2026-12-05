@@ -1,0 +1,1 @@
+Initial read-only replay180 frames with instruction aggregates timed out30s; no map changes or successful step claim. Revised recipe uses untraced transition waits plus one bounded traced frame at each checkpoint. One extra traced frame included after each planned step. Same saved snapshot and no patches. Prior attempt preserved physical_accept-timeout.py.

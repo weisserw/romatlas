@@ -1,0 +1,17 @@
+# Disassembly round004 handoff
+
+ROM classification: 100.00% (393219 / 393232 bytes classified; 13 bytes unknown).
+
+INCOMPLETE despite rounding. Exactly one pass finished. Independently accepted combined-v2 proposal4StaticCode bytes: physical257802..257805/bank31/$eefa retained companion-case JMP$eea8 and238067..238068/bank29/$a1e3 center of bounded fiveRTS no-opCode island. No Observed promotion, actual entry or natural reachability claim. Code43466, Data218507, Text174, Image131072; per-bank counts and seven unknown fragments in disassembly-round-004/counts.json.
+
+Independent review disassembly-round-004/structural-review.md combines finite four-case dispatch, four exact inline boundaries, three peer loopbacks, established yield target and independently anchored$eefd; Flip tailcall does not fall through. Return-island review freshly checks accepted JSR/JMP roots to$a1e1/2/4/5 under bank29, identical run and independently established endpoints$a1e0/$a1e6; no finite service-domain/center-caller prerequisite. primary-checks.json and rpc.jsonl retain immutable byte/decode/context checks. Both R003 leads verified with append-only history in leads.json.
+
+Unresolved exact physical intervals:66882..66885(bank8/$8532),123284..123285(bank15/$8184),237909..237910(bank29/$a145),238074..238075(bank29/$a1ea),238241..238242(bank29/$a291),244387..244390(bank29/$ba93),253576..253579(bank30/$de78). Prior localized rejection and genericData review retained in redirect/round003-residual-contracts/structural-review.md and residual-ledger-v2.json. These lack the spanning independently anchored templates supporting the accepted slices. BA93lastDF remains ambiguous because actual index1/$1d initialization allows base-minus-one data start$ba96. No new unsupported annotation, no further actionable connected successor: JMP returns to accepted loop; RTS terminates. No unchanged experimental replay or arbitrary RAM sweep.
+
+Broad progression reused recorded artificial terminal graphics→actualPCM sentinel→inventoryPRESSSTART→actualStart/cinematicrestart. Terminal milestone visited; natural victory/full-audio deferred for documented contract limits. No runtime conclusion independently supports these4Static bytes. Full current-source commentary is next, followed by redirect actual residuals; this handoff is incomplete, not terminal exhaustion. Preserved prior current source game.asm SHA25631c4d9ef3324f04dbac2fe789e12448a6bacad571f1a18fab4c5a137527deabf; its previous3453region/639unit readability applies to prior scope. The4newCode bytes require current commentary reconciliation; final editorial audit pending.
+
+map.validate ok; analysis/state.json=maps/current.json=maps/pass-004.json SHA256afcf7e2568a2772c73c6814398e7191b2f728077a820b4fa4bf2976dd39442ad. Fresh generated/pass-004 verify byte_identical=true/ok=true (analysis/pass-004-verification.json). Inputgame.nes SHA256e667b9dc03006f44b3b3ec3201d95fe4f4c3dd98bcf0510cafd7af50636663be unchanged. Exact hashes disassembly-round-004/verification.json. Source and historical evidence/checkpoints preserved. Frontier/progress/investigation/per-bank/provenance/lead outcomes durable.
+
+No new toolkit issues found; existing confirmedNES-001 unchanged/nonblocking (analysis/toolkit-issues.md). No toolkit modifications, suspected/new missing-feature reports. No commentary, redirect, final audit, archive, publication, cleanup/deletion or agent spawning.28GiBfree; scratch retained.
+
+All writes finished. All owned servers stopped(exit0), no live owned processes.

@@ -1,0 +1,9 @@
+# Final editorial acceptance after user fallback
+
+Independent targeted human/source review accepts the current source and full inventory: 18 reviewed entries and 363 reviewed meaningful units, no unread ranges or pending editorial work. Reused prior sound review preserved in analysis/round-user-fallback-commentary-20261204/commentary/editorial-audit.md, including 28 corrected branch names. Exact comparison confirms every prior unit and source location retained; physical inventory partitions all 24592 bytes without gaps or overlap.
+
+Only source change from prior accepted listing is two comment lines at game.asm:1443–1444. Physical [1686,1689), CPU [$C686,$C689), mirror [$8686,$8689), effective PRG banks [0,1,0,1], is now generic Data with Manual provenance under explicit user authorization. Opaque bytes and unresolved alternative-entry/code-versus-data semantics remain intact. Annotation covers 24592/24592 bytes; evidence-backed classification remains 24589 bytes. No non-code, reachability, consumer or format claim follows.
+
+Reviewed game.asm:1400–1490 and affected transition boundaries: EndTimedTransitionToTitle ends before the opaque span; DispatchTransitionCountdown begins at $C689. No instructions, labels, operands, instruction boundaries, consumers or bank contexts changed. All 17 other map regions retain their prior definitions. Existing dispatch, mixed-table/audio, IRQ-vector and serializer cursor 0..58/overflow uncertainties remain explicit in uncertainties.md. No further editorial correction is required.
+
+Strict supported audit, separate fresh byte-identical verify and refreshed reading are recorded in analysis/final-editorial-user-fallback/acceptance-evidence.json. Prior final acceptance records remain historical. No toolkit/input/map changes, archive execution, cleanup or publication.

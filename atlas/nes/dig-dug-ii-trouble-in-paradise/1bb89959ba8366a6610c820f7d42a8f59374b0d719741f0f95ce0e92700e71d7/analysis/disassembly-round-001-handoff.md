@@ -1,0 +1,15 @@
+# Disassembly round 001 handoff
+
+One disassembly pass finished. Structural classification is complete; full-source commentary/editorial work remains. Do not start another classification pass merely to resolve semantics.
+
+ROM classification: 100.00% (40976 / 40976 bytes classified; 0 bytes unknown).
+
+- Verified checkpoint: `maps/pass-001.json`, `generated/pass-001/`, `analysis/pass-001-verification.json`; validation and byte-identical rebuild passed. Current state/map are `analysis/state.json`, `maps/current.json` and match that checkpoint.
+- Totals: 17,984 Code; 14,800 Data; 8,192 CHR Image. Header 16 Data. PRG banks 0..3 code/data = 0/8192, 3795/4397, 7827/365, 6362/1830. Every bank has zero Unknown. All 79 regions carry structural evidence.
+- Validated vector closure: 8,146 official instructions, no overlaps, 35 code groups. Input-nibble handler closure adds 54 bytes; coherent standalone debug configuration/display pair adds 301; audio handlers add 129. All structurally Static; do not infer natural reachability from static classification.
+- Data review: `analysis/disassembly-round-001/data-review.json`. Strong specific roles include two 72-entry round pointer tables, 72 terrain records of exactly 106 bytes (91 terrain bytes + 15 packed-field bytes), input/audio dispatch tables and audio period words. Other visibly non-code ranges retain generic Data after consumer/boundary inspection. No unsupported exact subformats were invented.
+- Runtime evidence: `analysis/scenarios.json`, `analysis/disassembly-round-001/runtime-verification.json`. Active rounds 1,15,40,72 confirmed visually and by exact 128-cell terrain RAM comparison. Round 1 natural route; later selected rounds and accelerated READY timers artificial. Final complete aggregate union 2,460 ROM instruction starts, zero outside classified code and no aggregate drops. Detail capacity zero intentionally.
+- Terminal milestone: final round 72 clear shortcut wraps selector to round 1, resets remembered maximum and sets difficulty flag $10; Round 1 READY observed. No ending/credits on this route; no global absence claim. Other bosses/credits unavailable without an identified route; death/game-over/two-player variations deferred after structural completion.
+- Leads D001–D006 verified; preserved in `analysis/leads.json` and detailed in `analysis/investigation.md`. Remaining semantics: debug-menu natural caller, every audio/input selector's natural use, individual aggregate-data layouts. These do not justify Unknown bytes or dead-code claims.
+- Next phase: complete commentary across all currently classified source, preserve map evidence and fidelity, then editorial audit. No toolkit issues found (`analysis/toolkit-issues.md`); no toolkit or ROM edits, no archive/publishing/deletion performed.
+- Operational notes: initial all-event tracing timed out; short Instruction-only aggregate batches succeeded. Some long local drivers ended exit 143; saved snapshots were resumed in bounded short batches. Final batch scripts exited successfully. Keep snapshot/capture files local; they contain internal state/assets.
