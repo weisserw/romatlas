@@ -1,0 +1,241 @@
+{
+  "version": 1,
+  "round": 1,
+  "phase": "disassembly",
+  "game": "Double Dragon (NES), title confirmed; exact revision unresolved",
+  "replay": {
+    "driver": "analysis/round-001/direct.py",
+    "requests_results": "analysis/round-001/direct.jsonl",
+    "input_schema": {
+      "press": {
+        "buttons": [
+          "start"
+        ],
+        "port": 1
+      },
+      "release": {
+        "buttons": [],
+        "port": 1
+      }
+    },
+    "step": {
+      "unit": "frame",
+      "max_operations": 20000000,
+      "timeout_ms": 10000
+    },
+    "notes": "Timeouts retain completed execution. Actual frame/cycle counts and effective banks are in responses. Snapshots require same configured binary and ROM; import then explicitly reassert buttons. All files remain local."
+  },
+  "milestones": [
+    {
+      "milestone": "Cold title",
+      "status": "visited",
+      "natural": true,
+      "recipe": "emulator.start; bounded frame stepping",
+      "evidence": [
+        "analysis/round-001/startup.ppm",
+        "analysis/round-001/start-held-contexts.json"
+      ],
+      "result": "Title/license visible. Generic button/pressed inputs were ineffective; accepted buttons-array Start reaches controller bus but does not exit cold parked loop in tested budgets."
+    },
+    {
+      "milestone": "Warm boot / mode menu",
+      "status": "visited",
+      "natural": false,
+      "recipe": "phase_i.py: import start-held.snapshot; one operation boundary; PC=0xE21A, stack=0xFF; buttons=[]; 25 frames",
+      "evidence": [
+        "analysis/round-001/main-init.ppm",
+        "analysis/round-001/main-init.snapshot",
+        "analysis/round-001/reset-contracts.txt"
+      ],
+      "result": "Four mode options visible. Signature-aware warm reset route exists statically, but emulator.reset recreates core; natural warm reset unavailable through current API."
+    },
+    {
+      "milestone": "Mission 1 city / combat",
+      "status": "visited",
+      "natural": false,
+      "recipe": "From initialized menu, buttons=[start] 5 frames, [] 20; then progression.py right+A, right+B, A+B, up, release, 8 frames each",
+      "evidence": [
+        "analysis/round-001/main-init-start.ppm",
+        "analysis/round-001/city-combat.ppm",
+        "analysis/round-001/city-combat.snapshot"
+      ],
+      "result": "City, player/enemy sprites, active HUD; punch/kick/jump/movement inputs exercise actual fetched handlers."
+    },
+    {
+      "milestone": "Initial stage shortcut",
+      "status": "attempted",
+      "natural": false,
+      "recipe": "progression.py patches 003D only then PC=E45F",
+      "result": "Rejected recipe: F467 reloads progression from saved player state; all stage-* captures remain city. Filenames are not visits."
+    },
+    {
+      "milestone": "Mission 2 industrial",
+      "status": "visited",
+      "natural": false,
+      "recipe": "progression_corrected.py, stage=1 section=0 encounter=0",
+      "evidence": [
+        "analysis/round-001/initialized-stage-1-section-0-action.ppm",
+        "analysis/round-001/initialized-stage-1-section-0-action.snapshot"
+      ],
+      "result": "Distinct industrial girder/fence/crate scene and enemies; representative right+A, A+B, up and release, 5 frames each. Ladder traversal not established."
+    },
+    {
+      "milestone": "Mission 3 forest",
+      "status": "visited",
+      "natural": false,
+      "recipe": "progression_corrected.py, stage=2 section=0 encounter=0",
+      "evidence": [
+        "analysis/round-001/initialized-stage-2-section-0-action.ppm",
+        "analysis/round-001/initialized-stage-2-section-0-action.snapshot"
+      ],
+      "result": "Forest scene with initialized player/HUD; representative movement/attack/jump inputs."
+    },
+    {
+      "milestone": "Mission 4 hideout",
+      "status": "visited",
+      "natural": false,
+      "recipe": "progression_corrected.py, stage=3 section=0 encounter=0",
+      "evidence": [
+        "analysis/round-001/initialized-stage-3-section-0-action.ppm",
+        "analysis/round-001/initialized-stage-3-section-0-action.snapshot"
+      ],
+      "result": "Stone corridor, skull doorway and fire graphics; representative movement/attack/jump inputs. Trap collision not exhaustively exercised."
+    },
+    {
+      "milestone": "Final fight arena / boss",
+      "status": "attempted",
+      "natural": false,
+      "recipe": "final_mechanics.py stage=3 section=2 encounter=6, then right+A/B/A+B; end_attempt.py four 15-frame right+A blocks with health003B4=80",
+      "evidence": [
+        "analysis/round-001/final-boss-action.ppm",
+        "analysis/round-001/boss-arena-advance.ppm",
+        "analysis/round-001/boss-arena-advance.snapshot",
+        "analysis/round-001/dispatch-contracts.txt"
+      ],
+      "result": "Final arena visually visited; boss not visible in inspected captures. Supported encounter count=7 proves selector domain, but spawn/position/encounter prerequisite unresolved. Several blocks timed out; actual progress retained in RPC log. No boss victory claim."
+    },
+    {
+      "milestone": "Rescue room / ending",
+      "status": "attempted",
+      "natural": false,
+      "recipe": "progression_corrected.py stage=3 section=3 encounter=0; final_mechanics.py up/left+up/right+up 20 frames each; end_attempt.py left+up25, left+A+B10, release25",
+      "evidence": [
+        "analysis/round-001/initialized-stage-3-section-3-action.ppm",
+        "analysis/round-001/rescue-navigation.ppm",
+        "analysis/round-001/ending-attempt.ppm",
+        "analysis/round-001/ending-attempt.snapshot",
+        "analysis/round-001/ending-continued.ppm",
+        "analysis/round-001/ending-continued.snapshot"
+      ],
+      "result": "Marian/rescue room visible; navigation does not establish terminal ending or credits. Ending trigger/sequence prerequisites deferred to redirect; no arbitrary RAM brute force. Follow-up after visible Marian movement still showed rescue room; terminal screen unverified."
+    },
+    {
+      "milestone": "Mode B opponent selection / duel",
+      "status": "visited",
+      "natural": false,
+      "recipe": "mode_b.py: import main-init.snapshot; Select2/release2 twice, Start3/release12; A3/release12; short right+A/B/A+B actions. mode_b_continue.py skips understood FE2D busy wait by removing inner delay return (stack+2) and setting PC=FE5D after checking FE1F..FE2C and return FE38..FE5A; 15 initialization frames plus four 5-frame action blocks.",
+      "evidence": [
+        "analysis/round-001/mode-b-menu.ppm",
+        "analysis/round-001/mode-b-select.ppm",
+        "analysis/round-001/mode-b-duel.ppm",
+        "analysis/round-001/mode-b-fight.ppm",
+        "analysis/round-001/mode-b-fight.snapshot"
+      ],
+      "result": "Mode B selected; six-character opponent selector visible, VS screen, then separate PLAYER1/CPU duel arena with fighting sprites and distinct HUD. Actual combat inputs/fetches observed, artificial initial entry and delay bypass."
+    }
+  ],
+  "corrected_stage_contract": {
+    "snapshot": "analysis/round-001/main-init-start.snapshot",
+    "boundary": "one operation",
+    "patches": {
+      "003D": "[stage,section,encounter]",
+      "06AB": "[stage,section,encounter,7,0,0,4]",
+      "0033": [
+        0
+      ]
+    },
+    "registers": {
+      "pc": 58463,
+      "stack": 255
+    },
+    "initialization_budget": "20 frames",
+    "action_budget": "four 5-frame blocks",
+    "provenance": "artificial",
+    "stage_section_counts": [
+      2,
+      1,
+      4,
+      4
+    ],
+    "encounters_by_stage_section": [
+      [
+        5,
+        2
+      ],
+      [
+        4
+      ],
+      [
+        6,
+        6,
+        6,
+        2
+      ],
+      [
+        6,
+        1,
+        7,
+        1
+      ]
+    ],
+    "contract_evidence": [
+      "analysis/round-001/player-contracts.txt",
+      "analysis/round-001/init-contracts.txt",
+      "analysis/round-001/dispatch-contracts.txt"
+    ]
+  },
+  "redirect_milestones": [
+    {
+      "id": "R1-BOSS-ENTRY-RESOLVED",
+      "milestone": "Final boss emerges through event13",
+      "status": "visited",
+      "provenance": "artificial",
+      "route": "boss_route.py imports final-boss-action snapshot, player/priorX0180 patch then6 frames; boss_continue.py32 frames. Source threshold81 and event13 class40 were checked.",
+      "observed_result": "Boss exits spawn state after event13 animation and visibly moves from doorway; boss_action.py applies up+A and A+B12 frames each with health refresh. Normal boss defeat not established.",
+      "evidence": [
+        "analysis/redirect/r001-a/boss-revealed.png",
+        "analysis/redirect/r001-a/boss-action.png",
+        "analysis/redirect/r001-a/boss-continue-1.json",
+        "analysis/redirect/r001-a/boss-action-state.json"
+      ]
+    },
+    {
+      "id": "R1-ENDING-CINEMATIC",
+      "milestone": "Rescue/ending cinematic and terminal script",
+      "status": "visited",
+      "provenance": "artificial",
+      "route": "ending_route.py imports ending-continued snapshot; slot1 X90,Y4F patch reaches state3 turn/arrival threshold. On initialized waiting states only, timerB3=FE accelerates dwell while normal pose/subindex transitions execute.15 two-frame calls.",
+      "observed_result": "States3->4->5->6->7, reunited couple visible. Actual B8F5/B8F9/B900/B902 fetches write transition80/controlFE/livesFF. Subsequent menu return and normal boss victory unverified.",
+      "evidence": [
+        "analysis/redirect/r001-a/ending-script-completed.png",
+        "analysis/redirect/r001-a/ending-route-state.json",
+        "analysis/redirect/r001-a/ending-contexts.json",
+        "analysis/redirect/r001-a/ending-script-completed.snapshot"
+      ]
+    },
+    {
+      "id": "R2-FOOTER-UPPER-ALIAS",
+      "milestone": "MMC1 selected-upper-bank reset trampoline mechanics",
+      "status": "visited",
+      "provenance": "artificial",
+      "route": "footer_test.py starts clean emulator, savesfooter-clean; uploads exact0600RAMhelper infooter-probe-recipe.json, setsPC0600/stackFF/P24, disablesPPUNMI, serialcontrol1B/PRG1 thenJMPFFE8. At most40 singleoperation/1000ms calls, stopsatFFE8 then4 operations; restoresclean snapshot.",
+      "observed_result": "Physical007FF8 INCFFEB fetched with[0,1,2,3], thenPCFFEB in[2,3,14,15] andknown real resetNOPs. Static role precondition separate; no naturalbootstrapclaim. Initialstateobserverkeyfailure preserved.",
+      "evidence": [
+        "analysis/redirect/r002-a/footer-probe-recipe.json",
+        "analysis/redirect/r002-a/footer-test-states.json",
+        "analysis/redirect/r002-a/footer-test-contexts.json",
+        "analysis/redirect/r002-a/footer-test-trace.json"
+      ]
+    }
+  ]
+}

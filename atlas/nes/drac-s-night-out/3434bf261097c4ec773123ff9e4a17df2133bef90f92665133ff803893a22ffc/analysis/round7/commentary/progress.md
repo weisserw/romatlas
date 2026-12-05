@@ -1,0 +1,9 @@
+# Round7 commentary
+
+Full current-source readability complete: 1540 classified regions, 1260 code fragments, 1546 scaffold entries and 776 meaningful units; all six unknown spans have honest local notes. No remaining naming/comment ranges. Exact unchanged physical regions preserve all 773 prior units and all source labels; full prior commentary is preserved intact in analysis/round7/commentary/prior-commentary/. Full inventory and explanatory-note checks found no source gaps. Coverage and dependency records are in analysis/round7/commentary/coverage.json and consistency.json.
+
+Added CastleCollisionNoAction, CastleCollisionNoActionAlternate and VillageActorDefaultNoAction as three one-byte Static callbacks. Collision prefix now explains the five targets and indirect-call return contract, without extending to sixteen words. Village prefix and both accepted consumers explicitly distinguish the static default callback from zero bypass in ordinary dispatch. Exact producer identity is physical $9F4B / CPU $9F3B; physical $9F10 is not used as instruction evidence. No observed fetch or natural zero/selector-four claim follows.
+
+Fresh final-verification.json confirms byte_identical=true after final source changes; reading-after.asm refreshed. Map equals frozen baseline and pass-007-complete; state equals frozen phase1-state. Input ROM unchanged. Editorial audit remains pending for terminal editorial/archive acceptance; not invoked here.
+
+Unresolved meanings remain localized: exact actor/scene identities, natural selector domains, auxiliary numeric schemas and inherited room-search stack/negative-vertical behavior. Six residual unknown intervals total 26 bytes; no structural reinterpretation or speculative decoding. No deferred readability work, toolkit changes, archive execution, cleanup/deletion or publication. Source/assets/evidence remain local.

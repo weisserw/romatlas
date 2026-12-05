@@ -1,0 +1,9 @@
+# Round3 current-source commentary
+
+Full readability scope complete: all 1202 classified physical regions and 234 explained unknown spans, 1436 reviewed scaffold entries, 454 meaningful units. Prior 969 classified regions and 221 meaningful units carried by physical identity; all 133 code and 100 data additions integrated. Prior entire commentary retained in analysis/round3/commentary/prior-commentary and prior-active before fresh preparation.
+
+Functional source now explains map category/window searches and OAM markers, castle motion/recovery/interaction and actor allocation/collisions, village four-direction state families and pickup/entrance handling, interior state setup, reset hardware/RAM, shift/add multiplication, locally banked record/nibble reads, tile animation allocation/release and clipped draw/attribute continuation. Useful prior names/prose retained. MapSearchRadius corrects the old misleading selector name; named marker/animation workspace and referenced data origins use exact-value aliases. Shared pointer/opcode bytes and null-lower-bank fetch limits are explicit.
+
+Fresh verification.json byte_identical=true; reading-after.asm refreshed. coverage.json and consistency.json under analysis/round3/commentary record inventory/identity/anchor checks. No pending readability ranges. Editorial audit remains pending for terminal acceptance; no audit/archive operation run. Map/state unchanged; source/assets/evidence remain local.
+
+Unresolved game identities/flags are explained mechanically and retained in uncertainties.md. ROM classification remains incomplete at 226679/262160 (35481 unknown). Redirect must use the exact current complement and local bank/consumer contracts without unchanged broad gameplay replay. Toolkit NES-001 unchanged; no new toolkit issues found.

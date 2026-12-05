@@ -1,0 +1,9 @@
+# ROUND005 final editorial acceptance — passed; ROM terminal incomplete
+
+Official configured-binary commentary audit passed:17733 scaffold regions,17689 embedded unit references (300 distinct units). All16274 instructions/2197 names retain accepted readability; no pending editorial or current-source ranges. Reused prior physical/context review credit and checked concrete reset/vector/audio dependencies, exact Unknown boundary notes, consistent operands and ExperienceHundreds scale. No source edits required. [Editorial reasoning](../../commentary/editorial-audit.md), [review](../../commentary/review.json).
+
+[Official audit](../round-005-editorial-audit.json), [fresh byte-identical verification](../round-005-editorial-final-verification.json), [refreshed reading](../../commentary/reading-after.asm), [final identity checks](../round-005/editorial-final-checks.json). Source SHA a2699a43caa0265937065a64e4480c7ebb37714ca9a4fcb97a21ba4fa6fe9f0f; current/state/frozen map SHA cf6898f5eacdbf4ff78014d80baab20bd0386855cedb37eb4b42f78499309d47; ROM unchanged. Prior metadata preserved in analysis/round-005/editorial-prior/.
+
+Classification remains **262158/262160 (100.00% rounded), exactly2Unknown**01C91F/01D0DB. Code33164/Data97922/Image131072. [Redirect](round-005-redirect.md) and [coordinator review](../coordinator/terminal-review.md) justify terminal incomplete; neither final editorial acceptance nor byte identity makes ROM classification complete. Natural bootstrap/selector success, EC18 return, original layout/selector identities and natural victory/warm-reset remain explicit limits.
+
+No source/map/state/ROM/toolkit edits, runtime, cleanup/deletion/archive/publish. No new toolkit issues; NES-001/NES-002 nonblocking. Coordinator handles final archiveoptions/completion artifacts.

@@ -1,0 +1,9 @@
+# Round 1 commentary result
+
+Current-source readability pass complete across 836 classified regions: 812 code fragments (17,086 bytes), 23 data/header/vector/descriptor regions (5,593 bytes), and the 131,072-byte CHR region. All 264 unknown intervals retain explicit boundary/role uncertainty. The full 1,100-entry review scaffold is preserved and reviewed for this scope. Final editorial_audit remains pending.
+
+The source has 1,318 physical control-flow labels, 604 exact-value CPU/storage symbols and 28 named immediate controller/scene/object-field constants. Every classified code fragment has a mechanical explanation and its effective entry bank slots. Ninety-four meaningful behavior units explain scene transitions, player/actor dispatch, object allocation/collision/OAM, audio sequence handling, clock/blood/score arithmetic, fixed-point scrolling and clipped tile/attribute transfers. Other continuations retain address identity and explicit game-purpose uncertainty; no invented semantic classification was used to close the inventory. Unknown data meaning did not block documented structural roles.
+
+Fresh final verification passes byte-identically; see verification.json. reading-after.asm is refreshed. Frozen before/, baseline.json and phase1-state.json remain preserved. maps/current.json still equals maps/pass-001-final.json. analysis/state.json and the input ROM are unchanged. Current source and binary assets remain local.
+
+Remaining readability ranges: none for the current mechanical/uncertainty standard. Remaining semantic questions are in uncertainties.md and analysis/leads.json; these do not claim final editorial acceptance or complete ROM classification. No audit/archive/publication/cleanup was performed. Toolkit report remains NES-001 (confirmed documentation bug and suspected validation defect), workaround available, no blocker.

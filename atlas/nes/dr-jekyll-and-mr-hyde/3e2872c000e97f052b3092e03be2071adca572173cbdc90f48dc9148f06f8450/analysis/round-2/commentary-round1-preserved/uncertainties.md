@@ -1,0 +1,13 @@
+# Commentary uncertainties
+
+Current-source readability is complete; these are limits on interpretation, not skipped ranges.
+
+- Actor identities are unresolved. The six-record actor at OAM $07A0, its one-record projectile, eight-record actor near $07E0, and position-triggered actor are named by mechanics. Source explains state changes, template copies, motion, contact bytes and sentinel Y values. No enemy identity or complete object layout is asserted.
+- Scene consumers establish column pointers, eleven-cell expansion, tile/attribute buffers and property translation. Banks 6–9 remain generic non-code where a complete schema/extent is not yet proved. Terrain property values are named by mechanical use; a complete collision enumeration remains unresolved.
+- Audio records are 16 bytes with stream/envelope pointers, counters, flags, pending period and a private continuation stack. The command dispatcher and known call/repeat/stop handlers are explained. Full command tables, nesting bounds and all stream extents remain unresolved. Source aliases do not classify surrounding gaps. Continue existing R1-L4 using physical bank 10 and its consumers rather than assuming the whole gap is a stream.
+- Inline dispatch at fixed-bank CPU $C2DA is understood as a stack-mediated transfer through words after JSR. Selector bounds depend on each caller; tables and many selected handlers remain unknown. Continue existing R1-L3 with this calling convention and effective banks. A pointer alone still does not prove its target is code.
+- Meter scale, some damage counters and the exact narrative of transition poses remain tentative. Source documents concrete writes, gating and requests. AlternateForm is established by state exchange/scene selection and prior runtime evidence; no natural reachability is implied by artificial scenarios.
+- Ending/boss progression remains unresolved as recorded in the disassembly handoff and R1-L2. Commentary neither replays those experiments nor claims a terminal visit. Title debug controls and the busy-delay helper are fully explained for bounded future tests.
+- Some classified code ends in fallthrough into unknown storage, or calls unclassified routines/tables. Those exact gaps remain preserved .incbin ranges with boundary notes. This is not a claim of a complete routine/control-flow graph, nor grounds to turn the gap into code without evidence.
+
+Primary context: ../analysis/handoff-disassembly-round1.md, ../analysis/round1/candidate-review-final.txt, ../analysis/round1/prg-pattern-review.txt and ../analysis/leads.json. Apply ../evidence-policy.md to further structural claims; no lead is rejected or declared exhausted by this semantic review.

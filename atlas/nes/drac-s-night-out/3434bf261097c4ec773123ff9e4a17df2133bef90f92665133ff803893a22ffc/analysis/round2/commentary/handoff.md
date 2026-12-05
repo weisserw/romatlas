@@ -1,0 +1,11 @@
+# Round 2 commentary handoff
+
+Full current-source readability complete: 969 classified regions, 924 code fragments, 221 meaningful units; 1,262 reviewed scaffold entries including all 293 unknown intervals. No remaining readability ranges. All 836 prior classified physical ranges carried; all 133 additions integrated (112 code, 15 data structures, six constant-tail boundary pieces). Prior commentary preserved whole before preparation in prior-commentary/ and prior-active/.
+
+Examples: named map scene/markers and five-round records, signed transformation acceleration/drag and strip membership, decimal score conversion and message bounds, room interaction rectangles/dispatch, object position transfer. Data explains split pointer byte order, sentinels, 54x17-byte metacells, 32x32 village grid and eight 131-byte map panels. Readings/scripts/coverage.json retain the local inspection and carry record. Source and review anchors independently checked; useful earlier prose/units retained.
+
+Fresh verification.json byte_identical=true; reading-after.asm refreshed. Map SHA256 73f66c6484b27d7d931f58772e1cfb94c739f2d638177be2b3fe4627df518703 equals pass-002-complete and frozen baseline; state matches frozen phase1-state. ROM unchanged. 1,512 unique labels, 668 exact-value symbols. No audit run; editorial_audit pending for terminal acceptance.
+
+Unresolved meanings: metacell header 4/high grid flags and selectors 54..63, individual map categories/record IDs, some status IDs/auxiliary counters, conditional strip property meanings and natural reachability of artificial-state paths. Unknown intervals remain explicitly unknown; classification remains 168186/262160=64.15%,93974 unknown. No new ready structural proposals. Redirect should use exact round2 unknown-complement plus existing leads/entry-contract and consumer evidence, without unchanged broad gameplay replay; see commentary/uncertainties.md and disassembly/handoff.md.
+
+Toolkit NES-001 unchanged; no new toolkit issues found. No toolkit edits, publication, cleanup/deletion, terminal audit/archive execution or live writer. Historical commentary preservation is the required phase baseline archive only. Source/assets remain local. Disk28GiB free.

@@ -1,0 +1,9 @@
+# ROUND006 disassembly handoff — user-directed fallback applied
+
+ROM classification: 100.00% (262160 / 262160 bytes classified; 0 bytes unknown).
+
+Exact pre-mutation complement: physical117023/$01C91F length1 and119003/$01D0DB length1, bank14; [verification](../round-006/exact-input-complement.json). User explicitly authorized only these residuals if<=10 bytes. Supported map.annotate applied generic Data with Manual provenance. Meaning unknown; competing redundant RTS Code/literal-padding Data interpretations remain unresolved. This is user-directed fallback, NOT newly proven Data: 262158 prior evidence-backed bytes plus2 Manual fallback bytes. [Prior primary review](../redirect/r005-a/rejection-review.md) and [historical final conclusions](../round-006/prior-final-handoff.md) retained.
+
+Counts Code33164/Data97924/Image131072; Unknown0. All prior regions unchanged, only2 added. [Accounting](../round-006/accounting.json), [RPC](../round-006/rpc.jsonl). State saved/exported/validated; fresh checkpoint maps/round-006-disassembly-fallback-final.json SHA 7d5c563be56ba63060dbf0c0e413ce6f948be63f6943432f005d645a81404863; [byte-identical verification](../round-006-disassembly-fallback-final-verification.json). Input ROM/source/commentary unchanged.
+
+Next separate commentary worker: reconcile two generic Data fallback descriptions and all stale coverage/unknown/current-checkpoint metadata using prior sound review credit; preserve uncertainty, history and earlier evidence standards. Existing editorial acceptance covers prior source, while changed annotations need current-source reconciliation. No commentary or final audit performed here; no new research/runtime/leads, toolkit changes/issues, deletion/archive/publish. Persistent NES-001/NES-002 nonblocking. Disk27GiB free at handoff.

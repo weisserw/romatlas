@@ -1,0 +1,315 @@
+{
+  "version": 1,
+  "phase": "disassembly-round01",
+  "scenarios": [
+    {
+      "id": "R01-S01",
+      "milestone": "Title and new game",
+      "status": "visited",
+      "route_or_patch_recipe": "run01\u2013run04; initial untraced splash wait; Start at ready title, release, wait menu, A after menu settles.",
+      "observed_result": "Title Dr. Chaos and New Game menu; corridor initialized by frames601\u2013606.",
+      "artificial": false,
+      "evidence": [
+        "analysis/round01-run03.py",
+        "analysis/round01-run04.py",
+        "analysis/round01-hall.ppm.png"
+      ]
+    },
+    {
+      "id": "R01-S02",
+      "milestone": "Mansion corridor combat/movement",
+      "status": "visited",
+      "route_or_patch_recipe": "run05\u2013run08: left, B, then left+A to cross entry step; releases and bounded waits recorded.",
+      "observed_result": "Attack and jump/traversal; pure left blocked at first house step. Health falls from50 to45.",
+      "artificial": false,
+      "evidence": [
+        "analysis/round01-run05.py",
+        "analysis/round01-run07.py",
+        "analysis/round01-enter.ppm.png"
+      ]
+    },
+    {
+      "id": "R01-S03",
+      "milestone": "First-person room and commands",
+      "status": "visited",
+      "route_or_patch_recipe": "run09 up12 from aligned ground-floor door; run10 hand right, B+down, release, A.",
+      "observed_result": "Room selector06C4=7, banks12/13/14/15; first-person menu and hand/command interaction confirmed.",
+      "artificial": false,
+      "evidence": [
+        "analysis/round01-run09.py",
+        "analysis/round01-run10.py",
+        "analysis/round01-clean-room-snapshot.json"
+      ]
+    },
+    {
+      "id": "R01-S04",
+      "milestone": "Room command-state-only warp shortcut",
+      "status": "attempted",
+      "route_or_patch_recipe": "run10 patches55=3,62=1,06C7=4 from clean room.",
+      "observed_result": "Remained in command interaction; superseded by explicit supported continuation. Do not repeat unchanged.",
+      "artificial": true,
+      "evidence": [
+        "analysis/round01-warp3.ppm.png"
+      ]
+    },
+    {
+      "id": "R01-SW00",
+      "milestone": "Warp selector 0",
+      "status": "visited",
+      "route_or_patch_recipe": "Restore clean-room snapshot; release inputs; finish1operation; patch55=selector,62=1,health744=99; stack01FE=[6A,C8], PC=CCC0, SP=FD. Run10\u201312 traced transition/mechanics plus bounded untraced waits. Initializer itself sets stage-specific player start.",
+      "observed_result": "Distinct valid cavern layout/enemy state; jump/attack/directional inputs exercised. Selector3 also water layout.",
+      "artificial": true,
+      "evidence": [
+        "analysis/round01-run14.py",
+        "analysis/round01-warp0-start-snapshot.json"
+      ]
+    },
+    {
+      "id": "R01-SW03",
+      "milestone": "Warp selector 3",
+      "status": "visited",
+      "route_or_patch_recipe": "Restore clean-room snapshot; release inputs; finish1operation; patch55=selector,62=1,health744=99; stack01FE=[6A,C8], PC=CCC0, SP=FD. Run10\u201312 traced transition/mechanics plus bounded untraced waits. Initializer itself sets stage-specific player start.",
+      "observed_result": "Distinct valid cavern layout/enemy state; jump/attack/directional inputs exercised. Selector3 also water layout.",
+      "artificial": true,
+      "evidence": [
+        "analysis/round01-run11.py",
+        "analysis/round01-warp3-play-snapshot.json"
+      ]
+    },
+    {
+      "id": "R01-SW06",
+      "milestone": "Warp selector 6",
+      "status": "visited",
+      "route_or_patch_recipe": "Restore clean-room snapshot; release inputs; finish1operation; patch55=selector,62=1,health744=99; stack01FE=[6A,C8], PC=CCC0, SP=FD. Run10\u201312 traced transition/mechanics plus bounded untraced waits. Initializer itself sets stage-specific player start.",
+      "observed_result": "Distinct valid cavern layout/enemy state; jump/attack/directional inputs exercised. Selector3 also water layout.",
+      "artificial": true,
+      "evidence": [
+        "analysis/round01-run14.py",
+        "analysis/round01-warp6-start-snapshot.json"
+      ]
+    },
+    {
+      "id": "R01-SW10",
+      "milestone": "Warp selector 10",
+      "status": "visited",
+      "route_or_patch_recipe": "Restore clean-room snapshot; release inputs; finish1operation; patch55=selector,62=1,health744=99; stack01FE=[6A,C8], PC=CCC0, SP=FD. Run10\u201312 traced transition/mechanics plus bounded untraced waits. Initializer itself sets stage-specific player start.",
+      "observed_result": "Distinct valid cavern layout/enemy state; jump/attack/directional inputs exercised. Selector3 also water layout.",
+      "artificial": true,
+      "evidence": [
+        "analysis/round01-run14.py",
+        "analysis/round01-warp10-start-snapshot.json"
+      ]
+    },
+    {
+      "id": "R01-SW01",
+      "milestone": "Warp selector 1",
+      "status": "deferred",
+      "route_or_patch_recipe": "Reuse established CCC0 initializer recipe, but preserve prerequisite flags and inspect actual output.",
+      "observed_result": "Not individually visited in this bounded representative pass. Additional variants may help redirect after selector/data contracts are known.",
+      "artificial": true,
+      "evidence": []
+    },
+    {
+      "id": "R01-SW02",
+      "milestone": "Warp selector 2",
+      "status": "deferred",
+      "route_or_patch_recipe": "Reuse established CCC0 initializer recipe, but preserve prerequisite flags and inspect actual output.",
+      "observed_result": "Not individually visited in this bounded representative pass. Additional variants may help redirect after selector/data contracts are known.",
+      "artificial": true,
+      "evidence": []
+    },
+    {
+      "id": "R01-SW04",
+      "milestone": "Warp selector 4",
+      "status": "deferred",
+      "route_or_patch_recipe": "Reuse established CCC0 initializer recipe, but preserve prerequisite flags and inspect actual output.",
+      "observed_result": "Not individually visited in this bounded representative pass. Additional variants may help redirect after selector/data contracts are known.",
+      "artificial": true,
+      "evidence": []
+    },
+    {
+      "id": "R01-SW05",
+      "milestone": "Warp selector 5",
+      "status": "deferred",
+      "route_or_patch_recipe": "Reuse established CCC0 initializer recipe, but preserve prerequisite flags and inspect actual output.",
+      "observed_result": "Not individually visited in this bounded representative pass. Additional variants may help redirect after selector/data contracts are known.",
+      "artificial": true,
+      "evidence": []
+    },
+    {
+      "id": "R01-SW07",
+      "milestone": "Warp selector 7",
+      "status": "deferred",
+      "route_or_patch_recipe": "Reuse established CCC0 initializer recipe, but preserve prerequisite flags and inspect actual output.",
+      "observed_result": "Not individually visited in this bounded representative pass. Additional variants may help redirect after selector/data contracts are known.",
+      "artificial": true,
+      "evidence": []
+    },
+    {
+      "id": "R01-SW08",
+      "milestone": "Warp selector 8",
+      "status": "deferred",
+      "route_or_patch_recipe": "Reuse established CCC0 initializer recipe, but preserve prerequisite flags and inspect actual output.",
+      "observed_result": "Not individually visited in this bounded representative pass. Additional variants may help redirect after selector/data contracts are known.",
+      "artificial": true,
+      "evidence": []
+    },
+    {
+      "id": "R01-SW09",
+      "milestone": "Warp selector 9",
+      "status": "deferred",
+      "route_or_patch_recipe": "Reuse established CCC0 initializer recipe, but preserve prerequisite flags and inspect actual output.",
+      "observed_result": "Not individually visited in this bounded representative pass. Additional variants may help redirect after selector/data contracts are known.",
+      "artificial": true,
+      "evidence": []
+    },
+    {
+      "id": "R01-S05",
+      "milestone": "Far-stage redraw shortcut",
+      "status": "attempted",
+      "route_or_patch_recipe": "run12 CF10 then partial CE0E screen construction after position patch.",
+      "observed_result": "Omitted rendering-disable precondition; corrupted output. Superseded by supported CE77 redraw.",
+      "artificial": true,
+      "evidence": [
+        "analysis/round01-warp3-endattempt.ppm.png"
+      ]
+    },
+    {
+      "id": "R01-S06",
+      "milestone": "Stage3 worm boss",
+      "status": "visited",
+      "route_or_patch_recipe": "run15a restore warp3play; position0401..0406=B0,00,FF,0A,00,00; health99; stackreturnC86B and PC=CE77; right14 after redraw, bounded waits; run16 resumes boss snapshot.",
+      "observed_result": "Bank4 boundary handler9248 requires moving X=0B00, sets63=1 and camera0B00; blue worm active after transition.",
+      "artificial": true,
+      "evidence": [
+        "analysis/round01-run15a.py",
+        "analysis/round01-run16.py",
+        "analysis/round01-boss3-active.ppm.png",
+        "analysis/round01-boss3-active-snapshot.json"
+      ]
+    },
+    {
+      "id": "R01-S07",
+      "milestone": "Final boss boundary shortcut",
+      "status": "attempted",
+      "route_or_patch_recipe": "run15b same X0AFF recipe at selector10.",
+      "observed_result": "Ground-level movement blocked; no ordinary boss-boundary crossing. Superseded by arena setup.",
+      "artificial": true,
+      "evidence": [
+        "analysis/round01-run15b.py"
+      ]
+    },
+    {
+      "id": "R01-S08",
+      "milestone": "Final boss and restored laser inventory",
+      "status": "visited",
+      "route_or_patch_recipe": "run17 restore selector10 start;63=1,64/65=0;85..8A=00,0B,00,0B,00,0B;playerY00B0/X0B20;ten0753..075C and eleven075E..0768 bytes=1;health99;CE77 redraw with RTS C86B.",
+      "observed_result": "Orange final boss, two object records types28 at0500/0520 and assembled laser inventory shown.",
+      "artificial": true,
+      "evidence": [
+        "analysis/round01-run17.py",
+        "analysis/round01-final-boss-attempt.ppm.png",
+        "analysis/round01-final-boss-snapshot.json"
+      ]
+    },
+    {
+      "id": "R01-S09",
+      "milestone": "Ending/credits",
+      "status": "attempted",
+      "route_or_patch_recipe": "run18 restore final boss;E3=1 laser phase;0509/0529=1 one-hit counters;playerY0080/X0B60;health99;B16, release70, A+B8 with stated trace settings.",
+      "observed_result": "Combat/projectiles active but counters remain1 and075D=0. No lethal hit or ending. Redirect should inspect E341 hit contract and completion transfer; unchanged projectile retry has low value.",
+      "artificial": true,
+      "evidence": [
+        "analysis/round01-run18.py",
+        "analysis/round01-ending-attempt.ppm.png",
+        "analysis/round01-ending-attempt-ram.json"
+      ]
+    },
+    {
+      "id": "R01-S10",
+      "milestone": "Pause/password menu",
+      "status": "visited",
+      "route_or_patch_recipe": "run19 restore unedited natural hallway run04 snapshot;Start4,release4,A4,release50untraced+6traced.",
+      "observed_result": "Password screen displayed; route confirmed naturally.",
+      "artificial": false,
+      "evidence": [
+        "analysis/round01-run19.py",
+        "analysis/round01-password.ppm.png"
+      ]
+    },
+    {
+      "id": "R01-S11",
+      "milestone": "Completion interlude",
+      "status": "visited",
+      "route_or_patch_recipe": "ending-shortcut-v2.py: restorefinalboss;075D=1,75=0,74=0,0744=99; releaseinput,100*2frames. Continued1600frames observedpairedactors; fastcheckpoint200frame recipe79=1 shortens remaininginterlude loop.",
+      "observed_result": "Supportedframe-loop completion gate accepted; distinctivebackdrop andpairedactorsscene, phase79reached0.",
+      "artificial": true,
+      "evidence": [
+        "analysis/redirect/r01-dispatch-contracts/ending-shortcut-result.md",
+        "analysis/redirect/r01-dispatch-contracts/ending-1800.ppm.png",
+        "analysis/redirect/r01-dispatch-contracts/ending-snapshot.json"
+      ]
+    },
+    {
+      "id": "R01-S12",
+      "milestone": "Credits",
+      "status": "visited",
+      "route_or_patch_recipe": "ending-fast.py: import200frameinterlude snapshot,79=1 only,250*2frames withreleasedbuttons.",
+      "observed_result": "Bank5creditinitializer91D7accepted, textandhouseanimationscreen visible. Naturaldefeat notdemonstrated.",
+      "artificial": true,
+      "evidence": [
+        "analysis/redirect/r01-dispatch-contracts/ending-700.ppm.png",
+        "analysis/redirect/r01-dispatch-contracts/ending-fast-snapshot.json"
+      ]
+    },
+    {
+      "id": "R01-S13",
+      "milestone": "The end terminal screen",
+      "status": "visited",
+      "route_or_patch_recipe": "final-normal.py: initializedcredits snapshot;40/41=9C7F; stack01FC..01FF=5D,97,28,92;PC955C/SPFB clearscreditfield then975Erendersnormaltext andreturnsto9229. No0Eedits;400*2frames,retainedsnapshot.",
+      "observed_result": "Copyright1988/FCI-PONY CANYON/The end rendered fully. Twoframeidletrace accepts9229/922C/922Funderbanks10/11/14/15. Earlierwrong0Edelaypatchfailed; successfulwriterretains26-columnslidemechanics.",
+      "artificial": true,
+      "evidence": [
+        "analysis/redirect/r01-dispatch-contracts/final-normal-400.ppm.png",
+        "analysis/redirect/r01-dispatch-contracts/final-normal-snapshot.json",
+        "analysis/redirect/r01-dispatch-contracts/terminal-idle-contexts.json"
+      ]
+    },
+    {
+      "id": "R01-S14",
+      "milestone": "Room Open and ordinary Go warp transition",
+      "status": "visited",
+      "route_or_patch_recipe": "r01-room-go/probe-v2 thenprobe-v4 andcontinue: room4/north initializerPC8009SPFB retainsCCBF/C870stack, waitforreadyroom;cursor103/144,command0/A;release;command2/A;releaseand162frames.",
+      "observed_result": "Openflag63\u2192E3, Go storesAreaSelector3, completesmessagewait, setsWarpMode1andshowsplayablecave. Artificialroom/cursor/commandsetup; noGo/progressionflagsforced.",
+      "artificial": true,
+      "evidence": [
+        "analysis/redirect/r01-room-go/attempts.md",
+        "analysis/redirect/r01-room-go/go3.ppm.png",
+        "analysis/redirect/r01-room-go/go3-snapshot.json"
+      ]
+    }
+  ],
+  "latest_phase": "redirect-round01",
+  "phase_history": [
+    {
+      "round": 2,
+      "phase": "disassembly",
+      "result": "Reused preserved successful ordinary and artificial broad-progression evidence; no new runtime question required replay.",
+      "evidence": [
+        "analysis/redirect-round01-handoff.md",
+        "analysis/disassembly-round02/review.md"
+      ],
+      "reachability": "Existing scenario natural/artificial distinctions unchanged."
+    },
+    {
+      "round": 2,
+      "phase": "redirect",
+      "result": "Reviewed later-game/ending milestones and practical shortcuts already completed; no distinct missing system or DAF1-linked experiment identified. Natural full travel/lethal defeat remain unverified; no unchanged replay.",
+      "evidence": [
+        "analysis/redirect/r02-daf1-role-review/source-triage.md",
+        "analysis/redirect-round01-handoff.md"
+      ],
+      "reachability": "Existing natural/artificial distinctions unchanged."
+    }
+  ]
+}

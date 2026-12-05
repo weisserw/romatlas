@@ -1,0 +1,11 @@
+# Coordinator terminal rejection review
+
+The coordinator inspected the round 2 redirect handoff, `analysis/redirect/r02-daf1-role-review/rejection-review.md`, `local-bytes.txt`, `local-source.txt`, `primary-audit.json` and `audit.py`. This was a review of the structural reasoning and primary bytes, not only a hash check.
+
+The exact candidate is physical [121601,121602), fixed CPU $DAF1, byte $60. The preceding direction routine chooses a velocity, writes object field 6 and returns at $DAF0. The following $DAF2 routine independently saves object selection, builds two geometry blocks and tail-transfers to comparison. Neither adjacent contract includes the intervening byte. These facts establish boundaries, not its role.
+
+The checked contiguous pointer/return-minus-one encodings, overinclusive local relative branches and supported graph references do not identify a consumer or entry. Their negative scope does not exclude computed/split addresses or every possible runtime state. No caller is imposed as a universal prerequisite for static code. Unlike the accepted multi-instruction helpers, the isolated opcode has no additional supported behavior composed with surrounding code. Two adjacent returns are not a sufficient repeated-data pattern either. An independent return stub and an inert literal remain consistent with the accepted evidence. Synthetic execution would not distinguish these models.
+
+The review exposes no overbroad rejection, unsupported prerequisite, contradictory acceptance criterion or concrete corrected inference/test. Retaining one byte Unknown is justified; the round 2 terminal incomplete research assessment is accepted. Unchanged sound premises do not require another investigation cycle. Resume if a supported entry/consumer/construction, independent non-code extent, justified corrected method or explicit reassessment becomes available. No productive work is interrupted or blocked.
+
+Classification remains 131087 / 131088 bytes; rounded 100.00% does not establish whole-ROM completion. Full current-source commentary was verified at the round 2 handoff; final editorial acceptance and orchestration artifact verification follow separately. No archive or cleanup was executed.

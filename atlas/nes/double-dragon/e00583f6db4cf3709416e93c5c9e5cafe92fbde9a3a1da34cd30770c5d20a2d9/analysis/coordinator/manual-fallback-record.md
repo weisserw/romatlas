@@ -1,0 +1,11 @@
+# Final Manual fallback record
+
+Explicit user authorization: this batch-only exception permits at most ten residual physical ROM bytes to be annotated as generic Data with unknown meaning, using Manual provenance, without new structural proof. The user required exact-complement verification first, preservation of prior ambiguity and evidence, fresh checkpoint verification, complete current-source commentary and final strict editorial acceptance. This record does not replace those gates.
+
+The saved input state and map had exactly two unclassified physical bytes: offset 117023 ($01C91F), length 1, and offset 119003 ($01D0DB), length 1. Both contain $60 in PRG bank 14, with CPU aliases $C90F/$890F and $D0CB/$90CB respectively. Prior investigation could not distinguish redundant RTS Code from literal/padding Data. That ambiguity is still unresolved; neither byte has newly proven non-code status, known consumer, semantic role or natural reachability.
+
+The supported map.annotate API added exactly two generic Data regions with Manual provenance. All preexisting regions are unchanged. Classification now covers 262160/262160 physical bytes, zero unclassified: 262158 prior evidence-backed bytes plus two user-directed Manual fallback bytes. Confidence metadata does not establish structural proof for these bytes. Unknown meaning is distinct from an Unknown region kind.
+
+Primary records: ../round-006/exact-input-complement.json, ../round-006/input-state.json, ../round-006/rpc.jsonl, ../round-006/accounting.json, ../handoffs/round-006-disassembly.md and round-006-structure-check.json. Prior decisive reasoning: ../redirect/r005-a/rejection-review.md; prior terminal conclusion preserved at ../round-006/prior-final-handoff.md. Input ROM SHA remains e00583f6db4cf3709416e93c5c9e5cafe92fbde9a3a1da34cd30770c5d20a2d9.
+
+Saved map/state SHA: 7d5c563be56ba63060dbf0c0e413ce6f948be63f6943432f005d645a81404863. Fresh checkpoint maps/round-006-disassembly-fallback-final.json rebuilt byte-identically (../round-006-disassembly-fallback-final-verification.json). Final commentary and editorial outcomes are recorded separately in the ROUND006 handoffs and final coordinator acceptance; this fallback does not resolve other semantic or compatibility limits. No ROM/toolkit edits, archive execution, deletion or publication are authorized or performed.

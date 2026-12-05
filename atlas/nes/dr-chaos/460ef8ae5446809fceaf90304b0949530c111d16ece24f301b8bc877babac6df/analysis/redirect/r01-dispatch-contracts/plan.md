@@ -1,0 +1,3 @@
+# Active redirect research
+Checkpoint round01-final,313? correction:31689 unknown.
+Target R01-L07 F532 inline dispatch: prior proposed eight-entry inference from mask alone; actual bytes show six pointers then self-contained handler RTS F53E. New method combines finite property byte domain, consumers and handler contracts, independently of natural reachability. Discriminate six pointer words versus eight by decoding real handler boundaries and property data. Stop if type/descriptor extent lacks support; still inspect narrower pointer prefix and routines with supported type preconditions. Continue connected calls and independent existing avenues before handoff.

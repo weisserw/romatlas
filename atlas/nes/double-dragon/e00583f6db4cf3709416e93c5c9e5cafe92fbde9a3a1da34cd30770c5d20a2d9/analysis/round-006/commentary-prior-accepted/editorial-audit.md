@@ -1,0 +1,9 @@
+# Final editorial acceptance — ROUND005
+
+Targeted editorial review is complete. Official inventory audit passed:17733 scaffold regions and17689 embedded unit references validated (300 distinct compact units). Fresh configured-binary rebuild is byte-identical; reading-after.asm refreshed. See audit.json and verification.json.
+
+Reused accepted review credit for the full current inventory (17733 scaffold rows,300 compact units,16274 instructions,2197 names). Checked the concrete affected dependencies: lower BFE8 fixed-low INC and retained selector, mode3 BFEB slides, canonical upper FFE8 views, BFFA vector Data stop, Static versus artificial-trace provenance,22-word audio-control extent and selector eligibility. Prior consistent symbols, ExperienceHundreds scale and localized generic Data/layout uncertainty remain valid. No unresolved known editorial defect or source change was required. Source SHA a2699a43caa0265937065a64e4480c7ebb37714ca9a4fcb97a21ba4fa6fe9f0f remains unchanged.
+
+The two Unknown one-byte60 ranges at physical01C91F/01D0DB retain honest competing return/literal roles. The terminal review distinguishes this structural ambiguity from missing game meaning. Natural selector/bootstrap success, EC18 return behavior, original selector/layout identities and natural victory/warm-reset limits remain explicit; they do not constitute skipped readability work. Redirect's candidate-specific rejection review and coordinator terminal review justify terminal incomplete, with no new discriminating method identified.
+
+ROM classification remains262158/262160,100.00% rounded but2Unknown. Editorial acceptance never declares whole-ROM classification or hardware/game compatibility. No map/state/ROM/toolkit/source edits, runtime, cleanup/archive or publication. Earlier records preserved in analysis/round-005/editorial-prior/.

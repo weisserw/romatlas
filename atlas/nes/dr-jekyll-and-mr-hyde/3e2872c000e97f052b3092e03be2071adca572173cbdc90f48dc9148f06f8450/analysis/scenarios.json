@@ -1,0 +1,118 @@
+{
+  "version": 1,
+  "scenarios": [
+    {
+      "id": "R1-start",
+      "milestone": "startup/title",
+      "status": "visited",
+      "route": "Reset; actual 50 traced frames before timeout, disabled trace to title frame913; Start2 frames/release; intro through frame1557. Replay from stage1-snapshot for exact game branch.",
+      "evidence": [
+        "round1/title3.ppm",
+        "round1/rpc.jsonl"
+      ]
+    },
+    {
+      "id": "R1-park",
+      "milestone": "early Jekyll gameplay",
+      "status": "visited",
+      "route": "stage1-snapshot.json; port1 right+A+B30 frames/release; banks12/13/14/15. Snapshot already artificial after debug04A5 edit; earlier field route natural.",
+      "evidence": [
+        "round1/stage1.ppm",
+        "round1/stage1-snapshot.json"
+      ]
+    },
+    {
+      "id": "R1-short-pulse",
+      "milestone": "intermediate stage shortcuts",
+      "status": "attempted",
+      "route": "progression.py and target-stages.py; 2-frame port2 A often missed slow main handler; file target labels not successful stage identities. RAM1A alone insufficient.",
+      "evidence": [
+        "round1/rpc.jsonl",
+        "round1/stage-transition-decode.json"
+      ]
+    },
+    {
+      "id": "R1-late",
+      "milestone": "later cemetery stage",
+      "status": "visited",
+      "route": "target5 snapshot stage1A4/current1B1; hold port2 A30 frames/release;180 untraced+12 traced frames. RAM1A/1B=5/5. Exact earlier RAM patches04A5=1,1A=4 retained in target-stages.py.",
+      "evidence": [
+        "round1/late-stage.ppm",
+        "round1/late-stage-snapshot.json"
+      ]
+    },
+    {
+      "id": "R1-hyde",
+      "milestone": "Hyde transformation and psycho-wave controls",
+      "status": "visited",
+      "route": "late-stage snapshot; port2 B30/release;180 idle+18 left/up/B;240 idle+18 left/up/B; forty bounded1-frame steps with operation-boundary PC C6B8..C6CC redirected to understood delay RTS C6CC. Eleven edits in skipped-hyde-delays.json. Then left/up/B18/release.",
+      "evidence": [
+        "round1/hyde-after-delay-skip.ppm",
+        "round1/hyde-mechanics.ppm",
+        "round1/skipped-hyde-delays.json",
+        "round1/hyde-after-delay-skip-snapshot.json"
+      ]
+    },
+    {
+      "id": "R1-stage6",
+      "milestone": "final stage scenery",
+      "status": "visited",
+      "route": "Restore late-stage snapshot and release both ports; A on port2 for30frames/release; forty1-frame bounded delay-skip iterations (7 edited PCs). RAM1A/1B=6/6.",
+      "evidence": [
+        "round1/ending-after-delay-skip.ppm",
+        "round1/ending-after-delay-skip-snapshot.json",
+        "round1/skipped-ending-delays.json"
+      ]
+    },
+    {
+      "id": "R1-ending",
+      "milestone": "ending/credits",
+      "status": "visited",
+      "route": "Import initialized stage6 ending-after-delay-skip snapshot; release both ports with buttons arrays, port2A30/release;100 bounded delay-skip frames wedding;300 more to final wait loopCPU83D7. Exact edits and input budgets runtime-buttons.py/ending-final.py and logs. Artificial route; not natural reachability.",
+      "evidence": [
+        "redirect/round1-20261205-a/terminal-buttons-99.ppm",
+        "redirect/round1-20261205-a/ending-final-299.ppm",
+        "redirect/round1-20261205-a/ending-final-299-snapshot.json",
+        "redirect/round1-20261205-a/ending-stack.json",
+        "redirect/round1-20261205-a/ending-final.jsonl"
+      ]
+    },
+    {
+      "id": "R1-boss",
+      "milestone": "Hyde final boss/alternate ending",
+      "status": "attempted",
+      "reason": "Final-stage Hyde initialized and exercised; boss not identified. Saved-stage/world/scroll shortcut initializes stage1A6/1B16; active phase12 scene and live movement observed. Direct liveworld/scroll0160 patch moved to0143 after60left/up/B frames, without spawning an identified boss. Missing prerequisite: encounter-stream/progression index and boss identity. RAM04C4 is an actor contract, not proof of boss identity. Round2 resolves the mechanical spawn bridge for stage6cursor16: major bank4 actor initialized and exercised, but boss identity remains unproved. See R2-major-actor.",
+      "evidence": [
+        "redirect/round1-20261205-a/hyde-continue.jsonl",
+        "redirect/round1-20261205-a/hyde6-action.ppm",
+        "redirect/round1-20261205-a/hyde-position.jsonl",
+        "redirect/round1-20261205-a/hyde6-position.ppm"
+      ]
+    },
+    {
+      "id": "R1-hyde6",
+      "milestone": "final-stage alternate scene and combat controls",
+      "status": "visited",
+      "route": "hyde-stage6.py patchesA7=6,savedworld79/7A=0160,savedscroll84/85=0160; debugport2B30/release; bounded delay-skip transition then hyde-continue.py; finalstage6/current16,alternate=1. Phase12 persists as scene updates, so original condition requiringphase0 was unsuitable. left/up/B30 exercised; hyde-position.py liveworld/scroll0160 then60frames movedto0143.",
+      "evidence": [
+        "redirect/round1-20261205-a/hyde6-action-snapshot.json",
+        "redirect/round1-20261205-a/hyde6-action.ppm",
+        "redirect/round1-20261205-a/hyde6-position.ppm",
+        "redirect/round1-20261205-a/hyde-position.jsonl"
+      ]
+    },
+    {
+      "id": "R2-major-actor",
+      "milestone": "Stage6 alternate major actor encounter and interaction",
+      "status": "visited",
+      "route": "Reuse hyde6-action snapshot;032D/032E=[15,31];30idle;7B..7E=[60,01,60,01];left/up/B60;release;up/B60;release. Exact bounded calls source-route.json/moving.py/combat.py. Artificial, no identity/natural reachability claim.",
+      "observed_result": "A4/A5=8F2E;coarse16 selects4;04C4=0->4->22. Bank4 dispatcher/init/movement actual fetches, visible actor and changing OAM. Previously missing encounter stream/progression relation resolved locally.",
+      "evidence": [
+        "redirect/round2-20261205-a/source-route.json",
+        "redirect/round2-20261205-a/moving.ppm",
+        "redirect/round2-20261205-a/combat.ppm",
+        "redirect/round2-20261205-a/combat-contexts.json"
+      ]
+    }
+  ]
+}

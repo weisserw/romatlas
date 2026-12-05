@@ -1,0 +1,9 @@
+# ROUND006 final editorial assessment
+
+ROUND006 final editorial review accepted: exact prior-source diff contains only the two Manual fallback comment pairs. Reviewed adjacent control-flow and physical boundaries; fallback provenance and unresolved RTS/literal-padding roles are explicit and accurate. Reconciled all 17733 physical rows with current map, retained 300 unchanged meaningful units and valid prior full-source review credit. No missing explanations, contradictory names, stale numeric aliases, misleading certainty or changed dependency gaps found. 262158 evidence-backed bytes plus 2 user-directed Manual fallback bytes; unresolved structural/natural-entry/layout limits remain. Supported strict audit and fresh verification follow; see commentary/editorial-audit.md and analysis/handoffs/round-006-editorial.md.
+
+The two one-byte Data/Manual descriptions at game.asm:23606 and game.asm:24839 accurately distinguish user direction from structural proof. The preceding unconditional JMP and indirect dispatch do not establish those bytes as executed returns. The following column routine and twelve-word handler directory keep their independently established boundaries. No fabricated role, name or instruction was added.
+
+Full prior source review remains valid: all instructions, symbols, aliases and 300 meaningful units are unchanged, and only two boundary comment pairs differ. The complete physical inventory matches the current map; cached source lengths validate every review location. Existing uncertainties and nonblocking NES-001/NES-002 remain.
+
+Supported strict `commentary.py audit` completed with exit0:17733 reviewed regions and17689 embedded unit references; byte-identical rebuild passed and reading-after.asm refreshed. Saved output: analysis/round-006-editorial-audit.json and analysis/round-006-editorial-final-verification.json.

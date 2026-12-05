@@ -1,0 +1,13 @@
+# Final editorial handoff — accepted; classification incomplete
+
+Targeted editorial assessment completed using the valid round2 review credit; no mandatory whole-source reread or new research cycle. `commentary/editorial-audit.md` records findings and limits. Documented `commentary.py audit` passed:ok=true,byte_identical=true,editorial_audit=true;942 reviewed regions and735 reviewed unit records representing48 meaningful parents plus687 inventory fragments. No current-source readability range remains.
+
+Changes: named geometry destination `$40/$41` and descriptor `$44/$45` within their established routine family, reused BoxA/BoxB destination symbols, extended the boss-dispatch unit to physical[65552,65657), corrected all source-root locations and refreshed line anchors, and split existing spanning unit references across every Code record. Full region scaffold and review credit preserved. The audit checks machine inventory/fidelity; the targeted human-readable assessment checked names, dependencies, contradictory notes, boundaries, uncertainty and coverage.
+
+Current source `commentary/source/game.asm` SHA2563c8d723abb7905a7e9ecdd71fd7ef2cd3706024bae15ab4045a6e2709b8df20f. Audit/verification:commentary/audit.json,commentary/verification.json. Reading copy refreshed by audit:commentary/reading-after.asm. Machine checks:analysis/final-editorial-checks.json. Pre-acceptance source/review/verification retained at analysis/final-editorial-before; previous source SHA2568bf24c18ce487ece846a851bd00f7d7f0526c694669aec21756254c3f81ea958. Earlier round02 commentary handoff is historical; this final acceptance supersedes its pending-editorial status.
+
+Map/current state/frozen baseline SHA25678dd147ee9d9b77212f057c2ba6542e4924299e14498e7e5434a9dca5583e428. Input ROM SHA256460ef8ae5446809fceaf90304b0949530c111d16ece24f301b8bc877babac6df unchanged. Coordinator map/store checks:analysis/coordinator-final-map-validation.json.
+
+Classification is terminal-incomplete under current evidence:131087/131088,one Unknown physical[121601,121602),fixedCPU DAF1=$60. Source boundary/ambiguity note is unchanged; RTS stub versus literal remains unresolved. Rounded100.00% is not whole-ROM completion. Round02 redirect rejection rationale remains sound; natural lethal/corridor/ending reachability and recorded semantic limits remain explicit. No compatibility guarantee follows.
+
+No archive, cleanup/deletion, toolkit change, publication or goal completion performed. Source/assets/input/evidence remain local. Coordinator may report accepted editorial/source fidelity separately from incomplete whole-ROM classification.
