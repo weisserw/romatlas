@@ -1,0 +1,7 @@
+# Batch fallback acceptance requirements
+
+The user explicitly authorizes generic Data with Manual provenance for the exact remaining complement only when at most10physical ROM bytes remain. The supplied range is115066,length1. Verify the current complement before mutation; if more than10 remain, stop blocked. This directive supersedes structural-proof requirements for these bytes only. Unknown meaning must not leave an Unknown region. Retain prior ambiguity, exact bounds and authorization in progress and final conclusions. Do not claim new structural or execution evidence.
+
+Acceptance requires saved state, exported/validated supported portable map, fresh byte-identical checkpoint, complete current-source commentary and inventory reconciliation preserving prior work, then separate final review and strict editorial audit with fresh byte-identical verification. Preserve final fallback record in archive-options document selection after inspecting archive.py contract; account for all unrecognized Markdown. Do not archive/delete/publish/edit toolkit. No open-ended residual redirect research is authorized. Other blockers remain blocked.
+
+The coordinator will inspect actual changed source, current inventory, passing supported audit, fresh verification, exact coverage/provenance and document-selection artifacts before completion. Earlier terminal incomplete records remain historical and are not current completion evidence.

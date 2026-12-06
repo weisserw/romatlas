@@ -1,0 +1,154 @@
+{
+  "version": 1,
+  "round": 1,
+  "shared_runtime_contract": {
+    "snapshot_base": "analysis/round-001/stage1-play.json",
+    "button_api": "emulator.input buttons array, [] releases; reassert after restore",
+    "stage_patch": "ram $0002=mode, $0003=0 (locally decoded dispatcher/init); save clean snapshot before edit",
+    "budgets": "12 traced frames init, 260 untraced frames to initialize, RAM HP $50=8/invulnerability $4D=$4F/meter $53=$18, right+b+a 12 traced frames",
+    "context": "effective prg_banks captured per observation; mode5 [2,3,14,15], mode6/7 [4,5,14,15]",
+    "reachability": "all edited states artificial; title/initial stage1 natural"
+  },
+  "scenarios": [
+    {
+      "milestone": "startup/title",
+      "status": "visited",
+      "route": "Reset; traced until 54 frames timeout retained state; disabled-trace advance180; later title waits and corrected Start pulses; exact inputs in rpc.jsonl",
+      "observed": "SOFEL logo then Dragon Fighter copyright screen",
+      "evidence": [
+        "analysis/round-001/title2.png",
+        "analysis/round-001/title-snapshot.json",
+        "analysis/round-001/start-discovery.json"
+      ]
+    },
+    {
+      "milestone": "stage1 snowy gameplay",
+      "status": "visited",
+      "route": "natural Start from title; frame1282 active-stage1 snapshot; []120 untraced frames then right+b20 traced frames",
+      "observed": "snowy stage with moving sword fighter; mode4 sub3",
+      "evidence": [
+        "analysis/round-001/stage1-play.json",
+        "analysis/round-001/stage1-play.png",
+        "analysis/round-001/stage1-play-coverage.json"
+      ]
+    },
+    {
+      "milestone": "stage2 cavern",
+      "status": "visited",
+      "route": "shared mode5 recipe",
+      "observed": "cavern/orange platforms; player jumped with sword; $21=1 mode5 sub3",
+      "evidence": [
+        "analysis/round-001/mode05.json",
+        "analysis/round-001/mode05.png",
+        "analysis/round-001/mode05-coverage.json"
+      ]
+    },
+    {
+      "milestone": "stage3 water",
+      "status": "visited",
+      "route": "shared mode6 recipe",
+      "observed": "blue watery stage, fighter jumping/sword; $21=2 mode6 sub3",
+      "evidence": [
+        "analysis/round-001/mode06.json",
+        "analysis/round-001/mode06.png",
+        "analysis/round-001/mode06-coverage.json"
+      ]
+    },
+    {
+      "milestone": "stage4 machinery",
+      "status": "visited",
+      "route": "shared mode7 recipe",
+      "observed": "industrial stage; fighter jumping/sword; $21=3 mode7 sub3",
+      "evidence": [
+        "analysis/round-001/mode07.json",
+        "analysis/round-001/mode07.png",
+        "analysis/round-001/mode07-coverage.json"
+      ]
+    },
+    {
+      "milestone": "stage5 castle",
+      "status": "visited",
+      "route": "shared mode8 recipe, currently in progress",
+      "observed": "Castle/torches and sword-jump gameplay, $21=4, mode8 sub3",
+      "evidence": [
+        "analysis/round-001/mode08.json",
+        "analysis/round-001/mode08.png",
+        "analysis/round-001/mode08-coverage.json"
+      ]
+    },
+    {
+      "milestone": "stage6 forced dragon",
+      "status": "visited",
+      "route": "shared mode9 recipe then right+B240 untraced frames +12 traced frames",
+      "observed": "Gold cliff introduction followed by forced dragon flight; mode9 sub4/$21=5",
+      "evidence": [
+        "analysis/round-001/mode09.json",
+        "analysis/round-001/final-stage-flight.json",
+        "analysis/round-001/final-stage-flight.png",
+        "analysis/round-001/final-stage-flight-coverage.json"
+      ]
+    },
+    {
+      "milestone": "guardian/boss",
+      "status": "attempted",
+      "route": "restore stage1-play; RAM$12=$17; []12 traced+120 untraced frames; B12 traced",
+      "observed": "Mode4 substate4 entered, but no visible guardian; world-page-only edit insufficient to initialize entity stream",
+      "evidence": [
+        "analysis/round-001/boss1-shortcut.json",
+        "analysis/round-001/boss1-shortcut.png",
+        "analysis/round-001/decode-cd2a.json"
+      ]
+    },
+    {
+      "milestone": "ending/credits",
+      "status": "visited",
+      "route": "CD1F explicitly initializes mode$18/sub0/display0. Restore stage1-play, shared mode24 initialized recipe; []4*(600 untraced+12 traced) frames, ending-1 through ending-4. At sunrise state19, source8578 tests$3F==6; restore ending-4 and patch$3F=6, []12 traced+300 untraced+12 traced.",
+      "observed": "Landscape/castle/sunrise/bird ending cinematic and visible STAFF screen, mode24 substate22. Artificial route; no natural full clear or final boss defeat.",
+      "evidence": [
+        "analysis/round-001/ending-transition-confirmed.json",
+        "analysis/round-001/mode24.png",
+        "analysis/round-001/ending-2.png",
+        "analysis/round-001/ending-3.png",
+        "analysis/round-001/ending-4.json",
+        "analysis/round-001/ending-sunrise-timer.json",
+        "analysis/round-001/ending-credits.json",
+        "analysis/round-001/ending-credits.png",
+        "analysis/round-001/ending-credits-coverage.json"
+      ]
+    },
+    {
+      "milestone": "isolated dragon transformation input",
+      "status": "attempted",
+      "route": "Restore mode08; []2 traced frames then Up+A+B16 traced frames with inherited meter$18",
+      "observed": "No visible transformation; jumping/sword paths execute. Does not falsify documented Up+A mechanic; snapshot airborne/state contract remains uncertain. Final-stage forced flight succeeds separately.",
+      "evidence": [
+        "analysis/round-001/dragon-transform.png",
+        "analysis/round-001/dragon-transform-coverage.json"
+      ]
+    },
+    {
+      "milestone": "mode10 viewer/debug interface",
+      "status": "visited",
+      "route": "shared mode10 recipe",
+      "observed": "Tile viewer-like scene, source9197 D-pad/A/B pointer/value controls; not an ending initializer.",
+      "evidence": [
+        "analysis/round-001/mode10.png",
+        "analysis/round-001/terminal-9197.json",
+        "analysis/round-001/mode10-coverage.json"
+      ]
+    },
+    {
+      "milestone": "stage1 representative guardian via initialized entity stream",
+      "status": "visited",
+      "artificial": true,
+      "route": "Restore round-001/stage1-play.json; exact RAM patches and12-frame budget in boss-stream-probe.json; then world$page17,3*80 untraced+12 tracedframes in boss-continuation-bounded.json. Reassert empty buttons after each restoration.",
+      "observed": "Type28/status3 allocated in slot8, stream advanced9acd->9ad3; substate0->1->2 with actual contextual fetches. Large humanoid visible lower right; terrain remains artificially retained early-stage layout. No natural reachability claim.",
+      "evidence": [
+        "analysis/redirect/r001-static-contracts/boss-stream-probe.json",
+        "analysis/redirect/r001-static-contracts/boss-continuation-bounded.json",
+        "analysis/redirect/r001-static-contracts/boss-continuation-coverage.json",
+        "analysis/redirect/r001-static-contracts/boss-visible.png"
+      ]
+    }
+  ]
+}

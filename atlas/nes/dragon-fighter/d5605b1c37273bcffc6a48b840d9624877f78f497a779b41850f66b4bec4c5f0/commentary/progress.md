@@ -1,0 +1,7 @@
+# Manual fallback final editorial acceptance
+
+All 1473 scaffold records and 1823 meaningful units reviewed across 262160 classified physical bytes; no unread or deferred readability ranges. Valid prior whole-source/editorial credit and corrected source names/prose were preserved. Current map/review partition and all 3296 source references checked. Actual source comparison confirms the sole change since prior accepted source is the one-byte Manual fallback boundary note; NMI RTI and independent C16B dependencies were inspected. Source instructions, labels and directives are unchanged. Detailed quality findings: editorial-audit.md.
+
+Physical $01C17A/115066 length1 is explicitly user-authorized generic Data/Manual fallback. RTS-versus-separator ambiguity and unknown meaning remain; no new structural proof, natural reachability or execution claim. Prior bounded inspection reused, without new residual research. Existing allocator, terrain, input and sound mechanics remain accurate. Corrected stale current Unknown/pending status in uncertainties.md while retaining historical pass006 evidence.
+
+Strict supported audit and fresh verification/reading results are retained in analysis/final-acceptance/editorial-002-manual-fallback; see final-check.json for exact hashes. ROM/map/state/frozen baseline unchanged; no toolkit edits, archive/delete/publish/download. Coordinator retains final conclusions, archive document selection and overall completion audit.

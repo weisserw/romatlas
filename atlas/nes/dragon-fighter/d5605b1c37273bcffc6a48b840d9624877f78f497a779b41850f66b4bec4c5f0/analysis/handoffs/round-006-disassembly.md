@@ -1,0 +1,9 @@
+# Round006 disassembly — incomplete
+
+ROM classification: 100.00% (262159 / 262160 bytes classified; 1 bytes unknown).
+
+Input pass-005; fresh pass-006 validation/rebuild byte-identical. State/current/checkpoint SHA256 `4cfd9c4bdeb2d1044feacc4dc17991397468dde7152031f0ec34a117887158a9`; verification analysis/pass-006-verification.json. Accepted exactly6StaticCode bytes: R005-ACTION-EPILOGUES at01EB62/01EBE0/01EC51 and R005-ITEM-REMOVAL-ARM at01EFCF..01EFD2, all fixedbank15 effective[null,null,14,15]. Both leads verified with history preserved. No observed/actual-entry/natural-use claim.
+
+Independent combined constraints, strongest separator/constants alternative and localized NMI distinction: analysis/round-006/review.md. Exact immutable checks/accepted annotations/counts: independent-review.json, accepted-regions.json, summary.json in same directory. Perbank counts and provenance also appended to progress/investigation. Current kinds {'Data': 95837, 'Image': 131072, 'Text': 16, 'Code': 35234}, provenance {'Static': 253975, 'Observed': 8184}; all1472regions evidence/comments. No new execution coverage.
+
+Sole Unknown01C17A/CPU C16A, bank14, singleton60: priorNMI RTI stack contract does not justify RTS role; code/separator unresolved despite exact boundary. No terminal exhaustion or speculative completion. Broad stages1–6/flight/STAFF/guardian evidence reused, no unchanged replay/PC injection. Next separate full current-source commentary carry then redirect required. Prior1473records/1819units commentary untouched, sourceSHA7cb7cfe5bc7e3dcb063ecbfe86baed5724ba87ad66f7cafa37338dc735261359, readingSHAda2f576530caaf7c58d70efd63e1878bd174125f3bcab69dcfe5cc88187de43e. Final editorial audit pending. No toolkit issues found; analysis/toolkit-issues.md. No toolkit edits/archive/cleanup/publishing/downloads; protected ROM/history/source local and unchanged (final-invariants.json).
