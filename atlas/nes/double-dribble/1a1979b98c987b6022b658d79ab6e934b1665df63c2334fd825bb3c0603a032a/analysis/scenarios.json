@@ -1,0 +1,164 @@
+{
+ "version": 1,
+ "notes": "Round 1 progression checklist. Input API: emulator.input {buttons:[...],port} (TK-001). Frame budgets are emulator.step unit=frame counts. Scripts: analysis/scenario-scripts/ (scen1.py, scen2.py, reads2.py; lib.py helpers tap=hold N frames then idle M frames). Snapshots (same-build, local only): analysis/snapshots/. RAM patches are artificial-state scenarios (observed execution there is not natural reachability).",
+ "milestones": [
+  {
+   "id": "S01",
+   "milestone": "Power-on, title screen",
+   "route": "emulator.start; 200 frames",
+   "patch": null,
+   "result": "Title (1P/VERSUS, Konami 1987) shown",
+   "evidence": "scenario-scripts/scen1.py phase A; snapshots/snap_title.json",
+   "status": "visited",
+   "traced": true
+  },
+  {
+   "id": "S02",
+   "milestone": "Attract loop (slam-dunk picture interlude)",
+   "route": "title idle 900 frames",
+   "patch": null,
+   "result": "Dunk picture shown then back to title; coverage 745->1352 unique",
+   "evidence": "scen1.py phase A",
+   "status": "visited",
+   "traced": true
+  },
+  {
+   "id": "S03",
+   "milestone": "Intro (blimp, stadium, crowd, balloons, flag)",
+   "route": "title: Start (4 frames) then ~1800 frames; not skippable with Start",
+   "patch": null,
+   "result": "Intro sequence then options menu; coverage ->1814",
+   "evidence": "scen1.py phase B",
+   "status": "visited",
+   "traced": true
+  },
+  {
+   "id": "S04",
+   "milestone": "1P options menu (time/team/level)",
+   "route": "snap_menu.json; left/right/up/down taps (4 on + 12 off)",
+   "patch": null,
+   "result": "TIME, TEAM, LEVEL 1-3 changed; coverage ->2284",
+   "evidence": "scen2.py phase C",
+   "status": "visited",
+   "traced": true
+  },
+  {
+   "id": "S05",
+   "milestone": "Game start, tip-off (level 3)",
+   "route": "menu: down,down,right,right,down then A (4) + 250 frames",
+   "patch": null,
+   "result": "Period 1 start, tip-off; coverage ->3238",
+   "evidence": "scen2.py phase D",
+   "status": "visited",
+   "traced": true
+  },
+  {
+   "id": "S06",
+   "milestone": "5-on-5 play (dribble, pass, shoot, score, 5s violation)",
+   "route": "100 random input steps (seed 1): dir+A/B holds 4-30 frames",
+   "patch": null,
+   "result": "GOAL IN, scores, violations; coverage ->7105",
+   "evidence": "scen2.py phase D; snapshots/snap_midgame.json",
+   "status": "visited",
+   "traced": true
+  },
+  {
+   "id": "S07",
+   "milestone": "End of period -> next period",
+   "route": "from midgame",
+   "patch": "$58=0,$57=3 (clock 0:03)",
+   "result": "END OF 1ST PERIOD, 2ND PERIOD START; coverage ->10959",
+   "evidence": "scen2.py phase E",
+   "status": "visited",
+   "traced": true,
+   "artificial": true
+  },
+  {
+   "id": "S08",
+   "milestone": "Half-time show",
+   "route": "after S07 repeat clock patch + 700 frames",
+   "patch": "$58=0,$57=3",
+   "result": "HALF TIME SHOW with cheerleaders; coverage ->11989",
+   "evidence": "scen2.py phase E",
+   "status": "visited",
+   "traced": true,
+   "artificial": true
+  },
+  {
+   "id": "S09",
+   "milestone": "Game set - loss",
+   "route": "midgame + 700 frames",
+   "patch": "$34=4,$58=0,$57=3,$7F8=$60,$7F4=0",
+   "result": "GAME SET -> jump-shot picture -> title",
+   "evidence": "scen2.py phase E",
+   "status": "visited",
+   "traced": true,
+   "artificial": true
+  },
+  {
+   "id": "S10",
+   "milestone": "Game set - win / ending (level 3 run and level 1 run)",
+   "route": "midgame + 1500 frames",
+   "patch": "$7F4=$90,$7F8=0,$34=4,$58=0,$57=3",
+   "result": "Victory picture (player with trophy ball, cheerleaders) -> 'LEVEL n You are a winner.' -> title",
+   "evidence": "scen2.py phase E (level 3 menu selection), exploratory level-1 run",
+   "status": "visited",
+   "traced": true,
+   "artificial": true
+  },
+  {
+   "id": "S11",
+   "milestone": "Tied game at end of regulation (overtime?)",
+   "route": "midgame + 500 frames",
+   "patch": "scores equal ($7F4=$7F8=$10), $34=4, clock 0:03",
+   "result": "Run completed; overtime screen not confirmed visually; only +2 new instructions | r2-a1: no overtime exists. Static: PlayState_PeriodEndCheck sends period 4 to GM_GAME_SET; Mode8_GameSet returns to the title on a tie (CompareScores A=0). Runtime (patch $7F4=$7F8=$10,$7F5=$7F9=0,$34=4,$58=0,$57=3; 700 f): GameMode 5 -> 1 (title) -> 2 (attract).",
+   "evidence": "scen2.py phase E s_tie; redirect/r2-a1/exp-tie.json, redirect/r2-a1/tie-*.png",
+   "status": "unavailable",
+   "traced": true,
+   "artificial": true,
+   "reason": "game has no overtime (tie ends the game)"
+  },
+  {
+   "id": "S12",
+   "milestone": "VERSUS (2P) mode menu and play",
+   "route": "title Select, Start, intro, VS menu (snap_vsmenu.json), down,right,down,right,down, A, 40 random 2-port steps",
+   "patch": null,
+   "result": "1UP vs 2UP game running; coverage ->12715",
+   "evidence": "scen2.py phase F",
+   "status": "visited",
+   "traced": true
+  },
+  {
+   "id": "S13",
+   "milestone": "Slam-dunk cutscene during play, fouls/free throws",
+   "route": "dunk: snap_midgame, run_until PC=$B189 (ShotRelease, prg_banks [0,1,14,15]) then ObjCell[shooter] ($05B0+X) = $A5 (X>=7) or $BA (X<7), 660 f. free throws: snap_midgame, $6A=2,$65=$FF,$0340=$0B,$48=0,$56=$FF (StartFreeThrows effect), 666 f with B/A taps",
+   "patch": "see route",
+   "result": "In-play dunk cutscene shown (PlayState $0D, PictureSet 5) then back to live play; free-throw lineup around the key (SetupFreeThrowLineup body executed). Natural foul trigger (OffensiveFoulCheck $A34C) not hit.",
+   "evidence": "redirect/r2-a1/exp-dunk.json, dunk-a.png; redirect/r2-a1/exp-freethrow.json, ft-a..d.png",
+   "status": "visited",
+   "artificial": true,
+   "traced": true
+  },
+  {
+   "id": "S14",
+   "milestone": "Full 4-period natural game / all team choices",
+   "route": "-",
+   "patch": null,
+   "result": "-",
+   "evidence": null,
+   "status": "deferred",
+   "reason": "slow under tracing (~3.4 frames/s); representative transitions reached by clock patches"
+  },
+  {
+   "id": "S15",
+   "milestone": "GameMode 6/7 (return-to-title modes)",
+   "route": "snap_midgame, $18=6 or 7, 120 f",
+   "patch": "$18=6 / $18=7",
+   "result": "Both dispatch to Mode6_ReturnToTitle $C258 -> title; no natural writer of GameMode 6/7 found statically",
+   "evidence": "redirect/r2-a1/exp-mode6.json, exp-mode7.json, mode6.png",
+   "status": "visited",
+   "traced": true,
+   "artificial": true
+  }
+ ]
+}

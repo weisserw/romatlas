@@ -1,0 +1,211 @@
+{
+ "version": 1,
+ "notes": "Inputs via emulator.input {buttons:[...]} (NES adapter takes the full held set). Token 'x:N' = hold x for N frames then release + 14 idle frames; 'wN' = N idle frames. Full raw input log: analysis/scratch-tools/inputs.log. Snapshots (same-build, local): analysis/snapshots/*.json. Tracing: trace.configure enabled=true capacity=0 (aggregates only); coverage merged into analysis/scratch-tools/coverage.json via analysis.contexts; ROM data reads via trace.stream with kinds=[Read], space=rom, range filter -> analysis/scratch-tools/reads.json. Frame budgets: emulator.step unit=frame, max_operations 1e8, timeout 300000 ms.",
+ "scenarios": [
+  {
+   "id": "S1-boot-title",
+   "milestone": "power-on to title screen",
+   "route": "emulator.start; 180 frames (traced)",
+   "result": "Title 'Destiny of an Emperor' (Capcom 1989) displayed",
+   "status": "visited",
+   "evidence": "coverage tag boot_title_intro"
+  },
+  {
+   "id": "S2-new-game",
+   "milestone": "history book register + name entry + main menu",
+   "route": "title: start:6 w90; a w30 (REGISTER); a w30 (slot 1); down a down down right*12 w10; a w60; down right*8; a; left; start w60 (accept name); a w30 a w120 (GAME START slot 1); up a (FAST text) w200",
+   "result": "Name 'ASY' registered; text-speed menu; intro starts",
+   "status": "visited",
+   "evidence": "coverage tag boot_title_intro (traced)"
+  },
+  {
+   "id": "S3-intro",
+   "milestone": "oath cut-scene + castle dialogue",
+   "route": "w300 then a:4*150 (untraced), b w10",
+   "result": "Peach-garden oath portraits, castle dialogue, control given in castle; snapshot field_start",
+   "status": "visited",
+   "evidence": "analysis/snapshots/field_start.json"
+  },
+  {
+   "id": "S4-field-menus",
+   "milestone": "field Command menu: TALK, CHECK, FORMATION(ORDER/STRAT), GENERAL status, ITEM",
+   "route": "from field_start (traced): a w10 down a w30; a:4*3 w10 down a w30; down down a w30; b b b w10 a w10 down*3 a w30; a w30; b b b w10 a w10 down*4 a w30",
+   "result": "All five commands opened; general status screen with STR/INT/A.P/A.C/T.P/SOLDIER",
+   "status": "visited",
+   "evidence": "coverage tag field_menus_walk"
+  },
+  {
+   "id": "S5-castle-to-town",
+   "milestone": "leave castle into Zhuo town map",
+   "route": "field_start: down:60 w10 down:60 w10 right:16 w10 down:60 w60 (reads captured, banks 0-15)",
+   "result": "Town map loaded; tile uploads read from banks 0,1,3,9 and map data from 12,14,15",
+   "status": "visited",
+   "evidence": "reads.json tag castle_to_town"
+  },
+  {
+   "id": "S6-town-to-overworld",
+   "milestone": "overworld",
+   "route": "town: random walk seed 1 (walk.py 150 1), 136 steps of 16 frames (untraced)",
+   "result": "Overworld forest/road map; snapshot overworld",
+   "status": "visited",
+   "evidence": "analysis/snapshots/overworld.json"
+  },
+  {
+   "id": "S7-first-battle",
+   "milestone": "random encounter battle + battle menu commands",
+   "route": "overworld.json: random walk seed 2 (encounter during walk) -> battle1 snapshot; traced: left up a (BATTLE) + targets a a a, a:4*12; REPORT, TACTIC, ITEM, DEFEND sub-menus from battle1 (battle_script.py)",
+   "result": "Han Zhong + Rebel Force battle; attack animation/messages; menus exercised",
+   "status": "visited",
+   "evidence": "analysis/snapshots/battle1.json; coverage tags battle1, battle1_menus_partial_allout"
+  },
+  {
+   "id": "S8-retreat",
+   "milestone": "battle retreat",
+   "route": "battle1: right w4 a w30 (cursor RETREAT->A) untraced",
+   "result": "'Liu Bei's Army retreated', back to field",
+   "status": "visited",
+   "evidence": "screenshot only (untraced)"
+  },
+  {
+   "id": "S9-allout-victory",
+   "milestone": "ALL-OUT battle to completion",
+   "route": "battle1: up a w30 then 'a:4 w20' x70 untraced; last 3 iterations replayed traced (allout.py)",
+   "result": "Battle ended, party back on overworld; snapshot after_battle1",
+   "status": "visited",
+   "evidence": "analysis/snapshots/after_battle1.json; coverage tag battle1_allout_end"
+  },
+  {
+   "id": "S10-battle-start-reads",
+   "milestone": "encounter transition and battle portrait load",
+   "route": "overworld.json: walk seed 2, 12 steps -> step 13 (right:16) + w150 with ROM read capture; then a:4*6 w60",
+   "result": "Second battle (Cheng Yuan Zhi, Zheng Mao, 3x Rebel Force); Liu Bei portrait = 576 bytes read from file 0x8810 (bank 4)",
+   "status": "visited",
+   "evidence": "reads.json tags battle_start_overworld_seed2_step12, battle2_messages_to_menu"
+  },
+  {
+   "id": "S11-overworld-walk-traced",
+   "milestone": "overworld scrolling + field menu on overworld",
+   "route": "overworld.json traced: right:16 right:16 up:16 up:16 left:16 down:16 w10 a w20 down a w30 b b w10",
+   "result": "+1035 contexts",
+   "status": "visited",
+   "evidence": "coverage tag overworld_walk_menu"
+  },
+  {
+   "id": "S12-castle-talk",
+   "milestone": "NPC conversation",
+   "route": "field_start traced: up:8 w10 a w10 a w40 a:4*6 w30",
+   "result": "'Go now, son.'",
+   "status": "visited",
+   "evidence": "coverage tag castle_talk"
+  },
+  {
+   "id": "M-shop-inn",
+   "milestone": "town shop / inn / save to history book",
+   "route": "-",
+   "result": "not attempted",
+   "status": "attempted",
+   "reason": "town layout navigation slow under 1.3 fps traced emulation; needs NPC/shop locations",
+   "r002_update": "Round 2: field_start route down:60 down:60 right:16 down:60 + down:64, up:16 right:96, down:16 right:128, down:16 right:80 up:32 left:64 up:16 (untraced) reaches a house east of the river (snapshot analysis/snapshots/r002_town_east_house.json, party $1C-$1F=09 18 04 19, map $47=$7F) but movement was blocked by NPCs/trees before entering; shop/inn interior not reached. Deferred: needs the building door coordinates (NPC/map data bank 12 $9000 lists, warp tables bank 7) to drive a direct route or a $60-$63 warp into an interior map.",
+   "r003a_update": "Round 3 r003-a: door coordinates found by ordinary walking from analysis/snapshots/r002_town_east_house.json (no RAM edits). Two Zhuo-town interiors entered (map $1B east house; map 5 large house = Liu Bei's mother), see scenario M-interior-r003a. Neither has a shop/inn counter. Shop/Inn code (Shop_Buy 14:$8E24, Inn_Stay 14:$9159) is entered through window descriptors from an NPC conversation; locating the shopkeeper NPC needs the bank-12 NPC lists by map, so it was not pursued (classification complete; Shop/Inn code is already Static Code with structural support). Status remains attempted."
+  },
+  {
+   "id": "M-later-chapters",
+   "milestone": "later regions, bosses, ending credits",
+   "route": "Recipe (next redirect/disassembly with runtime budget): from analysis/snapshots/field_start.json, save game to slot 1 via the history book (or write SRAM slot record), patch $6014/$6016-$6019 to a later map and set EventFlags bits set by the event scripts that precede it (read SetEventFlag call arguments in bank 13 scripts $A000-$B4B9, L010), then use Title_Continue to reload so LoadSavedMapPosition initialises the map; inspect frames and fetches. Ending: credits text in bank 7; bank 7 code at $9140/$9143 (L010) is reached from the title timeout (JumpBank7_9143) and holds the attract/ending-style sequence - test by forcing the title timeout (wait ~35 s at title) traced.",
+   "result": "not attempted",
+   "status": "attempted",
+   "reason": "RAM contract now identified statically (round 1 redirect, lead L007) but not runtime-tested: CurrentMap $47; saved map $6014 and position $6016-$6019 (copied to $47/$60-$63 by bank-13 routine $A102, the continue path); map slot $6011; EventFlags $6550[32] (flag id -> byte id>>3, bit id&7, TestEventFlag/SetEventFlag); TriggerDoneFlags $6500[80] (trigger positions bank 12 $8C00-$8D57, battle records $8D60+5*id); GeneralFlags $6300[256]; PartyMembers $60A8[8]; party tile $1C/$1E.",
+   "r001b_update": "Partially visited via M-warp-late-boss (later-region castle + boss battle). Saved-slot/Continue route not used: SRAM ($6000-$7FFF) cannot be written by emulator.memory.write (internal RAM only). Ending/credits not reached: needs EventFlags $6550 (SRAM) or natural progression; deferred with that reason."
+  },
+  {
+   "id": "M-tactics-cast",
+   "milestone": "use a tactic in battle, level up, defeat/game over",
+   "route": "-",
+   "result": "not attempted",
+   "status": "deferred",
+   "reason": "Liu Bei has no tactics at start; needs progression or RAM edit of tactic list",
+   "r002_update": "Still deferred: tactic lists/levels live in SRAM party records (TK-006, not writable). Enemy-side battle turns of a 5-general boss battle were traced instead (M-boss-defeat-r002).",
+   "r003a_update": "Round 3 r003-a: still deferred. Configured binary unchanged since 2026-10-28; TK-006 (no debug writes to $6000-$7FFF) still applies. Tactic lists, experience and battle work arrays are all in SRAM, and no internal-RAM shortcut or understood register-entry contract writes them."
+  },
+  {
+   "id": "M-title-timeout-bank7",
+   "milestone": "title idle timeout -> bank 7 sequence (JumpBank7_9143)",
+   "route": "emulator.start; 2300 frames no input (untraced, 66 s); trace.configure enabled capacity 0; 240 frames; analysis.contexts",
+   "result": "Title idle timeout jumps to bank 7 (context [14,15,30,31]); prologue text screen \"This is the true story\" (attract/prologue). 1062 contexts; 20 fetches on previously unknown bank-7 bytes, all matching L010 static decode.",
+   "status": "visited",
+   "evidence": "analysis/redirect/r001-a/obs_title_timeout.json, title_timeout_f2540.png"
+  },
+  {
+   "id": "M-warp-late-boss",
+   "milestone": "later region + scripted boss battle (artificial warp)",
+   "route": "emulator.start; emulator.snapshot.import analysis/snapshots/battle1.json; emulator.input buttons=[]; emulator.memory.write address=0x60 bytes=[0x0C,0x0D,0x01,0x13] (destination record 11 of bank-14 warp list $8DF4); input right 4f + 4 idle, a 4f + 30 idle (RETREAT); step 5x60 frames -> field reloaded at new position ($1C-$1F=05 0D 09 12, $47=00); input up 16f, step 180 -> scripted encounter; a x6 (4f+40) + 120 frames.",
+   "result": "Field redrawn at a far castle by the sea (warp11_up/retreat_patch3.png); stepping toward the gate starts a scripted battle \"We meet again but this time I'm ready for you.\" vs Cao Pi (20020), Cao Zhang, Cao Ang, Xia Hou Mao, Rebel Force (warp11_trigger.png). Artificial state edit; not natural reachability.",
+   "status": "visited",
+   "evidence": [
+    "analysis/redirect/r001-b/retreat_patch3.png",
+    "analysis/redirect/r001-b/warp11_up.png",
+    "analysis/redirect/r001-b/warp11_trigger.png",
+    "analysis/redirect/r001-b/snap_warp11_trigger.json"
+   ],
+   "notes": "Failed variants: registers.set PC=$8C45 or $8C1A from the scheduler loop ($C000-$C014) crashes or never resumes, because field logic runs as cooperative tasks (yield $C522). Other destinations: 12 town records at bank14 $8DF4 (4 bytes each) and 176/240 9-byte warp records in bank 7 $8360-$911F (bytes 4..7 = destination $60-$63, byte 8 = $47).",
+   "r002_update": "Reproduced in round 2 on a fresh server (same recipe) -> snapshot analysis/snapshots/r002_boss_caopi_start.json (battle opens with \"Zhang Fei distrusts his allies.\"). See M-boss-defeat-r002."
+  },
+  {
+   "id": "M-boss-defeat-r002",
+   "milestone": "boss battle ALL-OUT to party defeat + defeat/revival sequence at home castle",
+   "route": "From analysis/snapshots/r002_boss_caopi_start.json: emulator.input buttons=[]; traced (trace.configure enabled capacity 0): a 4f+30; up 4f+10; a 4f+30; a 4f+20 x13; untraced: a 4f+20 x30 -> defeat; snapshot r002_after_defeat_home.json; traced a 4f+16 x8. Budgets: emulator.step unit frame, max_operations 1e8, timeout 300000 ms. Raw inputs: analysis/scratch-tools/r002/inputs_r002.log.",
+   "result": "Party routed by Cao Pi's army (Liu Bei/Guan Yu soldiers 0); game returns to the home castle with the defeat message (\"...Han Dynasty itself! You must rise again and destroy...\") and Liu Bei's mother \"Oh, son. You've come home...\"; field command menu works afterwards. 6686 ROM contexts recorded (artificial context after the $60-$63 edit); 52 fetches on round-2 Static code (13 regions), all on static instruction starts; 0 fetches on Data or unknown bytes.",
+   "status": "visited",
+   "evidence": [
+    "analysis/scratch-tools/r002/coverage_r002.json (tags boss_caopi_allout_r002, defeat_revival_r002)",
+    "analysis/scratch-tools/r002/boss_caopi.png",
+    "analysis/scratch-tools/r002/defeat_castle.png",
+    "analysis/scratch-tools/r002/defeat_after.png",
+    "analysis/snapshots/r002_after_defeat_home.json"
+   ],
+   "notes": "Artificial state (RAM edit $60-$63), not natural reachability. Traced battle yield was low (23 new contexts per 5 rounds at ~1.3 fps, TK-004) so the middle of the battle ran untraced."
+  },
+  {
+   "id": "M-ending-r002",
+   "milestone": "ending / credits",
+   "route": "-",
+   "result": "not attempted this round",
+   "status": "deferred",
+   "reason": "Requires EventFlags $6550 / later chapter state in SRAM (TK-006: not writable); no internal-RAM shortcut known. Bank-7 prologue/attract sequence already visited (M-title-timeout-bank7)."
+  },
+  {
+   "id": "M-ending-r002a",
+   "milestone": "ending / staff credits",
+   "route": "ARTIFICIAL: import analysis/snapshots/field_start.json; emulator.run_until PC==$C09F (WaitFrame entry, main task, ~2942 ops); emulator.registers.set {pc:$E994} (StartEndingBank7 = tail of Event_GameEnding: lda #7 / jsr SetHomeBank / jmp Ending_Start $9140); no input; frames in 30-frame steps",
+   "result": "Ending runs in bank 7: field epilogue scenes alternate with staff credits ('GAME DESIGN' f450-600, 'CHARACTER DESIGN' f1800); 155 bank-7 fetch addresses; 0 fetches on L020 residuals. Not natural reachability (PC edit).",
+   "status": "visited",
+   "evidence": "analysis/redirect/r002-a/ending.py, ending2.py, ending_watch.json, ending_watch2.json, ending_f*.png, snap_ending_f900.json, snap_ending_f1800.json"
+  },
+  {
+   "id": "M-prologue-abort-r002a",
+   "milestone": "prologue Start-abort path (Prologue_Wait_StartPressed)",
+   "route": "boot, idle to title timeout (~2540 frames), press Start during Prologue_Wait (analysis/redirect/r002-a/prologue.py)",
+   "result": "not completed: emulator.step execution timeout while a second server shared the CPU (prologue.out). Static flow (ldx/txs/jmp) already decisive for $92C3.",
+   "status": "attempted",
+   "reason": "low marginal value; ~2540 idle frames at the observed ~1.5-3 fps headless throughput"
+  },
+  {
+   "id": "M-interior-r003a",
+   "milestone": "town building interiors + TALK/CHECK inside (ordinary input)",
+   "route": "From analysis/snapshots/r002_town_east_house.json (untraced): Down 16/6, Left 16/6 x4, Up 16/6 x2; B 4/10, Down 24/6, Right 24/6 x3, Up 24/6 x2; Left 8/6, Up 16/6 -> map $1B (snapshot analysis/redirect/r003-a/snap_town_door.json). Traced: Up x3, Right x2, Up, A, A x3 (TALK); B, B, Right, A, Down, A (CHECK). Mother's house: from the (1,4) state Left 16/4 x5, Up 16/4 x5 -> map 5; Left x2, Right, Up x4 (snapshot analysis/redirect/r003-a/snap_big_npc2.json); A, A.",
+   "result": "Entered house interior map $1B and map 5 (large house). TALK printed message $001 \"There's no one there.\", CHECK printed \"...searched. But found nothing.\", and the mother NPC printed message $083. 3518 ROM fetch offsets, all Code instruction starts; Static Field_Talk path 14:$8027/$802C now observed.",
+   "status": "visited",
+   "evidence": [
+    "analysis/redirect/r003-a/notes.md",
+    "analysis/redirect/r003-a/walk_log.jsonl",
+    "analysis/redirect/r003-a/cov_house_in.json",
+    "analysis/redirect/r003-a/cov_house_check.json",
+    "analysis/redirect/r003-a/town_door_s04.png",
+    "analysis/redirect/r003-a/house_in_s08.png",
+    "analysis/redirect/r003-a/house_check_s07.png",
+    "analysis/redirect/r003-a/big_talk_s02.png",
+    "analysis/redirect/r003-a/big_talk_s04.png"
+   ]
+  }
+ ]
+}

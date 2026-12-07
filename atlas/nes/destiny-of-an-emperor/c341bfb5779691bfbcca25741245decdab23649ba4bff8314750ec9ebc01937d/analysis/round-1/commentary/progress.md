@@ -1,0 +1,69 @@
+# Commentary progress
+
+## Round 1 (2026-12-03) - status INTERRUPTED (context budget)
+
+Scope: whole current source (maps pass-001 baseline, 1616 scaffold entries).
+- Built with analysis/scratch-tools/commentary/annotate.py from before/game.asm plus the
+  annotation database ann_*.py (round-1 bootstrap only; from now on edit source/ directly).
+- Every code routine (418 entries, banks 8/13/14/15 + reset stubs) has a descriptive or
+  explicitly address-based name and a header comment; inline jump-table handlers and
+  indirect entries are labelled; branch targets use routine-derived _Loop/_Skip/_Return names;
+  key kernel instructions carry inline notes.
+- RAM (zero page, $0200-$07FF, cartridge RAM $6000-$67FF) and PPU/APU registers are symbolic.
+- Inline arguments: 172 data regions after inline-argument JSRs are emitted as .word message
+  numbers / pointers / jump tables (labels) or as noted RAM-code blocks.
+- Every data block and unknown range carries a role/boundary note.
+- review.json: all scaffold entries status=reviewed with source lines; 988 routine units.
+  editorial_audit pending.
+
+Verification: commentary/verification.json (byte_identical true). Reading copy refreshed.
+
+Remaining (control-flow commentary inside large routines; headers exist, internals are
+mechanically labelled only) - physical ranges:
+- bank 14: 235375..236263 (Battle_ComputeDamage), 236413..237371 (battle setup after $9B6D),
+  237412..238919 (Battle_MainLoop), 243000..243486 (Battle_AwardExperience),
+  243806..244836 (Member_RefreshStats)
+- bank 8: 131091..131653 (SoundCommand), 131653..132382 (Snd_Update), 132878..133097
+  (Snd_MusicReadEvent)
+- bank 13: 216158..216456 (Title_NewGame), 217801..220298 (SaveMenu_Confirm region)
+
+## Round 1, resume 2 (2026-12-03) - status COMPLETE (assigned scope)
+
+Edited commentary/source/game.asm directly (annotate.py NOT rerun); edit specs and helpers in
+analysis/scratch-tools/commentary/resume2/ (apply.py, s_*.py, labels.py, update_review.py).
+- Control-flow commentary + meaningful branch labels for every remaining range:
+  bank 8 131091..132382, 132878..133097 (SoundCommand, Snd_Update, new Snd_ChannelOutput,
+  Snd_ResetChannelTimer, Snd_MusicReadEvent); bank 13 216158..216456 (Title_NewGame,
+  Title_EraseSave, Title_CopySave), 217801..220298 (NameEntry_PressKey, NewGame_InitWorld,
+  Screen_FlashThenDissolve); bank 14 235375..236263 (Battle_ComputeDamage), 236413..237371
+  (Battle_Start + command phase), 237412..238919 (slide-in, retreat, round execution, victory,
+  recruiting), 243000..243486 (Party_CheckLevelUp), 243806..244836 (tactic points,
+  Battle_ExecuteTactic, Battle_ExitToField).
+- Corrected names/interpretations: SndPriority nibbles were swapped; $FF stops music only;
+  Snd_CallSequenceHandler -> Snd_RetriggerNote, Snd_JumpVector -> Snd_InlineJumpTable,
+  Snd_MusicEnd -> Snd_SetNoteTimer, MusCmd_Jump -> MusCmd_SetPeriodTable, Mus/SfxCmd SetDuty and
+  SetVolume were swapped; channel record layout documented. SaveMenu_* -> NameEntry_* (it is the
+  name entry grid); Entry_D_8CA9/8D01 -> Title_EraseSave/Title_CopySave; Battle_MainLoop ->
+  Battle_SlideInCombatants (the old body is split into named phases); Battle_AwardExperience ->
+  Party_CheckLevelUp; Member_RefreshStats -> Member_ComputeTacticPoints (+ Battle_ExecuteTactic);
+  Battle_IsEnemy -> Combatant_MaxStat01; Battle_RollHit -> Battle_BuildTurnOrder;
+  Battle_ComputeStrength -> Battle_AIChooseTactic; Battle_SideCheck -> Battle_NextTarget.
+  RAM: Flag7A -> BattleSide, BattleMusicArg -> BattleId, new BattleSurprise/BattleRound/
+  BattleTurn ($74/$7D/$7E), CombatantEffects -> TacticLists ($65A0), Sub/Add24InlineY argument
+  CombatantStatA+9 -> MemberSoldiers (same value).
+- Sweep: generic labels renamed in SetupBattle, Battle_ExecuteAttack, Battle_ChooseEnemyActions,
+  Battle_AIChooseTactic, Battle_WaitAnimations, Battle_End, Battle_ComputeReward,
+  Title_SaveSelect/Title_Continue, Sfx/MusCmd loops.
+- review.json: scaffold untouched; source lines refreshed; unit names follow renames; spanning
+  units split at the new phase labels (998 units); 0 pending entries/units; editorial_audit
+  still pending (final acceptance only).
+- Verification: commentary verify byte_identical true after the last edit; reading copy refreshed.
+- Remaining editorial gap (not blocking this scope): ~760 routine-prefixed _Skip/_Loop/_Return
+  labels inside previously reviewed routines (kernel, field, items, window code) that carry
+  headers but mechanical branch names; candidates for final editorial cleanup.
+
+## Resume 3 (2026-12-03)
+- Generic `_Skip/_Loop/_Return/_Done` labels 771 -> 41 (single exit labels only); routine renames
+  and comment fixes listed in analysis/handoffs/round-001-commentary.md (Resume 3).
+- review.json unit names/summaries/source lines follow renames; verify byte_identical true;
+  reading copy refreshed.

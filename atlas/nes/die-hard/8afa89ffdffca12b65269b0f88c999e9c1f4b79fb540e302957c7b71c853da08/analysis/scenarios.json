@@ -1,0 +1,137 @@
+[
+ {
+  "milestone": "power-on / copyright / attract (intro story, demo, Activision logo, title)",
+  "route": "emulator.start; run frames (inputs.log session1)",
+  "result": "visited; attract loop copyright->story->demo->Activision->title->story",
+  "status": "visited",
+  "evidence": "analysis/evidence/round1/cov1.json"
+ },
+ {
+  "milestone": "game start (story cutscenes advanced with Start, first floor gameplay)",
+  "route": "from intro7112 state press start x20 (4 held/26-40 after); snapshot play0 exported analysis/evidence/round1/snap_play0.json",
+  "result": "visited; movement (d-pad), A fire, Select/Start pause-like palette",
+  "status": "visited",
+  "evidence": "analysis/evidence/round1/cov1.json, cov2.json",
+  "correction_r1_redirect": "Round-1 inputs used {\"button\",\"pressed\"}, which the NES adapter ignores (TK-006); snap_play0 is the attract demo (RunAttractDemo -> GameplayLoop, return $98EB on stack), so this was demo play, not player-controlled gameplay."
+ },
+ {
+  "milestone": "first-floor exploration random walk (seed 1, 40 holds) -> death -> game over -> title",
+  "route": "scratch sess2.py (copied analysis/evidence/round1)",
+  "result": "visited; coverage 7832 unique instructions; death/game-over sequence executed",
+  "status": "visited",
+  "evidence": "analysis/evidence/round1/cov2.json",
+  "correction_r1_redirect": "Round-1 inputs used {\"button\",\"pressed\"}, which the NES adapter ignores (TK-006); snap_play0 is the attract demo (RunAttractDemo -> GameplayLoop, return $98EB on stack), so this was demo play, not player-controlled gameplay."
+ },
+ {
+  "milestone": "upper floors / Hans boss / ending",
+  "route": "needs RAM contract (lead L1-006)",
+  "result": "not reached",
+  "status": "superseded",
+  "reason": "no health/floor RAM contract yet; trace overhead (~0.3 s/frame) makes long manual play costly",
+  "superseded_by": "round-1 redirect r1-a1 entries below"
+ },
+ {
+  "milestone": "real game start (player-controlled, floor 32 = LevelIndex 3)",
+  "route": "emulator.start; 200 frames; press start (4 held/56 after) x4 -> GameplayLoop via StartLevelState",
+  "result": "visited; snapshot exported",
+  "status": "visited",
+  "evidence": [
+   "analysis/redirect/r1-a1/snap_game0.json",
+   "analysis/redirect/r1-a1/session.log"
+  ]
+ },
+ {
+  "milestone": "floors 31, 33, 34, 35 (LevelIndex 2,4,5,6)",
+  "route": "from game0: $0497 <- target-1, $049A <- 4 (AreaExitState04 walk-out, inc LevelIndex, reload, walk-in); floor 31 also via elevator A ($049A <- 2, Down, A)",
+  "result": "visited; LevelPrgBank 1/0/1/1 loaded, maps render, enemies active; explored with bounded inputs",
+  "status": "visited",
+  "evidence": [
+   "analysis/redirect/r1-a1/levels.json",
+   "analysis/redirect/r1-a1/levels.py"
+  ],
+  "note": "Inputs: emulator.input {\"buttons\":[...],\"port\":1}. Patches are debugger writes (artificial); arrival/rendering observed, natural reachability not claimed."
+ },
+ {
+  "milestone": "floor 4 (LevelIndex 0, bank-2 map)",
+  "route": "from game0: $049A <- 3 (elevator B menu), Down, A -> fade to LevelIndex 0",
+  "result": "visited; LevelPrgBank 2; bank-2 map/metatile reads observed",
+  "status": "visited",
+  "evidence": [
+   "analysis/redirect/r1-a1/reads_lvl0_summary.json"
+  ],
+  "note": "Inputs: emulator.input {\"buttons\":[...],\"port\":1}. Patches are debugger writes (artificial); arrival/rendering observed, natural reachability not claimed."
+ },
+ {
+  "milestone": "floor 30 (LevelIndex 1)",
+  "route": "elevator A stop contract (r2-a1): snap_game0 (floor 32) + TransitionMask $0788<-$04, TransitionMode $0789<-$FF, MainState $049A<-2; reusable snapshot analysis/redirect/r2-a1/snap_floor30.json",
+  "result": "visited with gameplay: elevator passes floor 31, stops at 30, player placed at elevator, alive (health 16), moved/fired, enemy engaged",
+  "status": "visited",
+  "reason": null,
+  "attempts": [
+   {
+    "round": 2,
+    "phase": "disassembly",
+    "route": "emulator.snapshot.import analysis/redirect/r1-a1/snap_game0.json; write $0497<-0, $049A<-4 (AreaExitState04 walk-out from floor 4 -> inc LevelIndex); idle 240+120 frames; then hold right 40, left+a 30, down+b 20 ({\"buttons\":[...],\"port\":1})",
+    "result": "LevelIndex 1 loaded: \"30th 3:45\" card, then floor-30 map with HUD \"30\" rendered (analysis/evidence/round2/floor30_arrival.png); player dies on arrival (MainState 11 -> health 0 -> MainState $0F game over) because the walk-in position does not correspond to a real floor-4->30 connection. Trace: 5467 ROM instruction starts observed, 0 in Data/unknown, 1577 Static-code offsets observed (artificial state).",
+    "evidence": [
+     "analysis/evidence/round2/floor30.py",
+     "analysis/evidence/round2/f30b.py",
+     "analysis/evidence/round2/floor30_session.log"
+    ],
+    "note": "Artificial debugger patch; arrival/rendering observed, natural reachability not claimed. Floor-30 gameplay proper still needs the elevator-A stop contract (low value: bank-0 data family, no unknown bytes there)."
+   },
+   {
+    "round": 2,
+    "phase": "redirect",
+    "attempt": "r2-a1",
+    "route": "emulator.snapshot.import analysis/redirect/r1-a1/snap_game0.json; write $0788<-[4], $0789<-[255], $049A<-[2]; idle 30-frame holds until MainState 0 (20 holds, ~600 frames); then right 60, left 60, up 30, down+b 20, a 10, right+a 40, idle 60 ({\"buttons\":[...],\"port\":1})",
+    "result": "LevelIndex 3->2->1 (elevator A, TransitionStateA bank 6 $AE00; bit LevelIndex+1 of TransitionMask selects the stop); MainState 0 on floor 30, health 16 throughout; HUD '30'; enemy approaches and player fires (shots/e30_play.png). Coverage: 7194 ROM instruction-start offsets, 0 in Data/unknown, 1782 Static-code offsets observed, $C7D0 not fetched; 2341 offsets beyond the round-2 walk-in run.",
+    "evidence": [
+     "analysis/redirect/r2-a1/floor30_elevator.py",
+     "analysis/redirect/r2-a1/floor30_elevator.out",
+     "analysis/redirect/r2-a1/floor30_session.log",
+     "analysis/redirect/r2-a1/cov_e30_summary.json",
+     "analysis/redirect/r2-a1/shots/e30_arrive.png",
+     "analysis/redirect/r2-a1/shots/e30_play.png",
+     "analysis/redirect/r2-a1/snap_floor30.json"
+    ],
+    "note": "Artificial debugger patch of menu state; observed execution in an artificial scenario, natural reachability not claimed."
+   }
+  ]
+ },
+ {
+  "milestone": "roof (LevelIndex 7) and finale frame",
+  "route": "from game0: $0497 <- 6, $049A <- 4; then EventStage $AD <- 7",
+  "result": "visited; GameplayFrameFinale runs (HUD \"L7\"); bank-2 metatile reads observed",
+  "status": "visited",
+  "evidence": [
+   "analysis/redirect/r1-a1/reads_lvl7_summary.json"
+  ],
+  "note": "Inputs: emulator.input {\"buttons\":[...],\"port\":1}. Patches are debugger writes (artificial); arrival/rendering observed, natural reachability not claimed."
+ },
+ {
+  "milestone": "finale blasts / cut-scene",
+  "route": "lvl7: $049A <- $0E; lvl6: $049A <- $0D; game0: $049A <- $10",
+  "result": "visited: blast sequences (EnemiesLeft 40->39) leading to ending; helicopter/explosion cut-scene screens",
+  "status": "visited",
+  "note": "Inputs: emulator.input {\"buttons\":[...],\"port\":1}. Patches are debugger writes (artificial); arrival/rendering observed, natural reachability not claimed."
+ },
+ {
+  "milestone": "endings (4 text variants) and game over",
+  "route": "game0: StoryFlags7A $7A bit3 / StoryFlags78 $78 bit5 combos, $049A <- $0F with PlayerHealth 16; game over: PlayerHealth $AC <- 0, $049A <- $0F",
+  "result": "visited: \"Holly is safe and alive\" (x2 variants), \"I knew you could do it, Pardner!\", \"Great job, and you're still intact!\"; Hans \"YOU LOSE. GAME OVER.\" (text stream 23); then title/attract",
+  "status": "visited",
+  "evidence": [
+   "analysis/redirect/r1-a1/endings.json",
+   "analysis/redirect/r1-a1/reads_gameover_summary.json"
+  ],
+  "note": "Inputs: emulator.input {\"buttons\":[...],\"port\":1}. Patches are debugger writes (artificial); arrival/rendering observed, natural reachability not claimed."
+ },
+ {
+  "milestone": "natural (unpatched) full playthrough to Hans",
+  "route": "not attempted",
+  "result": "-",
+  "status": "deferred",
+  "reason": "representative later-game states reached by supported state transitions; a full natural playthrough is not required for classification and is costly (20 Hz frames, 4-minute clock)"
+ }
+]
