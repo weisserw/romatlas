@@ -1,0 +1,410 @@
+{
+ "version": 1,
+ "notes": "Round-1 scenarios. Inputs use the NES emulator.input schema {buttons:[...]} (full held set; [] releases). Frame stepping: emulator.step unit=frame, max_operations=100000000, timeout_ms=300000, chunks <=600. Tracing: trace.configure enabled=true capacity=0 (aggregates only). All runs in one serve session per batch; replay scripts under traces/round-01/scripts/. 'artificial' = debugger RAM/register edits were made (coverage after them is artificial-scenario execution, not natural reachability). Harvested coverage/contexts/edges: traces/round-01/obs_final.json. Scripts in traces/round-01/scripts were run from workspace/scratch (copy back to scratch/ to rerun; daemon.py holds one serve session on /tmp/ra636.sock).",
+ "snapshots": {
+  "options": "traces/round-01/snapshots/snap_options.json (frame 724, options screen)",
+  "levels": "traces/round-01/snapshots/snap_L{0..7}_0.json (after warp + 200-frame input script)",
+  "l5_bossroom_god": "analysis/redirect/r02-a/snapshots/snap_l5_bossroom_god.json (artificial: L5 warp + DirkDying=1, CameraX $03FE, boss phase $63 setup)"
+ },
+ "scenarios": [
+  {
+   "id": "S01-boot-options",
+   "milestone": "boot credits, title, options screen, game start",
+   "route": "emulator.start; 600 frames idle; press start 4f + 120f idle (options, frame 724, snapshot 'options'); options presses down/right/left/up/right/left (4f each + 30f); restore 'options'; start 4f + 200f -> level 0 in play (frame 928)",
+   "artificial": false,
+   "trace": "enabled from frame 0",
+   "status": "visited",
+   "result": "Credit screens, OPTIONS screen, level 0 drawbridge reached; option toggles showed no visible change with these inputs",
+   "evidence": "traces/round-01/frames/s_game0.png"
+  },
+  {
+   "id": "S02-level-warps",
+   "milestone": "levels 0,1,2,3,4,5,6,7",
+   "route": "for L in 0..7: load 'options'; 2 frames; step 1 op; write $0681=[L,0,0] ($0681 level, $0682 sublevel, $0683 demo flag); set pc=$D581; 180 frames; inputs right 60f, right+a 20f, none 10f, b 10f, none 10f, right+b 30f, left 20f, none 10f, up 10f, down 10f, none 10f",
+   "artificial": true,
+   "trace": "enabled",
+   "status": "visited (levels 0,1,2,3,5,6,7); attempted (level 4: black screen)",
+   "result": "Levels 0-3,5-7 render and run with Dirk controllable; level 4 renders black with bank 5 active (no level-event list for level 4)",
+   "evidence": "traces/round-01/frames/L{0..7}_0_b.png"
+  },
+  {
+   "id": "S03-level1-complete",
+   "milestone": "level completion transition to elevator hub (level 6)",
+   "route": "load L1 snapshot; step 1 op; set pc=$F61C (LevelComplete path for levels other than 0/5, $05F1=1); 200 frames; right 100f, right+a 20f, none 30f",
+   "artificial": true,
+   "trace": "enabled",
+   "status": "visited",
+   "result": "Transition through $D5DE (palette fade, bank-6 $808C with A=$07) to level 6 hub; $0696=6 before transition",
+   "evidence": "traces/round-01/frames/tr1.png"
+  },
+  {
+   "id": "S04-gold-bonus",
+   "milestone": "GOLD BONUS tally screen",
+   "route": "load L1; step 1 op; write $05EA=[F6,F7,F9] (gold 013); set pc=$F61C; 400 frames",
+   "artificial": true,
+   "trace": "enabled",
+   "status": "visited",
+   "result": "GOLD BONUS screen (bank 6 $808C..), then continues to level 6",
+   "evidence": "traces/round-01/frames/bo_1.png"
+  },
+  {
+   "id": "S05-ending",
+   "milestone": "ending (Daphne rescued)",
+   "route": "load L5; step 1 op; write $05F1=$63; set pc=$E19E (EndingSequence, the target of LevelComplete for level 5); 600 frames; start 4f + 100f",
+   "artificial": true,
+   "trace": "enabled",
+   "status": "visited",
+   "result": "CONGRATULATIONS / OUR HERO HAS TRIUMPHED ending text screen with palette cycling; still waiting in $E1F8 loop after 700 frames",
+   "evidence": "traces/round-01/frames/end_2.png"
+  },
+  {
+   "id": "S06-death-gameover",
+   "milestone": "death, restart, game over, TOP SCORES",
+   "route": "(untraced) load L0; write lives $05ED=[F6,F7] (01); hold right 240f, none 60f -> death, PLAYER 1 START (snapshot 'die'); (traced) from 'die': 120f, right 240f, 300f",
+   "artificial": true,
+   "trace": "enabled for second death",
+   "status": "visited",
+   "result": "Lives decrement to 00, second death -> lives FF -> TOP SCORES high-score table",
+   "evidence": "traces/round-01/frames/go_2.png"
+  },
+  {
+   "id": "S07-pause",
+   "milestone": "pause (select)",
+   "route": "load L0; select 4f + 40f; select 4f + 40f",
+   "artificial": true,
+   "trace": "enabled",
+   "status": "visited",
+   "result": "pause loop at $D74A entered/exited (no visual change)",
+   "evidence": "traces/round-01/frames/pause.png"
+  },
+  {
+   "id": "S08-attract",
+   "milestone": "attract demo after options timeout",
+   "route": "load 'options'; idle 8x200 frames",
+   "artificial": false,
+   "trace": "enabled",
+   "status": "visited",
+   "result": "Natural attract cycle: options timeout -> credit screens -> TOP SCORES -> demo play of level 7 ($0683=1, $0681=7) by frame ~2124; run stopped by client after ~1400 frames (traced stepping became very slow during demo). Natural (non-artificial) coverage of level-7 code.",
+   "evidence": "traces/round-01/frames/at_5.png, traces/round-01/frames/at_7.png"
+  },
+  {
+   "id": "R01A-S1-checkpoint-warps",
+   "milestone": "late checkpoints of level 3 (restart X $0A00) and level 5 (restart X $0200); level 2 sub 3 attempted",
+   "route": "import traces/round-01/snapshots/snap_options.json; 2 frames; step 1 op; write $0681=[L,sub,0]; pc=$D581; 180 frames; L3: right 200, right+b 60, none 30, right 200, b 60, none 60; L5: right 200, right+b 60, none 30, right 240, b 60, none 60 (analysis/redirect/r01-a/scripts/boss_warps.py)",
+   "artificial": true,
+   "trace": "enabled (aggregate coverage)",
+   "status": "visited (L3 sub $0A, L5 sub $02); L2 sub 3 not completed (script stopped at background time limit)",
+   "result": "Both levels load at the selected checkpoint (restart X $0A00 / $0200) with Dirk controllable; 852 (L3) and 285 (L5) opcode addresses executed that were not in round-1 coverage, all inside Static code regions; no fetch in unknown or data bytes. Level-5 boss / NmiBank4Hook not reached (Dirk did not advance far enough).",
+   "evidence": "analysis/redirect/r01-a/frames/L3_s0A_b.png, L5_s02_b.png; analysis/redirect/r01-a/new_coverage.json"
+  },
+  {
+   "id": "R02-S1-level5-boss-attempt",
+   "milestone": "level 5 boss (NmiBank4Hook)",
+   "artificial": true,
+   "route": "import traces/round-01/snapshots/snap_options.json; 2 frames; step 1 op; write $0681=[5,2,0]; pc=$D581; 180 frames; write lives $05ED/$05EE=[$F9,$F9]; (a) right 150 x4, right+a 60, right 150 x4; (b) 14 x (right 25, right+b 10, right+a 20). Untraced. Script traces/round-02/scripts/l5_boss.py",
+   "trace": "none (untraced navigation)",
+   "status": "attempted",
+   "result": "Level 5 loads; Dirk advances to X ($0390) ~97 and dies repeatedly (lives decrement), event position $06BA/$06BB stays $0200; boss not reached. Manual play abandoned per workflow; RAM contract for position/scroll deferred to redirect (lead L-025).",
+   "evidence": "traces/round-02/frames/l5_end.png"
+  },
+  {
+   "id": "R02A-S1-natural-level0-watch",
+   "milestone": "level 0 natural play: $0547 / TileHitCounters watch",
+   "artificial": false,
+   "route": "import traces/round-01/snapshots/snap_options.json (natural boot); START 4f, none 150f; right 100, right+a 20, none 10, right 100, b 10, none 10. Trace Read/Write on RAM $0547-$05E4 streamed (scripts/natural_watch.py 1)",
+   "trace": "enabled (RAM filter + aggregates)",
+   "status": "visited",
+   "result": "$0547 written once ($FF) and never read; TileHitCounters #1-#3 decremented (counter 3 -> 0) on the drawbridge planks; Hit_Class28 $C709 fetched 8x, zero-count branch $C77C not fetched",
+   "evidence": "analysis/redirect/r02-a/natural_watch_part1.json, natural_watch_part1_events.jsonl, frames/natural_level0.png"
+  },
+  {
+   "id": "R02A-S2-natural-music-loop",
+   "milestone": "music loop (sound command $64)",
+   "artificial": false,
+   "route": "import snap_options.json; START 4f; no input; untraced 10-frame sampling of $07B8/$07BC; reload last snapshot before ch0 return pointer leaves $8A1F and trace 10 frames (scripts/cmd64_natural.py 600)",
+   "trace": "enabled for the 10-frame window",
+   "status": "visited",
+   "result": "SndCmd64_GotoPattern ($8472-$8488, 11 instructions) fetched at ~frame 1810 (song 2 loop)",
+   "evidence": "analysis/redirect/r02-a/cmd64_natural.json",
+   "replays": [
+    {
+     "round": 3,
+     "phase": "disassembly",
+     "result": "replayed deterministically; coverage identical to r02-a records",
+     "evidence": "traces/round-03/replay_compare.out, traces/round-03/*_replay.out, traces/round-03/cmd64_natural_replay.json"
+    }
+   ]
+  },
+  {
+   "id": "R02A-S3-level5-boss-and-ending",
+   "milestone": "level 5 boss (dragon), NmiBank4Hook, level-5 completion -> ending",
+   "artificial": true,
+   "route": "import snap_options.json; 2f; step 1 op; write $0681=[5,2,0]; pc=$D581; 180f; loop: write $070C=1 (DirkDying god mode), $0392/$0393=initial Y, hold right 10f until CameraX $06BA>=$03FE (snapshot analysis/redirect/r02-a/snapshots/snap_l5_bossroom_god.json); then from that snapshot: write $070C=1, $0392=[$D7,0] each 12f, clear boss actor active flag ($03A2+$0D=0) when EventVars=$FF, hold right (scripts/l5_boss_noclip.py, l5_boss_deact.py)",
+   "trace": "enabled (aggregate coverage)",
+   "status": "visited",
+   "result": "boss room (phase $63, boss spawned, NmiBank4Hook/NmiHookTileWriter executed); boss defeat path set BossDefeated/LevelGoalFlag; right edge -> CurLevel $63 -> CONGRATULATIONS ending. Daggers in god mode did not damage the boss (HP=1 patch, 900f) - defeat was forced via the active flag.",
+   "evidence": "analysis/redirect/r02-a/frames/l5_boss_fight_god.png, l5_deact_completion_end.png; l5_boss_noclip.out, l5_boss_deact.out, l5_all_cov_vs_map.out",
+   "replays": [
+    {
+     "round": 3,
+     "phase": "disassembly",
+     "result": "replayed deterministically; coverage identical to r02-a records",
+     "evidence": "traces/round-03/replay_compare.out, traces/round-03/*_replay.out, traces/round-03/cmd64_natural_replay.json"
+    }
+   ]
+  },
+  {
+   "id": "R02A-S4-level2-completion",
+   "milestone": "level 2 final section and completion -> hub",
+   "artificial": true,
+   "route": "import snap_options.json; 2f; step 1 op; write $0681=[2,3,0]; pc=$D581; 180f; god mode $070C=1 each 10f, hold right until phase $83 at CameraX>=$0686; write Type1KillCount $0712=2; hold right (scripts/l2_complete.py 712)",
+   "trace": "enabled from the final section",
+   "status": "visited",
+   "result": "Lvl2Event_0686 spawned the final pair; Lvl2_FinalPairUpdate set LevelGoalFlag; right edge -> level 6 hub",
+   "evidence": "analysis/redirect/r02-a/frames/l2_final_section.png, l2_complete_end.png, l2_complete.out, l2_cov_vs_map.out",
+   "replays": [
+    {
+     "round": 3,
+     "phase": "disassembly",
+     "result": "replayed deterministically; coverage identical to r02-a records",
+     "evidence": "traces/round-03/replay_compare.out, traces/round-03/*_replay.out, traces/round-03/cmd64_natural_replay.json"
+    }
+   ]
+  },
+  {
+   "id": "R03A-S1-natural-load-bank6",
+   "milestone": "title fade + level-0 load (bank context of level tables)",
+   "artificial": false,
+   "route": "import traces/round-01/snapshots/snap_options.json; START 4 frames, release; 400 frames; trace Instruction+Read space rom streamed in 4-frame chunks (scripts/bank6_load_attrib.py 100 4)",
+   "trace": "enabled (stream, 0 dropped)",
+   "status": "visited",
+   "result": "LoadLevel $FBA7/$FBAC, PlayLevelMusic $FDD8, LoadPalettes $C1CA/$C1D0 read physical bank 6 (L-029)",
+   "evidence": "analysis/redirect/r03-a/bank6_load_attrib.json, .out"
+  },
+  {
+   "id": "R03A-S2-level3-boss",
+   "milestone": "level 3 boss room, boss defeat flags",
+   "artificial": true,
+   "route": "import snap_options.json; 2f; step 1 op; $0681=[3,$0A,0]; pc=$D581; 180f; trace Instruction; each 10f: $070C=1, hold right until CameraX>=$0B00 (~195 blocks); 60 blocks B/right+B with god mode; clear boss active flag ($54/$55 -> $03A2, +$0D = 0); 60 blocks right (scripts/god_run.py l3_boss 3 0x0A 0x0B00 400 60 0x54 60)",
+   "trace": "enabled (coverage)",
+   "status": "visited",
+   "result": "Lvl3Event_0A0E/0A8E (phases $2A/$2B), boss setup (phase $2C) and fight ran; after the flag clear BossDefeated=1 and LevelGoalFlag=1; holding right afterwards moved Dirk left and no level exit occurred within 600 frames (not investigated)",
+   "evidence": "analysis/redirect/r03-a/l3_boss.out, l3_boss_cov.json, l3_boss_cov_vs_map.out (first attempt with a 150-block budget stopped: l3_boss_try1_stopped.out)",
+   "replays": [
+    {
+     "round": 4,
+     "phase": "disassembly",
+     "script": "traces/round-04/scripts/god_run.py",
+     "output": "traces/round-04/l3_boss.out, l3_boss_cov.json",
+     "result": "deterministic: log and coverage (offsets+hits) identical to r03-a (traces/round-04/replay_compare.out); used for L-031"
+    }
+   ]
+  },
+  {
+   "id": "R03A-S3-level1-opening",
+   "milestone": "level 1 from its start (CameraX 0 -> $04FE)",
+   "artificial": true,
+   "route": "as R03A-S2 with $0681=[1,0,0], 360 blocks, no boss phase (god_run.py l1_traverse 1 0 0xFFFF 360)",
+   "trace": "enabled (coverage)",
+   "status": "visited",
+   "result": "event phases 0 -> $17 executed; level not completed in budget",
+   "evidence": "analysis/redirect/r03-a/l1_traverse.out, l1_traverse_cov.json, l1_traverse_cov_vs_map.out",
+   "replays": [
+    {
+     "round": 4,
+     "phase": "disassembly",
+     "script": "traces/round-04/scripts/god_run.py",
+     "output": "traces/round-04/l1_traverse.out, l1_traverse_cov.json",
+     "result": "deterministic: log and coverage (offsets+hits) identical to r03-a (traces/round-04/replay_compare.out); used for L-031"
+    }
+   ]
+  },
+  {
+   "id": "R03A-S4-level2-opening",
+   "milestone": "level 2 from its start (CameraX 0 -> $051C)",
+   "artificial": true,
+   "route": "god_run.py l2_traverse 2 0 0xFFFF 360",
+   "trace": "enabled (coverage)",
+   "status": "visited",
+   "result": "opening events ($65.. -> $97, then $08-$0A) executed; level not completed in budget",
+   "evidence": "analysis/redirect/r03-a/l2_traverse.out, l2_traverse_cov.json, l2_traverse_cov_vs_map.out",
+   "replays": [
+    {
+     "round": 4,
+     "phase": "disassembly",
+     "script": "traces/round-04/scripts/god_run.py",
+     "output": "traces/round-04/l2_traverse.out, l2_traverse_cov.json",
+     "result": "deterministic: log and coverage (offsets+hits) identical to r03-a (traces/round-04/replay_compare.out); used for L-031"
+    }
+   ]
+  },
+  {
+   "id": "R04A-S1-natural-readwatch",
+   "milestone": "level 0 natural play: ROM read watch bank 6 $825F-$840F and bank 5 $8878-$8889",
+   "artificial": false,
+   "route": "scripts/read_watch.py {b6,b5}_nat nat 120 <range>: snap_options -> START 4f -> release 6f; 120 blocks x 10 frames, input cycle [none x15 blocks, right x10, right+a, none, b]; trace Read space=rom range=[98927,99360) / [84104,84122)",
+   "trace": "Read, streamed, range-filtered",
+   "status": "visited",
+   "result": "bank 6: only $8400-$840F (CopyXToPpu page-cross dummy reads from $84E4, attributed by attrib.py/probe_desc.py); bank 5: $887A-$8885 read by Hit_Class28 (entry-0 match reads $887A/$887B), $8878/$8879 never",
+   "evidence": [
+    "analysis/redirect/r04-a/rw_b6_nat.json",
+    "analysis/redirect/r04-a/rw_b5_nat.json",
+    "analysis/redirect/r04-a/attrib_nat8400b.json",
+    "analysis/redirect/r04-a/batch_b6.out"
+   ]
+  },
+  {
+   "id": "R04A-S2-level1-strip-readwatch",
+   "milestone": "level 1 opening: bank-6 strip row reads",
+   "artificial": true,
+   "route": "scripts/read_watch.py b6_L1 L1 60 98927 99360 (god_run recipe: $0681=[1,0,0], pc=$D581, 180 frames, $070C=1 + RIGHT per 10-frame block)",
+   "trace": "Read, streamed, range-filtered",
+   "status": "visited",
+   "result": "764 reads at exactly $82B5-$82C4 and $82CB-$82D8, physical bank 6, prg_banks [12,13,14,15] (Level1ColumnUpdate/2); CameraX stayed 0",
+   "evidence": [
+    "analysis/redirect/r04-a/rw_b6_L1.json"
+   ]
+  },
+  {
+   "id": "R04A-S3-level2-3-readwatch",
+   "milestone": "levels 2/3 opening: item tile reads",
+   "artificial": true,
+   "route": "read_watch.py b6_L2 L2 / b6_L3 L3 / b5_L2 L2, 60 blocks each (same recipe)",
+   "trace": "Read, streamed, range-filtered",
+   "status": "attempted",
+   "result": "0 reads; CameraX stayed 0 for all 600 frames, no item reached (not a counterexample to L-032/L-033)",
+   "evidence": [
+    "analysis/redirect/r04-a/run_b6_L2.out",
+    "analysis/redirect/r04-a/run_b6_L3.out",
+    "analysis/redirect/r04-a/run_b5_L2.out"
+   ]
+  },
+  {
+   "id": "R05A-S1-level5-map-scan-readwatch",
+   "milestone": "level 5: map hit scan past the 49-record list (bank 5 $A23E-$A24D)",
+   "artificial": true,
+   "route": "(a) L5 sub 2 god route (r02-a L-025: $0681=[5,2,0], pc=$D581, 180f; per 10f block $070C=1, $0392 reset, RIGHT) to CameraX $03FE, 103 blocks; (b) import analysis/redirect/r02-a/snapshots/snap_l5_bossroom_god.json, per block $070C=0 (collision active), inputs [none,right,none,left], 30 blocks; (c) same snapshot, 120 untraced frames then 6 traced frames with Instruction+Read for PC attribution (scripts/rw_l5.py l5s2 2 0x3FE 110; rw_l5.py l5boss -1 0xFFFF 30; attr_l5.py 120 6)",
+   "trace": "Read, space rom, range phys [90702,90718) streamed; (c) Instruction+Read",
+   "status": "visited",
+   "result": "(a) no reads: god mode suppresses DirkCollide, MapRecordPtr stays $A150 (index 14). (b) 1271 reads, $A245-$A24B 97x, $A24C 96x, $A24D 56x, bank context [10,11,14,15]; MapRecordPtr advanced to $A229 (index 45). (c) reading PCs 7:$C06C/$C081-$C09A = FindHitRecord.",
+   "evidence": "analysis/redirect/r05-a/rw_l5s2.json, analysis/redirect/r05-a/rw_l5boss.json, analysis/redirect/r05-a/attr_l5boss.json, analysis/redirect/r05-a/l5_scan_model.out"
+  },
+  {
+   "id": "R05A-S2-two-player-natural",
+   "milestone": "2-player alternation",
+   "artificial": false,
+   "route": "import traces/round-01/snapshots/snap_options.json; none 60f; SELECT 4f; none 12f (TwoPlayerGame=1; the cursor starts on PLAYERS); START 4f; none 200f; RIGHT 240f; none 60f (moat death); none 700f; RIGHT 240f; none 400f (scripts/two_player.py). Music toggle variant: none 60f, DOWN 4f, none 12f, SELECT 4f ... (two_player_try2.json)",
+   "trace": "Instruction coverage (aggregate)",
+   "status": "visited",
+   "result": "TwoPlayerGame=1, HUD shows P1/P2; after player 1 dies ActivePlayer=1 and the lives copies are swapped (SwapPlayerBlocks via $D631). Player 2 did not die in the second walk (no swap back observed). Natural fetches in Static code regions 2786, 2842, 2844, 2846 (L-036). Round 6: replayed (main and music variants) with identical coverage; applied as L-036 in pass-006.",
+   "evidence": "analysis/redirect/r05-a/two_player.json, analysis/redirect/r05-a/two_player_try1.json, analysis/redirect/r05-a/two_player_try2.json, analysis/redirect/r05-a/two_player_try3.json, analysis/redirect/r05-a/frames/2p_opt.png, 2p_p2.png, 2p_end.png, traces/round-06/two_player_main.json, traces/round-06/two_player_music.json, traces/round-06/replay_compare.out"
+  },
+  {
+   "id": "R05A-S3-hub-exit-attempt",
+   "milestone": "hub (level 6) exit to a specific level (HubExit $F578)",
+   "artificial": true,
+   "route": "import snap_options.json; 2f; step 1 op; $0681=[6,0,0]; pc=$D581; 180f; hold RIGHT (or LEFT) in 10f blocks, release every 4th block; 60/40 blocks (scripts/hub_exit.py)",
+   "trace": "Instruction coverage (aggregate)",
+   "status": "attempted",
+   "result": "Dirk confined to X 50..169 on the hub floor (exits need X<4 or >=$E0 while standing); a fall/death reset occurred; CurLevel stayed 6; HubExit not reached. Artificial fetches in Static regions 2564 ($C05C), 2873 ($E5E3..), 2880 ($E64E). Deferred: needs the lift/platform RAM contract (HubPlatformCount, lift state) - not pursued, no structural question depends on it.",
+   "evidence": "analysis/redirect/r05-a/hub_right.json, analysis/redirect/r05-a/hub_left.json"
+  }
+ ],
+ "progression_checklist": [
+  {
+   "milestone": "level 0 drawbridge",
+   "status": "visited",
+   "via": "S01 natural, S02"
+  },
+  {
+   "milestone": "level 1 hallway",
+   "status": "visited",
+   "via": "S02 artificial"
+  },
+  {
+   "milestone": "level 2",
+   "status": "visited",
+   "via": "S02 artificial"
+  },
+  {
+   "milestone": "level 3",
+   "status": "visited",
+   "via": "S02 artificial"
+  },
+  {
+   "milestone": "level 4",
+   "status": "unavailable",
+   "via": "S02: black screen; no event list ($FF3D/$FF45 entry 0); not reachable from hub exit tables per static read - deferred to redirect (lead L-005) | redirect r01-a: LevelDescPtr (bank 6 $81E2/$81EA) entry 4 = $0000, LevelEventPtr entry 4 = 0, bank-5 map/item pointers for 4 invalid -> level index 4 has no level data (unused slot); black screen expected (lead L-005 verified)."
+  },
+  {
+   "milestone": "level 5 cave",
+   "status": "visited",
+   "via": "S02 artificial"
+  },
+  {
+   "milestone": "level 6 elevator hub",
+   "status": "visited",
+   "via": "S02, S03"
+  },
+  {
+   "milestone": "level 7 throne room",
+   "status": "visited",
+   "via": "S02 artificial"
+  },
+  {
+   "milestone": "level transition / hub",
+   "status": "visited",
+   "via": "S03"
+  },
+  {
+   "milestone": "gold bonus",
+   "status": "visited",
+   "via": "S04"
+  },
+  {
+   "milestone": "ending",
+   "status": "visited",
+   "via": "S05 artificial | r02-a: also reached through the ordinary level-5 completion path (boss defeat flags -> CheckLevelExit -> LevelComplete) in R02A-S3 (artificial)"
+  },
+  {
+   "milestone": "game over / top scores",
+   "status": "visited",
+   "via": "S06"
+  },
+  {
+   "milestone": "2-player alternation",
+   "status": "visited",
+   "via": "options toggles did not respond to tested inputs; $067D toggled at $DCB8; try select/left/right timing in redirect | r03-a: still deferred - no structural/provenance question depends on it (0 unknown bytes); not attempted | r05-a: visited NATURALLY - the options cursor starts on PLAYERS, so SELECT (not Up/Down) toggles TwoPlayerGame; death swaps players (R05A-S2)."
+  },
+  {
+   "milestone": "bosses / hub exits to specific levels",
+   "status": "visited (partial)",
+   "via": "hub exit selection by Dirk X ($0390) and $05F2; not exercised | R01A-S1 reached L3 last checkpoint (X $0A00) and L5 checkpoint 2; boss fights not reached in the bounded input script; boss handler code is Static-classified. | R02-S1: L5 checkpoint 2 warp, Dirk dies near X $61 under both input scripts; boss not reached; needs position/scroll RAM contract (L-025). | r02-a: level-5 dragon boss visited (R02A-S3, artificial god mode), defeat forced via active flag; level-3 boss and hub exits still not exercised | r05-a: hub exit attempted from a level-6 warp (R05A-S3): Dirk confined to X 50..169, HubExit not reached; needs lift contract; deferred."
+  },
+  {
+   "milestone": "sublevels ($0682 != 0)",
+   "status": "visited",
+   "via": "R01A-S1: L3 sub $0A and L5 sub $02 checkpoint warps (artificial)"
+  },
+  {
+   "milestone": "attract demo",
+   "status": "visited",
+   "via": "S08 natural"
+  },
+  {
+   "milestone": "level 5 boss",
+   "status": "visited",
+   "via": "R02A-S3 (artificial)"
+  },
+  {
+   "milestone": "level 2 completion",
+   "status": "visited",
+   "via": "R02A-S4 (artificial)"
+  },
+  {
+   "milestone": "level 3 boss",
+   "status": "visited",
+   "via": "not attempted in r02-a; same DirkDying god-mode contract applies from the L3 checkpoint $0A00 (R01A-S1); provenance-only value | r03-a: R03A-S2 (artificial god mode; boss defeat forced by active-flag clear; exit not reached)"
+  }
+ ]
+}

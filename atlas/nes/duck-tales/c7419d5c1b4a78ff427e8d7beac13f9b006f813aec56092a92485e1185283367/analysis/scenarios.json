@@ -1,0 +1,126 @@
+[
+ {
+  "id": "S01-title-landselect",
+  "milestone": "Power-on -> title -> Land Select",
+  "route": "emulator.start; trace enabled capacity 0; ~220 frames idle (title appears ~84 frames); input {buttons:[start],port:1} 3 frames, release; 120 frames -> Land Select menu. Snapshot 'landsel' (session-local; rebuild with this route).",
+  "budget": "frame stepping, max_operations 50000000 per 60-frame call",
+  "observed": "Title (EASY/NORMAL/DIFFICULT) then LAND SELECT menu with 5 lands; controller RAM $14/$16 confirmed.",
+  "evidence": [
+   "scratch/play.py",
+   "analysis/toolkit-issues.md#TK-001"
+  ],
+  "status": "visited"
+ },
+ {
+  "id": "S02-level-starts",
+  "milestone": "Start of each land: Amazon, Transylvania, African Mines, Himalayas, Moon",
+  "route": "from landsel: (down 3 frames, release 8 frames) x i; A 3 frames; release; 240 frames; then EXPLORE = right 60, A 20 (jump), right 40, A+B+down 40 (pogo), left 40 with jump, right 80 with jump, B tap (swing), ~600 frames total per land. Script scratch/tour1.py.",
+  "budget": "~840 traced frames per land, ~4200 total; full instruction trace aggregation (capacity 0)",
+  "observed": "All 5 lands entered and played briefly (frame captures lvl0..4 a/b); unique executed ROM opcode addresses rose 4442 -> 5729; banks 3,5,6,7 executed (16K banks 0,1,2,4 never executed).",
+  "evidence": [
+   "traces/lvl0.snap .. traces/lvl4.snap (snapshot export at each land start, same-build only)",
+   "scratch/ctx2.json (observed context roots)"
+  ],
+  "status": "visited"
+ },
+ {
+  "id": "S03-level-load-data-reads",
+  "milestone": "Data-read capture during each land load (banks 0-2 and 4)",
+  "route": "landsel -> select land i -> stream Read events for 240 frames with trace range limited to the non-code banks (scratch/readtrace.py).",
+  "observed": "see analysis/progress.md round 1",
+  "evidence": [
+   "scratch/reads_agg.json"
+  ],
+  "status": "visited"
+ },
+ {
+  "id": "S04-bosses",
+  "milestone": "Boss rooms of each land",
+  "route": "redirect r01-a E3 (tools/exp_preset.py): traces/lvlN.snap, 2 frames, write $7E=$80|preset (SetCameraFromTable preset via $DD4E), 200 frames idle + 200 frames RIGHT, untraced. Presets tried: 0 (all lands), 16 (land0), 3,14 (land1), 6 (land2), 12 (land3).",
+  "status": "visited",
+  "reason": "Boss rooms are entered by CheckSectionExit when Section==ExitSection[$D04D] (01 03 02 02 05) and player XHi reaches ExitScreen[$D052] (04 05 05 04 04) in direction ExitDirection[$D057] (02 02 02 01 02); next: after a preset warp into ExitSection, patch ObjXHi $0730/ScrollPage $F3 consistently (or walk) to the exit screen. Reachability only; no classification depends on it.",
+  "observed": "Each warp redraws the land at the preset section (e.g. land0 preset16 -> section 1 next to a wall; preset 0 -> section 7 vine area); ScrollLock ($FB) stayed 0, BossHP ($B1) 0: no boss room reached.",
+  "evidence": [
+   "analysis/redirect/r01-a/exp_preset.txt",
+   "analysis/redirect/r01-a/e3_lvl0_p0.png",
+   "analysis/redirect/r01-a/e3_lvl0_p16.png"
+  ],
+  "round2": {
+   "route": "traces/lvlN.snap, emulator.input [] , 2 frames, trace on; write $F1 (Section)=ExitSection[$D04D][N] (01 03 02 02 05) and $0730 (ObjXHi)=ExitScreen[$D052][N] (04 05 05 04 04); 400 frames idle, then 400 frames of left/A/none/right/B/down+B+A in 50-frame blocks. Land 0 used preset warp $7E=$90, 200 frames, then $0730=4. 10-frame steps, max_operations 1e6 per step.",
+   "observed": "All 5 lands: CheckSectionExit transition via Land 5, then ScrollLock $FB=$FF, BossHP $B1=5 (boss room, boss music). Land 1 player took a hit. Land 2 background tiles mixed (artificial). Bosses not defeated.",
+   "evidence": [
+    "analysis/round-02/runs/boss0.log",
+    "analysis/round-02/runs/bl1.log",
+    "analysis/round-02/runs/bl2.log",
+    "analysis/round-02/runs/bl3.log",
+    "analysis/round-02/runs/bl4.log",
+    "analysis/round-02/runs/b0x.png",
+    "analysis/round-02/runs/bl1_c.png",
+    "analysis/round-02/tools/boss.py",
+    "analysis/round-02/tools/boss2.py"
+   ],
+   "reachability": "artificial RAM patch; natural route not exercised"
+  }
+ },
+ {
+  "id": "S05-ending",
+  "milestone": "Final Transylvania return / ending / credits",
+  "route": "redirect r01-a E2: traces/lvl0.snap, 2 frames, write $A0=$1F (LandsCleared), $5D=1 (LandFinished), $A4=$80 (LandExitRequest); 1500 frames, A tapped 4 frames every 300 (tools/exp_final.py).",
+  "status": "visited",
+  "reason": "Ending needs the final Transylvania climb/boss; next: route from E2 state with inputs or patch the final boss screen.",
+  "observed": "Land select -> final sequence (Bank4_FinalSequenceActor, $D6CE continuation) -> Land 1 with BottomExitFlag=1 (final Transylvania), later back on the land-select map; ending/credits screen not reached (no gameplay input).",
+  "evidence": [
+   "analysis/redirect/r01-a/exp_final_a.txt",
+   "analysis/redirect/r01-a/final_a_end.png"
+  ],
+  "round2": {
+   "route": "traces/lvl0.snap, 2 frames, trace on; write $A0=$1F, $AC (SpecialScene)=1; 960 frames, A tapped 4 frames every 240 (analysis/round-02/tools/ending.py en 1f).",
+   "observed": "MainLoop -> FinalSequence: ending tally, music 5, Land=9 ending map, EndingVariant=1, ShowEndingScreen; continuation $E1EC executed ($24=2); Scrooge ending scene rendered. Credits not followed further.",
+   "evidence": [
+    "analysis/round-02/runs/ending.log",
+    "analysis/round-02/runs/en_6.png",
+    "analysis/round-02/runs/en_end.png"
+   ],
+   "reachability": "artificial RAM patch"
+  }
+ },
+ {
+  "id": "S06-difficulty-and-menus",
+  "milestone": "EASY/DIFFICULT selection, pause, game over, continue",
+  "status": "deferred",
+  "reason": "not yet exercised; cheap to try in a later disassembly pass."
+ },
+ {
+  "id": "S07-death-warp",
+  "milestone": "Death / respawn (warp) path HandlePlayerDeath -> $DC68",
+  "route": "redirect r01-a E1: traces/lvl0.snap, 2 frames, write $7E=$80, 300 frames no input (tools/exp_death.py 80 300 lvl0.snap)",
+  "observed": "Respawn path $DC68-$DD22 and $DD4E executed (artificial trigger).",
+  "evidence": [
+   "analysis/redirect/r01-a/exp_death_80.txt"
+  ],
+  "status": "visited"
+ },
+ {
+  "id": "S08-boss-defeat-credits",
+  "milestone": "Defeat a boss (treasure/land clear) and follow credits to the end",
+  "status": "visited",
+  "reason": "Visited under artificial RAM patches (r02-a). Boss not damaged to 0 by play; land clear triggered by moving the player onto the treasure object.",
+  "r02a": {
+   "route_land_clear": "tools/x3_boss.py 3 x3l3 2400: traces/lvl3.snap, inputs [], 2 frames, trace aggregation; write $F1=2, $0730=4; 400 frames -> boss room (FB=$FF, B1=5; snapshot x3l3_room.snap); write $B1=1, ObjHits+s=1 for active slots (no effect observed); 300 frames; copy treasure slot 12 (type $14) X/XHi/Y to player slot 0; follow 2400 frames with A tapped every 240.",
+   "observed_land_clear": "LandsCleared $A0=$08, LandFinished $5D=1; 'THE HIMALAYAS LAND CLEAR' money tally screen; back to land select, A started land 0. 4,318 executed opcode offsets, none outside Code.",
+   "route_credits": "tools/x4_credits.py 4800 x4: traces/lvl0.snap, 2 frames, $A0=$1F, $AC=1; 4800 frames, A tapped every 960.",
+   "observed_credits": "Ending screen index $24 2 -> 4 -> 5 -> 0 (slot-0 type 1->3->5, sprite-0 split scroll), 'HOORAY UNCLE SCROOGE!' then final 'RIGHT LADS! ... End.' screen held to 4800 frames. 2,100 executed offsets, none outside Code.",
+   "evidence": [
+    "analysis/redirect/r02-a/x3_boss_l3.txt",
+    "analysis/redirect/r02-a/x3l3_room.png",
+    "analysis/redirect/r02-a/x3l3_f960.png",
+    "analysis/redirect/r02-a/x3l3_room.snap",
+    "analysis/redirect/r02-a/x4_credits.txt",
+    "analysis/redirect/r02-a/x4_f1920.png",
+    "analysis/redirect/r02-a/x4_end.png",
+    "analysis/redirect/r02-a/cov_x3_x4.txt"
+   ],
+   "reachability": "artificial RAM patch; natural boss fight not exercised"
+  }
+ }
+]

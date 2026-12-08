@@ -1,0 +1,149 @@
+{
+ "version": 1,
+ "notes": "Round-1 disassembly scenarios. Inputs use emulator.input {buttons:[...],port:1} (see toolkit issue TK-001). press(b,h,a) = hold button b for h frames then release and step a frames. Helper: analysis/tools/play.py. Tracing (trace.configure enabled, capacity 0) was on only where stated; observed coverage merged into traces/observed.json (local). Artificial = RAM edited via emulator.memory.write.",
+ "milestones": [
+  {
+   "id": "S01-boot-title",
+   "milestone": "Power-on, reset, title screen (state $02=0/1)",
+   "route": "emulator.start; trace on; step 200 frames (snapshot traces/snap_f200.json)",
+   "result": "Title 'Dungeon Magic' drawn; attract intro (state 2) starts automatically at ~frame 245 if START not pressed",
+   "evidence": "traces/observed.json session round1-session2-town",
+   "status": "visited",
+   "artificial": false
+  },
+  {
+   "id": "S02-attract-intro",
+   "milestone": "Attract/story intro (state 2) with tree, lightning, Granville scene, Darces eye; loops back to title",
+   "route": "from title, no input, ~3000 frames (trace off except first 600)",
+   "result": "Intro text pages from bank 4; returns to title",
+   "evidence": "screenshots traces/scratch (scratch only)",
+   "status": "visited",
+   "artificial": false
+  },
+  {
+   "id": "S03-menu-newgame",
+   "milestone": "Title menu 'BEGIN A NEW ADVENTURE' (state 3) and new game start",
+   "route": "from f200: step until $02==1 (frame ~240), press(start,2,30) -> state 3 menu; press down, up; press(start,2,60) -> state 4; 8x press(a,2,40) through opening dialogue",
+   "result": "Game state $02=4 entered; opening wizard dialogue then first-person view of Granville",
+   "evidence": "observed.json session round1-title-to-game",
+   "status": "visited",
+   "artificial": false
+  },
+  {
+   "id": "S04-town-walk-talk",
+   "milestone": "Granville town: walking, turning, signs, talking to NPC (compass given)",
+   "route": "from game start: sequences of up/left/right/a (explore1.py, walk.py) ",
+   "result": "Movement/view rendering, sign text ('WANTED'), NPC dialogue; compass obtained",
+   "evidence": "observed.json sessions round1-session2-town",
+   "status": "visited",
+   "artificial": false
+  },
+  {
+   "id": "S05-icon-menus",
+   "milestone": "Command icon menu (START): weapons&armor/FIGHT, items, spells, camp",
+   "route": "snapshot x1; for icon 0..4: start, right*icon, a, down, a, up, a, b, b, b (explore2.py)",
+   "result": "Panels 'WEAPONS & ARMOR', 'ITEM', 'SPELL' displayed; small coverage gain",
+   "evidence": "observed.json session round1-menus",
+   "status": "visited",
+   "artificial": false
+  },
+  {
+   "id": "S06-overworld-forest",
+   "milestone": "Leave town to outdoor forest/overworld view",
+   "route": "ARTIFICIAL: from town snapshot write $95=$10, $03=$10, $11=$00 (state 4/$10=3 substate $10 = area-change initializer at $D90B, which needs $11=0); step 120 frames",
+   "result": "Forest/grassland first-person view with water; area loader + outdoor renderer executed (coverage +1400 instructions)",
+   "evidence": "observed.json session round1-forest; snapshot traces/snap_forest.json",
+   "status": "visited",
+   "artificial": true
+  },
+  {
+   "id": "S07-encounter-battle",
+   "milestone": "Random monster encounter and FIGHT mode",
+   "route": "from forest: random walk up/left/right/a with $DC (current HP) rewritten to 12 each step (explore7.py, seed 5)",
+   "result": "Snake monster encounter, FIGHT panel, HP damage; player has no weapon so no victory reached",
+   "evidence": "observed.json session round1-forest-heal-partial",
+   "status": "visited",
+   "artificial": true
+  },
+  {
+   "id": "S08-death-gameover",
+   "milestone": "Starvation/battle death: 'YOUR LIFE IS OVER' / 'EVIL WINS AGAIN'",
+   "route": "from forest walk without food/water (HP drains per step) (explore4.py seed 2, explore5.py)",
+   "result": "$03 -> 26/27 death sequence, game-over screens",
+   "evidence": "observed.json sessions round1-forest, round1-battle",
+   "status": "visited",
+   "artificial": true
+  },
+  {
+   "id": "S09-ending",
+   "milestone": "Ending text 'BY THE DEPTH OF YOUR WISDOM...' (state $02=5)",
+   "route": "ARTIFICIAL: from forest snapshot write $02=5, $03=0; trace on; 12x150 frames",
+   "result": "Ending scene (wizard and princess portrait, ending text) displayed via state-5 handler $C423",
+   "evidence": "observed.json session round1-ending-patch",
+   "status": "visited",
+   "artificial": true
+  },
+  {
+   "id": "S10-shops-inn",
+   "milestone": "Weapon/armor shop, inn, wizard apprenticeship",
+   "route": "not located in first-person town layout within bounded walking",
+   "result": "not reached; shop text in bank 8 classified as Text only",
+   "status": "visited",
+   "reason": "needs town map/door coordinates or RAM contract for entering buildings ($98/$99 cell pointer, $0666); redirect lead L-004",
+   "artificial": true,
+   "route_r1_redirect": "ARTIFICIAL: forest snapshot (traces/snap_forest.json) -> $03=$0E,$95=$00,$8A=$E8,$11=0,$9A=0, 90 frames (town 0); then $03=$04 weapon shop / $06 item shop / $08 guild (apprenticeship) / $0A inn (bank0 $BA00 building substates), 60 frames, press A/down/A/B",
+   "result_r1_redirect": "Weapon shop (\"DO YOU NEED A WEAPON OR SOME ARMOR\", price 60), item shop, guild (\"WILL YOU BE APPRENTICED\"), inn (\"ROOMS COST 2 GOLD\", refused with 0 gold) all displayed; purchase/rest not completed (gold 0)",
+   "evidence_r1_redirect": "analysis/redirect/r1-a1/bld_probe.py, analysis/redirect/r1-a1/bld_probe.json"
+  },
+  {
+   "id": "S11-dungeons-later-areas",
+   "milestone": "Dungeons/other towns (Bell, Deirus, Zandor...), bosses, Darces",
+   "route": "area id $95 patch tried with values $10,$20,$01,$30,$40,$05 and $03=$10,$11=1 -> corrupted screen; with $11=0 all values gave the same forest",
+   "result": "area selection contract not understood",
+   "status": "visited",
+   "reason": "area id is recomputed from map position ($30, $98/$99) at $E740-$E75E; redirect lead L-004",
+   "artificial": true,
+   "route_r1_redirect": "ARTIFICIAL entrance contract (bank1 $BC20 records): $03=<substate>,$95=<AreaId>,$8A=<cell>,$11=0,$9A=0 from forest snapshot; 90 frames + 2x up",
+   "result_r1_redirect": "Town 1 ($0E/$01), dungeon ($16/$80, bank 4), area $89 ($14), cave area $40 ($18, bank 2) entered walk substates and walked; earlier failure explained: AreaId alone is recomputed, the substate entry handler is required",
+   "evidence_r1_redirect": "analysis/redirect/r1-a1/dest_probe.py, analysis/redirect/r1-a1/dest_probe_a.json"
+  },
+  {
+   "id": "S12-continue-save",
+   "milestone": "Battery save/continue path",
+   "route": "not attempted",
+   "status": "deferred",
+   "reason": "PRG-RAM ($6000-$7FFF) cannot be written by debugger (internal RAM only); natural save requires inn/king"
+  },
+  {
+   "id": "S13-ending-natural-trigger",
+   "milestone": "Ending via final-area cell (AreaId $8B, PlayerCell $F8 in dungeon walk)",
+   "route": "ARTIFICIAL: forest snapshot -> $03=$16,$95=$8B,$8A=$F8,$11=0,$9A=0; 120 frames",
+   "result": "Dungeon walk handler set GameState 5; ending text \"BY THE DEPTH OF YOUR WISDOM\" shown (trigger exercised by code, position patched)",
+   "evidence": "analysis/redirect/r1-a1/bld_probe.json",
+   "status": "visited",
+   "artificial": true
+  },
+  {
+   "id": "S14-battle-victory-levelup-save",
+   "milestone": "Battle victory, level-up at guild, inn save",
+   "route": "not attempted this pass",
+   "status": "visited",
+   "reason": "needs equipment/gold RAM patch (Equipment $60C0-$60C9 via Command_Equip tables bank5 $BF00/$BF30/$BF60, gold near $43-$48 per bld_probe RAM) - next redirect",
+   "artificial": true,
+   "route_r2": "ARTIFICIAL (analysis/r2/s14b.py): forest snapshot -> town0 ($03=$0E,$95=0,$8A=$E8,$11=0,$9A=0; 90 frames). Inn: gold $40/$41=$270F, $03=$0A, 60 frames, then a,down,a,a,up,a,a,b,a,a (3/40 frames). Battle: forest snapshot, each step write $DC=12,$5C=$7F, random up/left/right/a (seed 7) press 3+20 frames.",
+   "result_r2": "Inn save executed: gold 9999->9997, PRG-RAM $6004-$603D rewritten (Bank5_SaveGame block). Battle victory at step ~46: Exp 0->1, treasure box shown (traces/scratch/r2/victory46.png). Guild level-up NOT reached (level stayed 0 with Exp 9999; guild dialogue step contract unknown).",
+   "evidence_r2": "analysis/r2/s14_inn.json, analysis/r2/s14_guild.json, analysis/r2/s14_battle.json",
+   "route_r2_redirect": "ARTIFICIAL (analysis/redirect/r2-a1/guild_probe.py): forest snapshot -> town0 contract; LearnedSpells $46=$FF (Guild_Enter 'known' branch -> ModeStep 2 Guild_LevelUp), Exp $4B/$4C=$270F, $03=$08, 60 frames; press A (3+40) x8.",
+   "result_r2_redirect": "Guild level-up executed: level 0->1, Exp 9999->9984, MaxHP/HP 12->17, ModeStep 2->7 (Guild_ShowLevel/Timer) then back to walk ($03=$0F). Round-2 failure explained: with LearnedSpells=0 Guild_Enter takes the learn-spell path. 122 guild code fetches, all on pass-002 code starts; none in GuildMasterText/GuildLevelText. Evidence analysis/redirect/r2-a1/guild_probe.json."
+  },
+  {
+   "id": "S15-final-area-8B",
+   "milestone": "Final dungeon area $8B (area-specific foe behaviour and Bank4_BuildSprites $9B00) - boss realm walk",
+   "route": "ARTIFICIAL (analysis/redirect/r2-a1/a8b_probe.py): forest snapshot -> $03=$16,$95=$8B,$8A=$E2 (then $F0),$11=0,$9A=0; 120 frames; random walk seed 3 up/left/right/a, $DC=12 each step",
+   "result": "Dungeon walk substate $17 in area $8B; player moved $E2->$E1..$E3; bank-4 Bank4_BuildSprites $9B00-$9C63 fetched (68 opcodes); all 4711 session fetches on pass-002 code starts. No encounter/boss fight reached in the bounded walk (probe stopped by 10-minute runtime limit; trace overhead TK-002). Evidence analysis/redirect/r2-a1/a8b_cov.json, traces/scratch/r2a1/a8b_e2.png.",
+   "status": "visited",
+   "artificial": true,
+   "deferred": "Boss encounter itself: no boss-specific selector identified statically (FoeAttackCycle only special-cases area $8B foe kind 1/5); would need NPC/foe placement contract for area $8B - low structural value since all bytes are classified."
+  }
+ ]
+}

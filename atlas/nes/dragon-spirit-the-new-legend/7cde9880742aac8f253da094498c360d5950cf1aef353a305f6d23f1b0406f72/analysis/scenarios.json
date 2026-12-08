@@ -1,0 +1,193 @@
+[
+ {
+  "id": "S01",
+  "milestone": "Boot, title, story prologue text, prologue stage (vs. Zawel) gameplay start",
+  "route": "analysis/tools/route_boot.py: emulator.start; 275 frames; 10x (start held 3 frames + 27); 9x40 frames; 9x (start 3 + 57). Reaches prologue gameplay at frame 1475. Traced windows: frames 0-575, ~935-1115.",
+  "result": "visited; title, intro story text renderer, prologue stage gameplay. Deterministic: frame 1475 PC $D73E banks [9,13,14,15].",
+  "evidence": [
+   "analysis/tools/route_boot.py",
+   "analysis/snapshots/stage1_start.json"
+  ],
+  "status": "visited",
+  "natural": true
+ },
+ {
+  "id": "S02",
+  "milestone": "Prologue stage play, failure path -> Galda story -> title -> transformation cutscene -> AREA 1 card (Gold Dragon/easy mode)",
+  "route": "From S01 end: playpat(600), playpat(600,3) (analysis/tools/play.py) -> Galda story; 810 frames; 12x (start 3 + 57) -> snapshot 'cutscene' frame 4221; +~150 frames shows 'AREA 1 THE PALEOZOIC ERA REST 2' card; gameplay with gold dragon.",
+  "result": "visited (untraced). Prologue not cleared in one life so game entered Gold Dragon mode, matching sourced description.",
+  "evidence": [
+   "analysis/snapshots/area1_card.json"
+  ],
+  "status": "visited",
+  "natural": true
+ },
+ {
+  "id": "S03",
+  "milestone": "Areas 1-9 (Paleozoic, Volcano, Jungle, Graveyard, Cave Road, Glacier Land, Deep Sea, Dark Quarters, Dark Castle)",
+  "route": "analysis/tools/route_areas.py: from 'cutscene' snapshot write RAM $47=n, $55=n, $54=1 (CPU RAM, no ROM change), 420 frames, then traced playpat(200,n).",
+  "result": "visited (artificial RAM patch). Each area's distinct terrain displayed and played for 200 traced frames. $47 = displayed area number-1, $55 = area name/map index (scan of zero-page writes vs. card nametable).",
+  "evidence": [
+   "analysis/tools/route_areas.py",
+   "analysis/snapshots/area0.json .. area8.json (same-build snapshots, post-warp +420 frames)"
+  ],
+  "status": "visited",
+  "natural": false
+ },
+ {
+  "id": "S04",
+  "milestone": "Clear area 1 / reach boss (attempt)",
+  "route": "analysis/tools/route_clear.py 0 9000: from area0 snapshot, untraced playpat with RAM refill $139=2, $51=2 every 40 frames.",
+  "result": "attempted: dragon keeps dying (refilling $139 does not prevent death; $51 refill keeps lives). Scroll position $81:$80 counts down from ~$2B; death restarts at checkpoint. Area not cleared in 9000 frames; boss not reached. Patching $81 directly corrupts the map (not a supported transition).",
+  "evidence": [
+   "scratch/clear0.out (session log)",
+   "analysis/snapshots/clr0_600.json"
+  ],
+  "status": "attempted",
+  "natural": false,
+  "next": "Find hit/HP contract or invincibility timer in code (redirect); then rerun S04 per area and trace boss fights."
+ },
+ {
+  "id": "S05",
+  "milestone": "Death, REST card, respawn at checkpoint",
+  "route": "analysis/tools/route_death.py part 1: from clr0_600 snapshot, traced playpat(600,1).",
+  "result": "visited (traced, artificial lives refill history). Lives $51 decrements on death.",
+  "evidence": [
+   "analysis/tools/route_death.py"
+  ],
+  "status": "visited",
+  "natural": false
+ },
+ {
+  "id": "S06",
+  "milestone": "Game over screen ('GAME OVER' tombstone, 'Defeated' text)",
+  "route": "route_death.py part 2: from clr0_600, write $51=0, playpat 520 frames (last 200 traced), then 240 frames + 2 Start presses traced.",
+  "result": "visited (traced, artificial lives=0). Continue screen not confirmed.",
+  "evidence": [
+   "analysis/snapshots/gameover.json"
+  ],
+  "status": "visited",
+  "natural": false
+ },
+ {
+  "id": "S07",
+  "milestone": "Main-state forcing ($36) for unexecuted handlers",
+  "route": "analysis/tools/probe_states.py: area0 snapshot, write $36=n for 24 unexecuted table indices, 3x(start+117 frames).",
+  "result": "attempted: $36 reverted to 6 in every case (overwritten by game logic); no new states. Ineffective shortcut.",
+  "evidence": [
+   "scratch/probe.out"
+  ],
+  "status": "attempted",
+  "natural": false
+ },
+ {
+  "id": "S08",
+  "milestone": "Bosses (areas 1-9), Zawel prologue boss, Blue-Dragon normal path, ending/credits, sound test",
+  "route": "none yet",
+  "result": "deferred: needs invincibility/HP or stage-end contract (S04) or ending-state entry contract; credits text exists in PRG bank 1 (GAME DESIGN / HARO 7000 ...). Sound test code (sourced) untested. | r1-a1: area-1 boss defeated (S09); area-9 and ending attempted (S10, S11). | r2-a1: castle bosses, final boss and ending visited (S12, S11). Still unvisited: Gold-dragon path end, sound test, continue screen. | r3-a1: gold-dragon route end and gold ending visited (S13), post-prologue new-game screens traced (S14). Still unvisited: sound test, continue screen (no classification or open-uncertainty dependency).",
+  "evidence": [],
+  "status": "attempted",
+  "natural": null
+ },
+ {
+  "id": "S09",
+  "milestone": "Invulnerable progression to the area-1 boss and boss defeat",
+  "route": "analysis/redirect/r1-a1/tools/route_invuln.py analysis/snapshots/area0.json ... noground (every 8 frames write $4D=$1F, $50=$80, $51=3; CPU RAM only), then tools/boss_fight.py <boss snapshot> 2400 tag 2 bomb (aim below boss head slot 2, alternate A/B).",
+  "result": "visited: boss reached (MapDataPtr $8006, StageScriptPtr $8353); head damaged only by bombs, killed naturally (no HP patch) -> state 12 area clear -> area 2. Traced.",
+  "evidence": [
+   "analysis/redirect/r1-a1/snapshots/area0_boss.json",
+   "analysis/redirect/r1-a1/snapshots/area0_boss_hp22.json",
+   "analysis/redirect/r1-a1/traces/trace_bt0.json",
+   "analysis/redirect/r1-a1/notes.md"
+  ],
+  "status": "visited",
+  "natural": false
+ },
+ {
+  "id": "S10",
+  "milestone": "Area 9 (Dark Castle) progression to final boss",
+  "route": "route_invuln.py analysis/snapshots/area8.json 12000 a8inv noground",
+  "result": "attempted: stops in a stone room (scroll stopped, StageScriptPtr $9601, respawning enemies); bombing enemies did not release it. | r2-a1: RESOLVED. The stone-room object type $8B (bank 3 script $8550, op $96 Col_PlayerOnly) is a warp that triggers on player contact, not shots. tools/touch.py on area8_stuck_room.json: flying onto it -> free scroll, MainState $0D, AreaIndex 9 at f174. Castle sub-stages AreaIndex 9->10->11->13->12 (all shown as area 9), same warp object in each stone room.",
+  "evidence": [
+   "analysis/redirect/r1-a1/snapshots/area8_stuck_room.json",
+   "analysis/redirect/r2-a1/tools/touch.py",
+   "analysis/redirect/r2-a1/tools/progress.py",
+   "analysis/redirect/r2-a1/snapshots/idx9_start.json",
+   "analysis/redirect/r2-a1/snapshots/idx9_stone_room.json",
+   "analysis/redirect/r2-a1/snapshots/idx10_start.json",
+   "analysis/redirect/r2-a1/notes.md"
+  ],
+  "status": "visited",
+  "natural": false
+ },
+ {
+  "id": "S11",
+  "milestone": "Ending / credits",
+  "route": "From analysis/redirect/r1-a1/snapshots/area0_clear_state12.json write $47=8 (state 12 then chooses $D980[8]=9 -> state 13); advance with buttons. | r2-a1: snapshots/ending_start.json + tools/endrun.py <snap> 10800 900 ending (no input, untraced). | r3-a1: TRACED: tools/tracerun.py analysis/redirect/r2-a1/snapshots/ending_start.json 10800 end idle K=4 (novelty/periodic chunk tracing, 2760 traced frames).",
+  "result": "attempted: maiden text scene (\"maid of ARLIA\") shown, does not advance (joypad not polled); state 13 not reached. Credits not reached. Round 2: same hang reproduced from area0_clear_state12.json with no $47 patch ($47=0, $54=1) for 2400 frames with A/B/Start presses or holds; joypad is polled ($2A reflects held A). Hang independent of the $47 patch; scene exit condition unknown (redirect). | r2-a1: RESOLVED. The $0C text scene advances only with alternating A and B presses (st12.py mode ab/bf: MainState $15 at f444); A-only/B-only/A+Start/idle hang. Ending reached after the final boss (see S12): MainState $1A, AreaIndex $0E: maiden-on-dragon picture, story text ('Now a NEW LEGEND is created...'), 'The End' book, staff credits with character portraits (PRODUCE Mr.NEGI, CHARACTER DESIGN BACCHUS HA, ...), 'Thank you very much for being with us.', final 'PRESENTED BY NAMCO' held (no input, 10800 frames). | r3-a1: traced run (2007 fetched opcodes, 3889 ROM read offsets): 0 fetches outside Code, 0 mid-instruction, 0 context mismatches vs pass-004; no data reads in Code (only hardware dummy reads). Start/A/B after the end: state stays $1A.",
+  "evidence": [
+   "analysis/redirect/r1-a1/snapshots/area8_clear_maiden_text.json",
+   "analysis/redirect/r1-a1/traces/trace_end1.json",
+   "analysis/round2/ending_try.py",
+   "analysis/redirect/r2-a1/snapshots/ending_start.json",
+   "analysis/redirect/r2-a1/frames/r2a1_ending_mont.png",
+   "analysis/redirect/r2-a1/tools/st12.py",
+   "analysis/redirect/r2-a1/tools/endrun.py",
+   "analysis/redirect/r3-a1/traces_summary.json",
+   "analysis/redirect/r3-a1/traces/r3a1_union_coverage.json",
+   "analysis/redirect/r3-a1/notes.md"
+  ],
+  "status": "visited",
+  "natural": false
+ },
+ {
+  "id": "S12",
+  "milestone": "Dark Castle sub-stages, mid-bosses and final boss (AreaIndex 9-13)",
+  "route": "analysis/redirect/r1-a1/snapshots/area0_clear_state12.json; st12.py <snap> 2400 bf end9 47=8 (one-time $47=8 during MainState $0C, alternating A/B) -> AreaIndex 9; then progress.py <snap> 20000 tag 4 touch=8b (every 6 frames $4D=$1F,$50=$80,$51=3; steer onto $8B warps, else aim under highest-HP enemy, alternate A/B). Untraced. | r3-a1: TRACED replay: tracerun.py idx9_start.json 1500 a9 prog K=4 touch=8b; idx10_start.json 21000 a10 prog K=6 touch=8b; idx12_after_boss1.json 14000 a12 prog K=6 stopms=1a (same survival patch).",
+  "result": "visited (artificial survival patch). 9: corridors + stone room warp; 10: -> 11 at f840; 11 stone room -> 13 at f2640; 13: gargoyle boss type $9A (HP 50) -> 12 at f7080; 12: multi-head dragon boss (types $BD-$C7) killed ~f17000-19200, sorcerer $DA (HP 40), final boss $DC (HP 96, parts $DD) killed by aimed bombs -> MainState $1A ending (a12 run f11880). | r3-a1: replay deterministic (9->10 at f1200; 10->11 f840, ->13 f2640, ->12 f7080, dragon boss types $BD-$C7 present f8880-f18960; a12 reached $1A at f11880 as in r2-a1). Traced: a9 3975, a10 5530, a12 5006 fetched opcodes; 0 conflicts with the map.",
+  "evidence": [
+   "analysis/redirect/r2-a1/logs/a10.out",
+   "analysis/redirect/r2-a1/logs/a12.out",
+   "analysis/redirect/r2-a1/frames/r2a1_a10_mont.png",
+   "analysis/redirect/r2-a1/frames/r2a1_a12_mont.png",
+   "analysis/redirect/r2-a1/snapshots/idx12_start.json",
+   "analysis/redirect/r2-a1/snapshots/idx12_after_boss1.json",
+   "analysis/redirect/r2-a1/snapshots/ending_start.json",
+   "analysis/redirect/r3-a1/traces_summary.json",
+   "analysis/redirect/r3-a1/notes.md"
+  ],
+  "status": "visited",
+  "natural": false
+ },
+ {
+  "id": "S13",
+  "milestone": "Gold-dragon (easy mode) route end: area 7 (AreaIndex 6) -> final Dark Castle stage (AreaIndex 12) and gold ending",
+  "route": "(a) tools/gold.py analysis/redirect/r1-a1/snapshots/area8_stuck_room.json 600 gold6 patch=54:00,47:06 (one-time CPU RAM $54 BlueDragon=0, $47 AreaIndex=6; survival patch each 6 frames; steer onto the $8B contact warp). (b) PRIVATE=1 tracerun.py analysis/redirect/r2-a1/snapshots/idx12_after_boss1.json 14000 g12 prog K=12 patch=54:00 stopms=1a; then tracerun.py <g12_end> 10800 gend idle K=6 (tools/rungold.sh).",
+  "result": "visited (artificial). (a) Area_Advance read file 121253 (CPU $D995 = NextAreaGold+6, value $0C) -> MainState $15, AreaIndex $0C, AreaDisplay $0C, card 'AREA 9 DARK CASTLE', gameplay in the final castle stage at f432. (b) final boss beaten, MainState $1A at f3780 with objects $F2/$F5; gold ending: dragon+maiden picture, \"I'm scared of the dark, but my sister IRI...\" text, then 'The End' held; no staff credits. Traced: 0 conflicts.",
+  "evidence": [
+   "analysis/redirect/r3-a1/notes.md",
+   "analysis/redirect/r3-a1/frames/gold6_card.png",
+   "analysis/redirect/r3-a1/frames/r3a1_gold_ending_mont.png",
+   "analysis/redirect/r3-a1/snapshots/gold_area12_card.json",
+   "analysis/redirect/r3-a1/snapshots/gold_ending_start.json",
+   "analysis/redirect/r3-a1/traces_summary.json"
+  ],
+  "status": "visited",
+  "natural": false
+ },
+ {
+  "id": "S14",
+  "milestone": "Prologue failure -> new-game screens (MS17/MS18/MS21-MS22 scores, MS0E picture, MS0F) -> area 1 card",
+  "route": "PRIVATE=1 tracerun.py analysis/snapshots/stage1_start.json 9000 pro auto K=6 stopms=16 (no input during gameplay; A/B/Start cycling on screens; no RAM patch).",
+  "result": "visited, natural input, traced (3673 fetched opcodes, 0 conflicts). Dragon dies in the prologue -> MainState $18 at f540 (objects $F1/$F6) -> $22 at f600 (AreaIndex 0, objects $F0/$F1/$F6/$F9) -> $0F at f720 with objects $E9-$EB (spawned by MS0E_PictureScreenInit) -> area card $16 at f1380. Confirms MS0E is the new-game picture screen after the scores screen, not an ending state.",
+  "evidence": [
+   "analysis/redirect/r3-a1/notes.md",
+   "analysis/redirect/r3-a1/frames/r3a1_pro_540.png",
+   "analysis/redirect/r3-a1/frames/r3a1_pro_720.png",
+   "analysis/redirect/r3-a1/frames/r3a1_pro_1380.png",
+   "analysis/redirect/r3-a1/traces_summary.json"
+  ],
+  "status": "visited",
+  "natural": true
+ }
+]
