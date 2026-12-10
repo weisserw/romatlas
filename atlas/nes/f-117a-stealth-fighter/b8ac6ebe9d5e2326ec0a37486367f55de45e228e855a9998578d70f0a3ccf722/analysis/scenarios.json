@@ -1,0 +1,139 @@
+[
+ {
+  "milestone": "Boot / MicroProse logo / intro hangar",
+  "route": "emulator.start; step frames 0-250 traced (Instruction aggregates)",
+  "result": "logo at ~240f; hangar intro animates ~1500f",
+  "status": "visited",
+  "evidence": "analysis/pass-001/observed-contexts.json"
+ },
+ {
+  "milestone": "Title screen F-117A",
+  "route": "from intro press start (buttons=['start'] 4f) then ~120f; A then 300f reaches options",
+  "result": "title shown, then options menu",
+  "status": "visited"
+ },
+ {
+  "milestone": "Options menu (ONE PLAYER / THEATER LIBYA / ENEMY GREEN / WEAPONS STANDARD)",
+  "route": "up/down move cursor ($77/$79 joypad bytes; down=$04)",
+  "result": "cursor moves; values not changed by A/right",
+  "status": "visited",
+  "snapshot": "analysis/pass-001/snaps/menu2.snap"
+ },
+ {
+  "milestone": "Theater world map",
+  "route": "options cursor on THEATER, press select; B shows theater text",
+  "result": "only Libya available; right/down do not move selection",
+  "status": "visited"
+ },
+ {
+  "milestone": "Briefing (map + eagle) and briefing text",
+  "route": "options: start -> briefing; start -> prompt; select -> briefing text",
+  "result": "Theater Libya, mission: respond to terrorist attacks",
+  "status": "visited",
+  "snapshot": "analysis/pass-001/snaps/brief.snap"
+ },
+ {
+  "milestone": "Runway / takeoff",
+  "route": "brief: start, ~180f; hold A ~300f (throttle), hold down 60f (pull up)",
+  "result": "airborne, cockpit HUD",
+  "status": "visited",
+  "snapshot": "analysis/pass-001/snaps/takeoff.snap"
+ },
+ {
+  "milestone": "Flight + guns/lock + select map (INS target select)",
+  "route": "flight snapshot; A fires guns (ammo decreases), B/up/down; select opens INS map 'SELECT PRIMARY TARGET'",
+  "result": "visited, LOCK indicator seen",
+  "status": "visited",
+  "snapshot": "analysis/pass-001/snaps/flight.snap"
+ },
+ {
+  "milestone": "Dive/auto-landing & rearm",
+  "route": "flight snapshot; hold up ~600-900f",
+  "result": "aircraft returns to runway; 'STEALTH FIGHTER ARMED AND READY TO GO!'",
+  "status": "visited"
+ },
+ {
+  "milestone": "Target destruction / mission complete / debrief",
+  "route": "not attempted beyond guns",
+  "status": "visited",
+  "reason": "needs navigation to primary target; see L-007",
+  "attempts": [
+   {
+    "pass": "redirect-r1-a",
+    "route": "import analysis/pass-001/snaps/flight.snap; emulator.memory.write $04A2=[0]*8 (BriefingTargets cleared = all targets counted destroyed); hold up ~1000f (auto-landing at airfield, $35&$1E=4); FlightResult $3C=$80",
+    "result": "landing scene -> bank-13 post-sortie film screen -> DEBRIEFING map with \"SECONDARY TARGET DESTROYED\", mission score, promotion to First Lieutenant, save-code (password) screen, back to menu with ActivePilot+10=1",
+    "artificial": true,
+    "evidence": [
+     "analysis/redirect/r1-a/frames/d7.png",
+     "analysis/redirect/r1-a/frames/q2.png",
+     "analysis/redirect/r1-a/frames/r2.png",
+     "analysis/redirect/r1-a/frames/s9.png",
+     "analysis/redirect/r1-a/frames/s11.png",
+     "analysis/redirect/r1-a/snaps/debrief.snap",
+     "analysis/redirect/r1-a/snaps/menu_after_debrief.snap"
+    ]
+   }
+  ]
+ },
+ {
+  "milestone": "Other theaters, later missions, promotions, ending",
+  "route": "theaters locked",
+  "status": "visited",
+  "reason": "RAM contract for theater/mission unknown; L-007",
+  "attempts": [
+   {
+    "pass": "redirect-r1-a",
+    "milestone": "campaign ending (bank 11) + Medal of Honor",
+    "route": "flight.snap; write $0170=[8,8] (stage 8, progress 8), $0174=[0,2], $04A2=[0]*8; hold up until $3C=$80 (snap end_complete80); then press start every 60f; when $4A=9 and $0174>0 write $0175=2 (SortieScore >= $0145 needed by B11_CampaignEnding); continue start presses",
+    "result": "bank 11 B11_CampaignEnding parade screen (\"MAJ. BILL\" portrait, crowd, marching band) then Medal of Honor uniform screen",
+    "artificial": true,
+    "evidence": [
+     "analysis/redirect/r1-a/frames/g11.png",
+     "analysis/redirect/r1-a/frames/g20.png",
+     "analysis/redirect/r1-a/snaps/ending_b11.snap",
+     "analysis/redirect/r1-a/ending2.py"
+    ]
+   },
+   {
+    "pass": "redirect-r1-a",
+    "milestone": "second theatre sortie",
+    "route": "menu_after_debrief.snap; write $0170=[3,8,12] (stage 3, progress 8, theatre 12 = $9E65[3] in bank 10); start x3 -> briefing (island map) -> runway; hold A 300f, down 60f, release 200f",
+    "result": "briefing of a different theatre and flight with different loadout (chaff 16 / flare 20)",
+    "artificial": true,
+    "evidence": [
+     "analysis/redirect/r1-a/frames/t31.png",
+     "analysis/redirect/r1-a/frames/t3fly.png",
+     "analysis/redirect/r1-a/snaps/t3_brief.snap",
+     "analysis/redirect/r1-a/snaps/t3_flight.snap",
+     "analysis/redirect/r1-a/theatre.py"
+    ]
+   }
+  ]
+ },
+ {
+  "milestone": "Game over / crash screen",
+  "status": "attempted",
+  "result": "dive ended in landing sequence instead of crash"
+ },
+ {
+  "milestone": "Fuel exhaustion",
+  "route": "t3_flight.snap; write $6C=[1,0]; 600f",
+  "result": "runway/landing scene with aircraft (banks 6/7); FlightResult stayed 0 within 600f",
+  "status": "attempted",
+  "artificial": true,
+  "evidence": "analysis/redirect/r1-a/frames/fu5.png"
+ },
+ {
+  "milestone": "Shot down / crash / captured outcomes (FlightResult 1,2,>2)",
+  "status": "deferred",
+  "reason": "Not needed for current leads; recipe: set AlertLevel $26=$C7 in flight (B02_RaiseAlert increments FlightResult at $C8) or patch $3C before FlightEndCheck; bank-13 outcome pictures already executed for $80."
+ },
+ {
+  "milestone": "pass-002 review (round 2 disassembly)",
+  "route": "none run",
+  "result": "No new gameplay runs: all 7,358 residual bytes were resolved statically from r1-a ledger + pass-002 verification; no byte gain remained for scenarios. Unvisited/deferred milestones carried forward: bank-2 alert path (L-003, AlertLevel $26 near threshold $27 during flight), shot-down/crash/captured outcomes (FlightResult 1/2/>2) - useful for commentary meanings and Observed provenance only.",
+  "status": "deferred",
+  "evidence": "analysis/pass-002/",
+  "date": "2026-12-09"
+ }
+]

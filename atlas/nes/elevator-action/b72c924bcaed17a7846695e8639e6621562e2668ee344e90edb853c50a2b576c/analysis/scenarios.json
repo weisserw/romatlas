@@ -1,0 +1,384 @@
+{
+ "version": 1,
+ "notes": [
+  "Input: NES emulator.input requires {port:1, buttons:[...]} (full held set; [] releases). The documented button/pressed form is silently ignored (TI-006); scenarios s1-s5 used that form, so their 'inputs' had no effect and they record attract-demo / AI play only.",
+  "Tracing: trace.configure enabled, capacity 0 (aggregates only); ~0.36 s per traced frame. Coverage per scenario saved to traces/round1/cov_<id>.json (s0 = boot 10 frames + title/demo 1300 frames). trace.clear before each scenario s1+.",
+  "Snapshots exported to traces/round1/snapshots/*.json (same-build, local). t930 = 930 frames after emulator.start with no input (title menu).",
+  "Artificial = RAM edits via emulator.memory.write; coverage from those scenarios is observed execution in an artificial state, not natural reachability.",
+  "cyc = repeating pattern [down 50f, left+b 20f, left 30f, a 10f, right 40f, b 6f, up 40f, right+b 20f, down+b 30f, left 20f], each followed by 2 released frames",
+  "Redirect r1-a1 (round 1): driver analysis/redirect/r1-a1/tools/x.py + daemon.py; snapshots in traces/redirect-r1-a1/snapshots. Hit patch = ObjFlags+7 ($BE) |= 1 (same bit enemy bullets set). Restart-floor patch = write FloorProgress $058F at PlayLife $BE56 while ContinuingFlag=$FF (supported continuing-life path). Patching FloorProgress during the first-life rope intro gives an inconsistent player floor (tried, rejected); FloorProgress=31 directly also inconsistent.",
+  "Round 3 disassembly (round3-pass-001): no new gameplay driven. Reused r2-a1 coverage (c1..c4, c1e-c1h, c3d) for R4-L2. Reason: round-2 random play gains fell (77 -> 36 opcodes per ~8 min run); the remaining 2209 Static code bytes are AI-timer dependent paths (EnemyFallShaft $EE3D, enemy car anim $ECAB, EnemyWait $E9F9, bullet duck/jump hits $D3AD) that each need a RAM contract, which is redirect work (recipe for $EE3D in analysis/handoffs/round2-redirect.md). Ending: unavailable (buildings loop; see round 1/2 records).",
+  "Round 4 disassembly: no gameplay driven. r3a1-e1..e8 coverage was consumed as R5-L1 provenance (artificial). Remaining Static code needs specific state contracts, not more play."
+ ],
+ "milestones": [
+  {
+   "id": "s0",
+   "milestone": "Boot, title, attract demo",
+   "route": "emulator.start; trace 10 frames; untraced to frame 930 (snapshot t930); traced 1300 frames idle",
+   "result": "Title logo animation, menu, attract demo floors 25..18. 4628 ROM opcode addresses.",
+   "evidence": "traces/round1/cov_s0_boot_title_demo.json",
+   "status": "visited",
+   "artificial": false
+  },
+  {
+   "id": "s1",
+   "milestone": "(invalid) 1P start attempt",
+   "route": "t930, button/pressed start (ignored)",
+   "result": "Attract demo again; no new coverage. Superseded by s6.",
+   "evidence": "traces/round1/cov_s1_start1p.json",
+   "status": "superseded",
+   "artificial": false
+  },
+  {
+   "id": "s2",
+   "milestone": "Lower floors 11-7 (demo AI)",
+   "route": "t930 + ignored start; run_until PC=$BE56 (demo path, $0580=$FF); write $058F=$16; trace 400f cyc (ignored inputs)",
+   "result": "Floors 11-7 with multiple elevators rendered; 334 new opcode addresses",
+   "evidence": "traces/round1/cov_s2_floor16_patch.json; snapshot floor16",
+   "status": "visited",
+   "artificial": true
+  },
+  {
+   "id": "s3",
+   "milestone": "Demo player loss at floor 1 -> title",
+   "route": "demo at_be56 + $058F=$1B (snapshot floor1b), ~500 untraced frames (snapshot f1_left), traced 430 frames",
+   "result": "Demo player lost near floor 1 left edge; returned to title; 355 new",
+   "evidence": "traces/round1/cov_s3_death_gameover.json",
+   "status": "visited",
+   "artificial": true
+  },
+  {
+   "id": "s4",
+   "milestone": "Level clear -> building 2 (demo AI)",
+   "route": "floor1b; write $0691=1; trace 300f + 300f cyc",
+   "result": "Purple building 2 (floors 30..28), $058E=1; level-clear path $C0BE executed; 106 new",
+   "evidence": "traces/round1/cov_s4_levelclear_patch.json; snapshot lvl2",
+   "status": "visited",
+   "artificial": true
+  },
+  {
+   "id": "s5",
+   "milestone": "(invalid) 2P select attempt",
+   "route": "t930 select (ignored)",
+   "result": "No cursor move; superseded by s8",
+   "evidence": "traces/round1/cov_s5_title_2p.json",
+   "status": "superseded",
+   "artificial": false
+  },
+  {
+   "id": "s6",
+   "milestone": "Real 1P game start and play",
+   "route": "import t930; traced: buttons [start] 4f, 300f; cyc 500f",
+   "result": "'PLAYER 1 READY', rope descent onto roof, play from floor 30; 391 new (incl. NMI pause/overlay branch $8180-$81AE)",
+   "evidence": "traces/round1/cov_s6_real_1p.json; traces/round1/snapshots/s6_end.json",
+   "status": "visited",
+   "artificial": false
+  },
+  {
+   "id": "s7",
+   "milestone": "Pause/unpause",
+   "route": "s6_end; traced: [start] 4f, 60f, [start] 4f, 60f",
+   "result": "'PAUSE' shown in elevator; TaskSuspend/Resume ($82B8/$82D4) executed; 88 new",
+   "evidence": "traces/round1/cov_s7_pause.json",
+   "status": "visited",
+   "artificial": false
+  },
+  {
+   "id": "s8",
+   "milestone": "2-player game start",
+   "route": "import t930; traced: [select] 4f, 30f; [start] 4f, 300f; cyc 300f",
+   "result": "Cursor on 2 PLAYERS; 2P alternation path $BBBE executed; 20 new",
+   "evidence": "traces/round1/cov_s8_2p.json; traces/round1/snapshots/s8_end.json",
+   "status": "visited",
+   "artificial": false
+  },
+  {
+   "id": "s9",
+   "milestone": "Real game at floors 6..1 (patched start floor)",
+   "route": "import t930; [start] 4f; run_until PC=$BE56 (<=10x1M ops); write $058F=$1B (snapshot real_be56_f1b exported); traced 250f + cyc 400f",
+   "result": "Rope intro at floor 6; player fell down a shaft; bottom-floor handler $C450 executed; 19 new",
+   "evidence": "traces/round1/cov_s9_real_floor1b.json; traces/round1/snapshots/real_be56_f1b.json",
+   "status": "visited",
+   "artificial": true
+  },
+  {
+   "id": "s10",
+   "milestone": "Shaft fall aftermath (real, patched floor)",
+   "route": "continue s9_end; traced 400f no input",
+   "result": "Screen scrolled back up to floors 25..21 with the player falling ($058F 28 -> 2); upward-scroll code $A549-$A7FC executed; 65 new",
+   "evidence": "traces/round1/cov_s10_fall_after.json",
+   "status": "visited",
+   "artificial": true
+  },
+  {
+   "id": "s11",
+   "milestone": "Level clear -> building 2 (real game)",
+   "route": "s6_end; write $0691=1; traced 400f + cyc 300f",
+   "result": "Building 2 (purple) in real game; lives $0590 2->3 (extra life path $C249); score shows garbage digits (artificial bonus state); 342 new",
+   "evidence": "traces/round1/cov_s11_real_levelclear.json; traces/round1/snapshots/s11_end.json",
+   "status": "visited",
+   "artificial": true
+  },
+  {
+   "id": "m-car",
+   "milestone": "Natural getaway-car level clear",
+   "route": "s6_end; ObjFlags+7|=1 (death); run_until $BE56 (continuing life, snapshot cont_be56_lives1); write $058F=30, $0592..$059B=0; 60f (snapshot f30_docs_cleared); buttons right 95f, down 300f, none 580f",
+   "result": "Rode car from floor 1 to B1, auto-walk to getaway car, BONUS/next-building end scene (tasks $2E/$30/$32), car leaves, building 2. 368 new opcode addresses incl. $E2DC-$E4E1, $F4DB-$F607.",
+   "evidence": "traces/redirect-r1-a1/cov_a1_carclear.json; traces/redirect-r1-a1/a1_bonus_scene.png; analysis/redirect/r1-a1/run_t1.txt",
+   "status": "visited",
+   "reason": "",
+   "artificial": true
+  },
+  {
+   "id": "m-gameover",
+   "milestone": "Real 1P game over / high score",
+   "route": "snap_bld2_after_carclear; write $0590=0; ObjFlags+7|=1; 480f",
+   "result": "Death with no spare lives -> GameOverScreen -> title task restarted ($BB84, $BBB6, $BDF1-$BE14).",
+   "evidence": "traces/redirect-r1-a1/cov_a2_gameover.json; analysis/redirect/r1-a1/run_t2.txt",
+   "status": "visited",
+   "reason": "",
+   "artificial": true
+  },
+  {
+   "id": "m-later",
+   "milestone": "Buildings 3+ / ending",
+   "route": "cont_be56_lives1 + $058F=30, DoorFlags=0, $058E=8; same car route",
+   "result": "Building 10 (index 9): BuildDoorList cap path $C337 and higher-difficulty enemy code ($EBF0-$ED23 etc.). Ending: unavailable - no ending/credits code exists (BuildingNum only incremented at $C0C1; game loops).",
+   "evidence": "traces/redirect-r1-a1/cov_a3_bldcap.json; traces/redirect-r1-a1/a3_bldcap_9.png; analysis/redirect/r1-a1/attempt.json I9",
+   "status": "visited",
+   "reason": "",
+   "artificial": true
+  },
+  {
+   "id": "a4",
+   "milestone": "Sent back up (documents pending at B1)",
+   "route": "cont_be56_lives1; $058F=30 (doors untouched); right 95f, down 300f, none 600f",
+   "result": "Bottom reached with 5 pending doors: SentBackUp $C07B scrolls back to SendBackFloor 11 and restarts PlayLife; 198 new",
+   "evidence": "traces/redirect-r1-a1/cov_a4_sentback.json; analysis/redirect/r1-a1/run_t3.txt",
+   "status": "visited",
+   "artificial": true
+  },
+  {
+   "id": "a5",
+   "milestone": "2-player alternation after deaths",
+   "route": "round1 s8_end; per step: ObjFlags+7|=1 if active, port2 left 150f, release 150f; x6",
+   "result": "P1->P2->P1 switching ($BBD4-$BCAA), Joy2 input path $BFFA; 77 new",
+   "evidence": "traces/redirect-r1-a1/cov_a5_2p_deaths.json; analysis/redirect/r1-a1/run_t4.txt",
+   "status": "visited",
+   "artificial": true
+  },
+  {
+   "id": "a6",
+   "milestone": "Traced cold boot + title intro (natural)",
+   "route": "emulator.start, trace on, 950f no input",
+   "result": "Title intro/logo/menu code ($9D6C-$A30E) observed naturally; round-1 s0 had left frames 10-930 untraced; 347 new",
+   "evidence": "traces/redirect-r1-a1/cov_a6_boot_traced.json",
+   "status": "visited",
+   "artificial": false
+  },
+  {
+   "id": "m-ending",
+   "milestone": "Ending / credits",
+   "route": "static review of BuildingNum writers",
+   "result": "No ending exists in code; buildings loop (building 10 visited).",
+   "evidence": "analysis/redirect/r1-a1/attempt.json I9",
+   "status": "unavailable",
+   "artificial": false
+  },
+  {
+   "id": "g1",
+   "milestone": "Ordinary play on lower floors (stairs/shafts/enemies)",
+   "route": "import traces/round1/snapshots/real_be56_f1b.json (artificial: $058F=$1B at $BE56); trace on (capacity 0); seeded pseudo-random buttons (seed 1, 1200 frames; exact list traces/round2/inputs_g1_f1b_s1.json); script analysis/round2/g1_play.py",
+   "result": "77 new ROM opcodes (walk-ahead/car-position checks $990D-$99E5, $CD40, $D37E-$D39A, $D63C-$D657, $DDAC-$DDC4 etc.); ended floor index 1, 2 lives.",
+   "evidence": "traces/round2/cov_g1_f1b_s1.json",
+   "status": "visited",
+   "artificial": true
+  },
+  {
+   "id": "g2",
+   "milestone": "Ordinary natural play from floor 30 (no patches)",
+   "route": "import traces/round1/snapshots/s6_end.json; seeded pseudo-random buttons (seed 2, 1200 frames; traces/round2/inputs_g2_s6_s2.json)",
+   "result": "36 new ROM opcodes incl. $BB89-$BB9F, $DF84-$DFCC, $E061-$E069, $ED8D-$ED93 and $F0CC/$F0CD (see R3-L1); a life was lost.",
+   "evidence": "traces/round2/cov_g2_s6_s2.json",
+   "status": "visited",
+   "artificial": false
+  },
+  {
+   "id": "r2a1-c2",
+   "milestone": "Attract demo aborted with Start (natural input)",
+   "route": "import traces/round1/snapshots/t930.json; untraced until DemoMode $0580=$FF (+420f) +120f; trace; Start 4f; 300f (analysis/redirect/r2-a1/tools/c2_demoabort.py)",
+   "result": "Demo abort path $9E5A-$9E7D executed (16 opcodes), back to title.",
+   "evidence": "traces/redirect-r2-a1/cov_c2_demoabort.json; traces/redirect-r2-a1/c2_demoabort.png",
+   "status": "visited",
+   "artificial": false
+  },
+  {
+   "id": "r2a1-c4",
+   "milestone": "Stairs up and down (player)",
+   "route": "cont_be56_lives1 + $058F=12, 200f (snapshot traces/redirect-r2-a1/snap_fp12_standing.json); ObjX+7 ($CF)=$34 + hold Up 200f; restore; ObjX+7=$0C + hold Down 200f (analysis/redirect/r2-a1/tools/c4_stairs.py)",
+   "result": "Player used stairs floor 12->11 (up) and 12->13 (down), ObjFlags+7 bit6 set during the climb; stair exit path $DC94-$DD54 executed.",
+   "evidence": "traces/redirect-r2-a1/cov_c4_stairs.json; traces/redirect-r2-a1/c4_stairs_up.png; traces/redirect-r2-a1/c4_stairs_down.png",
+   "status": "visited",
+   "artificial": true
+  },
+  {
+   "id": "r2a1-c1",
+   "milestone": "Shaft fall (player)",
+   "route": "cont_be56_lives1 + $058F=20/19/23; ObjX+7 into shaft 3/4 X ranges; no input or hold Left (analysis/redirect/r2-a1/tools/c1_shaftfall.py, c1b_shaftfall19.py, c1c_walkinto.py, c1d_carabove.py); continuation: analysis/redirect/r2-a1/tools/c1e_shaftfall.py, c1f_carabove.py, c1h_waitcar.py",
+   "result": "Earlier c1b-c1d used wrong shaft X ranges (ShaftXRange is indexed by shaft id: id3 $70-$88, id4 $D0-$E8, id5 $10-$28). Detail traces at $D9B9-$D9D9: car level/1 floor away -> roof boarding (flags $94) or edge wait (A!=0 at $D9C9). PlayLife places all cars at clamp(FloorProgress). c1h: cont_be56_lives1 + $058F=24, wait 420f until car 7 is two floors below (26), ObjX+7=$AC + Left 24f -> PlayerAtShaftEdgeStart -> PlayerFallShaft ($E174, 69 opcodes), fell to floor 26 onto the car, life lost.",
+   "evidence": "traces/redirect-r2-a1/cov_c1_shaftfall.json; traces/redirect-r2-a1/cov_c1b_shaftfall19.json; traces/redirect-r2-a1/cov_c1c_walkinto.json; traces/redirect-r2-a1/cov_c1d_carabove.json; traces/redirect-r2-a1/cov_c1e_shaftfall.json; traces/redirect-r2-a1/cov_c1f_carabove.json; traces/redirect-r2-a1/cov_c1h_waitcar.json; traces/redirect-r2-a1/snap_farcar_F24.json",
+   "status": "visited",
+   "artificial": true
+  },
+  {
+   "id": "r2a1-c3",
+   "milestone": "2P: one player out of lives, other continues alone ($BC12-$BCAA)",
+   "route": "round1 s8_end; ObjFlags+7|=1 kills with LivesCounter=0 patches (analysis/redirect/r2-a1/tools/c3_2p_out.py, c3b_2p_out.py, c3c_2p_bc12.py); continuation: analysis/redirect/r2-a1/tools/c3d_2p_walkout.py (walk out of the intro car on the current player's pad before each kill; LivesCounter=0 once $BC12 detail hit)",
+   "result": "c3d: $BC12 executed after the 5th kill; with LivesCounter=0 the out-of-lives branch, alone loop and GameOver ($BC12-$BCA8, 25 opcodes) ran, then title. Earlier failures: kills while in the intro car (flags $8C) are ignored.",
+   "evidence": "traces/redirect-r2-a1/cov_c3_2p_out.json; traces/redirect-r2-a1/cov_c3b_2p_out.json; scratch logs summarised in analysis/redirect/r2-a1/attempt.json; traces/redirect-r2-a1/cov_c3d_2p_walkout.json; traces/redirect-r2-a1/c3d_2p_walkout.png",
+   "status": "visited",
+   "artificial": true
+  },
+  {
+   "id": "r2a1-r3l1",
+   "milestone": "$F0CC hit state (R3-L1)",
+   "route": "replay traces/round2/inputs_g2_s6_s2.json from s6_end with instruction trace range [0x70DC,0x70DD] (analysis/redirect/r2-a1/tools/r3l1_replay.py)",
+   "result": "Single hit at frame 964: player flags $01 (dying) = enemy 8 floor 1.",
+   "evidence": "analysis/redirect/r2-a1/r3l1_hits.json",
+   "status": "visited",
+   "artificial": false
+  },
+  {
+   "id": "r3a1-e1",
+   "milestone": "High-difficulty enemy AI (jump action, Alt car poses, low shots, car boarding)",
+   "route": "analysis/redirect/r3-a1/tools/mon.py e1c cont_be56_lives1 3000f seed 12; FloorProgress=20; per chunk LivesCounter=9, $F7 cycle 144..147",
+   "result": "Enemy jump action, Alt car poses, SpawnBulletLow and $ED3C boarding executed",
+   "evidence": "traces/redirect-r3-a1/cov_e1c.json; cov_e1b.json; cov_e1e.json",
+   "status": "visited",
+   "artificial": true
+  },
+  {
+   "id": "r3a1-e2",
+   "milestone": "Enemy shaft fall",
+   "route": "analysis/redirect/r3-a1/tools/mon.py e2a traces/redirect-r2-a1/snap_farcar_F24.json 2400f seed 21 walk; per chunk ObjCountdown+8..11=1, LivesCounter=9",
+   "result": "EnemyFallShaft entered via the EnemyCrouch countdown; enemy fell out of view (FallStep below-screen and linked-car paths)",
+   "evidence": "traces/redirect-r3-a1/cov_e2a.json; e2a_FallR.json",
+   "status": "visited",
+   "artificial": true
+  },
+  {
+   "id": "r3a1-e3",
+   "milestone": "Enemy stairs incl. exit",
+   "route": "analysis/redirect/r3-a1/tools/mon.py e3b cont_be56_lives1 1200f seed 13 FP=12 $F7 cycle 160..163; RL=8 EV=StairsR,StairsL",
+   "result": "Enemy stairs exit $EB4F executed",
+   "evidence": "traces/redirect-r3-a1/cov_e3b.json",
+   "status": "visited",
+   "artificial": true
+  },
+  {
+   "id": "r3a1-e4",
+   "milestone": "Enemy crushed on a car roof",
+   "route": "analysis/redirect/r3-a1/tools/e4_roofcrush.py (scan31_roof checkpoint, ElevUpperLimit+1 14->15)",
+   "result": "EnemyCrushed three stages, then removal",
+   "evidence": "traces/redirect-r3-a1/cov_e4_roofcrush.json; e4_before_patch.json",
+   "status": "visited",
+   "artificial": true
+  },
+  {
+   "id": "r3a1-e5",
+   "milestone": "Player crushed on a car roof",
+   "route": "analysis/redirect/r3-a1/tools/e5_playercrush.py (snap_fp19_standing roof boarding, ElevUpperLimit[3] 19->20)",
+   "result": "PlayerCrushed -> PlayerLifeLost",
+   "evidence": "traces/redirect-r3-a1/cov_e5_playercrush.json; e5_before_patch.json",
+   "status": "visited",
+   "artificial": true
+  },
+  {
+   "id": "r3a1-e6",
+   "milestone": "Car descending onto player on its bottom floor",
+   "route": "analysis/redirect/r3-a1/tools/e6_bottomcrush.py 21 18 16 12",
+   "result": "Not reached: the player died within 30 frames of being placed in the shaft (flags $89) on all 4 floors",
+   "evidence": "analysis/redirect/r3-a1/attempt.json Q3",
+   "status": "attempted",
+   "artificial": true
+  },
+  {
+   "id": "r3a1-e7",
+   "milestone": "Shooting ducking/jump-posed enemies",
+   "route": "analysis/redirect/r3-a1/tools/e7_shootpose.py duckSame|jumpSame (scan41 checkpoints)",
+   "result": "Only Down+B (ducking shot) hit either pose; $D3AD hit boxes executed",
+   "evidence": "traces/redirect-r3-a1/cov_e7_duckSame.json; cov_e7_jumpSame.json",
+   "status": "visited",
+   "artificial": true
+  },
+  {
+   "id": "r3a1-e8",
+   "milestone": "Enemy waiting inside a car (EnemyWait)",
+   "route": "analysis/redirect/r3-a1/tools/mon.py e8_F16 / e8_F20 4500f seed 5 walk, $F7 cycle 144..147; RL=4 EV=waitInCar",
+   "result": "EnemyWaitResume/EnemyWait loop executed",
+   "evidence": "traces/redirect-r3-a1/cov_e8_F16.json; cov_e8_F20.json",
+   "status": "visited",
+   "artificial": true
+  },
+  {
+   "id": "r4a1-p1",
+   "milestone": "Car crushes player in its bottom-floor pit (CheckPitCrush)",
+   "route": "r4-a1 P1: cont_be56_lives1 + $058F=12, hit flag held clear, place ObjX+7 at shaft 0 centre when car 0 is 2 px above",
+   "result": "PlayerCrushed via MarkCar; edge variants pushed 6 px out",
+   "evidence": "traces/redirect-r4-a1/cov_p1_F12_centre.json; analysis/redirect/r4-a1/attempt.json",
+   "status": "visited",
+   "reason": "",
+   "artificial": true
+  },
+  {
+   "id": "r4a1-p2",
+   "milestone": "Enter a left-facing ($9E) door and wait inside; enemy shoots",
+   "route": "r4-a1 P3: $058F=14, ObjX+7=$AA, turn Left",
+   "result": "entered, stayed 150 ticks, left; in-door bullet window ran",
+   "evidence": "traces/redirect-r4-a1/cov_p3_door_F14_Left_n720.json; analysis/redirect/r4-a1/attempt.json",
+   "status": "visited",
+   "reason": "",
+   "artificial": true
+  },
+  {
+   "id": "r4a1-p3",
+   "milestone": "2P: life passes to the other player; alone loops",
+   "route": "r4-a1 P4 seqA/B/C from s8_end",
+   "result": "P1->P2 switch, P2 out -> P1 alone, P1 out -> P2 alone with lives",
+   "evidence": "traces/redirect-r4-a1/cov_p4_seqA.json; analysis/redirect/r4-a1/attempt.json",
+   "status": "visited",
+   "reason": "",
+   "artificial": true
+  },
+  {
+   "id": "r4a1-p4",
+   "milestone": "Sent back up: scroll completes and play restarts beside pending door",
+   "route": "r4-a1 P6 from snap_a4_sentback_end",
+   "result": "FloorProgress 11 reached, PlayLife restarts at door",
+   "evidence": "traces/redirect-r4-a1/cov_p6_sentback_end.json; analysis/redirect/r4-a1/attempt.json",
+   "status": "visited",
+   "reason": "",
+   "artificial": true
+  },
+  {
+   "id": "r4a1-p5",
+   "milestone": "Gameplay music full pass (sweep command)",
+   "route": "r4-a1 P7c: $058F=12, invulnerable, ~1500 frames",
+   "result": "tune reached $F4 commands and looped",
+   "evidence": "traces/redirect-r4-a1/cov_p7c_sweep_F12.json; analysis/redirect/r4-a1/attempt.json",
+   "status": "visited",
+   "reason": "",
+   "artificial": true
+  },
+  {
+   "id": "r4a1-p6",
+   "milestone": "Jump toward a shaft with a car near (CheckWalkAhead car branch)",
+   "route": "r4-a1 P8",
+   "result": "CarPositionClass windows exercised",
+   "evidence": "traces/redirect-r4-a1/cov_p8_jump_d26_44.json; analysis/redirect/r4-a1/attempt.json",
+   "status": "visited",
+   "reason": "",
+   "artificial": true
+  }
+ ]
+}

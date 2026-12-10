@@ -1,0 +1,156 @@
+[
+ {
+  "id": "S1",
+  "milestone": "power-on -> title -> NEW GAME -> name entry -> intro cutscene",
+  "route": "tools/route_startup.sh (act.py tokens: w600 start:4 w60 down:3 w10 a:3 w60 a:3 w90 a:3 w8 a:3 w8 start:3 w30 down x5 left right x7 a, then A every ~40-49 frames)",
+  "inputs_note": "emulator.input must be {port:1, buttons:[...]} (TK-001)",
+  "budget": "frames 0-3030 traced (capacity 0 aggregates); intro continued untraced to frame 7266",
+  "result": "title, file menu, slot list, name grid, intro portrait/text observed",
+  "evidence": "analysis/round-001/coverage-observed.json, analysis/input-log.jsonl",
+  "status": "visited"
+ },
+ {
+  "id": "S2",
+  "milestone": "starting town walk, NPC dialogue, inn/house interior",
+  "route": "import analysis/snapshots/snap_town1.json (frame 7266); hold down/right/left segments; enter door at house bottom; A to talk",
+  "budget": "frames 7266-8404 traced in first session (trace lost when server crashed), re-traced 7266-7566 in second session",
+  "result": "town scrolling, NPC text, interior portrait screen observed",
+  "status": "visited"
+ },
+ {
+  "id": "S3",
+  "milestone": "overworld + random battle + death/inn revival",
+  "route": "from snap_town1: hold down 50, hold left 150 -> overworld (snap_overworld1.json, frame 7566); walk up/right/up/down, press A/B",
+  "budget": "frames 7566-9165 traced",
+  "result": "overworld, battle (unique instructions rose 11080->14015), death and inn revival dialogue (snap_inn_after_death.json)",
+  "status": "visited"
+ },
+ {
+  "id": "S4",
+  "milestone": "towers/caves (in-window dungeon combat), bosses, ending",
+  "route": "none yet; needs RAM contract (position/map id/HP) or longer play",
+  "status": "split",
+  "reason": "round-1 redirect split into S4a-S4d, S5, S6"
+ },
+ {
+  "id": "S4a",
+  "milestone": "cave (first-person dark maze, CaveMain bank 1)",
+  "route": "import snap_overworld1; write $C1/$C2=(50,107) (held 'left' shifts X by 1 -> 49,107); hold up ~20 frames -> cave entrance 0 (49,106) -> CheckCaveEntrance -> CaveMain",
+  "patch": "internal RAM CellX/CellY only (artificial)",
+  "budget": "traced 490 frames (up/left/right/down/b/a segments)",
+  "result": "cave entered and walked; 781 Static-only opcode starts observed (banks 1/7), no data/unknown hits",
+  "evidence": [
+   "analysis/redirect/r001-a/notes.md",
+   "analysis/redirect/r001-a/cov_cave0.json",
+   "analysis/snapshots/snap_cave0_artificial.json"
+  ],
+  "status": "visited (artificial teleport, natural entry logic)"
+ },
+ {
+  "id": "S4b",
+  "milestone": "tower 0 (landmark 0, TowerMain + bank-4 action engine)",
+  "route": "import snap_overworld1; 20 frames no input; write $C1/$C2=(100,71); hold up 20 frames -> landmark (100,70) -> FieldEnterLandmark -> TowerMain",
+  "patch": "internal RAM CellX/CellY (artificial); requires the landmark's GameFlags1 bit CLEAR (new game)",
+  "budget": "traced 170 frames",
+  "result": "tower room, player moves, FormationId $FE; 118 Static bank-4 opcode starts observed",
+  "evidence": [
+   "analysis/redirect/r001-a/notes.md",
+   "analysis/snapshots/snap_tower0_artificial.json"
+  ],
+  "status": "visited (artificial teleport)"
+ },
+ {
+  "id": "S4c",
+  "milestone": "cheat-name starts (CheckCheatNameA/B)",
+  "route": "emulator.start; act.py 'w600 start:4 w60 down:3 w10 a:3 w60 a:3 w90 w30 right:3 w6'; typename.py 'e1 ea e0 e5 ea e3' (A) or 'e3 c3 d1 e3 c3 d1' (B); intro A presses; town exit down:50 left:150",
+  "result": "A: $695B-$695F=$FF (towers then refuse entry). B: attack 100, HP 250, level 29, gold 34463, no weapon",
+  "evidence": [
+   "analysis/redirect/r001-a/notes.md",
+   "analysis/snapshots/snap_cheatA_overworld.json",
+   "analysis/snapshots/snap_cheatB_overworld.json"
+  ],
+  "status": "visited (game-supported input)"
+ },
+ {
+  "id": "S4d",
+  "milestone": "battle victory / enemy kill (AwardEnemyExperience, $ACE9/$BE62)",
+  "route": "overworld random battle (walk_battle.py) then kill.py/kill2.py/kill3.py",
+  "result": "no kill: EquipWeapon=$FE disables the sword; WRAM not debugger-writable",
+  "status": "visited (artificial encounter; natural-input kill)",
+  "reason": "needs a shop-bought weapon (lead L-011)",
+  "notes": [
+   "round 2: still blocked on weapon (see S7); $ACE9/$BE62 now classified Static code (pass-002)",
+   "round 2 redirect: equipped (S7), forced encounter by writing $85=$FF at PC $C4E7, hunt.py killed both enemies; AwardEnemyExperience + LevelUpCheck observed (analysis/redirect/r002-a/notes.md section 2)"
+  ],
+  "evidence": [
+   "analysis/redirect/r002-a/notes.md",
+   "analysis/snapshots/snap_battle_equipped_artificial.json"
+  ]
+ },
+ {
+  "id": "S5",
+  "milestone": "towers 1-4, bosses $F0-$F7",
+  "route": "teleport $C1/$C2 to landmark cells (6,95),(121,2),(61,60),(123,73) from a weapon-equipped snapshot",
+  "status": "partially visited",
+  "reason": "combat impossible without a weapon (L-011); tower 4 also needs GameFlags1 bit 5",
+  "notes": [
+   "round 2: still blocked on weapon (see S7); $ACE9/$BE62 now classified Static code (pass-002)",
+   "round 2 redirect: boss_room.py (TowerFloor/RoomArg patch at LoadRoomRecord). $F0 (tower0 f1 r13) and $F2 (tower2 f2 r15) defeated with natural input, BossDefeatSequence observed; $F1 (tower1 f2 r12) stuck in BossIntroSequence; $F4 (tower3 f3 r6) dialogue drops the player to floor 2 (dark); $F3 (tower4) needs GameFlags1 bit5 (WRAM); $F5 cave guardian immune to sword without GameFlags2 bit5; $F6 final boss defeated via RunScript $E1 branch (registers.set pc=$8B01) -> BossSpiralEntrance -> King's conversation",
+   "round 3 disassembly: not retried; $F1/$F3/$F4/$F5 still deferred (WRAM progression flags, TK-004); no unknown bytes depend on them."
+  ],
+  "evidence": [
+   "analysis/redirect/r002-a/notes.md",
+   "analysis/redirect/r002-a/cov_boss0.json",
+   "analysis/redirect/r002-a/cov_bossF2.json",
+   "analysis/redirect/r002-a/cov_bossF6.json",
+   "analysis/snapshots/snap_boss0_room_artificial.json",
+   "analysis/snapshots/snap_bossF6_artificial.json"
+  ]
+ },
+ {
+  "id": "S6",
+  "milestone": "ending/credits",
+  "route": "import snap_cheatA_overworld; act 'hold:right w40 rel:right w120' + 'hold:right w40 rel:right hold:right w33 rel:right hold:up w70 rel:up'; hold up; run_until PC=$89E6 (8K bank 12); write $56=$E0; press A every ~110 frames",
+  "status": "visited (artificial selector; game-supported cheat-name flags)",
+  "notes": [
+   "round 2: still blocked on weapon (see S7); $ACE9/$BE62 now classified Static code (pass-002)",
+   "round 3 disassembly: reused r002-a result; SceneSlideshow_ExtraRts ($94CA) after the terminal JMP-self classified Static code, not reached (CPU parks at $94C7)."
+  ],
+  "result": "ending dialogue, scripted town walk, SceneSlideshow credits (SCENARIO MASARU TAKEUCHI ...), 'The End' page; CPU parked at $94C7 by frame 18563",
+  "evidence": [
+   "analysis/redirect/r002-a/notes.md",
+   "analysis/redirect/r002-a/cov_ending.json",
+   "analysis/snapshots/snap_ending_slideshow_artificial.json",
+   "analysis/snapshots/snap_ending_theend_artificial.json",
+   "analysis/redirect/r002-a/shots/r2_slide12.png"
+  ]
+ },
+ {
+  "id": "S7",
+  "milestone": "town shops survey / weapon purchase (L-011)",
+  "route": "emulator.snapshot.import analysis/snapshots/snap_cheatB_overworld.json; act.py \"hold:right w40 rel:right w120\" (enter town); inn: \"hold:right w40 rel:right hold:right w33 rel:right hold:up w70 rel:up\"; other doors reached by short holds (see analysis/handoffs/round-002-disassembly.md)",
+  "result": "visited inn, item shop, magic shop, pharmacy, lore house; no weapon shop in visited area; weapon shop record found statically at phys 0x1755D",
+  "status": "visited (artificial shop selector; normal-input purchase/equip)",
+  "reason": "weapon shop door not located; next: resolve shop record -> door mapping statically",
+  "evidence": [
+   "analysis/leads.json L-011"
+  ],
+  "notes": [
+   "round 2 redirect: run_until PC=$8073 (ConversationScene, 8K bank 10) at the inn door, write ScriptId $56=$10 -> weapon/armour shop; bought IRON S/CHAIN A/WOOD SD, equipped via START->EQUIP. Snapshots snap_equipped_town_artificial.json, snap_ow_equipped_artificial.json. The real weapon-shop door in the start town remains unlocated."
+  ]
+ },
+ {
+  "id": "S8",
+  "milestone": "final boss $F6 and cave guardian $F5",
+  "route": "see analysis/redirect/r002-a/notes.md section 5",
+  "result": "$F6 defeated (artificial RunScript branch entry); $F5 reached via CheckFixedBattleCell but immune to the sword",
+  "status": "visited ($F6) / attempted ($F5)",
+  "evidence": [
+   "analysis/redirect/r002-a/notes.md",
+   "analysis/redirect/r002-a/cov_bossF6.json"
+  ],
+  "notes": [
+   "round 3 disassembly: not retried; $F1/$F3/$F4/$F5 still deferred (WRAM progression flags, TK-004); no unknown bytes depend on them."
+  ]
+ }
+]

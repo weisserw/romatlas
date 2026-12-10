@@ -1,0 +1,172 @@
+{
+ "version": 1,
+ "notes": "Round 1 / pass-001. Server: python3 run.py serve via traces/scratch/bridge.py (copies in analysis/pass-001-tools/). Input API: emulator.input {buttons:[...],port:1|2} (full held set; [] releases) - see TI-001. press(btn,h,g) = hold h frames then release and run g frames. Tracing: trace.configure enabled=true capacity=0 (aggregates only); ~2.5 fps traced vs ~30 fps untraced. Observed aggregates dumped to traces/scratch/obs_*.json. Random segments use Python random.Random(seed) choices of {a,b,dirs,combos,none}, hold 2-8, gap 8-30 frames (seg.py/park.py/s3.py/s4.py). A first session (frames recorded in drive_g1.log) was lost when the bridge crashed (TI note in progress.md); all evidence used for classification comes from the second session (S1-S4). Evidence files gzipped in traces/pass-001/. Snapshots (same-build, local): traces/pass-001/snapshots/. Redirect r1 (analysis/redirect/r1-a7): bridge analysis/pass-001-tools/bridge.py + rt.py helpers; coverage checked with analysis.coverage after trace.clear. Redirect r4 (analysis/redirect/r4-d9): direct stdin/stdout server client embedded in each e*.py; snapshots gunzipped to traces/scratch/r4d9 and deleted after use.",
+ "milestones": [
+  {
+   "id": "boot_title",
+   "route": "emulator.start; 400 frames (S1)",
+   "result": "Broderbund logo then title START/PASSWORD",
+   "evidence": "traces/pass-001/obs_s1.json",
+   "status": "visited"
+  },
+  {
+   "id": "menus_1p_fast",
+   "route": "title: press start(3,40); start(3,60) -> FAST/SLOW PITCH; a(3,90) -> field select",
+   "result": "1PLAYER/2PLAYERS and FAST/SLOW PITCH menus, field select (Sandlot/Park/Cliff/School/Island)",
+   "evidence": "traces/pass-001/obs_s1.json.gz",
+   "status": "visited"
+  },
+  {
+   "id": "field_rules_draft_lineup",
+   "route": "field select a(3,90) -> local-rules sign a(3,90) -> draft: 24x(right(2,4), a(3,40)) untraced except first 2 -> lineup menu; if RAM $BB!=0 press a; down x3, a(3,120)",
+   "result": "draft vs COM, lineup menu (change starting lineup / fielding positions / batting order / PLAY BALL)",
+   "evidence": "traces/pass-001/obs_s1.json.gz",
+   "status": "visited"
+  },
+  {
+   "id": "game1_batting_running",
+   "route": "snapshot game1_start; seg.py seed 1, 1300 frames traced",
+   "result": "batting, swings, hits, base running, CPU fielding",
+   "evidence": "traces/pass-001/obs_s2a.json.gz",
+   "status": "visited"
+  },
+  {
+   "id": "game1_fielding_pitching",
+   "route": "untraced seg.py seeds 21-26 (6x400) until $AD=1; seg.py seed 31 1300 frames traced",
+   "result": "player pitching/fielding in bottom half",
+   "evidence": "traces/pass-001/obs_s2b.json.gz",
+   "status": "visited"
+  },
+  {
+   "id": "game_win_mercy_scoreboard_password",
+   "route": "at bottom of 1st: memory.write $032F=12 (our runs), $00B0=3 (outs); advance.py 8x(57 frames + a) traced",
+   "result": "game ends by 10-run mercy rule, SCORE sign with inning line score and continuation password, next opponent lineup (FLAKES)",
+   "evidence": "traces/pass-001/obs_s2b.json.gz (dumped after; see obs_parks.json.gz cumulative)",
+   "status": "visited (artificial RAM patch)"
+  },
+  {
+   "id": "parks_all",
+   "route": "park.py k: load fieldsel, k=1 right (Park), 2 right x2 (Cliff), 5 right x3 (School), 6 right x4 (Island), 3/4 (Sandlot/Park again); rules sign, draft, lineup, 300 traced gameplay frames",
+   "result": "all five selectable parks: rules signs + field rendering (Sandlot dirt, Park green, Cliff dirt, School dirt with building, Island)",
+   "evidence": "traces/pass-001/obs_parks.json.gz, obs_parks2.json.gz",
+   "status": "visited"
+  },
+  {
+   "id": "password_amazons_final",
+   "route": "title: down(3,20), start(3,60) -> password grid (rows BDGHJKLMNPQRTVWX / YZbdghjklmnpqrtv / wxyz0123456789 <- -> END); enter LgtwwRG7mtdHTR7R941vOv24y342J (sourced 'O' typed as digit 0) via pw.py; cursor to END (row 2 col 16), a",
+   "result": "accepted: Amazons challenge sign, lineup vs AMAZON, pro park",
+   "evidence": "traces/pass-001/obs_s3.json.gz",
+   "status": "visited"
+  },
+  {
+   "id": "lineup_edits",
+   "route": "amazons_lineup: a(3,40); down; a(3,30); down; a; a; down; a (traced)",
+   "result": "reserve swap and fielding position swap",
+   "evidence": "traces/pass-001/obs_s3.json.gz",
+   "status": "visited"
+  },
+  {
+   "id": "amazons_game_and_win",
+   "route": "PLAY BALL; random untraced chunks seed 7 until $AD=1; 600 traced frames; write $032F=12,$00B0=3; 12x200 traced frames",
+   "result": "beat Amazons by mercy rule -> ending: team in V formation on field (loops; Start does nothing)",
+   "evidence": "traces/pass-001/obs_s3.json.gz",
+   "status": "visited (artificial RAM patch)"
+  },
+  {
+   "id": "hidden_credits",
+   "route": "at V formation: P2 hold up, press A x3; hold down, press B x6; P1 select",
+   "result": "hidden staff picture/credits 'PRESENTED BY BRODERBUND' (static terminal screen)",
+   "evidence": "traces/pass-001/obs_s5.json.gz (s3 attempt right after win did not trigger; s5 retry from ending_v after 300 frames worked)",
+   "status": "visited"
+  },
+  {
+   "id": "two_player_slow_pitch",
+   "route": "s4.py: title start(3,40), down(2,10), start(3,60) [2PLAYERS], down(2,10), a(3,90) [pitch], a(3,90) field (6 parks incl. PROFESSIONAL), a(3,90) rules; 14x alternating P1/P2 right+a draft (untraced); s5.py: from snapshot twoplayer_slow press a if $BB!=0, down x2, a(3,150) PLAY BALL; 900 frames random P1+P2 input traced (seed 5)",
+   "result": "2P field select with 6 parks, P1 vs P2 draft, 10-player lineup (slow-pitch roster with RC) and 3-item lineup menu, 2P game batting/pitching",
+   "evidence": "traces/pass-001/obs_s4.json.gz, obs_s5.json.gz",
+   "status": "visited"
+  },
+  {
+   "id": "tournament_games_3_to_5",
+   "route": "repeat mercy patch per game (score $032F=12 then outs $00B0=3 in bottom half), handle lineup with $BB check",
+   "result": "game 2 reached (FLAKES); later opponents (SPUDS, DWEEBS, etc. seen in lost session) not re-traced",
+   "evidence": "-",
+   "status": "deferred: same mode code as game 1-2; low expected gain (r4-d9 review: still deferred - same scene/mode code; loss and win paths now both visited)"
+  },
+  {
+   "id": "loss_game_over",
+   "route": "r4-d9 e3_loss.py: snapshot amazons_bot1 (traces/pass-001/snapshots; final game vs Amazons, bottom 1st); write HomeRuns $033F:=12, Outs $B0:=3 once; then every 60 frames press A (Down x3 + A on lineup scenes 7/8/9); 12 steps traced",
+   "result": "mercy-rule loss: SCORE sign 0-12 (scene $0B), then LOCAL RULES sign (scene $0A, SceneFrame_ScoreSign retry branch sets ParkIndex 5), lineup (scene 7) and the Amazons game restarts from top 1st with 0-0 (no separate game-over screen on this route). 14 previously Static code regions fetched (CheckGameOver home-lead branch, score-sign retry branch, InitScene_ScoreSign, BuildScoreboardRows, SetupNewGame, ...).",
+   "evidence": "analysis/redirect/r4-d9/e3_loss.json, e3.log, e3_loss_scoreboard.png",
+   "status": "visited (redirect r4, artificial RAM patch; final-game loss only, early-tournament loss not tried)"
+  },
+  {
+   "id": "camera_cheat",
+   "route": "snapshot title (traces/pass-001/snapshots/title); trace on; 6x(P2 hold up 3f, up+a 3f, release 6f); 4x(P2 down 3f, down+b 3f, release 6f); 2x P1 select (3f hold, 8f gap). No RAM writes.",
+   "result": "CameraCheat $06DE=1 after the second Select; counters $5E=6, $60=4. CheckCameraCheatInput Static regions 0x1D7B9/0x1D7CA/0x1D7DB fetched (28 instruction starts). In-game camera effect not inspected.",
+   "evidence": "analysis/redirect/r1-a7/e3.json",
+   "status": "visited (redirect r1)"
+  },
+  {
+   "id": "amazons_team_password",
+   "route": "password Lx340xq5w60xvmTRtztYKbmbJXTXN",
+   "result": "not attempted",
+   "evidence": "-",
+   "status": "deferred (r4-d9 review: password entry/decoder already exercised by the accepted Amazons-final password; no open structural question depends on an invalid/other password)"
+  },
+  {
+   "id": "wrong_password",
+   "route": "enter invalid password + END",
+   "result": "not attempted",
+   "evidence": "-",
+   "status": "deferred (r4-d9 review: password entry/decoder already exercised by the accepted Amazons-final password; no open structural question depends on an invalid/other password)"
+  },
+  {
+   "id": "inline_change_screens_scene8_9",
+   "route": "snapshot game1_start; poll $05B0 every 5 frames, press Start (2f hold, 20f) when PitchPhase=0 -> PauseState=1 (exported snapshot analysis/redirect/r1-a7/paused_timeout.snap.json.gz); then hold A 6 frames (scene 8) or B 6 frames (scene 9), 180 frames traced",
+   "result": "SceneId 8 (visitor change screen) / 9 (home change screen); SceneFrame handlers $D91B/$D93B fetched in full",
+   "evidence": "analysis/redirect/r1-a7/e1.json, analysis/redirect/r1-a7/e1_A.png, analysis/redirect/r1-a7/e1_B.png",
+   "status": "visited (redirect r1, natural inputs)"
+  },
+  {
+   "id": "between_innings_scene4",
+   "route": "snapshot game1_start; Python random.Random(7) segments of {a,a,b,left,right,up,down,none} hold 2-8 / gap 8-30 frames, untraced until Outs=2 (frame 2371) then traced until SceneId 4 (frame 3487) + 300 frames",
+   "result": "natural third out -> EndHalfInning -> scene 4 between-innings sign -> bottom half scene 2; $D86A handler and $D8C1 fetched",
+   "evidence": "analysis/redirect/r1-a7/e2.json, analysis/redirect/r1-a7/e2_end.png, analysis/redirect/r1-a7/e2.py",
+   "status": "visited (redirect r1, natural inputs)"
+  },
+  {
+   "id": "home_run_sequence1",
+   "route": "snapshot game1_start (traces/pass-001/snapshots); python3 analysis/pass-002/e_hr.py 1: Random(1) choices {a,a,a,none} hold 2-6/gap 4-12 frames untraced until $6E==3 and $B9!=0 and $51<$80 (frame 2248); then trace on and write $DC=1 each frame while $DE==0; stop 600 frames after FieldSequence $05E5 became 1 (frame 2747 -> 3348)",
+   "result": "ARTIFICIAL home run: CheckBallLanding set $DE, batter trotted, PlayStillActive -> SetupSequence1 -> FieldSequence 1; seq-1 handler 0 and 9 and helpers fetched; game returned to batting with the run scored",
+   "evidence": "analysis/pass-002/e_hr_1.json, analysis/pass-002/e_hr_end.png, traces/pass-002/obs_hr_seed1.json.gz",
+   "status": "visited (pass-002, artificial RAM patch; natural home run still not observed)"
+  },
+  {
+   "id": "home_run_bases_loaded_seq1",
+   "route": "r4-d9 e1_hr_runners.py 1 1 1 1: pass-002 e_hr route (game1_start, Random(1) batting, $DC:=1 while $DE==0) plus SavedRunners $8C-$8E:=1 at ball-in-flight",
+   "result": "ARTIFICIAL: SeqPlayers flags [1,1,1,1,1,0,1,0,0,1]; Seq1Handler1-4 and 6 executed through SeqStepN/SeqHandlerSlots (10/10 starts each), PlaceSequenceRunners @Xge05 path fetched; handler 8 not selectable by PlaceSequenceRunners. Seed 2 run stopped by time limit (no result).",
+   "evidence": "analysis/redirect/r4-d9/e1_s1_111.json",
+   "status": "visited (artificial RAM patch)"
+  },
+  {
+   "id": "scene_0F_forced",
+   "route": "r4-d9 e2_scene0f_art.py: title snapshot, SceneInitRequest $28:=$0F once, 60 frames traced",
+   "result": "ARTIFICIAL: InitScene_0F runs (graphics set 7, no screen builder) and SceneId stays $0F; SceneFrame_0F RTS each frame; screen = previous nametable under another CHR set. No natural producer of request $0F (scene0f_writers.txt).",
+   "evidence": "analysis/redirect/r4-d9/e2_scene0f.json, e2_scene0f.png",
+   "status": "visited (artificial; mechanics only)"
+  }
+ ],
+ "ram_contract": {
+  "$28": "NMI/main state index into $C0C0 handler table",
+  "$2E/$2F/$30/$31": "P1 held/new, P2 held/new joypad bytes ($E7F8)",
+  "$AD": "half-inning counter (0=top 1st, 1=bottom 1st, ... >=27 ends)",
+  "$B0": "outs in current half-inning",
+  "$032F/$033F": "visiting (player in 1P) / home team runs; mercy and end checks at bank 1 $8636",
+  "$BB": "lineup-menu swap-mode toggle (0 = menu idle)",
+  "$E4": "far-call/MMC1-write reentrancy counter",
+  "$DC": "landing-zone flag read by CheckBallLanding (bank 2 $90A8 area); nonzero at touchdown -> home-run path (pass-002 patch)",
+  "$DE": "home-run flag set by CheckBallLanding; PlayStillActive starts sequence 1 when set and batter runner state ==4",
+  "$05E5": "FieldSequence: 0 none, 1 sequence 1 (home-run trot), 2 ending"
+ }
+}

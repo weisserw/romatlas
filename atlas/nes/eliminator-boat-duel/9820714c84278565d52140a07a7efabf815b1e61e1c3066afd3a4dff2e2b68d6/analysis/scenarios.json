@@ -1,0 +1,213 @@
+[
+ {
+  "id": "S-001",
+  "milestone": "Power-on, license/copyright screen, title screen",
+  "route": "emulator.start (or emulator.reset); no input; 360 frames. Title visible from ~frame 240 (mode $0474=6).",
+  "inputs": "none",
+  "budget": "emulator.step unit=frame, count<=600 per call, max_operations 100000000",
+  "result": "Copyright/licensed-by screens then animated title 'ONE PLAYER NORMAL'. Observed instruction coverage collected (traced, capacity 0).",
+  "artificial": false,
+  "evidence": [
+   "scratch coverage dump folded into analysis/state.json Observed code regions"
+  ],
+  "status": "visited"
+ },
+ {
+  "id": "S-002",
+  "milestone": "Title difficulty/mode select",
+  "route": "From S-001 title: press Select (3 frames held, 40 released) x3",
+  "inputs": "emulator.input {port:1,buttons:[select]} then {buttons:[]}",
+  "result": "Cycles ONE PLAYER NORMAL -> EASY -> ... (menu text changes)",
+  "artificial": false,
+  "status": "visited"
+ },
+ {
+  "id": "S-003",
+  "milestone": "Opponent intro portrait/dialog (Aquarius Rex)",
+  "route": "From title: Start held 3 frames, release, 150 frames",
+  "inputs": "start",
+  "result": "Mode 14 (PRG bank 3). Portrait + dialog text.",
+  "artificial": false,
+  "status": "visited"
+ },
+ {
+  "id": "S-004",
+  "milestone": "Course map / time to beat",
+  "route": "From S-003: A held 3 frames, release, 150 frames",
+  "inputs": "a",
+  "result": "Mode 16 (bank 3): course map, TIME TO BEAT 0:50, W/L 0 0",
+  "artificial": false,
+  "status": "visited"
+ },
+ {
+  "id": "S-005",
+  "milestone": "Race 1 start line (side view) and false start",
+  "route": "From S-004: Start held 3 frames, release 10, wait 120 frames (snapshot race1_go). Holding A before the flag drops -> 'FALSE START'.",
+  "inputs": "start; a (early)",
+  "result": "Mode 8 (bank 6). Race timer $0400-$0403 starts ~100 frames after race1_go when idle.",
+  "artificial": false,
+  "status": "visited"
+ },
+ {
+  "id": "S-006",
+  "milestone": "Race 1 top-down segment (bayou)",
+  "route": "From race1_go: no input for 120 frames -> mode 12 (snapshot race1_topdown); then hold A(+up/left/right/B) for ~360 frames",
+  "inputs": "a, a+left, a+right, a+b, a+up",
+  "result": "Mode 12: fixed-bank handler $D985 with PRG bank 5 mapped. Boat steered in swamp; race not completed (boat got stuck; manual steering not solved). Natural continuation (A held from race1_topdown, untraced, 3360 frames): mode 12 -> mode 2 behind-view (frame ~1830) -> mode 8 finish line (~3240) -> mode 10 result screen; player time 1:00.26 vs beat 0:50 -> loss (Rex holds trophy).",
+  "artificial": false,
+  "status": "visited",
+  "notes": "Race completes naturally even with naive steering; losing result."
+ },
+ {
+  "id": "S-007",
+  "milestone": "Behind-view race (mode 1/2, bank 2)",
+  "route": "Artificial: load title snapshot, write $0474=1 (emulator.memory.write), 30 frames, then A 60, A+left 20, A+right 20, A+B 20, Start 3, 20, Start 3, 10 frames",
+  "inputs": "a, left, right, b, start",
+  "result": "Behind-the-boat 3D-ish race view with buoys and both boats; timer runs. Observed execution in bank 2.",
+  "artificial": true,
+  "status": "visited"
+ },
+ {
+  "id": "S-008",
+  "milestone": "DRYDOCK upgrade shop (mode 3/4, bank 1)",
+  "route": "Artificial: title snapshot, $0474=3, 30 frames; right/down/A/left/up/A/B/Start with 10-20 frame gaps",
+  "inputs": "dpad, a, b, start",
+  "result": "DRYDOCK screen: per-player upgrade icons, $2,000 price, 'REPAIR ANY DAMAGE' text. Cursor input exercised. Also reached naturally after the race-1 result (Start). Exit: move cursor to the checkered flag (right, A); CPU player picks flag itself.",
+  "artificial": true,
+  "status": "visited"
+ },
+ {
+  "id": "S-009",
+  "milestone": "Race result screen (mode 9/10, fixed bank $CD44/$CBBA)",
+  "route": "Artificial: title snapshot, $0474=9; 60 frames, A, 60, Start, 60",
+  "inputs": "a, start",
+  "result": "'TIME 0:00 $1K BEAT 0:00' trophy/girl/opponent screen; advanced to mode 8 (race start) afterwards. Also reached naturally (mode 10) after race 1.",
+  "artificial": true,
+  "status": "visited"
+ },
+ {
+  "id": "S-010",
+  "milestone": "Top-down industrial/harbor segment (mode 11/12, bank 5 data)",
+  "route": "Artificial: title snapshot, $0474=11; A 60, A+left 20, A+right 30, A+up 20, A+B 20",
+  "inputs": "a, left, right, up, b",
+  "result": "Harbor/dock top-down course with both boats; mode 12.",
+  "artificial": true,
+  "status": "visited"
+ },
+ {
+  "id": "S-011",
+  "milestone": "Course map via mode 13/15 (bank 3)",
+  "route": "Artificial: title snapshot, $0474=13 or 15; 40 frames, A, 40, Start, 80",
+  "inputs": "a, start",
+  "result": "Course map 'TIME TO BEAT 0:20' (different course than S-004), then advanced into race start (mode 8).",
+  "artificial": true,
+  "status": "visited"
+ },
+ {
+  "id": "S-012",
+  "milestone": "Winning a race / later courses / Easy->Normal->Expert progression",
+  "route": "Win: when mode 8 (finish line) is entered after mode 2, emulator.memory.write $0400=[0,0,1,0] (timer 0:01.00) -> mode 10 shows player with trophy ($42K). Next stage: drydock -> intro2 dialog (\"GOOD KARMA, NOVICE!...\") -> map2 TIME TO BEAT 1:05, W/L 1 0.",
+  "result": "Win and second course reached (artificial timer patch at finish). $0470 changes 3->4 after the first race and selects the intro dialog; writing $0470=8/12/20/23 in the DRYDOCK gives different Rex dialogs (23: \"THIS NEXT RACE IS FOR THE CHAMPIONSHIP!\"). During a race $0470 is reused (0->3->9->1), so it is not a pure course index.",
+  "artificial": true,
+  "status": "attempted",
+  "notes": "Lead L-003"
+ },
+ {
+  "id": "S-013",
+  "milestone": "Ending / championship screen",
+  "route": "Not reached. 'CHAMPIONSHIP' text exists in PRG bank 3 (~$92C3 region).",
+  "status": "attempted",
+  "notes": "Lead L-003: identify opponent index / championship flag (bank 3 intro code reading $0470 and neighbours).",
+  "result": "$0470=23 route: patched-timer win (mode 10) led back to DRYDOCK and a further Rex race ($0470=25, then 33 after a loss: \"OH WOW, MAN! YOUR KARMA IS BAD\"). No ending/credits observed; opponent never changed from Aquarius Rex, so opponent/difficulty progression state is elsewhere."
+ },
+ {
+  "id": "S-014",
+  "milestone": "Two-player mode",
+  "route": "Title Select cycles modes; two-player entry not explicitly exercised.",
+  "status": "deferred",
+  "notes": "Lead L-005"
+ },
+ {
+  "id": "S-015",
+  "milestone": "Natural loop race->result->drydock->next intro",
+  "route": "race1_topdown + A held to result (loss), Start, DRYDOCK right/A to flag, intro: 'MY GURU TOLD ME TO LOOK FOR THE WAVING GIRL IN THE TOPVIEW...'",
+  "result": "Natural mode sequence 12,2,8,10,4,14 observed; rematch with Rex after loss.",
+  "artificial": false,
+  "status": "visited"
+ },
+ {
+  "id": "S-R1-01",
+  "milestone": "Debug/cheat flag at game start (L-008)",
+  "route": "Import analysis/round-001/snapshots/title.json (mode 6); hold B+Up 5 frames, add Start 4 frames, keep B+Up held ~15 frames, release.",
+  "result": "CheatFlag043A ($043A) = $FF; traced fetch of bank-0 $823B (dec CheatFlag043A). Opponent intro (mode 14) follows normally (opponent 1, ScriptIndex 23).",
+  "evidence": "analysis/redirect/r001-a/tools/s2.py, s3.py",
+  "artificial": false,
+  "status": "visited"
+ },
+ {
+  "id": "S-R1-02",
+  "milestone": "Cheat opponent select and race skip on intro (L-008)",
+  "route": "After S-R1-01 on intro: hold Left, add Select 3 frames, release; wait for mode 14 again (repeat). Hold Right + Select = skip.",
+  "result": "OpponentIndex cycles 1->2->3->4 (portrait 'WEIRD WILLY' at 4) ... 7, ScriptIndex jumps to OppScriptStart (47,67,92,...,168), player upgrades set from CheatUpgradeTable. Select+Right at opponent 7: RaceStanding=$0F/0, script run past two race starts, result screen (mode 10) shows the player with trophy, then DRYDOCK; counters LossCount/WinCount became (0,1). Bank-3 $81AB block fetched (traced).",
+  "evidence": "analysis/redirect/r001-a/frames/cheat_opp4_weird_willy.png, frames/cheat_skip_result.png, tools/s3.py, s4.py",
+  "artificial": false,
+  "status": "visited"
+ },
+ {
+  "id": "S-R1-03",
+  "milestone": "Later opponent races (opponent 7, courses 22-23)",
+  "route": "From S-R1-02 DRYDOCK: right,A; map Start; race: no input 150 frames after mode 8, then hold A; at second mode-8 entry write $0400-$0403 = 00 00 01 00 (artificial timer win).",
+  "result": "Timer patched at the finish; result mode 10 with ResultParam 1, then LossCount/WinCount ($040A/$040B) = (1,1), intro StageParam $1F (opponent-beat-player dialog $18-$1F) and ScriptIndex rewound to 189 (race replay). So this patched finish did not count as a player win in this state (cause not determined; round-1 timer patch did win in a natural state). Run ended when the agent's background server process hit its 10-minute limit (not a toolkit fault). Superseded by S-R1-04 for the ending.",
+  "evidence": "analysis/redirect/r001-a/tools/s6.py, s6.log",
+  "artificial": true,
+  "status": "attempted"
+ },
+ {
+  "id": "S-R1-04",
+  "milestone": "Championship dialogs and ending cutscene $0F (L-003)",
+  "route": "Import analysis/round-001/snapshots/win1_result.json (mode 10, player won course 3). Write CourseNumber $36 = $17 (artificial). Press Start on result/DRYDOCK/intro screens; do not press during result mode with ResultParam $0F.",
+  "result": "Mode 3 DRYDOCK init increments CourseNumber to $18 -> mode 13 with StageParam $30; intro chain $30..$38 ('SO NOW YOU'RE WORLD CHAMPION! ... DISASTER DON EX WORLD CHAMPION', 'SURFER BOB: AWESOME DISPLAY, DUDE!'...) -> IntroAfterDialog @ending -> ResultParam $0F, mode 9/10: sunset sailing cutscene animates indefinitely (>9000 frames); Start returns to title (mode 6). Static code fetched: 308 bytes in 14 Static regions (static_code_now_observed.txt).",
+  "evidence": "analysis/redirect/r001-a/frames/championship_dialogs.png, frames/ending_cutscene_0F.png, snapshots/ending_cutscene.json, cov_s8_ending.json, tools/s8.py, s9.py",
+  "artificial": true,
+  "status": "visited"
+ },
+ {
+  "id": "S-R1-05",
+  "milestone": "Two-player mode (L-005)",
+  "route": "Import title.json; Select x2 ('TWO PLAYER'), Start. Map: Start. Race: no input 150 frames, then A on both ports.",
+  "result": "OnePlayerGame $18 = 0; no opponent intro; course map directly at CourseNumber 6 ('TIME TO BEAT 1:06', two W/L counters); race start mode 8 then top-down mode 12 with both boats. Note: Select x3 = 'ONE PLAYER EASY' (menu order differs from round-1 note).",
+  "evidence": "analysis/redirect/r001-a/frames/two_player_menu_map_race.png, tools/s10.py, s11.py",
+  "artificial": false,
+  "status": "visited"
+ },
+ {
+  "id": "S-R2-01",
+  "milestone": "Checklist review: later opponents/courses (S-012, S-R1-03) after ending, cheat and two-player were visited",
+  "route": "none run in r002-a",
+  "inputs": "none",
+  "budget": "none",
+  "artificial": false,
+  "result": "Not replayed. Later opponents are selectable with the verified natural cheat (S-R1-02: B+Up at Start, Left+Select next opponent, Right+Select skip) and the ending/championship path was reached (S-R1-04); all race engines (side, top-down bayou/harbor, behind-view), drydock, result and map modes are visited. The 2 remaining unknown bytes ($C1C4-$C1C5) cannot be settled by execution (absence of fetch proves nothing).",
+  "evidence": [
+   "analysis/scenarios.json S-R1-02, S-R1-04, S-R1-05",
+   "analysis/redirect/r002-a/fragment_review.txt"
+  ],
+  "status": "deferred",
+  "reason": "No distinct unvisited system or terminal screen remains; another later-opponent race would repeat visited engines with no classification or semantic question attached."
+ },
+ {
+  "id": "S-R3-01",
+  "milestone": "Final checklist review before terminal handoff (round 3)",
+  "route": "none run in r003-a",
+  "inputs": "none",
+  "budget": "none",
+  "artificial": false,
+  "result": "Not replayed. Visited: power-on/title, mode select, intro dialog, course map, side/top-down (bayou, harbor)/behind-view races, drydock, result screen, natural race loop, cheat paths, championship dialogs and ending cutscene $0F, two-player. Attempted only: full natural Easy->Normal->Expert progression (S-012/S-R1-03), which would repeat visited engines. Bank-4 picture slots 4-15 ($BD5E) were checked statically (r003-a nt_extent.txt); not a distinct milestone.",
+  "evidence": [
+   "analysis/scenarios.json S-R1-02, S-R1-04, S-R1-05, S-R2-01",
+   "analysis/redirect/r003-a/review.txt"
+  ],
+  "status": "deferred",
+  "reason": "No unvisited distinct system, boss-equivalent or terminal screen; the last unknown ($C1C4-$C1C5) cannot be decided by execution (absence of fetch proves nothing; artificial fetch proves no intended code)."
+ }
+]

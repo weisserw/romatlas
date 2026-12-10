@@ -1,0 +1,180 @@
+[
+ {
+  "id": "S001",
+  "milestone": "Power-on, title screen, intro cutscene, round 1-1 card",
+  "route": "emulator.start; 420 frames; buttons [start] 6 frames; 60 frames; [start] 6 frames; 150 frames. NES emulator.input uses {buttons:[...],port:1} (see TK-001).",
+  "budget": "642 frames traced (aggregate coverage, capacity 0)",
+  "result": "Title (Hudson Soft 1992), intro cutscene skipped by 2nd Start, FELIX WORLD ROUND 1-1 card; 3228 unique instructions.",
+  "evidence": "traces/round-01/cov_a.json (contexts+edges dump)",
+  "artificial": false,
+  "status": "visited"
+ },
+ {
+  "id": "S002",
+  "milestone": "Round 1-1 gameplay (walk, jump, magic-bag attack, death)",
+  "route": "From S001: 150 frames, then repeat 6x {right 20f, right+b 4f, right 10f, right+a 18f, right 8f}",
+  "budget": "510 frames traced",
+  "result": "Scrolling stage, enemies, one life lost (lives 02->01); 6468 unique instructions cumulative.",
+  "evidence": "traces/round-01/cov_a.json",
+  "artificial": false,
+  "status": "visited"
+ },
+ {
+  "id": "S003",
+  "milestone": "Round select shortcut: all rounds 1-1 .. 9-3",
+  "route": "Snapshot pre_round (power-on, 420f, [start] 6f, 60f, [start] 1f; exported traces/round-01/pre_round.snapshot.json, same-build only). For N in 0..22: load pre_round, release buttons, emulator.memory.write $0033=[N], 230 frames, then 3x the S002 input cycle (180 frames) traced.",
+  "budget": "24 x 410 frames; traced 180 frames each",
+  "result": "Every N reached a stage; round cards 1->1-2, 3->2-1, 22->9-3 confirmed visually; stages include forest, castle/tower interior (2-2), flying/water stage (5-2). Coverage grew to 7111 unique instructions. N=23 (guide: Ending) gave a 'ROUND 1-1' card and a small walled bonus-like room, not an ending.",
+  "evidence": "traces/round-01/cov_b.json; screenshots not retained; analysis/gameplay.md",
+  "artificial": true,
+  "status": "visited"
+ },
+ {
+  "id": "S004",
+  "milestone": "Data-read capture during round init and first seconds of play",
+  "route": "As S003 with trace kinds [Read], space rom, range filters [0x2010,0x18010) (banks 1-11), [0x18010,0x1c010) (banks 12-13), [0x10,0x2010) (bank 0); 12x20-frame chunks during the round card then 4x{right 15f, right+a 10f, right+b 5f} streamed to scratch/rd_chunk.jsonl, aggregated to unique offsets.",
+  "budget": "Banks 1-11: N in {0,1,2,3,4,5,6,7,9,12,15,17,19,20,22}; banks 12-13: N in {0,3,6,9,12}; bank 0: N in {0,6,12,17,22}; 64 MB stream cap per chunk, 0 dropped",
+  "result": "Observed data-read offsets (instruction bytes and dummy-read artefacts excluded) classified as Observed generic data; diminishing returns after the world-first rounds.",
+  "evidence": "traces/round-01/reads*_agg.json, data_reads.json, cov_c/cov_d/cov_e.json; map evidence strings",
+  "artificial": true,
+  "status": "visited"
+ },
+ {
+  "id": "S005",
+  "milestone": "Bosses (end of x-3 rounds)",
+  "route": "Not attempted beyond round starts; needs player position/scroll RAM shortcut (lead L002).",
+  "result": "World-1 boss arena reached artificially via SubAreaState=3 (redirect r02-a); boss handlers executed; defeat not observed.",
+  "evidence": "analysis/leads.json L002",
+  "artificial": null,
+  "status": "visited",
+  "reason": "Defeat/other worlds not attempted further: Felix dies quickly in the arena; a damage contract (who sets boss state 2 / Felix hit immunity flag) is not yet identified statically.",
+  "attempts": [
+   {
+    "attempt": "redirect-r01-a",
+    "route": "From the same 1-1 play state: $0033=1, GoalReached=1, TimeDigits=000 -> NextRound -> round 1-3 (index 2) starts naturally (+700f). Then $03CF(MaxXHi)=$0E, TimeDigits=000 -> time-up death -> LoseLife sets CheckpointXHi=$0C; round restarts at page 12 (screenshot). Then right/jump/attack cycles traced.",
+    "result": "Checkpoint shortcut works (restart at page $0C of 1-3, tall cliff visible). Felix then died again (mode 4) without reaching the boss within ~150 traced frames; run stopped. Boss not yet reached.",
+    "evidence": [
+     "analysis/redirect/r01-a/evidence/boss02_b.png",
+     "analysis/redirect/r01-a/tools/boss.py"
+    ],
+    "artificial": true
+   },
+   {
+    "attempt": "disassembly-round-02 (pass-002)",
+    "route": "traces/round-02/tools/boss2.py 2 0x0e (and 3 0x0e): power-on 420f, Start 6f, 60f, Start 1f, 370f; $33=tgt-1, $3B7=1, $3A9-$3AB=$10 -> +700f; $3CF=$0E, $3A9-$3AB=$10 -> +500f (checkpoint 12); then 40 chunks of [right 20f, right+a 12f, right+b 4f] with $3A5-$3A6=$19,$19 and $3A9-$3AB=$19 written before each chunk; untraced.",
+    "result": "tgt 2 (1-3): repeated deaths (mode 4) and no progress; tgt 3 (2-1 pyramid, wrong target) progressed to page 3 then stuck on slope. No boss object ($26/$27) spawned in either. Screenshots traces/round-02/scratch/r2boss02_0e_*.png, r2boss03_0e_*.png.",
+    "artificial": true
+   },
+   {
+    "attempt": "redirect-r02-a",
+    "route": "analysis/redirect/r02-a/tools/boss4.py 2 400 0 / boss5.py 2: power-on 420f, [start] 6f, 60f, [start] 1f, 370f; write $0033=1, $03B7=1, $03A9-$03AB=$10,$10,$10; +700f (round 1-3, RoundIndex 2, mode 5); write $040C (SubAreaState)=3 -> CheckGoalAndTransitions_SubArea -> ExitSubArea (SubAreaFlags $040D=8, SubAreaIndex $0411=0, mode 4) -> RoundStartMode_Load -> RoundStartMode_CreateBoss; step until mode 5 and $060A=$27 (~80f). Then traced 16x20f with inputs [b]/[right,b]/[a]/[left,b], lives $03A5-$03A6 and time refilled per chunk, boss HP $07D8 forced to 1 from chunk 4.",
+    "result": "VISITED (artificial): world-1 boss arena (screenshot), boss object type $27 in slot 10 with state 3 (= world nibble 0 + 3) and HP 40 (BossHitPointsTable[0]), arena helper type $26 in slot 11; RamVramCmd $6F00 holds the $86B0 template with world digit $C3 at +$1B. 4821 ROM opcode offsets fetched; 323 in Static code regions (bank 13 boss handlers $A246-$A807 etc.), 0 in data regions. Felix dies after ~160-260 frames even with lives refilled (death sequence -> mode 4 restart outside the arena); boss not defeated (forced HP 1, B attacks did not connect), so boss state 2 / tally not observed.",
+    "evidence": [
+     "analysis/redirect/r02-a/evidence/boss_arena.png",
+     "analysis/redirect/r02-a/evidence/boss_arena_log.json",
+     "analysis/redirect/r02-a/evidence/boss_arena_cov_summary.json"
+    ],
+    "artificial": true
+   }
+  ]
+ },
+ {
+  "id": "S006",
+  "milestone": "Ending / credits",
+  "route": "Tried $0033=23 from pre_round (guide value).",
+  "result": "Not an ending (see S003).",
+  "evidence": "analysis/leads.json L003",
+  "artificial": true,
+  "status": "visited",
+  "attempts": [
+   {
+    "attempt": "redirect-r01-a",
+    "route": "emulator.start; 420f; [start] 6f; 60f; [start] 1f; 370f (round 1-1 play; exported analysis/redirect/r01-a/scratch/play11.snapshot.json, same build). Write $0033=$16, $03B7(GoalReached)=1, $03A9-$03AB(TimeDigits)=$10,$10,$10. Run.",
+    "result": "GameplayMode_CheckTime -> HandleTimeUp -> NextRound: RoundIndex $17, EndingFlag $041F=1, GameMode 7; ending scene (Felix flying toward Earth, \"FELIX THE CAT\" logo) shown at +180..+360 frames. Instruction trace was enabled but the run was stopped at +360 frames before coverage export (very slow traced stepping); credits/text crawl not yet observed.",
+    "evidence": [
+     "analysis/redirect/r01-a/evidence/end4_2.png",
+     "analysis/redirect/r01-a/evidence/end4_5.png",
+     "analysis/redirect/r01-a/tools/end4.py"
+    ],
+    "negative": "Writing GameMode $28=6 directly during play (end3) has no effect.",
+    "artificial": true
+   },
+   {
+    "attempt": "redirect-r01-a (continuation)",
+    "route": "Same shortcut from play11 snapshot (tools/ending2.py), no input, 2400 frames, screenshots every 600 frames.",
+    "result": "Continuation (ending2.py, 2400 frames, no input): 'FELIX THE CAT' over Earth at +600f, then static 'THE END' at +1200..+2400f (identical frames); no credits roll observed; GameMode 7, RoundIndex $17.",
+    "evidence": [
+     "analysis/redirect/r01-a/evidence/end2_600.png",
+     "analysis/redirect/r01-a/evidence/end2_2400.png",
+     "analysis/redirect/r01-a/evidence/ending2.txt"
+    ],
+    "artificial": true
+   }
+  ],
+  "next": "Ending reached and observed to a static 'THE END' screen; optional: press Start to check the return to title. Ending screens/text classified statically (L015, L019)."
+ },
+ {
+  "id": "S007",
+  "milestone": "Attract demo (title idle)",
+  "route": "emulator.start; no input; 1700 frames untraced; trace aggregates on; 800 frames.",
+  "budget": "2500 frames, 800 traced",
+  "result": "Demo starts at ~frame 2000 ($E4=1, $28: 4 -> 5) and plays round 1-1 with recorded input; bank-4 demo playback code observed (47 bytes classified in bank 4).",
+  "evidence": "traces/round-01/cov_f.json",
+  "artificial": false,
+  "status": "visited"
+ },
+ {
+  "id": "S008",
+  "milestone": "Round x-3 checkpoint near stage end",
+  "route": "see S005 attempt redirect-r01-a",
+  "result": "visited (1-3 page 12)",
+  "evidence": [
+   "analysis/redirect/r01-a/evidence/boss02_b.png"
+  ],
+  "artificial": true,
+  "status": "visited"
+ },
+ {
+  "id": "S009",
+  "milestone": "Boss defeat sequence and bonus tally (world 1)",
+  "route": "r02-a boss route (tools/boss_defeat.py 2): power-on, 420f, [start] 6f, 60f, [start] 1f, 370f; $0033=1, $03B7=1, $03A9-$03AB=$10; 700f; $040C=3; wait until mode $28=5 and slot-10 type $27; 30f; then $0620 (ObjState+10)=2; 400 frames with no input (lives/time refilled every 10 frames).",
+  "budget": "~1600 frames; Read/Write stream on prg_ram + Instruction coverage aggregate",
+  "result": "BossDefeated_Explode (state 2) -> FlyAway (state 1, $88 frames) -> Tally ($6F00 count 7->6->5, digits count down, \"5300 Pts\" drawn as sprites) -> Leave (state 0, SubAreaState 3, mode 4). Bonus display drawn by DrawObjectMetasprite via the type-$27 animation pointer $6F1D. The state-2 write was artificial; the natural setter (ObjCheckHitByObjectY_KnockOut) was traced statically only.",
+  "evidence": "analysis/redirect/r03-a/evidence/ramvramcmd_reads.json, boss_runs_log.json (bd_02), boss_runs_cov_summary.json, boss_defeat_bonus_display.png",
+  "artificial": true,
+  "status": "visited",
+  "map_use": "Round 4 (pass-004): reader evidence (ramvramcmd_reads.json) cited in StatusBarTemplate evidence (L030); fetches cited as artificial-only notes on Static code (L031)."
+ },
+ {
+  "id": "S010",
+  "milestone": "Later-world boss arenas (worlds 2, 3, 9)",
+  "route": "As S005 with $0033 = round-1 for x-3 rounds 5 (2-3), 8 (3-3), 22 (9-3) (tools/boss_visit.py 5|8|22); 12 x 20f input chunks [b]/[right,b]/[a]/[left,b] with lives/time refill. Note: non-x-3 rounds (tgt 6, 9) do not create the boss, and tgt 23 gives the ending scene.",
+  "budget": "~1800 frames each; Instruction coverage aggregate",
+  "result": "Boss type $27 created in slot 10 with states 4 (world 2, BossFlyer, HP 40), 5 (world 3, BossBouncer, HP 40) and 11 (world 9, BossFinal, HP 100); type $26 helper in slot 11. The leading bonus digit is $C5/$C7/$D3. New Static code fetched: $A531-$A5E0, $919D, $8B68, $D66E. There were 0 fetches in Data regions. Worlds 4-8 were not visited: they share the hopper/flyer handlers already seen, so prospects are low.",
+  "evidence": "analysis/redirect/r03-a/evidence/boss_runs_log.json, boss_runs_cov_summary.json, boss_w2_arena.png, boss_w3_arena.png, boss_w9_arena.png",
+  "artificial": true,
+  "status": "visited",
+  "map_use": "Round 4 (pass-004): fetches cited as artificial-only evidence notes on Static code regions (L031); boss states 4/5/11 recorded as artificial-run provenance, not natural reachability."
+ },
+ {
+  "id": "S011",
+  "milestone": "Later-world boss arenas (worlds 4, 5, 6, 7)",
+  "route": "As S010 (analysis/redirect/r04-a/tools/boss_visit.py tgt) with tgt = RoundIndex of the last round of the world: 11 (4-3), 14 (5-3), 16 (6-2), 18 (7-2). Same 12 x 20f input chunks with lives/time refill.",
+  "budget": "~2000 frames each; Instruction coverage aggregate",
+  "result": "Boss type $27 in slot 10 with states 6 (world 4, BossFlyer, underwater), 7 (world 5, BossHopper), 8 (world 6, BossFlyer), 9 (world 7, BossHopper); HP 40 each; bonus digit $C9/$CB/$CD/$CF; type $26 helper in slot 11 (world 7 painted 4 cells with $70/$71/$78/$79). New artificial-only fetches of Static code: Obj08_Spin, LaunchDebris, SpawnProjectile_Debris, Sfx18 tail, BossWalk*/BossHitWall*, BossFireControl state-7 walk. 0 fetches in Data regions; no confidence<0.8 code, $977A or $A66B fetched.",
+  "evidence": "analysis/redirect/r04-a/evidence/boss_w4_8_log.json, boss_w4_8_cov_summary.json, boss_w4_arena.png .. boss_w7_arena.png",
+  "artificial": true,
+  "status": "visited"
+ },
+ {
+  "id": "S012",
+  "milestone": "World 8 boss (RoundIndex 19, 8-1, state 10)",
+  "route": "boss_visit_skip.py 19: $0033=18 then a story scene (mode 8, 'this will be our last battle') skipped with Start (3 presses) -> 8-1 in mode 5; $040C=3 creates no arena. Then w8_autoscroll.py: 8-1 played with [right,b]/[a] 300f chunks and lives/time refill.",
+  "budget": "~1500 frames of 8-1 play before stopping (with the instruction trace on, 1500 frames took about 12 minutes of wall time)",
+  "result": "Not reached: the x-3 sub-area shortcut does not apply to 8-1 (single round, flying-vehicle level); no boss after 1500 frames. The world-8 boss would use BossHopper_Run (state 10), already executed for worlds 1/5/7.",
+  "evidence": "analysis/redirect/r04-a/evidence/w8_story_scene.png, w8_8-1_no_arena.png, boss_w4_8_log.json (bv_19, w8_attempt_partial)",
+  "artificial": true,
+  "status": "attempted",
+  "deferred_reason": "needs either the 8-1 level length (play to the end without trace) or the arena-entry RAM contract for a level without sub-areas; low value because the handler is shared"
+ }
+]

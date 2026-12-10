@@ -1,0 +1,304 @@
+{
+ "version": 1,
+ "notes": "Inputs use emulator.input {buttons:[...]} (TK-001). Route steps: ['f',N]=step N frames; ['p',buttons,hold,after]=press for hold frames then release and step after frames; ['load',snap]; ['trace',bool]; ['dump',tag]. Traced runs: scratch/tracerun.py with trace.configure enabled capacity 0 kinds [Instruction]; outputs (coverage/contexts/edges) under traces/runN/. Snapshots: scratch/snaps/*.json and traces/run1/*.json (same-build, local).",
+ "routes": {
+  "run1": {
+   "file": "scratch/route1.json",
+   "start": "power-on (emulator.start)",
+   "traced_frames": "0-3916 (all)",
+   "evidence": "traces/run1/log.txt"
+  },
+  "run2": {
+   "file": "scratch/route2.json",
+   "start": "scratch/snaps/mission_select.json",
+   "traced_frames": "mission 4 (BASRA) full from select; missions 1,2,3,5,6 only ~400 frames after reaching flight",
+   "evidence": "traces/run2/log.txt"
+  },
+  "run3": {
+   "file": "scratch/route3.json",
+   "start": "scratch/snaps/precrash.json (flight2 + 5x(Up 200 frames + 10))",
+   "traced_frames": "crash -> sortie score -> awards -> game over -> +300",
+   "evidence": "traces/run3/log.txt"
+  },
+  "r1a": {
+   "file": "analysis/redirect/r1-a/experiments.json",
+   "start": "saved snapshots in analysis/redirect/r1-a/snaps/ and scratch/snaps/",
+   "notes": "artificial-state (RAM-patched) scenarios; helper scripts analysis/redirect/r1-a/h.py/run_exp.py; inputs use lowercase button names"
+  },
+  "pass002": {
+   "opt_cycle": {
+    "start": "scratch/snaps/options.json",
+    "route": "scratch/pass002/opt_route.json",
+    "patches": "none (natural)",
+    "frames": 308,
+    "trace": "Instruction, capacity 0",
+    "output": "scratch/pass002/opt_run/"
+   },
+   "two_player_crash": {
+    "start": "scratch/snaps/precrash.json",
+    "route": "scratch/pass002/twop_route.json",
+    "patches": "$0110=03 (GameMode two-player alternating) before first frame",
+    "frames": 1070,
+    "trace": "Instruction, capacity 0",
+    "output": "scratch/pass002/twop_run/",
+    "artificial": true
+   }
+  }
+ },
+ "milestones": [
+  {
+   "milestone": "boot logo + intro animation",
+   "route": "power-on, 1420 frames",
+   "status": "visited",
+   "evidence": "traces/run1 tag title"
+  },
+  {
+   "milestone": "title screen",
+   "route": "frame 1420",
+   "status": "visited",
+   "snapshot": "scratch/snaps/title.json"
+  },
+  {
+   "milestone": "game options (players/music toggles)",
+   "route": "title: p start 4/60; down,a,up,a",
+   "status": "visited",
+   "evidence": "traces/run1 tag options_name"
+  },
+  {
+   "milestone": "name entry",
+   "route": "options: p a 4/60; cursor moves + a",
+   "status": "visited"
+  },
+  {
+   "milestone": "rank screen",
+   "route": "name entry: p start 4/90",
+   "status": "visited",
+   "snapshot": "scratch/snaps/rank.json"
+  },
+  {
+   "milestone": "mission select (7 theaters)",
+   "route": "rank: f180; p start 4/120",
+   "status": "visited",
+   "snapshot": "scratch/snaps/mission_select.json",
+   "ram": "$0111 = mission index"
+  },
+  {
+   "milestone": "briefing map",
+   "route": "mission select: p a 4/120",
+   "status": "visited",
+   "snapshot": "scratch/snaps/briefing.json"
+  },
+  {
+   "milestone": "takeoff/runway HUD",
+   "route": "briefing: p start 4/120; f200",
+   "status": "visited",
+   "snapshot": "scratch/snaps/runway.json"
+  },
+  {
+   "milestone": "flight + air combat (gun, missile, MiG kill)",
+   "route": "runway: p a 120/30; p up 60/30; f300; p a 30/10; p b 4/30",
+   "status": "visited",
+   "snapshot": "scratch/snaps/flight1.json"
+  },
+  {
+   "milestone": "WSO navigation/target screen",
+   "route": "flight: p select 4/40 then p select",
+   "status": "visited",
+   "evidence": [
+    "analysis/redirect/r4-a/wso_rows_log.json"
+   ],
+   "result": " | r4-a (artificial ancestry, flight_m11, skill 3, no patches in run): PauseCursor 0/1/2 = DEFENSES/NAVIGATION/MISSILES; WeaponSelect $FF/0/1 = SIDEWINDER/AMRAAM/MAVERICK; DecoySelect $FF/1 = FLARES/CHAFF; NavDestination 1/0/$FF = TARGET/BASE/BAIL OUT (analysis/redirect/r4-a/findings.json)."
+  },
+  {
+   "milestone": "pause",
+   "route": "flight: p start 4/30 x2",
+   "status": "visited",
+   "result": "no distinct screen captured",
+   "note": "r1-a: Start in flight is the decoy button (DropDecoy), not pause; pause screen reached differently (not retried)",
+   "history": [
+    {
+     "round": "r3-a",
+     "result": "Select held >= ~20 frames and released opens the WSO/pause screen ($0100 = $2F). In the alternate (skill 3) layout it shows rows MISSILES MAVERICK, DEFENSES FLARES and BAIL OUT; Up on the NavDestination row selects BAIL OUT ($013F = $FF), and A resumes into screen $22 \"GENERAL PLAYER 1 BAILS OUT AND IS PICKED UP BY AIR FORCE SEARCH AND RESCUE / NO POINTS AWARDED\". The 4-frame presses used earlier were too short for FlightControls polling.",
+     "start": "analysis/redirect/r1-a/snaps/flight_m11.json (ARTIFICIAL ancestry)",
+     "evidence": [
+      "analysis/redirect/r3-a/pause_alt2.py",
+      "analysis/redirect/r3-a/pause_alt2_log.json",
+      "analysis/redirect/r3-a/shots/pause_alt_before_resume.png",
+      "analysis/redirect/r3-a/shots/pause_alt_resumed.png"
+     ]
+    }
+   ]
+  },
+  {
+   "milestone": "all 7 theaters to flight",
+   "route": "mission select: (p right 4/20) x k, k=1..6, then flight route",
+   "status": "visited",
+   "evidence": "traces/run2 tags mission1..6"
+  },
+  {
+   "milestone": "carrier mission (BASRA, index 4)",
+   "route": "run2 mission4",
+   "status": "visited",
+   "result": "takeoff + flight traced; carrier landing not reached"
+  },
+  {
+   "milestone": "crash -> sortie score -> awards -> game over",
+   "route": "flight2 snapshot; hold up (nose down) ~1260 frames",
+   "status": "visited",
+   "evidence": "traces/run3",
+   "snapshot": "scratch/snaps/awards.json"
+  },
+  {
+   "milestone": "target strike + landing (mission success)",
+   "status": "visited",
+   "route": "flight1 snapshot; $21=0, $29=23 (approach home carrier from south), 160 frames -> analysis/redirect/r1-a/snaps/prelanding_libya.json; $06E0/$06E1=0 (primary destroyed); 1200 frames",
+   "result": "landing cut-scene, carrier deck scene, debrief LANDING SCORE (artificial: target destruction simulated)",
+   "evidence": "analysis/redirect/r1-a/exp_land_over.json"
+  },
+  {
+   "milestone": "promotion / medals screen",
+   "status": "visited",
+   "route": "analysis/redirect/r1-a/snaps/debrief_libya_success.json; $0170 Score=600; a presses",
+   "result": "'YOU ARE PROMOTED TO MAJOR', medal ceremony (Air Force Achievement Medal)",
+   "evidence": "analysis/redirect/r1-a/exp_promo.json"
+  },
+  {
+   "milestone": "two-player alternation",
+   "status": "visited (artificial)",
+   "result": "PlayerStatusScreen two-player paths executed (18:$8D3D, $8E59 fully; $8D5C, $8E7B, $8973 partially), 30:$CC6E, 31:$E1FA; artificial RAM-patched scenario, not natural reachability. Natural two-player start from options GameMode 3 not attempted.",
+   "note": "r1-a: not retried; GameMode 2 TWO PLAYER TEAM PLAY / 6 SAVED PILOT COMPETITION selectable with left/right on options",
+   "route": "pass-002: scratch/snaps/precrash.json + write $0110 GameMode=3, then scratch/pass002/twop_route.json (up 210f, crash, A/A/Start/A/A every 150f); traced 1070 frames",
+   "evidence": [
+    "scratch/pass002/twop_run/contexts.json",
+    "scratch/pass002/twop_run/log.txt",
+    "scratch/pass002/twop_run/twop_end.json"
+   ]
+  },
+  {
+   "milestone": "ending / credits",
+   "status": "visited",
+   "route": "final mission 11 success: analysis/redirect/r1-a/snaps/prelanding_m11_over.json then a presses",
+   "result": "no distinct ending sequence exists: debrief, awards (all medals), pilot code, HIGH SCORE OF THE DAY with scrolling staff credits, ACE rank screen, back to mission select; static check of MissionId comparisons finds no ending branch",
+   "evidence": "analysis/redirect/r1-a/exp_land_m11_over.json, shots/m11post_*.png"
+  },
+  {
+   "milestone": "landing with sortie continue (refit, new take-off)",
+   "status": "visited",
+   "route": "analysis/redirect/r1-a/snaps/prelanding_libya.json, 900 frames",
+   "evidence": "analysis/redirect/r1-a/exp_land_continue.json"
+  },
+  {
+   "milestone": "land-runway landing (non-carrier mission 2)",
+   "status": "visited",
+   "route": "mission select +$0115=6,$0111=2; flight; $21=0,$29=101 -> analysis/redirect/r1-a/snaps/prelanding_m2.json; $06E0=0,0; 1100 frames",
+   "evidence": "analysis/redirect/r1-a/exp_land_m2_over.json"
+  },
+  {
+   "milestone": "carrier landing",
+   "status": "visited",
+   "route": "as mission success (LIBYA and mission 11 are carrier missions, MapTileInfo bit 4)",
+   "evidence": "analysis/redirect/r1-a/exp_land_over.json"
+  },
+  {
+   "milestone": "pilot code (password) display and high-score/credits screen",
+   "status": "visited",
+   "route": "after debrief, a presses",
+   "evidence": "analysis/redirect/r1-a/shots/post_2.png, post_3.png"
+  },
+  {
+   "milestone": "password entry (saved pilot)",
+   "status": "visited",
+   "route": "options: right x3 (GameMode 4), a, start (name) -> ENTER SAVE CODE; write ASCII code at $0182-$0191, start",
+   "result": "code 200D141B11441545 restores score 9000, rank 11 (GENERAL), skill 3",
+   "evidence": "analysis/redirect/r1-a/exp_password.json, analysis/redirect/r1-a/password.py"
+  },
+  {
+   "milestone": "bonus missions 6-11 (later levels)",
+   "status": "visited",
+   "route": "analysis/redirect/r1-a/snaps/mission_select_rank11.json; $0111=6..11; a, start, take-off route",
+   "result": "all six briefings and flights reached; alt HUD at skill 3",
+   "evidence": "analysis/redirect/r1-a/shots/brief_m*.png, flight_m*.png"
+  },
+  {
+   "milestone": "decoy drop / gun",
+   "status": "visited",
+   "route": "flight1: start held 12 frames + release; a 30 frames",
+   "result": "DecoyStock 24->23, timers 112; GunAmmo 235->233"
+  },
+  {
+   "milestone": "options screen GameMode cycling (natural)",
+   "status": "visited",
+   "route": "pass-002: scratch/snaps/options.json (round-1 natural route) then scratch/pass002/opt_route.json: 30f, Right x6, Select, Left (4f press/40f gaps); traced 308 frames",
+   "result": "DrawGameModeText 17:$BBEE dispatch and SetScreenContinuation stubs 18:$93B2/$93B7/$93BC/$93C1 + common code $93C3-$946E executed naturally with prg_banks [18,17,30,31]",
+   "evidence": [
+    "scratch/pass002/opt_run/contexts.json",
+    "scratch/pass002/opt_run/opt_cycled.json"
+   ]
+  },
+  {
+   "milestone": "take-off animation: boarding ladder retracts, canopy closes (natural, no buttons)",
+   "status": "visited",
+   "route": "round-2 redirect r2-a: scratch/snaps/mission_select.json, no patches; A 4f+120 -> briefing; Start 4f+10; then 260 frames with no buttons (holding A/B/Select/Start skips the animation, which is why the r1-a route never ran script frames $10-$15)",
+   "result": "TakeoffScreen script frames $10-$14 run ScreenState 8-$0C (DrawFixedText ladder columns), $15 ScreenState 6 canopy, $17 end; sound $1A plays DMC sample A ($C000-$C2D0, 721 DMA reads); prg_banks [18,17,30,31]",
+   "evidence": [
+    "analysis/redirect/r2-a/takeoff_trace_nat.py",
+    "analysis/redirect/r2-a/takeoff_nat_cov.json",
+    "analysis/redirect/r2-a/takeoff_nat_dma.json",
+    "analysis/redirect/r2-a/shots/takeoff_fixedtext_montage.png"
+   ]
+  },
+  {
+   "milestone": "horizon roll selecting bank-4 art",
+   "status": "visited",
+   "route": "r2-a takeoff_horizon4.py: same start with $0115=11,$0111=0 patches (artificial), takeoff, A 120f + Up 60f, 300f, then Read trace of bank 4 while holding Left 120f then Right 120f",
+   "result": "bank-4 CPU reads (e.g. $9880 = record 22) with prg_banks [4,3,30,31] at HorizonView $A0-$B0",
+   "evidence": [
+    "analysis/redirect/r2-a/readtrace_horizon_bank4_c.json",
+    "analysis/redirect/r2-a/takeoff_horizon4.log"
+   ]
+  },
+  {
+   "milestone": "natural guided-missile kill (B with target lock)",
+   "status": "visited",
+   "route": "analysis/redirect/r3-a/missile_nat.py scratch/snaps/flight1.json missile_nat 450 (natural; flight1 from power-on route1; no RAM patches): B 4f/6f while TrackedObjPtr+1 != 0, A 20f bursts; trace aggregates",
+   "result": "5th B press launched (MissileStockC 30->29, ActorFlags+$40 $04E2 = $81); missile downed an aircraft (PlanesDowned $017F 0->1) by frame 290. Deterministic replay verified (identical coverage, 5817 keys).",
+   "evidence": [
+    "analysis/redirect/r3-a/missile_nat_log.json",
+    "analysis/redirect/r3-a/static_coverage_gain.json",
+    "analysis/redirect/r3-a/shots/missile_nat_final.png"
+   ]
+  },
+  {
+   "milestone": "debriefing after a kill (PLANES DOWNED / TARGET VALUE)",
+   "status": "visited",
+   "route": "analysis/redirect/r3-a/exp2.py debrief: end state of missile_nat, hold Up until SortieEnd (crash, SortieEnd=1 at frame 1140), then 900 traced frames",
+   "result": "Debrief $29: PLANES DOWNED 1, TARGET VALUE 20000 (skill 0 -> SkillValueTable 2 x 10000), all four corner panels show an aircraft with a missile trail (block $A7D9). Waits for A.",
+   "evidence": [
+    "analysis/redirect/r3-a/shots/debrief_02040.png",
+    "analysis/redirect/r3-a/debrief_log.json"
+   ]
+  },
+  {
+   "milestone": "missile fired below altitude 4",
+   "status": "visited (artificial)",
+   "route": "analysis/redirect/r3-a/exp2.py lowB: flight1 + write $1A/$1B = 3,0; B presses. Control exp2.py lowctl (same patch, no B, 120 f: no sortie end)",
+   "result": "Launch consumed a missile (30->29), SortieEnd=$81, crash sound $18; debrief shows CRASHED with crash-site corner pictures and TARGET VALUE 0. The control run with the same altitude but no B press did not end the sortie.",
+   "evidence": [
+    "analysis/redirect/r3-a/lowB_log.json",
+    "analysis/redirect/r3-a/lowctl_log.json",
+    "analysis/redirect/r3-a/shots/lowB_00050.png",
+    "analysis/redirect/r3-a/shots/lowB_00650.png"
+   ]
+  },
+  {
+   "milestone": "alternate-layout Select combinations (weapon type, decoy kind, throttle)",
+   "status": "visited (artificial ancestry)",
+   "route": "analysis/redirect/r3-a/pause_alt2.py: Select+Right/Left/Up/Down/A/B and Right/Left 30f each from flight_m11",
+   "result": "FlightControls alt-layout combination block 16:$8088 fetched 88/97 instructions and the PanelEvent handlers 1:$B317/$B373/$B3A0/$B3B9 were fully fetched (instruction coverage). RAM effects of the combinations were not logged (the script sampled $40-$4F, not WeaponSelect/DecoySelect/Throttle); WeaponSelect $15 stayed $FF during the combinations and changed only in the pause menu.",
+   "evidence": [
+    "analysis/redirect/r3-a/pause_alt2_log.json",
+    "analysis/redirect/r3-a/static_coverage_gain.json"
+   ]
+  }
+ ]
+}

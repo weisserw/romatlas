@@ -1,0 +1,149 @@
+[
+ {
+  "id": "S-001",
+  "milestone": "Power-on, boot and title screen",
+  "status": "visited",
+  "route": "emulator.start; trace.configure enabled=true capacity=0; step 120 frames (no input). Snapshot exported: traces/snap_title.json (same-build snapshot).",
+  "observed": "Title 'DYNOWARZ Destruction of Spondylus' with START / PASS WORD menu; PRG context [6,7,14,15] (16K bank 3).",
+  "evidence": "traces/round01-observed-aggregates.json"
+ },
+ {
+  "id": "S-002",
+  "milestone": "Stage 1 start (on-foot lab section)",
+  "status": "visited",
+  "route": "From title: emulator.input {buttons:['start'],port:1} 2 frames, release; ~120 frames. Snapshot traces/snap_st1_start.json.",
+  "observed": "ST 1 HUD, ENERGY/BARRIER/WEAPON GUN 1, player in lab. Inputs exercised: right/left/up/down with A/B in 15-frame chunks.",
+  "evidence": "traces/round01-observed-aggregates.json"
+ },
+ {
+  "id": "S-003",
+  "milestone": "All 29 scene table entries (stages 1-7 on-foot, dinosaur and boss sections)",
+  "status": "visited",
+  "route": "Artificial: load title snapshot, hold Start 2 frames, release, emulator.run_until PC=$C0EA (max 1e6 ops), emulator.memory.write $84=<1..29>, trace on, 120 frames of cycling inputs [(right,b),(right,a),(right),(right,b,up),(left,b),(right,a,b),(down,b),(right,b)] x15 frames.",
+  "observed": "Scenes load with distinct graphics; 'ST n' advances every 4 scenes (scene 6 = ST 2, scene 28 = ST 7). Player deaths ($B6=1) in scenes 5,9,13,17,21,25,29 (on-foot sections) within 120 frames. Unique observed instruction count grew 5909 (scene 1) -> 8237 (scene 29); gains were small after scene 11.",
+  "evidence": "traces/round01-observed-aggregates.json; scene screenshots were scratch-only (deleted)"
+ },
+ {
+  "id": "S-004",
+  "milestone": "Game over / password display",
+  "status": "visited",
+  "route": "Natural consequence of player death in scene 29 route above.",
+  "observed": "GAME OVER screen with PASS WORD 6425.",
+  "evidence": "scenario S-003 log"
+ },
+ {
+  "id": "S-005",
+  "milestone": "Ending / staff credits",
+  "status": "visited (artificial)",
+  "route": "From the stage-1 snapshot taken after 120 frames of play, emulator.memory.write $B6=3 (main loop exit code other than 1/2 -> 16K bank 3 $8014); run 12 x 60 frames, Start pressed at chunks 4 and 8.",
+  "observed": "Staff credits with dinosaur artwork (EXECUTIVE PRODUCER..., DIRECTOR/MUSIC/PROGRAMMER pages). +~200 new instructions in 16K bank 3.",
+  "evidence": "traces/round01-observed-aggregates.json"
+ },
+ {
+  "id": "S-006",
+  "milestone": "Password entry menu",
+  "status": "visited",
+  "route": "From title: Down 3 frames, Start 3 frames; then up,up,right,a,down,a,right,up,a,left,b,start (3 frames each, 12-frame gaps).",
+  "observed": "PASS WORD field '000' shown under the menu; scripted inputs returned to the title (password not accepted / format unknown).",
+  "evidence": "traces/round01-observed-aggregates.json",
+  "next": "L-007",
+  "history": [
+   {
+    "round": 1,
+    "phase": "redirect",
+    "note": "Format decoded from bank-3 PasswordEntry: Up/Down change digit (+1/-1 mod 10), Left/Right move the 4-digit cursor, Start checks. Earlier attempt failed because it pressed A/B and Start prematurely."
+   }
+  ]
+ },
+ {
+  "id": "S-007",
+  "milestone": "Natural boss defeat / stage transition ($B6=2)",
+  "status": "visited (artificial)",
+  "reason": "Not attempted this pass; needs boss HP RAM contract (redirect).",
+  "next": "L-007",
+  "notes": [
+   "Round 2: still deferred - all bytes are now classified, the boss/stage transition code is already statically and (scene patch) observed classified; natural boss defeat would only add reachability evidence. Retry when commentary/redirect needs a natural $B6=2 route.",
+   "Round 2 redirect r02-a: achieved with RAM patches. Contract found: fixed-screen scenes 5,9,...,29 are rooms selected by CameraX+1 ($5A); SpawnInitialObjects ($C55A) spawns the room's list; the boss (kind $18, sprite set $19, health 50) is in the last room (scene 5 room 3, scene 29 room 8). A natural transition arms walk-in DemoScript 3 ($0490=3,$0491=0,$0492=0; CheckSceneExit $E5FA); without it the player falls at the start (explains round-1 deaths in scenes 5,9,..,29). After defeat (BossDefeated $A3=1) warp records with flag bit0 lead left through the rooms and the room-0 pit record (flags $81) returns to the previous dino scene (SceneIndex-1, SceneExitCode 2); its exit zone (alternate rect, CheckExitZone inc SceneIndex) ends the stage via BossSceneEnd.",
+   "Round 3 disassembly: post-defeat route replayed from analysis/redirect/r02-a/snap/boss_defeated_5_snap.json with tools/r03_cover.py. The replay reproduced exactly: 4794 fetch offsets, ends in scene 6 with $B6=2; traces/round03-cover-s5.json. Fetched instruction starts were used for L-019 (Observed in an artificial scenario).",
+   "Round 3 redirect r03-a: password check resolved. analysis/redirect/r03-a/scene_end_s5.json reads the PPU nametable on the PASS WORD screen: row 15 tiles 6,5,4,2 = digit+1 for 5,4,3,1 = PasswordTable entry 1 (5431). The '5481' reading came from the rendered glyph of tile 4, whose left side is closed at screenshot scale. There is no data or commentary error. The same run traced the scene-end chain; see L-020."
+  ],
+  "route_r02": "boss.py 5 100 std 6 room=3 (title snapshot, Start, run_until PC=$C0EA, $84=5, $0490..2=3,0,0, run_until PC=$C55A, $5A=3); boss_hit.py 150 120 60 (boss health +$0A=0, player placed X=150 Y=120 each 10 frames, Right+B/A; player health $060A refilled); boss_exit.py 160 (player placed on the left warp tile X=$08 Y=$B8 with Left in rooms 3..1, then X=$20 Y=$E4 in room 0; scene 4 played with Right+A/B).",
+  "observed_r02": "BossDefeated set 10-20 frames after the patch (boss health -> $FD); warp back to scene 4 (dino, BossDefeated) and its exit -> SceneExitCode 2, SceneIndex 6, PASS WORD screen (digits rendered '5481'; PasswordTable says 5431 for stage 2 - glyph reading uncertain). Fetches observed at CheckWarpZones exit $E6F8, CheckSceneExit $E5A8/$E5D7, CheckExitZone $E8E6/$E8EA, BossSceneEnd $E9FA-$EA05.",
+  "evidence_r02": [
+   "analysis/redirect/r02-a/boss_s5_6_room3.json",
+   "analysis/redirect/r02-a/boss_hit_s5.json",
+   "analysis/redirect/r02-a/boss_exit_s5.json",
+   "analysis/redirect/r02-a/boss_hit_s5_defeat.png",
+   "analysis/redirect/r02-a/boss_exit_s5_end.png",
+   "analysis/redirect/r02-a/warps.py",
+   "analysis/redirect/r02-a/spawnbosses.py",
+   "analysis/redirect/r02-a/s5probe_none.json",
+   "analysis/redirect/r02-a/s5probe_none_demo.json"
+  ]
+ },
+ {
+  "id": "S-008",
+  "milestone": "ROM data-read sampling",
+  "status": "attempted",
+  "route": "trace.configure kinds=[Read] space=rom + trace.stream (64 MB cap) for scenes 1-3, 15-45 frames.",
+  "observed": "Stream cap reached in ~15 frames (~350k ROM reads per 15 frames); 3480 unique read offsets sampled. Too costly for full coverage.",
+  "evidence": "traces/round01-rom-reads-sample.json"
+ },
+ {
+  "id": "S-009",
+  "milestone": "Password stage select (natural inputs)",
+  "status": "visited",
+  "route": "python3 analysis/redirect/r01-a/pw.py 5431 | 6425 : import traces/snap_title.json; Down 3f, Start 3f (password menu); per digit Up x d (3f press/6f gap), Right between digits; Start; 8x30 frames.",
+  "observed": "5431 -> SceneIndex $84=6, PlayerForm $5B=0 (dino), 'ST 2' HUD, context [4,5,14,15]; 6425 -> $84=26, $5B=0. Confirms PasswordStageScenes and PlayerForm 0 = dino in ordinary play.",
+  "evidence": "analysis/redirect/r01-a/pw_5431.png, analysis/redirect/r01-a/pw_6425.png"
+ },
+ {
+  "id": "S-010",
+  "milestone": "Ending credits via password 9425 (natural inputs)",
+  "status": "visited",
+  "route": "python3 analysis/redirect/r01-a/pw_ending.py: same password route with 9425; ROM Read+Instruction trace restricted to 8K bank 7 (file 0x0E010-0x10010); 40x30 frames, Start tapped every 8 chunks.",
+  "observed": "Staff credits with dinosaur artwork (EXECUTIVE PRODUCER / PRODUCER ...). Built-in cheat route; not a natural game completion. Bank-7 reads: see pw9425_bank7_reads.json.",
+  "evidence": "analysis/redirect/r01-a/pw9425_*.png, analysis/redirect/r01-a/pw9425_bank7_reads.json"
+ },
+ {
+  "id": "S-011",
+  "milestone": "Sound test via password 1965",
+  "status": "visited",
+  "route": "python3 analysis/redirect/r01-a/sndtest.py 1 6 : password 1965, B selects track (1..$23; tracks 12+ index past MusicHeaderPtrs into SfxHeaderPtrs), A plays; Instruction trace on file 0x0857C-0x08A62 for 240 frames per track.",
+  "observed": "Track 6 (music 6, uses FD): FD handler $8681-$868D fetched (6 instruction starts). Track 1: no fragment fetches in 240 frames.",
+  "evidence": "analysis/redirect/r01-a/sndtest_fetches.json"
+ },
+ {
+  "id": "S-012",
+  "milestone": "Sound test sfx with $F5 commands (password 1965) - round 2",
+  "status": "visited",
+  "route": "python3 tools/r02_sndtest.py 28:240 35:240 1:900 (title snapshot traces/snap_title.json; Down+Start to password, digits 1,9,6,5 via Up/Right, Start; B advances track, A plays; Instruction trace on file 0x0857C-0x085E0; frame budgets per track as given)",
+  "observed": "Tracks 28 (sfx 17) and 35 (sfx 24): SndCmd_SetPeriod $856C-$859D fully fetched within the first 60 frames. Track 1 (music 1, contains $F6): no fetch of $85B0 handler within 900 frames (F6 occurs later; emulator ~4-5 frames/s through the bridge, longer run judged not worthwhile).",
+  "evidence": "traces/round02-sndtest.json",
+  "round": 2
+ },
+ {
+  "id": "S-013",
+  "milestone": "Sound command $F6 (SndCmd_SetTimer) at runtime",
+  "status": "visited",
+  "route": "python3 analysis/redirect/r02-a/sndtest_f6.py 3600 (password 1965 sound test, natural inputs, A on track 1; stops at first fetch)",
+  "observed": "All 13 instructions of $85B0-$85CD fetched in the chunk ending at frame 1560; music channels 4/5 pointers just past F6 at $9073/$9100; SndChanFlags $08 -> $0C. The opening section repeats once (~780 frames) before F6 is reached.",
+  "evidence": "analysis/redirect/r02-a/sndtest_f6.json"
+ },
+ {
+  "id": "S-014",
+  "milestone": "Final boss (scene 29) defeat -> ending via the game's own path",
+  "status": "visited (artificial)",
+  "route": "boss.py 29 4 std 29 room=8; boss_hit.py 150 120 60; boss_exit.py 200 (same contract as S-007 round 2; 8 rooms back, warp to scene 28, exit zone)",
+  "observed": "Boss (slot 3, kind $18) destroyed -> BossDefeated; warps back through rooms 8..0 -> scene 28 (dino, BossDefeated) -> exit zone: CheckExitZone increments SceneIndex to $1D, CheckSceneExit $E5A8 selects SceneExitCode 3 -> Bank3_Ending: staff credits (EXECUTIVE PRODUCER..., dinosaur artwork). Context [6,7,14,15]. Not a natural playthrough (health/position/room patches).",
+  "evidence": [
+   "analysis/redirect/r02-a/boss_hit_s29.json",
+   "analysis/redirect/r02-a/boss_exit_s29.json",
+   "analysis/redirect/r02-a/boss_exit_s29_end.png",
+   "analysis/redirect/r02-a/boss_hit_s29_defeat.png"
+  ],
+  "notes": [
+   "Round 3 disassembly: post-defeat route replayed from analysis/redirect/r02-a/snap/boss_defeated_29_snap.json with tools/r03_cover.py. The replay reproduced exactly: 5020 fetch offsets, ends in scene 30 with $B6=3 (ending); traces/round03-cover-s29.json. Fetched instruction starts were used for L-019 (Observed in an artificial scenario)."
+  ]
+ }
+]
