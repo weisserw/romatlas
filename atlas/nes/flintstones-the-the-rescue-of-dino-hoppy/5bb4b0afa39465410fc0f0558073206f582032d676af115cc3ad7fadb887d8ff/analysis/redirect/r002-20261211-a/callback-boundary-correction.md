@@ -1,0 +1,5 @@
+# Final callback boundary correction
+
+Final primary boundary audit corrected the preliminary95entry interpretation. EntityDispatchState CPY#$60/JMP$b792 independently limits the primary type domain to$00..5f (96), not95. Reader$e1f5 uses low$e2f7 and high$e356. Arrays overlap one byte: low[95] at$e356=$30 is also high[0]=$30. This reserves an invalid type0 target$3005 while valid type5f uses low$30/high[$e3b5]=$86 =>bank12$8630. The newly inspected175byte routine$8630..86df therefore has an explicit table entry in addition to its static entity-state contract. First high table byte is not proof all primary slots invalid.
+
+High[95] is physical$01e3c5/CPU$e3b5 byte$86. It is data, not an STX prefix. The following byte$e3b6=$60 is an orphan RTS encoding, not part of either96entry array and not a proposed code entry. The earlier linear decode at$e3b5 produced STX$60 by consuming this data high byte and orphan byte; that preview is not a classification. Final generic data stops physical$01e3c6; orphan$01e3c6 stays unknown. Following real callback type35 enters$e3b7. This localizes uncertainty and avoids both broad table rejection and overextending data by one byte.

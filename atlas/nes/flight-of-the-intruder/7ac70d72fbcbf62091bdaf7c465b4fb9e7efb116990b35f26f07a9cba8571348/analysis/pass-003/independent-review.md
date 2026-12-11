@@ -1,0 +1,15 @@
+# Round3 independent structural acceptance review
+
+Reviewed actual current-source consumers and exact physical proposal decodes under supplied effective banks, separately from reachability. All22 proposals/465 bytes accepted (432 Code,33 Data), Static only. Independent configured-binary decoding establishes219 instruction boundaries and exact outgoing accepted continuations; it is corroboration, not the role proof.
+
+84AF two-cell extent follows actual LDY1/decrement consumer and prior84AE RTS.84B1 four-cell OAM seed follows LDX3/downcount consumer and next84B5 entry.917B domain is explicitly clamped to0..6 before X use and ends at independent9182. These data role proofs discriminate operand-like bytes from code.
+
+9CA4 has three concrete pointers within the independently bounded A8DD..A8F9 fourteen-word callback array and matches accepted return-only callback representation. This does not justify9CF8.9CA5 has complete71-byte queue body ending RTS, balanced temporary stack and two local indexed arrays: incoming0799 in0..6 yields X0..5 after DEC/reset5; slotY0..2 is supplied by accepted status dispatch. Four-byte queue capacity is a precondition. Both arrays have encoded origins and complete six-cell domains. Arbitrary phase inputs/natural production are unproved separately.
+
+Inspected AD35 actual PLA/ADC1/STA low/PLA/ADC0/STA high/RTS: it removes only its immediate emitter frame. ACF2 has its own JSR frame before jumping savedPC. A further AD35 emission yields through that frame toACEB; finishing/resuming guarded reader also returns through it. Ordinary pending-nonnegative plus completion/delay-negative path directly returns viaAD34 toACF1. AB5D uses this guarded normal service contract. No universal ACF2 return assumption.
+
+The standalone helper bodies have independent state/representation correspondence: matched axis accumulator/reflection/reset siblings; exact25 stride4 OAM Y cells; shadow-mask/page3 DMA service; six fieldwise exchanges and separate six indexed group exchanges; explicit six-row/six-cell queue headers; actor type14 table entry and matching actor fields with preservingD341/E426 callees; binary-angle low-six lookup/top-two quadrant representation and bounded decimal converter. Each body's control and stack closure is intact. Angle constants are exact0/90/180/270 low/high arrays ending at9DE4; ROL three times then AND3 removes incoming carry from result. Generator identity is not claimed.
+
+C480 is independently supported by installed49/4A control-pointer fields and neighboring45/47 trampolines. Fixed bank14 context alone suffices; indirect targets and switchable banks remain unresolved. No discovery beyond this boundary.
+
+No unchanged gameplay replay: existing later-flight/victory artificial visits and corrected landing-negative evidence remain applicable. No new incoming landing contract is present. Residual20 bytes in7 intervals remain materially ambiguous; this is a bounded connected acceptance pass, not terminal exhaustion. No toolkit issues found.

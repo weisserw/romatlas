@@ -1,0 +1,31 @@
+# Round004 disassembly handoff
+
+**One substantial disassembly pass complete; ROM incomplete. Full changed current-source commentary next, then redirect. Final editorial acceptance remains pending.**
+
+ROM classification: 93.67% (122789 / 131088 bytes classified; 8299 bytes unknown).
+
+Accepted5325previouslyunknownbytes=871Code+4454Data,73annotations. Totals33680Code/89109Data, all2845regions have evidence. Exact [per-bank counts](../round-004/classification-report.json), [unknown complement](../round-004/unknown-complement.json), [residual evidence ledger](../round-004/unknown-ledger.json). Static provenance only, zero new actual fetch evidence; execution coverage unchanged.
+
+Current state/map/freshcheckpoint SHA256 **866bca3303add36a1ef5ff5abd192a04496fb03d14f0ad95f76d6ad8a830feb8**. Actual final checkpoint **round-004-disassembly-verified**: [verification](../round-004-disassembly-verified-verification.json), [map](../../maps/round-004-disassembly-verified.json), [generated source](../../generated/round-004-disassembly-verified/game.asm). map.validate passed both before saving and after reloading saved state; [post-save identity](../round-004/post-save-validation.json) confirms current/state/checkpoint identity and byte_identical=true. Input SHA2563ff7f1d20d8e13c6d10b757c5b8d3edffb87d907e5ff0591b0806fd1d0f1c1c2 unchanged.
+
+Both R3 ready leads independently reviewed and marked verified with exact acceptance counts in [leads.json](../leads.json); R3 structural lead has one localized exception, **physical1AF69/CPUAF59 RTS remains Unknown**. See [independent review](../round-004/independent-review.md), [fresh438instruction/context audit](../round-004/instruction-audit.json), [annotations](../round-004/annotations.json). All4454Data bytes independently matched immutable backing, and full bounded windows/patterns/references/boundaries inspected. Existing provenance preserved.
+
+Independent decisions and commentary-sensitive corrections:
+
+- Rooted TXS fallthrough1A26E RTS is Code without claiming its exposed return destination. Matching-action A47D returns without stack/mapper mutation, supporting E943 conditional suffix. Its mismatching escape remains distinct.
+- Fixed D7CA/DA2C branch paths restore BFshadow6 through C00B; exact temporary[10,11,14,15]/restored[12,13,14,15] physical views retained. E985 PHA/LDY5 establishes saved-A mapper5 CF suffix. CF adjustment's sign arm subtracts1 then enters common add1: net offsets4/5, not symmetric +/- adjustment.
+- Actual identity38/header855C->90B0=01,00,88,06,00, opcode1 DFF0 two-byte advance and bank3ordinal0 ordinary sound contract support localized A53F RTS. No universal D013/DE88 return or ordinary A47D escape claim.
+- AF61 finite threshold decision and phase/mode3 writes, AF50 compare/internal AF84 sound/phase branch, AF92 known PPU queue copy17 support static routine structure independently of callers. AF92 immediate BNE skips load for slot17: caller A supplies that queue byte, then template16..0 copied. Unknown AF8F/AF90 overlapping entry remains outside claim.
+- **AF59 exception:** redirect walker treated all even C018..C118 wrappers universally ordinary. C0CC with BE0 selects bank5ordinal2/B980 whose B983/B911/B1EB graph targets remain unresolved. The equality-call continuation RTS lacks a separate compatible finite return/extent discriminator; retain only that byte. AF50 prefix and mismatch/internal-helper continuation remain accepted. New R4-AF59-RETURN lead records localized obstacle and reopening recipe; natural caller is not a prerequisite.
+- Fixed F7C0/F7D7/F831 role supported by timer/frame branches, bounded8-byte OAM copy, F8 hide-fill, recognized queue and finite bank3 packet pointers. **F853 index0 word608E overlaps Code**; no complete16entry valid sprite-pointer domain. Nine sprite row pointers F855..F865, then F867/F869 select F7B0/F7B8; F86B/6D/6F/71 select bank3 PPU rows8EA1/8EA6/8EAB/8EB0. Corrected original proposal's F86B sprite-pair statement in actual annotations. Supported sprite selectors1..11 remain static preconditions. Newly accepted bank3 8E15 copies count+3 packet rows and appends queue terminator.
+- PPU rows, AF template17, F32C sound selectors16 and FFF5 X4..0 five-value lookup have independent bounds; generic data elsewhere asserts non-code pattern only, with no invented waveform/codec/full selector domain.
+
+Connected current/new control and data references were followed through ordinary routines and already established downstream structures. Actual stops are bank5opcode4/overlapping graph layouts, standalone941A caller-stack consume, unresolved selected DE88 headers for other callers and ambiguous mixed/signature/trailer seams. No new discriminating entry or gameplay method arose from those stops. This is an ordinary coherent batch handoff, **not terminal exhaustion**; use linked residual evidence in redirect instead of unchanged decoding or replay.
+
+Broad gameplay preserved: successful artificial stages7/13 and both terminal narratives; prior stages3/17 attempts without visible final player and zero new fetches. Exact saved routes/scenarios remain unchanged; no startup repetition, arbitrary state sweep or live capture this pass. No new external research needed for structural review.
+
+Prior commentary source/readability d42103de3d46ebd7310fef8b7f4c5d6dc0a3f1a3f7b43704e4bb2bff9870528d remains preserved for prior map, **not current-map readability acceptance**. Review all new5325bytes and affected dependents in full current-source commentary; final editorial remains pending.
+
+Orchestration history preserved: initial annotation rejected missing required id before mutation; unchecked subsequent shell command created input-only round-004-disassembly checkpoint with prior4aaa80map hash. This artifact is explicitly premature, not pass result; no deletion. Corrected id0 annotations then synchronously saved/exported and made separate final round-004-disassembly-verified checkpoint. No toolkit defect.
+
+No toolkit issues found:0confirmed/suspected bugs/grounded missing features, no blocker; [persistent report](../toolkit-issues.md). No toolkit/ROM edits, publishing, archive, deletion or cleanup. No active owned server/capture; disk26GiB free, round004evidence~1MiB. All internal state/source/assets/traces remain local.

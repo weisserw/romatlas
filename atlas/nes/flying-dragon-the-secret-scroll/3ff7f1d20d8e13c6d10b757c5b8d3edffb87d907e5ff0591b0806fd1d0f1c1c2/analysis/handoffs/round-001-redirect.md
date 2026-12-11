@@ -1,0 +1,29 @@
+# Round001 redirect handoff — ready combined batch
+
+Phase complete; **ready for independent disassembly**, not terminal exhaustion. Current ROM classification remains incomplete. No structural/source/ROM/toolkit changes, archive, publication or cleanup performed.
+
+Input checkpoint `round-001-final`; map/state SHA256 `ee8a5104b2b5379e7d103c7b35a5f724a489d55614ec37b04d4f43724444bc1c`. Commentary source SHA256 `b23980afa05c216bf8f54bab9f782160de2098fd16285a7c75e32518d5167469`; current-source readability complete, fresh prior byte-identical verification unchanged, final editorial acceptance pending. ROM SHA256 `3ff7f1d20d8e13c6d10b757c5b8d3edffb87d907e5ff0591b0806fd1d0f1c1c2` unchanged.
+
+Accepted counts unchanged: **60,138 classified =9,174 Code +50,964 Data;70,950 unknown**. Redirect proposes **19,102 previously unknown bytes =1,662 Code +17,440 Data**; accepted new bytes **zero**. Proposal union19,492 includes390 already classified same-role bytes; split/merge carefully, never overwrite whole existing regions. No proposed Code/Data overlap. Preserve Static provenance and separate artificial execution/natural reachability.
+
+Authoritative [proposals](../redirect/r1-20261211-contracts/proposals.json), [findings/contracts/rejections](../redirect/r1-20261211-contracts/findings.md), [exact unchanged unknown ledger](../redirect/r1-20261211-contracts/unknown-ledger.json), [leads](../leads.json), [scenarios](../scenarios.json). Attempt `analysis/redirect/r1-20261211-contracts`; [frontier/history](../redirect/r1-20261211-contracts/frontier.md). No need to replay unchanged experiments to review this batch.
+
+Seven ready leads:
+
+- **R1-STATIC-RETURNS:**76 exact missing INC ordinal-entry bytes join supported stack/bank-restoring wrappers. Use callee-specific return contracts, not blanket JSR fallthrough; exclude C48B/C00B/C3B2 from bank-preserving assumptions.
+- **R1-GRAPH-JOURNEY:** graph outer/family/node/substate dispatch domains, handler alternatives/completions, scene pointers/lists/packets; complete nine-handler side-scroller main graph through824E. Even034D flag fixes prior inherited tournament premise. Actual active platform player confirmed after source-prescribed intro completion; movement/actions exercised, snapshots saved.
+- **R1-AUDIO-DATA:** finite high3-bit command table/handlers, event/noise/packed-song/direct APU records and pointer containers. Song graph2,643 bytes closes without overlap/conflicts/pending edges.
+- **R1-LATE-ENDING:** F38B75/76 gate, phase23stage19->phase8, palette helper consuming exactly two stack parameters, AF34 route thresholds4/7/10/13. Both bad graph50 and alternate graph51 terminal narrative branches visually visited with source-supported artificial patches; full credits/natural completion unclaimed.
+- **R1-PPU-PACKETS:** filtered consumer-bounded packet batches (4,206+546 union bytes), plus bank5 graph packets. Local invalid standalone8BA3/96A6 interpretations retained; do not annotate raw unfiltered hypotheses or generalize their rejection.
+- **R1-ACTOR-SCRIPTS:** identity/state header containers and all145 header-root local command graph,2,971 bytes; explicit opcode widths/absolute/relative/page redirects, no conflicts/pending edges. Unsupported opcode4 apparent E220 target not selected and remains unknown.
+- **R1-STORY-TEXT:**50 pointer/container entries plus counted text and length-prefixed packet records,3,309 payload union bytes. Full8bit tile values permitted; only post-count byte is control. Shared previous terminal/next initial header remains data, not disjoint original layout.
+
+Exact bounded recipes and physical intervals/effective banks are in each lead/proposals. Independently validate parser semantics, record boundaries, inline data barriers, stack/callee/bank contracts and accepted-map overlaps. Root the complete compact artificial fetch contexts and inspect ordinary supported callee continuations **within the same disassembly batch**; do not artificially split each known handler into another round. Then complete current-source commentary and redirect again.
+
+Useful captures: `journey-active/step-2.png` and snapshot (visible platform player,C0=4,X56->64->48 under neutral/right+A/left+B12frames each); `ending-text-follow/text-59.png` (fake Mao narrative); `ending-good-gate/text-59.png` (WELL DONE RYUHI / YOUR MISSION IS). Complete context artifacts `journey-active-contexts-compact.json` (2,131 contexts), `ending-good-gate-contexts-compact.json` (1,232), plus earlier three compact context files. Artificial writes establish no execution by themselves.
+
+Remaining scope: natural global selector/state domains, exact original container partition, unsupported opcode4 reader/entry contract, detailed collision/world geometry and every later area, full credits playback. These are separate claims from locally established code/data roles. Selected graphs/records are closed; further broad state permutations would mostly repeat inspected systems. Ordinary callee discovery is included in the ready recipe; no supported actor/handler was reserved merely for a separate round. This is not a terminal incomplete handoff and invokes no terminal-exhaustion claim.
+
+Operational incident: three collector loops expected next_offset=null and repeated empty terminal pages after execution finished. Stopped all three sessions authoritativelyexit130, added12-page cap/total/empty/nonadvancing checks; subsequent collectors exited0. All files preserved. **Avoid recursive searches** through `ending-text-follow`, `journey-even-mode`, `journey-intro-follow`; use exact/compact artifacts. No active runtime/capture remains. Free disk26GiB; no scratch cleanup performed.
+
+No toolkit issues found (0 bugs/suspected bugs/missing features; no blocker). Collector error was analysis scripting, not toolkit behavior. [Report](../toolkit-issues.md).

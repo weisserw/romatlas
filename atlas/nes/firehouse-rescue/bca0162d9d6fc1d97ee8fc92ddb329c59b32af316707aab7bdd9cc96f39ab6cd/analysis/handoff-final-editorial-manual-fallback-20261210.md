@@ -1,0 +1,7 @@
+# Final Manual fallback editorial handoff — 2026-12-10
+
+Final editorial acceptance complete for all438 scaffold rows/473 meaningful units. Full inventory/source-gap check reused valid prior final review. Compared all current source and units to preserved accepted commentary; only the three Manual boundary comments changed, and all unit records remained identical. Reviewed those notes/inventory/dependencies and retained known uncertainty. Corrected a stale commentary inventory evidence phrase for region-397: descriptor flags ($2E), not frame. Source, frozen baseline, map/state and original ROM unchanged.
+
+Strict supported commentary.py audit passed ok=true,byte_identical=true,editorial_audit=true,438 reviewed regions,473 reviewed units; fresh rebuild matched original and reading-after.asm refreshed. Read-only archive.editorial_status complete=true,reasons=[] against current inventory/frozen baseline; archive not executed. Retained results, findings and exact SHA256 identities: analysis/final-editorial-manual-fallback-20261210/.
+
+Classification:65552/65552 mapped bytes,65547 evidence-backed+5 user-authorized Manual generic Data fallback,0 unclassified. Physical3331 length3,17014 length1,17135 length1 retain unproven original code-versus-data roles/meanings. No remaining readability/editorial range. Other prior semantic limitations and TK-001 preserved; no research redirect, toolkit/ROM edit, archive execution, publication, deletion or cleanup. Coordinator owns subsequent orchestration and document accounting.

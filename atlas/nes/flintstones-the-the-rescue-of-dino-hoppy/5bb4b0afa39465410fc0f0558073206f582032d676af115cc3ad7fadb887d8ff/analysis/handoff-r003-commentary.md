@@ -1,0 +1,17 @@
+# Round 3 commentary handoff
+
+Current-source readability is complete. ROM classification remains99.995676852342%:393215/393232bytes classified,17unknown. Rounded100.00% does not mean ROM completion.
+
+Entire prior commentary is preserved under analysis/round-3/commentary. Fresh current baseline/map/state remain dbd862a0da348cab0257b3fb3ea5cd5a1c618dd71ea074443e85f3a07fd031e4. Input SHA256 remains5bb4b0afa39465410fc0f0558073206f582032d676af115cc3ad7fadb887d8ff.
+
+All47698Code,83373classified header/vector/PRG Data and262144CHR bytes have current-source readability review. All4005scaffold regions reviewed;792meaningful code units contain exact covered_code_ranges totaling47698bytes,19data structures have source links and format/consumer notes. Preserved20516prior reviewed code bytes and3531exact scaffold credits; reviewed27182new Code plus29587new Data bytes.0uncovered classified code bytes; no deferred classified readability range. Unit hulls do not credit intervening data/unknown bytes. The CPU$9fffbranch crossing banks12/13and CPU$e000RTS continuing bank14code retain their exact instruction identities.
+
+Added427mechanical routine/continuation descriptions covering board selection/occupancy, intro choices/raster waves, stage/resource setup, player damage/knockback/death, court AI/actions/ball/targets, default actor state machines, allocation/collision/motion helpers, IRQ timing, renderer modifications, items/scene transitions/dialogue and sprite emitters. Added descriptive local table-consumer aliases and consistent task/entity subslot operands; scoped board/intro/raster/court/HUD overlays. Corrected old claims about unknown tails, pause/boundary/recovery/death paths, collision responses and dispatch bounds. Preserved valid prior prose and all19data structures rather than rewriting unchanged scope.
+
+Source explains96direct callback entries with overlapping low/high arrays,39extended handlers and21split variant handlers. Code-byte reads at court CPU$ad90and$b160remain explicit; no invented standalone tables. All17isolated$60residuals have honest local entry/flow versus non-code-role uncertainty, including$e3b6outside the callback high bytes. No structural changes or arbitrary RTS acceptance occurred.
+
+Game/actor/resource identities, natural selector production, full scene schemas, one court coefficient row and original intent of redundant/overwritten arithmetic remain unresolved mechanically in source/uncertainties. These are explained limitations, not deferred readability work. Reused primary contracts/pattern/consumer evidence; no runtime capture or natural-route proof added.
+
+Fresh final verify passed byte-identical: game.asmbb4a332124de409bf72bcde6a9b211b92c13445632c006c129960c5094df5b20; symbols.inc039628b179c6f04bc2cd733364309ca7630dc8f759089a3e584351a42f2b6bb7. reading-after.asm refreshed. Reports: analysis/r003-commentary-verification.json, analysis/r003-commentary-scope.json, analysis/r003/commentary/checkpoints.json and units.json. Reproducible local editing inputs: preserved previous commentary, migrate/apply/refine, units.txt, tables.txt, polish.py and data-polish.py; live source/assets remain the deliverable for later porting.
+
+Next separate phase may assess the17residual structural questions using existing redirect contracts. Final whole-ROM editorial/archive acceptance remains pending; audit was not run. No toolkit/map/state edits, publication, archive preparation, external sharing or ROM changes. Toolkit issue report remains unchanged; no hardware/game compatibility claim follows.

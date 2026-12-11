@@ -1,0 +1,13 @@
+# User-directed five-byte fallback — disassembly handoff
+
+Scope: one disassembly pass, applying the explicit user-authorized batch-only fallback when no more than ten physical bytes remain. Independently recomputed complement from internal analysis/state.json before mutation:14429 length2,34292 length1,85825 length1,92149 length1; total5. Authorization permits generic Data, unknown meaning, Manual provenance; it does not supply Static/Observed evidence. No residual research was repeated.
+
+Applied four new Data regions through the configured binary's supported map.annotate `{region:...}` API; validated, saved analysis/state.json and exported maps/current.json. API transcript and before.json retain exact requests, authorization description, pre-mutation complement and hashes. Prior records remain unchanged. Historical SEC/RTS duplicate stub versus literal/padding ambiguity at14429..14430 and RTS-only stub versus literal/padding at the three singleton offsets remains unresolved. No execution or reachability inferred.
+
+ROM classification: **100.00% (163856 / 163856 bytes classified; 0 bytes unknown)** under the user-directed fallback. Separately, evidence-backed Static classification remains163851bytes (99.99694854018162%);5bytes are explicitly Manual fallback assertions. Code45464, Data85624, CHR Image32768; all589regions annotated. The authoritative new coverage.json supplies exact per-bank counts and hashes; historical analysis/current-audit.json is preserved as pre-fallback evidence.
+
+Fresh checkpoint maps/pass-004-manual-fallback.json and generated/pass-004-manual-fallback verified byte_identical=true in analysis/pass-004-manual-fallback-verification.json. Current internal state/export/checkpoint SHA2564c1598d079fe7d72573fd268c8969e358debbe3039bc7048c7bcf8bcf463015d. ROM SHA2569f01282adf20f1b3d431a1502a483c7fc2c5d215746fd37f4c2864fe62d2672c unchanged. Existing commentary source915c2611226283ff68796df1fc42535b853a4ae98fec85e105b76337d4c83474 unchanged pending next phase.
+
+Next: sequential commentary must reconcile the four formerly Unknown scaffold intervals with Manual Data fallback, preserve uncertainty and valid prior review credit, refresh readable source/review/location metadata and perform fresh fidelity verification. Final review/audit follows afterward. This disassembly handoff does not claim those phases complete or all bytes structurally proven.
+
+Toolkit: no new toolkit issues found. Existing NES-001 mapper66 runtime missing feature remains; execution coverage is unavailable, no gameplay/runtime success claimed. See analysis/toolkit-issues.md. No toolkit edit, archive, deletion, publication or commit performed. Local evidence/source/assets retained.

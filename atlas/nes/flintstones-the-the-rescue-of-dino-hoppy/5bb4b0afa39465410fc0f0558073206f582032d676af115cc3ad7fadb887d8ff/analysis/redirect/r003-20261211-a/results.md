@@ -1,0 +1,7 @@
+# Round 3 redirect results
+
+No supported proposal. All17single-byte60residuals retain Unknown; exact independent ledger and candidate-by-candidate review are in residual-ledger.json / rejection-review.md. Full current source21341instructions/47698bytes audited for direct/relative physical entry and indexed-read alternatives. Typed96/39/21/4dispatch targets do not enter residuals. A new30case JMP/RTS comparison distinguishes15accepted branch-targeted returns from15orphan60values. Single post-RTS and callback-trailer cases considered separately. Absence of a caller is not a universal rejection premise.
+
+Damage consumer at physical124282 / CPUe56a can arithmetically reach e3b6 for typec2 via basee2f4. This is explicitly NOT excluded. It supplies no independent complete damage-table extent or actual special-role evidence; forcing the index cannot discriminate inert60 from RTS reused as data. No useful additional method survives the localized review. Broad later/boss/court/ending scenarios reused, no unchanged replay.
+
+Proposed0, accepted0;393215/393232 classified (99.995676852342%),17unknown. Rounded100.00% is incomplete. ROM/map/source hashes unchanged; checkpoint.json records identities.8MiB evidence, empty reusable scratch,27GiB free. Final coordinator reasoning review required; final editorial/archive audit pending. Source physical123846 generic 'classified data' prose is inaccurate for Unknown map; saved editorial-issues.md for appropriate commentary worker. No source/map/state/toolkit changes or publication.

@@ -1,0 +1,5 @@
+# Round1 static contracts redirect — active
+Input checkpoint round1-disassembly-handoff; unchanged map/state and ROM. Full commentary gate accepted.
+Primary question: can thirteen accepted encounter target pairs and independently coherent state/stack contracts establish mixed gap handlers? Decode state targets, trace writes and connected helpers/data references, inspect boundaries; stop unsupported indirect targets/mapper context. Pointers alone insufficient.
+Independent avenues: inspect all residual controller/audio clone gaps against supported entry/return stack and fixed clone semantics; inspect small enemy/projectile residual records for consumer/format boundaries and generic noncode candidates. Prior work did not reject these claims; this adds direct structural examination rather than runtime prerequisite.
+No proposals accepted here. Record decoded evidence and precise supported proposals for disassembly review. No terminal exhaustion claimed. Disk 27GiB free; no scratch removal authorized.

@@ -1,0 +1,3 @@
+# Authoritative packet
+
+Start with review-index.json and handoff.md. The regenerated code-proposals.json and ready-code-candidates.json are authoritative proposals. Historical pre-clean files named final-code-candidates.json, final-code-evidence.json, final-checks.json and instruction-overlap-review.json are superseded: they can contain rejected bank0 dispatch aliases and wrapper-context descendants. Preserve them as investigation history; never use them as acceptance seeds. The clean graph and subsequent connected-final/final-leaf/ready followups corrected those defects. Accepted checkpoint/source are unchanged.

@@ -1,0 +1,4 @@
+# Round 3 redirect
+Input maps/r003-disassembly.json / state/current, checkpoint dbd862a0da348cab0257b3fb3ea5cd5a1c618dd71ea074443e85f3a07fd031e4. 393215/393232 classified;17 isolated single-byte60 unknown. Commentary gate complete.
+Changed method: inspect each residual against current exact adjacent control flow, full direct/relative reference inventory and bounded consumer extents. Compare redundant routine terminator hypothesis with data/trailer competitors, without requiring natural callers. Reuse completed dispatch/gameplay evidence; no replay.
+Stop individual avenue when no independent constraint distinguishes RTS from an inert value; return supported narrower proposals if any. Review other current-source concrete unknown-linked opportunities. Terminal only with per-range primary rejection review. Research only; no map/state/source changes.

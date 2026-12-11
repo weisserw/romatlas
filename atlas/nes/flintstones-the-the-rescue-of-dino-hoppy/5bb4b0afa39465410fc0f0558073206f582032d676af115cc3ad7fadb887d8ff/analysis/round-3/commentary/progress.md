@@ -1,0 +1,19 @@
+# Round 2 commentary active
+
+Entire prior commentary preserved under analysis/round-2/commentary before fresh verified preparation. Scaffold3824 entries retained. Physical instruction carry preserves13802 previously reviewed code bytes; new6714 code bytes and50631 data bytes require current review. Full current-source readability remains pending. No structural map edits.
+
+## Round 2 commentary active
+
+Entire prior commentary preserved under analysis/round-2/commentary before fresh preparation. Carried6457 instructions/13802 reviewed code bytes by exact physical instruction identity, retaining prior symbols and explanations. Applied152 new mechanical routine/block descriptions and context-resolved controls across the3126 new instructions/6714bytes. First coherent edited-source verify passed byte-identical (game.asm60cbda4f). New data/affected dependency prose and final scope inventory remain under review; full-current-source handoff is pending. No map edits; final editorial audit reserved.
+
+Round2 dependency/data correction milestone: all new code and data reviewed,152 new code units plus14 bounded data structures;365 code units cover20516bytes with explicit physical intersections. Updated stale dispatch/table/stage/ending/spawn/vector/restore claims and removed old target-unknown notes where destinations are now classified. Distinguished court height/depth/velocity/possession aliases from ordinary entity overlays, named resource reference caches, corrected sprite record order and an older viewport-axis description. Repeated edited-source checks passed byte-identical through46b2c5d2; latest correction batch awaits the fresh handoff check. All3824 scaffold entries reviewed,2130 exact unchanged review records carried;294 unknown spans have notes. Remaining: fresh final verify/read, exact checkpoint and handoff records. No deferred classified range; final editorial audit pending.
+
+## Round 2 current-source readability complete
+
+ROM classification remains85.56% (336446/393232 classified,56786unknown). All20516 code bytes,53786 classified header/vector/PRG data bytes and262144 CHR bytes have current-source explanations. Preserved all3824 scaffold entries with reviewed summaries/source links;365 code units have explicit physical code intersections,14 new data structures have bounded format/consumer notes. Carried13802 prior code bytes and2130 unchanged scaffold credits, reviewed6714 new code and50631 new data bytes. Every294 unknown span has an honest note; no classified readability range deferred.
+
+Corrected changed script26-word extent/handler/callback contracts, complete loader/resource/camera priming and ending path descriptions. Added court player/opponent/ball mechanics and consistent local storage aliases, graphics/palette reference caches, sign-magnitude vector mechanics, sprite/dialogue records and context-resolved controls. Removed obsolete resolved-target uncertainty notes; corrected equipment sprite field order and a prior viewport-axis explanation. Game/actor identities, arbitrary selectors, scene schemas and18 direct targets remain unresolved explicitly.
+
+Fresh final verify passed byte-identical: game.asm510c1f9a65490ea0e6f2a666f5bb75857bb19925579ab7ce9108492784c81a80; symbols.incaff5d9947b8cc89dc7b9d27f0dc9847a61d88f68493a7a1abe7d835120f5f8c3. read refreshed reading-after.asm. Exact verification/scope/checkpoints: analysis/r002-commentary-verification.json, analysis/r002-commentary-scope.json and analysis/r002/commentary/checkpoints.json. Entire prior commentary retained under analysis/round-2/commentary and commentary-live-r001. Map/state/ROM unchanged.
+
+Next separate phase: redirect on questions.md and current unknown complement. Final whole-ROM editorial/archive acceptance remains pending; audit was not run. Toolkit report unchanged:1suspected NES-001,0confirmed bugs,0missing features,no blockers. No toolkit edits, runtime capture, publication or archive preparation.

@@ -1,0 +1,194 @@
+{
+  "version": 1,
+  "phase": "round1-redirect-complete-ready",
+  "checkpoint": "pass-001-audited",
+  "policy": "All snapshots/local captures remain local. Every restore reasserts intended buttons. Artificial observations are execution evidence only, not natural reachability or proof that an arbitrary target is intended code.",
+  "trace": "Boot through menu-release traced throughout. Later recipes trace-disable first frames-10, enable final min(10,frames); 2-frame presses trace throughout. Zero detail capacity retains coverage/context aggregates; max aggregate_dropped=0. Replay files explicitly record these intervals.",
+  "bounds": "Each emulator.step max_operations=100000000 CPU ticks, timeout_ms=300000, frame count as route. First probe180 frames with 30s deadline timed out; preserved initial 10-frame probe instead. Mission12 final play operation interrupted without accepted result.",
+  "replays": [
+    "analysis/pass-001/replay/play.py",
+    "analysis/pass-001/replay/progress-play.py",
+    "analysis/pass-001/replay/launch.py",
+    "analysis/pass-001/replay/shortcuts.py",
+    "analysis/pass-001/replay/startup.py",
+    "analysis/pass-001/replay/ending-play.py",
+    "analysis/pass-001/replay/ending-renderer.py",
+    "analysis/pass-001/replay/landing-corrected.py"
+  ],
+  "milestones": [
+    {
+      "milestone": "Licensing/title",
+      "status": "visited",
+      "reachability": "natural",
+      "route": "Reset; no buttons 780 frames (0\u2013180 six 30-frame batches, 180\u2013780 600-frame batch).",
+      "evidence": [
+        "analysis/pass-001/boot5.ppm",
+        "analysis/pass-001/intro-complete.ppm",
+        "analysis/pass-001/snapshot-intro-complete.json"
+      ]
+    },
+    {
+      "milestone": "Mission-one briefing and map zoom",
+      "status": "visited",
+      "reachability": "natural",
+      "route": "From frame780: Start2, release180; release300, Start2, release90, Left300.",
+      "evidence": [
+        "analysis/pass-001/menu-release.ppm",
+        "analysis/pass-001/map-enter.ppm",
+        "analysis/pass-001/takeoff-left.ppm"
+      ]
+    },
+    {
+      "milestone": "Carrier takeoff",
+      "status": "visited",
+      "reachability": "natural",
+      "route": "From frame1654: A180, Select2, A+B+Up180 (carrier display); then Left600 to launch.",
+      "evidence": [
+        "analysis/pass-001/flight-missile.ppm",
+        "analysis/pass-001/launch-left.ppm"
+      ]
+    },
+    {
+      "milestone": "F-4 cockpit combat/weapon switching",
+      "status": "visited",
+      "reachability": "natural",
+      "route": "From launch frame2616: A300, A+Right180, Select2, A300.",
+      "evidence": [
+        "analysis/pass-001/cockpit-fire.ppm",
+        "analysis/pass-001/cockpit-missile.ppm",
+        "analysis/pass-001/snapshot-cockpit-missile.json"
+      ]
+    },
+    {
+      "milestone": "A-6 bombing/sea targets",
+      "status": "visited",
+      "reachability": "artificial",
+      "route": "Restore cockpit snapshot3398; $44=2,$35=1; release180 then Left+A+B300. Mode2 ordinary initialization.",
+      "evidence": [
+        "analysis/pass-001/artificial-mode2-action.ppm",
+        "analysis/pass-001/contexts-artificial-mode2-action.json"
+      ]
+    },
+    {
+      "milestone": "Landing approach",
+      "status": "attempted",
+      "reachability": "artificial",
+      "route": "Restore cockpit snapshot; $0526=3,$0527=1,$44=1,$35=1; release180 then Right+A+B180. Repeat with $0527=0 (source-backed correction to $073E sign), release180 then Right+A+B300.",
+      "result": "Both captures show carrier/deck system; approach/landing contract not confirmed. $0527=0 yields $073E=80 but that alone does not prove landing.",
+      "evidence": [
+        "analysis/pass-001/artificial-landing-action.ppm",
+        "analysis/pass-001/artificial-landing-corrected-action.ppm",
+        "analysis/pass-001/landing-ram.json",
+        "analysis/pass-001/carrier-entry.json",
+        "analysis/pass-001/carrier-state.json"
+      ],
+      "redirect_followup": {
+        "recipe": "analysis/redirect/round1-20261211/landing-shortcut-plan.json",
+        "changed_evidence": "Correct B9=11/pair5 and scripted initializer replace previous pair4/ordinary recipe; A8EE special index5 counter contract.",
+        "result": "Corrected route led to air-combat cockpit, not an observed approach/landing. Stage and073E sign do not prove landing. No arbitrary coordinates or additional stage sweep.",
+        "evidence": [
+          "analysis/redirect/round1-20261211/mission6-after.png",
+          "analysis/redirect/round1-20261211/mission6-after-ram.json",
+          "analysis/redirect/round1-20261211/mission6-after-state.json"
+        ]
+      }
+    },
+    {
+      "milestone": "Mission six / landing-focused later campaign",
+      "status": "attempted",
+      "reachability": "artificial",
+      "route": "Restore cockpit; $B9=10,$073C=5,$074E=0,$074F=0,$0724=1,$44=3,$35=1; release900, A2, Left+A+B600.",
+      "result": "Map and gunboat waypoint seen; full mission-six dependent state not confirmed, so no successful later-mission claim.",
+      "evidence": [
+        "analysis/pass-001/artificial-mission6-map.ppm",
+        "analysis/pass-001/artificial-mission6-play.ppm"
+      ]
+    },
+    {
+      "milestone": "Mission twelve / final night campaign",
+      "status": "attempted",
+      "reachability": "artificial",
+      "route": "Restore cockpit; same map recipe with $B9=22,$073C=11; release900,A2. Last Left+A+B600 call interrupted without capture.",
+      "result": "Different MiG map seen; full final mission/night state not confirmed. Do not reuse this incomplete contract as verified.",
+      "evidence": [
+        "analysis/pass-001/artificial-mission12-map.ppm",
+        "analysis/pass-001/snapshot-artificial-mission12-enter.json"
+      ]
+    },
+    {
+      "milestone": "Ending/victory/credits terminal route",
+      "status": "attempted",
+      "reachability": "artificial",
+      "route": "Restore cockpit; $B9=24,$073C=11,$0759=40,$074E=0,$074F=80,$0724=1,$0523=0,$AE=0,$05A8=3,$44=3,$35=1; release600,Start2,release120. Then restore ending snapshot, point $C1/$C2 at BA26, reset $075B/$075C/$0778=0,$0777=31,$0775=5; release360.",
+      "result": "First recipe rendered licensing; direct renderer patch ended black. Victory and terminal route remain unverified; no more speculative forcing in this pass.",
+      "evidence": [
+        "analysis/pass-001/artificial-ending.ppm",
+        "analysis/pass-001/artificial-ending-after.ppm",
+        "analysis/pass-001/artificial-ending-renderer.ppm",
+        "analysis/pass-001/end-contract.json",
+        "analysis/pass-001/summary-selector.json"
+      ]
+    },
+    {
+      "milestone": "Later campaign scripted map and aircraft scene (pair index11)",
+      "status": "visited",
+      "reachability": "artificial",
+      "route": "analysis/redirect/round1-20261211/progression.py and progression2.py; clean cockpit3398; exact CC53-derived patches in progression-plan.json, B9=23 and074E sign select scripted initialization; release60/A2 three times then Left+A90.",
+      "result": "C3=11,nodeB048,0726=23,074D=24,073C=11; map/selection responds and ordinary transitions enter aircraft/sea scene. Capture and actual accepted fetches verify visit; no claim of natural mission completion, boss encounter or exact manual mission naming.",
+      "evidence": [
+        "analysis/redirect/round1-20261211/progression-plan.json",
+        "analysis/redirect/round1-20261211/scripted-mission12-action.png",
+        "analysis/redirect/round1-20261211/scripted-mission12-action-ram.json",
+        "analysis/redirect/round1-20261211/late-choice-action.png",
+        "analysis/redirect/round1-20261211/late-choice-contexts.json",
+        "analysis/redirect/round1-20261211/late-choice-summary.json"
+      ]
+    },
+    {
+      "milestone": "Victory message and terminal campaign reset",
+      "status": "visited",
+      "reachability": "artificial",
+      "route": "Restore clean cockpit3398; corrected normal alternate-mode initialization, ActiveSubmode0526=3 prevents mode0 override. Exact patches in analysis/redirect/round1-20261211/ending-corrected-plan.json; release240,Start2,release60.",
+      "result": "Victory text thanks A6/F4 pilots and says major victory scored in downtown Hanoi; subtype5,text1F,0759 bit6,C3=11,nonfrozen. Start exercises ordinary subtype5 handler: campaign reset B9=0,status0523=80,requestedmode4, ruined-city screen. No natural winning route claimed.",
+      "evidence": [
+        "analysis/redirect/round1-20261211/ending-corrected-plan.json",
+        "analysis/redirect/round1-20261211/ending-corrected.png",
+        "analysis/redirect/round1-20261211/ending-corrected-ram.json",
+        "analysis/redirect/round1-20261211/ending-corrected-after.png",
+        "analysis/redirect/round1-20261211/ending-corrected-after-ram.json",
+        "analysis/redirect/round1-20261211/ending-corrected-contexts.json",
+        "analysis/redirect/round1-20261211/ending-corrected-summary.json"
+      ]
+    },
+    {
+      "milestone": "Corrected campaign-pair5 special variant, map to cockpit",
+      "status": "visited",
+      "reachability": "artificial",
+      "route": "analysis/redirect/round1-20261211/landing-shortcut-plan.json; clean cockpit restore, B9=11 and CC53 pair5 fields, scripted init;180 idle,three release60/A2,Left+A90,release60.",
+      "result": "C3=5 on map, then073C=5,0740=1,0741=2,requestedsubmode0, effective[8,9,14,15]. Captures show moving cockpit/horizon,thrust85 and enemy-air threat. Actual input/scene exercised. This proves representative later-campaign flight visit, not landing.",
+      "evidence": [
+        "analysis/redirect/round1-20261211/landing-shortcut-plan.json",
+        "analysis/redirect/round1-20261211/mission6-scripted.png",
+        "analysis/redirect/round1-20261211/mission6-action.png",
+        "analysis/redirect/round1-20261211/mission6-after.png",
+        "analysis/redirect/round1-20261211/mission6-contexts.json",
+        "analysis/redirect/round1-20261211/mission6-summary.json"
+      ]
+    },
+    {
+      "milestone": "Finite carrier-side window and countdown transition",
+      "status": "visited",
+      "reachability": "artificial",
+      "route": "analysis/redirect/round3-20261211-residual/approach-plan.json;source-derived windowY0 from saved corrected deck snapshot;420frames then exact saved-snapshot countdown240 andposttransition60; no further RAM/PC patches.",
+      "result": "Target10EC/initial108C/countdownC0 installed through actual bank0A3B1; control48to0, countdown2F executesA357/9FD2; requestedmode3 and resulting cockpit responds toLeft+A30/release30. Carrier-side transition visited; incoming landing not established. No unknown instruction fetches.",
+      "evidence": [
+        "analysis/redirect/round3-20261211-residual/approach-result.json",
+        "analysis/redirect/round3-20261211-residual/approach-recovery/idle-1-contexts.json",
+        "analysis/redirect/round3-20261211-residual/approach-transition/idle-240-contexts.json",
+        "analysis/redirect/round3-20261211-residual/approach-posttransition/release.png"
+      ]
+    }
+  ],
+  "deferred": "Landing approach remains attempted: correct pair5 route exercised later combat, old deck flags and arbitrary position thresholds do not establish incoming-flight/approach contract. Victory/reset and two later campaign variants visited artificially; no broad exhaustion or natural full-game claim.",
+  "round3_review": "Exact finite carrier-side transition tested with improved source contract. Incoming landing still attempted/unproved; no credible further complete incoming-state contract identified, and no arbitrary position/selector sweeps. Victory/reset and representative later aircraft/flight visits reused."
+}

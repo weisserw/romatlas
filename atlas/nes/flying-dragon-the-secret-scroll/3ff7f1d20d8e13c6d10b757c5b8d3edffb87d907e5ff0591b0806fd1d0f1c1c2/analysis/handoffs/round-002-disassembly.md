@@ -1,0 +1,27 @@
+# Round002 disassembly handoff
+
+Exactly one substantial pass finished; **ROM incomplete**. Continue with current-source commentary, then redirect. No publication, toolkit edits, ROM changes, cleanup or agents.
+
+ROM classification: 63.44% (83166 / 131088 bytes classified; 47922 bytes unknown).
+
+14,754 Code +68,412 Data. Gain23,028 unique bytes =5,580 Code +17,448 Data. All2387 classified regions carry evidence. Header16bytes separate; per-bank counts and exact unknown complement in [classification report](../round-002/classification-report.json) / [unknown ledger](../round-002/unknown-complement.json).
+
+Authoritative saved state `analysis/state.json`, export `maps/current.json`; fresh verified checkpoint **round-002-disassembly**, [verification](../round-002-disassembly-verification.json) byte_identical=true. MapSHA256 `548bad24ed5965cd5dfa448c929671976dad4b957bbf8aacfd8f506e423ff673`. ROMSHA256 `3ff7f1d20d8e13c6d10b757c5b8d3edffb87d907e5ff0591b0806fd1d0f1c1c2` unchanged. Configured release binary unchanged. Frozen round1 commentary/source retained verbatim; **new current-source commentary is pending**. Prior source hash/readability does not describe all newly classified code.
+
+All seven READY lead IDs verified (outcomes/history in leads.json). Full combined19,102 unknown-byte proposal accepted after independent byte, parser/consumer, bank, instruction-boundary and overlap checks; no blanket pointer approval. [Independent review](../round-002/independent-review.json), [contract review](../round-002/contract-review.md), [34 fresh code decodes](../round-002/proposal-code-decodes.json), [accepted proposals](../round-002/accepted-proposals.json). Existing overlapping regions/provenance preserved. Static proposal provenance retained; artificial execution never promoted to natural reachability.
+
+Connected batch from all five compact prior fetch contexts plus supported entries: 3467roots, +3810Code after exact decode review, including47 ordinary saved-bank wrapper return bytes. [Connected review](../round-002/connected-contract-review.md), [decodes](../round-002/connected-code-decodes.json), [accepted instruction ledger](../round-002/accepted-connected.json). 1332 exact matching saved artificial instruction starts Observed;484Static. C48B inline dispatcher/C00B mapper switch/C3B2 state reset excluded from ordinary bank-preserving whitelist. Historical impossible complementary BNE/BEQ fallthrough at1C215..1C218 remains unknown; no new independent fetch exists. Local unresolved indirect boundaries remain unresolved.
+
+Conservative same-bank leaf/branch contracts (19contracts/35return roots) and fresh runtime added85Code; [contracts](../round-002/local-return-discovery.json), [fresh decodes](../round-002/fresh-code-decodes.json). Connected scroll-nibble consumer8D90 supplied bounded four-slot inline table8D95..8D9D (8Data) and first coherent handler8D9D..8DB4 (23Code); [fresh target decode](../round-002/scroll-inline-target-decode.json), annotation recipe apply-inline.py. Slots1/2 zero placeholders; no full low-nibble/natural selector-domain claim. Ordinary supported continuation included in this pass rather than split per lead.
+
+Gameplay, from saved artificial states (all exact patches/buttons/budgets in [scenarios](../scenarios.json), [results](../round-002/gameplay-results.json), [later-area results](../round-002/later-area-results.json)):
+
+- Active journey:72actualframes (1710->1782), right+A six12frame chunks, playerX48->200, then stops advancing. Selected [capture](../round-002/active-journey.png)/snapshot.
+- Good terminal:68actualframes (4125->4193), six requested12frame chunks with A3/A4=0; timeouts preserve partial advances. [Capture](../round-002/terminal-continuation.png) reads YOUR MISSION IS ACCOMPLISHED. Full credits and natural completion unclaimed.
+- Later stages7/13: clean prior journey-skip snapshot, fullphase4 initializer, stage/route7 or13, node18, even034D4 or8; timer0; after48frames intro0493=15; neutral12 then right+A24. Each84actualframes (1584->1668); C0=2->3->4 and object28->2B->28. Distinct [stage7](../round-002/later-stage-7.png)/[stage13](../round-002/later-stage-13.png) scenes with visible player/action updates. These are artificial successful visits, not mere written stage numbers. Mostly repeats inspected handlers; stop unchanged play.
+
+Fresh contexts exactly `round-002/{active-journey,terminal-continuation,later-stage-7,later-stage-13}-contexts.json`; persistent snapshots parallel names. Prior **compact** context files remain in redirect attempt. Avoid recursive searches through huge duplicate `ending-text-follow`, `journey-even-mode`, `journey-intro-follow` directories.
+
+Next redirect frontiers after commentary: bank4 object dispatch at9CE0 (unknown full type/state extent), level descriptor9DB6; background/collision variable streams addressed by DA/DE, object rendering data; unsupported actoropcode4 entry/reader/bank contract; remaining small bank7 gaps and other bank6 ending/gameplay handlers. These are concrete unresolved structural questions, not required natural/global selection proofs. No terminal exhaustion assessment; broad local structure still remains. Ordinary callee easy gains reviewed here; do not replay unchanged routes or repackage old invalid PPU8BA3/96A6 hypotheses.
+
+No toolkit issues found; [persistent report](../toolkit-issues.md). No live runtime/capture. Disk26GiB free; no scratch cleanup performed. Historical records and frozen commentary preserved.

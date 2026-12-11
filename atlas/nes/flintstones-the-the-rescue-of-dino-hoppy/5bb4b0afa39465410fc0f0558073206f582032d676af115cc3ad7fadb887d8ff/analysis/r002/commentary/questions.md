@@ -1,0 +1,10 @@
+# Questions for the later separate redirect worker
+
+No structural edits or new runtime discovery occurred in commentary. Read `evidence-policy.md` before further inference; generic data does not require original-source schemas, while legal decoding and pointer arithmetic alone do not establish code.
+
+- Revisit the exact294-span unknown complement against current direct/indirect consumers, beginning with the18 local direct-control sites in `unresolved-control.json`. Example: bank10 CPU$9e44 calls fixed-bank$d065, physical118901, within the bounded unknown interval starting118901 (length98). It resembles the signed horizontal analogue of reviewed vertical helper$d04f, but that hypothesis needs the actual instructions, calling contract and independently established endpoint. Do not infer the whole surrounding interval from the call.
+- Court player/ball updates now expose meaningful state gates and fixed-point integrators in bank11. Use concrete raw destinations such as$a3dd,$a852,$b0aa,$b5b8 and their exact accepted contexts from `baseline.json` to inspect local alternatives, rather than replaying broad gameplay. Some are branches into unknown spans; selector/state reachability is separate from a supported static entry contract.
+- The script table has26 words, not32. Reviewed argument consumption and carry/stack contracts are local in source. Investigate a remaining stream/callback domain only when a concrete pointer/consumer contract supplies an independently bounded candidate; do not treat the arithmetic command domain as six more table entries.
+- Nine stage resource descriptor tables and resource cache retain/release helpers explain physical bank-pair consumers. Remaining bank6..15 data/code boundaries can be checked against these consumers and the exact unknown complement; unrecognized item/schema meaning alone need not block generic non-code classification.
+
+The source is an explanation input, not new structural evidence. Retrieve immutable bytes, frozen execution views and primary ledgers before accepting an extent. Existing evidence remains in `analysis/r002/`, `analysis/redirect/r001-20261211-a/` and historical commentary.

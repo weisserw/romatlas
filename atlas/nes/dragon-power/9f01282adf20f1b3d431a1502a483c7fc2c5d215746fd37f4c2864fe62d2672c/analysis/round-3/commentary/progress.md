@@ -1,0 +1,11 @@
+# Commentary progress
+
+Round 2 current-source readability complete on pass-002-reviewed. Entire prior commentary remains at analysis/round-2/commentary; fresh baseline map/state SHA256 is 105ac5cc9aa2e56e8fd6b1f165fd28f884bf7f7229fad7ea379d71cd5a4f7e32. Carried sound source edits and review credit for 58 exact classified intervals; revised changed dependencies, preserving source bytes and physical identity.
+
+Inspected all 200 classified regions (10209 Code, 9200 Data, 32768 CHR bytes) and 105 unknown scaffold intervals (111679 bytes). All 305 entries are reviewed with current source locations; 264 units inventory meaningful routines/structures. Added 184 functional routine/control-flow descriptions plus descriptive branch/loop, actor-array, stage/background, audio-slot, PPU/APU and controller symbols. Covered the complete actor/stage/audio/graphics/background/PPU/controller source, existing startup/NMI/mapper/trampoline source and generic data. No classified-source readability gap or deferred range remains.
+
+Preserved the 31-word actor limits, forced 9150 branch, audio nonlocal priority return, stage code-versus-asset table boundary, one-byte FF endings and uncertain mixed sprite/envelope/initializer containers. Earlier active audio slots suppress later slots on the same channel. Revised stale NMI table, bank-one 0A, APU-shadow/slot and record-consumer continuation comments. Exact game identities and unaccepted selector/layout domains remain in uncertainties.md; no new classification or execution claim.
+
+Coherent edit batches and the final fresh handoff verification passed byte_identical=true with configured toolkit binary and ca65/ld65, without checksum repair. Final reading-after.asm is refreshed. Verification details are in verification.json. ROM and current map/state digests still equal the input identity and frozen current baseline respectively. No toolkit changes, new toolkit reports, runtime experiments, sharing, deletion or commits. NES-001 remains the documented mapper66 runtime limitation. editorial_audit stays pending; no audit invoked. Full-ROM classification and final editorial/archive acceptance remain separate gates.
+
+Compact handoff and phase scope/review: analysis/commentary/round-002/{HANDOFF,SCOPE,REVIEW}.md. Remaining frontier for this commentary phase: none.

@@ -1,0 +1,11 @@
+# Archive repair
+
+The archive failed because commentary/source/mapping.json retained the pre-fallback map: next_id 1282 and no four Manual Data fallback records. Its existing regions were identical to the corresponding frozen-baseline records. The frozen before/mapping.json, commentary/baseline.json and maps/current.json agree on the accepted final map (next_id 1286). The archive recipe permits unchanged baseline assets, but cannot encode changed JSON as assembly editorial edits.
+
+Backed up the original source-tree mapping at analysis/archive-repair-backups/mapping.json and copied the accepted frozen before/mapping.json into commentary/source/mapping.json. This reconciles an auxiliary generated map with the already accepted classification; it does not introduce a new classification. No assembly, labels, comments, operands, ROM bytes or frozen baseline were edited. Review credit and final conclusions were retained without modification. The four Manual fallback bytes still have unknown semantic roles and unresolved RTS/literal ambiguity.
+
+Added this final document to archive-options.json; all existing selections and omissions are retained. No evidence was removed and no toolkit edits were made. Only the disposable probe archive is authorized for publication.
+
+Fresh strict commentary audit passed: ok=true, byte_identical=true, editorial_audit=true; 1285 reviewed regions and 1262 reviewed unit records. Assembly SHA256 remains 13605d2478818507e167ce30c41fba4ec6222e9f5fe54fb1bc1d49a3edff19b2. Original mapping SHA256: 08e6b7e3af6ffbeac296740d9ce0fa26813cc8a8b9261a18652a185d4fcd63fb; reconciled mapping: c101820eb3ef756c95bf269dbad61a753a14c4b67638f4418ef3a7f1347777a3. The changed metadata range consists solely of the four previously accepted fallback records and next_id. Historical review scripts that compare every auxiliary asset to the pre-fallback tree describe their original review context and are preserved unchanged.
+
+The disposable probe tests restoration of the exact final source tree and byte-identical rebuilding. Its result is recorded locally in analysis/archive-repair-probe.json. Residual semantic and runtime limitations remain those of the final manual-fallback handoff; this repair adds no new gameplay or compatibility claims.

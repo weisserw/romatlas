@@ -1,0 +1,7 @@
+# Local archive preparation
+
+The coordinator inspected `/root/romatlas/scripts/archive.py` document-selection contract. No archive execution, cleanup or publication is authorized or performed. Only the supported ROM-free portable map is a sharing deliverable; internal state, source, assets and evidence remain local.
+
+`archive-options.json` explicitly selects additional final Markdown and history needed to understand the result. Final handoffs, investigation plans/results, independent acceptance reviews, prior commentary progress and interpretation limits are preserved. The arrays are reconciled against the complete analysis/commentary Markdown inventory at terminal handoff:27 additional final/history documents selected,6 duplicate instruction mirrors omitted,0 unaccounted paths. See terminal-verification.json. Default recognized final documents remain selected by the toolkit contract; toolkit issues and the active commentary instruction mirrors are recognized exclusions. Paths under before/source are outside that document check.
+
+The six omitted historical `AGENTS.md`, `prompt.md` and `workflow.md` mirrors are disposable workflow scaffolding, verified byte-identical to the current commentary instructions. Their omission classification does not remove any file. Prior commentary progress and uncertainties are selected, not omitted. No final finding, conclusion or handoff is omitted.

@@ -1,0 +1,1 @@
+Full current-source commentary then localized redirect.246 residual bytes; exact unknown-complement.json. Explicitly preserve19C77->19C7A overlapping alternate entry and conditional ordinary-return contracts. R11 deferred-avenues.md retains actual local obstacles, no new initializer fact. Ordinary pass, not terminal exhaustion.

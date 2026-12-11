@@ -1,0 +1,21 @@
+# Coordinator acceptance ledger
+
+Outcome: documented terminal incomplete; orchestration requirements satisfied. Whole-ROM classification remains incomplete. Current machine evidence is [coordinator-verification.json](final-acceptance/coordinator-verification.json); final result and resumption limits are [TERMINAL-HANDOFF.md](TERMINAL-HANDOFF.md).
+
+| Requirement | Current authoritative evidence and disposition |
+|---|---|
+| Read/resume coordinator workflow | goal.md/workflow.md/evidence-policy.md applied; existing analysis/progress.md and phase handoffs resumed without reinitializing |
+| Separate sequential phase workers | Disassembly/commentary/redirect handoffs retained across rounds; round3 commentary and redirect used separate contexts, and final commentary resumed only after redirect writer stopped. Coordinator progress records phase checkpoints, lead outcomes and gates |
+| Classification percentage reported | Each disassembly output records the formula/counts; coordinator explicitly reported round3 100.00% rounded (163851/163856,5Unknown) to user, repeated in terminal handoff |
+| Valid evidence-backed classification | Current map/state validation passed with configured binary; current-audit.json independently derives exact complement,585/585 evidence-bearing Static regions and per-bank counts. maps/pass-003-reviewed.json matches current map/state |
+| Broad gameplay and shortcuts | scenarios.json and actual disassembly/round-001/emulator.start.json reject mapper66 before emulator creation; all later-game/ending/shortcut milestones reviewed as unavailable, not visited or exhausted. No unchanged runtime replay |
+| Full current-source readability | commentary/round-003/SCOPE.md and HANDOFF.md cover all589 intervals/1513 units; final-acceptance/HANDOFF.md supersedes concrete orbit error, closes Q3 and preserves old evidence. No pending range |
+| Redirect investigation | redirect/round-003-shared-target-review/HANDOFF.md, orbit-primary.json/orbit-review.md, alternative return encoding results, exact ledger and avenue/gameplay dispositions; no structural proposal survived, no ready lead remains |
+| Terminal rejection review | coordinator-terminal-rejection-review.md inspects actual candidate claims, neighboring primary control flow and alternative hit roles; does not require natural caller/fetch universally or infer data from unreachability. Current five-byte ambiguity justified; no useful concrete revised test remains |
+| Final editorial acceptance | commentary/editorial-audit.md and commentary/audit.json: editorial_audit=true,589regions/1513units; all2102 references valid. Targeted acceptance reused sound review credit |
+| Byte-identical reconstruction | commentary/audit.json and verification.json match current source915c2611226283ff68796df1fc42535b853a4ae98fec85e105b76337d4c83474; reading-after.asm equals expanded current source. pass-003-reviewed-verification.json matches unchanged checkpoint |
+| Archive document-selection contract | scripts/archive.py FINAL/known_docs/documents/omitted_documents inspected. archive-options.json selects42 additional durable Markdown documents, omits only6 redundant historical instruction copies, accounts for every unrecognized analysis/commentary Markdown with no overlap or missing path. Final results/handoffs preserved |
+| Integrity and constraints | ROM identity9f01282adf20f1b3d431a1502a483c7fc2c5d215746fd37f4c2864fe62d2672c unchanged; configured release binary hash unchanged. No toolkit mutation, alternate build, archive execution, cleanup/delete, commit or publication. Evidence/source/assets remain local |
+| Completion distinction and resumability | 5Unknown bytes in4intervals remain; classification is explicitly incomplete. Static/editorial completion does not establish execution or game compatibility. Residual lead remains unresolved; runtime support/new independent structural evidence can reopen work. This is terminal incomplete after rejection review, not blocked work disguised as success |
+
+Toolkit findings: NES-001 is the existing documented mapper66 runtime missing feature. No new confirmed or suspected bug; no new missing feature. Runtime remains unavailable independently of the completed static workflow. Keep workspace and all historical evidence; archive preparation does not authorize archive execution or cleanup.

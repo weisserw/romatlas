@@ -1,0 +1,14 @@
+# Combined-ready frontier
+
+Actual 502 Unknown unchanged; 109 Code and 35 generic Data proposed, conditional 358 remaining. This is not terminal exhaustion.
+
+- Review both ready leads together. Exact Code contracts and Data claims are separable; reject a disputed interval locally. In particular B2E5's repeated bytes compete with encoded inline ordinal10, while ordinal11 points into existing Data. Pattern, bounds and native alternative are in research/data-audit; no command grammar, generator or natural selector is claimed.
+- BC40: fresh 9076 decode reaches BRK; IRQ/BRK vector resets C118. That defeats an ordinary returned-result chain, without rejecting all possible code. No independent reason yet explains the indirect read on a sound/reset interpretation or the separate 04A9 DCP mutation consumer. New header/stack helpers do not supply one.
+- DDBD prefix24 and D5F7 extraction: scratch02/03 results are overwritten before use. Finite flags suffix and header6 caller are now separately proposed; unused scratch arithmetic alone is not a role proof for those excluded prefixes.
+- Unselected headers beyond the exact header6 witness still require a particular supported selector/header/reader relationship. Header2B at19C17 enters the known >=26 state guard; a valid decode or invented successful state does not explain that apparent intentional stall. No new exact contract found for it.
+- Bank5 opcode4's ASLF0/ORA(60,X)/LDA03C9/JMPB462 physical bytes are already Code through the bank4 view. The only current residual1E23A is BRK after the JMP. Investigating the old bank5 wrong-reader relationship currently offers no direct structural gain; the jump bypasses that unknown byte.
+- PLP17501 is reopened with the exact accepted PHP/set/PLP/RTS twin and known ScrollY consumer. Do not reuse the old broad veto. Independent review should verify savedP above validreturn and avoid claiming a natural caller.
+- Tiny mixed/scalar/operand fragments, unreferenced NOP/RTS and signature/trailer bytes lack independent role/boundary constraints. Known incoming19C77->19C7A reaches indirectAND/BRK and has no bounded meaningful consumer. Do not generalize that failure to other secondary entries or uniform Data proposals.
+- Gameplay7/13 and both terminals remain visited; stage3/17 failed player initialization has preserved84-frame evidence. These helpers do not write the missing journey-player initialization contract. No new justified patch/initializer route was found; unchanged replay/arbitrary sweep has diminished prospect.
+
+Primary linked scopes are retained in research.md, residual-primary.json, contract-evidence.json and strongest-primary.json. Map/source/ROM remain unchanged; disassembly then full current-source commentary and localized redirect are required. No toolkit blocker. No deletion, cleanup, publication or archive.

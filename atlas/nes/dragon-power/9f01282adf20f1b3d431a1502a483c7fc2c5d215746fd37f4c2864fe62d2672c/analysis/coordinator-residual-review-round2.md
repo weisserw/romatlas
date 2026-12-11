@@ -1,0 +1,13 @@
+# Coordinator review of the projected five-byte residual
+
+This is a conditional review of redirect's proposed residual, not a terminal decision or acceptance of the classification batch. The authoritative pass-002-reviewed map still has 111679 unknown bytes. Independent disassembly, full updated commentary and subsequent redirect remain required.
+
+Inspected [RESIDUAL-REVIEW.md](redirect/round-002-structural-contracts/RESIDUAL-REVIEW.md) and its decisive [primary artifact](redirect/round-002-structural-contracts/residual-five-primary.json). Independently read input/game.nes and confirmed the exact physical bytes: page0 CPU $B84D physical14429 length2 = 3860; page1 $85E4 physical34292 = 60; page2 $CF31 physical85825 = 60; page2 $E7E5 physical92149 = 60. Effective 8 KiB contexts are respectively [0,1,2,3], [4,5,6,7], and [8,9,10,11] for both page2 intervals.
+
+The primary neighboring instructions support the reported local barriers: an earlier return before $B84D and independent entry $B84F; JMP $86BB before $85E4 and next helper $85E5; JMP $FF48 before $CF31 and separately called return $CF32; JMP $E408 before $E7E5 and state entry $E7E6. Absence of decoded references and raw address words rules out only those known reference routes. It neither establishes data nor disproves a static routine.
+
+For each isolated 60 byte, a valid return-frame precondition explains an RTS interpretation, but the byte also admits a literal/padding interpretation without an independently supported field or layout contract. For 3860, the neighboring selected SEC/RTS pair makes a duplicate return stub plausible, but does not discriminate that duplicate from two literal/padding bytes. These tiny intervals lack the repeated container/consumer/extent constraints used for accepted generic data; generic fallback is therefore not automatic. This assessment does not require observed execution, natural selection, a live caller, or reconstruction of the original toolchain.
+
+The separate five-byte unwind at $FDD0 and the 18-byte veneer correction have stronger stack/grammar or explicit entry/control-flow evidence. Their acceptance criteria do not imply that these trivial stubs are supported code. Their different evidence must remain visible in independent disassembly review.
+
+No concrete corrected inference or discriminating test follows from the reviewed artifact alone. A new entry, field relationship, or independently supported layout could reopen any interval. Do not repeat unchanged reference scans or unsupported mapper66 runtime attempts merely to create another pass. Reuse this reasoning only if later accepted boundaries, evidence and premises remain unchanged; reassess after disassembly/commentary/redirect before any terminal incomplete handoff.

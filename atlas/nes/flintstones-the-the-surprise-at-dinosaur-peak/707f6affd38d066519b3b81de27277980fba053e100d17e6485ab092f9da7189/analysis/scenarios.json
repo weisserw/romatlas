@@ -1,0 +1,158 @@
+{
+  "version": 1,
+  "round": 1,
+  "milestones": [
+    {
+      "milestone": "copyright and title",
+      "status": "visited",
+      "route": "reset; 90 traced frames (timeout of 180); snapshot title.snapshot; untraced continuation to frame1119; empty buttons throughout",
+      "observed": "Taito 1993 Flintstones The Surprise at Dinosaur Peak; Press Start appears",
+      "evidence": [
+        "round-001/startup.png",
+        "round-001/start-late.png",
+        "round-001/title.snapshot"
+      ]
+    },
+    {
+      "milestone": "debug level select",
+      "status": "visited",
+      "route": "title-ready-2.snapshot; A,B,Right,A,Down x4,B,Left x2,B,A,Start; each held2/released2 frames with buttons array",
+      "observed": "Debug Mode appeared after subsequent Start and180-frame transition; right increments displayed hexadecimal starting index. Nohit selected.",
+      "evidence": [
+        "round-001/cheat2.py",
+        "round-001/cheat-input-results.json",
+        "round-001/debug-menu-2.png"
+      ]
+    },
+    {
+      "milestone": "early gameplay",
+      "status": "visited",
+      "route": "correct buttons-array Start after ready title",
+      "observed": "Stage00 yard outside Fred house; movement/jump/weapon/character switch inputs exercised for31 traced frames; mechanics0 capture."
+    },
+    {
+      "milestone": "later levels and bosses",
+      "status": "visited",
+      "reason": "debug route not yet accepted; investigate title timing or RAM contract",
+      "observed": "Supported debug selector visits05 surfing,09 dialogue,60 purple cave,77 quarry;40 malformed tiles (attempt unsuccessful). Each exercised22 frames right+jump, weapon, switch. Boss not established.",
+      "route": "round-001/visit.py index; snapshots and stage-index-result.json preserve exact route and bank contexts",
+      "evidence": [
+        "round-001/stage-5-arrival.png",
+        "round-001/stage-9-arrival.png",
+        "round-001/stage-60-arrival.png",
+        "round-001/stage-77-arrival.png",
+        "round-001/stage-40-arrival.png"
+      ]
+    },
+    {
+      "milestone": "ending",
+      "status": "attempted",
+      "reason": "Practical built-in last selector slot77 and late slot60 initialize ordinary quarry/cave, not terminal screen. Need selector-to-progression/ending transition contract; arbitrary RAM brute force deferred.",
+      "route": "visit.py77 then visit.py60"
+    },
+    {
+      "milestone": "hockey and basketball distinct systems",
+      "status": "visited",
+      "route": "Restore analysis/round-001/level-select.snapshot; release; patch RAM03CE decimal35(hex23) or36(hex24); Start4/release180; exact mechanics log in slot-36-result.json; slot35 init timeout retained then continued180untraced",
+      "observed": "StageId35/36,GameMode5; distinct rink/court challenger screens and representative traced inputs; artificial initialized visits",
+      "evidence": [
+        "analysis/redirect/r001-a/slot-35-arrival.png",
+        "analysis/redirect/r001-a/slot-36-arrival.png",
+        "analysis/redirect/r001-a/slot-35-timeout.json",
+        "analysis/redirect/r001-a/slot-36-result.json",
+        "analysis/redirect/r001-a/hockey-mechanics.json",
+        "analysis/redirect/r001-a/hockey-mechanics.png"
+      ]
+    },
+    {
+      "milestone": "bonus star room",
+      "status": "visited",
+      "route": "Same selector patch decimal34(hex22); Start initialization; saved live-log includes mechanics timeout and partial retained state",
+      "observed": "Purple vertical star platforms, StageId34; not inferred boss/ending",
+      "evidence": [
+        "analysis/redirect/r001-a/slot-34-arrival.png",
+        "analysis/redirect/r001-a/slot-34-live-log.json",
+        "analysis/redirect/r001-a/slot-34-timeout.json"
+      ]
+    },
+    {
+      "milestone": "dragon and Momma bosses",
+      "status": "visited",
+      "route": "Selector03CE decimal31(hex1F), last ordinary configuration0D; Start route then A2/release90 repeated5; initialized actor3 type58hex, then source-guided artificial phase/contact shortcut",
+      "observed": "Dragon arena and combat; Momma initialization type85hex/actor5. Exact patches03E3=0; later03C3=1,03D4=0,03E5=1,046D|=1,04B8=0. Artificial state reaches defeated dialogue/ending gate; health remained1 so natural damage-depletion/ordinary victory not claimed",
+      "evidence": [
+        "analysis/redirect/r001-a/slot-31-result.json",
+        "analysis/redirect/r001-a/boss31-dialogue.json",
+        "analysis/redirect/r001-a/boss31-defeat-live.json",
+        "analysis/redirect/r001-a/momma-damage-live.json",
+        "analysis/redirect/r001-a/momma-defeat.png"
+      ]
+    },
+    {
+      "milestone": "ending cutscene",
+      "status": "visited",
+      "route": "From saved Momma initialized state; A2/release120 x6; no-input600frame10second call timed out with partial transition retained; next300frames30second +2traced+300untraced",
+      "observed": "GameMode1,PresentationMode6,configuration0E; volcano then cavern/lava animation. Credits/final terminal screen not established; representative ending sequence visited, broad compatibility not claimed",
+      "evidence": [
+        "analysis/redirect/r001-a/ending-wait-partial.json",
+        "analysis/redirect/r001-a/ending-wait-partial.png",
+        "analysis/redirect/r001-a/ending-cutscene.png",
+        "analysis/redirect/r001-a/ending-later.png",
+        "analysis/redirect/r001-a/ending-contexts.json"
+      ]
+    },
+    {
+      "milestone": "ending reunion, volcano joke and credits",
+      "status": "visited",
+      "route": "Import prior ending-cutscene.snapshot; buttons:[]; source8769/877F gate patch RAM0698=0;2 traced frames then80untraced in20-frame calls. New snapshot; bounded A2/release30, then A2/release90 and A2/release120 sequences. SourceEC47..EC73 wait shortcut0730=C0 at two saved states;0733/0734=0 after selected A2 calls (later text-entry/FA commands may restore delay). Exact successful/timeout logs and snapshots retained.",
+      "observed": "Artificial route reaches Kids reunion, family/volcano joke, staff credits Programmers and Presented by. Natural boss depletion/script completion and final reset/title return unproved.",
+      "evidence": [
+        "analysis/redirect/r002-a/terminal-advance-b.json",
+        "analysis/redirect/r002-a/terminal-gate-b-3.png",
+        "analysis/redirect/r002-a/terminal-dialogue.json",
+        "analysis/redirect/r002-a/terminal-fast.json",
+        "analysis/redirect/r002-a/terminal-late.json",
+        "analysis/redirect/r002-a/credits.json",
+        "analysis/redirect/r002-a/credits-0.png",
+        "analysis/redirect/r002-a/credits-9.png",
+        "analysis/redirect/r002-a/credits-after.snapshot"
+      ]
+    }
+  ],
+  "invalid_attempts": "Initial button/pressed API calls silently released all inputs (NES-001); superseded by buttons-array experiments.",
+  "phase_reviews": [
+    {
+      "phase": "round-002-disassembly",
+      "result": "Reused durable broad levels/mechanics, sports/bonus, dragon/Momma and ending evidence; no unchanged replay. Credits/terminal milestone deferred pending source-supported condition; no natural boss-depletion claim.",
+      "evidence": [
+        "analysis/handoffs/round-001-redirect.md",
+        "analysis/round-002/review.md"
+      ]
+    },
+    {
+      "phase": "round-002-redirect",
+      "result": "New source-supported first-script wait bypass produced reunion/late dialogue/credits, reusing prior clean ending state. No unchanged long replay, arbitrary RAM sweep or natural-completion claim. Known timeout and pre-execution file-exists rejection preserved; tracing reduced to2frames, later per-call frame limits120/max4millionoperations/30seconds.",
+      "evidence": [
+        "analysis/redirect/r002-a/findings.md",
+        "analysis/redirect/r002-a/credits.json"
+      ]
+    },
+    {
+      "phase": "round-003-disassembly",
+      "result": "Durable broad progression reused including new reunion/volcano joke and credits through Presented by, artificially source-guided. No unchanged replay, no emulator started. Natural boss depletion/final reset unresolved.",
+      "evidence": [
+        "analysis/handoffs/round-002-redirect.md",
+        "analysis/redirect/r002-a/credits.json",
+        "analysis/round-003/review.md"
+      ]
+    },
+    {
+      "phase": "round-004-redirect",
+      "result": "Reviewed representative late levels/mechanics/sports/bonus/boss/ending/reunion/joke/credits durable evidence. Natural boss depletion/final reset unproved; no changed source-supported condition relevant to residuals; unchanged replay has diminished prospects.",
+      "evidence": [
+        "analysis/redirect/r004-a/rejection-review.md",
+        "analysis/redirect/r002-a/credits.json"
+      ]
+    }
+  ]
+}

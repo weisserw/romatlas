@@ -1,0 +1,206 @@
+[
+  {
+    "id": "r1-startup",
+    "milestone": "reset, intro, title and mode selection",
+    "status": "visited",
+    "recipe": "Initial traced reset to frame229; Start held90 frames->title frame319; later trace-disabled bounded advance reached frame1284; Start pulse2 release12; Start pulse2 release40; title-snapshot frame1340; Start50 release2 -> mode menu frame1392",
+    "observed": "English Flying Dragon title; Beginner/Professional/Pass Word menu",
+    "evidence": [
+      "round-001/menu.png",
+      "round-001/resume-menu.png",
+      "round-001/title-snapshot.json",
+      "round-001/menu-snapshot.json"
+    ]
+  },
+  {
+    "id": "r1-beginner",
+    "milestone": "beginner introduction and training",
+    "status": "attempted",
+    "recipe": "Import menu-snapshot; Start8 release40 -> story frame1440; right+A+B60 attempted. Overlapping snapshot restore interleaved with final capture, so training image cannot establish actual training visit.",
+    "observed": "Story text begins IN C...; actual training fight not yet confirmed",
+    "evidence": [
+      "round-001/beginner2.png",
+      "round-001/beginner-snapshot.json"
+    ]
+  },
+  {
+    "id": "r1-password",
+    "milestone": "later tournament via built-in password",
+    "status": "visited",
+    "recipe": "menu snapshot; Select4 release4 Select4 release4 Start4 release4 advance10",
+    "observed": "Superseded by six-frame pulse recipe: actual password menu reached, natural BAAA accepted; see password-real and baaa artifacts.",
+    "evidence": [
+      "gameplay.md",
+      "round-001/password.png"
+    ]
+  },
+  {
+    "id": "r1-ending",
+    "milestone": "terminal bad-ending narrative; good-ending gate separately tested",
+    "status": "visited",
+    "prior_outcome": {
+      "status": "deferred",
+      "reason": "Five durable HP/countdown shortcut iterations visited distinct next world opponent at stage14; sixth observed stage15/phase40 but interrupted before capture. Ending remains unvisited; graph/transformation conditions require redirect investigation."
+    },
+    "recipe": "Source phase23stage19 shortcut from late-transform-shortcut/step3; timer0 ->phase8 ->graph50. Follow60one-frame timer0 steps from saved terminal snapshot.",
+    "observed": "YOU'VE DONE IT! BUT THE MAO / YOU DEFEATED WAS A FOKE MAO; terminal bad-ending narrative visually visited. No natural completion or credits claim.",
+    "evidence": [
+      "/root/romatlas-batch/3ff7f1d20d8e13c6d10b757c5b8d3edffb87d907e5ff0591b0806fd1d0f1c1c2/workspace/analysis/redirect/r1-20261211-contracts/ending-stage19/step-4.png",
+      "/root/romatlas-batch/3ff7f1d20d8e13c6d10b757c5b8d3edffb87d907e5ff0591b0806fd1d0f1c1c2/workspace/analysis/redirect/r1-20261211-contracts/ending-text-follow/text-59.png",
+      "/root/romatlas-batch/3ff7f1d20d8e13c6d10b757c5b8d3edffb87d907e5ff0591b0806fd1d0f1c1c2/workspace/analysis/redirect/r1-20261211-contracts/ending-text-follow-contexts-compact.json"
+    ]
+  },
+  {
+    "id": "r1-world-combat",
+    "milestone": "world tournament combat and defeat",
+    "status": "visited",
+    "recipe": "Natural BAAA route; tournament-snapshot frame2169, patch RAM A3,A4=0 (known NMI countdown), right+A+B up to75 frames/25seconds (actual66). From fight-snapshot patch2A=0 (enemy health), A3,A4=0, up+A+B70.",
+    "observed": "Actual ring combat and enemy defeat; artificial shortcut execution; graph61 42->43",
+    "evidence": [
+      "round-001/fight.png",
+      "round-001/fight-snapshot.json",
+      "round-001/victory.png",
+      "round-001/victory-snapshot.json"
+    ]
+  },
+  {
+    "id": "r1-stage-only",
+    "milestone": "journey stage shortcut",
+    "status": "attempted",
+    "recipe": "baaa-snapshot phase1E3; stage20=0, A3,A4=0, right+A+B+up70",
+    "observed": "Corrupted bracket, no journey. Stage alone insufficient because graph60/61 remains tournament; do not repeat without understood graph contract.",
+    "evidence": [
+      "round-001/journey.png",
+      "round-001/journey-snapshot.json"
+    ]
+  },
+  {
+    "id": "r1-late-shortcuts",
+    "milestone": "later world-tournament opponents and ending attempt",
+    "status": "attempted",
+    "recipe": "From victory snapshot, up to6 iterations: A3/A4=0, trace-disabled300frames max15s; trace enable;2A=0,A3/A4=0;up+A+B15. Durable snapshots after each completed iteration.",
+    "observed": "Five durable iterations; distinct second combat opponent at stage14, graph61=45. Sixth step reached stage15 in memory but interrupted before snapshot. Ending unvisited; HP-zero/timer shortcuts do not alone resolve all transformation/progression conditions.",
+    "evidence": [
+      "round-001/late-progress-log.json",
+      "round-001/late-4.png",
+      "round-001/late-5-snapshot.json"
+    ]
+  },
+  {
+    "id": "r1-journey-graph",
+    "milestone": "later journey stage via supported graph initializer",
+    "status": "attempted",
+    "recipe": "BAAA clean snapshot patch20=1,60=1,61=16,63=0,64=0,1E=3; A3/A4=0 each10-frame chunk x3, right+A+B+up.",
+    "observed": "Coherent dialogue, then source-supported Select skip advanced graph61 to17/selector62=$40; blank transition, actual side-scrolling journey unconfirmed. Next inspect BC20->C01E contract rather than stage-only patches.",
+    "evidence": [
+      "round-001/journey-graph-small-2.png",
+      "round-001/journey-graph-small-2-snapshot.json",
+      "round-001/journey-skip.png",
+      "round-001/journey-skip-snapshot.json"
+    ]
+  },
+  {
+    "id": "r1-side-scroll-active",
+    "milestone": "active side-scrolling journey distinct from temple combat",
+    "status": "visited",
+    "recipe": "Restore journey-skip snapshot;20=4,60/61=4/18,034D=2,1E=4 then bounded initialization. Saved journey-intro-follow/step3 has C0=3. Patch0493=15 (16-entry intro contract), neutral12,right+A12,left+B12 actualframes.",
+    "observed": "C0=4; visible player on scrolling platforms; object0701 states20->23->10 and X56->64->48. Artificial-state visit with representative movement/action; no natural route claim.",
+    "evidence": [
+      "/root/romatlas-batch/3ff7f1d20d8e13c6d10b757c5b8d3edffb87d907e5ff0591b0806fd1d0f1c1c2/workspace/analysis/redirect/r1-20261211-contracts/journey-active/step-2.png",
+      "/root/romatlas-batch/3ff7f1d20d8e13c6d10b757c5b8d3edffb87d907e5ff0591b0806fd1d0f1c1c2/workspace/analysis/redirect/r1-20261211-contracts/journey-active/step-2-snapshot.json",
+      "/root/romatlas-batch/3ff7f1d20d8e13c6d10b757c5b8d3edffb87d907e5ff0591b0806fd1d0f1c1c2/workspace/analysis/redirect/r1-20261211-contracts/journey-intro-contract/003-analysis.decode.json"
+    ]
+  },
+  {
+    "id": "r1-good-terminal-gate",
+    "milestone": "alternate terminal narrative through source-supported completion gate",
+    "status": "visited",
+    "recipe": "Restore ending-stage19/step-0-snapshot.json (phase8,stage19); neutral;RAM0096=4,031B=3F;60 one-frame steps with A3/A4=0 before each; capped pagination.",
+    "observed": "Graph51 selector1D; WELL DONE RYUHI ! / YOUR MISSION IS. Artificial terminal narrative visit; no full credits/natural completion claim.",
+    "evidence": [
+      "analysis/redirect/r1-20261211-contracts/ending-good-gate/text-59.png",
+      "analysis/redirect/r1-20261211-contracts/ending-good-gate/text-59-snapshot.json",
+      "analysis/redirect/r1-20261211-contracts/late-stage15/003-analysis.decode.json"
+    ]
+  },
+  {
+    "id": "r2-active-journey",
+    "milestone": "active journey movement continuation",
+    "status": "visited",
+    "recipe": "Import r1journey-active/step2; reassert right+A each of6chunks12frames; no extra RAM patches. Saved source is artificial.",
+    "actual_frames": 72,
+    "observed": "Phase5/playerX48->200; object35->32 and vertical movement, then position stops advancing. Mostly repeats reviewed system; stop repetition.",
+    "evidence": [
+      "round-002/gameplay-results.json",
+      "round-002/active-journey.png",
+      "round-002/active-journey-contexts.json"
+    ]
+  },
+  {
+    "id": "r2-terminal-completion",
+    "milestone": "alternate terminal narrative full final message",
+    "status": "visited",
+    "recipe": "Import r1ending-good-gate/text59; neutral each chunk;A3/A4=0 before each of6requested12frame chunks, timeout8s each. Partial advances retained.",
+    "actual_frames": 68,
+    "observed": "Frame4125->4193; YOUR MISSION IS ACCOMPLISHED visible. Graph51 phase3stage19. Full credits playback/natural completion unclaimed.",
+    "evidence": [
+      "round-002/gameplay-results.json",
+      "round-002/terminal-continuation.png",
+      "round-002/terminal-continuation-contexts.json"
+    ]
+  },
+  {
+    "id": "r2-later-area-7",
+    "milestone": "later side-scrolling stage7",
+    "status": "visited",
+    "recipe": "Import r1journey-skip; RAM20=7,60..64=[7,18,0,0,0],034D=4,1E=4; reassert neutral, full initializer.7chunks12frames withA3/A4=0; beforechunk4set0493=15;chunks5/6right+A.",
+    "actual_frames": 84,
+    "observed": "Frame1584->1668,phase5stage retained,C0=2->3->4,objectstate28->2B->28; different area rendering and action updates. Source-supported artificial initialization; no natural stage route claim.",
+    "evidence": [
+      "round-002/later-area-results.json",
+      "round-002/later-stage-7.png",
+      "round-002/later-stage-7-contexts.json"
+    ]
+  },
+  {
+    "id": "r2-later-area-13",
+    "milestone": "later side-scrolling stage13",
+    "status": "visited",
+    "recipe": "Import r1journey-skip; RAM20=13,60..64=[13,18,0,0,0],034D=8,1E=4; reassert neutral, full initializer.7chunks12frames withA3/A4=0; beforechunk4set0493=15;chunks5/6right+A.",
+    "actual_frames": 84,
+    "observed": "Frame1584->1668,phase5stage retained,C0=2->3->4,objectstate28->2B->28; different area rendering and action updates. Source-supported artificial initialization; no natural stage route claim.",
+    "evidence": [
+      "round-002/later-area-results.json",
+      "round-002/later-stage-13.png",
+      "round-002/later-stage-13-contexts.json"
+    ]
+  },
+  {
+    "id": "r3-alternative-stage-3",
+    "milestone": "alternative initialized stage3 with input/attack-direction changes",
+    "status": "attempted",
+    "recipe": "Import analysis/round-001/journey-skip-snapshot.json; reassert neutral;RAM20=3,60..64=[3,18,0,0,0],034D=2,1E=4. Eight6-frame chunks,A3/A4=0 each,0493=15 beforechunk3,right+A chunks4/5,left+B6/7. Import saved later-stage snapshot,reassert neutral and six6-frame chunks with0493=15 first,neutral0..3,right+A4/5.",
+    "actual_frames": 84,
+    "observed": "Frame1584->1668,phase5 and C0=4 action state, player fields update; partial rendered terrain/HUD and no visible player at final image. Distinct successful stage visit not established. Zero unknown ROM fetches. Previous verified later stages7/13 and terminal coverage retained; no natural reachability claim.",
+    "evidence": [
+      "round-003/later-area-results.json",
+      "round-003/continued-results.json",
+      "round-003/continue-stage-3.png",
+      "round-003/continue-stage-3-contexts.json"
+    ]
+  },
+  {
+    "id": "r3-alternative-stage-17",
+    "milestone": "alternative initialized stage17 with input/attack-direction changes",
+    "status": "attempted",
+    "recipe": "Import analysis/round-001/journey-skip-snapshot.json; reassert neutral;RAM20=17,60..64=[17,18,0,0,0],034D=16,1E=4. Eight6-frame chunks,A3/A4=0 each,0493=15 beforechunk3,right+A chunks4/5,left+B6/7. Import saved later-stage snapshot,reassert neutral and six6-frame chunks with0493=15 first,neutral0..3,right+A4/5.",
+    "actual_frames": 84,
+    "observed": "Frame1584->1668,phase5 and C0=4 action state, player fields update; partial rendered terrain/HUD and no visible player at final image. Distinct successful stage visit not established. Zero unknown ROM fetches. Previous verified later stages7/13 and terminal coverage retained; no natural reachability claim.",
+    "evidence": [
+      "round-003/later-area-results.json",
+      "round-003/continued-results.json",
+      "round-003/continue-stage-17.png",
+      "round-003/continue-stage-17-contexts.json"
+    ]
+  }
+]

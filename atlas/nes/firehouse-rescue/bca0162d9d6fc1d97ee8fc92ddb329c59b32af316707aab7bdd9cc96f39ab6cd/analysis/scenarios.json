@@ -1,0 +1,85 @@
+{
+  "version": 1,
+  "phase": "round 1 disassembly",
+  "runtime_evidence": "round1-disassembly/runtime-route.jsonl",
+  "baseline_context": {
+    "prg_banks": [
+      0,
+      1,
+      2,
+      3
+    ]
+  },
+  "milestones": [
+    {
+      "milestone": "copyright, logo, title and main menu",
+      "status": "visited",
+      "route": "Attract progression through absolute frame1448; all earlier button/pressed requests were ineffective (TK-001).",
+      "result": "Timed intro, title and menu naturally visited; no input effect claimed.",
+      "evidence": [
+        "r1-title.png",
+        "r1-title2.png",
+        "r1-menu.png",
+        "round1-disassembly/main-menu.png",
+        "round1-disassembly/main-menu.snapshot.json"
+      ]
+    },
+    {
+      "milestone": "level selection",
+      "status": "visited",
+      "route": "NES buttons:[start] held4 frames, then buttons:[] release2, wait60, sample3 from main menu at frame2132; reached selector at frame2201.",
+      "evidence": [
+        "round1-disassembly/select-real.png",
+        "round1-disassembly/select-real.snapshot.json"
+      ]
+    },
+    {
+      "milestone": "level1 maze and rescue",
+      "status": "visited",
+      "reason": "Selection transition currently in progress.",
+      "route": "Import selector snapshot; reassert A4/release2, wait90, sample3, wait180,sample3; bounded D-pad route in runtime-route.jsonl.",
+      "result": "Level1 single-screen maze viewed and driven; first-house approach active.",
+      "evidence": [
+        "round1-disassembly/maze1-ready.png",
+        "round1-disassembly/maze1-ready.snapshot.json",
+        "round1-disassembly/runtime-route.jsonl"
+      ]
+    },
+    {
+      "milestone": "levels2-4 distinct mechanics",
+      "status": "visited",
+      "route": "Import select-real snapshot; reassert inputs after restore. RAM049C set1/2/3 respectively; A4/release2/wait300 initializes selected level; right64/down64 and A tested on level4.",
+      "result": "Multi-screen maze for levels2,3,4. Level3/4 timer visible; Level4 key collection remains unresolved. Artificial-state visits, not natural selection claims.",
+      "evidence": [
+        "round1-disassembly/level2.png",
+        "round1-disassembly/level3.png",
+        "round1-disassembly/level4.png",
+        "round1-disassembly/runtime-route.jsonl"
+      ]
+    },
+    {
+      "milestone": "ending/rank and timeout screens",
+      "status": "visited",
+      "route": "Level4 snapshot wait900x4 (first budget timeout retains executed frames) then sample3 reached TIME IS UP atframe5868. Separately maze1-ready snapshot patches04B2=7,31=0,27=1 then60/sample3 reached rank reward.",
+      "result": "Retry terminal and Fire Fighter rank reward seen; full natural ending not demonstrated. All patched-state observations artificial.",
+      "evidence": [
+        "round1-disassembly/timeout.png",
+        "round1-disassembly/timeout.snapshot.json",
+        "round1-disassembly/terminal-attempt2.png",
+        "round1-disassembly/terminal-attempt2.snapshot.json",
+        "round1-disassembly/runtime-route.jsonl"
+      ]
+    },
+    {
+      "milestone": "cat/tree rescue",
+      "status": "visited",
+      "route": "Restore house-detour2; RAM0428=152,0430=104; down40/release2/wait90; sample3. Then left144/A200/wait90.",
+      "result": "Cat/tree rescue initializes; ladder moved left; attempted A did not lower cat because exact alignment unresolved.",
+      "evidence": [
+        "round1-disassembly/rescue-shortcut.png",
+        "round1-disassembly/rescued.png",
+        "round1-disassembly/rescue-shortcut.snapshot.json"
+      ]
+    }
+  ]
+}

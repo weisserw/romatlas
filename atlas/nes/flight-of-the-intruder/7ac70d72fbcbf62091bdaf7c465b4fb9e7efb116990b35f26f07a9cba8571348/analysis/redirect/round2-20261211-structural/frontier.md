@@ -1,0 +1,15 @@
+# Round2 redirect active frontier
+Input pass-002-reviewed,130603 classified/485 unknown in22 intervals. Commentary source gate accepted. No map/state/source/input mutations. Disk26GiB free. New22 bounded read-only analysis.decode records plus compact decodes saved; server terminated. Do not replay baseline or prior gameplay.
+
+Decisive new consumers: bank0 $84AF..84B4 six bytes are two PPU address-high cells indexed Y1..0 and four OAM seed bytes indexed X3..0, directly read by accepted $8473/$8488/$84A5. Bank8 $917B..9181 seven bytes is directly read after resource nibble clamp0..6 at $9160..917A. Prior blanket residual disposition omitted both actual consumers.
+
+Connected new finite status graph: bank9 $A8DD pointer list entry1 explicitly points bank8 $9CA5 (physical72885), whose complete body ends $9CEB (physical72955 inclusive), with two six-cell local arrays $9CEC..9CF7; extra RTS at9CA4 and9CF8 remain separate ambiguous leaves. Must verify Y slot producer0..2 and row/cursor contracts and follow all connected continuations rather than hand off immediately.
+
+Independent coherent helper candidates: bank8 $81C8 six parallel byte swaps (49B); $9043 six indexed RAM pairs (19B); $80EF bounded OAM DMA/timing shadow restore(36B); $8DD0 six-by-six zero queue (60B), same encoding as accepted $9D1C body; bank7 $A779 fixed25 OAM-Y clears(14B); bank0 $B2CF 22B addition/reflection sibling to accepted subtractor $B2E5; $B466 22B reset prefix joining accepted $B47C; bank8 $9DA6 54B? quantized angle/decimal conversion plus exact8B local constants requires independent role/domain review. $94A0 actor body74B has C035 pointer entry14 and bank8 slot-compatible fields, needs qualified E426/D341 return review. Fixed $C480 indirect JMP($49) matches independently installed AdditionalHandler pointer,3B.
+
+Stack continuation avenue: ACF8 has ordinary guarded RTS arms plus AD35 async yielding; specific ACEE ordinary-call continuation can establish ACF1 RTS (1B) without universal callee return. ACEB JMP ACF1(3B) potentially supported by saved substitution resume completion returning through ACF2 caller frame; AB5D JMP AB84(3B) then follows conditional ACE3 normal-return contract. Need document exact branches and stack model; do not inherit old universal-return requirement.
+
+Still unresolved short islands: 1411/5,4157/7,55495/4,56541/1,72884/1,72968/1,117611/1,117770/1; inspect role/boundary evidence and keep unknown when ambiguity persists. Broad landing and victory routes unchanged; no new complete incoming-approach contract justifies repeat. Continue independent concrete avenues, then combined actionable recipes with per-range deferrals. No terminal decision made.
+
+## 2026-12-11T03:49:15.108877+00:00 COMPLETE READY
+All connected/independent concrete avenues assessed and bounded audits passed.465 proposed Static bytes;432 Code/33 Data.20 predicted residual bytes in7 intervals. Packet review-index.json and analysis/redirect-round2-handoff.md authoritative; no live process, unfinished test or pending research/writing. Await sequential independent disassembly; no terminal assessment.

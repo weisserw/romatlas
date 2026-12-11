@@ -1,0 +1,15 @@
+# Round1 commentary handoff
+
+**Full current-source readability complete; ROM classification incomplete. Next coordinator step: redirect.** Final editorial acceptance audit remains pending and was not run.
+
+Input: verified pass-001; maps/current.json, maps/pass-001.json, analysis/state.json, commentary/baseline.json and phase1-state.json all retain SHA25670f713ae623e7393f77a607b0224747050f5a3ad4802565ed56af0f2b615e18f. ROM unchanged. No classification, toolkit, archive, publication or deletion actions.
+
+Output: commentary/source/game.asm and local image/assets; commentary/reading-after.asm freshly refreshed. All7772 scaffold entries reviewed:7587 classified code fragments grouped into249 meaningful code units;33data,1CHR and151unknown boundary intervals explained. review.json scaffold identities/phase1 evidence preserved. No pending readability ranges. Catalog and coverage: analysis/round1/commentary/unit-catalog.json and readability-coverage.json; manual review summaries units.tsv. Source reduced from per-instruction boilerplate to coherent code runs.
+
+Examples: actor grid/frame/motion scripts and occupied-cell bank selection; packed editor grid/cursors; world/round completion pairs and zero-based selectors; cinema command/text streams, split IRQ and mode-local16-byte object fields; audio channel/envelope/notes/software calls/repeats and APU flush; fixed cooperative task stacks, PPU queue, rotating OAM, controller repeat and NMI bank restoration. Shared RAM/hardware/field/constant symbols and descriptive branch/entry aliases used consistently.39 cross-bank call operands resolved only from unanimous preserved views; proof context-call-review.json. Mapper-write aliases are separate from ROM data reads.
+
+Fresh verification: commentary/verification.json and analysis/round1/commentary/final-verification.json ok=true, byte_identical=true. Final game.asm SHA256c0a08298999bd3ca879403d215a6adc8f0d79585e9cee54d17212d69b58e5c57. Reading refreshed after this verify. Physical byte counts unchanged:224919/262160 classified (85.79%),37241unknown; Code15515/Data78332/Image131072. Readability does not imply whole-ROM classification, execution coverage or final editorial acceptance.
+
+Unresolved meanings and bounded redirect questions in commentary/uncertainties.md. Reuse R1-L04 hidden selector/title readiness, R1-L05 full boss/script/ending contract and R1-L06 bank14/inline consumers. Generic data remains generic where exact schemas are unproved. New small semantic caveat: fade-to-black expects coherent/equal brightness counters; arbitrary asymmetric values are not a safe proven contract. No unreviewed range is being handed off.
+
+Toolkit: existing confirmed NES-001 input API documentation mismatch remains, buttons-array workaround; no new toolkit issues found during commentary and no blocker. See analysis/toolkit-issues.md. All ROM-derived source/assets/traces remain local; only supported ROM-free portable mapping is shareable. Coordinator should reserve targeted final editorial acceptance for its proper gate.

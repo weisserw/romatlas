@@ -1,0 +1,20 @@
+# Coordinator terminal review
+
+Round013 redirect reached justified terminal incomplete, not whole-ROM completion. Current classification is 99.82%: 130855/131088 bytes, comprising 39778 Code and 91077 Data; 233 bytes remain Unknown in 97 intervals. The map/state checkpoint is round-013-disassembly, SHA256 `82962a0410d4944139837e41818904e7a000ecfe50aa498821d995d457cc0d20`.
+
+I inspected the [rejection review](redirect/r13-20261211-local-contract-frontier/rejection-review.md), actual `primary.json` and `follow-primary.json` instruction records, `target-contracts.json`, the exact `unknown-ledger.json`, and current source paths for the BA30 tail and E54D guard. The ledger sums to 233 bytes in 97 intervals. The target audit includes 38 accepted C48B calls and 56 DD8A calls; no accepted direct controls enter the residual complement. Absence of control references was used as a conflict check, never as positive data evidence.
+
+The decisive scope checks were:
+
+- BA33's RTS is bypassed by BA30's unconditional tail. The newly supported initializer return reaches 139B7, not BA33; the pointer reader independently begins BA34. These facts do not establish BA33 as code or data.
+- The shifted 1869B/1869E and 19D4B alignments remain plausible. Bad alternate alignments do not disprove them, but the shared fields and endpoints do not independently discriminate their entry boundaries. No natural-caller requirement was substituted for that structural ambiguity.
+- BD03's DEY/B154 suffix was assessed separately from its B158 operand-entry arm. B154 is meaningful accepted code, but it does not consume the changed Y, and neither target has an accepted transfer twin. Dead stores are allowed; here they add no positive discriminating constraint. RAM-call and KIL failures were confined to the ordinary-return claims they actually falsify.
+- C48B's actual PLA/PLA/return-relative reads require a table-origin relationship. The residual tail JMP lacks the independent inline-origin relationship of the accepted JSR sites. Merely placing an arbitrary accepted table on the stack would supply the missing claim rather than test it. This is a particular consumer dependency, not a universal live-caller prerequisite.
+- Selector 2B reaches the actual CMP26/BCS/NOP/NOP/BCS self-loop. This falsifies the ordinary header-reader path, not intentional trap code. Accepted selector calls supply no independent invalid-selector trap counterpart. BC40's BRK/reset similarly defeats only its returned-result interpretation.
+- Scratch overwrites were not treated as a blanket code veto: DDCA's independently bracketed exact copy twin stays accepted. The residual arithmetic lacks that extra structural corroboration. Mixed footer and audio fragments have concrete native/data alternatives; EA runs admit harmless NOP entries. No schema, generator or semantic ownership was demanded for generic data.
+
+I found no overbroad counterexample, unsupported universal prerequisite, or concrete improved inference/test to return to redirect. Repeating unchanged experiments or launching another empty cycle would not add discriminating evidence. The [terminal handoff](handoffs/round-013-redirect.md) and its reopening conditions preserve the investigation for future evidence. This is a reasoned incomplete stop, not an external blocker or full compatibility claim.
+
+Broad gameplay evidence includes active journey stages 7 and 13 and both terminal narratives. Stage 3/17 player initialization attempts preserve 84-frame negative observations. No new initializer contract emerged from these local reviews; unchanged replay and arbitrary RAM sweeps are not useful next methods.
+
+Current-source readability was complete at the Round013 commentary handoff (1514 units, 3213 records, no pending naming/readability ranges), with fresh byte-identical verification. Final editorial acceptance and document-selection accounting remain separate final preparation steps; no archive execution, publication, deletion or cleanup is authorized.

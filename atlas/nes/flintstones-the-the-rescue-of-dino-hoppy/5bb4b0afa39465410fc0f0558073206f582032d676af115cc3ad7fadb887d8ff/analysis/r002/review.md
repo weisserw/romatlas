@@ -1,0 +1,15 @@
+# Round2 independent structural review
+
+Input279101 classified/114131 unknown. Read evidence-policy/workflow/required records and original redirect results; no unchanged runtime replay. State/map/source history preserved.
+
+L01 supported: independently read all manual handler instructions with Y consumption/carry yield, saved-return restore and indirect call stack contracts; 26 pointers physically end at b885 first handler, not arithmetic32 domain. Full de4f..de60 coefficient barrier retained. Generic stream bytes exhibit commands/durations/jump addresses and zero terminations between ba27 return boundary and bf79 callback words. Callback bf99/bfb3 have explicit f2 stream operands. No arbitrary callbacks/natural selector validity claimed.
+
+L02 supported: exact actual-root records joined back to accepted context ledgers and freshly decoded using configured binary. Artificial stage/checkpoint/ending setup is distinguished from natural progression; saved evidence sufficient without replay. Loader initializes resources and renderer before supported return; ending source finite transitions ends service loop. Checkpoint data are generic bounded parallel fields; exact original domain/schema not essential to non-code classification.
+
+L03 supported generic Data: directly inspected densest pages in each physical bank0..5 against immutable ROM, repeated4/16byte tile fields, narrow palettes, signed coordinate triplets, counted/terminated sprite programs and split pointer pages; original192page diagnostics/hexdumps retained. ca0a initializer installs nine spaced low/high resource descriptors, resource bank values30/32/34 map effective physical pairs0/1,2/3,4/5; renderer/map/sprite consumers independently explain read use. Bank bounds and existing uniform annotations bound proposed residual intersections. No conflict with accepted code or actual root bytes. Absence of fetch alone is not rationale. No unsupported semantic subdivision inferred.
+
+L04 supported: independently read full manual instruction inventory, branch destinations/returns, initialization/allocation/release side effects and push/pop switching across fixed helpers. Inline f296..f2ae option text, f329..f32c line origins, f15f..f163 split callback bytes,9e4b..9e5a step fields excluded from code. Audio88b9..8a30 generic pointer/stream data; reject64record interpretation. Pointer arithmetic alone not used for extent.
+
+Obvious continuation accepted: bank10 equipment8587..85c6 maps equipment1..3 to Y0/8/16 and passes count2 to four-byte sprite consumerfc43. Immutable bytes85c6..85de contain six exact4byte sprite records;85de begins separate initializer. Therefore extend initial8data bytes by16 through85de, with Static generic data provenance. Does not depend on every equipment being naturally selected.
+
+Fresh per-instruction decodes/accepted-root joins and annotate results: rpc.jsonl/apply.py. Existing classified intersections preserved, no code/Data conflict permitted. These support structure, not full selector reachability or whole-ROM completion. No terminal exhaustion claimed; residual code-versus-data boundaries still need redirect.

@@ -1,0 +1,31 @@
+# Round 2 commentary complete
+
+Current-source readability covers all65547 classified bytes and all438 physical scaffold entries. The5 remaining unknown bytes have useful mechanical notes at their three exact emissions. No remaining readability frontier. Structural classification remains incomplete; final editorial acceptance is pending and audit was not invoked.
+
+Supported rebase preserved the complete prior commentary at analysis/round-2/commentary-round1 before preparing the current verified baseline. All prior125 meaningful-unit reviews and sound prose were carried by physical range/dependency. All47 newly accepted structures (771 bytes:347 code,424 data) are now readable and reviewed. Current map SHA256287466df5b24effe171a9ab37b1c5caed7d37fc1e3310d9c61c14f7db9b65ffa; map/state were not changed.
+
+Named the new helper entries and branch paths, reused shared hardware/RAM names, added contextual clear-pointer/OAM aliases, and explained bounded waveform, envelope, descriptor and pattern formats. DC28 emits byte$2C and DC29 names LDY2, preserving both overlapping entries. E256 is stored once as terminator/tempo0; noise aliases remain overlapping views. Ascending OAM stores$0425 exactly. Raster delay storage is a5-byte prefix, not a proven complete selector domain. Revised three carried inconsistencies: map-offset prefix, adjacent NMI stub and formerly unknown modulation handlers.
+
+Fresh final verification passed ok=true, byte_identical=true; reading-after.asm refreshed afterwards. Scope and verification snapshots: analysis/round2-commentary/review-scope.json and verification.json. Full historical source/assets, evidence and checkpoints preserved. An intermediate symbol-binding rebuild mismatch was corrected by assigning new PRG data labels explicit CPU origins; final rebuilt bytes match exactly.
+
+Uncertainties: exact remaining3+1+1 structural bytes, natural use of some complete helpers, asymmetric OAM bound policy, full selector domains and partly inferred object/layout meanings. See uncertainties.md and source notes. No terminal rejection/exhaustion claim. No new toolkit issues: TK-001 remains one documentation/API-validation issue, no blockers. ROM/toolkit unchanged; no archive/publication/deletion/cleanup.
+
+## Final editorial acceptance — 2026-12-10
+
+Complete current-source editorial acceptance; structural classification remains incomplete65547/65552,5unknown. Reused438 reviewed regions/473 unit records and prior credit. Targeted changed-range/dependency checks corrected $2E descriptor-return prose/current summaries, named understood OAM/APU operands and C4C0 attribute-mask target. Normalized911 current source locations to the supported source-relative format after initial audit rejection; no review credit discarded. Fresh final audit passed ok=true,byte_identical=true,editorial_audit=true and refreshed reading-after.asm. Read-only archive.editorial_status complete=true with no reasons; archive not executed. Exact hashes/gate in analysis/final-editorial; findings/scope in commentary/editorial-audit.md and analysis/handoff-final-editorial.md. No remaining editorial range; semantic/structural limits remain explicit. ROM/map/state/toolkit unchanged; no publication/cleanup. Coordinator continues archive-options/document accounting and final orchestration.
+
+
+## Round 3 Manual fallback commentary — 2026-12-10
+
+Complete current-source readability after the authorized five-byte fallback. Preserved the entire prior commentary at analysis/round-3/commentary-pre-manual-fallback before supported preparation. Carried all valid names/prose and473 meaningful-unit reviews by exact physical identity; current438 scaffold rows are reviewed. Count correction: prior scaffold had435 mapped regions plus3 unknown rows; latest map/state contain438 mapped regions, not441. The three formerly unknown scaffold rows now use current Data IDs/evidence.
+
+Source boundary notes at physical3331 length3,17014 length1,17135 length1 explain Manual authorization and preserve competing LSR/callback/RTS versus residual-storage interpretations. Neither original code-versus-data role nor meaning is proven. Kept line counts, source locations, symbols, byte emissions and all unaffected source unchanged. Checked the complete current inventory for pending work and source-reference gaps; all438 rows and473 units are reviewed with useful summaries and valid source references. No readability range remains. No research reopened.
+
+Fresh supported verify passed ok=true,byte_identical=true; supported read refreshed reading-after.asm. Current baseline, latest map and state match SHA2560ee49519e45ff7436b92797633e9702bee2679a9b219c17993d31174fafdcd3c. Accounting:65547 evidence-backed bytes plus5 Manual fallback bytes,0 map bytes unknown. Remaining semantic limits are in uncertainties.md and source. Editorial audit remains pending for the separate final worker; no audit/archive/publication/cleanup or ROM/toolkit edits.
+
+
+## Separate final Manual fallback editorial acceptance — 2026-12-10
+
+Current-source editorial acceptance complete:438 reviewed scaffold rows and473 reviewed units, with valid prior final review reused. Compared every source text and unit record to preserved prior acceptance; only three fallback boundary comments changed. Reviewed changed Data inventory, menu/render/controller dependencies and remaining known uncertainties across the current classified source. Corrected stale region-397 commentary evidence “return frame” to descriptor flags ($2E), matching source and summaries; frozen baseline/map/state preserved. No source edits or remaining editorial range.
+
+Fresh supported commentary.py audit passed ok=true,byte_identical=true,editorial_audit=true; rebuilt exact original ROM bytes and refreshed reading-after.asm. Read-only archive.editorial_status returned complete=true,reasons=[],438/438 regions and473/473 units. No archive executed. Unique evidence/findings/identities: analysis/final-editorial-manual-fallback-20261210; final handoff: analysis/handoff-final-editorial-manual-fallback-20261210.md. Classification is65547 evidence-backed+5 Manual fallback bytes,0 unclassified; original code-versus-data ambiguity remains explicit. TK-001 unchanged. No research redirect, ROM/toolkit edit, publication, deletion or cleanup.

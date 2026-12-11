@@ -1,0 +1,11 @@
+# Round3 singleton structural sufficiency review
+
+Input round3-disassembly-accepted; current-source commentary accepted. Current map/state08e6b7e3af6ffbeac296740d9ce0fa26813cc8a8b9261a18652a185d4fcd63fb. Four unknown bytes; no classification proposal yet. Research-only; no server or map/source mutation.
+
+Prior method/outcome: round2 inspected local double-return boundaries, homologous title/gameplay audio, accepted-code direct references and literal pointer patterns; retained four singleton60 bytes unknown. It did not conduct the required terminal rejection review. Round3's changed method is an explicit competing-interpretation and sufficiency review combining primary consumer/stack/boundary evidence, with prior negative results localized to their actual scope. The accepted stale29-byte code-fragment inference supplies a consistency test: do the singleton candidates possess independent origin/semantic constraints comparable to the accepted fragment, or merely a possible instruction?
+
+Claims: each exact singleton may be (a) an independent/inert RTS instruction, or (b) literal noncode separator. For C9AD test narrower curve-prefix hypothesis independently rather than rejecting whole surrounding structure. For the homologous audio pair test whether shared layout discriminates instruction origin rather than merely common origin. No live caller or observed execution prerequisite imposed.
+
+Discriminating result: structural constraints that prefer a role over its concrete competitor yield a ready lead. If all useful constraints are shared by both models and no justified next test survives, persist compact rejection review for coordinator inspection and hand off incomplete. Do not artificially execute RTS or repeat whole-code/pointer scans unchanged. No natural boss-defeat replay: all8 initial stages, artificial credits and natural VS already observed; prior practical progression obstacles remain recorded.
+
+Current frontier: primary-boundaries.json freshly derives exact complement from current state and reads immutable ROM; source-windows.json records decisive current-source neighbors. Reviewing these against prior pointer/reference artifacts and existing consumer contracts. No productive graph is deferred.

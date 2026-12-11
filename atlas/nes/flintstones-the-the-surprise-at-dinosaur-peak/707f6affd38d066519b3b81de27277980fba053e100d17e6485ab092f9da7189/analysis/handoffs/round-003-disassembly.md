@@ -1,0 +1,11 @@
+# Round003 disassembly handoff
+
+ROM classification: 99.81% (392502 / 393232 bytes classified; 730 bytes unknown).
+
+Accepted full r002-a7195Code+1418Data plus1320easy Data=9933gain, allStatic. Code52848/other339654. Authoritative maps/current.json and analysis/state.json hashbcb907de6f1c15fdc245da5decc63cb22ed81e8be2eeb08ea06a88262f2f21e1; checkpoint pass-003-verified validates and byte-identical rebuild verified. Earlier pass003accepted is invalid partial-batch historical checkpoint (shared bridge race), pass003final coherent before final6ASCII gain; retain both.
+
+Evidence: round-003/review.md primary contracts, audit.json3490fresh views/3200starts, easy-data-review.md plus exact candidate/ref ledgers, final-audit.json live/save/export/oldclassifications/allnewbytes/views agreement, counts.json and unknown.json exact44ranges/730bytes. All three R002ready leads verified/history preserved; R003-RESIDUAL-CONTRACTS open. Conditional valid initialized text/metasprite/actor/stack conditions, no-Start83D9 and effective mapper context caveats retained; no natural selection claim. Broad gameplay/credits reused with artificial distinction; no emulator/replay.
+
+Next commentary must preserve/carry existing741semantic entries3194labels1433reviewed records and read full new current source. Maintained commentary/source untouched, hashes unchanged; do not regenerate over it. Current-baseline readability and final editorial audit pending. Redirect should inspect residual exact predecessors/selector/stack/bank/source/history contracts and small fragments; not terminal exhaustion. See R003 recipe and r002-a/remaining-frontier.md.
+
+Private bridge45736 uses analysis/round-003/rpc only, stopped130 at handoff; original53393 and replacement50536 stopped130. No active writer intended. Never reuse shared scratch request transport across workers; old handles invisible to other phases. Recovery evidence bridge-isolation.md. New server must load final state via configured release; emulator not started. NES input buttons-array workaround. Toolkit report1confirmedNES-001,0suspected,0missing,no blocker; analysis/toolkit-issues.md. No input/toolkit/source changes, cleanup/deletion/archive/publication. Disk26GiBfree.

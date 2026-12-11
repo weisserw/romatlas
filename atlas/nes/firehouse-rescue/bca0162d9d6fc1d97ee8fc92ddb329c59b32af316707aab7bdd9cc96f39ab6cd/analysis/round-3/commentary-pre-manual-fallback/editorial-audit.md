@@ -1,0 +1,15 @@
+# Final editorial acceptance — 2026-12-10
+
+Editorial complete; structural classification remains incomplete (65547/65552 bytes, five unknown). Reused all438 current-source scaffold reviews,473 current unit records and valid earlier physical-range credit; no mandatory whole-source reread or structural restart.
+
+Targeted checks: inspected every current emitted code/data block intersecting the round2 changed intervals in analysis/round2-commentary/review-scope.json; rechecked the three unknown emissions and their neighbor contracts, DC28/DC29 overlapping entries, E256 shared terminator/tempo, noise/inactive pointer views, raster prefix extent, OAM0425 asymmetry, and shared symbols. Searched source for stale unknown/stub/TODO/FIXME claims and understood numeric operands in the affected helpers. Revisited carried single-tile renderer context at C4B8..C4C2 because the new alternate branches target C4C0.
+
+Corrections: render-flag helper loads $2E EngineDescriptorFlags, not $1E FrameCounterLo; fixed source prose and current region/unit/evidence summaries. Replaced understood OAM field addresses with OamShadow+OAM_FIELD_* and effect $4002 with APU_PULSE1_TIMERLO. Named the existing C4C0 attribute-mask branch target RenderSingleTileAttributeMask. No byte, boundary, structure or certainty changes. Source line counts in game.asm are preserved.
+
+First audit correctly rejected carried source/game.asm locations: the supported gate resolves locations relative to commentary/source. Normalized all911 current source references to game.asm without changing lines, ranges or review credit. Historical review/source remains preserved. Final review editorial_audit is reviewed with findings.
+
+Final supported commentary.py audit passed: ok=true, byte_identical=true,438 reviewed regions,473 reviewed units,editorial_audit=true. It rebuilt the original ROM bytes and refreshed reading-after.asm. Verification/audit: commentary/verification.json and audit.json. A read-only call of archive.py editorial_status returned complete=true,reasons=[]; no archive execution. Exact current identities are in analysis/final-editorial/identities.json and gate result editorial-status.json.
+
+ROM SHA256 bca0162d9d6fc1d97ee8fc92ddb329c59b32af316707aab7bdd9cc96f39ab6cd; map/state SHA256287466df5b24effe171a9ab37b1c5caed7d37fc1e3310d9c61c14f7db9b65ffa unchanged. Source game.asm SHA256384a21f5ee5ea24743acb6bc0c2696e41fba7a28537653e190bbc531f2514b65; symbols.inc SHA25691b3407bafd88e0e73bb57b497173504b27ff6c77c4597585baa11d229d7cbad.
+
+No pending readability/editorial range. Unknown roles remain physical3331..3334,17014..17015,17135..17136; full selector domains, natural helper usage, OAM asymmetry and object/layout meanings retain explicit limits in uncertainties.md/source. Structural terminal incomplete rationale is separate and previously accepted. No new toolkit issue, ROM/toolkit edit, publication, archive, deletion or cleanup. Coordinator still owns archive-options allMarkdown accounting and final orchestration audit.

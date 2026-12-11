@@ -1,0 +1,175 @@
+{
+  "version": 1,
+  "round": 1,
+  "platform": "NES NTSC mapper4 standard port1",
+  "semantics": "All frame steps bounded by max_operations and timeout_ms; exact parameters/results in analysis/r001/rpc*.jsonl. Snapshots are local same-build files and include ROM state; never portable deliverables.",
+  "scenarios": [
+    {
+      "id": "R001-S01",
+      "milestone": "startup/title",
+      "status": "visited",
+      "natural": true,
+      "recipe": "reset, tracing enabled capacity0, frame180/max_operations10000000/timeout30000; timeout after90frames retained state; later20/60frame and idle routes",
+      "observed": "Title identifies Flintstones Rescue Dino & Hoppy; prompt absent90, present181. Early Start2 at90 ignored, not a gameplay route.",
+      "evidence": [
+        "r001/contexts-startup.json",
+        "r001/title.png",
+        "r001/intro.png",
+        "r001/rpc.jsonl"
+      ]
+    },
+    {
+      "id": "R001-S02",
+      "milestone": "intro and stage0",
+      "status": "visited",
+      "natural": true,
+      "recipe": "fresh boot200frames untraced; start2 traced, release60 traced =>intro; start2/release180 untraced =>stage0",
+      "observed": "Starting village and energy/lives HUD confirmed; RAM0303=0,0301=5",
+      "snapshots": [
+        "r001/game1.snapshot.json",
+        "r001/game2.snapshot.json"
+      ],
+      "evidence": [
+        "r001/game1.png",
+        "r001/game2.png",
+        "r001/contexts-game1.json",
+        "r001/gameplay1.py",
+        "r001/gameplay2.py"
+      ]
+    },
+    {
+      "id": "R001-S03",
+      "milestone": "movement/jump/club",
+      "status": "visited",
+      "natural": true,
+      "recipe": "restore game2; reassert right+a+b30frames, release10, start2/release2, all traced capacity0",
+      "observed": "Fred visibly moved/jumped; club input exercised. Short Start did not display pause; pause semantics unresolved.",
+      "evidence": [
+        "r001/mechanics.png",
+        "r001/contexts-mechanics.json",
+        "r001/gameplay3.py"
+      ],
+      "snapshot": "r001/mechanics.snapshot.json"
+    },
+    {
+      "id": "R001-S04",
+      "milestone": "later area stage0a and life-loss transition",
+      "status": "visited",
+      "natural": false,
+      "recipe": "restore clean game2; reassert released buttons; RAM0303=0a,0300=08;90traced frames in30-frame batches;120untraced settle;right+a+b20traced,release",
+      "observed": "Normal life decrement2->1, black reload transition, then coherent blue-rock cliff/flying-enemy area. Transient corrupted tiles during transition are not a successful visit; final settled and exercised frames establish visit. Banks observed vary through engine/audio, exact effective contexts in saved roots.",
+      "evidence": [
+        "r001/shortcut10-settled.png",
+        "r001/shortcut10-exercised.ppm",
+        "r001/contexts-shortcut10.json",
+        "r001/contexts-shortcut10-settled.json",
+        "r001/shortcut.py",
+        "r001/shortcut_settle.py"
+      ],
+      "snapshot": "r001/shortcut10-settled.snapshot.json"
+    },
+    {
+      "id": "R001-S05",
+      "milestone": "candidate final area stage11",
+      "status": "attempted",
+      "natural": false,
+      "recipe": "fresh game2 snapshot; released inputs;RAM0303=11,0300=08;210untraced settle;right+a+b20traced,release",
+      "observed": "Stage selector reverted0; no final-area/terminal visit claimed. Same recipe supports stage0a but does not establish all selector contracts. Requires progression/05e5/table-loader investigation rather than arbitrary patch search.",
+      "evidence": [
+        "r001/shortcut17-settled.ppm",
+        "r001/shortcut17-exercised.ppm",
+        "r001/contexts-shortcut17.json",
+        "r001/final_shortcut.py"
+      ],
+      "snapshot": "r001/shortcut17-settled.snapshot.json"
+    },
+    {
+      "id": "R001-S06",
+      "milestone": "world map, basketball, boss and other distinct systems",
+      "status": "visited",
+      "reason": "Sources indicate map/basketball; local comparisons on stage12 suggest special mode. Need selector/loader contract and initialized route; preserve game2 baseline for redirect instead of long early-game repetition.",
+      "lead": "R001-L02",
+      "previous_status": "deferred",
+      "previous_reason": "Sources indicate map/basketball; local comparisons on stage12 suggest special mode. Need selector/loader contract and initialized route; preserve game2 baseline for redirect instead of long early-game repetition.",
+      "redirect_resolution": "SeeR001-S09/S11; artificial routes establish basketball and ending/credits, not world-map or natural completion."
+    },
+    {
+      "id": "R001-S07",
+      "milestone": "ending/credits",
+      "status": "visited",
+      "reason": "Practical candidate final-area shortcut attempted in S05 but reverted stage0. Terminal prerequisites and actual final-stage identity unresolved; no terminal visit or compatibility claim.",
+      "lead": "R001-L02",
+      "previous_status": "deferred",
+      "previous_reason": "Practical candidate final-area shortcut attempted in S05 but reverted stage0. Terminal prerequisites and actual final-stage identity unresolved; no terminal visit or compatibility claim.",
+      "redirect_resolution": "SeeR001-S09/S11; artificial routes establish basketball and ending/credits, not world-map or natural completion."
+    },
+    {
+      "id": "R001-S08",
+      "milestone": "later boss machine stage11",
+      "status": "visited",
+      "natural": false,
+      "recipe": "restoregame2;release;0303=11,05e5=11,0300=08;240frames untraced thenright+a+b20traced",
+      "observed": "retainedStage11;Fred faces large machine/boss, active HUD",
+      "evidence": [
+        "/root/romatlas-batch/5bb4b0afa39465410fc0f0558073206f582032d676af115cc3ad7fadb887d8ff/workspace/analysis/redirect/r001-20261211-a/combined11-settled.png",
+        "/root/romatlas-batch/5bb4b0afa39465410fc0f0558073206f582032d676af115cc3ad7fadb887d8ff/workspace/analysis/redirect/r001-20261211-a/results.md",
+        "/root/romatlas-batch/5bb4b0afa39465410fc0f0558073206f582032d676af115cc3ad7fadb887d8ff/workspace/analysis/redirect/r001-20261211-a/runtime-selector-stage.jsonl"
+      ],
+      "snapshot": "/root/romatlas-batch/5bb4b0afa39465410fc0f0558073206f582032d676af115cc3ad7fadb887d8ff/workspace/analysis/redirect/r001-20261211-a/combined11.snapshot.json"
+    },
+    {
+      "id": "R001-S09",
+      "milestone": "basketball special stage12 active play",
+      "status": "visited",
+      "natural": false,
+      "recipe": "same combinedstage12restart;3Start2/release120 cycles;right+a+b20traced",
+      "observed": "active court/ball/two players,scoreFRED00 ENEMY00 timer0:57",
+      "evidence": [
+        "/root/romatlas-batch/5bb4b0afa39465410fc0f0558073206f582032d676af115cc3ad7fadb887d8ff/workspace/analysis/redirect/r001-20261211-a/basketball-play.png",
+        "/root/romatlas-batch/5bb4b0afa39465410fc0f0558073206f582032d676af115cc3ad7fadb887d8ff/workspace/analysis/redirect/r001-20261211-a/results.md",
+        "/root/romatlas-batch/5bb4b0afa39465410fc0f0558073206f582032d676af115cc3ad7fadb887d8ff/workspace/analysis/redirect/r001-20261211-a/runtime-selector-stage.jsonl"
+      ],
+      "snapshot": "/root/romatlas-batch/5bb4b0afa39465410fc0f0558073206f582032d676af115cc3ad7fadb887d8ff/workspace/analysis/redirect/r001-20261211-a/basketball-play.snapshot.json"
+    },
+    {
+      "id": "R001-S10",
+      "milestone": "industrial combat stage13",
+      "status": "visited",
+      "natural": false,
+      "recipe": "same combinedstage13restart;240frames settle thenright+a+b20traced",
+      "observed": "retainedStage13;industrial platform and enemy/HUD",
+      "evidence": [
+        "/root/romatlas-batch/5bb4b0afa39465410fc0f0558073206f582032d676af115cc3ad7fadb887d8ff/workspace/analysis/redirect/r001-20261211-a/combined13-settled.png",
+        "/root/romatlas-batch/5bb4b0afa39465410fc0f0558073206f582032d676af115cc3ad7fadb887d8ff/workspace/analysis/redirect/r001-20261211-a/results.md",
+        "/root/romatlas-batch/5bb4b0afa39465410fc0f0558073206f582032d676af115cc3ad7fadb887d8ff/workspace/analysis/redirect/r001-20261211-a/runtime-selector-stage.jsonl"
+      ],
+      "snapshot": "/root/romatlas-batch/5bb4b0afa39465410fc0f0558073206f582032d676af115cc3ad7fadb887d8ff/workspace/analysis/redirect/r001-20261211-a/combined13.snapshot.json"
+    },
+    {
+      "id": "R001-S11",
+      "milestone": "ending narrative and credits",
+      "status": "visited",
+      "natural": false,
+      "recipe": "restorecombined11;release;0300=40;480+900+2100completedreleasedframes,20tracedafter480",
+      "observed": "mode038a=6;Dino,restoredfamily narrative,thenstaffcredits SOUND COMPOSER Y.YAMADA;last requested300frame call interrupted by outer100s processbudget,prior7capturesretained",
+      "evidence": [
+        "/root/romatlas-batch/5bb4b0afa39465410fc0f0558073206f582032d676af115cc3ad7fadb887d8ff/workspace/analysis/redirect/r001-20261211-a/ending-final6.png",
+        "/root/romatlas-batch/5bb4b0afa39465410fc0f0558073206f582032d676af115cc3ad7fadb887d8ff/workspace/analysis/redirect/r001-20261211-a/results.md",
+        "/root/romatlas-batch/5bb4b0afa39465410fc0f0558073206f582032d676af115cc3ad7fadb887d8ff/workspace/analysis/redirect/r001-20261211-a/runtime-selector-stage.jsonl"
+      ],
+      "snapshot": "/root/romatlas-batch/5bb4b0afa39465410fc0f0558073206f582032d676af115cc3ad7fadb887d8ff/workspace/analysis/redirect/r001-20261211-a/ending-later.snapshot.json"
+    }
+  ],
+  "pass_reviews": [
+    {
+      "pass_id": "r002-disassembly",
+      "result": "Reused successful stage11/12/13,basketball active play and ending credits evidence; accepted exact fetched instruction extents with artificial provenance. No changed conditions or specific useful gameplay question warranted replay.",
+      "unknown_complement": "analysis/r002/unknown-complement.json"
+    },
+    {
+      "pass_id": "r003-disassembly",
+      "result": "Reviewed and reused successful stage11/12/13,active basketball and ending credits evidence. No new changed gameplay condition or useful unresolved scenario warranted replay; new proposals Static.",
+      "unknown_complement": "analysis/r003/unknown-complement.json"
+    }
+  ]
+}

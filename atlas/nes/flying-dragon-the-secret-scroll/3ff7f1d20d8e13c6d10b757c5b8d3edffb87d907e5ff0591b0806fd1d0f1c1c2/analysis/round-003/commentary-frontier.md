@@ -1,0 +1,13 @@
+# Round 003 commentary complete
+
+Current-source readability is complete; final editorial/archive acceptance remains pending. Whole-ROM classification is separate and remains89.61% (117464/131088bytes;13624unknown).
+
+Current map/stateSHA2564aaa80d082c9cbb5242706a10d8e5ba6e9f5202f90e1ac2cea92c5b605d96bf1 unchanged. CurrentsourceSHA256d42103de3d46ebd7310fef8b7f4c5d6dc0a3f1a3f7b43704e4bb2bff9870528d. All3055full-ROM scaffold entries and1173meaningfulunits reviewed, with source locations and physical ranges. All32809Code and84655Data bytes covered; unknown ranges retain honest boundary/entry-context notes. No current readability/naming ranges deferred. Carry7129prior instructionstarts/627units from frozen analysis/round-002/commentary; review9002newstarts/18055Code bytes plus16243newData bytes, including6507genericbank5bytes.
+
+New functional scope: journey actor/contact/reward/terrain/timer/HUD; bank4event sequences and conditionalstream transitions; bank6collision probes, input/state/setup/response, cost saturation, interpolation, palette/score andround transitions; fixed action/condition/command, trajectory/pursuit andmapperphase helpers; terminalpalette fade.479explicit functional specs,426contextual actorfield immediates and1289newcontrol labels; localRAM/branchmechanics andbank6CPUlookupbases consistently symbolized. Meaningful dataformats include107handlerwords,nine8-bytedescriptors,82countedsprites,51columns,pairedbackground/spawn/timed graphs,19linkedactor setuprecords andcollision/parameter arrays. Genericdata retains boundedinspection/uncertainty notes without invented music/actor schema.
+
+Changed carried dependencies: descriptor andanimation extent notes corrected; connectedHUDsuffix explained; DE88narrow88/06/00returnpremise localized; inherited field-offset constants misleadingly used asabsoluteRAMaliases corrected; lookupCPUaliases explicitly distinct fromphysicaldatalabels. Known selector/globaldomains andnarrative identities remain unresolved. Customstack941A/A234/A47D andtransientbank5tails remainlocalunknowns. Bank4E21E/DC5B areseparate frombank5opcode4ambiguity. No universalreturn/naturalreachability claim.
+
+Fresh finalverify ok/byte_identical=true andreading-after.asm refreshed. Source/readingcopy andallassetslocal. Fullscope/namingassessment analysis/round-003/commentary-assessment.json passed; sourceinventory checks areseparate fromreserved finaleditorial audit. No ROM/map/state/toolkit edits, new captures, issuechanges, publish/delete/cleanup orfinalaudit. Existing analysisquestionfrontier unchanged.
+
+Remainingcurrent-sourcefrontier: empty. Nextphase may resume redirect; finaleditorial remainsreserved.

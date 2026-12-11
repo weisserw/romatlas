@@ -1,0 +1,8 @@
+# Commentary progress
+
+Prepared verified baseline. All semantic review entries are pending.
+
+Material batch1: all884 new Code and40 new Data bytes rendered with39 functional scopes,76 control labels and20 symbolic actor-field uses. Fresh coherent verification byte_identical=true, source650765969a5e26ff20754dab332807c7b20ec4cfabb8ddc5cf272b009b5290eb. Full carry and naming assessment in progress; secondary overlapping units need explicit physical carry, and scratch aliases are being normalized. This is not handoff verification.
+
+## Round007 current-source readability complete
+All39073 Code/91016 Data bytes reviewed;999 Unknown bytes explained. All884 new Code/40 Data bytes covered;1400 prior units retained including overlapping secondary entries.3179 reviewed scaffold records,1439 meaningful units;39 functional scopes,76 control labels and21 symbolic actor-field operands. No naming/readability backlog. Source 035b63b08bc841b11599bf4b70e6ab3d591a75b31fc1496abb4f7d5831431871 freshly verified byte-identically; reading copy refreshed. Immutable verification analysis/round-007-commentary-verification.json; full assessment analysis/round-007/commentary-assessment.json. Final editorial remains pending. Corrected A234 returned-A/scratch distinction, independent header4 contract, subtract-plus-one/unindexed2A, incoming-A store, counter equality reset and saved actor-pointer scratch restore; prior C0EF/B4FC and BCB5 corrections retained. Full selector domains, natural callers and generic data meanings remain local uncertainties. Next phase localized redirect; classification99.24% incomplete.

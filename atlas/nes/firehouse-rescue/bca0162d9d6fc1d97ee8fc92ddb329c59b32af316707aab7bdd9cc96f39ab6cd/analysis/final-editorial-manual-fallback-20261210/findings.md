@@ -1,0 +1,11 @@
+# Final Manual fallback editorial findings — 2026-12-10
+
+All 438 physical scaffold rows and 473 meaningful units remain reviewed. The complete current inventory and source references were checked; valid prior final editorial credit is reused. Compared every source text against the preserved prior accepted commentary: game.asm differs only at the three boundary comments (lines 2594, 4840, 4913); symbols.inc and all 473 unit records are unchanged. No source edits were necessary.
+
+Reviewed all changed notes and Data rows at physical 3331 length 3, 17014 length 1, 17135 length 1, alongside menu jump, render-flag return and controller return dependencies. Exact bytes and line locations remain correct. Manual classification is an authorized storage fallback, not proof of original code-versus-data roles or meaning. Generic unlabeled emissions are appropriate under the explicit fallback exception.
+
+One concrete inventory prose regression was repaired: region-397 commentary phase1 evidence said “return frame”, while source and reviewed summaries correctly return EngineDescriptorFlags ($2E). Restored the correct descriptor-flags description in the commentary inventory only. The frozen baseline, maps/current.json and analysis/state.json retain their historical evidence text unchanged; this local evidence wording limitation does not change bytes, structure, entry contracts or review credit.
+
+Reviewed remaining known limitations against source and prior final acceptance: overlapping DC28/DC29 and E256 views, finite selector/pointer domains, five-byte raster prefix, OAM $0425 asymmetry, inferred object/layout meanings, NMI-dependent waits and nonreentrant sound saves remain explicit and unchanged. Uncertainties.md retains the five-byte ambiguity and accounting: 65547 evidence-backed bytes plus 5 Manual fallback bytes, 0 unclassified. No new semantic research, structural claim or toolkit issue. TK-001 remains a documentation/API-validation issue with a workaround and no blocker.
+
+No pending current-source readability or editorial range remains. Supported strict audit and read-only editorial_status results and fresh byte-identical verification are retained separately in this directory. No archive execution, ROM/toolkit change, publication, deletion or cleanup.

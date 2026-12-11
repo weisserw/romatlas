@@ -1,0 +1,163 @@
+{
+  "version": 1,
+  "phase": "round2 redirect",
+  "milestones": [
+    {
+      "id": "title",
+      "milestone": "title",
+      "status": "visited",
+      "route": "reset; trace enabled capacity0; request180 frames max_operations4000000 timeout20000; timeout after65 actual frames",
+      "result": "Fist of the North Star 1989 title",
+      "evidence": [
+        "round1/start.png",
+        "round1/contexts-stage1.json"
+      ]
+    },
+    {
+      "id": "stage1",
+      "milestone": "stage1 introduction and combat",
+      "status": "visited",
+      "route": "At frame335 title: buttons[start]5frames max200000 timeout5000; buttons[]90frames max3000000 timeout10000; right+a+b8frames traced then300 untraced max10000000 timeout20000; right+a12frames traced timeout5000 actual11frames; right+b120frames untraced",
+      "result": "Stage1 card and scrolling combat shown; execution trace 2388 opcodes /2945contexts before later experiments",
+      "evidence": [
+        "round1/game.ppm.png",
+        "round1/runright.ppm.png",
+        "round1/coverage-stage1.json",
+        "round1/combat.snapshot.json"
+      ]
+    },
+    {
+      "id": "stage4-ee",
+      "milestone": "later stage shortcut initial hypothesis",
+      "status": "attempted",
+      "route": "import play.snapshot.json frame235 title; buttons[]; write ram$EE=3; start5frames thenrelease280frames; right+a3frames,up+b3frames traced",
+      "result": "Rejected shortcut: still stage1 because fixed startup $C09F-$C0AF overwrites $EE from mode$FE/continue$FF. Does not disprove $EE stage role. Retry using $FF with source justification.",
+      "evidence": [
+        "round1/stage4.ppm.png",
+        "round1/decoded-stage1.txt"
+      ]
+    },
+    {
+      "id": "stage4-ff",
+      "milestone": "stage4 initialized route",
+      "status": "visited",
+      "route": "import title frame235; write RAM$FF=3; buttons[start]5frames; buttons[]280frames; right+a3frames traced; up+b3frames traced. Each step max=frames*31000+100000 timeout20000.",
+      "result": "RAM$EE/$EF=3 and distinct underground stage4 scene confirmed; initialized via normal title transition. Artificial execution only.",
+      "evidence": [
+        "round1/stage4-corrected.snapshot.json",
+        "round1/stage4-corrected.ppm.png"
+      ]
+    },
+    {
+      "id": "later",
+      "milestone": "stages2-8 and bosses",
+      "status": "deferred",
+      "reason": "All8stage initialized areas now visited with representative inputs; boss natural selection/defeat unresolved. Ending visited artificially; natural VS-room inputs exercised."
+    },
+    {
+      "id": "ending",
+      "milestone": "ending/terminal screens",
+      "status": "visited",
+      "reason": "Need final stage + completion handler contract; inspect fixed transition loop after later stage route.",
+      "artificial": true,
+      "route": "import stage8.snapshot.json (frame520, PRG[0,1,14,15]); buttons[]; RAM$FF=0,$6B=$40;120frames untraced;3frames traced. Replayed50frames traced then80untraced+3traced to capture transition.",
+      "result": "Actual ending producer/director/programmer credits; not natural boss defeat.",
+      "evidence": [
+        "round1/ending-attempt.snapshot.json",
+        "round1/ending-attempt.ppm.png",
+        "round1/ending-traced.ppm"
+      ]
+    },
+    {
+      "id": "stage2",
+      "milestone": "stage2 initial area and mechanics",
+      "status": "visited",
+      "artificial": true,
+      "route": "import round1/play.snapshot.json; buttons[]; RAM$FF=1; start5frames;release280frames; right+a2frames,up+b2frames,down+a+b2frames traced. max_operations=frames*31000+100000, timeout20000 per step.",
+      "result": "RAM$EE=1 confirmed, initialized distinct scene captured; effective gameplay PRG banks[0,1,14,15].",
+      "evidence": [
+        "round1/stage2.snapshot.json",
+        "round1/stage2.ppm.png",
+        "round1/progression-results.json"
+      ]
+    },
+    {
+      "id": "stage5",
+      "milestone": "stage5 initial area and mechanics",
+      "status": "visited",
+      "artificial": true,
+      "route": "import round1/play.snapshot.json; buttons[]; RAM$FF=4; start5frames;release280frames; right+a2frames,up+b2frames,down+a+b2frames traced. max_operations=frames*31000+100000, timeout20000 per step.",
+      "result": "RAM$EE=4 confirmed, initialized distinct scene captured; effective gameplay PRG banks[0,1,14,15].",
+      "evidence": [
+        "round1/stage5.snapshot.json",
+        "round1/stage5.ppm.png",
+        "round1/progression-results.json"
+      ]
+    },
+    {
+      "id": "stage7",
+      "milestone": "stage7 initial area and mechanics",
+      "status": "visited",
+      "artificial": true,
+      "route": "import round1/play.snapshot.json; buttons[]; RAM$FF=6; start5frames;release280frames; right+a2frames,up+b2frames,down+a+b2frames traced. max_operations=frames*31000+100000, timeout20000 per step.",
+      "result": "RAM$EE=6 confirmed, initialized distinct scene captured; effective gameplay PRG banks[0,1,14,15].",
+      "evidence": [
+        "round1/stage7.snapshot.json",
+        "round1/stage7.ppm.png",
+        "round1/progression-results.json"
+      ]
+    },
+    {
+      "id": "stage8",
+      "milestone": "stage8 initial area and mechanics",
+      "status": "visited",
+      "artificial": true,
+      "route": "import round1/play.snapshot.json; buttons[]; RAM$FF=7; start5frames;release280frames; right+a2frames,up+b2frames,down+a+b2frames traced. max_operations=frames*31000+100000, timeout20000 per step.",
+      "result": "RAM$EE=7 confirmed, initialized distinct scene captured; effective gameplay PRG banks[0,1,14,15].",
+      "evidence": [
+        "round1/stage8.snapshot.json",
+        "round1/stage8.ppm.png",
+        "round1/progression-results.json"
+      ]
+    },
+    {
+      "id": "vs",
+      "milestone": "VS boss training",
+      "status": "visited",
+      "artificial": false,
+      "route": "import title frame235 snapshot; select5frames;release3;start5;release280;right+a+b5frames traced;right+b200frames untraced+3traced.",
+      "result": "Natural VS room initialized (EE8/FE1), movement/attack inputs exercised; no visible opponent in selected captures, so boss combat appearance remains unresolved.",
+      "evidence": [
+        "round1/vs-boss.snapshot.json",
+        "round1/vs-boss.ppm.png",
+        "round1/vs-fight.ppm"
+      ]
+    },
+    {
+      "id": "stage3",
+      "milestone": "stage3 initialized area and representative mechanics",
+      "status": "visited",
+      "artificial": true,
+      "route": "Import analysis/round1/play.snapshot.json; release buttons; RAM$FF=2; Start5frames;release4x70frames;right+a3frames,up+b3frames,down+a+b3frames;release. max_operations=frames*31000+100000,timeout20000 each call.",
+      "result": "Stage3 HUD P=3 and distinct outdoor brick/city scene; movement and attack/jump inputs exercised. RAM$EE/$EF=2 confirmed; frame529 effective PRG[0,1,14,15]. Actual instruction aggregates retained; capacity0 deliberately discards details with aggregate_dropped0. Coverage response first500 only; no global coverage claim.",
+      "evidence": [
+        "redirect/r2-stale-layout/stage3.png",
+        "redirect/r2-stale-layout/stage3.snapshot.json",
+        "redirect/r2-stale-layout/progression-results.json"
+      ]
+    },
+    {
+      "id": "stage6",
+      "milestone": "stage6 initialized area and representative mechanics",
+      "status": "visited",
+      "artificial": true,
+      "route": "Import analysis/round1/play.snapshot.json; release buttons; RAM$FF=5; Start5frames;release4x70frames;right+a3frames,up+b3frames,down+a+b3frames;release. max_operations=frames*31000+100000,timeout20000 each call.",
+      "result": "Stage6 HUD P=6 and distinct interior gray/red scene; movement and attack/jump inputs exercised. RAM$EE/$EF=5 confirmed; frame529 effective PRG[0,1,14,15]. Actual instruction aggregates retained; capacity0 deliberately discards details with aggregate_dropped0. Coverage response first500 only; no global coverage claim.",
+      "evidence": [
+        "redirect/r2-stale-layout/stage6.png",
+        "redirect/r2-stale-layout/stage6.snapshot.json",
+        "redirect/r2-stale-layout/progression-results.json"
+      ]
+    }
+  ]
+}

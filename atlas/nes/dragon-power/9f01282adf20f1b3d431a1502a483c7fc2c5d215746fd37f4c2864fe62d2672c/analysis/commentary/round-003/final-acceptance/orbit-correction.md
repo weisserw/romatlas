@@ -1,0 +1,5 @@
+# Verified orbit shared-store correction
+
+R3-ORBIT-SHARED-STORE resolves Q3. Page0 EB7C loads0506,X; SEC/SBC02 and EB82 BCS EB94 store old ramp minus two at EB94 STA0506,X. Underflow calls FDDB to select waiting state one, sets0505,X to random80..FF and joins the same store with zero. EB99 reloads the updated ramp before quantization. Primary accepted nodes and exact bytes are preserved in analysis/redirect/round-003-shared-target-review/orbit-primary.json; connected lifecycle review is orbit-review.md there.
+
+State three seeds46. State four makes35 decrement calls through zero, then underflows on the next call. Companion state gating can freeze updates; no unconditional frame duration is claimed. Existing neutral ComputeSceneOrbitRetraction alias remains accurate. Active source, region/unit summaries, uncertainties and question status are corrected. Historical page0-notes8, SCOPE and earlier HANDOFF preserve the earlier mistaken premise and are superseded by this correction. No ROM, map, classification or instruction changed.

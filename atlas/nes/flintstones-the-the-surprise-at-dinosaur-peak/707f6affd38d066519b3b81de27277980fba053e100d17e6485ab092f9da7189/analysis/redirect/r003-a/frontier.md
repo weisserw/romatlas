@@ -1,0 +1,7 @@
+# Round003 redirect start
+Input pass-003-verified map bcb907de6f1c15fdc245da5decc63cb22ed81e8be2eeb08ea06a88262f2f21e1,392502classified/730unknown44slices. Current-source commentary complete; editorial audit pending. No annotations/source/ROM changes authorized here.
+Changed method: inspect exact newly narrowed residual predecessors, independently supported local preconditions, returned mapper and inline-stack contracts against maintained source; reuse prior v11 primary cache only as decoding evidence, never as arbitrary entry proof. Small pattern fragments considered independently after consumer/boundary checks. No runtime replay yet.
+Frontier: bank8 8A25/8AA2/93CF, bank9 A97C/AA5B/BC61; fixed E179/E910/E95F/EB01/F4F4; sound75bytes and short isolated/small data. Prior r002-a unresolved barriers remain hypotheses, not blanket rejections.
+
+## Final handoff frontier
+Complete_ready_batch651Code+75Data=726proposed,0accepted. Exact primary findings/reviewable proposals/audits/results and handoffs/round-003-redirect.md saved; R003-RESIDUAL-CONTRACTS ready. Independent disassembly must scrutinize whole batch and local helper semantic/sibling proofs, then current-source commentary. Actual730unknown; hypothetical four isolated60bytes only after acceptance. isolated-return-review.md records strongest no-op/data alternatives and absence of independent discrimination; no terminal exhaustion. No owned live server/emulator handles.26GiBfree/scratch48KiB; no cleanup.

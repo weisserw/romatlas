@@ -1,0 +1,18 @@
+# Commentary progress
+
+Prepared verified baseline. All semantic review entries are pending.
+
+
+## Round009 current-source readability complete
+All39679 Code/91051 Data bytes reviewed, with358 explained Unknown bytes. All109 new Code bytes in16 scopes and35 Data bytes in3 generic blocks reviewed; all1474 prior units carried by physical identity, including secondary C0EF/B4FC contracts.3198 reviewed scaffold records and1490 units; no pending readability or naming ranges. Existing primary instructions and Data prose retained unchanged.
+Fresh byte-identical verification passed; source SHA256 f9a98b1749049d6bc811101131fb07e50bddcba5aa541df35f038c98aa43d56a. Reading-after.asm refreshed. Full inventory/naming assessment analysis/round-009/commentary-assessment.json; immutable verification analysis/round-009-commentary-verification.json. Final editorial acceptance pending. Source now explains incomingA+7 palette cursor/index, saved mode/P stack contracts, bounded first-bit loop, identity/frame selector and explicit generic-data competing interpretation. No natural caller/full selector/universal return claims. Next localized redirect on358 structural unknown bytes. No toolkit issues found; no ROM/map/state/runtime/toolkit changes, final audit, publication, archive, deletion or cleanup.
+
+# Round010 commentary complete
+
+Full current-source readability/naming complete:39690 Code,91056 Data and342 explained Unknown bytes. All11 new Code bytes/two scopes/five starts and5 generic Data bytes/two blocks reviewed.3201 scaffold records/1492 meaningful units reviewed; all1490 prior identities including C0EF/B4FC/133F1 secondary contracts retained. All19483 prior primary instructions and unchanged Data prose/binary references retained verbatim. No pending readability or naming ranges. Full assessment and checkpoint: analysis/round-010/commentary-assessment.json and commentary-checkpoint.json. Prior full commentary preserved at analysis/round-010/commentary-prior; original working tree also preserved at commentary-working-original.
+
+Source explains SideIndex/CombatFlags bit4 predicate, surviving X and conditional join to group1A/header4 with pointer0020/identity38/valid reader; surrounding5+11 scratch bytes remainUnknown. Adjacent18398 tail twin targets effective physical8KiB bank13 (16KiB bank6), increments MainSubstate and stores max(RandomState&7F,10) in state byte25 before ordinary return. Static contracts establish structure, not natural entry/reachability. E545+2/E74F+3 zeros have bounded generic noncode notes; no owner/schema/fill purpose claim. MixedE745 and0214suffix remainUnknown. Prior BF/BC, incomingA/carry, palette index/cursor and savedmode, PLP savedP, header6 directDE88, BCB5belowF8clear and A234 return/scratch/two-frame/savedresponse distinctions retained.
+
+Fresh independent byte-identical verify passed and reading-after.asm refreshed. Source SHA256 eae177f51af0008788b87be65b6a769b0b7740eaf73743f39147027693c7a022. Immutable verification analysis/round-010-commentary-verification.json. Map/state12580b5ee0319b691f471f4a1e2f30d573675ba26ed5f1a3b2d2609c5c4903e6 and ROM unchanged. Final editorial acceptance pending; classification99.74% incomplete. Next localized redirect on exact342 Unknown bytes in analysis/round-010/unknown-complement.json; prior actual-prerequisite frontier in analysis/redirect/r9-20261211-local-contract-review/deferred-avenues.md. No terminal exhaustion claim.
+
+No toolkit issues found:0 confirmed/suspected bugs,0 grounded missing features,no blocker. No ROM/map/state/runtime/toolkit edits, final audit, publication, archive, deletion or cleanup.26GiB available; all source/assets/internal state local.

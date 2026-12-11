@@ -1,0 +1,3 @@
+# Round004 disassembly review frontier
+
+Input pass-003-verified, 392502 classified, 730 unknown. Reviewing complete r003-a 651 Code +75 Data batch independently against maintained primary source, fresh decoder and exact boundaries. No annotation yet. Special review: bounded sound F9 channel RAM; finite dispatch return families; C839/CFD8 mapping and CB7D saved source-pointer stack; substantive helpers including code-alias 8A25 and deferred-script 93E9. Four isolated RTS remain separate ambiguous bytes. Broad progression evidence reused, no unchanged replay. Current-source commentary untouched; next phase must carry864semantic/3645labels/1495reviewed entries and correct CBA2 predecessor comment.

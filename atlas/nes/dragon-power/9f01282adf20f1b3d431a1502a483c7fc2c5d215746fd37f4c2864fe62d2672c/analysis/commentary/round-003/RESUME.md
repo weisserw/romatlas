@@ -1,0 +1,5 @@
+# Superseded by completed commentary handoff
+
+The interrupted frontier below was completed. Use HANDOFF.md and SCOPE.md; no readability work remains. Preserve this historical interruption record.
+
+Commentary interrupted for context rollover, not complete. Continue source on unchanged pass-003-reviewed/map/state5bce75f2… .195 Code intervals reviewed;109/21762 Code bytes pending, exact ranges/banks/locations in pending-inventory.json. All280 Data+CHR+four residual Unknown notes reviewed. Resume page-zero D1AF physical20927..20988, then D1FA21002..21346; continue remaining page-zero script/shared routines and pages1–3. FRONTIER.md is authoritative. Fresh verify byte_identical=true and reading copy refreshed; sourcea55c163d43dbd1a27ed1077216a30be21affaf7913eb3088b25704c9f356a989. Scene fields corrected to0502=Y/0503=X; see scene-axis-correction.md. Preserve current source/review; one-shot edit scripts are not resume commands. No redirect/audit/archive until the full commentary gate is satisfied.

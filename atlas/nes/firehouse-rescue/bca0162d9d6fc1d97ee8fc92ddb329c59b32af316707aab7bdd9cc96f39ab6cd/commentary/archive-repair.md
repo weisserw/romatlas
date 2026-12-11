@@ -1,0 +1,9 @@
+# Archive repair
+
+The archive recipe rejected stale commentary/source/mapping.json as a changed non-assembly asset. It retained the pre-fallback map while the current map and frozen commentary baseline already contained the authorized five-byte Manual fallback.
+
+Backed up the original mapping locally in analysis/archive-repair-backups/mapping.json.original. Synchronized only the source mapping metadata to the existing frozen baseline, which equals maps/current.json. Reviewed the complete difference: three existing authorized Data records at physical offsets 3331 (3 bytes), 17014 (1 byte), and 17135 (1 byte), plus next_id 436 to 439. Every prior record and all other fields are identical. No new classification was made. Annotated assembly, labels, comments, review credit, frozen baselines, evidence and original ROM are preserved.
+
+Added this final document to archive-options.json; retained every previous final document and omission. Strict commentary.py audit passed: ok=true, byte_identical=true, editorial_audit=true, 438 reviewed regions and 473 reviewed units. The prescribed archive probe passed: ok=true, exact_source=true, byte_identical=true, editorial_complete=true, with no review-status reasons. Results are retained locally in commentary/audit.json and analysis/archive-repair-probe.json. The probe destination is /tmp/romatlas-archive-probe-9gvpved9/archive; the real atlas destination was not touched. A final probe includes this completed report.
+
+The existing semantic limitations remain: 65547 evidence-backed bytes plus five authorized Manual fallback bytes; the latter retain unproven original code-versus-data roles and meanings. Prior final findings and uncertainties remain authoritative. No new gameplay, reachability or hardware compatibility claim is made. Internal evidence and source stay local; only the disposable probe archive is tested.

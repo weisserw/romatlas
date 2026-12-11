@@ -1,0 +1,13 @@
+# Pass004 independent final review handoff
+
+ROM classification:100.00% (262160/262160 bytes classified;0Unknown). Exactly262157 bytes evidence-backed plus3 explicitly user-authorized Manual generic Data bytes6037/11105/124076; their code-versus-literal roles and meanings remain unresolved. This is not whole-ROM evidence-backed structural proof or new reachability/execution coverage.
+
+Full inventory inspected independently:15958 reviewed scaffold entries exactly partition262160 physical bytes;617 unique meaningful reviewed units and15921 repeated unit occurrences; every Code fragment physically contained by an existing reviewed unit; all source locations valid; no pending readability ranges. Sound prior617-unit review credit retained. Map/prose fallback records agree on one-byte Data/Manual/confidence0 and preserve explicit uncertainty.
+
+Targeted actual prose/instruction review checked seven prior continuation/exit corrections. Two additional defects repaired: stale editor confirmation wait-gap wording now describes the task-stack continuation past the classified separate palette tail; transform summary now distinguishes immediate FCF4 RTS from the separate FCF5 working continuation. Repeated review/catalog summaries synchronized; line counts, instructions, labels, operands and physical boundaries unchanged. Findings in commentary/editorial-audit.md. All prior audit/verification/review/source findings preserved in final-review/prior-*.
+
+Supported python3 /root/romatlas/scripts/commentary.py audit . --json exited0:ok=true,byte_identical=true,editorial_audit=true,reviewed_regions=15958,reviewed_units=15921. It performed fresh verification and refreshed reading-after.asm; independent reading expansion comparison passes. Evidence final-review/{audit-output,audit,verification,independent-coverage}.json.
+
+SourceSHA2565132c879005551721a77a72751a3424e26cff088168903717f00d750ff8866b5; map/state baselineSHA256699a8df2090181bb0db2740156a1faed550b4d4fbb06e977e3224758b299b9a5; ROMSHA2561a23c342ab4fee3f65d19c065a5a2279c450fee9af4236ebf2e83daf66d89dfd; readingSHA256b5747ad8c121638c76a7b15be376fa040b59d519ee28b0bec066755fd16a2c3f; auditSHA256cb19485d720f22584496b27871e44198f4582a84e9e5a9a772c43b1e05b8af59; reviewSHA25669794bd4d56bfcbeb2e8b870b203695bb4cb2ce37428bb4f24e9158b3ec50454.
+
+Conditional mapper/task-stack/RAM helper contracts and unresolved game meanings remain explicitly documented. No further structural research, ROM/map edits, toolkit changes, runtime replay, archive, deletion or publication. ExistingNES-001 workaround remains; no new toolkit issues found. Free disk26GiB/scratch136KiB. Final review complete; no live audit process remains.

@@ -1,0 +1,9 @@
+# Commentary progress
+
+Prepared verified baseline. All semantic review entries are pending.
+
+Material batch1:35 new helper scopes cover all497 new Code bytes, with46 generated control labels and three explicit interior-entry labels. Prior1439 unit identities carried, including both overlapping secondary entries. Coherent verification passed byte-identically (c55c3ce52096e4f6bdc1a9f9c5945f4f6ebd58f47b3b2bc015b747cfe0cdde07); subsequent final source aliases/interior notes await handoff verification. BF/incomingA/carry/stack and AA78 read-address corrections are explicit. No readability ranges pending; full inventory assessment and read-copy refresh pending.
+
+## Round008 current-source readability complete
+All39570 Code/91016 Data bytes reviewed;502 Unknown bytes have honest boundary notes. All497 new Code bytes in35 scopes reviewed, with49 control labels and local RAM/actor-field aliases. All1439 prior meaningful units preserved by physical identity, including both overlapping secondary contracts;3195 reviewed scaffold records and1474 units. Unchanged Data prose and binary references carried verbatim. No pending readability or naming ranges.
+Fresh byte-identical verification passed; source SHA256 ec78da676d669129c69a66b5d51eef498e6d5441a6a6cd0a4d3a75fb640d6d00; reading-after.asm refreshed. Full assessment analysis/round-008/commentary-assessment.json; final immutable verification analysis/round-008-commentary-verification.json. Final editorial remains pending. Material corrections cover BF restoration, incomingA/carry, matched grid-loop stack, conditional escape/response stack, AA78 as a selected-word read address and explicit action0. Natural callers/full selector and header domains/generic data schema remain locally unresolved. Next localized redirect on exact502 Unknown bytes; classification99.62% remains incomplete. No toolkit issues found. No map/state/ROM/runtime/toolkit edits, final audit, publication, archive, deletion or cleanup.

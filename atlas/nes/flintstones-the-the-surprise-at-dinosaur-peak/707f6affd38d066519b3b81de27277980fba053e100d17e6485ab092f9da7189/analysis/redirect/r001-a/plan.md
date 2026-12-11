@@ -1,0 +1,2 @@
+# Redirect r001-a
+Input pass-001-final; current-source readability complete. No prior redirect rejection inherited. Investigate seven existing leads against consumer source and exact physical bytes. First: recover dispatcher and sound table contracts, then compressed continuation and progression mapping; inspect residual patterns independently. Record static role separately from reachability. Stop each graph only at missing prerequisite or diminished prospect; accumulate batch, no classification mutations.

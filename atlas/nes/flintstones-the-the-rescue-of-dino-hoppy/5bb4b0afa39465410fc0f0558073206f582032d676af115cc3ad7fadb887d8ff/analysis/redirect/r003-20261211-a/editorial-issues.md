@@ -1,0 +1,3 @@
+# Final editorial follow-up
+
+Current commentary/source/game.asm lines38472..38474 describe physical123846..123847 as 'Classified data retained in original storage order' / 'established a non-code role'. This byte remains Unknown in maps/r003-disassembly.json. The surrounding callback boundary and following unit correctly call it isolated unknown60. Replace this generated prose with the same honest unknown-byte note used for the other16residuals; preserve bytes and structural map. Redirect intentionally does not edit source. Appropriate commentary worker should verify byte-identical afterward and refresh reading copy/scope hash.
