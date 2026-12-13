@@ -1,0 +1,7 @@
+# Round007 redirect method correction
+
+Input checkpoint maps/round-007-disassembly.json SHA779823eb719828ba75e89cbc4453c9a3b1501156bbac277c88d1dbbe2e828564; commentary all2114rows/3090units complete, exact readability frontier empty. Research-only; no map/state/source/toolkit edits.
+
+Prior r001/r002/r006 correctly establish immutable CHR uploads and NES-001 Codeview barrier, but their 1215-byte executable-candidate intervals can contain inline Data. Changed inference: representation failure for Code does not reject independently bounded embedded Data. Inspect actual secondary RAM063E pointer consumer, RAM06C7 finite index consumer, real control boundaries, immutable768byte transfer descriptor, and all supported connected secondary continuations. A complete finite consumer and independent endpoint yielding exact physical Data islands discriminates the narrower claim. Stop where only instruction operands, unanchored pointer-looking values, or speculative schema remain. Do not replay gameplay or invent uploaded map aliases.
+
+After the connected payload, reassess main/third payloads and independent PRG residual review on current exact complement. Reuse unchanged sound local counterexamples; do not propagate unsupported whole-payload rejection. Package a combined batch only after those checks. Fresh configured map/source verification and protected hashes must remain unchanged. Storage initially26GiB free, scratch0payloadbytes; no pruning needed.

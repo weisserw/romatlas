@@ -1,0 +1,53 @@
+# Round 002 source-contract proposals
+
+Input map/state/frozen baseline SHA256: `3e553190a121ec9845f3cc704288b2d4cb5a977adbf9ec330f64f2e89e71414e`. Actual classification stays 214112/262160, with 48048 unknown bytes. These files propose changes; they neither annotate a map nor establish natural reachability.
+
+The final union is **48047 previously unknown bytes: 9812 Code and 38235 Data**. `proposal-summary.json` counts physical bytes once and checks existing/proposed Code/Data conflicts. `code-proposals.json` supplies individual instruction offsets, lengths, CPU aliases and effective bank context. `data-proposals.json` supplies bounded objects and role evidence; some objects overlap compatible existing/proposed Data. Review unknown subintervals only. `unknown-ledger.json` preserves the exact actual complement, distinct from the provisional one-byte remainder.
+
+## Direct references, mapper and task contracts
+
+C79D and C7AF are ordinary AE-dependent camera helpers; C2AF clears actor fields; CF58 scans three-byte removal records and tests the corresponding persistence bit. None is an inline dispatcher. Original direct callers establish their entry contracts. C9A7, CACA and CC6F build map/attribute queues. Their map readers deliberately change lower banks; do not call those readers generally bank preserving. Their fixed-bank continuations use `[null,null,14,15]` where the selected lower pair is unknown. CC6F finally selects pair12/13; CC4D then explicitly selects6/7 before returning to text.
+
+MMC3 writes A000/A001/C000/C001/E000/E001 affect mirroring, RAM protection or IRQs, not PRG windows. The old broad `address >= 8000` mutation barrier was too conservative for those writes. Writes8000/8001 and unresolved indirect writes remain barriers. Probes E60D/E71B preserve the entry pair through their independently reviewed save/restore contract; see the immutable r001 bank-return evidence.
+
+YieldTask saves the call stack and resumes it, rather than implementing an ordinary immediate RTS. Fixed-slot continuations do not require lower-bank preservation. Banked text/ending continuations have an explicit resumed-pair precondition (6/7 or10/11); no universal scheduler bank-save mechanism is claimed. Audio service temporarily selects8/9 and restores the requested pair. Fixed calls at source sites explicitly selecting6,10 or12 have documented conditional normal-return paths; their lower-bank effects are not generalized to unknown aliases.
+
+E4DE scans actor alignment, can return immediately with no active/misaligned actors, otherwise selects12/13 and calls87E0. E510 selects10/11 for renderer8000, restores display request fields, yields, and returns via E532. Followed fixed caller continuations after E00E, E4DE, title, stage initialization, restart and game-over calls. Actual normal-return stack paths suffice for static caller code; alternatives that transfer to the ending or unwind a text frame remain separate paths.
+
+## Text and room initialization
+
+**F965 is eight relative Y/X coordinate pairs, not eight pointers.** F946/F94A load Scratch00/01 and F925 adds camera Y/X before producing a PPU position. Preserve the old wording as superseded history, then correct source names/prose during commentary. Mode5..8 underflow is not a valid-domain claim.
+
+The low/high primary columns984B/98DE contain147 entries. The first encoded origin9971 independently agrees with the column spacing. `parse-text.py` follows the actual F2..F5 one-argument, F6/F7 two-address-byte and FE/FF termination mechanics. Its selected main streams exactly tile9971..B92D, with additional fixed-bank FC71..FDxx strings. Substitution columns929C/9344 contain168 entries, and their individually terminated strings exactly tile93EC..984B. No missing/extra bytes. This is structural extent, not a claim all selectors occur naturally.
+
+Screen columns BDE6/BDF7 have17 entries. Three-byte headers, F6..FB callback operands, FC/FD/FE controls and FF termination exactly tileBE08..BF87. All23 callback targets and their supported continuations were inspected. The callback consumer pushes BB6C-1; BB6C is therefore a real return continuation. The main interpreter likewise supplies an explicit8123 return for F6 and consumes the outer frame for F7. At807E the finite parsed stream cursor does not wrap; syntactic fallthrough into the independently proved five-word8080/8085 table is not code.
+
+Eleven message pointer columns8BB0/8BBB independently tile8BC6..8C5F (shared aliases included). All48 room-property bytes BB7A select0..17; zero returns and1..17 select the17-word84D3/84E4 initializer directory. All17 selected handlers and connected ordinary paths were followed in this phase.
+
+839B copies exactly22 bytes83AB..83C1 to RAM0780. That template selects10/11, invokes renderer8000, and restores6/7 before returning. It is proposed as **stored template Data**, with its instruction encoding explained: its own mapper switch evicts the ROM alias, so a native-ROM execution view would misstate the actual contract. No unsupported uploaded map view is proposed.
+
+## Audio
+
+The high-address reader8051..806B is27 ordinary instruction bytes. It selects MMC3 register7/bank9, reads the transformed pointer, restores the bank and pointer high, then returns; entry pair8/9 is maintained. Inline dispatch has8 control words,5 parameter words,25 effect-command words and5 phase words. Broader masks alone do not prove additional valid indices; exact stream semantics, coherent handlers and independent following-handler boundaries establish these slices.
+
+Byte8A40 encodes47 tracks; the big-endian directory ends8AA1, exactly the encoded instrument base. Fifty-one eight-byte instrument records end at the independently encoded first track8C39. `parse-audio.py` follows21 four-channel headers and26 priority/sequence headers, sequence option bits and channel masks, bitmask parameters, effect commands and loop targets. Its6767 records cover all8989 bytes8C39..AF56 with **zero gaps and zero issues**. Sound identities and natural command use remain unknown. AF56..B000 is separate generic packed data, not part of the last track.
+
+## Renderer and ending
+
+Split renderer columns establish256 primary frame slots,192 alternate slots,192 layout slots and224 animation slots. Counted frame records use three header bytes plus two bytes per `(count+1)` piece;438 unique records exactly tile8912..A71C. Their129 referenced layout indices0..148 cover2800/3052 signed coordinate bytes A71C..B308;252 unused patterned bytes are generic Data. No precise original layout is asserted for those unused slices.
+
+Valid animation indices0..219 exactly tileB308..B73E. **Indices220..223 repeat B73E, which is packed padding, not another animation.** The initial failed parse and bad frame values are retained in `renderer-records-initial.json`; the correction excludes only those four indices. Directory padding bytes remain non-code. The separate194-byte B73E..B800 suffix has97/97 constrained odd fields; it is generic Data. The renderer's final8250 BNE follows LDAF8 and is unconditional under that path; false fallthrough into pointer data is excluded.
+
+Ending overlay indices1..7 (not0 or8) select7 pointers through conceptual BEFF/BF06 bases after explicit pair8/9 selection. Parsed patch streams exactly tileBF0E..BFCD. Their80 new-run and FF terminator mechanics are checked. Supported ending handler contracts and probe preservation expose the previously omitted BB94/BE7B paths; the actual new persistent writer BBB3 and all subsequent produced states were followed. The ending-state scan is stable at14 targets. The final BF0D..C000 bank11 suffix has122/122 constrained even fields and is generic Data, separate from CPU code.
+
+## Actor catalog and static utilities
+
+The established112-entry type/handler directory, its dispatcher, twenty-slot actor fields and coherent handler/helper behavior provide static entry preconditions independently of natural spawn selection. An inverse check selected only directory entries targeting the remaining concrete code fragments (40 aliases/26 distinct targets). Thirteen aliases select the same no-op RTS handler; this is a real typed control-table target, not an unreferenced opcode. New immediate handler-pair writes were followed to closure; `actor-new-state-roots.json` records the exact writers. All produced targets are already current/proposed Code. Indexed93DF/93E1 writes supply the two variant935D/936F contracts separately from immediate writes.
+
+F206 implements a bounded direction-counter update using the16-entry direction adjustment representation. F541 compares axis distances, chooses signed axis/direction factors and uses the existing divide helpers to construct fractional/whole motion fields. X/Y must identify valid actor slots and the existing helper argument contracts apply; no actual caller or natural selection is claimed. Exact routine bounds, meaningful actor-field data flow, ordinary helper calls and terminal paths jointly support code, rather than legal decoding alone. Similar bounded PPU control and task-record termination utilities have explicit shadow/register/task-field mechanics and adjacent independent boundaries. Control-successor C459 and E887 are actual current-source continuations, not speculative entries.
+
+## Generic data and residual
+
+Generic fallback follows bounded reference/consumer, neighbor and pattern inspection. Numeric actor/camera/probe/PPU slices are split before mixed code. Quantized vector values need not reproduce an unknown generator. Packed suffixes have independent prior-pool and bank/vector boundaries. Small wide-field exceptions falsify a strict mask schema but do not by themselves turn the surrounding obvious packed data into code. The title-adjacent block is proposed only as unexplained non-code bytes after its bounded sprite stream: dense unsupported-heavy, incoherent nominal instruction content and the following packed field pattern support that weaker role; no compression or fill label is invented. Inspect `generic-final-review.json` and its bounded illustrative decodes independently.
+
+The only byte outside the proposal union is physical0178E3, CPU B8D3, bank11, value60. Directory index0 points there, but the dispatcher explicitly skips type0. It may be an unused null-handler RTS or a stored unused byte. An isolated return opcode plus an excluded selector does not settle that structural role. This is a **nonterminal ready batch**, not an exhaustion recommendation; independent disassembly may narrow/reject proposals and establish a revised residual. Final editorial audit is still reserved.

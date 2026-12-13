@@ -1,0 +1,272 @@
+{
+  "version": 1,
+  "game": "G.I. Joe: The Atlantis Factor",
+  "scenarios": [
+    {
+      "id": "R001-startup",
+      "milestone": "publisher/copyright/title",
+      "route": "emulator.start;trace capacity0; request180f timeout10s actually25f;trace disabled;180f;360f;Start2f;release;180f;360f;title1107",
+      "status": "visited",
+      "observed": "CAPCOM logo205, copyright565, title1107",
+      "evidence": [
+        "round-001/title-next.png",
+        "round-001/title-snapshot.json"
+      ],
+      "natural": true
+    },
+    {
+      "id": "R001-newgame",
+      "milestone": "new game transition",
+      "route": "title1107 Start2f,release,180f",
+      "status": "visited",
+      "evidence": [
+        "round-001/newgame.png"
+      ],
+      "natural": true
+    },
+    {
+      "id": "R001-later",
+      "milestone": "later stages/boss/ending",
+      "status": "visited",
+      "reason": "Supported shortcuts verified in redirect; see linked scenarios, original deferral preserved in history.",
+      "status_history": [
+        {
+          "status": "deferred",
+          "reason": "Locating gameplay/selection and RAM progression contracts.",
+          "checkpoint": "pass-001 disassembly"
+        }
+      ],
+      "artificial_state": true,
+      "resolved_by": [
+        "R001-password-supported-patch",
+        "R001-route16-artificial",
+        "R001-area-f-cobra-shortcut",
+        "R001-cobra-ending-credits"
+      ]
+    },
+    {
+      "id": "R001-worldmap",
+      "milestone": "branching world map",
+      "route": "from1289 intro Start2f release120f;none600f;four(A+Start2f,release60f);trace5f;A2f/release90f;Right2f/release30f",
+      "observed": "World map frame2259 onward, no route activation with A2f or Right2f. Up30f+A30f experiment ongoing.",
+      "status": "visited",
+      "evidence": [
+        "round-001/intro-advance.png",
+        "round-001/map-choice.png",
+        "round-001/map-right.png",
+        "round-001/contexts-intro.json"
+      ]
+    },
+    {
+      "id": "R001-character",
+      "milestone": "first route character/equipment selection",
+      "route": "from2388 map Up30f,A30f,release90f ->2538 character menu;A30f,release120f ->2688",
+      "status": "visited",
+      "observed": "General Hawk character/equipment menu; A selected character, portrait blink; Start test next",
+      "context": [
+        12,
+        13,
+        14,
+        15
+      ],
+      "evidence": [
+        "round-001/map-up-a.png",
+        "round-001/character-a.png"
+      ]
+    },
+    {
+      "id": "R001-route01-menu",
+      "milestone": "Route01 briefing transition",
+      "route": "from2912 DECIDE:A30/release120,B30/release90 ->3182;three(Down3f/release3f) ->3200 END;A3f/release120f ->3323",
+      "observed": "END correctly starts Route01 mission briefing",
+      "status": "visited",
+      "evidence": [
+        "round-001/endmenu.png",
+        "round-001/endmenu-a.png"
+      ]
+    },
+    {
+      "id": "R001-action",
+      "milestone": "Route01 movement/jump/melee",
+      "route": "brief3323 A3f/release120f->3446 action;trace enabled Instruction+ControlFlow20f Right+A+B->3466;trace disabled180f Right+B->3646;release",
+      "status": "visited",
+      "observed": "Temple ruins scene, Hawk moved right, scroll and HUD timer advanced, jump/melee inputs exercised",
+      "evidence": [
+        "round-001/route01-brief.png",
+        "round-001/route01-action.png",
+        "round-001/route01-start-snapshot.json",
+        "round-001/route01-action-snapshot.json",
+        "round-001/route01-start-ram.json",
+        "round-001/route01-action-ram.json"
+      ],
+      "natural": true
+    },
+    {
+      "id": "R001-password",
+      "milestone": "later-game password shortcut",
+      "route": "importtitle1107;Down3/release3/Start3/release60 ->1176 password UI. Save clean. A3/release3->Bcell1;Right3/A3/release3->Bcell2;restoreclean,reassertB3/release3 alsoBcell1.",
+      "status": "attempted",
+      "observed": "Password UI and edit/move mechanics confirmed. Array storage unresolved; no arbitrary edits.",
+      "evidence": [
+        "round-001/password.png",
+        "round-001/password-a.png",
+        "round-001/password-right-a.png",
+        "round-001/password-b.png",
+        "round-001/password-snapshot.json"
+      ],
+      "lead": "R001-password-contract"
+    },
+    {
+      "id": "R001-deferred-representative-later-area",
+      "milestone": "representative later area",
+      "status": "visited",
+      "reason": "Supported shortcuts verified in redirect; see linked scenarios, original deferral preserved in history.",
+      "evidence": [
+        "round-001/password-snapshot.json",
+        "gameplay.md"
+      ],
+      "artificial_state": true,
+      "status_history": [
+        {
+          "status": "deferred",
+          "reason": "Practical near-final password shortcut attempted; input-grid storage/validation and supported stage initialization contract unresolved. Redirect R001-password-contract/R001-late-game-progression will investigate before more slow early-game play.",
+          "checkpoint": "pass-001 disassembly"
+        }
+      ],
+      "resolved_by": [
+        "R001-password-supported-patch",
+        "R001-route16-artificial",
+        "R001-area-f-cobra-shortcut",
+        "R001-cobra-ending-credits"
+      ]
+    },
+    {
+      "id": "R001-deferred-boss",
+      "milestone": "boss",
+      "status": "visited",
+      "reason": "Supported shortcuts verified in redirect; see linked scenarios, original deferral preserved in history.",
+      "evidence": [
+        "round-001/password-snapshot.json",
+        "gameplay.md"
+      ],
+      "artificial_state": true,
+      "status_history": [
+        {
+          "status": "deferred",
+          "reason": "Practical near-final password shortcut attempted; input-grid storage/validation and supported stage initialization contract unresolved. Redirect R001-password-contract/R001-late-game-progression will investigate before more slow early-game play.",
+          "checkpoint": "pass-001 disassembly"
+        }
+      ],
+      "resolved_by": [
+        "R001-password-supported-patch",
+        "R001-route16-artificial",
+        "R001-area-f-cobra-shortcut",
+        "R001-cobra-ending-credits"
+      ]
+    },
+    {
+      "id": "R001-deferred-ending",
+      "milestone": "ending/credits",
+      "status": "visited",
+      "reason": "Supported shortcuts verified in redirect; see linked scenarios, original deferral preserved in history.",
+      "evidence": [
+        "round-001/password-snapshot.json",
+        "gameplay.md"
+      ],
+      "artificial_state": true,
+      "status_history": [
+        {
+          "status": "deferred",
+          "reason": "Practical near-final password shortcut attempted; input-grid storage/validation and supported stage initialization contract unresolved. Redirect R001-password-contract/R001-late-game-progression will investigate before more slow early-game play.",
+          "checkpoint": "pass-001 disassembly"
+        }
+      ],
+      "resolved_by": [
+        "R001-password-supported-patch",
+        "R001-route16-artificial",
+        "R001-area-f-cobra-shortcut",
+        "R001-cobra-ending-credits"
+      ]
+    },
+    {
+      "id": "R001-password-supported-patch",
+      "milestone": "near-final password accepted and initialized worldmap",
+      "status": "visited",
+      "artificial_state": true,
+      "recipe": "Clean password snapshot;buttons[];step3f;RAM0187 characters[30,30,21,21,23,0,4,7,1,12,17,27,8,22];0195positions[10,2,9,10,2,10,0,6,1,6,2,8,4,2];07D8..07DA=[0,0,14];buttons[start];validator run_until0528; release;120f then5(A+Start2/release120).",
+      "observed": "validator6E=0 and14decodedbytes exact checksum0; initialized worldmap recruited077C31/progression D703FF0F. O in published text is digit0.",
+      "evidence": [
+        "redirect/r001-contracts-01/validator-checkpoint.json",
+        "redirect/r001-contracts-01/late-map-ready.png",
+        "redirect/r001-contracts-01/late-map-ready-snapshot.json"
+      ]
+    },
+    {
+      "id": "R001-route16-artificial",
+      "milestone": "representative later area Route16 movement/attack/jump",
+      "status": "visited",
+      "artificial_state": true,
+      "recipe": "Near-final initialized map snapshot;release3;RAM0785=16;A3/release120;character menu SELECT A3/release3,Down3/release3 DECIDE A3/release3,Down3/release3x3 END A3/release120;briefingA3/release120;Right+A+B5f traced,Right+B180f,release.",
+      "observed": "ROUTE16 briefing,distinct ruined-city action, moved and scrolled, timer329->326.",
+      "evidence": [
+        "redirect/r001-contracts-01/route16-brief.png",
+        "redirect/r001-contracts-01/route16-action.png",
+        "redirect/r001-contracts-01/route16-mechanics.png",
+        "redirect/r001-contracts-01/route16-contexts.json"
+      ]
+    },
+    {
+      "id": "R001-area-f-cobra-shortcut",
+      "milestone": "final Area F and Cobra Commander transition",
+      "status": "visited",
+      "artificial_state": true,
+      "recipe": "Restore near-final map;0782=11,0781=8F;Up3/release3,A3/release120;SELECT/DECIDE/END;AREA F brief A3/release120. Save action,run_until8640,body[84,144,8,32],cameraC8..CB=[32,13,16,0],step3+120f.",
+      "observed": "AE0AF5,AREA F industrial maze; normal exit trigger accepted,BB20 then COBRA COMMANDER transition. Boss mechanics pending.",
+      "evidence": [
+        "redirect/r001-contracts-01/boss-transition-state.json",
+        "redirect/r001-contracts-01/boss-brief.png",
+        "redirect/r001-contracts-01/area-f-trigger-records.json",
+        "redirect/r001-contracts-01/area-f-exit-entry.json",
+        "redirect/r001-contracts-01/area-f-exit-patch.json",
+        "redirect/r001-contracts-01/area-f-after-exit.png"
+      ]
+    },
+    {
+      "id": "R001-cobra-ending-credits",
+      "milestone": "Cobra Commander boss mechanics,ending and CAST credits",
+      "status": "visited",
+      "artificial_state": true,
+      "recipe": "AreaF supported exit trigger;A3/release120 ->boss;Up+A+B5frames traced,B120frames,release;savecleanboss;patchBB=1 using actionframe exit predicate;120frames ->ending;6(A3/release120) and6(A3/release180)->CAST.",
+      "observed": "Bossroom/actors/projectiles exercised;ending party/Stalker,Cobra destruction,CASTcredits observed. Natural defeat not claimed.",
+      "evidence": [
+        "redirect/r001-contracts-01/cobra-ready.png",
+        "redirect/r001-contracts-01/cobra-mechanics.png",
+        "redirect/r001-contracts-01/cobra-contexts.json",
+        "redirect/r001-contracts-01/ending120.png",
+        "redirect/r001-contracts-01/ending-advance-5.png",
+        "redirect/r001-contracts-01/ending-later-5.png"
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "round": 2,
+      "phase": "disassembly",
+      "status": "reviewed_saved_progression",
+      "evidence": [
+        "analysis/handoffs/round-001-redirect.md",
+        "analysis/round-002/review-notes.md"
+      ],
+      "milestones": [
+        "Route16 mechanics",
+        "AREA F action/exit",
+        "Cobra boss/projectiles",
+        "ending",
+        "CAST credits"
+      ],
+      "reachability": "artificial initialized shortcuts; actual execution separate from edits",
+      "replayed": false,
+      "reason": "Unchanged successful durable evidence reused; supported contextual fetches accepted with Observed provenance."
+    }
+  ]
+}

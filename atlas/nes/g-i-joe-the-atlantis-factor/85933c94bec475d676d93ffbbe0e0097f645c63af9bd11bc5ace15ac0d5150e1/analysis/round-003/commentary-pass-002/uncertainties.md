@@ -1,0 +1,14 @@
+# Commentary uncertainties — round002
+
+All current source has established mechanics explained. These are remaining meanings or structural research questions, not deferred readability ranges. Round001's original questions and prose are preserved in analysis/round-002/commentary-pass-001.
+
+- Selected CHR upload origins are established. Startup physical374983, the three stage initializer sources376426/376489/376754, ending380051/380732 and password/progression381294/382039 are explained next to their Data containers. Counts overlap programs and local tables. The supported map cannot express NES uploaded execution views (NES-UPLOAD-001); container labels describe physical source bytes, while comments describe logical RAM execution. Other CHR/audio upload families still need independent source/count/mapping contracts.
+- Password fourteen-cell representation, encoding/permutation/checksum and progression consumers are now identified. Artificial initialized late-stage/boss/ending visits remain distinct from natural completion; copied or executed bytes do not prove all branches naturally reachable.
+- Cobra's18-slot callback table includes shared aimed-projectile slots7..11, child states12..14, pre-death15 and shared death16/17. Health, animation, child sequencing and death effects are explained. Exact original character/attack names and artistic asset identities remain tentative where consumers only establish mechanics.
+- Stage banks0..5 have sound noncode container/consumer evidence. Shared/backward properties, properties after matrices and the max251/prefix251 discrepancy prevent a universal allocation order or exact per-table extent. No universal stage schema is claimed. Bank6's vectors/variable records parse, but secondary paired-list game meaning is unresolved.
+- All three trigger kinds and five interaction states, map text states/graph records and eleven IRQ mode pairs/chains are explained. Fixed FFF0..FFFA and map A107..A113 retain local structural ambiguity. IRQ register timing is preserved, without claiming a cycle-exact hardware reproduction.
+- Independent actor contracts for bank9 A57C, bank7 after8A24 and other families remain research. Pointer adjacency or an actor-family resemblance does not establish a new entry domain.
+- Player state/category names and several shared item/actor fields remain mechanical aliases. Scratch, object counters and mode fields change roles between consumers. Audio's sound/song identities and unclassified continuations remain unresolved; unchanged sound source retains valid review credit.
+- All132 remaining PRG unknown intervals (51806bytes) retain exact boundary notes. CHR Image intervals retain tile-format evidence while allowing other upload uses; scene/tile identity remains unresolved.
+
+ROM classification, natural gameplay coverage, current-source readability and final editorial/archive acceptance remain separate. The final editorial audit is pending until terminal acceptance.

@@ -1,0 +1,11 @@
+# Commentary round 1 — current-source readability complete
+
+Input is verified pass-001, portable-map SHA-256 `0e0eceaf8035fe3ec2191c22bc2daa8988e0edd0bda695e310bb12113caa21d5`. Frozen baseline and source preparation rebuilt byte-identical. Reviewed every original source line and all 483 full-ROM scaffold entries, preserving their identities, physical offsets, lengths and classifications.
+
+Covered all 323 code regions / 9,033 code bytes with 223 meaningful algorithm units. The source now has 629 descriptive entry/control labels, purpose-specific loop/branch names for the major algorithms, hardware/RAM/actor/audio symbols, and explicit switchable-bank CPU contracts. Explained intro streaming, duplicated bank3/7 metatile and PPU queue/HUD services, bank10 audio bytecode/APU ownership, bank12/13 actor spawning/drawing/damage/rewards, fixed-bank sprites/input/MMC1/scrolling, title/stage/transition loops and NMI synchronization. Routine prose is stated once, with fragments linking back to it. `units.json` retains compact algorithm descriptions; `review.json` links physical ranges and source locations.
+
+All 47 non-code classified entries and 113 unknown gaps have appropriate representation/boundary/uncertainty notes. Header, vectors and CHR planar format are explained; existing uniform-data evidence is reused without inventing fill semantics. Unknown gaps remain raw local emissions and are expressly unclassified. No remaining current-source readability ranges. Final editorial audit remains pending for the separate final acceptance gate.
+
+Verified coherent source batches and final corrected symbols. Fresh final `verification.json` is byte-identical against input SHA-256 `a8a1c0e9ef3cd976622c471c98063316f91dfbe08480bda4f2500b3528ad2881`; final game.asm SHA-256 `95e60ccf506c520d3d84fc74b9ea155fe218044b86f45af360fb645c90a22331`. Refreshed `reading-after.asm`. Phase-1 maps/state/frozen artifacts unchanged. ROM classification remains 54.85%, 143,797 classified / 118,363 unknown; readability does not establish whole-ROM completion.
+
+Unresolved meanings and bounded redirect questions are in `uncertainties.md`. No research/classification work, toolkit edits, archive execution, cleanup or publication. Existing missing Zapper feature retained; no new toolkit issues. Disk has over 24GiB free; scratch is small and retained as requested.

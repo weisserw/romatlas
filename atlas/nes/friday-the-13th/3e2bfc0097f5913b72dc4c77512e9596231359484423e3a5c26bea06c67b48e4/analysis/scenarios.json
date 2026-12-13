@@ -1,0 +1,144 @@
+{
+  "version": 1,
+  "round": 1,
+  "context": {
+    "prg_banks": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "mapper": 3
+  },
+  "milestones": [
+    {
+      "id": "S001",
+      "milestone": "startup and title",
+      "status": "visited",
+      "route": "reset, 6 x 30 frames; then 4 x 60 frames",
+      "evidence": "disassembly-001/startup.snapshot.json; title.snapshot.json; title.png",
+      "artificial": false
+    },
+    {
+      "id": "S002-REJECTED",
+      "milestone": "initial Start test",
+      "status": "attempted",
+      "route": "generic button/pressed requests had no effect; see TK-001",
+      "evidence": "disassembly-001/game-start-0.ppm",
+      "result": "no gameplay claim"
+    },
+    {
+      "id": "S002",
+      "milestone": "map selection and cabin briefing",
+      "status": "visited",
+      "route": "title snapshot; buttons [start] 1 frame, [] 10; repeat; [] 90 frames; [start] 3, [] 30",
+      "evidence": "disassembly-001/map.png; counselor.png; counselor.snapshot.json",
+      "artificial": false
+    },
+    {
+      "id": "S003",
+      "milestone": "cabin interaction",
+      "status": "visited",
+      "route": "counselor snapshot, [] 30; down12, []2, up12, []2, right15, []2, a6, []2, b6, []2",
+      "evidence": "disassembly-001/cabin-explored.png; progression.py",
+      "result": "briefing text scrolls; do not claim outdoor mechanics yet",
+      "artificial": false
+    },
+    {
+      "id": "S004",
+      "milestone": "day 2 transition",
+      "status": "visited",
+      "route": "cabin-ready snapshot; [] and one operation to boundary; RAM $522=0; PC=$8E18; 3 x 30 frames; right+b15, []2",
+      "evidence": "disassembly-001/day2.snapshot.json; ram-day2.json",
+      "result": "counter incremented to1, initialized counselor map; no natural victory claim",
+      "artificial": true
+    },
+    {
+      "id": "S005",
+      "milestone": "day 3 transition",
+      "status": "visited",
+      "route": "same as day2 but RAM $522=1",
+      "evidence": "disassembly-001/day3-world.png; day3-world.snapshot.json; world.py",
+      "result": "counter2 and initialized map; selected Mark via Start, 5 cycles []15/a3/[] cleared briefing, then b3/[]2/right+b30/[]2/a+right15/[]2/down6/[]2 produced verified day3 outdoor HUD/scenery",
+      "artificial": true
+    },
+    {
+      "id": "S006",
+      "milestone": "final defeat cinematic/ending",
+      "status": "visited",
+      "route": "fresh_ending.py + ending_finish.py: day3-world snapshot, RAM0522=2,PCD603 stackFF; stopD606,clearRAM002B=0; compare resource4 upload atD659;480frames total;Start3 then release30",
+      "evidence": "redirect/round001/ending-final.png; ending-final.snapshot.json; ending-restart.png; ending-payload.json",
+      "result": "coherent Jason terminal image and complete final text ending END..; Start returns title sequence and resets day0; artificial victory route, no natural defeat claim",
+      "artificial": true
+    },
+    {
+      "id": "S007",
+      "milestone": "forest/cave/lake representative systems",
+      "status": "visited",
+      "reason": "Earlier corrupt forced-state attempts are preserved in attempt_history and redirect/round001/results.md. The fresh-NMI contract resolved the PPU copy/render timing prerequisite and produced coherent exercised lake, forest and cave states.",
+      "next": "No unchanged retry is needed. Reuse saved successful snapshots and exact timing recipe for a concrete future question.",
+      "route": "fresh_nmi.py: day3-world ->B986, A14/16/34, stackFF;stopB991,clearRAM2B=0;resume95A7;30settling frames thenright+B12",
+      "evidence": "redirect/round001/fresh-lake.png; fresh-forest.png; fresh-cave.png; matching snapshots and payload JSON",
+      "result": "all256-byte resource6 uploads exact; coherent canoe/lake, forest and cave withHUD/player and exercised attack/movement; artificial transition",
+      "artificial": true,
+      "attempt_history": [
+        {
+          "checkpoint": "before fresh-NMI success",
+          "reason": "Source loader #7 copies CHR bank2 PPU1C00 256 bytes to RAM0200. Artificial PC8D70 and PC8D63 attempts reached95A7 but PPU copy payload inconsistent with immutable bytes. Exact source-payload injection plus selector/pointer patches produced requested trails and canoe/forest-like actors, with corrupt graphics. Full scene initialization/render timing unresolved; no verified area-fidelity claim.",
+          "next": "redirect inspect full transition contract and PPU rendering timing; reuse successful day3-world snapshot",
+          "disposition": "superseded by successful timing contract; preserved historical attempt"
+        }
+      ]
+    },
+    {
+      "id": "S008",
+      "milestone": "Jason encounter and mother boss",
+      "status": "visited",
+      "reason": "Prior deferred state contract resolved; initial BD04/XDF corrupt redraw preserved as rejected, corrected BD01/X0 valid.",
+      "artificial": true,
+      "route": "encounters.py establishes coherent target18 context viaB9F8,A98,stackFF; reuse encounter-context.snapshot.json. Corrected encounters_contract.py / mother_resume.py: boundary step, CurrentRoom5A2=0E/24, SpecialRoom5AB=0E/0,5C4=0,689=0; RAM1FE:200=[4F,AE]; PCBD01,X0,stackFD. Jason45frames thenleft+B15/release2/right+A12/release2. Mother24frames thenmother_continue.py48frames includingleft+B8/right+A8.",
+      "evidence": "redirect/round001/contract-jason.png; contract-jason.snapshot.json; mother-complete.png; mother-complete.snapshot.json; corrected scripts and RAM JSON",
+      "result": "coherent Jason kind2 slot2 and room24 three-actor boss kind10 slot2/kind11 slots3/4; movement/action exercised; no natural reachability or defeat claim"
+    }
+  ],
+  "budgets": {
+    "frame_chunk": 30,
+    "max_operations": 3000000,
+    "timeout_ms": 30000,
+    "trace_capacity": 0,
+    "trace_kinds": [
+      "Instruction"
+    ]
+  },
+  "history": [
+    {
+      "phase": "redirect-001",
+      "preserved_milestones": [
+        {
+          "id": "S006",
+          "milestone": "final defeat cinematic/ending",
+          "status": "attempted",
+          "route": "day3 snapshot; [] one operation; RAM $522=2; PC=$D603, stack=$FF; 3 x30 frames",
+          "evidence": "disassembly-001/ending-retry.png; ending-world-retry.png; ending-world-retry.snapshot.json; endingretry.py; endingworld.py",
+          "result": "Unsuccessful. Initial 30-frame attempt timed out. Two bounded 8x5-frame retries from map and live overworld produced corrupted graphics; full encounter/cinematic entry prerequisites unresolved. Do not retry unchanged.",
+          "artificial": true
+        },
+        {
+          "id": "S007",
+          "milestone": "forest/cave/lake representative systems",
+          "status": "attempted",
+          "reason": "Source loader #7 copies CHR bank2 PPU1C00 256 bytes to RAM0200. Artificial PC8D70 and PC8D63 attempts reached95A7 but PPU copy payload inconsistent with immutable bytes. Exact source-payload injection plus selector/pointer patches produced requested trails and canoe/forest-like actors, with corrupt graphics. Full scene initialization/render timing unresolved; no verified area-fidelity claim.",
+          "next": "redirect inspect full transition contract and PPU rendering timing; reuse successful day3-world snapshot",
+          "route": "location-disabled-render-record.snapshot.json at95A7; RAM0200=ROM dc10:dd10; RAM050A=23/25/43; RAM0000:0002=[5*index mod256,2+floor(5*index/256)]; 3x15 frames then right+b12 and release",
+          "evidence": "disassembly-001/lake-shortcut.png; forest-shortcut.png; cave-shortcut.png; areas.py"
+        },
+        {
+          "id": "S008",
+          "milestone": "Jason encounter and mother boss",
+          "status": "deferred",
+          "reason": "encounter flags identified externally but full initializer contract not established; next inspect encounter transitions rather than arbitrary RAM forcing"
+        }
+      ]
+    }
+  ]
+}

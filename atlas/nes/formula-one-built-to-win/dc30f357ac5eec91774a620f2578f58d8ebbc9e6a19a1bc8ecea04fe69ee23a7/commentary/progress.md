@@ -1,0 +1,12 @@
+# Commentary progress
+
+Prepared verified baseline. All semantic review entries are pending.
+
+## Round4 active on pass009
+Entire pass008 commentary preserved at analysis/round-004/commentary-pass-008-preserved. Exact physical carry retained11490 blocks. Applied135 functional continuations and17 data structures, covering4707Code/449Data. Draft verified byte-identical source0948c3ee24e354d3ced71fbdd57d4b08554d841d7dfbe36ce483669d89a88a6f. Current frontier: affected older unknown-continuation prose/dependency correction, review units/locations and complete inventory readability check; final verify/read/scope/handoff still pending. Editorial audit pending.
+
+## Round4 current-source readability complete
+Pass009:262160classified/0unknown(100.00%). Entire previous commentary preserved at analysis/round-004/commentary-pass-008-preserved before fresh prep. Valid physical carry11490blocks;2146changed blocks5156bytes(4707Code/449Data),135new functional groups/17structures,45affected prior prose corrections. All13636regions/1475units reviewed with updated source locations; no pending readability ranges. New routine/branch/data/CPU-view symbols retain static actor ABI/no actualcaller, bank3priceclone, validbucket, mode3CHR/raster, inlinecall+7 and recipe7 caveats. Final sourceSHA6e09e1e032ca067f63765103c8626006d7503fcb02480903ea7ff6fce8790c93 freshly byte-identical; reading refreshed. Scope/examples/semantic gaps in analysis/handoffs/round-004-commentary.md and round-004/readability-scope.json. Final annotation/editorial audit pending separately; no finalaudit/archive/delete/publish. No new toolkit issues found; existingNES-001only/0blockers. No map/state/input/toolkit changes or live server.
+
+## Final editorial acceptance — pass-009
+All13636regions/1475meaningfulunits retained reviewed;13stale structural-scope explanations and repeated summaries corrected with unchanged source line count89088; current uncertainty scope clarified. Targeted final review and limits in editorial-audit.md. Audit exposed inherited source-root path and nested-unit formatting defects: corrected using existing review records;15449clipped nested Code-unit slices checked for full coverage. Actual finalaudit exit0/editorialtrue/freshbyteidentical; reading-after.asm refreshed. SourceSHA00b03c04c3ad27321688b605957667bd3aa8f31ffc55441e55fee977da4f45ca. Structural annotations independently passed in ../analysis/annotations.json; current overall gate ../analysis/current-audit.json. No archive/publication, input/map/state/toolkit changes or compatibility claim.

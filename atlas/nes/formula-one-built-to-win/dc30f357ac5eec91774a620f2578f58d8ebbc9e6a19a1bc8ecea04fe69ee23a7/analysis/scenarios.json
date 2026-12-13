@@ -1,0 +1,330 @@
+{
+  "version": 1,
+  "phase": "round1-redirect-complete",
+  "routes": [
+    {
+      "id": "S01",
+      "route": "Reset; trace enabled, step frame180 timeout10000 stopped at frame48; title.snapshot. Resume four chunks60frames timeout30000 to frame288 boot.snapshot. Initial ineffective button/pressed calls to frame412 input.snapshot. Trace disabled, ineffective holds/delay to frame1132 skip.snapshot. Correct NES buttons:[start] 3frames, buttons:[] 30frames -> title/main menu; buttons:[a]3frames, buttons:[]30frames -> name-entry at1198, menu.snapshot.",
+      "result": "Name entry visited naturally; intro black timing corrected. NMI never blocked.",
+      "evidence": [
+        "evidence/menu-3.ppm",
+        "evidence/menu.snapshot",
+        "evidence/title-decode.jsonl"
+      ],
+      "limits": "Early button/pressed calls were silently ignored; NES-001 documents API discrepancy."
+    },
+    {
+      "id": "S02",
+      "route": "menu.snapshot: A3/release20, Start3/release20(no effect), Down3/release3 \u00d73, Right3/release3 \u00d74, A3/release30; A3/release20 town, A3/release20 office, A3/release40, A3/release90 music, A3/release120 race; trace sample3.",
+      "result": "Natural name A, US map/New York/office/music/Novice race.",
+      "evidence": [
+        "evidence/normal-town.snapshot",
+        "evidence/race-initial.snapshot",
+        "evidence/live-rpc.jsonl"
+      ],
+      "artificial": false
+    },
+    {
+      "id": "S03",
+      "route": "race-initial: A+Up+Right6/release3, trace disabled A360/release; traced A+Left6/release3. Select3/release3 plus90 did not retire; Select30/release60 retired.",
+      "result": "Driving/traffic/nitro/steering and retirement observed; no claim of race victory.",
+      "evidence": [
+        "evidence/race-driven.snapshot",
+        "evidence/retire-long.ppm"
+      ],
+      "artificial": false
+    },
+    {
+      "id": "S04",
+      "route": "skip.snapshot/release; Start3/release30, Down3/release3,A3/release30 -> Free; Down3/release3\u00d73,A3/release30 -> F1 course menu. Down3/release3 changes A6/AA0\u21921. Save clean free-course-selection, patch A6=07,AA=07,A3/release30,A3/release120,A3/release180; tracedA+Up6/release3 then untracedA360.",
+      "result": "Artificial selected later free course, distinct Formula1 cockpit/speed88mph. Label Great Britain is selection hypothesis; exact course identity requires consumer confirmation.",
+      "patches": [
+        {
+          "space": "ram",
+          "address": 166,
+          "bytes": [
+            7
+          ]
+        },
+        {
+          "space": "ram",
+          "address": 170,
+          "bytes": [
+            7
+          ]
+        }
+      ],
+      "banks": [
+        12,
+        13,
+        14,
+        15
+      ],
+      "evidence": [
+        "evidence/free-course-selection.snapshot",
+        "evidence/free-f1-gb-race.snapshot",
+        "evidence/free-f1-gb-driven.ppm"
+      ],
+      "artificial": true
+    },
+    {
+      "id": "S05",
+      "route": "normal-town.snapshot/release; RAM07A1=04,07D4=FF; Left3/release3,Down3/release3,Left3/release3\u00d73,A3/release30 -> Hawaii. A3/release30 office; Down3/release3\u00d72,A3/release60 -> promotion; wait180,A3/release60,wait180,A3/release180\u00d73 -> normal F1 shop; B3/release30 -> Brazil GP menu.",
+      "result": "SUPER A license, Hawaii, F1 promotion dialogue, F1 power-up shop and Brazil GP normal menu visited. Insufficient money for upgrade. Ending not reached.",
+      "patches": [
+        {
+          "space": "ram",
+          "address": 1953,
+          "bytes": [
+            4
+          ]
+        },
+        {
+          "space": "ram",
+          "address": 2004,
+          "bytes": [
+            255
+          ]
+        }
+      ],
+      "banks": [
+        [
+          10,
+          11,
+          14,
+          15
+        ],
+        [
+          4,
+          5,
+          14,
+          15
+        ],
+        [
+          2,
+          3,
+          14,
+          15
+        ]
+      ],
+      "evidence": [
+        "evidence/late-license-city.snapshot",
+        "evidence/f1-promotion.snapshot",
+        "evidence/promotion-pages.snapshot",
+        "evidence/f1-normal-menu.snapshot"
+      ],
+      "artificial": true
+    },
+    {
+      "id": "S06",
+      "route": "f1-normal-menu clean snapshot; test RAM07F9=4F,57=0; wait60/sample3; restore clean snapshot; Right3/release3\u00d72,A3/release180 -> music; tracedA6/release3 -> race startup.",
+      "result": "Last-GP hypothesis failed: menu remained Brazil; no final-GP/ending claim. Qualify option route reached music/race startup, exact qualifying semantics not established.",
+      "patches": [
+        {
+          "space": "ram",
+          "address": 2041,
+          "bytes": [
+            79
+          ]
+        },
+        {
+          "space": "ram",
+          "address": 87,
+          "bytes": [
+            0
+          ]
+        }
+      ],
+      "evidence": [
+        "evidence/last-gp-shortcut.snapshot",
+        "evidence/f1-qualify-attempt.snapshot",
+        "evidence/live-rpc.jsonl"
+      ],
+      "artificial": true
+    },
+    {
+      "id": "S07",
+      "route": "Restore f1-normal-menu/release; patch07F8=0F and57=0;60frames. Source stage-to-title and course=1E+index consumers establish changed prerequisite versus rejectedF9 hypothesis.",
+      "result": "AUSTRALIA GRAND PRIX / ADELAIDE CIRCUIT menu observed. CourseIndex71 remains1E until selected practice/qualify transition; no finalrace-driving claim.",
+      "artificial": true,
+      "patches": [
+        {
+          "address": 2040,
+          "bytes": [
+            15
+          ]
+        },
+        {
+          "address": 87,
+          "bytes": [
+            0
+          ]
+        }
+      ],
+      "banks": [
+        2,
+        3,
+        14,
+        15
+      ],
+      "evidence": [
+        "analysis/redirect/r001-a001/final-gp-menu.snapshot",
+        "analysis/redirect/r001-a001/final-gp-menu.ppm",
+        "analysis/redirect/r001-a001/progression-rpc.jsonl"
+      ]
+    },
+    {
+      "id": "S08",
+      "route": "Restore cleanF1menu/release/cleartrace. Patches07F8=0F,56=18,57=03,38=A6,3F=01. This selects bank3 results dispatcherAAAF: its explicit modeA6/lapwrap/rank1 contract takes E880 endingstate24.3x25frames captured;90frameinitial call timedout and preserved; laterApresses executed but finalfollowup processended143 before capture.",
+      "result": "Championship congratulations text observed; indexwrap0,state24/substate2,banks4/5. Artificial entry bypasses races/ranking; natural reachability unresolved. Existing ending snapshot/frame/acceptedfetches decisive.",
+      "artificial": true,
+      "patches": [
+        {
+          "address": 2040,
+          "bytes": [
+            15
+          ]
+        },
+        {
+          "address": 86,
+          "bytes": [
+            24
+          ]
+        },
+        {
+          "address": 87,
+          "bytes": [
+            3
+          ]
+        },
+        {
+          "address": 56,
+          "bytes": [
+            166
+          ]
+        },
+        {
+          "address": 63,
+          "bytes": [
+            1
+          ]
+        }
+      ],
+      "banks": [
+        4,
+        5,
+        14,
+        15
+      ],
+      "evidence": [
+        "analysis/redirect/r001-a001/ending-transition.snapshot",
+        "analysis/redirect/r001-a001/ending-transition.ppm",
+        "analysis/redirect/r001-a001/ending-transition-contexts.json",
+        "analysis/redirect/r001-a001/progression2-rpc.jsonl"
+      ]
+    },
+    {
+      "id": "S09",
+      "route": "Restore race-driven/release/cleartrace. Point AA/AB at owncourse0 FE opcode, A0=1, waitA8/A9=0,72=81.4x25frames ->GOAL. OriginalA followup interrupted143; resume preservedGOAL snapshot,release/cleartrace,12x10frames nofurtheredits ->ranking.",
+      "result": "Actual FE accepted execution sets lap0,39=C0,72bit02;GOAL thenRANKING observed, actualrank8,time00:01.0,reward2000. Artificial finishroute; no firstplace or naturalcompletion claim.",
+      "artificial": true,
+      "banks": [
+        [
+          8,
+          9,
+          14,
+          15
+        ],
+        [
+          12,
+          13,
+          14,
+          15
+        ],
+        [
+          10,
+          11,
+          14,
+          15
+        ]
+      ],
+      "evidence": [
+        "analysis/redirect/r001-a001/finish-rpc.jsonl",
+        "analysis/redirect/r001-a001/race-finish-contract.snapshot",
+        "analysis/redirect/r001-a001/race-finish-contract.ppm",
+        "analysis/redirect/r001-a001/race-finish-results.snapshot",
+        "analysis/redirect/r001-a001/race-finish-results.ppm",
+        "analysis/redirect/r001-a001/finish-resume-rpc.jsonl"
+      ],
+      "patches": [
+        {
+          "address": 170,
+          "bytes": [
+            90,
+            148
+          ]
+        },
+        {
+          "address": 160,
+          "bytes": [
+            1
+          ]
+        },
+        {
+          "address": 168,
+          "bytes": [
+            0,
+            0
+          ]
+        },
+        {
+          "address": 114,
+          "bytes": [
+            129
+          ]
+        }
+      ]
+    }
+  ],
+  "progression_checklist": [
+    {
+      "milestone": "intro/title/name/New York",
+      "status": "visited",
+      "route": "S01/S02"
+    },
+    {
+      "milestone": "normal novice driving/retire",
+      "status": "visited",
+      "route": "S03"
+    },
+    {
+      "milestone": "free Formula1 car/course and driving",
+      "status": "visited",
+      "route": "S04"
+    },
+    {
+      "milestone": "late Hawaii/Super A/F1 promotion/shop",
+      "status": "visited",
+      "route": "S05"
+    },
+    {
+      "milestone": "normal F1 Brazil/qualify option",
+      "status": "visited",
+      "route": "S05/S06",
+      "limit": "Qualify route semantics only partially exercised"
+    },
+    {
+      "milestone": "final GP and championship ending/credits",
+      "status": "visited",
+      "route": "S07/S08",
+      "reason": "FinalGPmenu and championshipending visited artificially; finalGP driving not claimed. Existing representative F1 driving uses same interpreter; anotherF1course replay has diminished prospect after complete46-course structural parse."
+    },
+    {
+      "milestone": "goal and postrace ranking/reward",
+      "status": "visited",
+      "route": "S09",
+      "artificial": true
+    }
+  ],
+  "trace_limits": "Initial frame180 timed out atframe48 and state preserved; later bounds completed. capacity0 intentionally drops all detail but aggregate_dropped checked zero. Snapshot restores retain trace aggregates with replayed cycles; captures are unions, not single forward timelines. live-rpc.jsonl supplies ordered operations and natural/artificial scenario boundaries."
+}

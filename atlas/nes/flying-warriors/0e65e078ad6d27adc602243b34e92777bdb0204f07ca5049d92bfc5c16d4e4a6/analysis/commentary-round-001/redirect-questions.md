@@ -1,0 +1,5 @@
+# Commentary question for redirect — round 001
+
+Carry the four accepted leads from analysis/leads.json; no new structural annotation is proposed here.
+
+Additional bounded audio continuation: physical file $00107–$00111 (decimal 263–273 inclusive), CPU $80F7–$8101 in effective PRG slots [0,1,14,15], lies between AudioQueueRequest's accepted queue-store fragment and AudioTick. The accepted prefix at file 255–262 loads the queue index and stores A at $04FA,Y; its queue-index update/return behavior is outside current classification. The reader at file 274 onward drains $04F9 entries, giving a concrete producer/consumer constraint. Inspect exact immutable bytes and bank-aware flow/stack behavior to decide whether a bounded tail completes the append contract, and compare with the separate fixed-bank bounded audio enqueue at $FD67. Do not infer all eleven bytes from adjacency or instruction validity alone; a smaller independently supported interval is useful. A live caller is not a prerequisite for a well-supported static contract, while actual reachability remains separate. No bytes were read/decoded or reclassified for this question during commentary.

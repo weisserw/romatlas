@@ -1,0 +1,15 @@
+# Round 001 commentary handoff
+
+Outcome: full current-classified-source readability complete; ROM incomplete. No classified readability ranges are deferred. Next eligible phase: redirect, subject to coordinator acceptance. No structural edits or redirect experiments performed.
+
+Checkpoint identity unchanged: analysis/state.json, maps/current.json = maps/round-001-disassembly.json; map SHA-256 79a51fd9883eac5eced71ead887cbea63e2e9fbeec7c219f4c814cdd5575df2a. ROM SHA-256 0e65e078ad6d27adc602243b34e92777bdb0204f07ca5049d92bfc5c16d4e4a6 unchanged. Classification remains 122229/262160 (46.62%):10246 Code,13679 Data,98304 Image;139931 Unknown. Per-bank counts stay analysis/metrics-round001.json.
+
+Readable checkpoint: commentary/source/game.asm plus symbols.inc and unchanged local source assets; frozen commentary/before/, baseline.json, phase1-state.json retained. All559 Code,12 Data,1 Image regions reviewed; all285 Unknown intervals locally explained. Full-ROM857-entry scaffold preserved;254 functional-unit records. Listing10644 lines,892 control-flow symbols,270 operand symbols. Detailed scope/examples/limitations: commentary/progress.md and uncertainties.md. Source catalog and invariant checks: analysis/commentary-round-001/units.tsv, source-manifest.json, scope-check.json.
+
+Names/prose explain audio priority/fades/timers/envelopes/modulation, rendering record formats/OAM/mirroring/clipping, journey movement/probes/animation/encounter logic, fight frame/time/separation/AI gates, bank calls/BRK/NMI and video transfer/mapper/controller helpers. Explanations distinguish exact mechanics from tentative game meanings. Consumer-visible ROM table symbols do not establish unknown backing table extent; game-state overlays and unknown branches are explicit. Unknown mixed CHR upload is still unknown; historical blanket CHR inference remains superseded.
+
+Fresh commentary/verification.json: ok=true,byte_identical=true. game.asm SHA-2566621a590c42b69fc61d4565e329c4548f668eb3ff33c623656cb50d8d1459f75; symbols.inc SHA-256b6f01b97b3f488bb73375974b9d964958d78fbaa12d4da86215a4cd48abb0157. Refreshed commentary/reading-after.asm SHA-256460470c128371a2c65449992853b236056ebb29d4303c7685d0312954055228d. Final editorial_audit remains pending; final acceptance audit was not run. Reviewed unknown entries are uncertainty review, not classification credit.
+
+Redirect: four existing leads analysis/leads.json retain priority: upload origin, BRK dispatch/inline contracts, later progression/boss transitions and mixed CHR segmentation. Additional bounded queue-tail question physical263–273 /CPU$80F7–$8101 under[0,1,14,15], constrained by accepted queue store and draining consumer: analysis/commentary-round-001/redirect-questions.md. No terminal exhaustion assessment.
+
+Toolkit: report analysis/toolkit-issues.md retains one documented missing feature NES-001 (uploaded code views),zero confirmed/suspected bugs,no commentary blocker. No new toolkit issues found during commentary. No toolkit edits, cleanup/deletion, archive or publication performed. All source/assets/evidence stay local.

@@ -1,0 +1,7 @@
+# Round004 redirect investigation plan / changed inference
+
+Input current/state/round004 map SHA256 9aa2f27dff084ce877ac2f2271721950e2bf4e745c3844514504e33f7c3c23f5; current classified 260481, Unknown1679 (464PRG/1215CHR). Full current-source commentary gate accepted. Research only; no map/state/source mutation.
+
+Prior r003 excluded tiny RTS/JSR/NOP fragments for insufficient local structure and mixed menu blocks for invalid larger entry graphs. Retrieve decisive bytes/current source, not inherit absence-of-entry as veto. Changed method: combine finite accepted wrapper slot positions, cross-bank exact inert-slot duplicate, paired mirrored branch displacements, accepted callee/continuation contracts and the complete bounded menu suffix separately from its invalid leading JSR. Expected discriminator is exact structural consistency across accepted anchors with no instruction/data/stack conflict. Stop a subclaim when it still depends only on legal decoding or an arbitrary entry assumption. No natural caller is asserted.
+
+Independent avenues: reconsider highentropy1097B prefix using positive patterns/encoded endpoints rather than whole-gap inference; recheck D5CE partial instruction/branch barriers locally; revisit B7FD apparent compact sprite format against renderer vocabulary; reconsider OAM03 with exact arithmetic and writer scope; inspect finite veneer NOPs as padding versus Code; review progression checklist for remaining representative shortcuts. No arbitrary runtime state sweep, unchanged replay, or tool changes.

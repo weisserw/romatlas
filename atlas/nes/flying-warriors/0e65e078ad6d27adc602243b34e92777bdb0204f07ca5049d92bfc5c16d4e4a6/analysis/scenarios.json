@@ -1,0 +1,856 @@
+{
+  "version": 1,
+  "round": 1,
+  "phase": "disassembly",
+  "scenarios": [
+    {
+      "id": "startup-title",
+      "milestone": "Natural startup/title",
+      "status": "visited",
+      "route_scripts": [
+        "analysis/pass001_explore.py",
+        "analysis/play001.py",
+        "analysis/play002.py"
+      ],
+      "snapshots": [
+        "analysis/title.snapshot",
+        "analysis/afterconfirm.snapshot"
+      ],
+      "result": "Culture Brain credits then Flying Warriors USA title at frame2186. Initial180frame/10s tracing timed out;120frame/120s retry succeeded.",
+      "evidence": [
+        "analysis/title.ppm.png",
+        "analysis/afterconfirm.ppm.png",
+        "analysis/rpc-pass001.jsonl"
+      ],
+      "trace": "120 traced frames from reset, capacity0, enabled true;1595 unique physical opcode addresses,2253 contextual roots, aggregate_dropped0. Detail omitted deliberately."
+    },
+    {
+      "id": "menus-password",
+      "milestone": "Mode/operation selection and password keyboard",
+      "status": "visited",
+      "route_scripts": [
+        "analysis/menu001.py",
+        "analysis/password001.py",
+        "analysis/password002.py",
+        "analysis/password003.py"
+      ],
+      "snapshot": "analysis/password-ready.snapshot",
+      "result": "Choose Password with right; A selects mode; additional A confirms operation. Another A enters default A. Start during operation choice has no effect.",
+      "evidence": [
+        "analysis/passresult2.ppm.png",
+        "analysis/password-buffer-diff.json",
+        "analysis/contexts-menu.json",
+        "analysis/contexts-password.json"
+      ],
+      "trace": "Natural keyboard 4frames,51 accepted RAM roots $056A-$0623. Exact 768-byte CHR source candidate unique in upload-identity.json."
+    },
+    {
+      "id": "beginner-tutorial",
+      "milestone": "Story/tutorial through natural beginner start",
+      "status": "visited",
+      "route_scripts": [
+        "analysis/story001.py",
+        "analysis/story002.py",
+        "analysis/tutorial001.py"
+      ],
+      "snapshot": "analysis/afteradvance.snapshot",
+      "result": "Story and mandatory martial arts tutorial dialogue reached; long movement buttons do not bypass tutorial. Journey not naturally reached by this route.",
+      "evidence": [
+        "analysis/journey2.ppm.png",
+        "analysis/afteradvance.ppm.png"
+      ]
+    },
+    {
+      "id": "shortcut-stage1",
+      "milestone": "stage1",
+      "status": "visited",
+      "provenance": "artificial",
+      "restore": "analysis/password-ready.snapshot",
+      "patches": [
+        {
+          "space": "ram",
+          "address": 400,
+          "bytes": [
+            98,
+            91,
+            91
+          ]
+        },
+        {
+          "space": "ram",
+          "address": 8,
+          "bytes": [
+            5,
+            0,
+            3
+          ]
+        }
+      ],
+      "inputs": [
+        {
+          "buttons": [],
+          "frames": 0
+        },
+        {
+          "buttons": [
+            "a"
+          ],
+          "frames": 12
+        },
+        {
+          "buttons": [],
+          "frames": 180
+        }
+      ],
+      "bank_context_at_password": [
+        4,
+        5,
+        14,
+        15
+      ],
+      "bank_context_at_result": [
+        6,
+        7,
+        14,
+        15
+      ],
+      "route_scripts": [
+        "analysis/shortcut001.py",
+        "analysis/exercise001.py",
+        "analysis/encounters001.py"
+      ],
+      "result": "City street visited, then traversed into outdoor cliffs; kick/jump animation and scrolling observed.",
+      "exercise_inputs": [
+        {
+          "buttons": [
+            "right",
+            "b"
+          ],
+          "frames": 90
+        },
+        {
+          "buttons": [],
+          "frames": 12
+        },
+        {
+          "buttons": [
+            "up",
+            "a",
+            "b"
+          ],
+          "frames": 30
+        },
+        {
+          "buttons": [
+            "right",
+            "b"
+          ],
+          "frames": 4,
+          "trace": true
+        }
+      ],
+      "snapshots": [
+        "analysis/shortcut-stage1.snapshot",
+        "analysis/exercised-stage1.snapshot"
+      ],
+      "evidence": [
+        "analysis/shortcut-stage1.ppm.png",
+        "analysis/exercised-stage1.ppm.png",
+        "analysis/contexts-stage1.json"
+      ],
+      "budgets": "Untraced segments <=180frames, <=7000000 ticks and30000ms; traced4frames <=300000ticks/10000ms. Extended stage1/3/4 recipe: right+b180, right+up+a+b180, right+b180, then6tracedframes. No aggregate drops."
+    },
+    {
+      "id": "shortcut-stage2",
+      "milestone": "stage2",
+      "status": "visited",
+      "provenance": "artificial",
+      "restore": "analysis/password-ready.snapshot",
+      "patches": [
+        {
+          "space": "ram",
+          "address": 400,
+          "bytes": [
+            98,
+            92,
+            91
+          ]
+        },
+        {
+          "space": "ram",
+          "address": 8,
+          "bytes": [
+            5,
+            0,
+            3
+          ]
+        }
+      ],
+      "inputs": [
+        {
+          "buttons": [],
+          "frames": 0
+        },
+        {
+          "buttons": [
+            "a"
+          ],
+          "frames": 12
+        },
+        {
+          "buttons": [],
+          "frames": 180
+        }
+      ],
+      "bank_context_at_password": [
+        4,
+        5,
+        14,
+        15
+      ],
+      "bank_context_at_result": [
+        6,
+        7,
+        14,
+        15
+      ],
+      "route_scripts": [
+        "analysis/shortcut001.py",
+        "analysis/exercise001.py"
+      ],
+      "result": "Different city/backdrop, level16 Rick; movement/kick/jump observed.",
+      "exercise_inputs": [
+        {
+          "buttons": [
+            "right",
+            "b"
+          ],
+          "frames": 90
+        },
+        {
+          "buttons": [],
+          "frames": 12
+        },
+        {
+          "buttons": [
+            "up",
+            "a",
+            "b"
+          ],
+          "frames": 30
+        },
+        {
+          "buttons": [
+            "right",
+            "b"
+          ],
+          "frames": 4,
+          "trace": true
+        }
+      ],
+      "snapshots": [
+        "analysis/shortcut-stage2.snapshot",
+        "analysis/exercised-stage2.snapshot"
+      ],
+      "evidence": [
+        "analysis/shortcut-stage2.ppm.png",
+        "analysis/exercised-stage2.ppm.png",
+        "analysis/contexts-stage2.json"
+      ],
+      "budgets": "Untraced segments <=180frames, <=7000000 ticks and30000ms; traced4frames <=300000ticks/10000ms. Extended stage1/3/4 recipe: right+b180, right+up+a+b180, right+b180, then6tracedframes. No aggregate drops."
+    },
+    {
+      "id": "shortcut-stage3",
+      "milestone": "stage3",
+      "status": "visited",
+      "provenance": "artificial",
+      "restore": "analysis/password-ready.snapshot",
+      "patches": [
+        {
+          "space": "ram",
+          "address": 400,
+          "bytes": [
+            98,
+            93,
+            91
+          ]
+        },
+        {
+          "space": "ram",
+          "address": 8,
+          "bytes": [
+            5,
+            0,
+            3
+          ]
+        }
+      ],
+      "inputs": [
+        {
+          "buttons": [],
+          "frames": 0
+        },
+        {
+          "buttons": [
+            "a"
+          ],
+          "frames": 12
+        },
+        {
+          "buttons": [],
+          "frames": 180
+        }
+      ],
+      "bank_context_at_password": [
+        4,
+        5,
+        14,
+        15
+      ],
+      "bank_context_at_result": [
+        6,
+        7,
+        14,
+        15
+      ],
+      "route_scripts": [
+        "analysis/shortcut001.py",
+        "analysis/exercise001.py",
+        "analysis/encounters001.py"
+      ],
+      "result": "Distinct jungle/ruin progression, level21 Rick; movement/kick/jump observed.",
+      "exercise_inputs": [
+        {
+          "buttons": [
+            "right",
+            "b"
+          ],
+          "frames": 90
+        },
+        {
+          "buttons": [],
+          "frames": 12
+        },
+        {
+          "buttons": [
+            "up",
+            "a",
+            "b"
+          ],
+          "frames": 30
+        },
+        {
+          "buttons": [
+            "right",
+            "b"
+          ],
+          "frames": 4,
+          "trace": true
+        }
+      ],
+      "snapshots": [
+        "analysis/shortcut-stage3.snapshot",
+        "analysis/exercised-stage3.snapshot"
+      ],
+      "evidence": [
+        "analysis/shortcut-stage3.ppm.png",
+        "analysis/exercised-stage3.ppm.png",
+        "analysis/contexts-stage3.json"
+      ],
+      "budgets": "Untraced segments <=180frames, <=7000000 ticks and30000ms; traced4frames <=300000ticks/10000ms. Extended stage1/3/4 recipe: right+b180, right+up+a+b180, right+b180, then6tracedframes. No aggregate drops."
+    },
+    {
+      "id": "shortcut-stage4",
+      "milestone": "stage4",
+      "status": "visited",
+      "provenance": "artificial",
+      "restore": "analysis/password-ready.snapshot",
+      "patches": [
+        {
+          "space": "ram",
+          "address": 400,
+          "bytes": [
+            98,
+            94,
+            93
+          ]
+        },
+        {
+          "space": "ram",
+          "address": 8,
+          "bytes": [
+            5,
+            0,
+            3
+          ]
+        }
+      ],
+      "inputs": [
+        {
+          "buttons": [],
+          "frames": 0
+        },
+        {
+          "buttons": [
+            "a"
+          ],
+          "frames": 12
+        },
+        {
+          "buttons": [],
+          "frames": 180
+        }
+      ],
+      "bank_context_at_password": [
+        4,
+        5,
+        14,
+        15
+      ],
+      "bank_context_at_result": [
+        6,
+        7,
+        14,
+        15
+      ],
+      "route_scripts": [
+        "analysis/shortcut001.py",
+        "analysis/exercise001.py",
+        "analysis/encounters001.py"
+      ],
+      "result": "Late cave/underworld, level26 Rick; movement/kick/jump observed; extended right route reached platform obstruction.",
+      "exercise_inputs": [
+        {
+          "buttons": [
+            "right",
+            "b"
+          ],
+          "frames": 90
+        },
+        {
+          "buttons": [],
+          "frames": 12
+        },
+        {
+          "buttons": [
+            "up",
+            "a",
+            "b"
+          ],
+          "frames": 30
+        },
+        {
+          "buttons": [
+            "right",
+            "b"
+          ],
+          "frames": 4,
+          "trace": true
+        }
+      ],
+      "snapshots": [
+        "analysis/shortcut-stage4.snapshot",
+        "analysis/exercised-stage4.snapshot"
+      ],
+      "evidence": [
+        "analysis/shortcut-stage4.ppm.png",
+        "analysis/exercised-stage4.ppm.png",
+        "analysis/contexts-stage4.json"
+      ],
+      "budgets": "Untraced segments <=180frames, <=7000000 ticks and30000ms; traced4frames <=300000ticks/10000ms. Extended stage1/3/4 recipe: right+b180, right+up+a+b180, right+b180, then6tracedframes. No aggregate drops."
+    },
+    {
+      "id": "shortcut-ending",
+      "milestone": "ending",
+      "status": "visited",
+      "provenance": "artificial",
+      "restore": "analysis/password-ready.snapshot",
+      "patches": [
+        {
+          "space": "ram",
+          "address": 400,
+          "bytes": [
+            69,
+            78,
+            68
+          ]
+        },
+        {
+          "space": "ram",
+          "address": 8,
+          "bytes": [
+            5,
+            0,
+            3
+          ]
+        }
+      ],
+      "inputs": [
+        {
+          "buttons": [],
+          "frames": 0
+        },
+        {
+          "buttons": [
+            "a"
+          ],
+          "frames": 12
+        },
+        {
+          "buttons": [],
+          "frames": 180
+        }
+      ],
+      "bank_context_at_password": [
+        4,
+        5,
+        14,
+        15
+      ],
+      "bank_context_at_result": [
+        2,
+        3,
+        14,
+        15
+      ],
+      "route_scripts": [
+        "analysis/shortcut001.py",
+        "analysis/exercise001.py"
+      ],
+      "result": "Five warrior portraits and mission-fulfilled finale dialogue visited; additional dialogue advanced, final credits not yet reached.",
+      "exercise_inputs": [
+        {
+          "buttons": [
+            "a"
+          ],
+          "frames": 12
+        },
+        {
+          "buttons": [],
+          "frames": 120
+        },
+        {
+          "buttons": [
+            "a"
+          ],
+          "frames": 12
+        },
+        {
+          "buttons": [],
+          "frames": 4,
+          "trace": true
+        }
+      ],
+      "snapshots": [
+        "analysis/shortcut-ending.snapshot",
+        "analysis/exercised-ending.snapshot"
+      ],
+      "evidence": [
+        "analysis/shortcut-ending.ppm.png",
+        "analysis/exercised-ending.ppm.png",
+        "analysis/contexts-ending.json"
+      ],
+      "budgets": "Untraced segments <=180frames, <=7000000 ticks and30000ms; traced4frames <=300000ticks/10000ms. Extended stage1/3/4 recipe: right+b180, right+up+a+b180, right+b180, then6tracedframes. No aggregate drops."
+    },
+    {
+      "id": "tournament",
+      "milestone": "Independent tournament/battle mechanics",
+      "status": "visited",
+      "route_scripts": [
+        "analysis/tournament001.py",
+        "analysis/tournament002.py",
+        "analysis/tournament003.py",
+        "analysis/tournament004.py",
+        "analysis/tournament005.py"
+      ],
+      "snapshots": [
+        "analysis/tournament-registration.snapshot",
+        "analysis/tm-named.snapshot",
+        "analysis/tournament-started.snapshot",
+        "analysis/tournament-fight.snapshot"
+      ],
+      "result": "Natural tournament bracket and two-fighter ring reached. ALEX kung-fu versus BOB kung-fu; B/right fighting inputs exercised. Natural accepted ROM fetches at banks[12,13,14,15],4 tracedframes; detailed root corpus retained.",
+      "evidence": [
+        "analysis/tm-registration.ppm.png",
+        "analysis/tm-named.ppm.png",
+        "analysis/tournament-fight.ppm.png",
+        "analysis/contexts-tournament.json",
+        "analysis/tournament-trace-summary.json"
+      ],
+      "start_recipe": "Restore tm-named.snapshot: from NEXT cursor press down8/release12 twice, A8/release180 -> bracket; A12/release180 -> fight; B+right90/release12 then B4 tracedframes."
+    },
+    {
+      "id": "boss-command-battle",
+      "milestone": "Boss and command battle",
+      "status": "attempted",
+      "reason": "Commandcombat andrepresentative laterarenaencounter nowvisited throughsource-supportedinitializers. Namedbossidentityunconfirmed;noarbitraryselector/permutationsearchjustifiedsolelytonameopponent.",
+      "evidence": [
+        "analysis/redirect/r001-contracts/progression-results.json",
+        "analysis/redirect/r001-contracts/progression-object-parameters.json",
+        "analysis/redirect/r001-contracts/command-test.json",
+        "analysis/redirect/r001-contracts/jar-resolved-5.ppm.png"
+      ],
+      "attempt_history": [
+        {
+          "round": 3,
+          "prior_status": "deferred",
+          "prior_reason": "833 forest/842 cave exercised. Source-derivednegativePendingTransition9D initializes JAR spell story interaction, not a boss. BIBILA resolves wrong-spell loop and summonsMARADORA. No boss-specific selector/initializer contract established; further arbitrary event selector sweep unjustified.",
+          "result": "Commandmechanicandlate scriptedencountervisited;namedbossidentityunconfirmed.",
+          "evidence": [
+            "analysis/redirect/r003-local-residuals/rule-scene-result.json",
+            "analysis/redirect/r003-local-residuals/boss-scene-result.json"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "final-credits",
+      "milestone": "Final credits/terminal screen",
+      "status": "visited",
+      "reason": "END shortcut followed through antagonist/gateway/sunset/epilogue into scrolling credits; return-to-title terminal not claimed.",
+      "provenance": "artificial",
+      "route_scripts": [
+        "analysis/redirect/r001-contracts/progression.py",
+        "analysis/redirect/r001-contracts/ending-follow.py",
+        "analysis/redirect/r001-contracts/ending-terminal.py",
+        "analysis/redirect/r001-contracts/finish-progress.py"
+      ],
+      "snapshots": [
+        "analysis/redirect/r001-contracts/credits-follow.snapshot",
+        "analysis/redirect/r001-contracts/credits-closing.snapshot"
+      ],
+      "evidence": [
+        "analysis/redirect/r001-contracts/ending-terminal-15.ppm.png",
+        "analysis/redirect/r001-contracts/credits-follow-3.ppm.png",
+        "analysis/redirect/r001-contracts/credits-follow-7.ppm.png",
+        "analysis/redirect/r001-contracts/credits-closing-contexts.json"
+      ]
+    },
+    {
+      "id": "redirect-833",
+      "milestone": "Additional late substage 833",
+      "status": "visited",
+      "provenance": "artificial",
+      "restore": "analysis/password-ready.snapshot",
+      "patches": [
+        {
+          "address": 400,
+          "bytes": [
+            98,
+            93,
+            93
+          ]
+        },
+        {
+          "address": 8,
+          "bytes": [
+            5,
+            0,
+            3
+          ]
+        }
+      ],
+      "route_scripts": [
+        "analysis/redirect/r001-contracts/progression.py"
+      ],
+      "snapshots": [
+        "analysis/redirect/r001-contracts/833.snapshot"
+      ],
+      "result": "Forest and blue-opponent encounter after representative controls",
+      "evidence": [
+        "analysis/redirect/r001-contracts/progression-results.json",
+        "analysis/redirect/r001-contracts/833.ppm.png"
+      ]
+    },
+    {
+      "id": "redirect-842",
+      "milestone": "Additional late substage 842",
+      "status": "visited",
+      "provenance": "artificial",
+      "restore": "analysis/password-ready.snapshot",
+      "patches": [
+        {
+          "address": 400,
+          "bytes": [
+            98,
+            94,
+            92
+          ]
+        },
+        {
+          "address": 8,
+          "bytes": [
+            5,
+            0,
+            3
+          ]
+        }
+      ],
+      "route_scripts": [
+        "analysis/redirect/r001-contracts/progression.py"
+      ],
+      "snapshots": [
+        "analysis/redirect/r001-contracts/842.snapshot"
+      ],
+      "result": "Cave traversed after representative controls; no boss transition",
+      "evidence": [
+        "analysis/redirect/r001-contracts/progression-results.json",
+        "analysis/redirect/r001-contracts/842.ppm.png"
+      ]
+    },
+    {
+      "id": "redirect-jar-spell",
+      "milestone": "Source-supported negative transition and spell-choice story mechanic",
+      "status": "visited",
+      "provenance": "artificial",
+      "restore": "analysis/redirect/r001-contracts/833.snapshot",
+      "patches": [
+        {
+          "space": "ram",
+          "address": 179,
+          "bytes": [
+            157
+          ]
+        }
+      ],
+      "route_scripts": [
+        "analysis/redirect/r001-contracts/command-test.py",
+        "analysis/redirect/r001-contracts/finish-progress.py",
+        "analysis/redirect/r001-contracts/close-runtime.py",
+        "analysis/redirect/r001-contracts/jar-continue.py",
+        "analysis/redirect/r001-contracts/jar-choice.py",
+        "analysis/redirect/r001-contracts/jar-correct.py",
+        "analysis/redirect/r001-contracts/jar-resolved.py"
+      ],
+      "snapshots": [
+        "analysis/redirect/r001-contracts/command-test.snapshot",
+        "analysis/redirect/r001-contracts/jar-choice.snapshot",
+        "analysis/redirect/r001-contracts/jar-correct.snapshot",
+        "analysis/redirect/r001-contracts/jar-resolved.snapshot"
+      ],
+      "result": "PALALA repeats wrong spell and adds jars. From completed retry dialogue: A12/release12,Down12/release12,A12/release180 selectsBIBILA; sixA12/release120 pulses restore warrior portraits and summonMARADORA. This proves artificialstory route, not boss entry.",
+      "evidence": [
+        "analysis/redirect/r001-contracts/command-test.json",
+        "analysis/redirect/r001-contracts/jar-follow-7.ppm.png",
+        "analysis/redirect/r001-contracts/jar-correct.ppm.png",
+        "analysis/redirect/r001-contracts/jar-resolved-2.ppm.png",
+        "analysis/redirect/r001-contracts/jar-resolved-5.ppm.png",
+        "analysis/redirect/r001-contracts/jar-closing-contexts.json"
+      ],
+      "budgets": "Each step<=180frames,<=7000000ticks,30000ms; trace4frames<=300000ticks; no ROM mutation."
+    },
+    {
+      "id": "redirect-r003-rule",
+      "milestone": "Source-supported command combat/training mechanic",
+      "status": "visited",
+      "provenance": "artificial",
+      "restore": "analysis/redirect/r001-contracts/833.snapshot",
+      "patches": [
+        {
+          "registers": {
+            "pc": 49868
+          }
+        }
+      ],
+      "boundary": "FinishoneNESoperationbeforePCedit;originalsavedstateismidinstruction. Inputsreassertedafterrestore. Actualentryfetchesonlyaftereditcountasartificial.",
+      "route_scripts": [
+        "analysis/redirect/r003-local-residuals/rule-scene.py"
+      ],
+      "snapshots": [
+        "analysis/redirect/r003-local-residuals/rule-before-boundary.snapshot",
+        "analysis/redirect/r003-local-residuals/rule-after.snapshot"
+      ],
+      "result": "C2CCfullsetup->C00F/bank6service1 initializesShingan instructions;A12/release180/right+B60 reachesDEFENDUPPER/controllerprompt.No naturalroute/namedbossclaim.",
+      "evidence": [
+        "analysis/redirect/r003-local-residuals/rule-scene-result.json",
+        "analysis/redirect/r003-local-residuals/rule-scene-0.ppm.png",
+        "analysis/redirect/r003-local-residuals/rule-scene-4.ppm.png",
+        "analysis/redirect/r003-local-residuals/rule-contexts.json",
+        "analysis/redirect/r003-local-residuals/rule-trace-summary.json"
+      ],
+      "budgets": "Eachstep<=180frames,7000000ticks,30000ms;final4tracedframes<=300000ticks,10000ms.Zeroaggregatedrops,zeroUnknownopcodefetches."
+    },
+    {
+      "id": "redirect-r003-boss",
+      "milestone": "Later story-script selected arena combat",
+      "status": "visited",
+      "provenance": "artificial",
+      "restore": "analysis/redirect/r001-contracts/842.snapshot",
+      "patches": [
+        {
+          "space": "ram",
+          "address": 116,
+          "bytes": [
+            38
+          ]
+        },
+        {
+          "registers": {
+            "pc": 49581
+          }
+        }
+      ],
+      "boundary": "FinishoneNESoperationbeforePCedit;originalsavedstateismidinstruction. Inputsreassertedafterrestore. Actualentryfetchesonlyaftereditcountasartificial.",
+      "route_scripts": [
+        "analysis/redirect/r003-local-residuals/boss-scene.py"
+      ],
+      "snapshots": [
+        "analysis/redirect/r003-local-residuals/boss-before-boundary.snapshot",
+        "analysis/redirect/r003-local-residuals/boss-after.snapshot"
+      ],
+      "result": "ActualFDB2record38opcode01/scene14 passedprerequisite/fullsceneinitialization.Distinctblueorbarena/goldarmoredopponent,Ricklevel26/life230/en.life150.Aandup+Bcombat exercised,Rickknockdownobserved.Laterencountervisited;namedbossidentityunconfirmed.",
+      "evidence": [
+        "analysis/redirect/r003-local-residuals/boss-scene-result.json",
+        "analysis/redirect/r003-local-residuals/boss-scene-0.ppm.png",
+        "analysis/redirect/r003-local-residuals/boss-scene-6.ppm.png",
+        "analysis/redirect/r003-local-residuals/boss-contexts.json",
+        "analysis/redirect/r003-local-residuals/boss-trace-summary.json"
+      ],
+      "budgets": "Eachstep<=180frames,7000000ticks,30000ms;final4tracedframes<=300000ticks,10000ms.Zeroaggregatedrops,zeroUnknownopcodefetches."
+    }
+  ],
+  "review_history": [
+    {
+      "round": 4,
+      "phase": "redirect",
+      "attempt": "r004-family-residual-review",
+      "result": "Existing broad representative progression reviewed; no unvisited later/ending milestone with known withheld practical shortcut. No unchanged replay; namedbossidentity remains unconfirmed and is not a reason for arbitrary scene sweeps.",
+      "evidence": [
+        "analysis/scenarios.json",
+        "analysis/redirect/r003-local-residuals/rule-scene-result.json",
+        "analysis/redirect/r003-local-residuals/boss-scene-result.json",
+        "analysis/redirect/r004-family-residual-review/decisions.md"
+      ]
+    },
+    {
+      "round": 5,
+      "phase": "redirect",
+      "attempt": "/root/romatlas-batch/0e65e078ad6d27adc602243b34e92777bdb0204f07ca5049d92bfc5c16d4e4a6/workspace/analysis/redirect/r005-complete-suffix-contracts",
+      "outcome": "Reviewed all16 milestones; broad stages/mechanics/fullinitializer latecombat/endingcredits already exercised; no known practical unvisited later/ending route withheld; no unchanged runtime replay",
+      "evidence": [
+        "/root/romatlas-batch/0e65e078ad6d27adc602243b34e92777bdb0204f07ca5049d92bfc5c16d4e4a6/workspace/analysis/redirect/r005-complete-suffix-contracts/decisions.md",
+        "analysis/redirect/r003-local-residuals/decisions.md"
+      ]
+    },
+    {
+      "round": 6,
+      "phase": "redirect",
+      "attempt": "/root/romatlas-batch/0e65e078ad6d27adc602243b34e92777bdb0204f07ca5049d92bfc5c16d4e4a6/workspace/analysis/redirect/r006-residual-rejection-review",
+      "outcome": "Reviewed retained16milestones/fullinitializer commandcombat/latearena14/endingcredits; no known practical later/ending shortcut withheld; no unchanged gameplay replay",
+      "evidence": [
+        "/root/romatlas-batch/0e65e078ad6d27adc602243b34e92777bdb0204f07ca5049d92bfc5c16d4e4a6/workspace/analysis/redirect/r006-residual-rejection-review/decisions.md",
+        "analysis/redirect/r003-local-residuals/rule-scene-result.json",
+        "analysis/redirect/r003-local-residuals/boss-scene-result.json"
+      ]
+    },
+    {
+      "round": 8,
+      "phase": "redirect",
+      "attempt": "/root/romatlas-batch/0e65e078ad6d27adc602243b34e92777bdb0204f07ca5049d92bfc5c16d4e4a6/workspace/analysis/redirect/r008-terminal-structural-review",
+      "outcome": "Existing16milestones and fullinitializer command/latearena/endingcredits reviewed; no known practical unvisited milestone shortcut withheld; no unchanged replay",
+      "evidence": [
+        "/root/romatlas-batch/0e65e078ad6d27adc602243b34e92777bdb0204f07ca5049d92bfc5c16d4e4a6/workspace/analysis/redirect/r008-terminal-structural-review/rejection-review.md"
+      ]
+    }
+  ]
+}

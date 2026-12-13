@@ -1,0 +1,93 @@
+{
+  "version": 1,
+  "round": 1,
+  "input_schema": {
+    "port": 1,
+    "buttons": [
+      "a",
+      "b",
+      "start",
+      "select",
+      "up",
+      "down",
+      "left",
+      "right"
+    ]
+  },
+  "milestones": [
+    {
+      "milestone": "startup/title",
+      "status": "visited",
+      "route": "Fresh emulator; 30 frames then unpressed bounded travel to frame 639. Earlier button/pressed keys ignored, so startup evidence only.",
+      "evidence": [
+        "r01/start.py",
+        "r01/startup.png",
+        "r01/begin.png",
+        "r01/title.snapshot"
+      ]
+    },
+    {
+      "milestone": "floor 1 room 1 introduction",
+      "status": "visited",
+      "route": "Import title.snapshot directly; buttons [start] 5 frames then [] 180 and [a,b] 120; max_operations 20000000 timeout_ms 10000 per request.",
+      "evidence": [
+        "r01/corrected.py",
+        "r01/actual-room.png",
+        "r01/actual-room.snapshot"
+      ]
+    },
+    {
+      "milestone": "floor 1 room 1 representative gameplay",
+      "status": "visited",
+      "route": "Import actual-room.snapshot; [] 300 frames; [a,b] 120; [right,a,b] 90; then trace [a,b] 10 frames. Correct schema buttons array. Each travel request capped 20M operations/10s. Final trace 1M/10s.",
+      "observed_result": "Room displayed, player and game HUD active; forward/turn/shoot inputs exercised. No claim of successful target/key completion.",
+      "evidence": [
+        "r01/roomplay.py",
+        "r01/room-ready.png",
+        "r01/room-turn.png",
+        "r01/gameplay.snapshot",
+        "r01/room-contexts-0.json"
+      ]
+    },
+    {
+      "milestone": "later floors / ice / arrows / hazards / warps",
+      "status": "visited",
+      "reason": "Representative later rooms9/25/49/72 visited artificially and movement/shoot exercised; all individual rare systems not exhaustively enumerated. Exact mechanics names remain unproven where no identifying event was captured."
+    },
+    {
+      "milestone": "ending/terminal",
+      "status": "visited",
+      "reason": "Supported completion flag/timer edits in final-room snapshot, then actual transition through selector73 to congratulations and credits. Artificial route, no natural completion claim.",
+      "evidence": [
+        "/root/romatlas-batch/5773ddbc101e14b8940bbf480a13c0dbdcc825d57bf720f526b3e1bb7f888604/workspace/analysis/redirect/r01-20261212-a/ending-recipe.json",
+        "/root/romatlas-batch/5773ddbc101e14b8940bbf480a13c0dbdcc825d57bf720f526b3e1bb7f888604/workspace/analysis/redirect/r01-20261212-a/ending-credits-0.png",
+        "/root/romatlas-batch/5773ddbc101e14b8940bbf480a13c0dbdcc825d57bf720f526b3e1bb7f888604/workspace/analysis/redirect/r01-20261212-a/ending-credits-2.png",
+        "/root/romatlas-batch/5773ddbc101e14b8940bbf480a13c0dbdcc825d57bf720f526b3e1bb7f888604/workspace/analysis/redirect/r01-20261212-a/ending-credits-5.png",
+        "/root/romatlas-batch/5773ddbc101e14b8940bbf480a13c0dbdcc825d57bf720f526b3e1bb7f888604/workspace/analysis/redirect/r01-20261212-a/credits.py"
+      ]
+    },
+    {
+      "milestone": "later representative rooms selectors9/25/49",
+      "status": "visited",
+      "route": "Restore gameplay.snapshot; finish current instruction; write 03D5 selector, EC=0; set PC=CAC3 full init continuation; blank/A+B/right+A+B bounded steps, partial budgets due10s tracing timeouts.",
+      "observed_result": "Distinct room maps/player/object graphics visually confirmed; room-loop PC CFB5 with effective12/13/14/15; accepted fetches saved. Artificial route.",
+      "evidence": [
+        "analysis/redirect/r01-20261212-a/room-09.png",
+        "analysis/redirect/r01-20261212-a/room-25.png",
+        "analysis/redirect/r01-20261212-a/room-49.png",
+        "analysis/redirect/r01-20261212-a/progression.py"
+      ]
+    },
+    {
+      "milestone": "floor12 room6/finalroom selector72",
+      "status": "visited",
+      "route": "/root/romatlas-batch/5773ddbc101e14b8940bbf480a13c0dbdcc825d57bf720f526b3e1bb7f888604/workspace/analysis/redirect/r01-20261212-a/final-room.py",
+      "observed_result": "215 actual frames, distinct purple numbered targets and player, movement/shoot/turn exercised; artificial RAM/PC shortcut.",
+      "evidence": [
+        "/root/romatlas-batch/5773ddbc101e14b8940bbf480a13c0dbdcc825d57bf720f526b3e1bb7f888604/workspace/analysis/redirect/r01-20261212-a/room-72.png",
+        "/root/romatlas-batch/5773ddbc101e14b8940bbf480a13c0dbdcc825d57bf720f526b3e1bb7f888604/workspace/analysis/redirect/r01-20261212-a/room-72-state.json",
+        "/root/romatlas-batch/5773ddbc101e14b8940bbf480a13c0dbdcc825d57bf720f526b3e1bb7f888604/workspace/analysis/redirect/r01-20261212-a/room-72-contexts.json"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,533 @@
+[
+  {
+    "id": "R1-NATURAL",
+    "milestone": "title, one-player start, stage1 shooting/movement/dives/death",
+    "status": "visited",
+    "artificial": false,
+    "banks": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "route": [
+      {
+        "buttons": [],
+        "frames": 483
+      },
+      {
+        "buttons": [
+          "start"
+        ],
+        "frames": 2
+      },
+      {
+        "buttons": [],
+        "frames": 90
+      },
+      {
+        "buttons": [
+          "a",
+          "left"
+        ],
+        "frames": 120
+      },
+      {
+        "buttons": [
+          "a",
+          "right"
+        ],
+        "frames": 20
+      },
+      {
+        "buttons": [
+          "a"
+        ],
+        "frames": 300
+      },
+      {
+        "buttons": [
+          "a",
+          "right"
+        ],
+        "frames": 30
+      },
+      {
+        "buttons": [
+          "a",
+          "left"
+        ],
+        "frames": 600
+      },
+      {
+        "buttons": [
+          "a",
+          "right"
+        ],
+        "frames": 15
+      },
+      {
+        "buttons": [],
+        "frames": 0
+      }
+    ],
+    "api": "emulator.input {buttons:[...],port:1}; emulator.step {unit:frame,count:N,max_operations:22000000,timeout_ms:30000}; split 600-frame untraced progression, <=45-frame traced chunks",
+    "result": "frame1660 wave1 snapshot, visible enemy waves/score/life loss. Earlier button/pressed calls were ineffective and amount to no input.",
+    "evidence": [
+      "round1/enemies.ppm.png",
+      "round1/wave1.snapshot",
+      "round1/natural-contexts.json"
+    ]
+  },
+  {
+    "id": "R1-STAGE2",
+    "milestone": "finish-wave initialized next wave",
+    "status": "visited",
+    "artificial": true,
+    "restore": "round1/wave1.snapshot",
+    "buttons": [
+      "a"
+    ],
+    "patches": [
+      {
+        "space": "ram",
+        "address": 1172,
+        "bytes": [
+          0
+        ]
+      }
+    ],
+    "frames": 360,
+    "banks": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "result": "0482/0483 advanced1\u21922, active wave and score observed; old enemies need not be removed by count-only shortcut.",
+    "evidence": [
+      "round1/finish-wave.ppm.png"
+    ]
+  },
+  {
+    "id": "R1-CHALLENGE-DIRECT",
+    "milestone": "stage3 direct counter shortcut",
+    "status": "attempted",
+    "artificial": true,
+    "restore": "round1/wave1.snapshot",
+    "patches": [
+      {
+        "address": 1154,
+        "bytes": [
+          2,
+          2
+        ]
+      },
+      {
+        "address": 1172,
+        "bytes": [
+          0
+        ]
+      },
+      {
+        "address": 1157,
+        "bytes": [
+          9
+        ]
+      }
+    ],
+    "buttons": [
+      "a"
+    ],
+    "frames": 360,
+    "followup_frames": 315,
+    "result": "stage3 counters and active combat confirmed, challenge setup not cleanly established. Superseded by successive transition scenario.",
+    "evidence": [
+      "round1/challenge.ppm",
+      "round1/challenge-later.ppm.png"
+    ]
+  },
+  {
+    "id": "R1-CHALLENGE",
+    "milestone": "challenging stage",
+    "status": "visited",
+    "artificial": true,
+    "restore": "round1/wave1.snapshot",
+    "buttons": [],
+    "steps": [
+      {
+        "patch": {
+          "address": 1172,
+          "bytes": [
+            0
+          ]
+        },
+        "frames": 360
+      },
+      {
+        "patch": {
+          "address": 1172,
+          "bytes": [
+            0
+          ]
+        },
+        "frames": 360
+      },
+      {
+        "buttons": [
+          "a"
+        ],
+        "frames": 15
+      }
+    ],
+    "banks": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "result": "CHALLENGING STAGE text and initialized progression counters observed at frame2380; prior enemies persist under shortcut. Trace records actual artificial-state execution, not natural reachability or fidelity.",
+    "evidence": [
+      "round1/natural-counter-stage3.ppm.png"
+    ]
+  },
+  {
+    "id": "R1-STAGE10",
+    "milestone": "later stage and dual-ship pretransition patch",
+    "status": "visited",
+    "artificial": true,
+    "restore": "round1/wave1.snapshot",
+    "buttons": [
+      "a"
+    ],
+    "patches": [
+      {
+        "address": 1154,
+        "bytes": [
+          9,
+          9
+        ]
+      },
+      {
+        "address": 1172,
+        "bytes": [
+          0
+        ]
+      },
+      {
+        "address": 1157,
+        "bytes": [
+          9
+        ]
+      },
+      {
+        "address": 121,
+        "bytes": [
+          1
+        ]
+      }
+    ],
+    "frames": 600,
+    "trace_frames": 15,
+    "banks": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "result": "binary stage10 counter, blue stage10 badge, enemy attacks/shots/scoring observed. 0079 patch overwritten during initialization, no dual-ship claim.",
+    "evidence": [
+      "round1/stage10-dual.ppm.png"
+    ]
+  },
+  {
+    "id": "R1-DUAL",
+    "milestone": "dual/capture subsystem",
+    "status": "attempted",
+    "artificial": true,
+    "restore": "in-session challenge state after R1-CHALLENGE",
+    "patches": [
+      {
+        "address": 121,
+        "bytes": [
+          1
+        ]
+      }
+    ],
+    "buttons": [
+      "a",
+      "left"
+    ],
+    "frames": 15,
+    "result": "accepted execution but screenshot does not show dual player ships. Selector/capture entry contract needs redirect if relevant; do not equate written flag with completed mechanic.",
+    "evidence": [
+      "round1/dual-attempt.ppm.png"
+    ]
+  },
+  {
+    "id": "R1-GAMEOVER",
+    "milestone": "game-over terminal screen",
+    "status": "attempted",
+    "artificial": true,
+    "restore": "round1/wave1.snapshot",
+    "patches": [
+      {
+        "address": 1157,
+        "bytes": [
+          0
+        ]
+      },
+      {
+        "address": 1159,
+        "bytes": [
+          0
+        ]
+      }
+    ],
+    "buttons": [],
+    "frames": 600,
+    "result": "lives zero patch accepted, ship survived bounded idle wave so terminal screen not visited; no arbitrary death-state force attempted.",
+    "evidence": [
+      "round1/game-over-attempt.ppm.png"
+    ]
+  },
+  {
+    "id": "R1-ENDING",
+    "milestone": "ending/credits",
+    "status": "unavailable",
+    "result": "No separate ending established. Static stage increment CDBB..CDC6 wraps FF to FC, supporting repeating late stages rather than an ending trigger. Full absence of ending not proven; no commercial-ROM patches used."
+  },
+  {
+    "id": "R1-REDIRECT-RESULTS",
+    "milestone": "artificial turn end, GAME OVER transition and result statistics",
+    "status": "visited",
+    "artificial": true,
+    "restore": "round1/wave1.snapshot",
+    "banks": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "patches": [
+      {
+        "space": "ram",
+        "address": 512,
+        "bytes": [
+          128
+        ]
+      },
+      {
+        "space": "ram",
+        "address": 528,
+        "bytes": [
+          128
+        ]
+      },
+      {
+        "space": "ram",
+        "address": 121,
+        "bytes": [
+          0
+        ]
+      },
+      {
+        "space": "ram",
+        "address": 123,
+        "bytes": [
+          1,
+          0
+        ]
+      },
+      {
+        "space": "ram",
+        "address": 84,
+        "bytes": [
+          0
+        ]
+      },
+      {
+        "space": "ram",
+        "address": 1159,
+        "bytes": [
+          0
+        ]
+      },
+      {
+        "space": "ram",
+        "address": 1143,
+        "bytes": [
+          0
+        ]
+      },
+      {
+        "space": "ram",
+        "address": 1173,
+        "bytes": [
+          0
+        ]
+      },
+      {
+        "space": "ram",
+        "address": 544,
+        "bytes": [
+          128
+        ]
+      },
+      {
+        "space": "ram",
+        "address": 560,
+        "bytes": [
+          128
+        ]
+      },
+      {
+        "space": "ram",
+        "address": 576,
+        "bytes": [
+          128
+        ]
+      },
+      {
+        "space": "ram",
+        "address": 592,
+        "bytes": [
+          128
+        ]
+      },
+      {
+        "space": "ram",
+        "address": 608,
+        "bytes": [
+          128
+        ]
+      },
+      {
+        "space": "ram",
+        "address": 624,
+        "bytes": [
+          128
+        ]
+      },
+      {
+        "space": "ram",
+        "address": 640,
+        "bytes": [
+          128
+        ]
+      },
+      {
+        "space": "ram",
+        "address": 656,
+        "bytes": [
+          128
+        ]
+      },
+      {
+        "space": "ram",
+        "address": 672,
+        "bytes": [
+          128
+        ]
+      },
+      {
+        "space": "ram",
+        "address": 688,
+        "bytes": [
+          128
+        ]
+      },
+      {
+        "space": "ram",
+        "address": 704,
+        "bytes": [
+          128
+        ]
+      },
+      {
+        "space": "ram",
+        "address": 720,
+        "bytes": [
+          128
+        ]
+      },
+      {
+        "space": "ram",
+        "address": 144,
+        "bytes": [
+          128
+        ]
+      },
+      {
+        "space": "ram",
+        "address": 152,
+        "bytes": [
+          128
+        ]
+      },
+      {
+        "space": "ram",
+        "address": 160,
+        "bytes": [
+          128
+        ]
+      },
+      {
+        "space": "ram",
+        "address": 168,
+        "bytes": [
+          128
+        ]
+      }
+    ],
+    "buttons": [],
+    "frames": 360,
+    "result": "Source-contract gate patch reached result screen: shots25 hits9 HIT-MISS RATIO36.0%. No natural death/terminal reachability claim; selected 120/240/360 captures retained.",
+    "evidence": [
+      "redirect/r1-source-contract-20261212/rpc.json",
+      "redirect/r1-source-contract-20261212/gameover-360.png"
+    ]
+  },
+  {
+    "id": "R1-REDIRECT-DUAL",
+    "milestone": "dual ship movement and firing",
+    "status": "visited",
+    "artificial": true,
+    "restore": "round1/wave1.snapshot",
+    "banks": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "patches": [
+      {
+        "space": "ram",
+        "address": 528,
+        "bytes": [
+          0,
+          0,
+          199,
+          31
+        ]
+      },
+      {
+        "space": "ram",
+        "address": 121,
+        "bytes": [
+          1
+        ]
+      }
+    ],
+    "buttons": [
+      "a",
+      "right"
+    ],
+    "frames": 30,
+    "result": "Two ships visible at bottom, both y199; player x76 companion x90 after starting x31. Active dual motion consumer exercised; no natural capture/release claim. 1677 actual fetched instruction starts in aggregate trace, zero aggregate drops; detail capacity0 deliberately retains no events.",
+    "evidence": [
+      "redirect/r1-source-contract-20261212/rpc.json",
+      "redirect/r1-source-contract-20261212/dual-30.png"
+    ]
+  }
+]

@@ -1,0 +1,395 @@
+{
+  "version": 1,
+  "round": 1,
+  "phase": "disassembly",
+  "rom": "a8a1c0e9ef3cd976622c471c98063316f91dfbe08480bda4f2500b3528ad2881",
+  "scenarios": [
+    {
+      "id": "startup-menu",
+      "artificial": false,
+      "route": [
+        {
+          "buttons": [],
+          "frames": 183,
+          "max_operations": 10000000,
+          "note": "initial default timeout advanced only3 frames; subsequent180 completed"
+        },
+        {
+          "buttons": [],
+          "frames": 300,
+          "trace_enabled": false
+        },
+        {
+          "buttons": [
+            "start"
+          ],
+          "frames": 60
+        },
+        {
+          "buttons": [],
+          "frames": 0
+        },
+        {
+          "buttons": [
+            "start"
+          ],
+          "frames": 12
+        },
+        {
+          "buttons": [],
+          "frames": 30
+        }
+      ],
+      "observed": "Selection menu Rad Rex/Manic Jackson; Start skips presentation but cannot aim/fire to select.",
+      "evidence": [
+        "evidence/start-button.png",
+        "evidence/game-entry.png",
+        "evidence/menu-clean.snapshot.json"
+      ]
+    },
+    {
+      "id": "menu-accept-contract",
+      "artificial": true,
+      "clean_snapshot": "evidence/menu-clean.snapshot.json",
+      "route": [
+        {
+          "unit": "operation",
+          "count": 1,
+          "max_operations": 100,
+          "requires": "main.mid_instruction=false"
+        },
+        {
+          "write_ram": {
+            "address": 222,
+            "bytes": [
+              100
+            ]
+          }
+        },
+        {
+          "registers": {
+            "pc": 58899
+          },
+          "contract": "CPU$E613 physical0x1E623, slots[6,7,14,15]; ordinary menu accepted-hit continuation initializes Y, selected player, stage and health"
+        },
+        {
+          "buttons": [],
+          "frames": 30,
+          "max_operations": 2000000
+        },
+        {
+          "buttons": [],
+          "frames": 180,
+          "trace_enabled": false,
+          "max_operations": 10000000
+        },
+        {
+          "buttons": [],
+          "frames": 10,
+          "trace_enabled": true,
+          "max_operations": 1000000
+        }
+      ],
+      "observed": "Fields $0510/$0520=1,$0511/$0521=1,$0516/$0526=$18. At frame805 HIJACK IN PROGRESS intro visible.",
+      "evidence": [
+        "evidence/entry-boundary.json",
+        "evidence/entry-contract.json",
+        "evidence/stage1-player-ram.json",
+        "evidence/stage1-active.png",
+        "evidence/stage1-active.snapshot.json"
+      ]
+    },
+    {
+      "id": "direct-stage-load",
+      "artificial": true,
+      "clean_snapshot": "evidence/stage1-confirm.snapshot.json",
+      "recipe": {
+        "finish_operation": 1,
+        "write_ram": {
+          "$0510": "stage index",
+          "$0520": "stage index"
+        },
+        "registers": {
+          "pc": "$E664"
+        },
+        "initial_context": [
+          6,
+          7,
+          14,
+          15
+        ],
+        "execution": "30frames then90frames for stage1;30then60 for stage5",
+        "max_operations": "2000000 initial,5000000 settle",
+        "timeout_ms": 60000
+      },
+      "result": "Stage1 airplane and stage5 hideout visibly confirmed with accepted code execution. Stage5 actors/windows shown; Zapper shots unavailable.",
+      "evidence": [
+        "evidence/stage1-settled.png",
+        "evidence/stage1-settled.snapshot.json",
+        "evidence/stage5-advance.png",
+        "evidence/stage5-advance.snapshot.json"
+      ]
+    },
+    {
+      "id": "completion-ram-test",
+      "artificial": true,
+      "clean_snapshot": "evidence/stage1-settled.snapshot.json",
+      "write_ram": {
+        "$00C2": "$3C"
+      },
+      "frames": 90,
+      "max_operations": 4000000,
+      "result": "C2 changed to$80; stage field remains1 and airplane still visible; no immediate stage-clear demonstrated.",
+      "evidence": [
+        "evidence/stage-completion.png",
+        "evidence/stage-completion-ram.json"
+      ]
+    },
+    {
+      "id": "ending-transition-test",
+      "artificial": true,
+      "clean_snapshot": "evidence/stage5-advance.snapshot.json",
+      "recipe": "Finish one operation; enter CPU$E7E9 physical0x1E7F9 (ordinary stage-clear branch) with stage5/round1 initialized, slots[6,7,14,15];30frames thenbounded60frames.",
+      "result": "30+60frames remained in hideout/wait routine; stage field5 unchanged, no ending demonstrated. Entering branch alone did not meet some transition prerequisite. Captured execution and snapshot for redirect.",
+      "evidence": [
+        "evidence/ending-transition-entry.json",
+        "evidence/ending-transition-state.json",
+        "evidence/ending-followthrough.png",
+        "evidence/ending-followthrough.snapshot.json"
+      ]
+    },
+    {
+      "id": "r01-bonus",
+      "milestone": "bonus/codebreaker",
+      "status": "visited",
+      "artificial": true,
+      "route": "stage1-settled snapshot; finish current instruction;0510/0520=3; PC E81A; [] inputs; small bounded steps then[]480frames; Select90frames",
+      "observed_result": "visited: interactive THING letter wheel, timer/errors; Select exit to agent briefing",
+      "evidence": [
+        "analysis/redirect/r01-static-contracts/bonus-follow-3.png",
+        "analysis/redirect/r01-static-contracts/bonus-exit.png",
+        "analysis/redirect/r01-static-contracts/runtime-log.json",
+        "analysis/redirect/r01-static-contracts/runtime-follow-log.json",
+        "analysis/redirect/r01-static-contracts/bonus-interactive.snapshot.json"
+      ],
+      "limitations": "Debugger entry/patch proves no natural reachability; actual fetched instructions only in recorded trace-enabled portions. Zapper input remains unavailable."
+    },
+    {
+      "id": "r01-ending",
+      "milestone": "ending/congratulations",
+      "status": "visited",
+      "artificial": true,
+      "route": "stage5-advance snapshot; finish instruction;0510/0520 stage/round=1/1;4A=3;PC E9C9; [] inputs;5x120frames then5x300 requested with budget stops",
+      "observed_result": "visited: portrait then congratulations/kiss screen; actual final2647frames, partial calls not full requested totals",
+      "evidence": [
+        "analysis/redirect/r01-static-contracts/ending-4.png",
+        "analysis/redirect/r01-static-contracts/ending-later-4.png",
+        "analysis/redirect/r01-static-contracts/runtime-follow-log.json",
+        "analysis/redirect/r01-static-contracts/milestone-log.json",
+        "analysis/redirect/r01-static-contracts/ending-later.snapshot.json"
+      ],
+      "limitations": "Debugger entry/patch proves no natural reachability; actual fetched instructions only in recorded trace-enabled portions. Zapper input remains unavailable."
+    },
+    {
+      "id": "r01-scenes234",
+      "milestone": "later distinct scenes2/3/4",
+      "status": "visited",
+      "artificial": true,
+      "route": "for each: restore stage1-settled; finish instruction;0510/0520=scene;PC E664;[]180frames;left3frames with trace;right30frames;release",
+      "observed_result": "visited: train, bank interior, street bus; all180/3/30frame calls completed; Zapper shooting unavailable",
+      "evidence": [
+        "analysis/redirect/r01-static-contracts/stage2.png",
+        "analysis/redirect/r01-static-contracts/stage3.png",
+        "analysis/redirect/r01-static-contracts/stage4.png",
+        "analysis/redirect/r01-static-contracts/milestone-log.json",
+        "analysis/redirect/r01-static-contracts/stage2.snapshot.json",
+        "analysis/redirect/r01-static-contracts/stage3.snapshot.json",
+        "analysis/redirect/r01-static-contracts/stage4.snapshot.json"
+      ],
+      "limitations": "Debugger entry/patch proves no natural reachability; actual fetched instructions only in recorded trace-enabled portions. Zapper input remains unavailable."
+    },
+    {
+      "id": "r02-ordinary-transition-resume",
+      "milestone": "stage5 completion and roundwrap continuation",
+      "status": "visited",
+      "artificial": true,
+      "route_or_patch_recipe": "Import analysis/evidence/ending-followthrough.snapshot.json; no new RAM/PC mutations; reassert buttons[]. Trace-enabled bounded calls advanced27frames before timeouts; resume transition-resumed.snapshot with trace disabled for120frames,max_operations4000000,timeout_ms10000.",
+      "observed_result": "frames795->942; activeplayer stage0510 5->1 andround0511 1->2. InitialF9=143 corrected earlier90frame insufficiency; transitioncompleted, not a naturalZapper or newendingcapture claim.",
+      "evidence": [
+        "analysis/redirect/r02-residual-contracts/spritezero-inspection.json",
+        "analysis/redirect/r02-residual-contracts/spritezero-resume.json",
+        "analysis/redirect/r02-residual-contracts/spritezero-finish.json",
+        "analysis/redirect/r02-residual-contracts/transition-finished.snapshot.json",
+        "analysis/redirect/r02-residual-contracts/transition-finished.ppm"
+      ]
+    }
+  ],
+  "progression": [
+    {
+      "milestone": "selection menu",
+      "status": "visited",
+      "scenario_ids": [
+        "startup-menu"
+      ],
+      "reachability": "natural",
+      "route_or_patch_recipe": "See referenced scenario records and bounded primary logs.",
+      "observed_result": "Selection menu Rad Rex/Manic Jackson; Start skips presentation but cannot aim/fire to select.",
+      "evidence": [
+        "evidence/start-button.png",
+        "evidence/game-entry.png",
+        "evidence/menu-clean.snapshot.json"
+      ]
+    },
+    {
+      "milestone": "stage1 intro",
+      "status": "visited",
+      "scenario_ids": [
+        "menu-accept-contract"
+      ],
+      "reachability": "artificial",
+      "route_or_patch_recipe": "See referenced scenario records and bounded primary logs.",
+      "observed_result": "Fields $0510/$0520=1,$0511/$0521=1,$0516/$0526=$18. At frame805 HIJACK IN PROGRESS intro visible.",
+      "evidence": [
+        "evidence/entry-boundary.json",
+        "evidence/entry-contract.json",
+        "evidence/stage1-player-ram.json",
+        "evidence/stage1-active.png",
+        "evidence/stage1-active.snapshot.json"
+      ]
+    },
+    {
+      "milestone": "stage1 and stage5",
+      "status": "visited",
+      "scenario_ids": [
+        "direct-stage-load"
+      ],
+      "reachability": "artificial",
+      "route_or_patch_recipe": "See referenced scenario records and bounded primary logs.",
+      "observed_result": "",
+      "evidence": [
+        "evidence/stage1-settled.png",
+        "evidence/stage1-settled.snapshot.json",
+        "evidence/stage5-advance.png",
+        "evidence/stage5-advance.snapshot.json"
+      ]
+    },
+    {
+      "milestone": "stages2/3/4",
+      "status": "visited",
+      "scenario_ids": [
+        "r01-scenes234"
+      ],
+      "reachability": "artificial",
+      "route_or_patch_recipe": "See referenced scenario records and bounded primary logs.",
+      "observed_result": "visited: train, bank interior, street bus; all180/3/30frame calls completed; Zapper shooting unavailable",
+      "evidence": [
+        "analysis/redirect/r01-static-contracts/stage2.png",
+        "analysis/redirect/r01-static-contracts/stage3.png",
+        "analysis/redirect/r01-static-contracts/stage4.png",
+        "analysis/redirect/r01-static-contracts/milestone-log.json",
+        "analysis/redirect/r01-static-contracts/stage2.snapshot.json",
+        "analysis/redirect/r01-static-contracts/stage3.snapshot.json",
+        "analysis/redirect/r01-static-contracts/stage4.snapshot.json"
+      ]
+    },
+    {
+      "milestone": "interactive bonus and Select exit",
+      "status": "visited",
+      "scenario_ids": [
+        "r01-bonus"
+      ],
+      "reachability": "artificial",
+      "route_or_patch_recipe": "See referenced scenario records and bounded primary logs.",
+      "observed_result": "visited: interactive THING letter wheel, timer/errors; Select exit to agent briefing",
+      "evidence": [
+        "analysis/redirect/r01-static-contracts/bonus-follow-3.png",
+        "analysis/redirect/r01-static-contracts/bonus-exit.png",
+        "analysis/redirect/r01-static-contracts/runtime-log.json",
+        "analysis/redirect/r01-static-contracts/runtime-follow-log.json",
+        "analysis/redirect/r01-static-contracts/bonus-interactive.snapshot.json"
+      ]
+    },
+    {
+      "milestone": "ending congratulations",
+      "status": "visited",
+      "scenario_ids": [
+        "r01-ending"
+      ],
+      "reachability": "artificial",
+      "route_or_patch_recipe": "See referenced scenario records and bounded primary logs.",
+      "observed_result": "visited: portrait then congratulations/kiss screen; actual final2647frames, partial calls not full requested totals",
+      "evidence": [
+        "analysis/redirect/r01-static-contracts/ending-4.png",
+        "analysis/redirect/r01-static-contracts/ending-later-4.png",
+        "analysis/redirect/r01-static-contracts/runtime-follow-log.json",
+        "analysis/redirect/r01-static-contracts/milestone-log.json",
+        "analysis/redirect/r01-static-contracts/ending-later.snapshot.json"
+      ]
+    },
+    {
+      "milestone": "ordinary stage-clear continuation within artificial route",
+      "status": "visited",
+      "scenario_ids": [
+        "r02-ordinary-transition-resume"
+      ],
+      "reachability": "artificial",
+      "route_or_patch_recipe": "See referenced scenario records and bounded primary logs.",
+      "observed_result": "frames795->942; activeplayer stage0510 5->1 andround0511 1->2. InitialF9=143 corrected earlier90frame insufficiency; transitioncompleted, not a naturalZapper or newendingcapture claim.",
+      "evidence": [
+        "analysis/redirect/r02-residual-contracts/spritezero-inspection.json",
+        "analysis/redirect/r02-residual-contracts/spritezero-resume.json",
+        "analysis/redirect/r02-residual-contracts/spritezero-finish.json",
+        "analysis/redirect/r02-residual-contracts/transition-finished.snapshot.json",
+        "analysis/redirect/r02-residual-contracts/transition-finished.ppm"
+      ]
+    }
+  ],
+  "corrections": [
+    "600-frame wait never executed because server exited143 before reading trace.configure; not evidence.",
+    "Initial overlapping file-RPC experiments are superseded by standalone isolated confirmed artifacts.",
+    "Early fixed-region decodes used CPU address16too high; physical bytes/absolute references valid, branch addresses corrected in postbriefing-corrected.json and inline-dispatch-corrected.json.",
+    "Final checklist refresh supersedes initial bonus/ending deferrals and stage1 600-frame route description; history retained. Ordinary wait-stall inference superseded by r02-ordinary-transition-resume. Original scenario observations remain historical."
+  ],
+  "progression_history_before_final_refresh": [
+    {
+      "milestone": "selection menu",
+      "status": "visited",
+      "scenario": "startup-menu"
+    },
+    {
+      "milestone": "stage1 hijack intro",
+      "status": "visited",
+      "scenario": "menu-accept-contract",
+      "reachability": "artificial"
+    },
+    {
+      "milestone": "stage1 shooting",
+      "status": "visited",
+      "route": "600 untraced frames then15 traced frames from intro",
+      "result": "Airplane environment and active accepted game execution; Zapper firing unavailable.",
+      "evidence": [
+        "evidence/stage1-settled.png"
+      ]
+    },
+    {
+      "milestone": "later stages2-5",
+      "status": "visited",
+      "reason": "Waiting for stage1 transition; local player stage field $0510 and sourced C2=$3C completion candidate are ready bounded tests.",
+      "result": "Representative stage5 hideout reached. Stage2 attempt hit operation budget before capture; no stage2 visit claim.",
+      "evidence": [
+        "evidence/stage5-advance.png"
+      ]
+    },
+    {
+      "milestone": "bonus/codebreaker",
+      "status": "deferred",
+      "reason": "Distinct word-selection system known from manual; exact caller/transition contract needs redirect. Zapper unavailable; Select can exit per manual."
+    },
+    {
+      "milestone": "ending",
+      "status": "attempted",
+      "reason": "Ordinary stage-clear branch test did not reach ending within90frames; wait-state prerequisite unresolved. Reuse ending-followthrough.snapshot.json to inspect caller stack and completion waits rather than repeating input."
+    }
+  ],
+  "current_phase": "terminal handoff preparation after round4"
+}

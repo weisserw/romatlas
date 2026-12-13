@@ -1,0 +1,9 @@
+# Final targeted editorial acceptance
+
+Accepted current pass-004 commentary after reuse of the documented complete source reviews from rounds1–4. No wholesale reread or cosmetic rewrite was required. Every physical region and discovered unit retains reviewed prose and valid source references; the final audit independently checks their inventory. Classification and reachability remain separate.
+
+Targeted checks covered the five newly classified historical encoding remnants and their neighbors, actual16C6 byte order, weakerC3 identity uncertainty, stored reset bootstrap execution after mapper reset, physical versus CPU aliases, shared actor fields, audio continuation dependencies, mixed historical/graphics ranges and differing scene suffixes. Prior corrections to RAM/constant alias leakage and historical palette entry alignment are retained. Exact original calls, game-specific names and natural reachability remain uncertain where documented; these are explained rather than omitted readability work.
+
+Redirect04 found one concrete stale algorithm summary claiming unreviewed audio comparison/output gaps. Adjacent accepted code already explains signed pitch-effect limits, direction reversal, countdown and low-period output. Replaced the source paragraph and ten affected review summaries, synchronized current units, and adjusted subsequent source locations for the added comment line. Saved pre-correction source/review/units under analysis/final-acceptance/before. No instruction, data, map or ROM bytes changed. See analysis/redirect/r04-acceptance-check/findings.md for the primary mechanical assessment.
+
+Final commentary audit performs exact scaffold/unit/location checks, frozen baseline identity, fresh byte-identical source verification and reading-copy refresh. Its result is commentary/audit.json. Source and evidence remain local; no archive execution, cleanup, publication or toolkit modification is part of this acceptance.

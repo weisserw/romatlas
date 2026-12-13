@@ -1,0 +1,148 @@
+[
+  {
+    "id": "r01-startup",
+    "milestone": "Title and menus",
+    "status": "visited",
+    "route": "Fresh emulator.start; trace enabled capacity0; initial180-frame request timeout at28, then5+60 frames; traceoff advances to title frame686. Save title-snapshot.json. Correct NES input buttons arrays, port1; Start2/release2 then190idle; Start2/release2 chooses 1 Player, next Start chooses Alpha.",
+    "observed": "Galaxy5000 USA CRC32(headerless)1D20A5C6; title,1Player,Alpha menu",
+    "evidence": [
+      "analysis/r01/title-snapshot.json",
+      "analysis/r01/title-final.png",
+      "analysis/r01/menu-ready.png",
+      "analysis/r01/controls-ready.png"
+    ]
+  },
+  {
+    "id": "r01-mercury",
+    "milestone": "Early race Mercury",
+    "status": "visited",
+    "route": "From natural menu choose1Player/Alpha with Start; ship panel wait180, Start2/release2; map transition60idle +60Up/A/B then300idle. No RAM edits.",
+    "observed": "Mercury travel map then orange track/countdown and timer199, racer sprites. Actual fetch contexts[8,9,14,15], plus loading[2,3,14,15]. Buttons early exercised startup area; no complete lap claimed.",
+    "evidence": [
+      "analysis/r01/race-or-cheat.png",
+      "analysis/r01/race1-action.png",
+      "analysis/r01/race1-settled.png",
+      "analysis/r01/race1-settled.json"
+    ]
+  },
+  {
+    "id": "r01-cheat",
+    "milestone": "Supported debug progression selector",
+    "status": "visited",
+    "route": "Import title-snapshot(frame686), release[], Start2/release2,190idle, Start2/release2; RAM $04C7=$FF;Start2/release2;15idle,30tracedidle. Every step max_operations100M after helper correction, timeout30s; earliest calls10M documented budget stops.",
+    "observed": "DR DAVES CHEAT SCREEN atframe 933. Artificial=true. Static bank12 menu handlers prove$4E planet0..8,$51 race0..3.",
+    "evidence": [
+      "analysis/r01/cheat-ready.png",
+      "analysis/r01/cheat-ready.json",
+      "analysis/r01/cheat-handler-decode.json"
+    ]
+  },
+  {
+    "id": "r01-neptune",
+    "milestone": "Late race Neptune 4",
+    "status": "visited",
+    "route": "Cheat-ready branch: initial$4E=8,$51=3 thenRight; later$4E=7 thenRight;fourStart2/release2;180idle =>panel Neptune 4. Start2/release2,30tracedidle;450requested at10M budget stops335frames;40Up/A/B+30Right/B traced.",
+    "observed": "Neptune travel and purple race track,countdown400,frame 1581; bank10/11 code fetched duringloading. Artificial. Do not infer direct planet index from changing menu branch.",
+    "evidence": [
+      "analysis/r01/late-race-panel.png",
+      "analysis/r01/neptune-action.png",
+      "analysis/r01/neptune-action.json"
+    ]
+  },
+  {
+    "id": "r01-pluto",
+    "milestone": "Final planetary race Pluto 4",
+    "status": "visited",
+    "route": "Import cheat-ready, release[],$4E=8,$51=3, no directional input,fourStart2/release2,150idle=>Pluto 4 panel. Start2/release2,15tracedidle,600traceoff at100Mbudget,50Up/A/B+20Right/B traced.",
+    "observed": "Pluto ice track timer240,frame 1788,bank contexts[8,9,14,15]. Subsequent300idle showedtimer236 and movingAI. Artificial. No natural win claimed.",
+    "evidence": [
+      "analysis/r01/pluto-panel.json",
+      "analysis/r01/pluto-panel.png",
+      "analysis/r01/pluto-action.json",
+      "analysis/r01/pluto-action.png"
+    ]
+  },
+  {
+    "id": "r01-finish-rejected",
+    "milestone": "Finish via unconfirmed$04C5 flag",
+    "status": "attempted",
+    "route": "From pluto-action,RAM $04C5=$FF;20traced+300traceoff;Start2/release2+20traced.",
+    "observed": "No race conclusion; race advances normallytimer236. Reject as finish shortcut, do not retry unchanged. Retained separate branch.",
+    "evidence": [
+      "analysis/r01/pluto-finish-result.png",
+      "analysis/r01/pluto-finish-result.json"
+    ]
+  },
+  {
+    "id": "r01-ending",
+    "milestone": "Last-race finish and ending/credits",
+    "status": "visited",
+    "route": "Restore clean pluto-action(frame 1788), release[],RAM $0603=$0D;25traced+300traceoff =>global$93=$0D;reassert$0603=$0D,25traced. Static race scanner at physical$10D68..$10DB9 supports player status completed predicate. Following 300 idle / Start transition active. After finishstatus25+300idle,Start2/release2+25frames ->shop.300idle,Start2/release2+35frames,180idle,Start2/release2+25frames,Start30/release2+10frames,A12/release2,B12/release2,200idle,A8/release2+20frames,300idle+10traced,Start20/release2,A20/release2 ->alien ending. Later score bytes075F=05,0763=57,0767=30 and89=05 were artificial dialogue tests after ending already entered.300idle+15traced,A8/release2+15traced completes representative ending interaction.",
+    "observed": "RACE4 PLUTO COMPLETED (2ND,125000), then postrace shop. A12 purchased Crusher; later A8, repeated Start/A attempts; heldStart20 then A20 advances to alien+spaceship ending at frame3667 (last-menu-attempt.png), before later score/text edits. Ending-shortcut.png says YOU ARE PRETTY GOOD FOR A HUMAN. Credits and higher-score ending variant not confirmed. Artificial finish status proves mechanics and visit only, not natural win.",
+    "evidence": [
+      "analysis/r01/race-phase-transitions.json",
+      "analysis/r01/finish-status-state.json",
+      "analysis/r01/finish-after-status.json",
+      "analysis/r01/finish-settled.png",
+      "analysis/r01/last-menu-attempt.png",
+      "analysis/r01/ending-shortcut.png",
+      "analysis/r01/ending-confirmed.json"
+    ]
+  },
+  {
+    "id": "r01-midgame",
+    "milestone": "Representative middle planets / other control mode / 2-player",
+    "status": "deferred",
+    "route": "Reuse cheat-ready.json, select planet4 / race0 or menus Beta and 2Player. No need to race full campaign.",
+    "observed": "Deferred to targeted redirect: late and final race systems yielded shared engine coverage; no concrete distinct midgame handler identified yet. Ending and later planets were prioritized."
+  },
+  {
+    "id": "r01-clean-ending",
+    "milestone": "Clean ending narrative with debug flag clear",
+    "status": "visited",
+    "route": "pluto-action snapshot; release[],score075F/0763/0767=05/57/30,07DC=0,0603=0D before race processing;25traced+300idle,reassert0603=0D,25traced+300idle; bounded shop inputs recorded. Fromclean-ending-aftertext set04C8=FF perShopBuildPlayerPanel skip-to-finish branch,89=5 textwait completion;A2/release60/A2/release300. Traced60/300frame calls timed out after partial40/34frame advances; full results retained, no uninterrupted frame count claimed.",
+    "observed": "clean-ending-skipshop.png shows alien and spaceship terminal narrative; planet9,race4,07DC=0. Score after race bonus362500 qualifies above350000. Supported RAM shortcuts, artificial scenario; no natural score/route claim, credits not yet confirmed.",
+    "evidence": [
+      "analysis/redirect/r01-sound-policy-20261212/ending-probe-log.json",
+      "analysis/redirect/r01-sound-policy-20261212/ending-shop-continue-log.json",
+      "analysis/redirect/r01-sound-policy-20261212/ending-skipshop-log.json",
+      "analysis/redirect/r01-sound-policy-20261212/clean-ending-skipshop.png",
+      "analysis/redirect/r01-sound-policy-20261212/clean-ending-skipshop.json"
+    ]
+  },
+  {
+    "id": "r01-planetx",
+    "milestone": "Unlocked Planet X race after noncheat high-score narrative",
+    "status": "visited",
+    "route": "Continue exact clean-ending-dialogue-5 snapshot with boundedA2/release120 dialogue pages6..8 after90idle. Alien message explicitlyTO PLANETX; transitioned throughtravelmap tocheckerboardcourse. Importdialogue8,release2,Up/A/B30,Right/B20,idle30,3tracedframes. Allcallsbounded100Moperations/30s.",
+    "observed": "PlanetIndex004E=10,race0051=0; raceMode0093 advanced1to3; actualcontext8/9 plusbankedservices. Green/blackcheckerboardcourse, multiple racer sprites, timer250 thenAI/countdown progression. Representative acceleration/fire/turn inputs exercised, no lap/winclaim. Artificial gate/finish/initialShop/textwait path, ROMunchanged.",
+    "evidence": [
+      "analysis/redirect/r01-sound-policy-20261212/ending-dialogue-continue-3-log.json",
+      "analysis/redirect/r01-sound-policy-20261212/clean-ending-dialogue-7.png",
+      "analysis/redirect/r01-sound-policy-20261212/clean-ending-dialogue-8.png",
+      "analysis/redirect/r01-sound-policy-20261212/planetx-probe-log.json",
+      "analysis/redirect/r01-sound-policy-20261212/planetx-observed-contexts.json",
+      "analysis/redirect/r01-sound-policy-20261212/planetx-action.png",
+      "analysis/redirect/r01-sound-policy-20261212/planetx-action.json"
+    ]
+  },
+  {
+    "id": "r02-planetx-credits",
+    "milestone": "Planet X finish, final credits and menu reset",
+    "status": "visited",
+    "route": "Import r01 planetx-action.json; export clean copy; release port1; only new RAM patch $0603=$0D.30frames gives raceMode13;360idle,Start2/release60,120idle,fourA2/release120 reaches Programming/Dave Ross credits at frame5895. EightA8/release60 advances panel cursor1..8; next eight cycles advances9..14 then reset. Each call <=120frames,100Moperations,30000ms; recipes/logs preserve precise calls and partial status.",
+    "observed": "Programming/Dave Ross visible final-panels.png; panel cursor progressed0..14; frame6989 planetIndex reset0 after final-panel return. Artificial supported finish route, not natural game completion. PRG contexts race[8,9,14,15],menu[12,13,14,15],sound[0,1,14,15].",
+    "evidence": [
+      "analysis/redirect/r02-local-constraints-20261212/planetx-clean.json",
+      "analysis/redirect/r02-local-constraints-20261212/finish-first-recipe-log.json",
+      "analysis/redirect/r02-local-constraints-20261212/finish-menu-recipe-log.json",
+      "analysis/redirect/r02-local-constraints-20261212/finish-wait-recipe-log.json",
+      "analysis/redirect/r02-local-constraints-20261212/final-panels-recipe-log.json",
+      "analysis/redirect/r02-local-constraints-20261212/final-panels.png",
+      "analysis/redirect/r02-local-constraints-20261212/credits-advance-recipe-log.json",
+      "analysis/redirect/r02-local-constraints-20261212/credits-return-recipe-log.json",
+      "analysis/redirect/r02-local-constraints-20261212/credits-return.png",
+      "analysis/redirect/r02-local-constraints-20261212/credits-return.json"
+    ]
+  }
+]

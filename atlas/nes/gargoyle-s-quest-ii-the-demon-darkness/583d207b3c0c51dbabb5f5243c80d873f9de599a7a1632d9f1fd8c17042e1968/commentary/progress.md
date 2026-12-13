@@ -1,0 +1,9 @@
+# Round004 commentary — active final acceptance
+
+Entire prior tree preserved at ../analysis/round-004/commentary-prior/. Fresh supported preparation passed. Generated baseline difference checked exactly: only the one-byte null-handler code replaces its raw emission. All other physical instruction/data identities and valid review credit carry; current prose corrected in affected dispatcher/no-op/task dependencies. No maps/toolkit/runtime changes. Full scaffold anchors refreshed; final verification and acceptance audit pending.
+
+First final audit correctly rejected the old inventory representation:15528 per-instruction Code scaffold rows lacked their own unit reference, although every byte was covered by an existing reviewed functional unit. Added physical subrange references to the containing reviewed units, preserving the791 original functional-unit records and their explanations, with no invented branch inventory. Source has already verified byte_identical=true. Current acceptance audit follows this concrete inventory correction.
+
+Final audit waiting on exec session69915; retain and poll this same live handle. Machine workflow rereads source per anchor and may be slow after15528 split references. No restart or toolkit edit; finalization script prepared but not executed before success.
+
+Final supported audit passed: ok=true,byte_identical=true,editorial_audit=true;16412 reviewed scaffold rows,16319 unit inventory records (791 functional records plus15528 physical subrange references). Reading copy refreshed. All16241 instructions/35184Codebytes and all Data/CHR retain current-source readability; no pending ranges or known editorial issues. Source SHAab4be2e48de66247e942a7ed8eaa3ead49334f198f6dfe6f1ef49380d45e9849. Whole-ROM structural classification and final source/editorial acceptance both satisfied, independently; coordinator separate redirect/current-hash revalidation remain. Existing NES-001 only, no new toolkit issues or blocker.

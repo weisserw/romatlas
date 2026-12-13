@@ -1,0 +1,193 @@
+{
+  "version": 1,
+  "round": 1,
+  "phase": "disassembly",
+  "scenarios": [
+    {
+      "id": "R1-title",
+      "milestone": "Title and Start/Password menu",
+      "status": "visited",
+      "route": "Neutral586 frames; buttons start5, neutral100. Correct schema buttons array.",
+      "evidence": [
+        "round-001/correct-menu.snapshot",
+        "round-001/menu-ready.snapshot",
+        "round-001/rpc.jsonl"
+      ]
+    },
+    {
+      "id": "R1-intro",
+      "milestone": "New game and opening narrative",
+      "status": "visited",
+      "route": "menu-ready snapshot; A10 neutral200 (via overworld snapshot branch).",
+      "evidence": [
+        "round-001/first-village.snapshot",
+        "round-001/first-village.ppm"
+      ],
+      "result": "Opening narrative, village not yet visible; caption misnomer retained for history."
+    },
+    {
+      "id": "R1-password",
+      "milestone": "Password entry",
+      "status": "visited",
+      "route": "menu-ready snapshot; down2 neutral2 start2 neutral142, A10 neutral190. Up8 neutral2 changes first digit at RAM0590.",
+      "evidence": [
+        "round-001/password-entry.snapshot",
+        "round-001/password-up-ram.json"
+      ]
+    },
+    {
+      "id": "R1-gibea",
+      "milestone": "Later area via Gibea password",
+      "status": "visited",
+      "patch": "Restore password-entry; RAM0590..059E numeric digits 004000416021002; A10 neutral185; Start ignored in prior test. Artificial.",
+      "evidence": [
+        "round-001/gibea.py",
+        "round-001/gibea-accepted.ppm",
+        "round-001/gibea-accepted.snapshot",
+        "round-001/password-routine-correct.json"
+      ],
+      "result": "Password accepted using A10 then neutral185; distinct town/castle frame. Source area name remains provisional; ending not reached."
+    },
+    {
+      "id": "R1-final",
+      "milestone": "Final encounter readiness/ending",
+      "status": "visited",
+      "patch": "Restore password-entry; RAM0590..059E numeric digits 697979459505559; A10 neutral185; Start ignored in prior test. Artificial.",
+      "evidence": [
+        "round-001/final.py",
+        "round-001/final-accepted.ppm",
+        "round-001/final-accepted.snapshot",
+        "round-001/password-routine-correct.json"
+      ],
+      "result": "Password accepted using A10 then neutral185; distinct town/castle frame. Source area name remains provisional; ending not reached."
+    },
+    {
+      "id": "R1-combat",
+      "milestone": "Combat, jump, flight, firing and boss",
+      "status": "deferred",
+      "reason": "No combat stage reached; tested late passwords, distinct movement routes and coordinate shortcut. Need supported stage/actor transition contract from redirect before useful direct entry."
+    },
+    {
+      "id": "R1-town-movement",
+      "milestone": "Movement and exits from two distinct later settlements",
+      "status": "attempted",
+      "route": "From *-accepted snapshots, down80 traced, then down160 neutral5. Final A10 neutral65; Gibea right32/down160 neutral70. Exact button arrays and budgets in scripts/RPC.",
+      "result": "Final room moved one apparent tile; both collision stops. Additional routes no new scene or dialogue.",
+      "evidence": [
+        "round-001/final-exit.ppm",
+        "round-001/gibea-outside.ppm",
+        "round-001/final-interact.ppm",
+        "round-001/gibea-path.ppm"
+      ]
+    },
+    {
+      "id": "R1-position-shortcut",
+      "milestone": "Practical later-game progression shortcut",
+      "status": "attempted",
+      "patch": "Restore final-outside snapshot; internal RAM0034=200, down40 neutral65. Initial banks [10,11,14,15] at preceding scene; actual fetch contexts retained.",
+      "result": "RAM0034 returns168; no scene change.0034 alone not authoritative position. Need actor coordinate writer/transition contract.",
+      "evidence": [
+        "round-001/final-position-shortcut.py",
+        "round-001/final-position-shortcut-ram.json",
+        "round-001/final-position-shortcut-contexts.json"
+      ]
+    },
+    {
+      "id": "R1-ending",
+      "milestone": "Boss and ending/credits",
+      "status": "deferred",
+      "reason": "Final-readiness password accepted only castle scene. Exit alternatives and one position shortcut did not transition. Investigate authoritative actor/map transition contract in redirect; do not brute-force arbitrary RAM."
+    },
+    {
+      "id": "R1R-door",
+      "milestone": "Initialized overworld transition",
+      "status": "visited",
+      "phase": "redirect",
+      "provenance": "artificial",
+      "recipe": "Restorefinal-accepted; patch0328=78,033C=0B,0364=D8,0378=0D,003F=10;neutral60+5frames",
+      "result": "Mode0 overworld visibly initialized; movement confirmed.0034 previously patched was priorY.",
+      "evidence": [
+        "redirect/r001-contracts-20261212/door-test.py",
+        "redirect/r001-contracts-20261212/door-patches.json",
+        "redirect/r001-contracts-20261212/door-after.snapshot",
+        "redirect/r001-contracts-20261212/door-after.png",
+        "redirect/r001-contracts-20261212/door-after-contexts.json"
+      ]
+    },
+    {
+      "id": "R1R-combat",
+      "milestone": "Jungle and mirror interior mechanics",
+      "status": "visited",
+      "phase": "redirect",
+      "provenance": "artificial",
+      "recipe": "Actual transition recordsB614/B86E; see battle-test.py for patches,neutral90+5 and directional/jump/fire input sequence",
+      "result": "Modes4/7 AE1 state0; distinct sideview HUD scenes; exercise changes state2/coordinates.",
+      "evidence": [
+        "redirect/r001-contracts-20261212/battle-test.py",
+        "redirect/r001-contracts-20261212/battle4.snapshot",
+        "redirect/r001-contracts-20261212/maze7.snapshot",
+        "redirect/r001-contracts-20261212/battle4.png",
+        "redirect/r001-contracts-20261212/maze7.png",
+        "redirect/r001-contracts-20261212/battle4-contexts.json",
+        "redirect/r001-contracts-20261212/maze7-contexts.json"
+      ]
+    },
+    {
+      "id": "R1R-late-stages",
+      "milestone": "Later castle,arena,cave boss",
+      "status": "visited",
+      "phase": "redirect",
+      "provenance": "artificial",
+      "recipe": "run_untilE430 matchedSPDF; stage mode9/24/29,PC E4A9;90frames then input exercise",
+      "result": "Three distinct initialized later systems. Exact stage names provisional.",
+      "evidence": [
+        "redirect/r001-contracts-20261212/stage-shortcut.py",
+        "redirect/r001-contracts-20261212/stage-mainloop-stop.json",
+        "redirect/r001-contracts-20261212/stage9.snapshot",
+        "redirect/r001-contracts-20261212/stage24.snapshot",
+        "redirect/r001-contracts-20261212/stage29.snapshot"
+      ]
+    },
+    {
+      "id": "R1R-throne-boss",
+      "milestone": "Throne boss encounter",
+      "status": "visited",
+      "phase": "redirect",
+      "provenance": "artificial",
+      "recipe": "Stage9snapshot;run_untilE430 SPDF;0328=80,033C=1,0364=90,0378=5,PC E4D3;neutral60+5 then fire/jump",
+      "result": "Throne boss and actual actors104/105/106/111,spawn108 observed;fire/movement exercised;no defeat.",
+      "evidence": [
+        "redirect/r001-contracts-20261212/boss-room.py",
+        "redirect/r001-contracts-20261212/boss-mainloop-stop.json",
+        "redirect/r001-contracts-20261212/boss-room.snapshot",
+        "redirect/r001-contracts-20261212/boss-room.png",
+        "redirect/r001-contracts-20261212/boss-room-contexts.json",
+        "redirect/r001-contracts-20261212/boss-exercise.snapshot"
+      ]
+    },
+    {
+      "id": "R1R-ending",
+      "milestone": "Cast presentation and terminal thank-you screen",
+      "status": "visited",
+      "phase": "redirect",
+      "provenance": "artificial",
+      "recipe": "Matched mainloop snapshotSPDF;BC0/7,PC DCCB;neutral120. Last scene BD1 bypass thenneutral360,trace5;A+Start10 neutral5",
+      "result": "NAGUS/FIREBRAND cast scenes and terminalTHANK YOU FOR YOUR PLAYING observed. Artificial scene choreography bypass;no natural completion claim.",
+      "evidence": [
+        "redirect/r001-contracts-20261212/ending-test.py",
+        "redirect/r001-contracts-20261212/ending0-scene.snapshot",
+        "redirect/r001-contracts-20261212/ending7-scene.snapshot",
+        "redirect/r001-contracts-20261212/ending-terminal.snapshot",
+        "redirect/r001-contracts-20261212/ending-terminal.png",
+        "redirect/r001-contracts-20261212/ending-terminal-contexts.json"
+      ]
+    }
+  ],
+  "history": [
+    {
+      "phase": "redirect",
+      "attempt": "r001-contracts-20261212",
+      "result": "Earlier deferred/attempted entries preserved;new authoritative transition,combat,boss,ending visits above supersede obstacles locally."
+    }
+  ]
+}

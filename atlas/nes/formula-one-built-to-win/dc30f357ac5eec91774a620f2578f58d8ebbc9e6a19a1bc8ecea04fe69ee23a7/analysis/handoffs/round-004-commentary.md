@@ -1,0 +1,21 @@
+# Round4 commentary → final annotation/editorial acceptance
+
+Current-source readability complete on pass-009. Structural classification remains 100.00% (262160/262160 classified bytes; zero unknown). This phase does not establish final editorial/annotation acceptance or full hardware/game compatibility.
+
+The entire prior pass008 commentary, including source/assets, frozen baseline, inventories, reading copies, verification and notes, was preserved before preparation at analysis/round-004/commentary-pass-008-preserved. Fresh preparation used the current map/state. Physical range/kind carry preserved11490 unchanged blocks and valid review credit;2146 changed instruction/data blocks contain exactly5156 newly classified bytes (4707Code/449Data). No stale assembly was copied into changed ranges. Existing names/prose were reused; affected dependencies were reviewed rather than requiring a blanket reread.
+
+All current classified source has been checked against its physical inventory and established routine/structure review.135 functional continuations and17 data/inline structures were explained and named.45 older explanations referring to former structural gaps were corrected locally. Eight explicit CPU-view lookup equates supply18 symbolic consumers while preserving the separate physical data labels; MMC1 CHR1 serial writes have a register symbol. All13636 scaffold entries and1475 meaningful units retain reviewed status, summaries and refreshed source locations. No current-source readability range is pending. Exact scope: analysis/round-004/readability-scope.json; local changed explanations: dependency-updates.json; detailed named groups: applied-code-units.json and format-review.json.
+
+Examples in commentary/source/game.asm:
+-15928: AddPackedPriceToBalanceBank03_07607 explains three-byte packed decoding, four-byte addition and99,999,999 clamp, with its clone/static-entry/no-actual-caller caveat.
+-51709: ApplyPlayerOnlyCollisionImpulse_1BB15 preserves the isolated21-byte actor ABI (trafficX4..15, initialized fields, ordinary stack, effective12/13/14/15); no preceding fallthrough or actual caller is claimed.
+-52781: RasterAlternateChrAndBands_1C0D5 explains five-write CHR1 transfer and table-driven PPU address/scroll updates under MMC1mode3, valid CHR values/counters and explicit PRG preservation.
+-59316: AdvanceTrafficRelativeMotion_1CB61 explains relative-motion fractions, removal/population accounting and valid bucket0..4 within the64-row perspective contract.
+-78414: QueueResultNamesWithRecipeSeven_1E8C4 establishes lower12/13 via recipe7 before the consumer, then tail-applies recipe16.
+-44106: MusicPreviewMotionCatalog names mixed motion/frame parameters without inventing a complete original record partition.
+
+Meaningful uncertainty remains local: natural selection of the isolated actor/price entries, exact visual/audio identities, original mixed catalog partitions, some mechanical state numbers and gameplay meanings. Static structure is not observed execution. Valid-domain and inline-helper stack caveats remain in source and uncertainties.md. Existing broad progression/ending evidence is unchanged; no replay was needed for these readability questions. There are no deferred readability ranges or new structural redirect leads.
+
+Fresh final commentary verify succeeded byte_identical=true against unchanged input SHA dc30f357ac5eec91774a620f2578f58d8ebbc9e6a19a1bc8ecea04fe69ee23a7. Final source SHA6e09e1e032ca067f63765103c8626006d7503fcb02480903ea7ff6fce8790c93; commentary/verification.json records the result. reading-after.asm was refreshed afterward. Earlier coherent source batches also verified. A local intermediate data-label operand address mismatch was caught and corrected using explicit CPU-view equates before final verification; it was a commentary edit issue, not a toolkit defect.
+
+Final editorial_audit remains pending. The independent next phase must assess final annotation/editorial acceptance and run its fresh verification/audit; this phase deliberately did not run the final audit, archive, delete or publish. No ROM/map/state/toolkit changes; generated source/assets remain local. Existing NES-001 is the sole confirmed documentation/input bug; no new toolkit issues found, zero suspected bugs/missing features/blockers. See analysis/toolkit-issues.md. No live server remains.

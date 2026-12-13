@@ -1,0 +1,7 @@
+# Archive document selection
+
+Inspected /root/romatlas/scripts/archive.py document-selection contract (FINAL plus archive() selection/known_docs checks). No archive function or CLI was executed. The script automatically recognizes its FINAL artifacts, analysis/toolkit-issues.md, and current commentary instruction files; nested before/source Markdown is excluded from its unknown-document scan. Additional selected documents must be workspace-relative analysis/commentary .md paths, must exist, and cannot be toolkit-issues.md. Selected final artifacts cannot also be omitted.
+
+archive-options.json preserves all additional final conclusions, phase handoffs, investigation plans/results/contracts, historical commentary progress/uncertainties, independent review records and terminal acceptance/frontier evidence. Omission is limited to duplicate historical AGENTS.md/prompt.md/workflow.md instruction copies; those are disposable instruction scaffolding, not findings or handoffs. No final result was omitted to satisfy selection. Automatically recognized toolkit-issues.md remains local and is not an additional selected document under this contract.
+
+The machine check in analysis/archive-document-selection.json enumerates selected, omitted, automatically recognized and excluded paths and confirms every current analysis/commentary Markdown is accounted for, with no nonexistent selection, duplicate or conflicting selection. This prepares options only; it does not archive, remove or publish anything.

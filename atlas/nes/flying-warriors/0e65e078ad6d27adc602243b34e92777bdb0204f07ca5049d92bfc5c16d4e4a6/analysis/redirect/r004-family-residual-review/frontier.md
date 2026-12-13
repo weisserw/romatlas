@@ -1,0 +1,5 @@
+# Round004 redirect frontier — coherent ready batch complete
+
+No interrupted productive redirect continuation remains. Primary residual/current-source review, finite slot comparison, copied menu suffix, mirrored optional calls and actor movement/contact helper completed. All identified independent actionable avenues assessed; exact per-range dispositions in unknown-ledger.json and reasoned alternatives in decisions.md. No terminal exhaustion claim.
+
+Next independent disassembly reviews ONLY proposed-code-instructions.json and proposed-data.json against primary evidence and current map. Proposed31NEWbytes=25Code/15instructions+6Data/3intervals, no accepted changes. R004-LOCAL-SLOT-CONTRACTS ready. Current1679Unknown unchanged; projected1648IFallaccepted. CodeStatic only, no naturalreachability or observedclaim. No NOPproposal; invalid preceding menuJSR excluded. Full current-source commentary follows any accepted mapchange. Configured validation/source fidelity passed; hashes unchanged.

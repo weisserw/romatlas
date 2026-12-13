@@ -1,0 +1,13 @@
+# Round 1 commentary handoff
+
+Current-source readability complete; ROM classification remains incomplete at 11,184/131,088 (8.53%). All 7,479 code bytes and 3,705 data/text bytes covered, including every current classified fragment and exact unknown-boundary notes. No remaining readability ranges. 3,548 scaffold entries reviewed; 200 functional explanations plus consistent routine/control/RAM/table/hardware/OAM/buffer symbols. Final editorial audit remains pending.
+
+Checkpoint: frozen structural r01-final. analysis/state.json and maps/current.json unchanged, identical to commentary frozen baseline (SHA256 c71b02a7d5708c5c8b8f5c2c2e29360629a1b0d66f8b58f3e8755aabf3d17120). Independent maintained source: commentary/source/game.asm. Final fresh verification passed byte-identical (commentary/verification.json), source SHA256 3470b3deca3a637a73f3c5ebf0ecb2c579254875a84bf4883508b2edcd4b3b6a; reading-after.asm refreshed. Input unchanged, expected SHA256 5773ddbc101e14b8940bbf480a13c0dbdcc825d57bf720f526b3e1bb7f888604.
+
+Examples: signed 8.8 player physics and 24/25 friction; collision threshold bands and environmental forces; camera/NMI row/column handshakes; 64-byte tile/four-byte attribute blocks; five-byte spawn records; signed-count screen RLE; four-voice sound envelope streams; controller/demo expansion; banked metasprites. SpriteCursor has explicitly different count/byte conventions in separate renderers. Slots allocated by FindFreeObjectSlot are 9..4; vector IRQ targets the bare RTI.
+
+Uncertainty/gaps: 119,904 structurally unknown bytes; names on referenced ROM tables do not establish their extents. Sound handler/control holes, exact animation/game meanings, reused scratch storage and unclassified transition bodies are stated nearby. Generic FF purpose and text selection/encoding remain unresolved. No ending or broad gameplay claim added. Details and source-level questions: commentary/uncertainties.md; review inventory: commentary/review.json.
+
+Redirect priorities: R01-L1 room selector/init contract and map-row pointer construction before a supported later-room patch; R01-L2 banked screen/spawn/tile/attribute consumers and independently bounded formats. Use known consumer mechanics without requiring natural reachability for static structural claims. Sound state/dictionary consumers are another bounded avenue. No structural proposals/rejections were made during commentary.
+
+Toolkit: existing NES-001 confirmed schema mismatch remains; no new issues or blocker (analysis/toolkit-issues.md). No live sessions, toolkit edits, archive, publication, deletion or cleanup. Preserve commentary source/assets and frozen history on later rounds. Commentary worker stopped; redirect not performed.

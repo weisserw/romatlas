@@ -1,0 +1,9 @@
+# Commentary 003 compact handoff
+
+Current-source readability complete at pass-003-manual-fallback, map/state SHA a38f1d5c5c35f389d9d38524859bae97579a939bc28e214a94485a060b9ef143. ROM classification 100.00% (65,552/65,552), explicitly including one Manual fallback byte whose code-versus-data ambiguity remains unresolved. No new evidence of non-code is claimed.
+
+Entire previous commentary retained at analysis/round-003/commentary-002 before fresh preparation. Exact maintained source/dependencies, names/prose and 637 reviewed units reused; only three boundary-comment lines changed at commentary/source/game.asm:4614. Physical $0431:$0432, CPU $8421 fixed PRG[0,1,2,3], byte $60 now has an honest Manual fallback note and updated review metadata. Prior bounded inspection/rejection evidence reused.
+
+All 10,571 scaffold records reviewed: 10,570 same-kind records retained, one updated fallback record. Full inventory Code22,290 bytes/10,472 instructions, Data43,226, Text36, Unknown0. All22,290 Code bytes covered by reviewed units; zero uncovered code, zero non-code in code units; source refs unchanged and valid. All current-source scope complete, no deferred readability gaps. Significant unknown game meanings remain localized. Evidence: commentary/scope-assessment.md, progress.md, uncertainties.md and analysis/commentary-003/scope-check.json; reproducible carry/reconciliation at analysis/commentary-003/reconcile.py.
+
+Fresh byte-identical verify passed and reading-after.asm refreshed. Source SHA63108b7b5f30aea299a3d260f59e8c2a1ad2dd3e223a64ad7888b9823fe7d20c. Final editorial audit pending; do separate acceptance next, no audit invoked here. No redirect research/new lead, toolkit/ROM edits, archive, publication or deletion. Prior final artifacts preserved. Two prior nonblocking toolkit findings unchanged.

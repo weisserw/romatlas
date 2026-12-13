@@ -1,0 +1,4 @@
+# Independent disassembly04
+Exactly one pass from pass-003 669c7b217752a5c43b7ef61cc050ccde83f801bf5064f1a9a3e47e4135662d17. Review five exact residual intervals as current retained incomplete encoding storage, independently of historical executable provenance and exporter convenience. Separate weaker C3. Primary windows, contracts, overlay alignment and taxonomy reviewed; fresh actual ROM checks pending. Preserve existing IDs/source/history. No new runtime: prior broad milestones and ordinary clear reused. Pending annotation decision, validation/save/export, fresh pass-004 byte identity and handoff.
+
+Completed: fresh primary checks; independent five-region decision; validation/save/export; pass-004 byte identity; exact zero-unknown counts and updated records/handoff. Editorial gates pending.

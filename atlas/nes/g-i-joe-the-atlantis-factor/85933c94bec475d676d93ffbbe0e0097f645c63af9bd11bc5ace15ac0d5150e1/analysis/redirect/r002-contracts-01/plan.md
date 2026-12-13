@@ -1,0 +1,6 @@
+# Round002 redirect — in progress
+Input pass-002; map ad09ec9809a3aaedd67bb49649315f9ec2b35ea678b7eccb2f287e72a23ece20; commentary c9e19e4468660daecc7cb63b057b4d83756d8f3f0079a7074039b28710d82855. Current readability gate complete. Accepted341426, unknown51806. No map/state/source mutations authorized in redirect.
+
+New target: independent actor descriptor/dispatch contracts, initially bank9 A57C and bank7 8A24, then other directly supported families. Previous Cobra contract ends A57C/8A24; adjacency expressly excluded. Changed method is independent descriptor root/consumer and state-writer tracing, not replay of Cobra. Establish bank from descriptor byte0 and routine preconditions; decode control flow and inline barriers. Expected discriminator: callbacks, valid state writers and downstream bounded tables establish static program/data intervals versus legal decoding alone. Stop a graph at unsupported bank change/indirect target/domain, inspect supported connected continuations and triage independent avenues.
+
+Then inspect further upload/audio contracts and residual pattern-based noncode opportunities from current exact complement. Reuse historical outcomes and decisive artifacts; no unchanged gameplay replay. Keep source structural and natural reachability claims separate. Disk25GiB free, scratch436KiB at start.

@@ -1,0 +1,5 @@
+# Gameplay research
+
+No research performed yet. Follow workflow.md's Game familiarization section. Record source URLs, version uncertainty, actionable routes and local confirmation separately.
+
+Round01: local title confirms Galaxy 5000, copyright1990 Activision. Region/revision not independently identified. Research source https://cah4e3.shedevr.org.ru/cheatsbase_gen.php reports B Left Up Right B after title alien appears, then 1 Player, choose controls, Start -> DR DAVES CHEAT SCREEN. Sequence attempted at frames1060–1080 (alien timing uncertain); menu confirmed at frame1268. Start selects 1 Player; next Start selects Alpha Controls. NES RPC uses complete buttons arrays (port1), each button2 frames/release2. Shared button/pressed protocol does not apply. Source credits shortcut Left Up B Left Up B only after all continues exhausted; not tested. https://www.youtube.com/watch?v=wDQpN--yA0E search snippet describes Beta controls Up/Down accelerate/brake, Left/Right rotate; not yet confirmed. These descriptions are gameplay hypotheses, not ROM classification evidence.
