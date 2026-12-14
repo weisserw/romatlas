@@ -1,6 +1,6 @@
 # Total NES Disassembly
 
-ROMAtlas aims to reverse engineer every Nintendo Entertainment System game released in the United States. This archive also includes related versions and prototypes.
+ROMAtlas aims to reverse engineer every Nintendo Entertainment System game released in the United States. Games which have an existing disassembly elsewhere on the internet are skipped so as not to duplicate effort.
 
 **191 games · 191 ROM fingerprints**
 
