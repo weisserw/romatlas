@@ -1,0 +1,11 @@
+# Athena (NES)
+
+Athena is an action platformer released for the NES in North America in 1987. A princess explores the World of Fantasy, breaking blocks to uncover equipment that changes her abilities.
+
+## Choose your ROM version
+
+Run `sha256sum "/path/to/game.nes"` on your own ROM and follow the matching fingerprint below for the reverse-engineered metadata and instructions to generate the annotated 6502 source. This repository contains no ROMs.
+
+- [`f7e9e6981d3446128fe59efb141a483e2c83d11100a246df66701c6d69b2c1e3`](f7e9e6981d3446128fe59efb141a483e2c83d11100a246df66701c6d69b2c1e3/README.md)
+
+[Total NES Disassembly](../README.md) · [Browse all platforms](../../README.md) · [ROMAtlas home](../../../README.md)

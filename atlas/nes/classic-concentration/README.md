@@ -1,0 +1,11 @@
+# Classic Concentration (NES)
+
+Classic Concentration is a game show adaptation released for the NES in North America in 1990. Matching pairs of prizes reveals pieces of a rebus that contestants must solve to win the round.
+
+## Choose your ROM version
+
+Run `sha256sum "/path/to/game.nes"` on your own ROM and follow the matching fingerprint below for the reverse-engineered metadata and instructions to generate the annotated 6502 source. This repository contains no ROMs.
+
+- [`5d82c76a81c043a06a3b38bef6fdc998464f28f8bd4bdcf82a60a6871d570cde`](5d82c76a81c043a06a3b38bef6fdc998464f28f8bd4bdcf82a60a6871d570cde/README.md)
+
+[Total NES Disassembly](../README.md) · [Browse all platforms](../../README.md) · [ROMAtlas home](../../../README.md)

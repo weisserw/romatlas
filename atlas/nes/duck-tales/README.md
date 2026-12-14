@@ -1,0 +1,11 @@
+# DuckTales (NES)
+
+DuckTales is a platformer released for the NES in North America in 1989. Scrooge McDuck travels from the Amazon to the Moon, using his cane as a pogo stick to reach hidden treasure.
+
+## Choose your ROM version
+
+Run `sha256sum "/path/to/game.nes"` on your own ROM and follow the matching fingerprint below for the reverse-engineered metadata and instructions to generate the annotated 6502 source. This repository contains no ROMs.
+
+- [`c7419d5c1b4a78ff427e8d7beac13f9b006f813aec56092a92485e1185283367`](c7419d5c1b4a78ff427e8d7beac13f9b006f813aec56092a92485e1185283367/README.md)
+
+[Total NES Disassembly](../README.md) · [Browse all platforms](../../README.md) · [ROMAtlas home](../../../README.md)

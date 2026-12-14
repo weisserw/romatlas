@@ -1,0 +1,11 @@
+# Adventures of Lolo (NES)
+
+Adventures of Lolo is a puzzle game released for the NES in North America in 1989. Lolo pushes blocks and turns enemies into eggs to collect every heart and open each room’s treasure chest.
+
+## Choose your ROM version
+
+Run `sha256sum "/path/to/game.nes"` on your own ROM and follow the matching fingerprint below for the reverse-engineered metadata and instructions to generate the annotated 6502 source. This repository contains no ROMs.
+
+- [`5208825f7cc79bf1d17cc959872b2246cce3be31962fcb6bc534c20f2ef95519`](5208825f7cc79bf1d17cc959872b2246cce3be31962fcb6bc534c20f2ef95519/README.md)
+
+[Total NES Disassembly](../README.md) · [Browse all platforms](../../README.md) · [ROMAtlas home](../../../README.md)

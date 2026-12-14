@@ -1,5 +1,7 @@
 # ROMAtlas
 
+**[Browse Total NES Disassembly](atlas/nes/README.md)** — Our goal is to reverse engineer every NES game released in the United States. Choose a game and use your own matching ROM to generate an annotated 6502 assembly listing and buildable source tree. [Explore all archived platforms](atlas/README.md).
+
 This project contains tools, libraries and prompts for custom AI agents which can help them disassemble, port and update
  games from 8- and 16-bit cartridge-based consoles. The overall goal of this project is game preservation and bringing new
 life to abandoned games. This repository does not contain any copyrighted ROM files; users must provide their own ROMs to use it.
