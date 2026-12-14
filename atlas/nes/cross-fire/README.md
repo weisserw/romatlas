@@ -2,7 +2,9 @@
 
 Cross Fire is an action game released for the Famicom in Japan in 1990. A commando takes on missions around the world in side-scrolling stages that allow him to aim in several directions.
 
-## Choose your ROM version
+## Check your ROM fingerprint
+
+The NES archive omits prototypes and alternate versions.
 
 Run `sha256sum "/path/to/game.nes"` on your own ROM and follow the matching fingerprint below for the reverse-engineered metadata and instructions to generate the annotated 6502 source. This repository contains no ROMs.
 

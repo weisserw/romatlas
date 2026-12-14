@@ -2,7 +2,9 @@
 
 Advanced Dungeons & Dragons: Heroes of the Lance is a side-scrolling role-playing game released for the NES in North America in 1991. A party of eight heroes ventures into the ruins of Xak Tsaroth. Switching the lead character changes the abilities available in combat.
 
-## Choose your ROM version
+## Check your ROM fingerprint
+
+The NES archive omits prototypes and alternate versions.
 
 Run `sha256sum "/path/to/game.nes"` on your own ROM and follow the matching fingerprint below for the reverse-engineered metadata and instructions to generate the annotated 6502 source. This repository contains no ROMs.
 

@@ -2,7 +2,9 @@
 
 Bandai Golf: Challenge Pebble Beach is a golf simulation released for the NES in North America in 1989. Players judge wind, club selection and the slope of the greens across the eighteen holes of Pebble Beach.
 
-## Choose your ROM version
+## Check your ROM fingerprint
+
+The NES archive omits prototypes and alternate versions.
 
 Run `sha256sum "/path/to/game.nes"` on your own ROM and follow the matching fingerprint below for the reverse-engineered metadata and instructions to generate the annotated 6502 source. This repository contains no ROMs.
 

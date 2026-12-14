@@ -2,7 +2,9 @@
 
 Bo Jackson Baseball is a baseball game released for the NES in North America in 1991. Players choose lineups and direct the action from the batter’s box to the outfield, with Bo Jackson appearing as a star player.
 
-## Choose your ROM version
+## Check your ROM fingerprint
+
+The NES archive omits prototypes and alternate versions.
 
 Run `sha256sum "/path/to/game.nes"` on your own ROM and follow the matching fingerprint below for the reverse-engineered metadata and instructions to generate the annotated 6502 source. This repository contains no ROMs.
 

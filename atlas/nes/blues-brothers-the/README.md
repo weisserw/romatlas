@@ -2,7 +2,9 @@
 
 The Blues Brothers is a platformer released for the NES in North America in 1992. Jake and Elwood dodge hazards and throw crates as they search for the equipment they need for a concert.
 
-## Choose your ROM version
+## Check your ROM fingerprint
+
+The NES archive omits prototypes and alternate versions.
 
 Run `sha256sum "/path/to/game.nes"` on your own ROM and follow the matching fingerprint below for the reverse-engineered metadata and instructions to generate the annotated 6502 source. This repository contains no ROMs.
 

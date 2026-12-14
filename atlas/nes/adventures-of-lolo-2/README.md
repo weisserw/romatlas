@@ -2,7 +2,9 @@
 
 Adventures of Lolo 2 is a puzzle game released for the NES in North America in 1990. Lolo must arrange blocks and enemies to shield himself from attacks that start as soon as he collects the last heart.
 
-## Choose your ROM version
+## Check your ROM fingerprint
+
+The NES archive omits prototypes and alternate versions.
 
 Run `sha256sum "/path/to/game.nes"` on your own ROM and follow the matching fingerprint below for the reverse-engineered metadata and instructions to generate the annotated 6502 source. This repository contains no ROMs.
 

@@ -2,7 +2,9 @@
 
 Destiny of an Emperor is a historical role-playing game released for the NES in North America in 1990. Liu Bei recruits generals across ancient China, building an army whose troop counts serve as health in battle.
 
-## Choose your ROM version
+## Check your ROM fingerprint
+
+The NES archive omits prototypes and alternate versions.
 
 Run `sha256sum "/path/to/game.nes"` on your own ROM and follow the matching fingerprint below for the reverse-engineered metadata and instructions to generate the annotated 6502 source. This repository contains no ROMs.
 

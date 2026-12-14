@@ -48,4 +48,4 @@ Some routines and data structures may still be only partially understood. See th
 
 This game is part of [ROMAtlas's Total NES Disassembly initiative](../../README.md), an effort to reverse engineer every NES game released in the United States.
 
-[All versions of Captain Planet and The Planeteers](../README.md) · [Browse all NES games](../../README.md) · [Browse all platforms](../../../README.md) · [ROMAtlas home](../../../../README.md)
+[ROM fingerprint for Captain Planet and The Planeteers](../README.md) · [Browse all NES games](../../README.md) · [Browse all platforms](../../../README.md) · [ROMAtlas home](../../../../README.md)

@@ -2,6 +2,8 @@
 
 ROMAtlas aims to reverse engineer every Nintendo Entertainment System game released in the United States. Games which have an existing disassembly elsewhere on the internet are skipped so as not to duplicate effort.
 
+The ROMs selected come from known-good versions ([!]) of the GoodNES listing. Prototypes and alternate versions are omitted.
+
 **191 games · 191 ROM fingerprints**
 
 Each archive contains reverse-engineered metadata for generating a complete, annotated 6502 assembly listing. ROMAtlas verifies that the source rebuilds the original ROM byte for byte. Individual routines and data structures may still have open questions.
@@ -9,7 +11,7 @@ Each archive contains reverse-engineered metadata for generating a complete, ann
 ## Find a game
 
 1. [Install and build ROMAtlas](../../README.md#setup). Supply your own ROM image. This repository contains no ROMs.
-2. Select a title to see its full SHA-256 fingerprints, or follow a fingerprint prefix directly to the restore guide.
+2. Select a title to see the full SHA-256 fingerprint, or follow a fingerprint prefix directly to the restore guide.
 3. Run the guide’s command from the repository root. Open `reading-after.asm` to read the listing or `source/` to explore the buildable files.
 
 Titles are sorted without leading articles.
