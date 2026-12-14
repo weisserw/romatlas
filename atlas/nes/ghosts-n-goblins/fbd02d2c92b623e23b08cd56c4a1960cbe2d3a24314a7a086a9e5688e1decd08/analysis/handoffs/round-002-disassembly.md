@@ -1,0 +1,19 @@
+# Round 002 disassembly — checkpoint pass-002
+
+ROM classification: 100.00% (131087 / 131088 bytes classified; 1 bytes unknown).
+
+**Incomplete:** unrounded 99.99923715366776%; the rounded percentage does not establish completion. Code26,891; Data104,196, including16-byte header. Added **106,291 distinct bytes:18,872 Code +87,419 Data**, all Static. All 521 pass-001 regions and evidence remain unchanged; current map has896 regions.
+
+Independent [review](../round-002/review.md) covers final actor/event, audio and conservative task graphs, root/stack/bank preconditions, counted records, source/end descriptors, palette/direction/sprite/sound consumers and generic patterns. [Fresh checks](../round-002/independent-review.json) compare12,934 distinct graph views to configured-binary decoding and immutable physical identities; additional spans independently decoded. [Exact accepted annotations](../round-002/annotation-plan.json) deduplicate all overlaps and existing bytes. New fixed-bank Code views use `[null,null,14,15]`; lower-window Code has concrete effective bank pairs and CPU aliases. Structural role and reachability remain separate.
+
+One narrow correction: broad `additional_code` EA73..EB2F included physical1EB3F=$01 after the actual RTS at1EB3E. Reject that Code byte; accept generic non-code prefix adjoining the established stride table1EB40. Its two-byte encoding cannot fit before known Data; original meaning unresolved. Final control graph already excluded it. Historical proposals and evidence preserved. No other proposed physical byte rejected, and no new reachability assertion.
+
+Only unknown: **physical `$008380` (33664), length1, value `$60`; CPU `$8370`, banks `[4,5,14,15]`**. Standalone empty routine versus palette-pool boundary remains ambiguous. [Primary residual review](../redirect/round-001-a/residual-08380-review.md) remains sound: inactive palette pointers can alias the pool end; no independent routine/body or additional palette extent. Artificial PC/invalid bank-section tests would not discriminate. An additional structural entry/boundary constraint is needed. No productive runtime frontier is currently known.
+
+R1-DISPATCH and R1-DATA-CONSUMERS verified for the supported connected batch. R1-ENDING saved artificial happy-ending evidence reused; representative later-stage/final-boss/ending scenarios already recorded. No unchanged startup replay or new runtime needed. Natural ending, separate credits and full compatibility are not claimed. [Per-bank counts](../round-002/classification-counts.json), [exact complement](../round-002/unknown-ranges.json), lead outcomes and phase/frontier persisted in progress/investigation/leads.
+
+`map.validate`, save/load/export succeeded. Fresh **pass-002** checkpoint validates, generates and rebuilds byte-identically: [verification](../pass-002-verification.json), `maps/pass-002.json`, `generated/pass-002`. Map/state SHA256 `c201acecbfa34233f163e245301b4c6b9c53b7d9fbf027bf9f1c6c5cdc69423e`. ROM remains `fbd02d2c92b623e23b08cd56c4a1960cbe2d3a24314a7a086a9e5688e1decd08`; maintained commentary/source/game.asm remains `d61314997dd1cbd6691e045fe3859e7c9c6956c3113c993d78ae9129c54b5feb`.
+
+Next phase: full current-source commentary for the expanded map, preserving maintained work. Correct event `$80` wording (returns), screen stride (240 bytes), and this1EB3F boundary. Retain final-editorial note about numeric-zero SOUND_FLAGS alias. Previous commentary gate covers pass-001; final editorial audit remains pending. Only this disassembly phase performed.
+
+No new toolkit issues; existing confirmed NES-001 buttons-array workaround only, no blocker ([report](../toolkit-issues.md)). No toolkit edits, ROM edits, archive, cleanup/deletion, publication or commit. Free22GiB; scratch448KiB. All internal state/source/assets remain local.

@@ -1,0 +1,20 @@
+# Round03 commentary
+
+Current-source readability is complete for pass003. The entire prior commentary is preserved at ../analysis/round-03/commentary-before. All502 valid prior units and sound prose were retained; all37506 newly classified bytes (7610 code/29896 data), affected boundaries and concrete older stale-gap/context defects were reviewed. No classified-source readability backlog remains.
+
+Full inventory:9905 scaffold records and1849 reviewed units (502 carried,140 new physical-run units,1207 semantic structures). Source covers all22114 code bytes,108972 data bytes and131072 CHR bytes, plus honest notes for the two Unknown bytes. The138 internal-entry explanations and physical data anchors describe meaningful routines, sprite grids/arrays, music/SFX formats, response vectors and strings independently of map slicing. Instruction/source walk spans262160 bytes exactly. Source references and unit dependencies were refreshed; final editorial audit stays pending.
+
+Specific corrections include set-one43 frame words versus16 shared geometry cells, 17-byte sprite descriptors, universal three-byte music events, shared tempo/SFX zero bytes,109 nine-contact response vectors and65 text pointers comprising one RAM/64 ROM strings. Physical100EA retains one BIT storage copy with alternate LDY entry80DB and both contracts. Mapper register two/three callbacks are explained as physical4/5 and6/7. Concrete older unsupported-gap prose was revised. Scene-history byte shifting beyond its nominal record array is now described as encoded rather than silently normalized.
+
+Fresh final verification ok=true,byte_identical=true; source SHA256 36fa4083c9ac213e3d2f595859446e2693726b52d4c85b6bdf5e5247dccf3a10. reading-after.asm refreshed; reading-before.asm now reflects frozen pass003 baseline. Map/state/baseline SHA2565b9357525e35ae6f54f0f3193d3b221b67b45ad64779a668df91b96d612020cd; original ROM unchanged. Local script errors (duplicate control label and omitted noninstruction lines) were corrected before final verification; failed intermediate output is preserved under round-03. No toolkit, classification, ROM, archive or publication changes.
+
+Classification remains262158/262160 (rounded100.00%, incomplete): physicalCE09/DEEB stay Unknown. uncertainties.md and ../analysis/handoffs/round03-commentary.md preserve exact mechanics and unresolved meanings. Whole-ROM classification, natural reachability and final editorial/archive acceptance remain separate. No new gameplay run or compatibility claim.
+
+
+## Final editorial acceptance
+
+Editorial current-source acceptance is complete. Reused sound1849-unit/9905-scaffold review, then repaired concrete requestedMusic/actor-control contradictions; added26 descriptive internal-entry names and a shared SFX cursor-commit label; corrected pressed-control terminology and stale/repeated prose. All prior source/metadata preserved at ../analysis/final-editorial/before-editorial.tar.gz. Scope and findings: editorial-audit.md; exact labels and independent reference/hash checks: ../analysis/final-editorial/.
+
+First final audit exposed older string-only nested unit references; all11137 now resolve to the same1849 reviewed inventory records without added physical claims. Final authorized audit passed ok=true,byte_identical=true,editorial_audit=true;9905scaffold records/11137embedded unit records checked. Fresh reading-after.asm was refreshed by audit. Source SHA256 38b707ad682c1d836eba094efc68be1e7f0aa6a4f1a166254aecef249257ecb7. All22891source references in range; embedded records match top-level inventory. Input ROM, current map/state, frozen baseline and phase1-state remain unchanged.
+
+Structural terminal incomplete remains262158/262160classified bytes, exact Unknown CE09/DEEB; coordinator accepted corrected a02 rationale. Editorial acceptance does not establish whole-ROM classification, natural progression or compatibility. Existing NES-001 is nonblocking; no new toolkit issue or toolkit change. No archive execution, deletion or publication occurred. Final handoff: ../analysis/handoffs/final-editorial.md.

@@ -1,0 +1,6 @@
+# Redirect004 plan and changed inference
+Input pass-004-classified: 524285/524304 classified; exact unknown complement19bytes, not complete. Current-source readability gate complete; sourceSHA97c7035043270298e7af316f79601333775a6490be946e3bb9b719757b64f122.
+
+Prior barrier: redirect003 residual-review retained CF/D6 because no accepted CFG edge enters them and no supported extent was asserted. Changed method: distinguish CPU Code from VM-associated Data, and combine independent frame boundaries, in-frame target identities, accepted interpreter operand semantics and repeated compiler-position suffix patterns. Do not require VM reachability or original compiler algorithm to infer generic noncode storage. Inspect exact bytes/current neighboring contracts; no unchanged graph scan/runtime replay.
+
+Discriminating result: bounded CF/D6 suffix/gap consistent with same-frame VM storage and incompatible with a complete native decode across established boundaries supports Static Data; an independent native entry/operand contract or unresolved extent defeats that localized claim. Stop before asserting actual VM entry, original generator or natural reachability. Review remaining RTS, index tags and synthetic RTS marker NOPs separately.

@@ -1,0 +1,13 @@
+# Commentary uncertainties — round 001
+
+All current classified source has been reviewed. The 132 Unknown intervals remain structurally Unknown; boundary notes preserve exact storage and explain that referenced fragments may exist inside an unclassified gap. Consumer interpretation does not silently classify such a gap.
+
+- Saved captures establish the Ecto car system in physical PRG banks 0/1, river/Statue in 2/3 and foot/museum in 4/5. Initial scene-prefix mistakes were corrected consistently across source, aliases and review before handoff. Static entry contracts and artificial reachability do not establish natural use of every handler.
+- Car collision and weapon behaviors use two indirect handler domains near CPU $A026 and $A4F4 (physical banks 0/1). Their type-specific targets and complete metadata extents remain the structural redirect question R001. Generic object field aliases retain addresses when the mechanical role remains unresolved.
+- River state dispatch at CPU $8770, formation steering and secondary-action behavior have known mechanics but incomplete game meanings. The B-button object is named as a secondary action rather than assuming a particular weapon. Script values and the damage/progress threshold field need further interpretation; described flag and countdown behavior is established statically.
+- Foot-stage dispatch near CPU $A185/$A1CD selects active-object and spawn handlers from separate tables. Dynamic obstacle, auxiliary capture-effect and projectile mechanics are explained, but most target handlers and some object-type meanings remain unresolved. A user-visible identity for each auxiliary action is not claimed.
+- Audio sequence, instrument, period, effect-preset and sample descriptor consumers are explained in the fixed bank. Most referenced table extents are still Unknown; no audio/resource classification was added. The zero-page instrument and stream pointers are scratch contracts and are reused by scene logic.
+- Thirteen screen/palette pairs have proven transfer extents. Their names are stable indices, not invented scene identities. CHR tiles retain their bitplane/storage description without speculative asset names.
+- Credits control bytes and centered row parsing are explained statically. Natural credits entry remains unobserved in the saved scenario ledger. Sprite-zero polling in several presentation/gameplay paths depends on the intended PPU setup; no full hardware compatibility follows.
+
+Further research should follow the existing redirect leads. Uncertainty here is documented interpretation, not pending current-source readability. Final editorial acceptance remains a separate pending gate.

@@ -1,0 +1,6 @@
+# Ready redirect003 handoff frontier
+Research complete for current actionable batch, not terminal exhaustion. Input unchanged pass-003-classified460280classified/64024unknown. Review findings.md, proposal-manifest.json/novel-ranges.json, audit.json, unknown-ledger.json and residual-review.md. NewStatic proposals64005bytes/571intervals;accepted0. Only projected19unproposedbytes remain after full acceptance.
+
+Next phase: independent disassembly review and map annotation of supported intervals. Audit specific indexed-plane bounds, native/compiler entry/inline contracts, explicit bank producers, exact PHP/RTI vsRTS+1 return semantics and per-interval genericData patterns. Reject/split locally if needed. Then full current-source commentary and redirect. Correct editorial defects in old E9D5/F116 NOP comments after acceptance. Do not skip remaining gates or call this terminal.
+
+No further runtime route is available in configuredmapper5 debugger. Existing NES-001 unchanged. ROM/map/state/source hashes frozen in identity/audit. No toolkit edits/deletion/publication. Scripts write research records only. package.py regenerates proposals from saved evidence; running it also resets pattern-review per-interval enrichment, so preserve enriched current file or repeat recorded enrichment only when claims change. native graph scripts already ran; do not replay unchanged.

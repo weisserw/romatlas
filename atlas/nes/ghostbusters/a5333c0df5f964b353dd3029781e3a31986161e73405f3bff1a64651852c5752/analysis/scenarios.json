@@ -1,0 +1,103 @@
+{
+  "version": 1,
+  "round": 1,
+  "context": {
+    "prg_banks": [
+      0,
+      1,
+      2,
+      3
+    ]
+  },
+  "milestones": [
+    {
+      "milestone": "title and legal credits",
+      "status": "visited",
+      "route": "No-input attract progression to frame1648. Earlier button/pressed fields were silently ignored (NES-001); correct input API uses full buttons array.",
+      "evidence": [
+        "round-001/title.png",
+        "round-001/intro-end.png",
+        "round-001/title.snapshot"
+      ],
+      "artificial": false
+    },
+    {
+      "milestone": "city map",
+      "status": "visited",
+      "route": "At frame1648 buttons=[start] port1 for120 frames; release buttons=[] for120 ->1888 city. Natural right30 ->1918, right25 ->1943; up90 ->2033 blocked away from street intersection. All no-input/ordinary inputs until2033.",
+      "evidence": [
+        "round-001/city.png",
+        "round-001/city.snapshot",
+        "round-001/pre-shortcuts.snapshot"
+      ],
+      "artificial": false
+    },
+    {
+      "milestone": "road driving and shop",
+      "status": "visited",
+      "artificial": true,
+      "route": "Import pre-shortcuts.snapshot(frame2033);buttons=[];RAM6E..6F=[94,14];wait2;A+Up120 ->2155 road113m;A30;Up+Left180 ->2365 road3m;Up+Right120 ->2485 shop. A20,release2,Down10,Start60 ->2577 city. Max7M ticks/10-15s per120frames;10M/15s per180frames.",
+      "observed_result": "Road steering/acceleration, shop item purchase and navigation; vacuum bit$36=1.",
+      "evidence": [
+        "round-001/shop.png",
+        "round-001/road-after-drive.png",
+        "round-001/shop-interior.png",
+        "round-001/shop-interior.snapshot",
+        "round-001/post-shop.snapshot"
+      ]
+    },
+    {
+      "milestone": "Zuul stairs",
+      "status": "visited",
+      "artificial": true,
+      "route": "Import pre-shortcuts.snapshot;buttons=[];RAM6E..6F=[70,62],56..59=[0,0,0,9],5A..60=[0,0,0,0,2,0,0],36..37=[255,255];wait2;A+Up180;Up180;release300 ->2695 stairs. A+Right10,release2,A10 ->2717.",
+      "observed_result": "Building11 route and initialized stairs; representative stepping/fire controls exercised.",
+      "evidence": [
+        "round-001/zuul-after-drive.png",
+        "round-001/stairs.snapshot",
+        "round-001/stairs-exercised.ppm"
+      ]
+    },
+    {
+      "milestone": "rooftop boss",
+      "status": "visited",
+      "artificial": true,
+      "route": "At2717 RAMD6=[23];release180 ->2897 rooftop. A+Right requested10frames with trace0capacity/1M ticks/5s timeout actual8 ->2905;traceoff,A90 ->2995.",
+      "observed_result": "Initialized Gozer rooftop; player movement and attack sampled.",
+      "evidence": [
+        "round-001/rooftop.png",
+        "round-001/rooftop.snapshot",
+        "round-001/rooftop-execution.json",
+        "round-001/pre-ending.snapshot"
+      ]
+    },
+    {
+      "milestone": "win and ending",
+      "status": "visited",
+      "artificial": true,
+      "route": "At2995 pre-ending.snapshot,buttons=[];RAM0669=[1];release180 ->3175 beam;release300 ->3475 ending;release300 ->3775 continued text. max15M/20s per300frames.",
+      "observed_result": "Victory sequence and complete CONGLATURATION text rendered. Natural victory not proved.",
+      "evidence": [
+        "round-001/ending-transition.png",
+        "round-001/ending.png",
+        "round-001/ending.snapshot",
+        "round-001/ending-text.snapshot"
+      ]
+    },
+    {
+      "milestone": "ghost capture",
+      "status": "visited",
+      "artificial": true,
+      "route": "Import pre-shortcuts.snapshot;buttons=[];RAM6E..6F=[70,14],36..38=[255,255,3],8B=[32];wait2;A+Up180;Up+Right300;release ->2515 capture. A+Left60 then B+Right60,release. Final A2 under trace0capacity.",
+      "observed_result": "Active building2 initialized street-side capture with ghosts and two players; movement/selection/attack exercised. Earlier [58,14] attempt stayed city (intersection); [82,14]A+Right attempt showed NEED A BEAM.",
+      "evidence": [
+        "round-001/capture-corrected.png",
+        "round-001/capture-corrected.snapshot",
+        "round-001/capture-exercised.ppm",
+        "round-001/capture-execution.json",
+        "round-001/capture-final.snapshot"
+      ]
+    }
+  ],
+  "budgets": "All frame requests bounded;2frames max200k/2-5s;10 max1M/5s;20-30 max1.2-2M/3-15s;60 max4M/7s;90 max5M/10s;120 max7M/10-15s;180 max10M/15s;300 max15M/20s. Every input list replaces all port1 held buttons. Effective PRG[0,1,2,3]. Trace drops/detail caps do not constitute observation of inferred code."
+}

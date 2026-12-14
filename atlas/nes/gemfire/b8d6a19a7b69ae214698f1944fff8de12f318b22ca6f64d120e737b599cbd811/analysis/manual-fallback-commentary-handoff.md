@@ -1,0 +1,12 @@
+# Manual fallback commentary handoff
+
+Checkpoint pass-007-manual-fallback. Full current-source readability and targeted final editorial review complete; no known backlog or deferred readability ranges. Entire prior commentary preserved under analysis/round-7/commentary before changes. Valid 2940 scaffold reviews, 2517 units and 5472 source references retained. Four changed records use current map IDs/kinds/phase-1 metadata; all other boundaries and dependencies unchanged. Source edits replace only four uncertainty notes, preserving line identities, bytes, useful labels/comments and prior final editorial fixes.
+
+Coverage: 100.00% (524304/524304 map-designated; zero Unknown); 524300 Static plus four user-authorized Manual generic Data bytes at physical 253770, 260431, 260775 and 261828. Their underlying code/data role and exact consumer/view boundaries remain unresolved. Generic designation is not new structural evidence. Source and review explain this distinction; prior bounded inspection/terminal reasoning reused. No invented names, views or semantics. NES-001 mapper5 runtime limitation and three unresolved complementary-bank jumps unchanged.
+
+Reproducible reconciliation and inventory: analysis/commentary-007/reconcile.py and coverage.json. Source SHA256 224db7450fc26bb451cdce66fd44db9441e5d000719f209386bf62a026f3ea7a; prior source 755bfe5f3723e0666b74fd0a824d193128792f367c56e733af5d3512493df5fa preserved. Initial fresh verification passed byte-identically and reading copy refreshed; final audit evidence follows below.
+
+No ROM or toolkit edits, deletion, archive or publication. All generated source/assets remain local. Disk inspected: 24 GiB available; preserved prior commentary 23 MiB. No cleanup required.
+
+
+Final gate PASSED: original unmodified command `python3 /root/romatlas/scripts/commentary.py audit .` returned ok:true, byte_identical:true, reviewed_regions2940, reviewed_units2517, editorial_audit:true. Log analysis/commentary-007/original-audit.log; current report commentary/audit.json. Then `python3 /root/romatlas/scripts/commentary.py verify .` passed byte-identically again (post-audit-verify.log), and `read .` refreshed reading-after.asm (post-audit-read.log). All completed successfully; source hash unchanged224db7450fc26bb451cdce66fd44db9441e5d000719f209386bf62a026f3ea7a. Reading copy SHA256 7006c958ccf185711db616d54c0a6d2ac663157029ffdfc7bf120e00216af045. No known backlog.

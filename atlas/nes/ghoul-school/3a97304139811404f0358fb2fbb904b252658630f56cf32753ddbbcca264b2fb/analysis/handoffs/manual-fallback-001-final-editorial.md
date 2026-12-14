@@ -1,0 +1,9 @@
+# Separate manual-fallback final editorial handoff
+
+Final current-source editorial acceptance and strict configured audit passed. Actual review reused the valid prior full review and inspected all changed fallback notes, exact physical boundaries and adjacent dependencies; no source repair or new semantic claim was needed. Independent current-map/source inventory checks cover 9905 scaffold records, 1849 meaningful reviewed units and 11137 matching embedded unit records. All 22891 reference occurrences across scaffold, embedded and top-level units resolve (11754 scaffold/top-level; 21042 scaffold/embedded).
+
+The updated map partitions all 262160 bytes: 22114 Code, 108974 Data including header, 131072 CHR/Image. Exact CE09/52745 and DEEB/57067, length one each, are user-directed generic Data with Manual provenance. Orphan RTS versus scalar/separator remains unresolved. These two bytes are separately reported from evidence-backed classification; no Static/Observed, noncode, reachability or compatibility claim follows. All other 9903 map regions remain unchanged.
+
+Configured commentary.py audit returned ok=true, byte_identical=true, editorial_audit=true; checked 9905 regions and 11137 embedded records, performed fresh verify and refreshed reading-after.asm. Source SHA256 remains 6c216b7c70581757a4ab1181b6351729fb5e9fd62ef7b0b6268552d70933cae7; map/state/baseline SHA256 remains 072856e61c6f748849d21558b115356feffb90916539e1a7df916c871465990a. Post-audit protected-artifact hashes unchanged. Assessment, independent checks and audit copy: ../final-fallback-editorial/.
+
+No pending readability/editorial inventory remains. Historical final-editorial/terminal artifacts and preserved commentary-before remain untouched. No ROM/source bytes, toolkit, research redirect, archive execution, deletion or publication. Coordinator final verification and archive-option reconciliation remain separate next actions.

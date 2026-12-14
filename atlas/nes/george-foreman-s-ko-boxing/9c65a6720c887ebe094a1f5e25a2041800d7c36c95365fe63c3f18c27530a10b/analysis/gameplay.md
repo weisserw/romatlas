@@ -1,0 +1,8 @@
+# Game familiarization
+Actual copyright frame identifies George Foreman's KO Boxing, 1992 Acclaim, Beam Software. NES MMC3; exact region/revision not independently verified.
+Manual: https://www.digitpress.com/library/manuals/nes/George%20Foreman%27s%20KO%20Boxing.pdf (pages 4–10; consulted 2026-12-13). One Player championship, Two Player (Foreman vs Luciano), Password continuation. Password uses 12 outer digits, SELECT changes center digit, arrows select position, A commits, START submits. A/B punches, Up+A/B jabs, Down blocks, left/right dodge, SELECT superpunch, START fight/pause.
+Corroborating route guide: https://gamefaqs.gamespot.com/nes/587299-george-foremans-ko-boxing/faqs/79460/basics . No ROM/assets downloaded. Controls not yet confirmed in live fight.
+
+Runtime note: NES `emulator.input` takes complete `buttons` array and port; shared protocol's button/pressed example is not NES API. Earlier startup scripts supplied ignored button/pressed fields and therefore only observed attract sequence. Corrected recipe pending.
+
+Confirmed live: actual one-player match, jabs/punch/block/dodge/select inputs; stage index4,8,11 initialize distinct later opponents and fights, final Larry Scott. Artificial winner advance reaches credits. Source shows championship indices0..11; web SNES 15-fight codes must not be assumed valid NES routes. NES-oriented code page https://gamefaqs.gamespot.com/sms/651105-george-foremans-ko-boxing/cheats includes a separately labeled NES section with Scott password; not tested here. Manual two-player fighter-selection claim differs from third-party basic guide; source contains selectable12-fighter profile loop, runtime menu only pending. No full compatibility claim.

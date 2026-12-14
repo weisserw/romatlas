@@ -1,0 +1,7 @@
+# Redirect006 phase and retry gate
+
+Input pass-006-classified; current-source commentary gate COMPLETE, 2940 entries/2517 units. Read only redirect phase prompt, evidence-policy/workflow/workspace rules, current compact handoff, progress/leads/toolkit/gameplay/scenarios and decisive redirect003/004/005 evidence. No map/source/ROM/toolkit mutation authorized.
+
+Question: do the four exact residual singletons admit a corrected structural inference once actual reachability is separated from role? Prior barrier: singleton RTS and three skipped EA return markers. Review the actual current bytes/stack contracts, not historical exhaustion labels. Changed method under consideration: common three-site template plus independently supported return precondition, or generic reserved backing storage without proving original linker semantics. Discriminating result must support code versus data, not merely placement, legal decoding or successful artificial entry. Stop if both concrete interpretations predict every available constraint; do not replay unchanged runtime or whole-ROM searches.
+
+Exact complement refreshed from internal regions; four bytes. Disk available24G; scratch28K; no cleanup. Primary excerpts include current neighbors and accepted PHP/RTI countercomparison. No promising revised method survives; see rejection-review.md. Terminal assessment is submitted for coordinator reasoning inspection, not a claim of ROM completion. Final editorial audit remains a separate next gate after that inspection.

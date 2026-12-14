@@ -1,0 +1,209 @@
+{
+  "version": 1,
+  "scenarios": [
+    {
+      "id": "S01",
+      "milestone": "copyright/title",
+      "status": "visited",
+      "recipe": "Fresh emulator; trace enabled Instruction/BankSwitch capacity1000;20frames max10000000 ticks timeout30000ms. No buttons.",
+      "observed_result": "copyright game identification; startup banks change [0,1,14,15] -> [14,5,0,15]",
+      "evidence": [
+        "round1/explore.py",
+        "round1/title2.png",
+        "round1/startup-summary.json"
+      ],
+      "artificial": false
+    },
+    {
+      "id": "S02",
+      "milestone": "attract sequence",
+      "status": "visited",
+      "recipe": "S01 snapshot; menu.py/menu2.py preserve attempted legacy button/pressed calls, which NES ignores; untraced bounded frame waits.",
+      "observed_result": "Acclaim/Beam/title screens only; do not count inputs as actual gameplay.",
+      "evidence": [
+        "round1/menu.py",
+        "round1/menu2.py"
+      ],
+      "artificial": false
+    },
+    {
+      "id": "S03",
+      "milestone": "one-player profiles/main event",
+      "status": "visited",
+      "recipe": "Restore menu-2.snapshot.json; Start buttons array2frames/release90frames repeated4 times (play.py).",
+      "observed_result": "One Player option, Foreman/opponent profile, Main Event Luciano card.",
+      "evidence": [
+        "round1/play.py",
+        "round1/play-0.png",
+        "round1/play-1.png",
+        "round1/play-3.png"
+      ],
+      "artificial": false
+    },
+    {
+      "id": "S04",
+      "milestone": "initial live boxing and mechanics",
+      "status": "visited",
+      "recipe": "fight.py two Start2/release30 bounded traced attempts; mechanics.py restorefight-1 then120frames untraced; A,Up+B,Down,Left,Right,Select each4frames traced then release.",
+      "observed_result": "Actual ring at2:57 and representative inputs.",
+      "evidence": [
+        "round1/boxing.png",
+        "round1/mechanics.py",
+        "round1/mechanics-contexts.json"
+      ],
+      "artificial": false
+    },
+    {
+      "id": "S14",
+      "milestone": "later championship bout 4",
+      "status": "visited",
+      "recipe": "shortcuts.py/late.py: restoreboxing snapshot; clearbuttons; RAM0362=4,0349=1; finishoperation; PC=ED9A stackFF;6tracedframes; Start2/release90 repeated3; saved card; fourthStart2/release180; Up+A4tracedframes thenrelease.",
+      "observed_result": "Distinct opponent profile/card and live ring confirmed; final stage11 Larry Scott.",
+      "evidence": [
+        "round1/shortcuts.py",
+        "round1/late.py",
+        "round1/late-4-fight.ppm",
+        "round1/late-4.snapshot.json"
+      ],
+      "artificial": true
+    },
+    {
+      "id": "S18",
+      "milestone": "later championship bout 8",
+      "status": "visited",
+      "recipe": "shortcuts.py/late.py: restoreboxing snapshot; clearbuttons; RAM0362=8,0349=1; finishoperation; PC=ED9A stackFF;6tracedframes; Start2/release90 repeated3; saved card; fourthStart2/release180; Up+A4tracedframes thenrelease.",
+      "observed_result": "Distinct opponent profile/card and live ring confirmed; final stage11 Larry Scott.",
+      "evidence": [
+        "round1/shortcuts.py",
+        "round1/late.py",
+        "round1/late-8-fight.ppm",
+        "round1/late-8.snapshot.json"
+      ],
+      "artificial": true
+    },
+    {
+      "id": "S21",
+      "milestone": "later championship bout 11",
+      "status": "visited",
+      "recipe": "shortcuts.py/late.py: restoreboxing snapshot; clearbuttons; RAM0362=11,0349=1; finishoperation; PC=ED9A stackFF;6tracedframes; Start2/release90 repeated3; saved card; fourthStart2/release180; Up+A4tracedframes thenrelease.",
+      "observed_result": "Distinct opponent profile/card and live ring confirmed; final stage11 Larry Scott.",
+      "evidence": [
+        "round1/shortcuts.py",
+        "round1/late.py",
+        "round1/late-11-fight.ppm",
+        "round1/late-11.snapshot.json"
+      ],
+      "artificial": true
+    },
+    {
+      "id": "S30",
+      "milestone": "ending/credits",
+      "status": "visited",
+      "recipe": "late.py restorelate-11;clearbuttons;finishoperation;RAM0362=11,034B=0;PC=EE44 stackFF;8tracedframes;Start2/release120 then2tracedframes repeated3.",
+      "observed_result": "Ending credits actual rendered Game Design & System names.",
+      "evidence": [
+        "round1/late.py",
+        "round1/ending-2.png",
+        "round1/ending-last.snapshot.json"
+      ],
+      "artificial": true
+    },
+    {
+      "id": "S31",
+      "milestone": "intermediate belt/password award",
+      "status": "visited",
+      "recipe": "belt-v2.py: restoreboxing snapshot;clearbuttons;oneoperation;RAM0362=3,034B=0;PC=EDD9,stackFF;2tracedframes;9bounded60frame batches alternatingrelease/start.",
+      "observed_result": "Clean Foreman postbout portrait, PASSWORD award and next-opponent Sonny Joe Dukes profile. Belt artwork not separately captured. Artificial transition, no natural full victory claim.",
+      "evidence": [
+        "round1/transitions.py",
+        "round1/belt.ppm",
+        "redirect/round1-20261213/belt-v2.py",
+        "redirect/round1-20261213/belt-clean-results.json",
+        "redirect/round1-20261213/belt-clean-3.png",
+        "redirect/round1-20261213/belt-clean-8.png"
+      ],
+      "artificial": true,
+      "attempt_history": [
+        {
+          "status": "attempted",
+          "recipe": "transitions.py restoreboxing;0362=3,034B=0;PC=EE44 stackFF;6traced+120untraced+2tracedframes.",
+          "observed_result": "Corrupt graphics: missing postbout cleanup/sceneNMI prerequisite. Do not infer belt visited; redirect must establish clean finish contract.",
+          "evidence": [
+            "round1/transitions.py",
+            "round1/belt.ppm"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S32opponent",
+      "milestone": "opponent knockdown/recovery",
+      "status": "visited",
+      "recipe": "transitions.py cleanboxing snapshot;RAM036F=0;6traced+120untraced+2tracedframes,buttons released.",
+      "observed_result": "Count screen and boxer absence/recovery observed.",
+      "evidence": [
+        "round1/transitions.py",
+        "round1/opponent-energy-zero.ppm"
+      ],
+      "artificial": true
+    },
+    {
+      "id": "S32foreman",
+      "milestone": "foreman knockdown/recovery",
+      "status": "visited",
+      "recipe": "transitions.py cleanboxing snapshot;RAM036E=0;6traced+120untraced+2tracedframes,buttons released.",
+      "observed_result": "Count screen and boxer absence/recovery observed.",
+      "evidence": [
+        "round1/transitions.py",
+        "round1/foreman-energy-zero.ppm"
+      ],
+      "artificial": true
+    },
+    {
+      "id": "S40",
+      "milestone": "two-player mode",
+      "status": "visited",
+      "recipe": "modes.py restoreplay-0 optionmenu;Down2/release2 thenStart2/release6traced+90untraced.",
+      "observed_result": "Two Player choice led to fighter profile; source-backed selectable profiles exist, actual second-controller fight not exercised.",
+      "evidence": [
+        "round1/modes.py",
+        "round1/two-player-menu.png"
+      ],
+      "artificial": false
+    },
+    {
+      "id": "S41",
+      "milestone": "password editor/invalid result",
+      "status": "visited",
+      "recipe": "modes.py optionmenu Down2/release2 twice;Start2/release6traced+90untraced;Select,release,A,release,Right,release,Start each2tracedframes;release60untraced.",
+      "observed_result": "Password editor, digit selection/commit/move and INVALID PASSWORD response confirmed.",
+      "evidence": [
+        "round1/modes.py",
+        "round1/password-menu.png",
+        "round1/password-result.png"
+      ],
+      "artificial": false
+    },
+    {
+      "id": "S50",
+      "milestone": "natural full championship victory",
+      "status": "deferred",
+      "recipe": "Requires sustained skilled play or verified clean bout-ending shortcut.",
+      "observed_result": "Artificial later/ending visits satisfy representative exploration but do not prove a natural full run.",
+      "evidence": [
+        "round1/late.py"
+      ],
+      "artificial": false
+    }
+  ],
+  "review_history": [
+    {
+      "phase": "round2-disassembly",
+      "result": "Reused broad prior natural/artificial progression and successful clean EDD9 award route; no repeated startup or failed EE44 route. No new execution observations. All bytes classified statically; full natural championship remains unclaimed.",
+      "evidence": [
+        "redirect/round1-20261213/belt-clean-results.json",
+        "round2/structural-review.md"
+      ]
+    }
+  ]
+}

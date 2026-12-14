@@ -1,0 +1,17 @@
+# Round02 independent disassembly review
+
+Input pass-001. Primary ROM re-read; independent data reconstruction in validate_data.py/data-validation.json. All proposed Code decoded afresh with exact physical mapping in proposal-decodes.json and inspected for coherent actor/scene/room contracts, branch targets, table barriers and returns. No annotation yet at this review checkpoint.
+
+R1-L01 supported:12 origins reconstructed directly from fixed PRG/pointer arrays; five count-sized metatile arrays, palette16 and 4+192*k column blocks. Full proposed container unions reconstructed from records length4+width and bounded column IDs. Set5 selector36 is excluded as room interpretation at next independent header1586E. Four and one extra seven-byte records fill bounded suffixes.123 exit origins independently resolve6+4*k, ending4FCA at accepted uniform FF.40 offsets192*i and16 offsets12*i match. No height=1 or attribute<=3 constraint is claimed: these were unnecessarily strong exploratory validation assumptions removed after direct counterexamples; structural grammar does not depend on them.
+
+R1-L02 supported:8 family pointers all8A86; timer2/substate clearing plus advance-before-read and terminal wrap exclude biased row0. Actual8B26..8B67 and8D22..8D2B contain supported high/low handler records and terminators,7 timer frame bytes start8B07 after accepted RTS. Fresh decoded actor30/3A/4A/4F/spawn bodies preserve their X/Y/slot and branch contracts; frame/velocity indices have bounded domains. Static only; no new natural reachability.
+
+R1-L03 supported:all8 physical9-byte templates exactly match. Annotate seven lower aliases in separate6-byte store-terminated and3-byte JMP blocks; do not propagate old upper-bank mapping through MMC1 reset. Six following bytes are vector-shaped data, not IRQFFFF code. Final FFF7 JMP uses[0,1,14,15].
+
+R1-L04 supported:handler-derived lengths parse61/158/70 commands exactly across rootsDF18/DFD2/E1CB to E2EB. Last celebration command jumpsE2AF. Initializers push low then high; TSX setter reads stack+4/+3.13-entry split handler tables, two mask pairs and missing handlers/trampoline have bounded independent contracts. All new Static, fixed banks[12,13,14,15].
+
+R1-L05 supported:ten split pointers resolve seven origins spaced1040. Accepted upload copies palette16 then4*256 screen bytes. Celebration literalAD49 copies1024. Intervening16 bytes are palette-like generic data with0F every fourth byte and all six-bit colors, bounded between independently fixed containers; no specific palette consumer is claimed. Prior wording 'repeated' means repeated palette-record pattern, not identical quartets.
+
+R1-L06 supported:fresh decodes verify preset0110..0280 falls into shared16-slot flag pass, conditional transition fields and three carry-sensitive camera return continuations. ResolveMapColumn may change lower mapping; fixed-bank code persists, data consumers require selected layout bank. Entry context[2,3,14,15] is a supported precondition, not a post-call preservation claim.
+
+Frontier: accept only currently unknown intersections (42796 proposed new bytes); preserve all accepted region metadata. Then bounded static connected closure for ordinary supported return continuations and a new verified pass-002. Broad artificial later-area/ending scenarios from round01 remain valid and need no unchanged replay. Frozen commentary remains untouched.

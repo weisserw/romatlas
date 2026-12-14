@@ -1,0 +1,18 @@
+Current pass-004 status: separate final editorial review completed; configured strict audit passed with fresh byte-identical verification and refreshed reading-after.asm. Current assessment: ../analysis/final-fallback-editorial/assessment.md. The prior-map acceptance below remains historical. Current Manual Data fallback does not resolve the two singleton code/data meanings.
+
+# Final editorial acceptance
+
+Editorial review is complete for the current source. Reused the sound full pass003 review of 1849 meaningful units and 9905 physical scaffold records; this final gate did not impose a whole-source reread or reopen structural classification.
+
+Actual targeted inspection covered the source-wide inventory of routines continuing after return/jump instructions, naming/operand consistency for the $06CA song request, script opcode formats and call/stack contract, per-channel SFX initialization/event/cursor commit, modulation vectors/register preservation, player terrain flag handling, actor frame wrappers and paired/encounter/reflecting variants, scene selection/timer entries, sprite descriptor and geometry domains, music event/tempo boundaries, room-array uncertainty, and the two unknown-byte boundaries. Full metadata traversal checked reviewed status, summaries, valid source references and frozen scaffold identity. This combines reused human review with concrete current-source inspection; machine audit alone is not prose acceptance.
+
+Corrections:
+
+- Renamed script opcode 5 and the sound-menu setter to request music. Both write requestedMusic ($06CA); UpdateBankedMusic compares it with activeMusic and starts the requested song. Removed the contradictory actor-control interpretation from source/table prose and review metadata.
+- Named 26 previously explained but unnamed internal entries after returns/jumps: eight collectible-frame wrappers, player pressed/rising test, paired/encounter/reflecting actors, audio vectors/packed-volume/all-channel helpers, pulse/triangle SFX entries, scene input and timer entries. Added a named shared sound cursor commit and used it in the established branches/jumps. These remain within existing reviewed aggregate units; no new physical classification was inferred.
+- Corrected held-versus-pressed terminology for the player control-bit test, stale Round02 heading and overly broad binary-gap wording. Consolidated six repeated room-array explanations into short references to the first storage note, retaining field-layout uncertainty.
+- Remapped every review source reference after inserted labels/comments. Preserved all 1849 units, all 9905 scaffold records and prior review credit. The first final audit rejected the older string-only region unit references; resolved all 11137 references to their existing reviewed unit records, as required by the audit schema. No new review credit or physical claim was created.
+
+No known classified-source readability gap remains. Unknown game identities, exact animation/palette intent, some repeated actor parameter fields and natural progression remain explicit limitations. Physical $00CE09/$00DEEB remain Unknown under the independently accepted terminal incomplete assessment; this gate makes no new structural or compatibility claim. Existing NES001 remains nonblocking; no new concrete toolkit issue was found.
+
+The prior source and metadata are preserved in ../analysis/final-editorial/before-editorial.tar.gz. Initial hashes and the exact added-entry list are beside it. Final fresh rebuild/read-copy results are recorded in audit.json and the final editorial handoff. No archive execution, deletion, publication, toolkit or ROM/map/baseline edits occurred.

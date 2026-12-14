@@ -1,0 +1,15 @@
+# Archive document selection
+
+Prepared selection only; no archive execution, cleanup, publication or workspace deletion is authorized or performed.
+
+The coordinator inspected `/root/romatlas/scripts/archive.py`, specifically `FINAL`, `archive()` and its document-selection validation. On NES, `.sym` default names become `.json`. Additional selected documents must be existing workspace-relative Markdown paths beneath analysis/ or commentary/, excluding analysis/toolkit-issues.md. The script recognizes default final documents plus toolkit-issues and current commentary preparation instructions, and ignores Markdown beneath source/ or before/ while checking unrecognized documents. All other Markdown under both trees must be selected or explicitly omitted. The selection audit uses a full filesystem walk, including ignored historical directories.
+
+`archive-options.json` contains only the requested `documents` and `omitted_documents` arrays. Additional phase handoffs, accepted structural reviews, terminal rejection reasoning, final acceptance conclusions, and completed research plans/results/contracts are selected for preservation. Historical commentary progress and uncertainty records in both preserved round001 trees are selected as historical conclusions; neither sole prior source nor investigation history is removed.
+
+Only duplicate preparation instructions (AGENTS.md, prompt.md and workflow.md) inside the four preserved commentary snapshots are classified as disposable duplicate documents for omission. Their current counterparts remain script-recognized. These copied instructions contain no investigation conclusions or unique handoff results. Omission is selection metadata, not permission to delete local files. No final conclusions, rejection rationale or phase handoffs are omitted to satisfy the script.
+
+The script automatically handles default final progress/investigation/gameplay/uncertainty/editorial documents. Toolkit issues are deliberately script-recognized but excluded from additional archive documents by its contract; they remain local. The final read-only inventory/selection check is recorded in `analysis/archive-document-selection-check.json` and the completion audit. This validates document accounting, not an executed archive or a portable publication. Internal source, state, traces, checkpoints and assets remain local; no internal state is represented as a ROM-free sharing deliverable.
+
+## Authorized residual fallback retention
+
+The updated selection explicitly retains analysis/fallback-disassembly.md, analysis/fallback-commentary.md, the prior terminal handoff, and historical progress/uncertainty/editorial conclusions from the preserved pre-fallback commentary. The final terminal and editorial handoffs distinguish262156 evidence-backed bytes from four user-directed Manual Data bytes at42070+1,42761+2,115392+1. The prior ambiguity and explicit at-most10-byte authorization remain documented; no evidence-backed structural role is asserted for the fallback. Twelve duplicate preparation instruction files are omitted across the four preserved snapshots; their local files remain intact.

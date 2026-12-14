@@ -1,0 +1,11 @@
+# Round1 redirect complete
+
+**Supported proposal ready; no classification applied.** Input/current checkpoint pass-001-final2, map/state SHA25699f059a51d7659de9f85a717748645bffd7c41514da8511508647fde2dc21f82. Accepted classification stays311215/393232bytes,79.14%,82017unknown in104ranges.
+
+Combined proposal: **76848StaticData +5169StaticCode =82017unique unknown bytes**;43Data ranges,2345instruction starts. No conflicts; proposed residual0. Configured-binary re-decode of all2345starts passed. This is a full-complement proposal, not an acceptance/completion claim. ROM/map/state/readable source hashes unchanged.
+
+Review [attempt handoff](redirect/round1-20261213/handoff.md), [proposal](redirect/round1-20261213/proposal.json), [exact complement/dispositions](redirect/round1-20261213/unknown-ledger.json), and [validation](redirect/round1-20261213/proposal-code-validation.json). Handoff preserves exact primary evidence and conservative tests for generic bank0 data, repeated0A64 pairs, orphan records, standalone helper contracts, bank context and FA92 stack unwind. Reject/localize any unsupported subclaim while retaining the coherent remainder.
+
+L004: graphics/menu/script/animation consumer and independent bounds proofs. L005: return-aware fixed-slot, bank0 audio, bank13PPU, IRQ/NMI/mode and presentation graphs. NewL006: separate DMC/software4-bitPCM backing and bounded level lookup. NewL007:20exact1024-byte screen decodes plus73presentation records/54messages and residual data. L003clean EDD9 cleanup route reaches PASSWORD award and next opponent profile; old EE44 failure retained. Leads/scenarios/progress updated; no promising actionable structural continuation intentionally deferred. Semantics/original generators/natural full championship remain separate uncertainties.
+
+Next: independent disassembly review/apply supported subclaims, validate/save/export/new verified byte-identical checkpoint, full refreshed current-source commentary, coordinator final gates or localized redirect if needed. No toolkit issues found; no toolkit edits, archive/publish, deletion or active phase server/writer. All evidence/assets remain local. Do not replay finalize_records.py; its append operations are history.

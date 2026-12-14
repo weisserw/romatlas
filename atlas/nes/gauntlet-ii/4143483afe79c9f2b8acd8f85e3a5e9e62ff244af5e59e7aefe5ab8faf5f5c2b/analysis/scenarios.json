@@ -1,0 +1,506 @@
+[
+  {
+    "id": "R01-NATURAL",
+    "milestone": "title, copyright/select and level1",
+    "status": "visited",
+    "route": [
+      {
+        "buttons": [],
+        "frames": 143,
+        "note": "traced; initial180f request stopped after23f time budget then120f completed"
+      },
+      {
+        "buttons": [
+          "start"
+        ],
+        "frames": 2
+      },
+      {
+        "buttons": [],
+        "frames": 60
+      },
+      {
+        "buttons": [
+          "a",
+          "start"
+        ],
+        "frames": 360
+      },
+      {
+        "buttons": [
+          "up"
+        ],
+        "frames": 2
+      },
+      {
+        "buttons": [],
+        "frames": 2
+      },
+      {
+        "buttons": [
+          "a"
+        ],
+        "frames": 2
+      },
+      {
+        "buttons": [],
+        "frames": 12
+      },
+      {
+        "buttons": [
+          "up",
+          "start"
+        ],
+        "frames": 60
+      }
+    ],
+    "budgets": {
+      "max_operations": 20000000,
+      "timeout_ms": 30000
+    },
+    "observed": "Gauntlet II title, character selection, Warrior level1 at frame643. Initial title fixed wait not bypassed.",
+    "evidence": [
+      "analysis/round01/level1.ppm",
+      "analysis/round01/level1.snapshot"
+    ],
+    "artificial": false
+  },
+  {
+    "id": "R01-COMBAT",
+    "milestone": "level1 movement, ranged attack, magic attempt",
+    "status": "visited",
+    "route": [
+      {
+        "buttons": [
+          "right",
+          "a"
+        ],
+        "frames": 45
+      },
+      {
+        "buttons": [
+          "down",
+          "a",
+          "b"
+        ],
+        "frames": 45
+      },
+      {
+        "buttons": [
+          "left",
+          "a"
+        ],
+        "frames": 45
+      },
+      {
+        "buttons": [
+          "up",
+          "a"
+        ],
+        "frames": 45
+      }
+    ],
+    "budgets": {
+      "max_operations": 5000000,
+      "timeout_ms": 60000
+    },
+    "observed": "Visible projectile and player motion, walls block some directions, health1999; no held potion so B magic effect unconfirmed.",
+    "evidence": [
+      "analysis/round01/gameplay.snapshot",
+      "analysis/round01/gameplay-trace.json",
+      "analysis/round01/combat2.ppm"
+    ],
+    "artificial": false
+  },
+  {
+    "id": "R01-PC-STAGE",
+    "milestone": "direct PC later-stage entry",
+    "status": "attempted",
+    "restore": "analysis/round01/gameplay.snapshot",
+    "patches": [
+      {
+        "address": 70,
+        "bytes": [
+          20
+        ]
+      },
+      {
+        "address": 82,
+        "bytes": [
+          19
+        ]
+      }
+    ],
+    "registers": {
+      "pc": 49720
+    },
+    "route": [
+      {
+        "buttons": [],
+        "frames": 60
+      }
+    ],
+    "observed": "Frozen PC41 RAM after missing return stack; rejected unchanged.",
+    "artificial": true,
+    "evidence": [
+      "analysis/round01/stage20-failed.ppm"
+    ]
+  },
+  {
+    "id": "R01-ZP-STAGE",
+    "milestone": "zero-page16/17 dispatcher hypothesis",
+    "status": "attempted",
+    "patches": [
+      {
+        "address": 22,
+        "bytes": [
+          56,
+          194
+        ]
+      }
+    ],
+    "route": [
+      {
+        "buttons": [],
+        "frames": 60
+      }
+    ],
+    "observed": "No transition; rejected incorrect dispatcher premise.",
+    "artificial": true
+  },
+  {
+    "id": "R01-NMI-STAGE",
+    "milestone": "NMI callback later-stage entry",
+    "status": "attempted",
+    "restore": "analysis/round01/gameplay.snapshot",
+    "patches": [
+      {
+        "address": 70,
+        "bytes": [
+          20
+        ]
+      },
+      {
+        "address": 82,
+        "bytes": [
+          19
+        ]
+      },
+      {
+        "address": 1154,
+        "bytes": [
+          56,
+          194
+        ]
+      }
+    ],
+    "route": [
+      {
+        "buttons": [],
+        "frames": 20
+      }
+    ],
+    "observed": "Callback repeats loader; display counter37, black output, not a level visit. Rejected.",
+    "artificial": true,
+    "evidence": [
+      "analysis/round01/stage20-transition.json",
+      "analysis/round01/stage20.ppm"
+    ]
+  },
+  {
+    "id": "R01-TASK-PREDECESSOR",
+    "milestone": "task continuation predecessor hypothesis",
+    "status": "attempted",
+    "patches": [
+      {
+        "address": 70,
+        "bytes": [
+          20
+        ]
+      },
+      {
+        "address": 82,
+        "bytes": [
+          19
+        ]
+      },
+      {
+        "address": 1348,
+        "bytes": [
+          55
+        ]
+      },
+      {
+        "address": 1396,
+        "bytes": [
+          194
+        ]
+      },
+      {
+        "address": 1540,
+        "bytes": [
+          0
+        ]
+      }
+    ],
+    "route": [
+      {
+        "buttons": [],
+        "frames": 30
+      }
+    ],
+    "observed": "Level1 remains; superseded by exact-PC and05D4 contract from scheduler decode.",
+    "artificial": true,
+    "evidence": [
+      "analysis/round01/task-stage20.ppm",
+      "analysis/round01/task-scheduler-decode.json"
+    ]
+  },
+  {
+    "id": "R01-TELEPORT",
+    "milestone": "position shortcut toward exit",
+    "status": "attempted",
+    "patches": [
+      {
+        "address": 70,
+        "bytes": [
+          20
+        ]
+      },
+      {
+        "address": 82,
+        "bytes": [
+          19
+        ]
+      },
+      {
+        "address": 1253,
+        "bytes": [
+          12
+        ]
+      },
+      {
+        "address": 1301,
+        "bytes": [
+          76
+        ]
+      }
+    ],
+    "route": [
+      {
+        "buttons": [
+          "down"
+        ],
+        "frames": 30
+      }
+    ],
+    "observed": "Player visibly moved lower room; no exit contact or stage initialization.",
+    "artificial": true,
+    "evidence": [
+      "analysis/round01/teleport-stage20.ppm"
+    ]
+  },
+  {
+    "id": "R01-LATER20",
+    "milestone": "later map initialization and combat",
+    "status": "visited",
+    "restore": "analysis/round01/gameplay.snapshot",
+    "patches": [
+      {
+        "address": 70,
+        "bytes": [
+          20
+        ]
+      },
+      {
+        "address": 82,
+        "bytes": [
+          19
+        ]
+      },
+      {
+        "address": 1348,
+        "bytes": [
+          56
+        ]
+      },
+      {
+        "address": 1396,
+        "bytes": [
+          194
+        ]
+      },
+      {
+        "address": 1492,
+        "bytes": [
+          0
+        ]
+      }
+    ],
+    "route": [
+      {
+        "buttons": [],
+        "frames": 30
+      },
+      {
+        "buttons": [
+          "right",
+          "a",
+          "b"
+        ],
+        "frames": 25
+      }
+    ],
+    "observed": "Task0 exact-PC C238, delay05D4=0 produced different map and visible LEVEL20. Player and projectile active after25f; dense tiled field may reflect map feature or incomplete dependent state; natural reachability and complete valid level contract unproven.",
+    "artificial": true,
+    "evidence": [
+      "analysis/round01/task-stage20-corrected.snapshot",
+      "analysis/round01/later20-combat.ppm",
+      "analysis/round01/later20-combat.snapshot"
+    ],
+    "redirect_reassessment": [
+      {
+        "attempt": "r01-20261213-structural",
+        "result": "46-only loader shortcut is overwritten by C662 active-player requestFF. Distinct artificial maps/captures preserved, logical stage identity withdrawn. Saved later20 actualrecord43=72, loadedselector45=FF."
+      }
+    ]
+  },
+  {
+    "id": "R01-LATER100",
+    "milestone": "far later selector and combat",
+    "status": "visited",
+    "restore": "analysis/round01/later20-combat.snapshot",
+    "patches": [
+      {
+        "address": 70,
+        "bytes": [
+          100
+        ]
+      },
+      {
+        "address": 82,
+        "bytes": [
+          99
+        ]
+      },
+      {
+        "address": 1348,
+        "bytes": [
+          56
+        ]
+      },
+      {
+        "address": 1396,
+        "bytes": [
+          194
+        ]
+      },
+      {
+        "address": 1492,
+        "bytes": [
+          0
+        ]
+      }
+    ],
+    "route": [
+      {
+        "buttons": [],
+        "frames": 30
+      },
+      {
+        "buttons": [
+          "left",
+          "a"
+        ],
+        "frames": 12
+      }
+    ],
+    "observed": "Distinct magenta walled map, player/projectile and enemies, visible LEVEL99; write100 alone does not prove logical stage100. Artificial map variant visited; exact index/display discrepancy deferred.",
+    "artificial": true,
+    "evidence": [
+      "analysis/round01/later100.snapshot",
+      "analysis/round01/later100-combat.ppm",
+      "analysis/round01/later-trace.json"
+    ],
+    "redirect_reassessment": [
+      {
+        "attempt": "r01-20261213-structural",
+        "result": "46-only loader shortcut is overwritten by C662 active-player requestFF. Distinct artificial maps/captures preserved, logical stage identity withdrawn. Saved later20 actualrecord43=72, loadedselector45=FF."
+      }
+    ]
+  },
+  {
+    "id": "R01-DRAGON",
+    "milestone": "dragon/boss encounter",
+    "status": "deferred",
+    "reason": "No known map/encounter contract; later map selector works partially but choosing dragon requires concrete map/actor research. Do not brute-force arbitrary RAM.",
+    "redirect_reassessment": [
+      {
+        "attempt": "r01-20261213-structural",
+        "result": "Grounded paired-actor attempt and final reserved records visited; no terminal screen. Local EBA5 wraps ordinary requests>=103 to6; treasure/secret domains bounded. See findings.md and new scenarios."
+      }
+    ]
+  },
+  {
+    "id": "R01-TERMINAL",
+    "milestone": "ending/credits",
+    "status": "unavailable",
+    "reason": "Sourced Gauntlet II description reports endless looping/no story ending; not independently proven for exact revision. No terminal screen reached; revisit if local evidence reveals one.",
+    "source": "https://en.wikipedia.org/wiki/Gauntlet_II",
+    "redirect_reassessment": [
+      {
+        "attempt": "r01-20261213-structural",
+        "result": "Grounded paired-actor attempt and final reserved records visited; no terminal screen. Local EBA5 wraps ordinary requests>=103 to6; treasure/secret domains bounded. See findings.md and new scenarios."
+      }
+    ]
+  },
+  {
+    "id": "R01R1-PAIRED-ACTOR",
+    "milestone": "grounded candidate dragon/paired actor encounter",
+    "status": "attempted",
+    "artificial": true,
+    "route": "dragon.py then dragon_near.py; gameplay.snapshot; actual request73=62 -> permutation record7; task0C238/delay0; nearest empty-cell player position patch",
+    "observed": "VisibleLEVEL62/map7; actual fetchedD236/D26E, type18 in slot16 paired with19.60f attack/movement near actor, health197->95. Visual dragon identity and complete boss fight unresolved; no natural reachability claim.",
+    "evidence": [
+      "analysis/redirect/r01-20261213-structural/dragon-patches.json",
+      "analysis/redirect/r01-20261213-structural/dragon-near-patches.json",
+      "analysis/redirect/r01-20261213-structural/dragon-contexts.json",
+      "analysis/redirect/r01-20261213-structural/dragon-fight.ppm",
+      "analysis/redirect/r01-20261213-structural/dragon-near.snapshot"
+    ]
+  },
+  {
+    "id": "R01R1-TREASURE",
+    "milestone": "treasure reserved room mechanic",
+    "status": "visited",
+    "artificial": true,
+    "route": "reserved.py + reserved_continue.py; gameplay.snapshot; patch actualplayer request73 and task0C238, exact patches in reserved-results.json;30f load+25f input+90f continuedinput",
+    "selector": 105,
+    "record": 108,
+    "observed": "Distinct pink map, active player, health195,TIME29 after extended setup and inputs",
+    "evidence": [
+      "analysis/redirect/r01-20261213-structural/reserved-results.json",
+      "analysis/redirect/r01-20261213-structural/treasure-continued-state.json",
+      "analysis/redirect/r01-20261213-structural/treasure-continued.ppm",
+      "analysis/redirect/r01-20261213-structural/treasure-continued.snapshot",
+      "analysis/redirect/r01-20261213-structural/treasure-continued-trace.json"
+    ]
+  },
+  {
+    "id": "R01R1-SECRET",
+    "milestone": "secret reserved room mechanic",
+    "status": "visited",
+    "artificial": true,
+    "route": "reserved.py + reserved_continue.py; gameplay.snapshot; patch actualplayer request73 and task0C238, exact patches in reserved-results.json;30f load+25f input+90f continuedinput",
+    "selector": 116,
+    "record": 116,
+    "observed": "Distinct purple/grey map, active player/projectile,LEVEL116; final reserved record family, no ending",
+    "evidence": [
+      "analysis/redirect/r01-20261213-structural/reserved-results.json",
+      "analysis/redirect/r01-20261213-structural/secret-continued-state.json",
+      "analysis/redirect/r01-20261213-structural/secret-continued.ppm",
+      "analysis/redirect/r01-20261213-structural/secret-continued.snapshot",
+      "analysis/redirect/r01-20261213-structural/secret-continued-trace.json"
+    ]
+  }
+]

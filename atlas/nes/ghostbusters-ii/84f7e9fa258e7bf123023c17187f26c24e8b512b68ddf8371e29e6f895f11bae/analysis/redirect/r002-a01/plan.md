@@ -1,0 +1,5 @@
+# Attempt r002-a01 plan
+
+Input: commentary-round-002 full current-source gate; pass-002-final map/state eb3fb20b6571114fea60ebe1d2c1ea7ad48366a3caed1e8e71d050f128d72267. Target only the remaining physical42070+1,42761+2,115392+1, plus concrete connected source leads. Preserve all prior outcomes and all immutable production artifacts.
+
+Prior barrier: unanchored RTS bytes are ambiguous. Changed method: compare accepted neighboring contracts and complete directories against exact bounds; challenge generic-Data and all-no-op run alternatives; inspect absolute/RTS-encoded pointer forms and accepted direct control inventory rather than demand natural selectors. Expected discriminator: independent structural entry/extent or clear non-code evidence would justify a ready lead; lack of refs cannot. Stop individual tests after one complete bounded local/PRG check; no runtime sweep or unchanged progression replay. Inspect gameplay history and strongest primary rejection artifacts before terminal recommendation.

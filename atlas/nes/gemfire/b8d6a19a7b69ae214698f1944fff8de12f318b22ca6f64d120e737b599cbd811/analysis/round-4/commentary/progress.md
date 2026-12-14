@@ -1,0 +1,15 @@
+# Round 3 commentary — active
+
+Fresh frozen map/state baseline: pass-003-classified; 460280 classified / 524304 total, 64024 unknown, 15103 Code. Prior entire commentary preserved at analysis/round-3/commentary. Preparation rebuild passed byte-identically. Exact-boundary code carry: 33 intervals, 7541 bytes; aliases retain original values. Current frontier is new native/VM/data source naming and established mechanical explanations, followed by dependency correction and full inventory review. Final verification/read pending. Editorial audit remains pending.
+
+Source batches now explain new native random-state/location/tactical-grid/search mechanics, initialization/data tables and all42148 accepted VM records via compact basic-block effects/control notes. 371 saved bank13 candidate records are excluded; their storage remains honestly unknown. New VM roots568 total (four bank13 candidates excluded). All old native prose retained where bounds match; CPU labels spanning bank30/31 normalized by actual physical boundary. Three coherent source verification batches pass byte-identically, most recently source SHA ca3937eaff06298e6f5fcb5f7384db9defc651a0052e76e3d7898bb4449eab28. Remaining: initialization/consumer symbol refinement, full review credit and units, uncertainties, final verify/read. No audit.
+
+Twenty established initialization/record/grid consumers now use descriptive routine symbols and explicit input/output/format explanations. Refined source verifies byte-identically, SHA f33c8714b24161bbecdfb51b5ae731319b9f70572bf55db61a342e68879fb9b6. Remaining: review inventory/credit and units, full-source defect check, uncertainty/handoff records, final verify/read. No audit.
+
+## Completed current-source handoff
+
+All2698scaffold entries now reviewed, with2288meaningful units and4986checked current source references.813exact prior scaffold reviews and all379prior units retained; no readability range deferred. Source inventory is653Codeintervals and2045storageintervals; all341unknown intervals have current physical-boundary notes.620new code intervals and all current data/old backlog explained. Named native argument/object/dimension constants replace62established numeric operands. Final editorial/archive audit remains pending and was not run.
+
+Fresh final verify passed byte-identically: ROM SHA256 b8d6a19a7b69ae214698f1944fff8de12f318b22ca6f64d120e737b599cbd811; game.asm SHA256 1b6066e132b16771d58bdf37cf920a37d057a784a5343c517bc3f5e434eed633. Reading copy refreshed immediately afterward. Frozen/current map and state hashes agree; input ROM unchanged. Classification remains460280/524304(87.79%);64024unknown, separate from completed source readability. No runtime/natural-entry/gameplay/exhaustion claims.
+
+Remaining research questions are compactly recorded in uncertainties.md and analysis/commentary-handoff-003.md. Existing toolkit report: one missing feature(MMC5executionNES-001),zero confirmedbugs,zero suspectedbugs; no new commentary findings. No ROM/toolkit/map/state edits, deletion, publication or final audit. Full prior commentary remains at analysis/round-3/commentary; source/assets/internal support stay local.

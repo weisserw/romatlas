@@ -1,0 +1,15 @@
+# Coordinator rejection review
+
+Round03 terminal assessment is not yet accepted. Primary CE09/DEEB adjacency and NMI stack-rewrite excerpts were inspected; their narrow exclusions are sound and do not prove generic data or unused code. A valid hypothetical RTS stack precondition does not independently identify either singleton as a routine, consistent with evidence-policy.md.
+
+A concrete coverage gap requires redirect follow-up: round03-a01/check.py examines only the first opcode in each Code region when claiming all indirect instruction views. commentary/source/game.asm has 20 indirect JMP instructions versus 19 reported views. SceneCommandCallRoutine_CallPointer is an internal instruction in the E430 code region and consumes a two-byte script-supplied target; it is omitted from that inventory. Complete boundary-aware instruction inventory and the actual bounded script call-target domain must be reviewed, including effective bank context. JSR-next and stack-operation inventory claims require the same scope check; reuse sound full-instruction pass003 evidence rather than repeat unchanged experiments.
+
+The completed redirect worker was returned this precise corrected method and acknowledged the gap. It is preserving round03-a01 and continuing in round03-a02. No terminal exhaustion accepted, no classification/source changes, and no arbitrary-PC test requested. Final editorial audit remains pending.
+
+## Corrected assessment accepted
+
+Inspected round03-a02/check.py, instruction inventory summary, independently re-read E430/E443 script-call source, script pointer/argument setter, and primary omitted stack-operation excerpts. The corrected decoder walk covers all 10119 accepted instruction views, including the twentieth internal indirect jump. All three independently rooted scripts have no opcode10; their actual writes do not construct a new script/return pointer. This is a scoped negative over those producer domains, not a proof against all hypothetical RAM scripts. The omitted PHA/PLA operations preserve registers/cursor or script arguments, and the reviewed return-construction conclusions survive the corrected inventory.
+
+Combined exact adjacency, finite target domains, supported stack producers and lack of a specific data format leave both singleton role claims unsupported. Opcode60 and plausible orphan placement do not establish a return-entry identity; lack of use does not establish data. This applies the same evidence standard used for independently encoded return-only handlers elsewhere. No natural/live caller prerequisite is imposed. No concrete corrected inference or discriminating test remains after the a02 correction. Accept terminal incomplete analysis with exact unknown physical CE09 and DEEB (2 bytes), retaining the recorded reopening conditions. This is neither blocked work nor whole-ROM completion.
+
+Final current-source editorial acceptance, fresh verification and archive selection accounting remain required before orchestration handoff.

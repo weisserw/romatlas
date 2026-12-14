@@ -1,0 +1,11 @@
+# Explicit residual fallback retention record
+
+The user authorized a batch-only exception for at most ten residual physical bytes, after independently verifying the exact complement. The verified complement was exactly offset 33664 ($008380), length 1, value $60; the greater-than-ten stop condition did not apply. The supported annotation API added generic Data with Manual provenance, without a semantic label or execution view. This is a user-directed fallback, not an observed or statically proven data role. Unknown describes its meaning, not an unclassified region kind.
+
+The prior empty-RTS versus palette-adjacent boundary ambiguity remains unresolved. No claim of palette membership, natural reachability or structural proof is made. Prior rejection reasoning and all earlier evidence remain preserved in their historical records. The explicit user exception supersedes further structural-proof requirements only for this one byte; it does not relax other fidelity, commentary or editorial gates. No redirect research was reopened.
+
+The exact prior complement/state/map, API record, updated counts and validated output checkpoint are linked from [disassembly handoff](../user-fallback-disassembly/handoff.md). Current checkpoint is pass-004-user-fallback. Its byte-identical verification succeeds with unchanged ROM SHA256 fbd02d2c92b623e23b08cd56c4a1960cbe2d3a24314a7a086a9e5688e1decd08 and map/state SHA256 8de3c0b7712e971dcfb5d472cb57e0b029f6f69abbd1a79c7b33a58f3cbe2201. Earlier pass003 is retained as a historical pre-annotation checkpoint, not current output.
+
+Classification is now 131088/131088, zero unclassified: 26891 Code and 104197 Data. Exactly one Data byte is the authorized Manual fallback; 131087 bytes retain prior evidence-backed classifications. Full coverage under this exception is distinct from universal evidence-backed structural proof.
+
+Archive preparation must retain this record, the fallback handoffs and final conclusions alongside historical terminal-incomplete reasoning. The actual archive.py FINAL, archive() selection and editorial_status contracts were re-inspected read-only. documents and omitted_documents must account for every additional Markdown file under analysis/ and commentary/ according to that contract. No archive execution, deletion, cleanup, publication or toolkit editing is authorized or performed.

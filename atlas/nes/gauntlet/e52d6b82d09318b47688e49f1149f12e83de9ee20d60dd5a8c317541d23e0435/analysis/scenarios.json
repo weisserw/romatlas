@@ -1,0 +1,223 @@
+{
+  "version": 1,
+  "round": 1,
+  "input_contract": {
+    "method": "emulator.input",
+    "params": {
+      "buttons": [
+        "a"
+      ],
+      "port": 1
+    },
+    "release": {
+      "buttons": [],
+      "port": 1
+    }
+  },
+  "scenarios": [
+    {
+      "id": "S1",
+      "route": "analysis/round01/run.json",
+      "status": "observed no-input title",
+      "note": "button/pressed form silently ignored; preserved historical route"
+    },
+    {
+      "id": "S2",
+      "route": "analysis/round01/actualmenu-route.json",
+      "status": "visited",
+      "snapshot": "analysis/round01/actualmenu.snapshot",
+      "result": "Proper Start array exited title; follow game-route for player menu/Elf selection"
+    },
+    {
+      "id": "S3",
+      "route": "analysis/round01/game-route.json",
+      "status": "visited",
+      "snapshot": "analysis/round01/game.snapshot",
+      "result": "Player-count and Elf selection, screenshot game7.ppm"
+    },
+    {
+      "id": "S4",
+      "route": "analysis/round01/play-route.json",
+      "status": "observed",
+      "result": "Floor01 active at frame933, interrupted143 before final roots save; replayed via floor1/floor1ready/movement"
+    },
+    {
+      "id": "S5",
+      "route": "analysis/round01/movement-route.json",
+      "status": "visited",
+      "snapshot": "analysis/round01/movement-1.snapshot",
+      "result": "Floor01 shooting, facing and enemy activity; A holds player while shooting"
+    },
+    {
+      "id": "S6",
+      "route": "analysis/round01/walk-route.json",
+      "status": "visited",
+      "snapshot": "analysis/round01/walk-1.snapshot",
+      "result": "Floor01 directional movement toward exit; blocked by horizontal wall, no stage transition yet"
+    },
+    {
+      "id": "S7",
+      "route": "analysis/round01/passscreen-route.json",
+      "status": "visited",
+      "snapshot": "analysis/round01/passscreen-2.snapshot",
+      "result": "A+Start in settled player menu enables password screen. Up changes selected final character A\u2192B; buffer contract probe in progress"
+    },
+    {
+      "id": "S8",
+      "route": "analysis/round01/password-patch.json",
+      "status": "visited",
+      "snapshot": "analysis/round01/later79-1.snapshot",
+      "result": "Artificial password buffer edit from clean password screen, sourced Elf floor79 code. Frame later79-1.ppm confirms floor79 maze, actual instruction roots saved. Buttons released after restore."
+    },
+    {
+      "id": "S9",
+      "route": "analysis/round01/latecombat-route.json",
+      "status": "visited",
+      "snapshot": "analysis/round01/latecombat-2.snapshot",
+      "result": "Artificial floor79 shooting/facing and B magic input, actual instruction roots retained; magic effect meaning unresolved."
+    },
+    {
+      "id": "S10",
+      "status": "visited",
+      "milestone": "Morak vault combination UI",
+      "artificial": true,
+      "route": "analysis/redirect/r01-contracts/stable-transition.py",
+      "patch": "analysis/redirect/r01-contracts/stable-transition-patch.json",
+      "snapshot": "analysis/redirect/r01-contracts/stable-transition-4.snapshot",
+      "result": "Consumer-supported transition from settled floor79 snapshot reaches vault UI; literal XOR combination accepted using stable-vault recipe."
+    },
+    {
+      "id": "S11",
+      "status": "visited",
+      "milestone": "Artificial active finalfloor100 mechanics",
+      "artificial": true,
+      "route": "analysis/redirect/r01-contracts/stable-vault.py",
+      "patch": "analysis/redirect/r01-contracts/stable-vault-patch.json",
+      "snapshot": "analysis/redirect/r01-contracts/stable-vault-15.snapshot",
+      "result": "Stage99 initialized; C2=1, changingframecounter, healthdecrements andA+right mechanics. Unusualappearance subsequently explained atbank-selection level by decoded4/30 andNMI4\u21945 animation; no missingrestore or visualfidelityfailure established. See r01-continuation/handoff.md.",
+      "evidence": "analysis/redirect/r01-contracts/stable-vault-13.png",
+      "history": [
+        {
+          "result": "Stage99 initialized; C2=1, changing framecounter, health decrements and A+right inputs. CHR mismatch persists, no clean visual/fidelity claim."
+        }
+      ]
+    },
+    {
+      "id": "S12",
+      "status": "visited",
+      "milestone": "Victory ending screen",
+      "artificial": true,
+      "route": "analysis/redirect/r01-contracts/ending-runtime.py",
+      "patch": "analysis/redirect/r01-contracts/ending-patch.json",
+      "snapshot": "analysis/redirect/r01-contracts/ending-15.snapshot",
+      "evidence": "analysis/redirect/r01-contracts/ending-9.png",
+      "result": "Actual main-driver ACbit0 branch into bank12:8349 renders clean castle VICTORY! YOU HAVE SAVED RENDAR screen. Natural producer/completion unresolved."
+    },
+    {
+      "id": "S13",
+      "milestone": "C69E specialdemo contract",
+      "status": "visited",
+      "artificial": true,
+      "route": "analysis/redirect/r01-continuation/demo-runtime.py",
+      "evidence": "analysis/redirect/r01-continuation/demo-9.png",
+      "result": "Internalstage100/mode2/synthetic controller helper, HUDfloor01; not ordinary treasure route."
+    },
+    {
+      "id": "S14",
+      "milestone": "Extra initialized layout101",
+      "status": "visited",
+      "artificial": true,
+      "route": "analysis/redirect/r01-continuation/treasure101-runtime.py",
+      "evidence": "analysis/redirect/r01-continuation/treasure101-9.png",
+      "result": "Clean initialized itemroom, movement andpickup exercised; treasure role/natural activation not established."
+    },
+    {
+      "id": "S15",
+      "milestone": "Game-logic victoryflag producer",
+      "status": "visited",
+      "artificial": true,
+      "route": "analysis/redirect/r01-continuation/pickup.py",
+      "patch": "analysis/redirect/r01-continuation/pickup-patch.json",
+      "evidence": "analysis/redirect/r01-continuation/pickup-contexts.json",
+      "result": "Position-only edit ontoexistingtype4B object, AC62\u219263 and actual23BF..23C5 writes; noACmutation."
+    },
+    {
+      "id": "S16",
+      "milestone": "Ordinary timed treasurefloor4",
+      "status": "visited",
+      "artificial": true,
+      "route": "analysis/redirect/r01-continuation/treasure4-runtime.py",
+      "evidence": "analysis/redirect/r01-continuation/treasure4-9.png",
+      "mechanics": "analysis/redirect/r01-continuation/treasure-collect-v2.py",
+      "result": "C4bit10 independently matches password predecessor; coinpickup score1998\u21921999, objectremoved, countdown30\u219229. Bounded50frame mechanics."
+    }
+  ],
+  "progression": [
+    {
+      "milestone": "title/menus/hero selection",
+      "status": "visited",
+      "evidence": "analysis/round01/game0.ppm and game7.ppm"
+    },
+    {
+      "milestone": "floor01 maze/shooting/walking",
+      "status": "visited",
+      "evidence": "analysis/round01/walk-1.ppm"
+    },
+    {
+      "milestone": "floor79 shortcut",
+      "status": "visited",
+      "route": "analysis/round01/password-patch.json",
+      "evidence": "analysis/round01/later79-1.ppm",
+      "artificial": true
+    },
+    {
+      "milestone": "final floor100 / dragon / ending",
+      "status": "visited",
+      "recipe": "analysis/redirect/r01-continuation/handoff.md",
+      "result": "Vault/finalroom mechanics/cleanending visited. ApparentCHR mismatch narrowed to encoded4\u21945 animation/30static pair, no missingrestore established. Game-logicACproducer exercised. Naturalbossidentity/victory unresolved.",
+      "artificial": true,
+      "history": [
+        {
+          "milestone": "final floor100 / dragon / ending",
+          "status": "visited",
+          "recipe": "analysis/redirect/r01-contracts/handoff.md",
+          "result": "Vault UI, artificial active floor100 mechanics and clean victory ending visited. Dragon/natural victory unresolved; stage100 CHR mismatch explicit.",
+          "artificial": true
+        }
+      ]
+    },
+    {
+      "milestone": "treasure room special index100",
+      "status": "unavailable",
+      "reason": "C69E proved mode2 demo with internalstage100/HUDfloor01, not ordinary treasure. Ordinarytreasurefloor4 visited separately.",
+      "evidence": "analysis/redirect/r01-continuation/demo-9.png",
+      "history": [
+        {
+          "milestone": "treasure room special index100",
+          "status": "deferred",
+          "reason": "C69E has mode2/synthetic-input and save/restore/password contracts suggesting attract/demo; not yet established ordinary treasure visit. Current connected stage/ending batch closed and coordinator requested packaging.",
+          "evidence": "analysis/redirect/r01-contracts/transition-decode.json"
+        }
+      ]
+    },
+    {
+      "milestone": "Ordinary timed treasurefloor4",
+      "status": "visited",
+      "artificial": true,
+      "route": "analysis/redirect/r01-continuation/treasure4-runtime.py",
+      "mechanics": "analysis/redirect/r01-continuation/treasure-collect-v2.py",
+      "evidence": "analysis/redirect/r01-continuation/treasure4-9.png"
+    }
+  ],
+  "phase_reviews": [
+    {
+      "round": 3,
+      "phase": "disassembly",
+      "checkpoint": "pass-003-final",
+      "status": "reused saved representative progression evidence; no new gameplay replay",
+      "evidence": "analysis/round03/review.md",
+      "milestones": "floor1/79, ordinary timed treasure4, C69E demo, final-item pickup, clean artificial ending",
+      "reachability_limits": "Retain primary natural/artificial distinctions; no natural boss victory or all-selector claim; structural batch resolved by source contracts."
+    }
+  ]
+}

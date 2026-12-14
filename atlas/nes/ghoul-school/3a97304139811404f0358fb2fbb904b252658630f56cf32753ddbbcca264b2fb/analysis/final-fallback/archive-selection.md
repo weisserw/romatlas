@@ -1,0 +1,7 @@
+# Final fallback archive selection
+
+Read-only inspection of /root/romatlas/scripts/archive.py FINAL and document-selection code (lines 379–404) was repeated for this handoff. Additional final Markdown must be selected explicitly; all Markdown under analysis/ and commentary/ outside exact before/ or source/ directories must be default-selected, explicitly selected/omitted, or a named toolkit/instruction exception. This records selection only and does not execute archive.
+
+archive-options.json retains previous selections and adds the fallback findings, new phase handoffs, final editorial conclusions, final coordinator handoff and this accounting. The full previous commentary was preserved under analysis/round-04/commentary-before; its progress, uncertainties and editorial conclusions are selected. Its three copied instruction files join the six previously omitted duplicate instructions. All omitted Markdown files are prompt.md, workflow.md or AGENTS.md historical copies, not analysis results. No final result is omitted.
+
+The final enumerated accounting and inspected contract hash are in verification.json. Existing historical archive selection/terminal verification remain retained as history. The final fallback record explicitly separates two user-directed Manual generic Data bytes from 262158 bytes of prior Observed/Static classification. No archive, deletion, cleanup or publication is authorized or performed.

@@ -1,0 +1,11 @@
+# Round4 disassembly handoff
+
+ROM classification: 100.00% (524285 / 524304 bytes classified; 19 bytes unknown).
+
+Accepted64005newbytes (2139Code+61866Data),571exactintervals, all Static. Total17242Code and507043Data/Imagebytes. R008verified3179,R009verified21106,R010verified39720. Independent evidence/boundary/format review: [review](disassembly-004/review.md), [audit](disassembly-004/independent-review.json), [annotation results](disassembly-004/annotations.json). FiveVMgraphs closed;1100nativeinstructions/30inlineheaders; companion bank producers and all21oldexternaledges resolved. Consumer rectangles/indexed planes carry exact extent contracts; remaining generic Data inspected perinterval after practical role review. Repeated initializationtails classified independently of fullcopy extents. PHP/RTI exactresumeNOPs E9D5/F116Code; RTS+1markers remainunknown.
+
+Fresh map.validate passed and [checkpoint](../maps/pass-004-classified.json) / [source](../generated/pass-004-classified/game.asm) [verified byte-identical](pass-004-classified-verification.json). MapSHA e3a81659d04475b1259f6ac86d6c95e28108211387f2567b71775bfa890e3b30. ROMSHA unchanged; priorwork/commentary/history preserved. Full current-source commentary refresh is next, including correction of earlier RTIresume explanations. Then redirect residual19bytes; no terminal decision. Rounded100.00% does not mean complete with19unknown.
+
+No execution/reachability claims or gameplay replay. Existing MMC5 runtime missingfeature NES-001 remains; scenarios unchanged. [Toolkit issues](toolkit-issues.md): oneexistingmissingfeature,zeroconfirmed/suspectedbugs,noneadded. No toolkit/ROM edits,deletion,archive or publication.
+
+Exact perbank counts: [counts](disassembly-004/counts.json). Residualoffsets: [audit](disassembly-004/independent-review.json); role review: [redirect residual review](redirect/redirect-003/residual-review.md). Unknown banks:0=1,4=3,10=3,11=5,16=1,30=1,31=5; allotherbanks/header/CHR fullyclassified. Retain isolatedCF/D6/RTS/tabletag/NOP bytes pending new discriminating structural evidence; preserve callback asynchronousview uncertainty separately from structuralclassification. OnlyCode executionviews; Data context and consumermechanics retained in comments/evidence. Allnewannotations explicitid0.

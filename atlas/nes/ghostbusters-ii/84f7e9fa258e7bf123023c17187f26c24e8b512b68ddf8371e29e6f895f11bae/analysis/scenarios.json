@@ -1,0 +1,217 @@
+{
+  "version": 1,
+  "round": 1,
+  "clean_snapshot": "analysis/round-001/move-snapshot.json",
+  "clean_route": {
+    "initial": "emulator.start; trace enabled capacity0 kinds Instruction/ControlFlow/BankSwitch",
+    "steps": [
+      {
+        "buttons": [],
+        "frames": 65
+      },
+      {
+        "buttons": [
+          "start"
+        ],
+        "frames": 2
+      },
+      {
+        "buttons": [],
+        "frames": 2
+      },
+      {
+        "buttons": [
+          "start"
+        ],
+        "frames": 2
+      },
+      {
+        "buttons": [],
+        "frames": 2
+      },
+      {
+        "buttons": [
+          "start"
+        ],
+        "frames": 2
+      },
+      {
+        "buttons": [],
+        "frames": 2
+      },
+      {
+        "buttons": [
+          "start"
+        ],
+        "frames": 2
+      },
+      {
+        "buttons": [],
+        "frames": 2
+      },
+      {
+        "buttons": [
+          "right",
+          "a",
+          "b"
+        ],
+        "frames": 40
+      }
+    ],
+    "max_operations": 3000000,
+    "timeout_ms": 45000,
+    "result": "Natural title/intro at121 frames; first scene not reached through this route."
+  },
+  "patch_recipe": {
+    "restore_before_each": true,
+    "patches": [
+      {
+        "address": "$002D",
+        "bytes": [
+          "scene",
+          8
+        ]
+      },
+      {
+        "address": "$0031",
+        "bytes": [
+          "scene",
+          8
+        ]
+      },
+      {
+        "address": "$0018",
+        "bytes": [
+          4
+        ]
+      }
+    ],
+    "space": "ram",
+    "contract": "E362/E394/E22E reinitialize scene through ordinary central transition; E845 flags choose bank, E872 chooses substate. Debug patches establish artificial reachability only.",
+    "normal_step_budget": {
+      "max_operations": 1500000,
+      "timeout_ms": 15000
+    },
+    "inputs_reasserted_after_restore": true
+  },
+  "milestones": [
+    {
+      "scene": 0,
+      "milestone": "Title/menu",
+      "status": "visited",
+      "result": "Natural title rendered; short Start pulses during timed intro did not advance to gameplay.",
+      "evidence": [
+        "analysis/round-001/startup.png"
+      ],
+      "artificial": false
+    },
+    {
+      "scene": 10,
+      "milestone": "Running: Van Horne street",
+      "status": "visited",
+      "result": "Running scene rendered, right+A+B exercised; bank slots4,5,14,15.",
+      "evidence": [
+        "analysis/round-001/scene-10-extended.png"
+      ],
+      "artificial": true,
+      "route": "stages.py:12neutral+12mechanics; stages-extend.py restores12frame init then2x40frames right+A+B; use scene-10-extended-snapshot.json for exact state"
+    },
+    {
+      "scene": 12,
+      "milestone": "Driving: Ecto street",
+      "status": "visited",
+      "result": "Car and street rendered, then right+A+B for12frames; slots0,1,14,15.",
+      "evidence": [
+        "analysis/round-001/visit-12-play.png"
+      ],
+      "artificial": true,
+      "route": "visit.py 12: 2x40frames neutral then12frames mechanics/no-input; timeout retains partial state, exact neutral snapshot persisted"
+    },
+    {
+      "scene": 23,
+      "milestone": "River / Statue system",
+      "status": "visited",
+      "result": "Water/starfield/Statue HUD and object movement rendered; right+A+B exercised, slots2,3,14,15.",
+      "evidence": [
+        "analysis/round-001/scene-23-extended.png"
+      ],
+      "artificial": true,
+      "route": "stages.py:12neutral+12mechanics; stages-extend.py restores12frame init then2x40frames right+A+B; use scene-23-extended-snapshot.json for exact state"
+    },
+    {
+      "scene": 31,
+      "milestone": "Later museum",
+      "status": "visited",
+      "result": "Museum room rendered, movement/fire/jump exercised; slots4,5,14,15.",
+      "evidence": [
+        "analysis/round-001/scene-31-extended.png"
+      ],
+      "artificial": true,
+      "route": "stages.py:12neutral+12mechanics; stages-extend.py restores12frame init then2x40frames right+A+B; use scene-31-extended-snapshot.json for exact state"
+    },
+    {
+      "scene": 35,
+      "milestone": "Final museum variant / boss approach",
+      "status": "attempted",
+      "result": "Museum variant rendered, three20frame neutral chunks then12frames mechanics; no new fetched offsets. Full Vigo combat trigger not established.",
+      "evidence": [
+        "analysis/round-001/visit-35-play.png"
+      ],
+      "artificial": true,
+      "route": "visit-boss.py35:3x20frames neutral with durable snapshots each chunk, then12frames mechanics"
+    },
+    {
+      "scene": 40,
+      "milestone": "Vigo portrait scene",
+      "status": "visited",
+      "result": "Vigo portrait hall rendered; distinct narrative scene, combat not claimed.",
+      "evidence": [
+        "analysis/round-001/scene-40-extended.png"
+      ],
+      "artificial": true,
+      "route": "stages.py:12neutral+12mechanics; stages-extend.py restores12frame init then2x40frames right+A+B; use scene-40-extended-snapshot.json for exact state"
+    },
+    {
+      "scene": 37,
+      "milestone": "Ending",
+      "status": "visited",
+      "result": "N.Y.C. SAVED!!! newspaper rendered; no-input terminal scene advanced92frames.",
+      "evidence": [
+        "analysis/round-001/visit-37-play.png"
+      ],
+      "artificial": true,
+      "route": "visit.py 37: 2x40frames neutral then12frames mechanics/no-input; timeout retains partial state, exact neutral snapshot persisted"
+    },
+    {
+      "scene": 39,
+      "milestone": "Credits",
+      "status": "attempted",
+      "result": "Multiple bounded attempts interrupted by external exit143 before durable frame. No toolkit fault inferred; retry only with per20frame snapshots if useful.",
+      "evidence": [],
+      "artificial": true
+    },
+    {
+      "scene": 3,
+      "milestone": "Early demo",
+      "status": "attempted",
+      "result": "Held A/right/B advanced scene3 to6; not accepted as driving-gameplay proof.",
+      "evidence": [
+        "analysis/round-001/scene-03-extended.png"
+      ],
+      "artificial": true
+    },
+    {
+      "milestone": "Other repeated stage variants",
+      "scenes": [
+        14,
+        17,
+        20,
+        26,
+        29,
+        33
+      ],
+      "status": "deferred",
+      "reason": "Representative running/driving/Statue/museum systems visited; exhaustive repeated level variants not required. Revisit only for a discriminating dispatch/table question."
+    }
+  ]
+}

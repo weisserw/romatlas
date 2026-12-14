@@ -1,0 +1,13 @@
+# Commentary uncertainties — round 002
+
+All current classified source is reviewed; structural uncertainty remains at four bytes in three intervals: physical42070+1,42761+2 and115392+1. These unanchored RTS values could be no-operation entries or allocation residue. Adjacent selected returns have separate contracts. No invented decoding/classification resolves this distinction.
+
+- Physical PRG0/1 contain the car system,2/3 river/Statue,4/5 foot/museum and6/7 presentation. Static handler contracts establish mechanics and bank views without asserting natural selection of every type. Saved artificial captures do not establish full gameplay coverage.
+- New indirect handler bodies explain timers, motion, collision response, equipment state, allocation and shared exits. Exact enemy/pickup artwork identities and several subtype meanings remain unresolved. Car timer/link, phase-parameter and motion-target fields are reused across types; scene-local aliases are not exclusive RAM ownership claims.
+- Sprite directories, seven column containers, sound directories/presets, envelopes, DMC descriptors, title row records and text dispatch tables have bounded mechanical descriptions. Other object metadata, spawn/music streams and numeric arrays remain generic Data where a complete schema or consumer domain is unresolved after reference/pattern inspection. Unknown meaning is distinct from unknown classification.
+- Car motion components and audio periods have consumer-supported representations; original quantization/tuning generators and sample compressor provenance remain unknown.
+- Presentation B431 jumps to B440, whose PLA;PLA;RTS unwinds the surrounding handler. The five adjacent stored timeline bodies have coherent independent structure, but no returning fallthrough or actual entry is claimed. The sprite-zero wait at B434 is a skipped stored path.
+- All34 BIT-skipped immediate views are retained as local source notes. Canonical byte boundaries are unchanged. Progress ADA5 contains six words endingADB1; physicalED70..ED71 is glyph Data, not the former false RLA decode.
+- Screen names stay stable indices where game meaning is uncertain. CHR remains described by bitplanes/storage rather than speculative asset identities. Credits parsing is explained statically; natural credits entry and full Vigo combat remain unobserved in the saved scenario record. Sprite-zero timing depends on intended PPU setup and does not establish full hardware compatibility.
+
+No current-source readability ranges are deferred. Structural research and final editorial/archive acceptance remain separate gates; audit is reserved for terminal acceptance. Prior uncertainties and evidence remain in the preserved pass001 trees.

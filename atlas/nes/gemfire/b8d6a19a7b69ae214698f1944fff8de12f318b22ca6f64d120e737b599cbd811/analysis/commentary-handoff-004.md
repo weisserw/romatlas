@@ -1,0 +1,13 @@
+# Round4 commentary handoff
+
+Current-source readability COMPLETE; classification INCOMPLETE:524285/524304 classified,19unknown,17242Code. Rounded100.00% does not establish completion. No final editorial/archive audit.
+
+Entire prior commentary preserved at round-4/commentary before fresh baseline.2369exact physical block reviews and all2288prior units retained; current2940scaffold entries reviewed,714Code/2226storage intervals,2509meaningful units,5464current source references. No readability range deferred. New61native intervals explain location/slot/neighbor/character scans,30-entry vacancy shuffle,80-cell tactical score adjustment,arithmetic and MMC5multiply.510changedstorage intervals explain529localizedVM records,inline headers,consumer rectangles/indexed planes and genericData with bounded format observations/explicit uncertainty. Prior sound prose/names remain by truephysical bounds; no stale assembly copied across changed extents.
+
+Concrete dependency repairs: synthetic PHP/RTI returns resume EXACT pushedPC E9D5/F116/E9EF and executeNOP before continuation; RTS+1F93F/FA97/FEB4 remain unknown.76inline headers checked against actual callsite:56BridgeStackArgumentsToNative little-endian target/software-frame-size,20BridgeNativeFrame save-window/signed-adjustment. Corrected old erroneous register-save descriptions and affected review units. Evidence and coverage: commentary-004/dependency-corrections.json,review-coverage.json; source/review summaries refreshed.
+
+Fresh final verify byte-identical: ROMSHA b8d6a19a7b69ae214698f1944fff8de12f318b22ca6f64d120e737b599cbd811; sourceSHA97c7035043270298e7af316f79601333775a6490be946e3bb9b719757b64f122. reading-after.asm refreshed afterward. Frozen/current map/state byteidentical,inputunchanged. See ../commentary/verification.json,../commentary/progress.md,../commentary/uncertainties.md. Source/assets/internal evidence stay local.
+
+NEXT: redirect must freshly review19residualbytes (isolatedCF/D6/RTS,tabletags,RTS+1NOPs), using redirect/redirect-003/residual-review.md/unknown-ledger.json and current source; no terminal/exhaustion decision here. Callback asynchronous bank-view preservation,game parameter/resource meanings,leading text controls and RAM6000upload origin remain unresolved separately. Explicit producer views now close fiveVMgraphs and21oldexternaledges; they do not prove interrupt-time preservation. Initialization tailData does not enlarge established copy lengths.
+
+Toolkit totals:one existing missingfeatureNES-001(MMC5debugger execution),zero confirmedbugs,zero suspectedbugs,noneadded. No ROM/toolkit/map/state edits,deletion,archive,publication,runtime/gameplay/compatibility claims or finalaudit.

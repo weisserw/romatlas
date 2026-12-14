@@ -1,0 +1,10 @@
+# Commentary uncertainties
+
+The current classified listing is reviewed. Unclassified gaps remain binary, with explicit physical boundary notes; they are not a readability backlog or a claim of data.
+
+- Stage selector and displayed level are separate. `$C238` chooses the maximum player request, while `$C284` increments a 16-bit display counter and wraps 999 to 1. The artificial selector-100 visit does not prove logical stage 100. Redirect should trace selector normalization at `$A52E` and the `$6402` request table, using saved later-stage snapshots.
+- Stage records are fetched through buffered PPUDATA from CHR-selected storage. The first header supplies flags and four command templates; decoded map size is 32 by 32 cells. Exact meanings of all flag bits, tile classes and encoded record extents remain unresolved. Preserve physical CHR identity separately from CPU code aliases.
+- Numerous two-byte gaps following task/callback helper calls are likely inline words under the demonstrated stack contract. Text after `$FB3B` likewise has an inline coordinate/string contract. These useful structural leads remain unknown in the map; commentary does not classify them. Redirect can inspect exact boundaries and independently validate the helpers' consumers.
+- Music event pairs have established pitch/duration mechanics, but original song names, pitch-table extents and all restart/hold producers remain unresolved. The packed speech directory and waveform roles are supported; individual sample boundaries and spoken phrases remain unnamed.
+- Working coordinates `$59..$5C` are intentionally reused. Map generation uses tile X/Y values, while movement uses fractional/integer pairs. Object position arrays consistently distinguish fraction from pixel bytes; comments identify each caller's units.
+- Object types, collision action tables and player fields have useful mechanical explanations without invented enemy identities or stat names. Several meaningful callers continue through unknown ranges; no full behavioral implementation or gameplay compatibility claim follows.

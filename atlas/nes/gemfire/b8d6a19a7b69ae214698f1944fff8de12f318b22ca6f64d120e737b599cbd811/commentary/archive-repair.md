@@ -1,0 +1,11 @@
+# Archive repair
+
+The archive rejected mapping.json because the source-side generation metadata still described pass 006, while the frozen pass-007 baseline and current map include the four previously authorized Manual Data fallback records. Source/before metadata agreed with each other but not with a fresh generation from the frozen baseline.
+
+Only commentary/source/mapping.json was synchronized to the configured binary’s generated mapping for commentary/baseline.json. Range review confirmed every preexisting region unchanged, four appended Manual Data singleton records at physical offsets 253770, 260431, 260775 and 261828, and next_id advanced from 2937 to 2941. This reconciles existing classification; it adds no new classification or review credit. The original metadata is preserved locally in analysis/archive-repair-backups/source-mapping.json. No annotated assembly, frozen baseline, review metadata, input ROM or toolkit was changed. Assembly SHA256 remains 224db7450fc26bb451cdce66fd44db9441e5d000719f209386bf62a026f3ea7a.
+
+archive-options.json retains all prior document selections and omissions and includes this final report. The fresh strict original-toolkit audit passed (analysis/archive-repair-audit.log): ok=true, byte_identical=true, 2940 reviewed regions, 2517 reviewed units and editorial_audit=true. It rebuilt the synchronized source byte-identically and refreshed the reading copy. Disposable archive reconstruction results follow below.
+
+Residual limitations remain unchanged: the four Manual designations do not prove their structural roles; mapper-5 runtime support remains unavailable (NES-001), and unresolved bank/jump interpretations remain as documented in the final handoffs. Historical evidence and conclusions remain local and preserved. The probe is the only archive destination authorized here.
+
+The specified disposable probe completed successfully: ok=true, exact_source=true, byte_identical=true, editorial_complete=true; zero pending reviews and no editorial reasons outstanding. Evidence: analysis/archive-repair-probe.log and archive-repair-probe-argv.json. The final report is included in archive-options.json; the probe is rerun after finalizing this report so its archived copy matches. Only /tmp/romatlas-archive-probe-fb0y291e/archive is published.

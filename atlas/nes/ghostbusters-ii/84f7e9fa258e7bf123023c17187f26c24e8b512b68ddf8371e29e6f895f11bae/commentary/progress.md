@@ -1,0 +1,3 @@
+# Current commentary progress
+
+Full current-source readability and final targeted editorial acceptance complete against pass-003-manual-fallback:856 regions/845 units, zero pending/deferred ranges. Sound prior source/reviews carried by physical identity. Three newly Manual Data intervals and affected boundaries explain user authorization and unresolved structure; three older stale classification claims also corrected. Fresh supported audit passed byte-identically and refreshed reading-after.asm. See editorial-audit.md and ../analysis/fallback-commentary.md for scope and exact hashes. Prior progress/history retained in ../analysis/fallback-commentary-prior-active. No toolkit issues found; no research, deletion, archive or publication.

@@ -1,0 +1,125 @@
+{
+  "version": 1,
+  "input_contract": "NES emulator.input uses complete buttons array on port1, empty array releases. Generic button/pressed form was ineffective; see NES-001.",
+  "trace": "enabled capacity5000 startup34 frames, then capacity0 aggregates through frame326; no aggregate drops. Long transition waits subsequently tracing disabled; selected menu/mechanics frames enabled capacity0.",
+  "scenarios": [
+    {
+      "id": "startup",
+      "milestone": "title",
+      "status": "visited",
+      "recipe": "fresh emulator.start, no buttons; frame34 (180 requested/10000ms budget timeout), then180 frames/300000ms/max_operations10000000; title at frame214",
+      "evidence": [
+        "round-001/startup-state.json",
+        "round-001/startup.ppm",
+        "round-001/title.snapshot"
+      ],
+      "artificial": false
+    },
+    {
+      "id": "ineffective-start",
+      "milestone": "initial input investigation",
+      "status": "attempted",
+      "recipe": "generic button/pressed Start2 then release90, Start20 then release, idle300; no effective pressed input; title persists",
+      "result": "NES-001 identified; not gameplay evidence"
+    },
+    {
+      "id": "ram-stage-menu",
+      "milestone": "player-ready and stage selector",
+      "status": "visited",
+      "recipe": "restore title.snapshot; buttons=[]; ram $A7=[15], $A6=[1]; buttons=[start] frame12 then []; trace off frame120 => PLAYER1 READY; Start4 then [] wait180 => STAGE1A selector. Source A6 skip-intro hypothesis not independently validated.",
+      "evidence": [
+        "round-001/stage-menu-ready.ppm",
+        "round-001/stage-menu-ready.snapshot",
+        "round-001/stage1.ppm",
+        "round-001/stage1.snapshot"
+      ],
+      "artificial": true
+    },
+    {
+      "id": "selector-button-check",
+      "milestone": "selector controls",
+      "status": "visited",
+      "recipe": "at STAGE1A selector hold right/a/b30 frames; idle180; selector becomes STAGE1B; further right/a/b30",
+      "result": "These remain selector screens, not active gameplay. Requires additional Start confirmation.",
+      "artificial": true
+    },
+    {
+      "id": "stage1-play",
+      "milestone": "Stage1A active mechanics",
+      "status": "visited",
+      "recipe": "restore stage1.snapshot at STAGE1A selector, Start4 then [] idle180; then traced right/a/b20 and release",
+      "evidence": [
+        "round-001/stage1-play.ppm",
+        "round-001/stage1-play-mechanics.json"
+      ],
+      "artificial": true,
+      "result": "Active graveyard confirmed in stage1-play.ppm; Arthur/enemies and HUD visible; mechanics traced 20 frames."
+    },
+    {
+      "id": "later-stages",
+      "milestone": "later areas/bosses",
+      "status": "visited",
+      "reason": "Next experiment: restore selector snapshot and edit AC, confirm Start and inspect output; concrete RAM hypothesis available.",
+      "recipe": "For AC in [4,8,13]: trace disabled; restore stage1.snapshot selector; buttons=[]; ram AC=[value]; Start4 max500000 timeout10000 then []; wait180 max8000000 timeout20000; inspect framebuffer; trace capacity0 enabled; right/a/b20 max2000000 timeout20000 then []; inspect framebuffer. Logs appended after each branch in round-001/stage-sweep.json.",
+      "result": "Distinct active backgrounds at AC4 (stone platform), AC8 (blue cavern), AC13 (throne room with large final boss) confirmed by retained framebuffers. Each traced20 movement/jump/weapon frames; artificial execution only. Full log round-001/stage-sweep.json includes states and bank slots."
+    },
+    {
+      "id": "ending",
+      "milestone": "ending/credits",
+      "status": "attempted",
+      "reason": "Attempt last stage and BF completion shortcut after later-stage initialization understood.",
+      "recipe": "From last-stage.snapshot after AC13 play, input=[]; write RAM BF=[1], trace20 frames, trace off wait120, inspect; restore last-stage before alternative. Intended stage-complete transition hypothesis, not assumed ending.",
+      "result": "BF=1 retained but final boss room persists after20 traced +180 untraced frames. Completion flag alone insufficient here; no ending claim. Restored last-stage then right/b100 untraced +b30 traced boss interaction attempted; frame saved boss-attack.ppm. Need identify final boss/second quest completion contract."
+    },
+    {
+      "id": "later-stages-extra",
+      "milestone": "Stage5/6 representative visits",
+      "status": "visited",
+      "recipe": "Same selector restore/AC patch/Start4/release180/traced20 right+a+b, now AC11 and12. Evidence stage-sweep-extra.json and checkpoint11/12 images.",
+      "artificial": true,
+      "result": "AC11 active multi-platform ladder area captured; bridge interruption before durable mechanics log, so mechanics status only attempted. Fresh session map.load then emulator.start and snapshot.import(stage1.snapshot), buttons=[] and AC12, trace enabled capacity0, Start4/max500000/5000ms, release then traced40/max3000000/30000ms, trace off wait140/max6000000/15000ms, inspect active ladder area with enemy above, trace up+b15/max1000000/15000ms then release. Evidence reload-stage12*.json, reload-summary.json and checkpoint-12-play/mechanics.ppm. Import directly adopts snapshot state; do not snapshot.load a new name."
+    },
+    {
+      "id": "redirect-ending-secondloop-no-stage-gate",
+      "milestone": "completion-gate discrimination",
+      "status": "attempted",
+      "artificial": true,
+      "recipe": "Restore last-stage.snapshot; RAM81=0,AA=1,BF=1; buttons[]; traced30frames/max_operations4M/timeout10s, request timed out after23 frames.",
+      "result": "BF remains set, stage task fetches D26F..D27B waiting0717=0; no ending claim.",
+      "evidence": [
+        "analysis/redirect/round-001-a/ending-run-result.json"
+      ]
+    },
+    {
+      "id": "redirect-happy-ending",
+      "milestone": "happy ending/reunion terminal screen",
+      "status": "visited",
+      "artificial": true,
+      "recipe": "Restore last-stage.snapshot; RAM81=0,AA=1,BF=1,0717=1; buttons[]; traced30frames/max_operations4M/timeout10s (timeout retains progress), export activegate snapshot. Restore with traceoff/buttons[],180frames/max_operations15M/timeout10s. Then trace8frames buttons[start], release[].",
+      "result": "AA advances2,C2=0,C7=C8=1; frame941 visible happy-end congratulations/reunion. Start8frames completes to949.659 physical fetched starts, aggregate_dropped0; detail capacity0. No natural route/separate credits claim.",
+      "evidence": [
+        "analysis/redirect/round-001-a/ending-activegate-result.json",
+        "analysis/redirect/round-001-a/ending-finish-step.json",
+        "analysis/redirect/round-001-a/ending-finish.ppm",
+        "analysis/redirect/round-001-a/ending-finish.snapshot",
+        "analysis/redirect/round-001-a/ending-finish-summary.json"
+      ]
+    },
+    {
+      "id": "redirect-round002-credits",
+      "milestone": "extra ending credits panel",
+      "status": "visited",
+      "artificial": true,
+      "recipe": "Restore round001 ending-finish.snapshot/frame941; release buttons; traceoff120frames*3/max15M/10s => frame1301 window290/progress0. For A,B,Up,Down,A,B,Left,Right hold3frames then release3frames/max500k/5s; actual A7 advances1..8. Saved ending-reward-v2.snapshot retains8/window178 after additional280+8frames. Restore that snapshot; buttons[]; RAM86/87=[1,0] shortens only initialized timeout; trace15frames/max2M/5s; traceoff120frames/max15M/10s.",
+      "result": "Visible PLANNING/MUSIC/DESIGN/PROGRAM/PRESENTED BY CAPCOM panel captured. Actual reward-path fetches accepted;619 physical instruction starts/aggregate_dropped0, capacity0 detail intentionally dropped. No new unknown fetch. Natural credits route not claimed.",
+      "evidence": [
+        "analysis/redirect/round-002-a/credits-summary.json",
+        "analysis/redirect/round-002-a/ending-reward-v2-log.json",
+        "analysis/redirect/round-002-a/ending-reward-shortcut-log.json",
+        "analysis/redirect/round-002-a/ending-reward-shortcut.ppm",
+        "analysis/redirect/round-002-a/ending-reward-shortcut.snapshot"
+      ]
+    }
+  ],
+  "execution_coverage": "Coverage aggregates are session-local. Old summary stage-sweep-summary.json retained; new final reload-summary.json is separate. Detail dropped with capacity0 by design; aggregate_dropped0 in saved summaries."
+}

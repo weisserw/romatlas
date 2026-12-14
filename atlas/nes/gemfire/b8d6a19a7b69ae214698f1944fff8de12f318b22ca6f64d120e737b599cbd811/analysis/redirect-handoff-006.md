@@ -1,0 +1,9 @@
+# Redirect006 TERMINAL INCOMPLETE: coordinator reasoning review required
+
+Input pass-006-classified unchanged:524300/524304 classified,4unknown (rounded100.00%). Proposed0/accepted0. Exact residuals253770=60 bank30/DF3A;260431=EA bank31/F93F;260775=EA bank31/FA97;261828=EA bank31/FEB4.
+
+Inspect analysis/redirect/redirect-006/rejection-review.md plus primary-evidence.json before accepting this stop. Bounds/bank contexts known; role ambiguity remains. Common three push/JMP/RTS+1 templates establish deliberate placement but fit both noncode reservations and executable NOP padding. DF3A's valid native return precondition is opcode-only, unlike independently anchored VM frame entries. Accepted exact-PC PHP/RTI NOPs checked separately; their instruction edges do not transfer. No live caller, actual read or natural route imposed as universal prerequisite. No concrete supported corrected inference or discriminating new test survives; reasons and reopen triggers explicit in review.
+
+Current-source readability complete2940entries/2517units; sourceSHA256 a70674bc1823c81a1bf8e98169fd0fd30b9f75b11b1520b62773a4b4f380c124. Commentary verification remains fresh byte-identical. Final editorial audit PENDING after coordinator terminal reasoning inspection. Terminal workflow stop does not mean ROM complete.
+
+Fresh exact internal-map ledger and primary current source excerpts in analysis/redirect/redirect-006/. Leads history preserved; appended empty-result pass, no ready leads. No empty disassembly/commentary cycle justified. ROM/map/state/source/configured binary unchanged; hashes in identity.json. No runtime replay, unchanged whole-ROM scan, deletion/archive/publication/toolkit edits. Gameplay through ending unavailable before startup under NES-001, no gameplay-exhaustion claim. Toolkit1missingfeature,0confirmedbugs,0suspectedbugs; analysis/toolkit-issues.md unchanged.

@@ -1,0 +1,13 @@
+# Completion audit of explicit residual continuation
+
+The original coordinator workflow and historical terminal review remain preserved; the explicit user continuation changes only the residual classification gate. Separate sequential workers performed disassembly, commentary and final acceptance. No open-ended redirect research was restarted.
+
+- Exact original complement independently reconstructed as offset33664 length1; the ten-byte bound is satisfied. Before state/map and complement are retained. Current exact union has zero unknown bytes.
+- Supported annotation API added only Data/Manual region897, offset33664 length1. Coordinator independently checked every prior region remains identical. Meaning and code-versus-data role remain explicitly uncertain; user authorization is the basis. The fallback is reported separately from131087 prior proven bytes in progress, final conclusions and archive options.
+- Saved state, exported portable map, validation and fresh checkpoint pass-004-user-fallback are complete. Byte-identical checkpoint verification and unchanged input hash are authoritative. No ROM/toolkit edits occurred.
+- Entire prior commentary preserved. Exact map difference reconciled; all897 physical review regions and1148 unit records are reviewed. Valid prior12100-instruction review reused,293 Data regions assessed,861 primary meaningful units preserve complete Code coverage. Supported fresh verify and reading refresh pass.
+- Separate final review inspected changed source notes and inventory against retained prior evidence. Supported strict audit passes ok/byte_identical/editorial_audit. Coordinator reread the audit/results/scope and independently checked all recorded artifact hashes and archive.editorial_status, not merely worker claims.
+- Actual archive.py FINAL/archive()/editorial_status contracts inspected read-only. archive-options.json retains fallback record, final conclusions, phase handoffs and historical review. Final document inventory must pass after all writes; no final result omitted for convenience. Duplicate instruction copies alone are disposable selections, preserved locally.
+- No other blocker remains. Existing toolkit issue NES-001 retains its workaround. Prior gameplay/natural-reachability/semantic limits remain unchanged. No archive, deletion, cleanup or publication was performed.
+
+Authoritative evidence: final-acceptance-results.json, final-acceptance-scope.json, coordinator-final-check.json, archive-document-check.json, ../user-fallback-disassembly/handoff.md and ../final-handoff.md. Full coverage is achieved under the explicit Manual exception, not universal structural proof.

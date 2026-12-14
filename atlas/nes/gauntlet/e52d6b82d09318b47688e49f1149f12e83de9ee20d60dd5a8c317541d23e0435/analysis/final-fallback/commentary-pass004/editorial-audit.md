@@ -1,0 +1,13 @@
+# Final editorial acceptance
+
+Reused the round04 physical review of all 7,135 scaffold entries and 695 distinct meaningful units. No classified-source range is deferred. Targeted source-wide searches for unresolved-helper, unclassified-body, stale classification and naming claims led to inspection of their actual callers and bodies. Corrected health pickup ($8252/$825D), equipment step/cooldown ($8C4F), special-owner lookup ($9D6B/$9D8B) and score clamp ($C59F/$C5AF). Renamed the misleading movement-helper and score-seed local labels, preserving all values. Updated affected unit and scaffold summaries and shifted source locations for inserted prose.
+
+The health helper adds with carry then applies the class minimum; step selection uses the masked class/equipment index; special lookup returns one of three slots or scan-end index 3; score clamp stores both bytes of $176F. These claims follow classified instructions, without new reachability claims. Other reviewed prose and names remain valid; no cosmetic whole-source rewrite was required.
+
+Supported audit initially rejected all source/game.asm locations because paths are relative to commentary/source, then rejected string unit references because it requires embedded unit records. Corrected paths to game.asm and expanded references to the existing reviewed objects. A third failure found 1,395 code scaffold entries without unit attachments: each was attached to its already reviewed physically containing unit, with assertions that containment held. Scaffold identities/bounds/kinds and all 695 distinct unit reviews remain intact. No audit implementation or acceptance gate was changed. Initial failures were metadata defects, not byte-fidelity results.
+
+Remaining uncertainty: original actor/art/music names, fine generic-data schemas, natural callers of standalone utilities and suspicious uploader intent. Seven bytes remain structurally unknown at physical $02411+3, $02F2F+3 and $034A8+1, with explicit local ambiguity notes. Editorial/readability acceptance does not resolve these bytes or imply hardware/game compatibility. Final audit result is recorded in audit.json, with fresh verification.json and reading-after.asm.
+
+No ROM, map, state or toolkit edits; no archive, deletion, publication or cleanup. Persistent NES-DOC-001 remains nonblocking; no new toolkit issues found. Storage before work: 23 GiB free, scratch 792 KiB.
+
+Supported final audit passed: 7,135 reviewed regions and 6,906 reviewed region-unit attachments representing 695 distinct units. Fresh byte-identical rebuild passed and reading-after.asm was refreshed by that same command. Exact hashes: ../analysis/final-editorial-hashes.json.

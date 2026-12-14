@@ -1,0 +1,19 @@
+# Round03 disassembly handoff
+
+ROM classification: 100.00% (262158 / 262160 bytes classified; 2 bytes unknown).
+
+Incomplete despite rounded percentage. Exactly one pass completed. Independent R2-L01..L04 review accepted37506 unique Static bytes7610code/29896data; per lead16582/6762/11460/2702. Every physical8KiB bank complete exceptPRG06=8190classified/2unknown; header16classified; CHR16banks8192each. Detailed code/data/image/per-bank totals analysis/evidence/round03/counts.json and progress/investigation.
+
+Fresh maps/pass-003.json,generated/pass-003 and analysis/pass-003-verification.json passed validation/byte-identical rebuilding. Internal state/current/checkpoint SHA2565b9357525e35ae6f54f0f3193d3b221b67b45ad64779a668df91b96d612020cd. ROM unchanged3a97304139811404f0358fb2fbb904b252658630f56cf32753ddbbcca264b2fb. Frozen current commentary remains pass002 source SHA703fa301de61c95c581772a6fcb6a0e091728a45ae2ea48ec2b54b487c098743; not modified or reprepared. Next phase must preserve/rebase and review entire current classified source, then redirect; final editorial audit pending.
+
+Evidence analysis/evidence/round03/: findings.md primary independent reasoning; review.py and independent-checks.json raw structure checks; proposal-decodes.json every candidate code redecoded under effective context; primary-decodes.json mapped-call/adjacency checks; accepted.json exact map.annotate outcomes; residual-review.json all10119 accepted instruction views decoded,zero direct incoming edges to residuals. All previous classifications/provenance retained; lead histories appended verified.
+
+Corrections/representation:15 sprite descriptors17bytes, regular collision stride plus pointer/grid packing; set1 frame43 versus geometry16shared. Music12/48/48/347 continuous bounded union, universal3byte stride; A562shared tempo/terminator; A56F..A5A6code. SFX shared zeroDC4A. Response109x9vector model supersedes FFstreams. Text65pointers=RAM048A+64ROMstrings throughCE64. Fixed C45E CHR/OAM28byte helper, not trampoline. Mapper callbackCC0D/E994=>4/5,EA48=>6/7.
+
+Physical100EA..100ED has one3byte Code annotation for BIT$02A0, explicit comment/evidence for alternateCPU80DB (physical100EB) LDY#2 entry; earlierCPU80D8 LDY#4 falls through BIT and both join80DD. Exact alternate decodes retained; no duplicated physical storage. Next commentary should represent shared bytes explicitly and document both entry contracts if normal BIT expression would obscure alternate label.
+
+Residual physicalCE09 CPU8DF9 andDEEB CPU9EDB are both60 RTS in6/7. CE09 follows independently bounded4signed displacements and a JMPA402; DEEB follows JMP9EFC. Neither has supported fallthrough/direct/finite-table entry. Opcode alone lacks behavior/entry contract; scalar separators remain competing interpretation. Keep Unknown until concrete indirect/return contract or stronger structural evidence; zero incoming edge does not prove unused/data. Narrowed adjacency reviewed this pass; no terminal exhaustion assessment or arbitraryPC test. Next redirect can challenge exact rejection premises after full current-source commentary, without forced completion or repeating unchanged gameplay.
+
+Gameplay/scenarios reviewed and reused later94/98/104/129 and artificial endingD0 with recorded RAM0460 initialization and jump/weapon sampling. Broad saved contexts/captures retained; no new execution claim or unchanged replay. Rooftop failed and natural rescue unresolved. No concrete changed shortcut tied to residuals identified. scenarios.json appends reuse review.
+
+Toolkit report analysis/toolkit-issues.md: existing NES-001 confirmed documentation/API controller mismatch nonblocking; no new issues/features. No ROM/toolkit edits, deletion/archive/publication. Disk22GiB free; scratch228KiB. Phase/frontier analysis/evidence/round03/phase.json.

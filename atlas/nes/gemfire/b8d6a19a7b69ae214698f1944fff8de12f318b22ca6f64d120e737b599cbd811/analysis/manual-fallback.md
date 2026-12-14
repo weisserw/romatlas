@@ -1,0 +1,13 @@
+# User-directed batch fallback
+
+The user explicitly authorized batch-only generic Data fallback if and only if the exact remaining complement was at most 10 bytes. Before mutation, the internal state complement was independently computed as exactly four singleton physical file ranges: [253770,253771), [260431,260432), [260775,260776), [261828,261829). Thus the condition was met. No further redirect research was requested or performed.
+
+These four bytes were annotated using supported `map.annotate` as `Data` with `Manual` provenance. This is user-directed fallback, not evidence-backed proof of a structural role. Meaning AND prior code-versus-data ambiguity remain unresolved. The $60 byte at 253770 (PRG30/$DF3A) may be a standalone RTS or noncode trailer. Each $EA byte at 260431 (PRG31/$F93F), 260775 (PRG31/$FA97), and 261828 (PRG31/$FEB4) may be executable NOP padding or a noncode RTS+1 return marker. No execution, reachability, dead-code or intended use claim follows. Prior reasoning remains in `analysis/terminal-handoff.md`, `analysis/coordinator-rejection-review.md`, and `analysis/redirect/redirect-006/`.
+
+New IDs 2937–2940 have exact singleton boundaries, no invented labels or execution views. Confidence is API-default certainty of the manual designation, not evidence of the unresolved structural claim. Every preexisting region was checked byte-for-byte unchanged as a JSON entry. Current state and map saved and validated through supported API; configured binary only. `maps/pass-006-classified.json` and historical audits remain unchanged.
+
+Map coverage: 100.00% (524304 / 524304 bytes designated; 0 bytes unknown). Evidence-backed structural classification remains 524300 / 524304 bytes, with 4 additional explicitly Manual fallback bytes. This does not retroactively satisfy the original all-evidence-backed contract.
+
+Evidence: `analysis/manual-fallback-evidence/complement-before.json`, reproducible `apply.py`, exact request/response transcript `api.json`. `python3 run.py checkpoint pass-007-manual-fallback` validated `maps/pass-007-manual-fallback.json`, generated local reconstruction, and recorded byte identity in `analysis/pass-007-manual-fallback-verification.json`. ROM SHA256 remains b8d6a19a7b69ae214698f1944fff8de12f318b22ca6f64d120e737b599cbd811. Map SHA256 fb58bc81a4a24a129c64281c6ce1dafc8205547cff38cd2751534577787abc49.
+
+Disk before batch: 24 GiB available, scratch 28 KiB. No deletion, archive, publication, toolkit edit, ROM change, research replay, or commentary edit. Existing NES-001 mapper5 debugger limitation remains unchanged. Commentary phase must reconcile these four changes using prior valid review credit before final acceptance.

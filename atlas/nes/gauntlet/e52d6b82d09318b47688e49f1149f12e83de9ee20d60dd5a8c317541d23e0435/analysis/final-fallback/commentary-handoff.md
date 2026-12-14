@@ -1,0 +1,9 @@
+# Final fallback commentary handoff
+
+Current-source readability and final editorial acceptance complete for pass-005-manual-fallback. All 196,624 classified bytes represented by 7,135 reviewed scaffold entries and 695 distinct reviewed units; no pending readability or editorial range. Supported strict audit passed (6,906 reviewed unit attachments), with fresh byte-identical verification and refreshed reading-after.asm. Audit: commentary/audit.json. Report: analysis/final-fallback/commentary-editorial-report.md. Exact hashes: analysis/final-fallback/commentary-hashes.json.
+
+Preserved entire previous commentary at analysis/final-fallback/commentary-pass004 before supported fresh preparation. Current frozen map/state equal maps/current.json and analysis/state.json exactly. Carried all 7,132 unaffected full inventory objects and all 695 unit reviews unchanged. Source diff contains exactly three equal-line-count local ambiguity/provenance comments; symbols, operands and source locations unchanged. Three new Manual Data scaffold identities replace former Unknown identities at physical 9233+3, 12079+3, 13480+1. No new meaningful structure or invented label warranted.
+
+Classification is 196,617 previously proven bytes plus seven Manual user-directed unknown-meaning fallback bytes, zero unclassified residual. Manual disposition does not increase Static/Observed structural proof. Prior JMP tail-thunk versus payload alternatives and constant versus overlapping CPY stream remain explicit in source. Existing semantic limitations are explained, with no further research required for readability acceptance. Historical audit/handoff remains evidence for its earlier map.
+
+No ROM/toolkit modification, redirect research, archive, deletion, cleanup or publication. All generated source/assets remain local. NES-DOC-001 remains nonblocking; no new toolkit issue. Coordinator owns final terminal/current completion audit and options.

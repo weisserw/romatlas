@@ -1,0 +1,11 @@
+# Final fallback acceptance handoff
+
+Final editorial acceptance passes for **pass-004-user-fallback**. Supported `commentary.py audit` returned `ok=true`, `byte_identical=true`, `editorial_audit=true`, with 897 reviewed regions and 1148 reviewed unit records; it performed a fresh rebuild and refreshed reading-after.asm.
+
+Independent targeted review accepts the two changed source comments and the physical33664 length1 inventory record. They accurately preserve unknown meaning, competing RTS/palette-boundary interpretations and explicit Manual user authorization without structural-proof claims. All prior 1148 unit records are identical to the accepted historical inventory; 861 primary meaningful units still cover every Code byte without interval gaps. Full-ROM inventory partitions131088 bytes, all reviewed. Current map, state, checkpoint/generated mapping and frozen commentary baselines all match SHA256 `8de3c0b7712e971dcfb5d472cb57e0b029f6f69abbd1a79c7b33a58f3cbe2201`. Source lines/positions and all executable bytes/assets are unchanged. No source edit was needed.
+
+ROM classification: **100.00% (131088 / 131088 bytes classified; 0 bytes unknown)**. Totals26891 Code/104197 Data include exactly one user-directed Manual fallback byte;131087 retain prior evidence-backed classification. Full coverage under that explicit exception does not establish universal structural proof. Actor identities and some generic Data consumers remain semantically unresolved with accepted mechanical explanations.
+
+Authoritative hashes/audit: [final-acceptance-results.json](final-acceptance-results.json). Independent identities/partition/coverage: [final-acceptance-scope.json](final-acceptance-scope.json). Current ROM SHA256 `fbd02d2c92b623e23b08cd56c4a1960cbe2d3a24314a7a086a9e5688e1decd08`; source `59d065fec0793bfbc181ff9202f5cb19afab9bff33648f4f582729c5605de9b7`.
+
+No remaining readability/editorial gaps. No redirect research, ROM/toolkit edit, deletion, publication, archive or commit. Historical coordinator conclusions remain untouched; coordinator owns final conclusions and archive selection updates. Retain [user fallback authorization/limits](../coordinator/user-fallback-retention.md), commentary handoff and this acceptance record.

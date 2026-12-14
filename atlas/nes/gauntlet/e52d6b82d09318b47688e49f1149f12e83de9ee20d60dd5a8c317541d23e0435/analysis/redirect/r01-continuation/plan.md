@@ -1,0 +1,4 @@
+# Same redirect continuation
+Previous r01-contracts evidence, proposal and completed handoff remain immutable. Coordinator rejection: packaging request did not waive independent-promising-avenue gate. Continue treasure-room C69E entry contract and representative bounded test, natural ACbit0 producer/ending object state, loader variable command grammar/endpoints, specific CHR prerequisite, obvious postcall contracts. No structural annotation/toolkit modification.
+
+Methods: inspect exact static writers and callers, read C69E setup and mode2 consumers before executing understood entry; derive installed RAM-reader source/bank transitions and terminators from decoder; inspect CHR setters at their actual call contexts and compare saved effective banks. Reopen only with concrete changed prerequisite; keep artificial execution separate from natural reachability.

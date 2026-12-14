@@ -1,0 +1,177 @@
+{
+  "version": 1,
+  "round": 1,
+  "phase": "disassembly",
+  "api": "NES buttons arrays; releases buttons=[]; unit frame max_operations 10000000\u201320000000 timeout_ms30000",
+  "scenarios": [
+    {
+      "id": "R1-startup",
+      "milestone": "Copyright/logo/title",
+      "status": "visited",
+      "route": "reset; 90frames traced -> current.snapshot; 300+2+20 -> game1.snapshot; 600+2+20 -> game2.snapshot; three cycles 300+2frames -> advance.snapshot frame1940. Prior button/pressed parameters ineffective, see NES-001.",
+      "evidence": [
+        "analysis/evidence/round01/title.png",
+        "analysis/evidence/round01/game2.png"
+      ]
+    },
+    {
+      "id": "R1-enter",
+      "milestone": "Room001 entrance",
+      "status": "visited",
+      "route": "Import advance.snapshot, repeat 4 times buttons=[start]100frames then buttons=[]100frames. corrected.snapshot frame2740; correct1.png confirms room001 frame2340.",
+      "snapshot": "analysis/evidence/round01/corrected.snapshot"
+    },
+    {
+      "id": "R1-controls",
+      "milestone": "Jump/bat/move/inventory",
+      "status": "visited",
+      "route": "Import corrected.snapshot; [right,a,b]10frames,[right,b]10,[start]10,[]10,[start]10,[right,b]10. Frames2750..2800. Inventory screenshot action2; gameplay action0/1.",
+      "evidence": [
+        "analysis/evidence/round01/action2.png"
+      ]
+    },
+    {
+      "id": "R1-hall-route",
+      "milestone": "Room001 east corridor and enemy",
+      "status": "attempted",
+      "route": "After R1-controls hold [right,b] three200frame segments, saving right0/right1/right2 snapshots/RAM then release and capture10frames.",
+      "evidence": [
+        "analysis/evidence/round01/right1.png"
+      ],
+      "result": "At frame3200 still Room001, enemy obstructs eastward travel; candidate RAM progression contract under investigation."
+    },
+    {
+      "id": "R1-later",
+      "milestone": "Later gym/library/office/boss",
+      "status": "visited",
+      "reason": "Representative later rooms initialized and exercised via supported shortcut; see per-room entries."
+    },
+    {
+      "id": "R1-ending",
+      "milestone": "Final rescue/ending",
+      "status": "visited",
+      "reason": "Artificial special-sceneD0 celebration confirmed, natural boss/rescue route remains unresolved."
+    },
+    {
+      "id": "R1-room4",
+      "milestone": "Hall",
+      "status": "visited",
+      "artificial": true,
+      "route": "Import preinit.snapshot at mainPC$c0c2; buttons=[]; RAM[$0460]=$03; trace3frames, no-trace90frames, [right,a,b]10 traced frames, []3 traced frames; frame3517.",
+      "result": "HUD Room004 and scene confirmed; normal initializer active room and width, actual instruction fetches during jump/weapon sample.",
+      "snapshot": "analysis/evidence/round01/room4.snapshot",
+      "evidence": [
+        "analysis/evidence/round01/room4-contexts.json",
+        "analysis/evidence/round01/room4.ppm"
+      ]
+    },
+    {
+      "id": "R1-room92",
+      "milestone": "Lockers",
+      "status": "visited",
+      "artificial": true,
+      "route": "Import preinit.snapshot at mainPC$c0c2; buttons=[]; RAM[$0460]=$5B; trace3frames, no-trace90frames, [right,a,b]10 traced frames, []3 traced frames; frame3517.",
+      "result": "HUD Room092 and scene confirmed; normal initializer active room and width, actual instruction fetches during jump/weapon sample.",
+      "snapshot": "analysis/evidence/round01/room92.snapshot",
+      "evidence": [
+        "analysis/evidence/round01/room92-contexts.json",
+        "analysis/evidence/round01/room92.ppm"
+      ]
+    },
+    {
+      "id": "R1-room94",
+      "milestone": "Weight room",
+      "status": "visited",
+      "artificial": true,
+      "route": "Import preinit.snapshot at mainPC$c0c2; buttons=[]; RAM[$0460]=$5D; trace3frames, no-trace90frames, [right,a,b]10 traced frames, []3 traced frames; frame3517.",
+      "result": "HUD Room094 and scene confirmed; normal initializer active room and width, actual instruction fetches during jump/weapon sample.",
+      "snapshot": "analysis/evidence/round01/room94.snapshot",
+      "evidence": [
+        "analysis/evidence/round01/room94-contexts.json",
+        "analysis/evidence/round01/room94.ppm"
+      ]
+    },
+    {
+      "id": "R1-room98",
+      "milestone": "Office/Reaper encounter",
+      "status": "visited",
+      "artificial": true,
+      "route": "Import preinit.snapshot at mainPC$c0c2; buttons=[]; RAM[$0460]=$61; trace3frames, no-trace90frames, [right,a,b]10 traced frames, []3 traced frames; frame3517.",
+      "result": "HUD Room098 and scene confirmed; normal initializer active room and width, actual instruction fetches during jump/weapon sample.",
+      "snapshot": "analysis/evidence/round01/room98.snapshot",
+      "evidence": [
+        "analysis/evidence/round01/room98-contexts.json",
+        "analysis/evidence/round01/room98.ppm"
+      ]
+    },
+    {
+      "id": "R1-room104",
+      "milestone": "Library",
+      "status": "visited",
+      "artificial": true,
+      "route": "Import preinit.snapshot at mainPC$c0c2; buttons=[]; RAM[$0460]=$67; trace3frames, no-trace90frames, [right,a,b]10 traced frames, []3 traced frames; frame3517.",
+      "result": "HUD Room104 and scene confirmed; normal initializer active room and width, actual instruction fetches during jump/weapon sample.",
+      "snapshot": "analysis/evidence/round01/room104.snapshot",
+      "evidence": [
+        "analysis/evidence/round01/room104-contexts.json",
+        "analysis/evidence/round01/room104.ppm"
+      ]
+    },
+    {
+      "id": "R1-room91",
+      "milestone": "Rooftop",
+      "status": "attempted",
+      "artificial": true,
+      "route": "Import preinit.snapshot at mainPC$c0c2; buttons=[]; RAM[$0460]=$5A; trace3frames, no-trace90frames, [right,a,b]10 traced frames, []3 traced frames; frame3517.",
+      "result": "Fell into death/lives screen by final capture; source roof entry position differs, no sustained roof gameplay claimed.",
+      "snapshot": "analysis/evidence/round01/room91.snapshot",
+      "evidence": [
+        "analysis/evidence/round01/room91-contexts.json",
+        "analysis/evidence/round01/room91.ppm"
+      ]
+    },
+    {
+      "id": "R1-room129",
+      "milestone": "Boiler room/final boss and Samantha",
+      "status": "visited",
+      "artificial": true,
+      "route": "Import preinit.snapshot at mainPC$c0c2; buttons=[]; RAM[$0460]=$80; trace3frames, no-trace90frames, [right,a,b]10 traced frames, []3 traced frames; frame3517.",
+      "result": "HUD Room129 and scene confirmed; normal initializer active room and width, actual instruction fetches during jump/weapon sample.",
+      "snapshot": "analysis/evidence/round01/room129.snapshot",
+      "evidence": [
+        "analysis/evidence/round01/room129-contexts.json",
+        "analysis/evidence/round01/room129.ppm"
+      ]
+    },
+    {
+      "id": "R1-ending-screen",
+      "milestone": "Ending celebration",
+      "status": "visited",
+      "artificial": true,
+      "route": "Import preinit.snapshot; RAM[$0460]=$D0, buttons=[]; trace4frames, no trace3*120frames captures, trace10frames; normal special-scene initializer.",
+      "result": "Couple outside school and fireworks confirmed (ending1.png). Screen visit does not prove boss defeated or natural game completion.",
+      "snapshot": "analysis/evidence/round01/ending.snapshot",
+      "evidence": [
+        "analysis/evidence/round01/ending1.png",
+        "analysis/evidence/round01/ending-contexts.json"
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "round": 3,
+      "phase": "disassembly",
+      "method": "Reused saved deterministic later-room/final-boss/ending capture/context evidence; no unchanged replay",
+      "reviewed": [
+        "R1-room94",
+        "R1-room98",
+        "R1-room104",
+        "R1-room129",
+        "R1-ending-screen",
+        "R1-room91"
+      ],
+      "outcome": "Broad progression preserved. Ending artificially visited; natural victory unresolved and rooftop attempt failed; no new execution coverage claimed.",
+      "evidence": "analysis/evidence/round03/findings.md"
+    }
+  ]
+}
