@@ -1,0 +1,3307 @@
+{
+  "format": "romatlas-nes-map",
+  "version": 1,
+  "image_sha256": "6da37fd34e8f4eb3df34e9f446726a193db77d0e0bba32aa328ef225993fc8a1",
+  "image_size": 24592,
+  "regions": [
+    {
+      "id": 1,
+      "offset": 0,
+      "length": 16,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "CartridgeHeader",
+      "comment": "",
+      "evidence": "iNES signature and NROM section counts match file length, one 16 KiB PRG and one 8 KiB CHR.",
+      "views": []
+    },
+    {
+      "id": 2,
+      "offset": 16,
+      "length": 3,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.9,
+      "label": "ResetJump",
+      "comment": "",
+      "evidence": "Three-byte JMP to the validated reset routine at the PRG origin immediately before the frame sound driver.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 49152,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "offset": 19,
+      "length": 127,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "TickSound",
+      "comment": "",
+      "evidence": "Vector-rooted NROM control flow with inline payloads skipped by the stacked-return readers. Direct calls, branches and fallthrough agree on instruction boundaries.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 49155,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "offset": 146,
+      "length": 16,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "AdvanceSequence",
+      "comment": "",
+      "evidence": "Vector-rooted NROM control flow with inline payloads skipped by the stacked-return readers. Direct calls, branches and fallthrough agree on instruction boundaries.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 49282,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "offset": 162,
+      "length": 46,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ReadSoundCommand",
+      "comment": "",
+      "evidence": "Vector-rooted NROM control flow with inline payloads skipped by the stacked-return readers. Direct calls, branches and fallthrough agree on instruction boundaries.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 49298,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "offset": 208,
+      "length": 38,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "AudioCommandReturns",
+      "comment": "",
+      "evidence": "C0AF doubles command bits and pushes high then low for RTS. Nineteen aligned handler-minus-one words land in stream handlers through C18B.",
+      "views": []
+    },
+    {
+      "id": 7,
+      "offset": 246,
+      "length": 167,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "JumpSoundStream",
+      "comment": "",
+      "evidence": "Audio stream command handlers use the C0B1 RTS dispatch and rejoin C08F, C092 or C05C.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 49382,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "offset": 413,
+      "length": 120,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ExtendNote",
+      "comment": "",
+      "evidence": "Vector-rooted NROM control flow with inline payloads skipped by the stacked-return readers. Direct calls, branches and fallthrough agree on instruction boundaries.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 49549,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "offset": 533,
+      "length": 271,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "GetNotePeriod",
+      "comment": "",
+      "evidence": "Vector-rooted NROM control flow with inline payloads skipped by the stacked-return readers. Direct calls, branches and fallthrough agree on instruction boundaries.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 49669,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "offset": 804,
+      "length": 160,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "StageChannel",
+      "comment": "",
+      "evidence": "Vector-rooted NROM control flow with inline payloads skipped by the stacked-return readers. Direct calls, branches and fallthrough agree on instruction boundaries.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 49940,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "offset": 964,
+      "length": 8,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ChannelMasks",
+      "comment": "",
+      "evidence": "C395 enables and C336 clears by channel number using four one-hot masks and four complements.",
+      "views": []
+    },
+    {
+      "id": 12,
+      "offset": 972,
+      "length": 30,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "SilenceChannels",
+      "comment": "",
+      "evidence": "Vector-rooted NROM control flow with inline payloads skipped by the stacked-return readers. Direct calls, branches and fallthrough agree on instruction boundaries.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 50108,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "offset": 1002,
+      "length": 42,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "QueueSound",
+      "comment": "",
+      "evidence": "Vector-rooted NROM control flow with inline payloads skipped by the stacked-return readers. Direct calls, branches and fallthrough agree on instruction boundaries.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 50138,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "offset": 1044,
+      "length": 118,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "LoadSound",
+      "comment": "",
+      "evidence": "Vector-rooted NROM control flow with inline payloads skipped by the stacked-return readers. Direct calls, branches and fallthrough agree on instruction boundaries.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 50180,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "offset": 1162,
+      "length": 168,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "NotePeriods",
+      "comment": "",
+      "evidence": "C21C doubles transposed pitch to read these falling little-endian timer periods, ending before the dispatch words.",
+      "views": []
+    },
+    {
+      "id": 16,
+      "offset": 1330,
+      "length": 34,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "SoundDirectory",
+      "comment": "",
+      "evidence": "C409 and C416 index paired addresses. First word returns to C3BC via RTS, remaining words point into the sound block and select counted channel configurations.",
+      "views": []
+    },
+    {
+      "id": 17,
+      "offset": 1364,
+      "length": 16,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "NoteLengths",
+      "comment": "",
+      "evidence": "C1C1 subtracts DF and uses positive codes to index this ascending duration sequence. Zero code consumes an explicit duration.",
+      "views": []
+    },
+    {
+      "id": 18,
+      "offset": 1380,
+      "length": 108,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ModulationData",
+      "comment": "",
+      "evidence": "C2D2 and C24C fetch indirect modulation pointers. 80 delimiters and small changing envelope values lead up to the first counted sound definition.",
+      "views": []
+    },
+    {
+      "id": 19,
+      "offset": 1488,
+      "length": 1121,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "SoundPrograms",
+      "comment": "",
+      "evidence": "C416 selects channel headers by pointer and C445 distributes ten fields in steps of five. Interleaved sequence bytes follow the note, duration and control patterns consumed at C092 up to the PPU code.",
+      "views": []
+    },
+    {
+      "id": 20,
+      "offset": 2609,
+      "length": 78,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "DisableRendering",
+      "comment": "",
+      "evidence": "Vector-rooted NROM control flow with inline payloads skipped by the stacked-return readers. Direct calls, branches and fallthrough agree on instruction boundaries.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 51745,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "offset": 2687,
+      "length": 8,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.9,
+      "label": "ClearNametableBit",
+      "comment": "",
+      "evidence": "CA90 calls this balanced PHP/PLP helper. LSR $F0 followed by ASL $F0 at CA74 clears shadow bit 0. ASL ignores the restored carry from LSR A.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 51823,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "offset": 2695,
+      "length": 24,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.9,
+      "label": "SelectNametableBase",
+      "comment": "",
+      "evidence": "CA94 jumps here. LDA $F0 and AND $01 select paired $F2/$F3 bases of $20/$00 on zero or $24/$40 otherwise. Both paths end in RTS.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 51831,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "offset": 2719,
+      "length": 8,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.9,
+      "label": "ClearBitAndSelectBase",
+      "comment": "",
+      "evidence": "PHA and PLA bracket the call to CA6F that clears $F0 bit 0. The tail jump to CA77 reloads A from $F0 and tests the mask already in RAM $01.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 51855,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "offset": 2727,
+      "length": 7,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.9,
+      "label": "GetNametableFlag",
+      "comment": "",
+      "evidence": "Converts the alternate offset set by CA77 to a Boolean in A and returns.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 51863,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 25,
+      "offset": 2734,
+      "length": 5,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.9,
+      "label": "GetNametableBit",
+      "comment": "",
+      "evidence": "Reads the same PPUCTRL shadow bit modified by CA6F and returns it masked.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 51870,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 26,
+      "offset": 2739,
+      "length": 30,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "SetPpuAddress",
+      "comment": "",
+      "evidence": "Vector-rooted NROM control flow with inline payloads skipped by the stacked-return readers. Direct calls, branches and fallthrough agree on instruction boundaries.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 51875,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 27,
+      "offset": 2769,
+      "length": 8,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.9,
+      "label": "WritePpuByteAtPointer",
+      "comment": "",
+      "evidence": "Saves A while CAA3 loads the address latch then tail calls the PPUDATA writer.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 51905,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 28,
+      "offset": 2777,
+      "length": 6,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.9,
+      "label": "ReadPpuByteAtPointer",
+      "comment": "",
+      "evidence": "Calls CAAE for latch and dummy read, then jumps to the actual PPUDATA read.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 51913,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 29,
+      "offset": 2783,
+      "length": 40,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.9,
+      "label": "ComputeNametableAddress",
+      "comment": "",
+      "evidence": "Five ASL and ROL pairs multiply a coordinate by 32 before adding the second and base F2.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 51919,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 30,
+      "offset": 2823,
+      "length": 71,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "GetScreenPosition",
+      "comment": "",
+      "evidence": "Vector-rooted NROM control flow with inline payloads skipped by the stacked-return readers. Direct calls, branches and fallthrough agree on instruction boundaries.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 51959,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 31,
+      "offset": 2894,
+      "length": 5,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.9,
+      "label": "DecrementFa",
+      "comment": "",
+      "evidence": "Matches CB39 and selects FA for the same word decrement at CB45.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 52030,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 32,
+      "offset": 2899,
+      "length": 2,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.9,
+      "label": "DecrementFc",
+      "comment": "",
+      "evidence": "Loads the next word index FC and falls into CB45, parallel to CB3E.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 52035,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 33,
+      "offset": 2901,
+      "length": 16,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "DecrementPointer",
+      "comment": "",
+      "evidence": "Vector-rooted NROM control flow with inline payloads skipped by the stacked-return readers. Direct calls, branches and fallthrough agree on instruction boundaries.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 52037,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 34,
+      "offset": 2917,
+      "length": 5,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.9,
+      "label": "IncrementF8",
+      "comment": "",
+      "evidence": "Counterpart of CB39 jumps into CB61 like CB5A but selects F8.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 52053,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 35,
+      "offset": 2922,
+      "length": 7,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "IncrementFa",
+      "comment": "",
+      "evidence": "Vector-rooted NROM control flow with inline payloads skipped by the stacked-return readers. Direct calls, branches and fallthrough agree on instruction boundaries.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 52058,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 36,
+      "offset": 2929,
+      "length": 30,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "IncrementPointer",
+      "comment": "",
+      "evidence": "Vector-rooted NROM control flow with inline payloads skipped by the stacked-return readers. Direct calls, branches and fallthrough agree on instruction boundaries.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 52065,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 37,
+      "offset": 2959,
+      "length": 74,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ReadPpuBlock",
+      "comment": "",
+      "evidence": "Vector-rooted NROM control flow with inline payloads skipped by the stacked-return readers. Direct calls, branches and fallthrough agree on instruction boundaries.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 52095,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 38,
+      "offset": 3033,
+      "length": 19,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "DrawInlineTiles",
+      "comment": "",
+      "evidence": "Vector-rooted NROM control flow with inline payloads skipped by the stacked-return readers. Direct calls, branches and fallthrough agree on instruction boundaries.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 52169,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 39,
+      "offset": 3052,
+      "length": 138,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "EmitInlineTiles",
+      "comment": "",
+      "evidence": "Vector-rooted NROM control flow with inline payloads skipped by the stacked-return readers. Direct calls, branches and fallthrough agree on instruction boundaries.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 52188,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 40,
+      "offset": 3190,
+      "length": 21,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.9,
+      "label": "SavePpuScratch",
+      "comment": "",
+      "evidence": "Balances the accumulator push around copies FA through FD to E9 through EC then saves A at E8.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 52326,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 41,
+      "offset": 3211,
+      "length": 147,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ResetVideoQueue",
+      "comment": "",
+      "evidence": "Vector-rooted NROM control flow with inline payloads skipped by the stacked-return readers. Direct calls, branches and fallthrough agree on instruction boundaries.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 52347,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 42,
+      "offset": 3358,
+      "length": 42,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ReadPads",
+      "comment": "",
+      "evidence": "Vector-rooted NROM control flow with inline payloads skipped by the stacked-return readers. Direct calls, branches and fallthrough agree on instruction boundaries.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 52494,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 43,
+      "offset": 3400,
+      "length": 4,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.9,
+      "label": "ReadPadSlot",
+      "comment": "",
+      "evidence": "Indexed getter for the four controller bytes filled immediately above, returns in A.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 52536,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 44,
+      "offset": 3404,
+      "length": 151,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ReadAttributeQuadrant",
+      "comment": "",
+      "evidence": "Vector-rooted NROM control flow with inline payloads skipped by the stacked-return readers. Direct calls, branches and fallthrough agree on instruction boundaries.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 52540,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 45,
+      "offset": 3555,
+      "length": 98,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "DrawScreenRows",
+      "comment": "",
+      "evidence": "Vector-rooted NROM control flow with inline payloads skipped by the stacked-return readers. Direct calls, branches and fallthrough agree on instruction boundaries.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 52691,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 46,
+      "offset": 3653,
+      "length": 267,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "BuildBoard",
+      "comment": "",
+      "evidence": "Vector-rooted NROM control flow with inline payloads skipped by the stacked-return readers. Direct calls, branches and fallthrough agree on instruction boundaries.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 52789,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 47,
+      "offset": 3920,
+      "length": 11,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "DrawListCF40",
+      "comment": "",
+      "evidence": "JSR at CF3D passes the stacked return address to CF9B. Five-byte drawing records end at FF. The modified return skips the terminator.",
+      "views": []
+    },
+    {
+      "id": 48,
+      "offset": 3931,
+      "length": 64,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Vector-rooted NROM control flow with inline payloads skipped by the stacked-return readers. Direct calls, branches and fallthrough agree on instruction boundaries.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 53067,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 49,
+      "offset": 3995,
+      "length": 16,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.9,
+      "label": "WriteAttributeByte",
+      "comment": "",
+      "evidence": "Preserves CD65 result on stack while CAA3 latches XY supplied address then writes to PPUDATA.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 53131,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 50,
+      "offset": 4011,
+      "length": 74,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "DrawInlineRegions",
+      "comment": "",
+      "evidence": "Vector-rooted NROM control flow with inline payloads skipped by the stacked-return readers. Direct calls, branches and fallthrough agree on instruction boundaries.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 53147,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 51,
+      "offset": 4085,
+      "length": 114,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ReadBoardEdges",
+      "comment": "",
+      "evidence": "Vector-rooted NROM control flow with inline payloads skipped by the stacked-return readers. Direct calls, branches and fallthrough agree on instruction boundaries.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 53221,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 52,
+      "offset": 4199,
+      "length": 4,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "DiagonalMasks",
+      "comment": "",
+      "evidence": "D041 masks the orientation to two bits. D044 indexes four masks also used as constants by D088.",
+      "views": []
+    },
+    {
+      "id": 53,
+      "offset": 4203,
+      "length": 581,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "DrawShortCommand",
+      "comment": "",
+      "evidence": "Vector-rooted NROM control flow with inline payloads skipped by the stacked-return readers. Direct calls, branches and fallthrough agree on instruction boundaries.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 53339,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 54,
+      "offset": 4784,
+      "length": 133,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ReadBoardRectangles",
+      "comment": "",
+      "evidence": "Vector-rooted NROM control flow with inline payloads skipped by the stacked-return readers. Direct calls, branches and fallthrough agree on instruction boundaries.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 53920,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 55,
+      "offset": 4917,
+      "length": 423,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ReadBoardLocations",
+      "comment": "",
+      "evidence": "Vector-rooted NROM control flow with inline payloads skipped by the stacked-return readers. Direct calls, branches and fallthrough agree on instruction boundaries.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 54053,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 56,
+      "offset": 5340,
+      "length": 24,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "LookupRound",
+      "comment": "",
+      "evidence": "Vector-rooted NROM control flow with inline payloads skipped by the stacked-return readers. Direct calls, branches and fallthrough agree on instruction boundaries.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 54476,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 57,
+      "offset": 5364,
+      "length": 22,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "FindBoard",
+      "comment": "",
+      "evidence": "Vector-rooted NROM control flow with inline payloads skipped by the stacked-return readers. Direct calls, branches and fallthrough agree on instruction boundaries.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 54500,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 58,
+      "offset": 5386,
+      "length": 60,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "BoardPointers",
+      "comment": "",
+      "evidence": "D4E4 folds 60 CHR selectors to 30 then doubles the one-based index. Every little-endian pointer starts a complete geometry stream.",
+      "views": []
+    },
+    {
+      "id": 59,
+      "offset": 5446,
+      "length": 35,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "FindRack",
+      "comment": "",
+      "evidence": "Vector-rooted NROM control flow with inline payloads skipped by the stacked-return readers. Direct calls, branches and fallthrough agree on instruction boundaries.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 54582,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 60,
+      "offset": 5481,
+      "length": 2757,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "BoardGeometry",
+      "comment": "",
+      "evidence": "All 30 streams parse exactly to the next pointer or E01E. CFE5 reads 3-byte commands (2 for D05B), D2A0 reads 4-byte rectangles, D325 reads 2-byte locations. High bit ends each group.",
+      "views": []
+    },
+    {
+      "id": 61,
+      "offset": 8238,
+      "length": 436,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "AimCue",
+      "comment": "",
+      "evidence": "Vector-rooted NROM control flow with inline payloads skipped by the stacked-return readers. Direct calls, branches and fallthrough agree on instruction boundaries.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 57374,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 62,
+      "offset": 8674,
+      "length": 19,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.9,
+      "label": "EmitNibbleDigits",
+      "comment": "",
+      "evidence": "Saves A while emitting high nibble to CC29 then masks the low nibble and tail calls the same output.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 57810,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 63,
+      "offset": 8693,
+      "length": 153,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "DrawPlayerTwoScore",
+      "comment": "",
+      "evidence": "Vector-rooted NROM control flow with inline payloads skipped by the stacked-return readers. Direct calls, branches and fallthrough agree on instruction boundaries.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 57829,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 64,
+      "offset": 8846,
+      "length": 3,
+      "kind": "Text",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "TileStringE27E",
+      "comment": "",
+      "evidence": "JSR at E27B passes the stacked return address to CBDC. Tile codes end at zero. The modified return skips the terminator.",
+      "views": []
+    },
+    {
+      "id": 65,
+      "offset": 8849,
+      "length": 125,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Vector-rooted NROM control flow with inline payloads skipped by the stacked-return readers. Direct calls, branches and fallthrough agree on instruction boundaries.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 57985,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 66,
+      "offset": 8974,
+      "length": 1294,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "SplitDecimal",
+      "comment": "",
+      "evidence": "Vector-rooted NROM control flow with inline payloads skipped by the stacked-return readers. Direct calls, branches and fallthrough agree on instruction boundaries.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 58110,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 67,
+      "offset": 10268,
+      "length": 86,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "Reset",
+      "comment": "",
+      "evidence": "Vector-rooted NROM control flow with inline payloads skipped by the stacked-return readers. Direct calls, branches and fallthrough agree on instruction boundaries.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 59404,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 68,
+      "offset": 10354,
+      "length": 14,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ResetSignature",
+      "comment": "",
+      "evidence": "E855 compares and E882 copies 16 bytes, beginning with this readable 14-byte NUL-terminated prefix and continuing into the first two bytes of the title preset.",
+      "views": []
+    },
+    {
+      "id": 69,
+      "offset": 10368,
+      "length": 16,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "TitleColors",
+      "comment": "",
+      "evidence": "E8FF copies 16 indices with X counting 16 to 1. The first two also complete the reset signature.",
+      "views": []
+    },
+    {
+      "id": 70,
+      "offset": 10384,
+      "length": 51,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "InitializeScores",
+      "comment": "",
+      "evidence": "Vector-rooted NROM control flow with inline payloads skipped by the stacked-return readers. Direct calls, branches and fallthrough agree on instruction boundaries.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 59520,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 71,
+      "offset": 10435,
+      "length": 51,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ShowTitle",
+      "comment": "",
+      "evidence": "Vector-rooted NROM control flow with inline payloads skipped by the stacked-return readers. Direct calls, branches and fallthrough agree on instruction boundaries.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 59571,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 72,
+      "offset": 10486,
+      "length": 16,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "DrawListE8E6",
+      "comment": "",
+      "evidence": "JSR at E8E3 passes the stacked return address to CF9B. Five-byte drawing records end at FF. The modified return skips the terminator.",
+      "views": []
+    },
+    {
+      "id": 73,
+      "offset": 10502,
+      "length": 126,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Vector-rooted NROM control flow with inline payloads skipped by the stacked-return readers. Direct calls, branches and fallthrough agree on instruction boundaries.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 59638,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 74,
+      "offset": 10628,
+      "length": 47,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "CycleTitleColors",
+      "comment": "",
+      "evidence": "Vector-rooted NROM control flow with inline payloads skipped by the stacked-return readers. Direct calls, branches and fallthrough agree on instruction boundaries.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 59764,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 75,
+      "offset": 10675,
+      "length": 23,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "TitleCycle",
+      "comment": "",
+      "evidence": "E974 wraps the index at 23 and samples the mirrored color sequence three times for adjacent shades.",
+      "views": []
+    },
+    {
+      "id": 76,
+      "offset": 10698,
+      "length": 16,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "MenuColors",
+      "comment": "",
+      "evidence": "E9CC copies 16 selectors to the palette staging area at 0140.",
+      "views": []
+    },
+    {
+      "id": 77,
+      "offset": 10714,
+      "length": 49,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ShowOptions",
+      "comment": "",
+      "evidence": "Vector-rooted NROM control flow with inline payloads skipped by the stacked-return readers. Direct calls, branches and fallthrough agree on instruction boundaries.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 59850,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 78,
+      "offset": 10763,
+      "length": 16,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "DrawListE9FB",
+      "comment": "",
+      "evidence": "JSR at E9F8 passes the stacked return address to CF9B. Five-byte drawing records end at FF. The modified return skips the terminator.",
+      "views": []
+    },
+    {
+      "id": 79,
+      "offset": 10779,
+      "length": 325,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Vector-rooted NROM control flow with inline payloads skipped by the stacked-return readers. Direct calls, branches and fallthrough agree on instruction boundaries.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 59915,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 80,
+      "offset": 11104,
+      "length": 16,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "CursorFlash",
+      "comment": "",
+      "evidence": "EAB9 masks the menu timer to four bits and EABC selects a color for 0092.",
+      "views": []
+    },
+    {
+      "id": 81,
+      "offset": 11120,
+      "length": 145,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "BeginMatch",
+      "comment": "",
+      "evidence": "Vector-rooted NROM control flow with inline payloads skipped by the stacked-return readers. Direct calls, branches and fallthrough agree on instruction boundaries.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 60256,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 82,
+      "offset": 11265,
+      "length": 7,
+      "kind": "Text",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "TileStringEBF1",
+      "comment": "",
+      "evidence": "JSR at EBEE passes the stacked return address to CBC9. Tile codes end at zero. The modified return skips the terminator.",
+      "views": []
+    },
+    {
+      "id": 83,
+      "offset": 11272,
+      "length": 13,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Vector-rooted NROM control flow with inline payloads skipped by the stacked-return readers. Direct calls, branches and fallthrough agree on instruction boundaries.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 60408,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 84,
+      "offset": 11285,
+      "length": 7,
+      "kind": "Text",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "TileStringEC05",
+      "comment": "",
+      "evidence": "JSR at EC02 passes the stacked return address to CBC9. Tile codes end at zero. The modified return skips the terminator.",
+      "views": []
+    },
+    {
+      "id": 85,
+      "offset": 11292,
+      "length": 30,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Vector-rooted NROM control flow with inline payloads skipped by the stacked-return readers. Direct calls, branches and fallthrough agree on instruction boundaries.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 60428,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 86,
+      "offset": 11322,
+      "length": 16,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "BoardColors",
+      "comment": "",
+      "evidence": "EC3C copies these 16 selectors before varying the stage palette.",
+      "views": []
+    },
+    {
+      "id": 87,
+      "offset": 11338,
+      "length": 261,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "InitializeRound",
+      "comment": "",
+      "evidence": "Vector-rooted NROM control flow with inline payloads skipped by the stacked-return readers. Direct calls, branches and fallthrough agree on instruction boundaries.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 60474,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 88,
+      "offset": 11599,
+      "length": 16,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "SpriteColors",
+      "comment": "",
+      "evidence": "E848 copies four groups of four PPU colors into 0090.",
+      "views": []
+    },
+    {
+      "id": 89,
+      "offset": 11615,
+      "length": 107,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "SpawnBalls",
+      "comment": "",
+      "evidence": "Vector-rooted NROM control flow with inline payloads skipped by the stacked-return readers. Direct calls, branches and fallthrough agree on instruction boundaries.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 60751,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 90,
+      "offset": 11722,
+      "length": 128,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "PlayFrame",
+      "comment": "",
+      "evidence": "Vector-rooted NROM control flow with inline payloads skipped by the stacked-return readers. Direct calls, branches and fallthrough agree on instruction boundaries.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 60858,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 91,
+      "offset": 11850,
+      "length": 175,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "UpdateBalls",
+      "comment": "",
+      "evidence": "Vector-rooted NROM control flow with inline payloads skipped by the stacked-return readers. Direct calls, branches and fallthrough agree on instruction boundaries.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 60986,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 92,
+      "offset": 12025,
+      "length": 7,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "LaunchFrames",
+      "comment": "",
+      "evidence": "EEC1 loads stepped sprite values indexed by motion phase, between the launch and pocket handlers.",
+      "views": []
+    },
+    {
+      "id": 93,
+      "offset": 12032,
+      "length": 58,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "AnimatePocket",
+      "comment": "",
+      "evidence": "Vector-rooted NROM control flow with inline payloads skipped by the stacked-return readers. Direct calls, branches and fallthrough agree on instruction boundaries.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 61168,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 94,
+      "offset": 12090,
+      "length": 7,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "PocketFrames",
+      "comment": "",
+      "evidence": "EEF8 uses a descending sprite series before the next ball state handler.",
+      "views": []
+    },
+    {
+      "id": 95,
+      "offset": 12097,
+      "length": 276,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "MoveBall",
+      "comment": "",
+      "evidence": "Vector-rooted NROM control flow with inline payloads skipped by the stacked-return readers. Direct calls, branches and fallthrough agree on instruction boundaries.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 61233,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 96,
+      "offset": 12373,
+      "length": 83,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ResolveCushion",
+      "comment": "",
+      "evidence": "Vector-rooted NROM control flow with inline payloads skipped by the stacked-return readers. Direct calls, branches and fallthrough agree on instruction boundaries.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 61509,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 97,
+      "offset": 12456,
+      "length": 22,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "CushionReturns",
+      "comment": "",
+      "evidence": "F086 subtracts five from collision type and doubles. All eleven RTS words lead to velocity or coordinate transforms, including a shared handler at F0AE.",
+      "views": []
+    },
+    {
+      "id": 98,
+      "offset": 12478,
+      "length": 293,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "TestCushionState",
+      "comment": "",
+      "evidence": "Cushion handlers from the F08F stacked address dispatch transform velocities and rejoin F193, F19A or F1D3.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 61614,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 99,
+      "offset": 12771,
+      "length": 261,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "CommitMotion",
+      "comment": "",
+      "evidence": "Vector-rooted NROM control flow with inline payloads skipped by the stacked-return readers. Direct calls, branches and fallthrough agree on instruction boundaries.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 61907,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 100,
+      "offset": 13032,
+      "length": 3,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.9,
+      "label": "CollisionCallFragment",
+      "comment": "",
+      "evidence": "Aligned duplicate of the FC6C call at F2C8 in the pair loop, bounded by JMP and the outer index increment. With Y=0 or 4 and complementary vector offsets this computes a ball response before the loop advances. Entry unknown.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 62168,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 101,
+      "offset": 13035,
+      "length": 247,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "AdvanceBallPair",
+      "comment": "",
+      "evidence": "Vector-rooted NROM control flow with inline payloads skipped by the stacked-return readers. Direct calls, branches and fallthrough agree on instruction boundaries.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 62171,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 102,
+      "offset": 13282,
+      "length": 123,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "NextRound",
+      "comment": "",
+      "evidence": "Vector-rooted NROM control flow with inline payloads skipped by the stacked-return readers. Direct calls, branches and fallthrough agree on instruction boundaries.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 62418,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 103,
+      "offset": 13405,
+      "length": 169,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "LoseLife",
+      "comment": "",
+      "evidence": "Vector-rooted NROM control flow with inline payloads skipped by the stacked-return readers. Direct calls, branches and fallthrough agree on instruction boundaries.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 62541,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 104,
+      "offset": 13574,
+      "length": 43,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "GameOver",
+      "comment": "",
+      "evidence": "Vector-rooted NROM control flow with inline payloads skipped by the stacked-return readers. Direct calls, branches and fallthrough agree on instruction boundaries.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 62710,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 105,
+      "offset": 13617,
+      "length": 10,
+      "kind": "Text",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "TileStringF521",
+      "comment": "",
+      "evidence": "JSR at F51E passes the stacked return address to CBC9. Tile codes end at zero. The modified return skips the terminator.",
+      "views": []
+    },
+    {
+      "id": 106,
+      "offset": 13627,
+      "length": 65,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Vector-rooted NROM control flow with inline payloads skipped by the stacked-return readers. Direct calls, branches and fallthrough agree on instruction boundaries.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 62763,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 107,
+      "offset": 13692,
+      "length": 120,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ShowCredits",
+      "comment": "",
+      "evidence": "Vector-rooted NROM control flow with inline payloads skipped by the stacked-return readers. Direct calls, branches and fallthrough agree on instruction boundaries.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 62828,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 108,
+      "offset": 13812,
+      "length": 21,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "DrawListF5E4",
+      "comment": "",
+      "evidence": "JSR at F5E1 passes the stacked return address to CF9B. Five-byte drawing records end at FF. The modified return skips the terminator.",
+      "views": []
+    },
+    {
+      "id": 109,
+      "offset": 13833,
+      "length": 75,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Vector-rooted NROM control flow with inline payloads skipped by the stacked-return readers. Direct calls, branches and fallthrough agree on instruction boundaries.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 62969,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 110,
+      "offset": 13908,
+      "length": 16,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "EndingColors",
+      "comment": "",
+      "evidence": "F5FB copies 16 selectors into 0140 before drawing the ending.",
+      "views": []
+    },
+    {
+      "id": 111,
+      "offset": 13924,
+      "length": 47,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "FillScreen",
+      "comment": "",
+      "evidence": "Vector-rooted NROM control flow with inline payloads skipped by the stacked-return readers. Direct calls, branches and fallthrough agree on instruction boundaries.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 63060,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 112,
+      "offset": 13971,
+      "length": 223,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "DrawBalls",
+      "comment": "",
+      "evidence": "Vector-rooted NROM control flow with inline payloads skipped by the stacked-return readers. Direct calls, branches and fallthrough agree on instruction boundaries.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 63107,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 113,
+      "offset": 14194,
+      "length": 24,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "PlayfieldCycles",
+      "comment": "",
+      "evidence": "EDD2 masks the frame phase to 0 through 7. Three parallel color cycles feed 0092, 008F and 008B.",
+      "views": []
+    },
+    {
+      "id": 114,
+      "offset": 14218,
+      "length": 12,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "AnnounceTurn",
+      "comment": "",
+      "evidence": "Vector-rooted NROM control flow with inline payloads skipped by the stacked-return readers. Direct calls, branches and fallthrough agree on instruction boundaries.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 63354,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 115,
+      "offset": 14230,
+      "length": 9,
+      "kind": "Text",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "TileStringF786",
+      "comment": "",
+      "evidence": "JSR at F783 passes the stacked return address to CBDC. Tile codes end at zero. The modified return skips the terminator.",
+      "views": []
+    },
+    {
+      "id": 116,
+      "offset": 14239,
+      "length": 12,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Vector-rooted NROM control flow with inline payloads skipped by the stacked-return readers. Direct calls, branches and fallthrough agree on instruction boundaries.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 63375,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 117,
+      "offset": 14251,
+      "length": 7,
+      "kind": "Text",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "TileStringF79B",
+      "comment": "",
+      "evidence": "JSR at F798 passes the stacked return address to CBDC. Tile codes end at zero. The modified return skips the terminator.",
+      "views": []
+    },
+    {
+      "id": 118,
+      "offset": 14258,
+      "length": 82,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Vector-rooted NROM control flow with inline payloads skipped by the stacked-return readers. Direct calls, branches and fallthrough agree on instruction boundaries.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 63394,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 119,
+      "offset": 14340,
+      "length": 9,
+      "kind": "Text",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "TileStringF7F4",
+      "comment": "",
+      "evidence": "JSR at F7F1 passes the stacked return address to CBDC. Tile codes end at zero. The modified return skips the terminator.",
+      "views": []
+    },
+    {
+      "id": 120,
+      "offset": 14349,
+      "length": 12,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Vector-rooted NROM control flow with inline payloads skipped by the stacked-return readers. Direct calls, branches and fallthrough agree on instruction boundaries.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 63485,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 121,
+      "offset": 14361,
+      "length": 12,
+      "kind": "Text",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "TileStringF809",
+      "comment": "",
+      "evidence": "JSR at F806 passes the stacked return address to CBDC. Tile codes end at zero. The modified return skips the terminator.",
+      "views": []
+    },
+    {
+      "id": 122,
+      "offset": 14373,
+      "length": 17,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Vector-rooted NROM control flow with inline payloads skipped by the stacked-return readers. Direct calls, branches and fallthrough agree on instruction boundaries.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 63509,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 123,
+      "offset": 14390,
+      "length": 9,
+      "kind": "Text",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "TileStringF826",
+      "comment": "",
+      "evidence": "JSR at F823 passes the stacked return address to CBDC. Tile codes end at zero. The modified return skips the terminator.",
+      "views": []
+    },
+    {
+      "id": 124,
+      "offset": 14399,
+      "length": 12,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Vector-rooted NROM control flow with inline payloads skipped by the stacked-return readers. Direct calls, branches and fallthrough agree on instruction boundaries.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 63535,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 125,
+      "offset": 14411,
+      "length": 12,
+      "kind": "Text",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "TileStringF83B",
+      "comment": "",
+      "evidence": "JSR at F838 passes the stacked return address to CBDC. Tile codes end at zero. The modified return skips the terminator.",
+      "views": []
+    },
+    {
+      "id": 126,
+      "offset": 14423,
+      "length": 17,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Vector-rooted NROM control flow with inline payloads skipped by the stacked-return readers. Direct calls, branches and fallthrough agree on instruction boundaries.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 63559,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 127,
+      "offset": 14440,
+      "length": 10,
+      "kind": "Text",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "TileStringF858",
+      "comment": "",
+      "evidence": "JSR at F855 passes the stacked return address to CBDC. Tile codes end at zero. The modified return skips the terminator.",
+      "views": []
+    },
+    {
+      "id": 128,
+      "offset": 14450,
+      "length": 5,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Vector-rooted NROM control flow with inline payloads skipped by the stacked-return readers. Direct calls, branches and fallthrough agree on instruction boundaries.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 63586,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 129,
+      "offset": 14455,
+      "length": 562,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "LoadHighScore",
+      "comment": "",
+      "evidence": "Vector-rooted NROM control flow with inline payloads skipped by the stacked-return readers. Direct calls, branches and fallthrough agree on instruction boundaries.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 63591,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 130,
+      "offset": 15017,
+      "length": 48,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "GetPaletteColor",
+      "comment": "",
+      "evidence": "Vector-rooted NROM control flow with inline payloads skipped by the stacked-return readers. Direct calls, branches and fallthrough agree on instruction boundaries.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 64153,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 131,
+      "offset": 15065,
+      "length": 48,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "PaletteGroups",
+      "comment": "",
+      "evidence": "FA99 scales nonzero low selectors by four then adds shade 0 through 3. Four-byte color groups extend to the separate address helper.",
+      "views": []
+    },
+    {
+      "id": 132,
+      "offset": 15113,
+      "length": 31,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "GetBoardCell",
+      "comment": "",
+      "evidence": "Vector-rooted NROM control flow with inline payloads skipped by the stacked-return readers. Direct calls, branches and fallthrough agree on instruction boundaries.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 64249,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 133,
+      "offset": 15144,
+      "length": 20,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "HalfRowOffsets",
+      "comment": "",
+      "evidence": "FAFB uses Y biased by eight. Twenty multiples of 13 are doubled to address rows 26 cells apart.",
+      "views": []
+    },
+    {
+      "id": 134,
+      "offset": 15164,
+      "length": 100,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "TestContact",
+      "comment": "",
+      "evidence": "Vector-rooted NROM control flow with inline payloads skipped by the stacked-return readers. Direct calls, branches and fallthrough agree on instruction boundaries.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 64300,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 135,
+      "offset": 15264,
+      "length": 9,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ContactLimits",
+      "comment": "",
+      "evidence": "FB2E and FB34 compare coordinate differences against nine. FB3A and FB56 index this descending contact boundary.",
+      "views": []
+    },
+    {
+      "id": 136,
+      "offset": 15273,
+      "length": 211,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ComputeCollision",
+      "comment": "",
+      "evidence": "Vector-rooted NROM control flow with inline payloads skipped by the stacked-return readers. Direct calls, branches and fallthrough agree on instruction boundaries.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 64409,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 137,
+      "offset": 15484,
+      "length": 572,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ResolveBallVelocity",
+      "comment": "",
+      "evidence": "Vector-rooted NROM control flow with inline payloads skipped by the stacked-return readers. Direct calls, branches and fallthrough agree on instruction boundaries.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 64620,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 138,
+      "offset": 16056,
+      "length": 38,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "Sine",
+      "comment": "",
+      "evidence": "Vector-rooted NROM control flow with inline payloads skipped by the stacked-return readers. Direct calls, branches and fallthrough agree on instruction boundaries.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 65192,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 139,
+      "offset": 16094,
+      "length": 64,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "QuarterSine",
+      "comment": "",
+      "evidence": "FEA8 folds signed phase into one quadrant. Index 64 is handled separately, leaving 64 fractional samples before the cosine wrapper.",
+      "views": []
+    },
+    {
+      "id": 140,
+      "offset": 16158,
+      "length": 72,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "Cosine",
+      "comment": "",
+      "evidence": "Vector-rooted NROM control flow with inline payloads skipped by the stacked-return readers. Direct calls, branches and fallthrough agree on instruction boundaries.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 65294,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 141,
+      "offset": 16230,
+      "length": 14,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "WaitFrames",
+      "comment": "",
+      "evidence": "Vector-rooted NROM control flow with inline payloads skipped by the stacked-return readers. Direct calls, branches and fallthrough agree on instruction boundaries.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 65366,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 142,
+      "offset": 16244,
+      "length": 1,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "Irq",
+      "comment": "",
+      "evidence": "Vector-rooted NROM control flow with inline payloads skipped by the stacked-return readers. Direct calls, branches and fallthrough agree on instruction boundaries.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 65380,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 143,
+      "offset": 16245,
+      "length": 43,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "Nmi",
+      "comment": "",
+      "evidence": "Vector-rooted NROM control flow with inline payloads skipped by the stacked-return readers. Direct calls, branches and fallthrough agree on instruction boundaries.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 65381,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 144,
+      "offset": 16288,
+      "length": 106,
+      "kind": "Padding",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "VectorGap",
+      "comment": "",
+      "evidence": "Uniform FF after the NMI return and before fixed hardware vectors. No branch or table crosses it.",
+      "views": []
+    },
+    {
+      "id": 145,
+      "offset": 16394,
+      "length": 6,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "InterruptVectors",
+      "comment": "",
+      "evidence": "Fixed NROM vector locations read little-endian as FF65 NMI, E80C reset and FF64 IRQ. Saving/restoring registers, stack setup and RTI match these roles.",
+      "views": []
+    },
+    {
+      "id": 146,
+      "offset": 16400,
+      "length": 1408,
+      "kind": "Image",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "SpritePatterns",
+      "comment": "",
+      "evidence": "First pattern table has 16-byte planar tiles with ball silhouettes and animation frames, ending on a tile boundary.",
+      "views": []
+    },
+    {
+      "id": 147,
+      "offset": 17808,
+      "length": 640,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "BlankSpriteTiles",
+      "comment": "",
+      "evidence": "All zero tiles up to the first PPU screen script. Separate from the packed CHR text.",
+      "views": []
+    },
+    {
+      "id": 148,
+      "offset": 18448,
+      "length": 171,
+      "kind": "Text",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "TitleBanner",
+      "comment": "",
+      "evidence": "Call at E8D4 supplies the PPU source to CDD3. Column and tile rows include lettering, zero row separators and a final FF.",
+      "views": []
+    },
+    {
+      "id": 149,
+      "offset": 18619,
+      "length": 121,
+      "kind": "Text",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "TitlePrompt",
+      "comment": "",
+      "evidence": "Call at E8DD supplies the PPU source to CDD3. Column and tile rows include lettering, zero row separators and a final FF.",
+      "views": []
+    },
+    {
+      "id": 150,
+      "offset": 18740,
+      "length": 299,
+      "kind": "Text",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "OptionsScreen",
+      "comment": "",
+      "evidence": "Call at E9F5 supplies the PPU source to CDD3. Column and tile rows include lettering, zero row separators and a final FF.",
+      "views": []
+    },
+    {
+      "id": 151,
+      "offset": 19039,
+      "length": 161,
+      "kind": "Text",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "BoardStatus",
+      "comment": "",
+      "evidence": "Call at CF3A supplies the PPU source to CDD3. Column and tile rows include lettering, zero row separators and a final FF.",
+      "views": []
+    },
+    {
+      "id": 152,
+      "offset": 19200,
+      "length": 176,
+      "kind": "Text",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "CreditsScreen",
+      "comment": "",
+      "evidence": "Call at F5AE supplies the PPU source to CDD3. Column and tile rows include lettering, zero row separators and a final FF.",
+      "views": []
+    },
+    {
+      "id": 153,
+      "offset": 19376,
+      "length": 342,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "BoardTileData",
+      "comment": "",
+      "evidence": "CE39 sets PPU source 0BA0 for CB7F to copy 0192 bytes into RAM 0480. Tile code patterns run up to the round permutation, which the copy also spans.",
+      "views": []
+    },
+    {
+      "id": 154,
+      "offset": 19718,
+      "length": 60,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "RoundOrder",
+      "comment": "",
+      "evidence": "D4CC reads PPU address 0CF5 plus the one-based round. This is a permutation of 1 through 60.",
+      "views": []
+    },
+    {
+      "id": 155,
+      "offset": 19778,
+      "length": 960,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "RackCoordinates",
+      "comment": "",
+      "evidence": "D536 forms 0D22 plus sixteen times the one-based selector. ECE7 reads eight coordinate pairs via PPUDATA, counting nonzero first coordinates.",
+      "views": []
+    },
+    {
+      "id": 156,
+      "offset": 20738,
+      "length": 270,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "RackTail",
+      "comment": "",
+      "evidence": "Additional coordinate-like groups and zero run up to the font. Outside the 60 selected racks, purpose unresolved.",
+      "views": []
+    },
+    {
+      "id": 157,
+      "offset": 21008,
+      "length": 3584,
+      "kind": "Image",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "BackgroundPatterns",
+      "comment": "",
+      "evidence": "Aligned 16-byte two-plane background tiles with digits, letterforms and rail edges. Tile codes correspond to the CHR screen scripts.",
+      "views": []
+    }
+  ],
+  "next_id": 158
+}

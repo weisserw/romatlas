@@ -1,0 +1,246 @@
+[
+ {
+  "id": "R1-T1",
+  "round": 1,
+  "milestone": "Power-on -> Acclaim/licence screen -> title -> mode select -> options -> transmission -> name entry -> track intro (Round 1 American GP) -> qualifying card -> qualifying race driving",
+  "route": "analysis/tools/round1/route1.sh (input sequence reproduced here): emulator.start; trace.configure enabled capacity 2000 kinds [BankSwitch]; 11x step 60 frames (660); tap start(4f press+6f release)+30f, tap select+30f, tap select+30f; tap start+40f, tap select+20f x2, tap up+10f, tap down+10f; tap start+40f, tap down+20f, tap up+20f, tap right+20f, tap left+20f; tap start+40f, tap a, tap right, tap right, tap a, tap down, tap a, tap b, tap a, +10f; tap start+60f; tap start+240f; hold A 120f, +left 30f, 60f, +right 30f, 60f, 60f, +B 30f, 60f, +left 60f, 60f, 60f, +right 60f, 60f, select 10f/50f, start 10f/60f (pause), start 10f/60f",
+  "inputs_api": "NES emulator.input requires {buttons:[held set],port:1} (see toolkit issue TK-001)",
+  "budget": "emulator.step unit frame, count<=60 per call, max_operations 50000000, timeout 120000 ms; total 2510 frames",
+  "artificial": false,
+  "observed_result": "All screens rendered as described in analysis/gameplay.md; race HUD active (speed up to ~183 km/h, gear 3). Trace: 6053 unique instructions (5997 ROM opcode starts + RAM $0104 trampoline), 6573 contextual roots.",
+  "evidence": [
+   "analysis/snapshots/r1-traced-race-start.json",
+   "analysis/snapshots/r1-traced-race-drive.json",
+   "analysis/snapshots/r1-traced-end.json",
+   "analysis/evidence/r1-frames/",
+   "analysis/tools/round1/route1.sh"
+  ],
+  "status": "visited"
+ },
+ {
+  "id": "R1-SNAP",
+  "round": 1,
+  "milestone": "Untraced snapshot set for branching",
+  "route": "Same inputs as R1-T1 without tracing (power-on ~610 frames, start, ...).",
+  "observed_result": "Exported snapshots: r1-menu (mode select), r1-options, r1-trans, r1-name, r1-intro, r1-qualround, r1-race-start-qualify-usa.",
+  "evidence": [
+   "analysis/snapshots/"
+  ],
+  "artificial": false,
+  "status": "visited"
+ },
+ {
+  "id": "R1-STATES",
+  "round": 1,
+  "milestone": "Direct game-state dispatch ($1C) probes",
+  "route": "Import r1-intro; emulator.run_until main PC == $C0D8 (dispatcher, 30653 ops); save; for s in 1..24: load, memory.write $001C=s, step 100 frames (untraced)",
+  "artificial": true,
+  "observed_result": "Handlers run but draw over the previous screen without their normal preceding transitions; not useful as screens. Showed main loop contract: per-screen handler from table $C163, per-frame work in NMI.",
+  "status": "attempted"
+ },
+ {
+  "id": "R1-ROUND",
+  "round": 1,
+  "milestone": "Later rounds via RAM $0358 (0-based round index)",
+  "route": "Import r1-name; memory.write $0358=<round-1>; tap start; 100 frames -> track intro",
+  "artificial": true,
+  "observed_result": "$0358=05 shows 'MEXICAN GRAND PRIX, ROUND 6' (lap record 1:05.5) - consistent with the external 1991 calendar list.",
+  "status": "visited"
+ },
+ {
+  "id": "R1-T2",
+  "round": 1,
+  "milestone": "Traced route 2: practice mode, restore-saved-game/password entry, $0358=$0F and $0358=$03 (round 4) races, alternative transmission, artificial $0370=1 during race",
+  "route": "analysis/tools/round1/route2.sh; trace.configure enabled capacity 0; segments: a) import r1-menu, tap select, start x4 (practice laps screen; did not advance); b) import r1-options, tap down, tap select, tap start -> name entry, taps a/right/a/down/a/b, start -> restart-code screen; c) import r1-name, write $0358=$0F, start, start, 200f, hold A 150f, right 30f; d) import r1-name, write $0358=$03, start, start, 200f, hold A 150f; e) import r1-trans, tap down x2, start x3, A held, up/up/down taps; f) import r1-traced-race-drive, write $0370=$01, 300f",
+  "artificial": "segments c,d,f use RAM edits",
+  "status": "visited (partial)",
+  "budget": "frames per step <=200, max_operations 50000000, timeout 120000 ms; cumulative traced frames 5440 (with R1-T1)",
+  "observed_result": "Practice laps-select screen; restart-code entry screen; round-4 (Monaco) intro and race; a later round race via $0358=$0F; transmission screen revisited; $0370=1 gave no visible race end. Cumulative trace: 11280 unique instruction keys, 6931 distinct ROM opcode addresses, RAM $80-$E8 and $0104 execution.",
+  "evidence": [
+   "analysis/evidence/r1-frames/mp.png",
+   "analysis/evidence/r1-frames/mu.png",
+   "analysis/evidence/r1-frames/mv.png",
+   "analysis/snapshots/r1-traced2-end.json",
+   "analysis/evidence/r1-observed-roots-edges.json.gz"
+  ]
+ },
+ {
+  "id": "R1-END",
+  "round": 1,
+  "milestone": "Race finish, results/standings, season end / ending",
+  "status": "visited",
+  "observed_result": "Race result (14), podium (5), drivers (9) and constructors (17) standings, round transition (19/20 -> 2) and final-round season ending (18 -> 15 -> 6 -> 11 attract demo) reached in r1-a with RAM patches; see R1A-B/R1A-C.",
+  "reason_history": "Race-completion RAM contract not yet identified; candidates $0370/$0374/$036D/$036E-$036F (see leads L-002). Natural lap takes >75 s (4500 frames)."
+ },
+ {
+  "id": "R1-PRACTICE",
+  "round": 1,
+  "milestone": "Practice mode race",
+  "status": "visited",
+  "observed_result": "r1-a segment F: practice 1-lap race finished -> state 13 practice lap times -> title.",
+  "reason_history": "laps screen did not accept START; see lead L-007"
+ },
+ {
+  "id": "R1-PASSWORD",
+  "round": 1,
+  "milestone": "Restart-code (password) entry with external codes",
+  "status": "visited",
+  "reason": "screen reached; code entry not attempted (lead L-003) | r1-a: still not attempted; its decoder (State21_Decode, bank 7) is already classified code and its character tables are covered by L-014, so it does not gate unknown structure. | r2-a: visited with ordinary input (see R2A-PASSWORD)"
+ },
+ {
+  "round": 1,
+  "phase": "redirect",
+  "attempt": "r1-a",
+  "artificial": true,
+  "route": "analysis/redirect/r1-a/tools/route_traced.sh",
+  "evidence": [
+   "analysis/redirect/r1-a/evidence/r1a-observed.json.gz"
+  ],
+  "id": "R1A-A",
+  "milestone": "Qualifying end -> state 4 (qualifying result) -> race",
+  "patch_recipe": "import analysis/snapshots/r1-traced-race-drive.json; hold A; write $52/$53=40,59; watch; START",
+  "observed_result": "state 0 -> 4 -> 0",
+  "status": "visited",
+  "budgets": "play.py frames/tap steps (max_operations 5e7 per frames call, 5e6 per tap); trace capacity 0 (aggregate only), 0 aggregate drops"
+ },
+ {
+  "round": 1,
+  "phase": "redirect",
+  "attempt": "r1-a",
+  "artificial": true,
+  "route": "analysis/redirect/r1-a/tools/route_traced.sh",
+  "evidence": [
+   "analysis/redirect/r1-a/evidence/r1a-observed.json.gz"
+  ],
+  "id": "R1A-B",
+  "milestone": "Championship race finish, results, standings, next round",
+  "patch_recipe": "import r1a-race-proper-usa; hold A; write $06C8=05, $52/$53=40,59; then A taps",
+  "observed_result": "0 -> 14 -> 5 -> 9 -> 17 -> 19 -> 20 / 2",
+  "status": "visited",
+  "budgets": "play.py frames/tap steps (max_operations 5e7 per frames call, 5e6 per tap); trace capacity 0 (aggregate only), 0 aggregate drops"
+ },
+ {
+  "round": 1,
+  "phase": "redirect",
+  "attempt": "r1-a",
+  "artificial": true,
+  "route": "analysis/redirect/r1-a/tools/route_traced.sh",
+  "evidence": [
+   "analysis/redirect/r1-a/evidence/r1a-observed.json.gz"
+  ],
+  "id": "R1A-C",
+  "milestone": "Final round finish and season ending",
+  "patch_recipe": "import r1a-race-proper-usa; write $0358=0F, $06C8=05, $52/$53=40,59; A taps",
+  "observed_result": "0 -> 14 -> 5 -> 9 -> 17 -> 18 (ending) -> 15 -> 6 -> 11 (attract demo); snapshot r1a-ending-state18",
+  "status": "visited",
+  "budgets": "play.py frames/tap steps (max_operations 5e7 per frames call, 5e6 per tap); trace capacity 0 (aggregate only), 0 aggregate drops"
+ },
+ {
+  "round": 1,
+  "phase": "redirect",
+  "attempt": "r1-a",
+  "artificial": true,
+  "route": "analysis/redirect/r1-a/tools/route_traced.sh",
+  "evidence": [
+   "analysis/redirect/r1-a/evidence/r1a-observed.json.gz"
+  ],
+  "id": "R1A-D",
+  "milestone": "Retired",
+  "patch_recipe": "import r1a-race-proper-usa; write $06CD=00, $06C0=05",
+  "observed_result": "0 -> 22 -> 14",
+  "status": "visited",
+  "budgets": "play.py frames/tap steps (max_operations 5e7 per frames call, 5e6 per tap); trace capacity 0 (aggregate only), 0 aggregate drops"
+ },
+ {
+  "round": 1,
+  "phase": "redirect",
+  "attempt": "r1-a",
+  "artificial": true,
+  "route": "analysis/redirect/r1-a/tools/route_traced.sh",
+  "evidence": [
+   "analysis/redirect/r1-a/evidence/r1a-observed.json.gz"
+  ],
+  "id": "R1A-E",
+  "milestone": "Not qualified",
+  "patch_recipe": "import r1-traced-race-drive; hold A; write $0609..=02,05,00,00, $52/$53=40,59",
+  "observed_result": "0 -> 24 -> 14",
+  "status": "visited",
+  "budgets": "play.py frames/tap steps (max_operations 5e7 per frames call, 5e6 per tap); trace capacity 0 (aggregate only), 0 aggregate drops"
+ },
+ {
+  "round": 1,
+  "phase": "redirect",
+  "attempt": "r1-a",
+  "artificial": true,
+  "route": "analysis/redirect/r1-a/tools/route_traced.sh",
+  "evidence": [
+   "analysis/redirect/r1-a/evidence/r1a-observed.json.gz"
+  ],
+  "id": "R1A-F",
+  "milestone": "Practice race end",
+  "patch_recipe": "import r1a-practice-race; hold A; write $52/$53=40,59; START",
+  "observed_result": "0 -> 13 -> title",
+  "status": "visited",
+  "budgets": "play.py frames/tap steps (max_operations 5e7 per frames call, 5e6 per tap); trace capacity 0 (aggregate only), 0 aggregate drops"
+ },
+ {
+  "round": 1,
+  "phase": "redirect",
+  "attempt": "r1-a",
+  "artificial": true,
+  "route": "analysis/redirect/r1-a/tools/route_traced.sh",
+  "evidence": [
+   "analysis/redirect/r1-a/evidence/r1a-observed.json.gz"
+  ],
+  "id": "R1A-G",
+  "milestone": "Pit stop screen",
+  "patch_recipe": "import r1a-race-proper-usa; write $1D=07; alternate A/B taps per $74 bit 0",
+  "observed_result": "7 -> 0 after ~74 taps",
+  "status": "visited",
+  "budgets": "play.py frames/tap steps (max_operations 5e7 per frames call, 5e6 per tap); trace capacity 0 (aggregate only), 0 aggregate drops"
+ },
+ {
+  "round": 2,
+  "phase": "disassembly",
+  "id": "R2-REVIEW",
+  "milestone": "Progression checklist review (no new runs)",
+  "route": "reuse R1-T1/R1-T2 and R1A-A..G observations (analysis/evidence/r1-observed-roots-edges.json.gz, analysis/redirect/r1-a/evidence/r1a-observed.json.gz)",
+  "observed_result": "Race finish, results, standings, season ending, attract demo, practice, retire, not-qualified and pit stop were already visited; after round 2 only 3 isolated bytes remain unknown, none reachable by any known route, so new gameplay could not change classification.",
+  "status": "deferred",
+  "deferred_reason": "No unvisited milestone gates an unknown byte. Password entry (R1-PASSWORD/L-003) and manual transmission would only add reachability evidence for already classified code; they are left to a later pass that needs that evidence.",
+  "evidence": [
+   "analysis/handoffs/round-002-disassembly.md"
+  ],
+  "note_r2a": "r2-a redirect review: all later-game/ending milestones (final round, season ending 18, standings, attract demo) were already visited in r1-a; the remaining distinct mechanic (restart-code entry) was visited in R2A-PASSWORD. Manual transmission remains deferred: only classified, observed driving code is involved."
+ },
+ {
+  "round": 2,
+  "phase": "redirect",
+  "attempt": "r2-a",
+  "id": "R2A-PASSWORD",
+  "artificial": false,
+  "milestone": "Restart-code entry with external codes -> restored championship -> later round intro (Monaco R4, Australia R16)",
+  "route": "import analysis/snapshots/r1-options.json; tap down, tap select (restore=YES), tap start; name entry: tap a, tap right, tap a, start -> state 21 (snapshot analysis/redirect/r2-a/snapshots/r2a-code-entry.json); python3 analysis/redirect/r2-a/tools/type_code.py <CODE>; start; A taps x3-5; start",
+  "inputs": "directions held 8 frames + 3 release; A held 3 frames; all ordinary joypad input; no RAM or register edits",
+  "budget": "emulator.step frame calls, max_operations 2e7-5e7 per call, timeout 60-120 s; trace capacity 0 (aggregate), 0 aggregate drops; about 7,000 frames in total",
+  "observed_result": "Grid alphabet 4BCD7FGH8JKLMN9PQRST6VWX5Z. HKVMPJNQFKBWBWBSBPBPB -> $0358=3, $70=8, states 21->5->9->17->19->2 'MONACO GRAND PRIX ROUND 4'. CZV8LN4FSLJBFRFSFBFBB -> $0358=$0F, 'AUSTRALIAN GRAND PRIX ROUND 16'. 16 Code/Static regions fetched (L-018); L-016 bytes not fetched.",
+  "evidence": [
+   "analysis/redirect/r2-a/evidence/r2a-grid-zoom.png",
+   "analysis/redirect/r2-a/evidence/r2a-after-code.png",
+   "analysis/redirect/r2-a/evidence/r2a-monaco-next.png",
+   "analysis/redirect/r2-a/evidence/r2a-final-intro.png",
+   "analysis/redirect/r2-a/evidence/r2a-observed.json.gz",
+   "analysis/redirect/r2-a/snapshots/r2a-final-round-intro.json"
+  ],
+  "status": "visited"
+ },
+ {
+  "round": 2,
+  "phase": "redirect",
+  "attempt": "r2-a",
+  "id": "R2A-MANUAL",
+  "milestone": "Manual transmission race",
+  "status": "deferred",
+  "deferred_reason": "only exercises classified, observed driving code; no unknown byte or open structural question depends on it; all later-game and ending milestones are already visited"
+ }
+]

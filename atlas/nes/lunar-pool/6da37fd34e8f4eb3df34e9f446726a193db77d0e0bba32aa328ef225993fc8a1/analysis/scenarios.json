@@ -1,0 +1,154 @@
+[
+  {
+    "milestone": "Title and options",
+    "status": "visited",
+    "route": "NTSC boot. Each segment is held frames on port 1, dash releases all. 100- 3Start 136- saves options at 239. Throughout use NROM [0,1,0,1], max_operations = 35000*n+50000 per step, 90000 ms. Reassert buttons on restore and clear trace. For PC edits release buttons and step up to 10 single cycles until instruction boundary.",
+    "result": "Title, one-player options, friction 032. Initial separate trace 15- then 85- untraced, 26- traced (single-button API probe left inputs released), then 3Start 25- 3Start 95- showed options, second press too early.",
+    "evidence": [
+      "traces/title.png",
+      "traces/options.png",
+      "traces/boot.json",
+      "traces/select.json",
+      "traces/begin.json",
+      "traces/playlog"
+    ]
+  },
+  {
+    "milestone": "Round 1 and shooting",
+    "status": "visited",
+    "route": "From options 3Start 450- save active 692, 5A 7- 12- 12- 45-. Trace first 12 and second 12 after untraced gap.",
+    "result": "Natural shooting, accepted EE01, EF31 and F045, cue moves toward rack. No ball collision claimed.",
+    "evidence": [
+      "traces/active.png",
+      "traces/shot.png",
+      "traces/spread.png",
+      "traces/shoot.json",
+      "traces/collide.json",
+      "traces/actualLog"
+    ]
+  },
+  {
+    "milestone": "Round 60 via selector",
+    "status": "visited",
+    "route": "From options 8Up 3Start 155- save late 405, 6Left+A.",
+    "result": "Natural wrap from 1, L/B shaped board, seven object balls from RAM 018F. Early aim during F67D wait.",
+    "evidence": [
+      "traces/lateMenu.png",
+      "traces/late.png",
+      "traces/late.json",
+      "traces/routeLog"
+    ]
+  },
+  {
+    "milestone": "Round 60 shot",
+    "status": "visited",
+    "route": "Restore late, $0502=0 to release F67D sound wait, 52-, $0503=0 to clear E322 lock, 4Right 4A 7- 35-.",
+    "result": "Artificial, EE01 and EF31 shot path under changed angle on final board.",
+    "evidence": [
+      "traces/lateReady.png",
+      "traces/lateMove.png",
+      "traces/lateShot.json",
+      "traces/actualLog"
+    ]
+  },
+  {
+    "milestone": "Versus computer and middle round",
+    "status": "visited",
+    "route": "Restore options, 3Select 5- 3Select 6Right, $0187=31 decimal, 3Start 155-, $0502=0, 16- 4Start 45-.",
+    "result": "Friction 033 and computer selection, stage 31 with two horizontal rails, player 1 turn announcement. No complete match claimed.",
+    "evidence": [
+      "traces/mode.png",
+      "traces/middle.png",
+      "traces/versus.png",
+      "traces/versus.json",
+      "traces/matchLog"
+    ]
+  },
+  {
+    "milestone": "Credits and return",
+    "status": "visited",
+    "route": "Restore late. Set RAM $0187=60 decimal, $01CC=1, $01C7=0 and PC=$F3D2 SP=$FF for top-level post-clear advance. 12- 36- 3Start 45-.",
+    "result": "Artificial one-player completion. F3D5, F410, F56C fetched, congratulations, credits, then title.",
+    "evidence": [
+      "traces/wrap.json",
+      "traces/ending.png",
+      "traces/endStart.json",
+      "traces/return.png",
+      "traces/routeLog"
+    ]
+  },
+  {
+    "milestone": "Game over",
+    "status": "visited",
+    "route": "Restore active. RAM $03F8=0 remaining players, PC=$F4F6 SP=$FF top-level match end, 55- 13-.",
+    "result": "Artificial. F51E fetched and game over text visible. Existing sprites retained from shortcut.",
+    "evidence": [
+      "traces/gameOverText.json",
+      "traces/gameOverText.png",
+      "traces/actualLog"
+    ]
+  },
+  {
+    "milestone": "Intro lock tests",
+    "status": "attempted",
+    "route": "From options 3Start then 150- 5Right+A 65- or 155- 170- 8Right 4A 4- 46- or 387- save rack, 3A 5- 28- 6-. Also from late $502=0 46- 8Right 4A 4- 46-. From options 3Start 155- $502=0 52- save ready 3A 7- 70- 7- 64-.",
+    "result": "Early presses missed during F67D or E322, superseded by waiting to frame 692 or clearing both channels.",
+    "evidence": [
+      "traces/aim.json",
+      "traces/regularShot.json",
+      "traces/strike.json",
+      "traces/impact.json",
+      "traces/finalShot.json",
+      "traces/hit.json",
+      "traces/contact.json",
+      "traces/routeLog",
+      "traces/shotLog",
+      "traces/matchLog",
+      "traces/extraLog"
+    ]
+  },
+  {
+    "milestone": "Loss wait tests",
+    "status": "attempted",
+    "route": "Restore rack, $01C3=0 $01C7=0 $03F8=1 PC=$F44D SP=$FF, 5- 105-. Restore ready, $03F8=0 PC=$F4F6 SP=$FF, 36- 15- 8Start.",
+    "result": "First reached loss handler, second still fading before full text. Superseded by longer wait from active.",
+    "evidence": [
+      "traces/loss.json",
+      "traces/terminal.json",
+      "traces/matchLog",
+      "traces/extraLog"
+    ]
+  },
+  {
+    "milestone": "Bosses",
+    "status": "unavailable",
+    "route": "Review round loop F3D2 and player modes.",
+    "result": "No boss phase identified.",
+    "evidence": [
+      "traces/ending.png"
+    ]
+  },
+  {
+    "milestone": "Menu sound test",
+    "status": "visited",
+    "route": "Restore options frame 239 separately for A and B, $02=$3A, 1- 1A or 1B 1-. Port 1, [0,1,0,1], 35000*n+50000 operations, 90000 ms per step. Clear trace and reassert buttons.",
+    "result": "Artificial. Both reached C3BC, A reached EB47 and C3DA, queued 1 then activated voice 3. B silenced all voices.",
+    "evidence": [
+      "analysis/redirect/r1-contracts/test.py",
+      "analysis/redirect/r1-contracts/log",
+      "analysis/redirect/r1-contracts/a.json",
+      "analysis/redirect/r1-contracts/b.json"
+    ]
+  },
+  {
+    "milestone": "Warm reset shortcut",
+    "status": "visited",
+    "route": "Restore active frame 692, $5F=$3A, 2Select. Port 1, [0,1,0,1], 35000*n+50000 operations, 90000 ms per step. Clear trace and reassert buttons.",
+    "result": "Artificial. F2FF and F3D2 fetched. $0187 advanced 1 to 2.",
+    "evidence": [
+      "analysis/redirect/r1-contracts/test.py",
+      "analysis/redirect/r1-contracts/log",
+      "analysis/redirect/r1-contracts/skip.json"
+    ]
+  }
+]

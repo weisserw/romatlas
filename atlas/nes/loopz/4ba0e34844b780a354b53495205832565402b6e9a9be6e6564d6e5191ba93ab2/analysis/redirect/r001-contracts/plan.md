@@ -1,0 +1,3 @@
+# pass-001, round 1
+
+No earlier lead attempts. Direct discovery found no entries to six gaps. Before reconsidering them, test whether the four single returns are jointly delimited by the same tail conversion idiom, including stack balance and exact next branch/call targets, and whether ECF9 exhibits a local redundant jump using the surrounding join contract. Reject an isolated decode if no independent constraints. For 9941 trace recursive score lists and final event consumption, compare stream terminators and adjacent code alignment, stop at ambiguous ownership. Check commentary data refinements against actual indexed reads and bank-selection chains. Review progression alternatives against the visited artificial ending and credits route. No map edits.

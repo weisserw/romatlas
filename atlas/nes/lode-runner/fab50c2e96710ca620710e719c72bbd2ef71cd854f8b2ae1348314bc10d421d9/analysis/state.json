@@ -1,0 +1,1055 @@
+{
+  "format": "romatlas-nes-map",
+  "version": 1,
+  "image_sha256": "fab50c2e96710ca620710e719c72bbd2ef71cd854f8b2ae1348314bc10d421d9",
+  "image_size": 24592,
+  "regions": [
+    {
+      "id": 1,
+      "offset": 0,
+      "length": 16,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "INesHeader",
+      "comment": "",
+      "evidence": "NES signature, mapper 0 and one 16 KiB PRG plus one 8 KiB CHR unit. No trainer.",
+      "views": []
+    },
+    {
+      "id": 2,
+      "offset": 16,
+      "length": 44,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "Reset",
+      "comment": "",
+      "evidence": "Fixed NROM control flow from reset and NMI, with direct calls and balanced returns. Static paths include untaken alternatives.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 49152,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "offset": 60,
+      "length": 708,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "Nmi",
+      "comment": "",
+      "evidence": "Fixed NROM control flow from reset and NMI, with direct calls and balanced returns. Static paths include untaken alternatives.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 49196,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "offset": 768,
+      "length": 136,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "NotePeriods",
+      "comment": "",
+      "evidence": "Descending little-endian timer pairs. C15D and C164 load adjacent bytes for the two APU timer registers.",
+      "views": []
+    },
+    {
+      "id": 5,
+      "offset": 904,
+      "length": 6,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "OctaveOffsets",
+      "comment": "",
+      "evidence": "Six offsets in steps of 24 added to the doubled note number at C157.",
+      "views": []
+    },
+    {
+      "id": 6,
+      "offset": 910,
+      "length": 32,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "GamePalette",
+      "comment": "",
+      "evidence": "C2DC sets PPU address $3F00 and transfers exactly 32 bytes.",
+      "views": []
+    },
+    {
+      "id": 7,
+      "offset": 942,
+      "length": 8,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "PaletteCycles",
+      "comment": "",
+      "evidence": "Two groups of four colors read by NMI at C06B and C09E.",
+      "views": []
+    },
+    {
+      "id": 8,
+      "offset": 950,
+      "length": 710,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "TitleMenu",
+      "comment": "",
+      "evidence": "Fixed NROM control flow from reset and NMI, with direct calls and balanced returns. Static paths include untaken alternatives.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 50086,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "offset": 1660,
+      "length": 28,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "EditorRowPointers",
+      "comment": "",
+      "evidence": "Split low and high addresses for the editor grid used by E762 and E7B8.",
+      "views": []
+    },
+    {
+      "id": 10,
+      "offset": 1688,
+      "length": 42,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "BoardRowPointers",
+      "comment": "",
+      "evidence": "C81C sets two row pointers using shared low bytes and two pages of high bytes. Fourteen rows spaced by 28.",
+      "views": []
+    },
+    {
+      "id": 11,
+      "offset": 1730,
+      "length": 11,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "DifficultyOffsets",
+      "comment": "",
+      "evidence": "C449 clamps at ten. C452 uses offsets spaced by three to fetch consecutive masks.",
+      "views": []
+    },
+    {
+      "id": 12,
+      "offset": 1741,
+      "length": 21,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "RoundParameters",
+      "comment": "",
+      "evidence": "Increasing values indexed by the lap counter at C466, between two independently addressed tables.",
+      "views": []
+    },
+    {
+      "id": 13,
+      "offset": 1762,
+      "length": 63,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "GuardMasks",
+      "comment": "",
+      "evidence": "C455 copies triples into $60..62. Increasing runs of low-bit masks continue to the stage decoder. Reachable subset unresolved.",
+      "views": []
+    },
+    {
+      "id": 14,
+      "offset": 1825,
+      "length": 374,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "DecodeStages",
+      "comment": "",
+      "evidence": "Fixed NROM control flow from reset and NMI, with direct calls and balanced returns. Static paths include untaken alternatives.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 50961,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "offset": 2199,
+      "length": 8,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "BitMasks",
+      "comment": "",
+      "evidence": "C868 reads descending powers of two with X cycling from zero through seven. C885 returns to C877 for all stage stream pages.",
+      "views": []
+    },
+    {
+      "id": 16,
+      "offset": 2207,
+      "length": 634,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ScanBoard",
+      "comment": "",
+      "evidence": "Fixed NROM control flow from reset and NMI, with direct calls and balanced returns. Static paths include untaken alternatives.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 51343,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "offset": 2841,
+      "length": 25,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "TileAttributes",
+      "comment": "",
+      "evidence": "CA7E looks up a small palette index by tile number. Contiguous values 0..3 up to CB22.",
+      "views": []
+    },
+    {
+      "id": 18,
+      "offset": 2866,
+      "length": 1307,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "RevealExit",
+      "comment": "",
+      "evidence": "Fixed NROM control flow from reset and NMI, with direct calls and balanced returns. Static paths include untaken alternatives.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 52002,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "offset": 4173,
+      "length": 24,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "HoleTiles",
+      "comment": "",
+      "evidence": "D02B selects two tile IDs with the same X in matching twelve-byte arrays for adjacent rows.",
+      "views": []
+    },
+    {
+      "id": 20,
+      "offset": 4197,
+      "length": 290,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "QueueTile",
+      "comment": "",
+      "evidence": "Fixed NROM control flow from reset and NMI, with direct calls and balanced returns. Static paths include untaken alternatives.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 53333,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "offset": 4487,
+      "length": 24,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "SpriteAdjustments",
+      "comment": "",
+      "evidence": "D16A indexes the first group. D0AA and D10B add the next two eight-byte coordinate tables.",
+      "views": []
+    },
+    {
+      "id": 22,
+      "offset": 4511,
+      "length": 1115,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "WriteSprite",
+      "comment": "",
+      "evidence": "Fixed NROM control flow from reset and NMI, with direct calls and balanced returns. Static paths include untaken alternatives.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 53647,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "offset": 5626,
+      "length": 6,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "GuardFrameOffsets",
+      "comment": "",
+      "evidence": "Alternating 2 and 4. D5DC requires Y at least eight before indexing from D5E2, then stores the result in $37.",
+      "views": []
+    },
+    {
+      "id": 24,
+      "offset": 5632,
+      "length": 18,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ChooseGuardAction",
+      "comment": "",
+      "evidence": "Fixed NROM control flow from reset and NMI, with direct calls and balanced returns. Static paths include untaken alternatives.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 54768,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 25,
+      "offset": 5650,
+      "length": 10,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "GuardDispatch",
+      "comment": "",
+      "evidence": "D7C2 returns 0..4. D5F7 doubles A, pushes the selected high then low byte, and RTS adds one to enter a guard action.",
+      "views": []
+    },
+    {
+      "id": 26,
+      "offset": 5660,
+      "length": 11,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "GuardWait",
+      "comment": "",
+      "evidence": "Guard movement path. D602 RTS table targets coordinate tests and state updates ending in common DBB8 writeback. D60C is a branch fallback.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 54796,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 27,
+      "offset": 5671,
+      "length": 98,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "GuardUp",
+      "comment": "",
+      "evidence": "Guard movement path. D602 RTS table targets coordinate tests and state updates ending in common DBB8 writeback. D60C is a branch fallback.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 54807,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 28,
+      "offset": 5769,
+      "length": 97,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "GuardDown",
+      "comment": "",
+      "evidence": "Guard movement path. D602 RTS table targets coordinate tests and state updates ending in common DBB8 writeback. D60C is a branch fallback.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 54905,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 29,
+      "offset": 5866,
+      "length": 116,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "GuardLeft",
+      "comment": "",
+      "evidence": "Guard movement path. D602 RTS table targets coordinate tests and state updates ending in common DBB8 writeback. D60C is a branch fallback.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 55002,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 30,
+      "offset": 5982,
+      "length": 116,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "GuardRight",
+      "comment": "",
+      "evidence": "Guard movement path. D602 RTS table targets coordinate tests and state updates ending in common DBB8 writeback. D60C is a branch fallback.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 55118,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 31,
+      "offset": 6098,
+      "length": 1402,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ChooseDirection",
+      "comment": "",
+      "evidence": "Fixed NROM control flow from reset and NMI, with direct calls and balanced returns. Static paths include untaken alternatives.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 55234,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 32,
+      "offset": 7500,
+      "length": 7,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": "DrawBrickAtX",
+      "comment": "",
+      "evidence": "Independent tile helper. Stores X as column $85 and tail-calls CA1C with tile 1. Matches C94B and E038 drawing convention. Caller unconfirmed.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 56636,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 33,
+      "offset": 7507,
+      "length": 12,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": "DrawBrickAndAdvance",
+      "comment": "",
+      "evidence": "Independent tile helper. Calls CA1C with tile 1, increments column $85 and returns comparison against eleven. Matches C94B and E038 drawing convention. Caller unconfirmed.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 56643,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 34,
+      "offset": 7519,
+      "length": 28,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "DrawTitleStrip",
+      "comment": "",
+      "evidence": "Fixed NROM control flow from reset and NMI, with direct calls and balanced returns. Static paths include untaken alternatives.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 56655,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 35,
+      "offset": 7547,
+      "length": 4,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "TitlePalette",
+      "comment": "",
+      "evidence": "DD30 reads DD6A+X for X descending from four to one and writes to the PPU.",
+      "views": []
+    },
+    {
+      "id": 36,
+      "offset": 7551,
+      "length": 23,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "PrintAddressedText",
+      "comment": "",
+      "evidence": "Fixed NROM control flow from reset and NMI, with direct calls and balanced returns. Static paths include untaken alternatives.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 56687,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 37,
+      "offset": 7574,
+      "length": 167,
+      "kind": "Text",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "TitleStrings",
+      "comment": "",
+      "evidence": "DD15 supplies eight addressed, zero-terminated title records for DD6F. ASCII and PPU tile codes.",
+      "views": []
+    },
+    {
+      "id": 38,
+      "offset": 7741,
+      "length": 6,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "BlankTiles",
+      "comment": "",
+      "evidence": "Spare zero-delimited run of four space tiles between title and status records. Consumer unresolved.",
+      "views": []
+    },
+    {
+      "id": 39,
+      "offset": 7747,
+      "length": 108,
+      "kind": "Text",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "StatusStrings",
+      "comment": "",
+      "evidence": "DF22, DF0C and E052 seed addressed strings for player, stage, Game Over and points displays.",
+      "views": []
+    },
+    {
+      "id": 40,
+      "offset": 7855,
+      "length": 353,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "PauseSound",
+      "comment": "",
+      "evidence": "Fixed NROM control flow from reset and NMI, with direct calls and balanced returns. Static paths include untaken alternatives.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 56991,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 41,
+      "offset": 8208,
+      "length": 672,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "PrintTensAndUnits",
+      "comment": "",
+      "evidence": "Fixed NROM control flow from reset and NMI, with direct calls and balanced returns. Static paths include untaken alternatives.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 57344,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 42,
+      "offset": 8880,
+      "length": 2,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "PickupPitch",
+      "comment": "",
+      "evidence": "E281 bounds the index below two for the APU timer write via E2A2.",
+      "views": []
+    },
+    {
+      "id": 43,
+      "offset": 8882,
+      "length": 19,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "WritePickupTone",
+      "comment": "",
+      "evidence": "Fixed NROM control flow from reset and NMI, with direct calls and balanced returns. Static paths include untaken alternatives.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 58018,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 44,
+      "offset": 8901,
+      "length": 16,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "MusicLists",
+      "comment": "",
+      "evidence": "E226 and E20C select lists of little-endian phrase pointers. C0E8 advances by words until a zero high byte.",
+      "views": []
+    },
+    {
+      "id": 45,
+      "offset": 8917,
+      "length": 268,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "MusicPhrases",
+      "comment": "",
+      "evidence": "C102 processes three channels per step. Repeated $81 hold codes and zero delimiters align with pointer starts.",
+      "views": []
+    },
+    {
+      "id": 46,
+      "offset": 9185,
+      "length": 26,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "EventMusicLists",
+      "comment": "",
+      "evidence": "E206 through E21E supply list starts. C0F3 handles high byte one as a tempo command, zero ends playback.",
+      "views": []
+    },
+    {
+      "id": 47,
+      "offset": 9211,
+      "length": 613,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "EventMusicPhrases",
+      "comment": "",
+      "evidence": "Three-channel groups with frequent $81 holds and zero terminators align to the E3D1 lists and end before DF5D palette data.",
+      "views": []
+    },
+    {
+      "id": 48,
+      "offset": 9824,
+      "length": 12,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ObjectColors",
+      "comment": "",
+      "evidence": "DF54 sets $3F18. DF5D copies four colors at one of three offsets.",
+      "views": []
+    },
+    {
+      "id": 49,
+      "offset": 9836,
+      "length": 8,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "StageColorOffsets",
+      "comment": "",
+      "evidence": "DF4B masks to three bits and indexes offsets 0, 4 or 8.",
+      "views": []
+    },
+    {
+      "id": 50,
+      "offset": 9844,
+      "length": 496,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "EnterEditor",
+      "comment": "",
+      "evidence": "Fixed NROM control flow from reset and NMI, with direct calls and balanced returns. Static paths include untaken alternatives.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 58980,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 51,
+      "offset": 10340,
+      "length": 21,
+      "kind": "Text",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "EditorCommands",
+      "comment": "",
+      "evidence": "E7D8 selects five-byte MENU, SAVE, LOAD records, followed by ERROR and its terminator.",
+      "views": []
+    },
+    {
+      "id": 52,
+      "offset": 10361,
+      "length": 435,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "AdvanceTransferPointer",
+      "comment": "",
+      "evidence": "Fixed NROM control flow from reset and NMI, with direct calls and balanced returns. Static paths include untaken alternatives.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 59497,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 53,
+      "offset": 10796,
+      "length": 92,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "DemoInputs",
+      "comment": "",
+      "evidence": "C5D6 points $CE at EA1C. CFC8 reads count and controller mask pairs and advances twice. Pairs continue to the separate level bitstream.",
+      "views": []
+    },
+    {
+      "id": 54,
+      "offset": 10888,
+      "length": 5504,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "StageStream",
+      "comment": "",
+      "evidence": "C711 through C81B decode 50 packed 28 by 14 boards, guard lists and runner coordinates. Last position ends at FFF7 bit 3 with five zero bits remaining.",
+      "views": []
+    },
+    {
+      "id": 55,
+      "offset": 16392,
+      "length": 1,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Single all-ones byte after the aligned level payload before IRQ RTI and vectors. No complete instruction fits without consuming both IRQ code and vector storage. Specific use unresolved.",
+      "views": []
+    },
+    {
+      "id": 56,
+      "offset": 16393,
+      "length": 1,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "IrqReturn",
+      "comment": "",
+      "evidence": "IRQ vector points to this single RTI immediately before the vectors.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 65529,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 57,
+      "offset": 16394,
+      "length": 6,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "CpuVectors",
+      "comment": "",
+      "evidence": "Little-endian NMI $C02C, reset $C000 and IRQ $FFF9 in fixed NROM upper mirror.",
+      "views": []
+    },
+    {
+      "id": 58,
+      "offset": 16400,
+      "length": 8192,
+      "kind": "Image",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "PatternTables",
+      "comment": "",
+      "evidence": "iNES declares one 8 KiB CHR ROM. NROM maps 512 planar 8 by 8 tiles to PPU $0000..1FFF.",
+      "views": []
+    }
+  ],
+  "next_id": 59
+}

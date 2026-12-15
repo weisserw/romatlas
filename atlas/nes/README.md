@@ -4,7 +4,7 @@ ROMAtlas aims to reverse engineer every Nintendo Entertainment System game relea
 
 The ROMs selected come from known-good versions ([!]) of the GoodNES listing. Prototypes and alternate versions are omitted.
 
-**191 games · 191 ROM fingerprints**
+**198 games · 198 ROM fingerprints**
 
 Each archive contains reverse-engineered metadata for generating a complete, annotated 6502 assembly listing. ROMAtlas verifies that the source rebuilds the original ROM byte for byte. Individual routines and data structures may still have open questions.
 
@@ -16,7 +16,7 @@ Each archive contains reverse-engineered metadata for generating a complete, ann
 
 Titles are sorted without leading articles.
 
-[0–9](#09) · [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#g) · [R](#r)
+[0–9](#09) · [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#g) · [L](#l) · [R](#r)
 
 ## 0–9
 
@@ -218,6 +218,8 @@ Titles are sorted without leading articles.
 | [F-15 Strike Eagle](f-15-strike-eagle/README.md) | [`3ff1eab4f5e5`](f-15-strike-eagle/3ff1eab4f5e5a1b64dea5712ca1dfc4735f6bd3c622196583c3ff1a04945b9f2/README.md) |
 | [Faria: A World of Mystery & Danger!](faria-a-world-of-mystery-danger/README.md) | [`e08b1f735d54`](faria-a-world-of-mystery-danger/e08b1f735d54a42846e17e2b4ce735430f57f9bf06d455c1f70a9d815eadf896/README.md) |
 | [Felix the Cat](felix-the-cat/README.md) | [`0a20d72e1add`](felix-the-cat/0a20d72e1addcf10f9d32966ee6c6efc4a123a4e37d409fe4c315b446c963b3b/README.md) |
+| [Ferrari Grand Prix Challenge](ferrari-grand-prix-challenge/README.md) | [`0f10d13b988a`](ferrari-grand-prix-challenge/0f10d13b988ab69823426577787ed0329f6396d2d3a4b41adaec6cbe22b80b16/README.md) |
+| [Fester's Quest](fester-s-quest/README.md) | [`3827dc6d9341`](fester-s-quest/3827dc6d9341105474e8966354aea5b4114d5957d4d8bfc43d92172750e91260/README.md) |
 | [Fire 'n Ice](fire-n-ice/README.md) | [`1a23c342ab4f`](fire-n-ice/1a23c342ab4fee3f65d19c065a5a2279c450fee9af4236ebf2e83daf66d89dfd/README.md) |
 | [Fisher-Price: Firehouse Rescue](firehouse-rescue/README.md) | [`bca0162d9d6f`](firehouse-rescue/bca0162d9d6fc1d97ee8fc92ddb329c59b32af316707aab7bdd9cc96f39ab6cd/README.md) |
 | [Fist of the North Star](fist-of-the-north-star/README.md) | [`f071212ea9c6`](fist-of-the-north-star/f071212ea9c60ca3123638cf18fe8a697d4087259521971b0a0f0e4592270674/README.md) |
@@ -247,6 +249,16 @@ Titles are sorted without leading articles.
 | [Ghostbusters II](ghostbusters-ii/README.md) | [`84f7e9fa258e`](ghostbusters-ii/84f7e9fa258e7bf123023c17187f26c24e8b512b68ddf8371e29e6f895f11bae/README.md) |
 | [Ghosts ’n Goblins](ghosts-n-goblins/README.md) | [`fbd02d2c92b6`](ghosts-n-goblins/fbd02d2c92b623e23b08cd56c4a1960cbe2d3a24314a7a086a9e5688e1decd08/README.md) |
 | [Ghoul School](ghoul-school/README.md) | [`3a9730413981`](ghoul-school/3a97304139811404f0358fb2fbb904b252658630f56cf32753ddbbcca264b2fb/README.md) |
+
+## L
+
+| Game | Restore guide by SHA-256 prefix |
+|---|---|
+| [Lode Runner](lode-runner/README.md) | [`fab50c2e9671`](lode-runner/fab50c2e96710ca620710e719c72bbd2ef71cd854f8b2ae1348314bc10d421d9/README.md) |
+| [The Lone Ranger](lone-ranger-the/README.md) | [`ea2e095bf09f`](lone-ranger-the/ea2e095bf09f5cdbc54559c2dd524da4f0470937e45537fb82716324e6c832ca/README.md) |
+| [Loopz](loopz/README.md) | [`4ba0e34844b7`](loopz/4ba0e34844b780a354b53495205832565402b6e9a9be6e6564d6e5191ba93ab2/README.md) |
+| [Low G Man: The Low Gravity Man](low-g-man-the-low-gravity-man/README.md) | [`e22f7a2adda4`](low-g-man-the-low-gravity-man/e22f7a2adda4e63ebb9f9d7f2f66c40322c1ded0c3246dd5a2eeefd2dfeb9ac1/README.md) |
+| [Lunar Pool](lunar-pool/README.md) | [`6da37fd34e8f`](lunar-pool/6da37fd34e8f4eb3df34e9f446726a193db77d0e0bba32aa328ef225993fc8a1/README.md) |
 
 ## R
 

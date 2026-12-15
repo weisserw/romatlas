@@ -1,0 +1,102 @@
+{
+ "version": 1,
+ "notes": [
+  "Round 1 (disassembly). Inputs use the NES adapter form emulator.input {buttons:[...], port:1} (see toolkit-issues TK-001); docs' button/pressed form is silently ignored.",
+  "Exact per-event frames for every session are in traces/input-log.jsonl (button set changes, trace on/off windows, snapshot loads, RAM writes).",
+  "Tracing costs ~10x (TK-003): play untraced, trace bounded windows. Observed contexts per window batch: traces/contexts-A1.json (power-on/intro/title/credits/start), contexts-A2.json (+street mechanics, item menu), contexts-A3.json (+area types, ending, boss, game over).",
+  "Snapshots: traces/snap-ingame-start.json (START/CONTINUE menu, ~frame 1934), traces/snap-street0-f2090.json (first street screen, frame 2090). Same-build snapshot format."
+ ],
+ "ram_contract_hypotheses": {
+  "$C5": "game mode request polled by main loop at $C2C7: 0 normal play, 1 (re)enter area (clears $C9), 2 boss fight (sets $C9=$FF), 3 ending sequence (bank 4 $8009). Confirmed by artificial writes below.",
+  "$C9": "nonzero = boss/3D mode (main loop calls $CF27 instead of $DD69 area update).",
+  "$CB": "area type index 0..3 -> data bank via tables $D1BF/$DD65 = 0,1,2,1 (0 street, 1 dark sewer, 2 grid/maze area, 3 lit sewer with water); toggled 0<->1 by $CB44, set 3 at $CF8B.",
+  "$C8": "current 16K PRG bank shadow (written by SetPrgBank $C9D2); $C7 saved bank for far calls.",
+  "$F5/$F7": "joypad: $F5 newly pressed, $F7 held (bits A,B,Select,Start,Up,Down,Left,Right from bit 7)."
+ },
+ "milestones": [
+  {
+   "milestone": "power-on, intro (mansion/city/Fester rooftop), title, copyright/credits screen",
+   "route": "emulator.start; no input; title appears ~frame 1700, credits ~2100",
+   "status": "visited",
+   "observed": "natural; traced windows 0-150, 600-640, 1200-1240, 1740-1780, 2180-2220",
+   "evidence": "traces/contexts-A1.json, analysis/captures/round1/title.png"
+  },
+  {
+   "milestone": "START/CONTINUE menu and game start",
+   "route": "at frame ~1780 press Start (4 frames); menu; Start again -> street",
+   "status": "visited",
+   "observed": "natural",
+   "evidence": "traces/snap-ingame-start.json, traces/snap-street0-f2090.json"
+  },
+  {
+   "milestone": "street: walking, shooting (B), item/weapon menu (Select), frogs, hot-dog stand",
+   "route": "from street0: right/left/up/down with B; Select opens GUN/WHIP + items menu; walking right ~360 frames reaches the east crossroad",
+   "status": "visited",
+   "observed": "natural; traced street-mechanics window",
+   "evidence": "traces/contexts-A2.json, analysis/captures/round1/item-menu.png, street-east-road.png"
+  },
+  {
+   "milestone": "area type 1 (dark sewer), 2 (grid/maze street), 3 (lit sewer with water)",
+   "route": "street0; write $CB=n, $C5=1; run 100 frames then move/shoot 120 frames",
+   "status": "visited (artificial)",
+   "observed": "area renders; player controllable in types 2 and 3; type 1 renders dark (light bulb mechanic not set up)",
+   "evidence": "traces/contexts-A3.json, analysis/captures/round1/scenario-batch1-montage.png"
+  },
+  {
+   "milestone": "alien boss fight (one boss graphic) and death -> GAME OVER -> title",
+   "route": "street0; write $C5=2; fight with B; ~430 frames of holding B leads to death; Start after GAME OVER returns to title",
+   "status": "visited (artificial entry)",
+   "observed": "same boss each time; boss identity variable unknown",
+   "evidence": "traces/contexts-A3.json, analysis/captures/round1/boss-via-C5-2.png"
+  },
+  {
+   "milestone": "ending (UFO over city, crowd scene, COPYRIGHT 1989 BY SUNSOFT)",
+   "route": "street0; write $C5=3; run ~5700 frames with traced 30-frame windows every 500 frames",
+   "status": "visited (artificial entry)",
+   "observed": "full ending sequence plays to copyright screen",
+   "evidence": "traces/contexts-A3.json, analysis/captures/round1/ending-via-C5-3.png"
+  },
+  {
+   "milestone": "house/3D hallway interiors, family-member item rooms, natural sewer entry",
+   "route": "traces/snap-street0-f2090.json; write PlayerWorldY/X $04F9-$04FC = B8 01 68 00 (door 0: map bank 0 row 29 col 7, metatile $6B; BuildingDoorYHi/XHi entry 0 = $01/$00), ItemCounts+1 $015D=2, SelectedItem $04EB=1, GameModeRequest $C5=1; run 90 frames; press A 4 frames; run 120 frames; then up/up/left/right 40 frames each (analysis/captures/round2/house_entry.py)",
+   "status": "visited (artificial entry, round 2) for building maze 0; family rooms / locked house not visited",
+   "reason": "Other doors (family rooms $56/$57, locked house $B6/$B7, buildings 1-5) not tried: same mechanism, no unknown byte depends on them.",
+   "update_r1_redirect": "Entry contract found statically: UseKey $CF93 (AreaType 0, ItemCounts+1 >= 2, player on door metatile $6B/$09, block matched in BuildingDoorYHi/XHi) -> bank 5 BuildingMaze with HallBuildingIndex $0508; not attempted (needs door coordinates; all bank-5 code already statically classified).",
+   "observed": "UseKey $CF93 and UseKey_BuildingDoor fetched; key count 2->1; HallBuildingIndex $0508=0; bank-5 BuildingMaze code fetched (290 bank-5 opcodes); 3D hallway rendered and moved with D-pad. All 1,378 ROM opcode fetches lie inside pass-003 Code; no fetch at bank 5 $8244.",
+   "evidence": "analysis/captures/round2/house_entry.json, analysis/captures/round2/house-entry.png, traces/snap-house0-r2.json (snapshot after the run)"
+  },
+  {
+   "milestone": "other bosses (5 aliens + mothership), item use (bulb, potion, TNT, missile, noose, invisibility, vice grip, whip)",
+   "status": "partly visited (artificial)",
+   "reason": "boss-index and inventory RAM addresses not identified; static analysis already reaches all observed code, so expected byte gain is small (remaining unknown 1,206 bytes)",
+   "update_r1_redirect": "House bosses 1-5 visited: from traces/snap-street0-f2090.json write $CA=n (BossIndex 1-5) and $C5=2 (same request as BuildingMaze $8961), run 150 frames, trace 40 (no input). $C9=$FF, five distinct bosses drawn, bank 4 handlers executed. Evidence analysis/redirect/r1-a1/rt_objects.json, captures/bosses-1-5.png. Item use still deferred (ItemCounts $015C known; no unknown bytes depend on it)."
+  },
+  {
+   "milestone": "enemy object types $03,$09,$0A,$0B,$0F,$10 (artificial spawn)",
+   "route": "snap-street0; clear $0300-$037F; write slot 0: State=1, Type=t, HP/Aux/HitboxY/X from ObjTypeInit* (phys 0x18463/0x1847A/0x18491/0x184A8 + t), position player Y, player X+$30; trace 40 frames, no input",
+   "status": "visited (artificial)",
+   "observed": "each type runs its handler; opcode fetches in all six formerly-unknown bank-6 continuation pieces (L-002)",
+   "evidence": "analysis/redirect/r1-a1/rt_objects_03_09.json, rt_objects.json, captures/objects.png"
+  },
+  {
+   "milestone": "ending (re-check, round 2)",
+   "status": "visited (round 1, artificial $C5=3); not repeated",
+   "route": "see ending milestone above",
+   "observed": "no change in round 2; no unknown byte depends on it",
+   "evidence": "traces/contexts-A3.json"
+  },
+  {
+   "milestone": "building mazes 1-5 (3D hallways)",
+   "status": "visited (artificial entry, round 2 redirect)",
+   "route": "traces/snap-house0-r2.json; write $0508=n, $D4/$D5=HallMapPtrTable[n] (phys 0x14457+2n), $0502-$0505=01 01 00 01; Start, 60 frames, Start, 90 frames; up/left/up/right/up",
+   "observed": "five distinct maze layouts/palettes rendered and steerable; 1,230 ROM opcode fetches per run, all inside Code; no fetch at $8244",
+   "evidence": [
+    "analysis/redirect/r2-a1/mazes.py",
+    "analysis/redirect/r2-a1/mazes-1.json",
+    "analysis/redirect/r2-a1/mazes-2-3-4-5.json",
+    "analysis/redirect/r2-a1/captures/mazes-1-5.png"
+   ],
+   "note": "Maze entered by RAM patch inside maze 0, not via street doors 1-5; family rooms ($56/$57) and locked house ($B6/$B7) still not visited (no unknown byte depends on them)."
+  }
+ ]
+}

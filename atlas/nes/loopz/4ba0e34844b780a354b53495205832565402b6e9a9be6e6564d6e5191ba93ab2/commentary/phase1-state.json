@@ -1,0 +1,6647 @@
+{
+  "format": "romatlas-nes-map",
+  "version": 1,
+  "image_sha256": "4ba0e34844b780a354b53495205832565402b6e9a9be6e6564d6e5191ba93ab2",
+  "image_size": 131088,
+  "regions": [
+    {
+      "id": 1,
+      "offset": 0,
+      "length": 16,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "InesHeader",
+      "comment": "",
+      "evidence": "iNES signature and fields specify eight 16 KiB PRG units, CHR RAM, mapper 2 and no trainer.",
+      "views": []
+    },
+    {
+      "id": 2,
+      "offset": 16,
+      "length": 8192,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "BoardPatternsBank0",
+      "comment": "",
+      "evidence": "D661 selects $8000/$9F70 based block graphics for high-bit board cells. 64-byte offset pairs at D2D3/D353, repeating bitplanes and sparse masks span this window. Last bytes include non-pattern residue. No independent code path or subdivision claimed.",
+      "views": []
+    },
+    {
+      "id": 4,
+      "offset": 16400,
+      "length": 8192,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "BoardPatternsBank2",
+      "comment": "",
+      "evidence": "D661 selects $8000/$9F70 based block graphics for high-bit board cells. 64-byte offset pairs at D2D3/D353, repeating bitplanes and sparse masks span this window. Last bytes include non-pattern residue. No independent code path or subdivision claimed.",
+      "views": []
+    },
+    {
+      "id": 6,
+      "offset": 32784,
+      "length": 8192,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "BoardPatternsBank4",
+      "comment": "",
+      "evidence": "D661 selects $8000/$9F70 based block graphics for high-bit board cells. 64-byte offset pairs at D2D3/D353, repeating bitplanes and sparse masks span this window. Last bytes include non-pattern residue. No independent code path or subdivision claimed.",
+      "views": []
+    },
+    {
+      "id": 8,
+      "offset": 49168,
+      "length": 1952,
+      "kind": "Image",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "BoardTiles",
+      "comment": "",
+      "evidence": "C887 transfers $230 bytes from bank 3:$8000, C8D4 another $570 from $8230 to PPU pattern memory.",
+      "views": []
+    },
+    {
+      "id": 9,
+      "offset": 51120,
+      "length": 2656,
+      "kind": "Image",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "MenuTiles",
+      "comment": "",
+      "evidence": "F34B selects bank 3 and streams $A60 bytes from $87A0 to PPU address zero.",
+      "views": []
+    },
+    {
+      "id": 10,
+      "offset": 53776,
+      "length": 960,
+      "kind": "Image",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ModeTiles",
+      "comment": "",
+      "evidence": "C8AA selects $9200/$9340/$9480, each $140 bytes sent to $2007 for the three board variants.",
+      "views": []
+    },
+    {
+      "id": 12,
+      "offset": 57360,
+      "length": 8192,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Outside the contiguous transfer, score, or puzzle records. Repeating page-scale FF/00 fields with sparse bit deviations and recurring small motifs. Checked adjacent consumers and bank calls. No precise use or fill origin inferred.",
+      "views": []
+    },
+    {
+      "id": 13,
+      "offset": 65552,
+      "length": 251,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "StartTune",
+      "comment": "",
+      "evidence": "Bank 4 via C129 with A=4 in EF07..EF74 or C7CC/C7DA. Direct channel and score control flow.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 32768,
+          "context": {
+            "prg_banks": [
+              8,
+              9,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "offset": 65803,
+      "length": 14,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "SoundGate",
+      "comment": "",
+      "evidence": "Bank 4 wrapper matches adjacent EF07/EF17 save, switch, call, restore pattern. Its 80FB target checks $0208 and $0200 then returns.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 33019,
+          "context": {
+            "prg_banks": [
+              8,
+              9,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "offset": 65817,
+      "length": 43,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Ordinary controller route instruction starts in round 1 contextual traces. See scenarios.json.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 33033,
+          "context": {
+            "prg_banks": [
+              8,
+              9,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "offset": 65860,
+      "length": 84,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": "UpdateSound",
+      "comment": "",
+      "evidence": "Ordinary controller route instruction starts in round 1 contextual traces. See scenarios.json.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 33076,
+          "context": {
+            "prg_banks": [
+              8,
+              9,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "offset": 65944,
+      "length": 1,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Artificial scenario only instruction starts in round 1 contextual traces. See scenarios.json.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 33160,
+          "context": {
+            "prg_banks": [
+              8,
+              9,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "offset": 65945,
+      "length": 36,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Ordinary controller route instruction starts in round 1 contextual traces. See scenarios.json.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 33161,
+          "context": {
+            "prg_banks": [
+              8,
+              9,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "offset": 65982,
+      "length": 6,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Ordinary controller route instruction starts in round 1 contextual traces. See scenarios.json.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 33198,
+          "context": {
+            "prg_banks": [
+              8,
+              9,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "offset": 65988,
+      "length": 379,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Bank 4 via C129 with A=4 in EF07..EF74 or C7CC/C7DA. Direct channel and score control flow.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 33204,
+          "context": {
+            "prg_banks": [
+              8,
+              9,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "offset": 66367,
+      "length": 32,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Ordinary controller route instruction starts in round 1 contextual traces. See scenarios.json.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 33583,
+          "context": {
+            "prg_banks": [
+              8,
+              9,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "offset": 66399,
+      "length": 9,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Artificial scenario only instruction starts in round 1 contextual traces. See scenarios.json.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 33615,
+          "context": {
+            "prg_banks": [
+              8,
+              9,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "offset": 66408,
+      "length": 54,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Ordinary controller route instruction starts in round 1 contextual traces. See scenarios.json.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 33624,
+          "context": {
+            "prg_banks": [
+              8,
+              9,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "offset": 66462,
+      "length": 379,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Bank 4 via C129 with A=4 in EF07..EF74 or C7CC/C7DA. Direct channel and score control flow.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 33678,
+          "context": {
+            "prg_banks": [
+              8,
+              9,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 25,
+      "offset": 66841,
+      "length": 27,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Ordinary controller route instruction starts in round 1 contextual traces. See scenarios.json.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 34057,
+          "context": {
+            "prg_banks": [
+              8,
+              9,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 26,
+      "offset": 66868,
+      "length": 14,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Artificial scenario only instruction starts in round 1 contextual traces. See scenarios.json.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 34084,
+          "context": {
+            "prg_banks": [
+              8,
+              9,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 27,
+      "offset": 66882,
+      "length": 53,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Ordinary controller route instruction starts in round 1 contextual traces. See scenarios.json.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 34098,
+          "context": {
+            "prg_banks": [
+              8,
+              9,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 28,
+      "offset": 66935,
+      "length": 1,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Artificial scenario only instruction starts in round 1 contextual traces. See scenarios.json.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 34151,
+          "context": {
+            "prg_banks": [
+              8,
+              9,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 29,
+      "offset": 66936,
+      "length": 19,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Ordinary controller route instruction starts in round 1 contextual traces. See scenarios.json.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 34152,
+          "context": {
+            "prg_banks": [
+              8,
+              9,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 30,
+      "offset": 66955,
+      "length": 2,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Bank 4 via C129 with A=4 in EF07..EF74 or C7CC/C7DA. Direct channel and score control flow.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 34171,
+          "context": {
+            "prg_banks": [
+              8,
+              9,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 31,
+      "offset": 66957,
+      "length": 7,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Ordinary controller route instruction starts in round 1 contextual traces. See scenarios.json.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 34173,
+          "context": {
+            "prg_banks": [
+              8,
+              9,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 32,
+      "offset": 66964,
+      "length": 8,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Bank 4 via C129 with A=4 in EF07..EF74 or C7CC/C7DA. Direct channel and score control flow.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 34180,
+          "context": {
+            "prg_banks": [
+              8,
+              9,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 33,
+      "offset": 66972,
+      "length": 62,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Ordinary controller route instruction starts in round 1 contextual traces. See scenarios.json.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 34188,
+          "context": {
+            "prg_banks": [
+              8,
+              9,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 34,
+      "offset": 67034,
+      "length": 232,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Bank 4 via C129 with A=4 in EF07..EF74 or C7CC/C7DA. Direct channel and score control flow.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 34250,
+          "context": {
+            "prg_banks": [
+              8,
+              9,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 35,
+      "offset": 67266,
+      "length": 10,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Ordinary controller route instruction starts in round 1 contextual traces. See scenarios.json.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 34482,
+          "context": {
+            "prg_banks": [
+              8,
+              9,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 36,
+      "offset": 67276,
+      "length": 5,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Artificial scenario only instruction starts in round 1 contextual traces. See scenarios.json.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 34492,
+          "context": {
+            "prg_banks": [
+              8,
+              9,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 37,
+      "offset": 67281,
+      "length": 46,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Ordinary controller route instruction starts in round 1 contextual traces. See scenarios.json.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 34497,
+          "context": {
+            "prg_banks": [
+              8,
+              9,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 38,
+      "offset": 67327,
+      "length": 278,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Bank 4 via C129 with A=4 in EF07..EF74 or C7CC/C7DA. Direct channel and score control flow.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 34543,
+          "context": {
+            "prg_banks": [
+              8,
+              9,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 39,
+      "offset": 67605,
+      "length": 27,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Ordinary controller route instruction starts in round 1 contextual traces. See scenarios.json.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 34821,
+          "context": {
+            "prg_banks": [
+              8,
+              9,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 40,
+      "offset": 67632,
+      "length": 14,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Artificial scenario only instruction starts in round 1 contextual traces. See scenarios.json.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 34848,
+          "context": {
+            "prg_banks": [
+              8,
+              9,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 41,
+      "offset": 67646,
+      "length": 49,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Ordinary controller route instruction starts in round 1 contextual traces. See scenarios.json.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 34862,
+          "context": {
+            "prg_banks": [
+              8,
+              9,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 42,
+      "offset": 67695,
+      "length": 144,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "PitchPeriods",
+      "comment": "",
+      "evidence": "Descending little-endian periods indexed at 81E7 and parallel channels.",
+      "views": []
+    },
+    {
+      "id": 43,
+      "offset": 67839,
+      "length": 311,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Bank 4 via C129 with A=4 in EF07..EF74 or C7CC/C7DA. Direct channel and score control flow.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 35055,
+          "context": {
+            "prg_banks": [
+              8,
+              9,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 44,
+      "offset": 68150,
+      "length": 12,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Ordinary controller route instruction starts in round 1 contextual traces. See scenarios.json.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 35366,
+          "context": {
+            "prg_banks": [
+              8,
+              9,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 45,
+      "offset": 68163,
+      "length": 6,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Ordinary controller route instruction starts in round 1 contextual traces. See scenarios.json.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 35379,
+          "context": {
+            "prg_banks": [
+              8,
+              9,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 46,
+      "offset": 68169,
+      "length": 188,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Bank 4 via C129 with A=4 in EF07..EF74 or C7CC/C7DA. Direct channel and score control flow.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 35385,
+          "context": {
+            "prg_banks": [
+              8,
+              9,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 47,
+      "offset": 68357,
+      "length": 6,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Ordinary controller route instruction starts in round 1 contextual traces. See scenarios.json.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 35573,
+          "context": {
+            "prg_banks": [
+              8,
+              9,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 48,
+      "offset": 68363,
+      "length": 225,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Bank 4 via C129 with A=4 in EF07..EF74 or C7CC/C7DA. Direct channel and score control flow.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 35579,
+          "context": {
+            "prg_banks": [
+              8,
+              9,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 49,
+      "offset": 68588,
+      "length": 6,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Ordinary controller route instruction starts in round 1 contextual traces. See scenarios.json.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 35804,
+          "context": {
+            "prg_banks": [
+              8,
+              9,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 50,
+      "offset": 68594,
+      "length": 188,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Bank 4 via C129 with A=4 in EF07..EF74 or C7CC/C7DA. Direct channel and score control flow.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 35810,
+          "context": {
+            "prg_banks": [
+              8,
+              9,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 52,
+      "offset": 72018,
+      "length": 17,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": "UpdateScore",
+      "comment": "",
+      "evidence": "Ordinary controller route instruction starts in round 1 contextual traces. See scenarios.json.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 39234,
+          "context": {
+            "prg_banks": [
+              8,
+              9,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 53,
+      "offset": 72035,
+      "length": 17,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Bank 4 via C129 with A=4 in EF07..EF74 or C7CC/C7DA. Direct channel and score control flow.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 39251,
+          "context": {
+            "prg_banks": [
+              8,
+              9,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 54,
+      "offset": 72052,
+      "length": 23,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Ordinary controller route instruction starts in round 1 contextual traces. See scenarios.json.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 39268,
+          "context": {
+            "prg_banks": [
+              8,
+              9,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 55,
+      "offset": 72075,
+      "length": 166,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Bank 4 via C129 with A=4 in EF07..EF74 or C7CC/C7DA. Direct channel and score control flow.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 39291,
+          "context": {
+            "prg_banks": [
+              8,
+              9,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 56,
+      "offset": 72241,
+      "length": 20,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "BonusThresholds",
+      "comment": "",
+      "evidence": "99FE doubles level to compare against little-endian multiples of 1500.",
+      "views": []
+    },
+    {
+      "id": 57,
+      "offset": 72261,
+      "length": 102,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ConvertScore",
+      "comment": "",
+      "evidence": "Bank 4 via C129 with A=4 in EF07..EF74 or C7CC/C7DA. Direct channel and score control flow.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 39477,
+          "context": {
+            "prg_banks": [
+              8,
+              9,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 58,
+      "offset": 72363,
+      "length": 18,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ScoreDivisors",
+      "comment": "",
+      "evidence": "9A54 reads three-byte powers of ten from 100000 down to one.",
+      "views": []
+    },
+    {
+      "id": 59,
+      "offset": 72381,
+      "length": 1363,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Outside the contiguous transfer, score, or puzzle records. Repeating page-scale FF/00 fields with sparse bit deviations and recurring small motifs. Checked adjacent consumers and bank calls. No precise use or fill origin inferred.",
+      "views": []
+    },
+    {
+      "id": 60,
+      "offset": 73744,
+      "length": 8192,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Outside the contiguous transfer, score, or puzzle records. Repeating page-scale FF/00 fields with sparse bit deviations and recurring small motifs. Checked adjacent consumers and bank calls. No precise use or fill origin inferred.",
+      "views": []
+    },
+    {
+      "id": 61,
+      "offset": 81936,
+      "length": 2626,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "PuzzleLayouts",
+      "comment": "",
+      "evidence": "EE29 reads piece and removal counts then position/shape pairs. Counts tile this span exactly, including one matching unindexed record at $8060.",
+      "views": []
+    },
+    {
+      "id": 62,
+      "offset": 84562,
+      "length": 100,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "PuzzleAddressPlanes",
+      "comment": "",
+      "evidence": "EE32/EE37 fetch split low/high addresses for indices 0..49 (ED38), selecting 49 distinct record starts.",
+      "views": []
+    },
+    {
+      "id": 63,
+      "offset": 84662,
+      "length": 5466,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Outside the contiguous transfer, score, or puzzle records. Repeating page-scale FF/00 fields with sparse bit deviations and recurring small motifs. Checked adjacent consumers and bank calls. No precise use or fill origin inferred.",
+      "views": []
+    },
+    {
+      "id": 64,
+      "offset": 90128,
+      "length": 8192,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Outside the contiguous transfer, score, or puzzle records. Repeating page-scale FF/00 fields with sparse bit deviations and recurring small motifs. Checked adjacent consumers and bank calls. No precise use or fill origin inferred.",
+      "views": []
+    },
+    {
+      "id": 65,
+      "offset": 98320,
+      "length": 8192,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Outside the contiguous transfer, score, or puzzle records. Repeating page-scale FF/00 fields with sparse bit deviations and recurring small motifs. Checked adjacent consumers and bank calls. No precise use or fill origin inferred.",
+      "views": []
+    },
+    {
+      "id": 66,
+      "offset": 106512,
+      "length": 8192,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Outside the contiguous transfer, score, or puzzle records. Repeating page-scale FF/00 fields with sparse bit deviations and recurring small motifs. Checked adjacent consumers and bank calls. No precise use or fill origin inferred.",
+      "views": []
+    },
+    {
+      "id": 67,
+      "offset": 114704,
+      "length": 126,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": "Reset",
+      "comment": "",
+      "evidence": "Ordinary controller route instruction starts in round 1 contextual traces. See scenarios.json.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 49152,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 68,
+      "offset": 114830,
+      "length": 171,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Vector-rooted direct 6502 control flow, including branch and return continuations. Fixed upper UxROM slots.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 49278,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 69,
+      "offset": 115001,
+      "length": 7,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": "SelectPrgBank",
+      "comment": "",
+      "evidence": "Ordinary controller route instruction starts in round 1 contextual traces. See scenarios.json.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 49449,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 70,
+      "offset": 115008,
+      "length": 8,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "BankSelectValues",
+      "comment": "",
+      "evidence": "C129 masks bank to three bits and writes matching ROM value at this indexed location.",
+      "views": []
+    },
+    {
+      "id": 71,
+      "offset": 115016,
+      "length": 114,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "PlayerDefaults",
+      "comment": "",
+      "evidence": "C0E0 copies one or two $26-byte player records to $6F from $C184 or $C138.",
+      "views": []
+    },
+    {
+      "id": 72,
+      "offset": 115130,
+      "length": 3,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "TuneStartIds",
+      "comment": "",
+      "evidence": "C1BD indexes three non-muted selections.",
+      "views": []
+    },
+    {
+      "id": 73,
+      "offset": 115133,
+      "length": 50,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Vector-rooted direct 6502 control flow, including branch and return continuations. Fixed upper UxROM slots.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 49581,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 74,
+      "offset": 115183,
+      "length": 53,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Ordinary controller route instruction starts in round 1 contextual traces. See scenarios.json.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 49631,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 75,
+      "offset": 115236,
+      "length": 101,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Vector-rooted direct 6502 control flow, including branch and return continuations. Fixed upper UxROM slots.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 49684,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 76,
+      "offset": 115337,
+      "length": 7,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Artificial scenario only instruction starts in round 1 contextual traces. See scenarios.json.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 49785,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 77,
+      "offset": 115344,
+      "length": 7,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Vector-rooted direct 6502 control flow, including branch and return continuations. Fixed upper UxROM slots.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 49792,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 78,
+      "offset": 115351,
+      "length": 18,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Ordinary controller route instruction starts in round 1 contextual traces. See scenarios.json.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 49799,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 79,
+      "offset": 115369,
+      "length": 9,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Vector-rooted direct 6502 control flow, including branch and return continuations. Fixed upper UxROM slots.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 49817,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 80,
+      "offset": 115378,
+      "length": 21,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Ordinary controller route instruction starts in round 1 contextual traces. See scenarios.json.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 49826,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 81,
+      "offset": 115399,
+      "length": 20,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "LevelAwards",
+      "comment": "",
+      "evidence": "C244 reads paired level weights from 100 to 1000.",
+      "views": []
+    },
+    {
+      "id": 82,
+      "offset": 115419,
+      "length": 23,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Ordinary controller route instruction starts in round 1 contextual traces. See scenarios.json.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 49867,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 83,
+      "offset": 115442,
+      "length": 5,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Artificial scenario only instruction starts in round 1 contextual traces. See scenarios.json.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 49890,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 84,
+      "offset": 115447,
+      "length": 50,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Ordinary controller route instruction starts in round 1 contextual traces. See scenarios.json.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 49895,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 85,
+      "offset": 115497,
+      "length": 5,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Artificial scenario only instruction starts in round 1 contextual traces. See scenarios.json.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 49945,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 86,
+      "offset": 115502,
+      "length": 64,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Vector-rooted direct 6502 control flow, including branch and return continuations. Fixed upper UxROM slots.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 49950,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 87,
+      "offset": 115566,
+      "length": 3,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Ordinary controller route instruction starts in round 1 contextual traces. See scenarios.json.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 50014,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 88,
+      "offset": 115569,
+      "length": 3,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "TuneResumeIds",
+      "comment": "",
+      "evidence": "C358 resumes one of three tunes after the delay.",
+      "views": []
+    },
+    {
+      "id": 89,
+      "offset": 115572,
+      "length": 68,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Ordinary controller route instruction starts in round 1 contextual traces. See scenarios.json.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 50020,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 90,
+      "offset": 115640,
+      "length": 40,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Artificial scenario only instruction starts in round 1 contextual traces. See scenarios.json.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 50088,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 91,
+      "offset": 115680,
+      "length": 32,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Vector-rooted direct 6502 control flow, including branch and return continuations. Fixed upper UxROM slots.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 50128,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 92,
+      "offset": 115712,
+      "length": 4,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Ordinary controller route instruction starts in round 1 contextual traces. See scenarios.json.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 50160,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 93,
+      "offset": 115716,
+      "length": 32,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Vector-rooted direct 6502 control flow, including branch and return continuations. Fixed upper UxROM slots.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 50164,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 94,
+      "offset": 115748,
+      "length": 27,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Ordinary controller route instruction starts in round 1 contextual traces. See scenarios.json.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 50196,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 95,
+      "offset": 115775,
+      "length": 13,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": "CheckPause",
+      "comment": "",
+      "evidence": "Ordinary controller route instruction starts in round 1 contextual traces. See scenarios.json.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 50223,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 96,
+      "offset": 115788,
+      "length": 189,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Vector-rooted direct 6502 control flow, including branch and return continuations. Fixed upper UxROM slots.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 50236,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 97,
+      "offset": 115977,
+      "length": 46,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ProcessPauseCells",
+      "comment": "",
+      "evidence": "Vector-rooted direct 6502 control flow, including branch and return continuations. Fixed upper UxROM slots.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 50425,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 98,
+      "offset": 116023,
+      "length": 26,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Both C541 and C553 pause cell handlers jump here to advance the sweep.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 50471,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 99,
+      "offset": 116049,
+      "length": 18,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "FillPauseCell",
+      "comment": "",
+      "evidence": "C46A loads C541 into $44/45 for pause fill via C524.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 50497,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 100,
+      "offset": 116067,
+      "length": 9,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "RestorePauseCell",
+      "comment": "",
+      "evidence": "C4A2 selects C553 via C524 to restore saved $0501 cells.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 50515,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 101,
+      "offset": 116076,
+      "length": 57,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": "VerticalBlank",
+      "comment": "",
+      "evidence": "Ordinary controller route instruction starts in round 1 contextual traces. See scenarios.json.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 50524,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 102,
+      "offset": 116133,
+      "length": 10,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Vector-rooted direct 6502 control flow, including branch and return continuations. Fixed upper UxROM slots.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 50581,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 103,
+      "offset": 116143,
+      "length": 21,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Ordinary controller route instruction starts in round 1 contextual traces. See scenarios.json.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 50591,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 104,
+      "offset": 116164,
+      "length": 40,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": "InterruptReturn",
+      "comment": "",
+      "evidence": "Ordinary controller route instruction starts in round 1 contextual traces. See scenarios.json.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 50612,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 105,
+      "offset": 116204,
+      "length": 17,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Vector-rooted direct 6502 control flow, including branch and return continuations. Fixed upper UxROM slots.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 50652,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 106,
+      "offset": 116221,
+      "length": 12,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Ordinary controller route instruction starts in round 1 contextual traces. See scenarios.json.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 50669,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 107,
+      "offset": 116233,
+      "length": 47,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Vector-rooted direct 6502 control flow, including branch and return continuations. Fixed upper UxROM slots.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 50681,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 108,
+      "offset": 116280,
+      "length": 65,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Ordinary controller route instruction starts in round 1 contextual traces. See scenarios.json.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 50728,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 109,
+      "offset": 116345,
+      "length": 18,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Artificial scenario only instruction starts in round 1 contextual traces. See scenarios.json.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 50793,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 110,
+      "offset": 116363,
+      "length": 21,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Vector-rooted direct 6502 control flow, including branch and return continuations. Fixed upper UxROM slots.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 50811,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 111,
+      "offset": 116384,
+      "length": 1,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Artificial scenario only instruction starts in round 1 contextual traces. See scenarios.json.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 50832,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 112,
+      "offset": 116385,
+      "length": 6,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Ordinary controller route instruction starts in round 1 contextual traces. See scenarios.json.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 50833,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 113,
+      "offset": 116391,
+      "length": 6,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Vector-rooted direct 6502 control flow, including branch and return continuations. Fixed upper UxROM slots.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 50839,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 114,
+      "offset": 116397,
+      "length": 40,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Ordinary controller route instruction starts in round 1 contextual traces. See scenarios.json.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 50845,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 115,
+      "offset": 116437,
+      "length": 5,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Vector-rooted direct 6502 control flow, including branch and return continuations. Fixed upper UxROM slots.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 50885,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 116,
+      "offset": 116442,
+      "length": 92,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Ordinary controller route instruction starts in round 1 contextual traces. See scenarios.json.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 50890,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 117,
+      "offset": 116534,
+      "length": 37,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "SeedFromVblank",
+      "comment": "",
+      "evidence": "Three PPU status waits sample Y and seed $62 and $7F7..FA, matching C5C5 state. RTS ends before display disable.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 50982,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 118,
+      "offset": 116571,
+      "length": 15,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Ordinary controller route instruction starts in round 1 contextual traces. See scenarios.json.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 51019,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 119,
+      "offset": 116586,
+      "length": 27,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "SetTileAddress",
+      "comment": "",
+      "evidence": "A tile index shifted four times through $44 into A supplies high/low $2006 writes, then RTS.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 51034,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 120,
+      "offset": 116613,
+      "length": 58,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Ordinary controller route instruction starts in round 1 contextual traces. See scenarios.json.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 51061,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 121,
+      "offset": 116671,
+      "length": 29,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Vector-rooted direct 6502 control flow, including branch and return continuations. Fixed upper UxROM slots.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 51119,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 122,
+      "offset": 116700,
+      "length": 14,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Ordinary controller route instruction starts in round 1 contextual traces. See scenarios.json.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 51148,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 123,
+      "offset": 116714,
+      "length": 14,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Vector-rooted direct 6502 control flow, including branch and return continuations. Fixed upper UxROM slots.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 51162,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 124,
+      "offset": 116728,
+      "length": 21,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Ordinary controller route instruction starts in round 1 contextual traces. See scenarios.json.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 51176,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 125,
+      "offset": 116749,
+      "length": 1,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Vector-rooted direct 6502 control flow, including branch and return continuations. Fixed upper UxROM slots.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 51197,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 126,
+      "offset": 116750,
+      "length": 26,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "PrepareBoard",
+      "comment": "",
+      "evidence": "Vector-rooted direct 6502 control flow, including branch and return continuations. Fixed upper UxROM slots.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 51198,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 127,
+      "offset": 116776,
+      "length": 21,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Ordinary controller route instruction starts in round 1 contextual traces. See scenarios.json.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 51224,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 128,
+      "offset": 116797,
+      "length": 27,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Vector-rooted direct 6502 control flow, including branch and return continuations. Fixed upper UxROM slots.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 51245,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 129,
+      "offset": 116824,
+      "length": 23,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Ordinary controller route instruction starts in round 1 contextual traces. See scenarios.json.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 51272,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 130,
+      "offset": 116847,
+      "length": 111,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Vector-rooted direct 6502 control flow, including branch and return continuations. Fixed upper UxROM slots.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 51295,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 131,
+      "offset": 116958,
+      "length": 6,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ModeTilePointers",
+      "comment": "",
+      "evidence": "Split pointers indexed by $7FF at C8AA for three graphics variants.",
+      "views": []
+    },
+    {
+      "id": 132,
+      "offset": 116964,
+      "length": 46,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Vector-rooted direct 6502 control flow, including branch and return continuations. Fixed upper UxROM slots.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 51412,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 133,
+      "offset": 117010,
+      "length": 119,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Ordinary controller route instruction starts in round 1 contextual traces. See scenarios.json.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 51458,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 134,
+      "offset": 117129,
+      "length": 12,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Vector-rooted direct 6502 control flow, including branch and return continuations. Fixed upper UxROM slots.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 51577,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 135,
+      "offset": 117141,
+      "length": 40,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "BoardAttributes",
+      "comment": "",
+      "evidence": "C96D reads repeated packed 55/5A attribute values.",
+      "views": []
+    },
+    {
+      "id": 136,
+      "offset": 117181,
+      "length": 139,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Ordinary controller route instruction starts in round 1 contextual traces. See scenarios.json.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 51629,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 137,
+      "offset": 117320,
+      "length": 3,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Vector-rooted direct 6502 control flow, including branch and return continuations. Fixed upper UxROM slots.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 51768,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 138,
+      "offset": 117323,
+      "length": 322,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Ordinary controller route instruction starts in round 1 contextual traces. See scenarios.json.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 51771,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 139,
+      "offset": 117645,
+      "length": 157,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Vector-rooted direct 6502 control flow, including branch and return continuations. Fixed upper UxROM slots.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 52093,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 140,
+      "offset": 117802,
+      "length": 57,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Ordinary controller route instruction starts in round 1 contextual traces. See scenarios.json.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 52250,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 141,
+      "offset": 117859,
+      "length": 1664,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "FixedCellPatterns",
+      "comment": "",
+      "evidence": "D67B and D6A5 add split offsets to CC53 and CF83 for nonnegative cell graphics. Repeating bit masks.",
+      "views": []
+    },
+    {
+      "id": 142,
+      "offset": 119523,
+      "length": 256,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "PatternOffsets",
+      "comment": "",
+      "evidence": "D66C combines two 128-byte address planes encoding multiples of 64.",
+      "views": []
+    },
+    {
+      "id": 143,
+      "offset": 119779,
+      "length": 8,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "GridRowOffsets",
+      "comment": "",
+      "evidence": "C51D indexes row offsets in multiples of 20.",
+      "views": []
+    },
+    {
+      "id": 144,
+      "offset": 119787,
+      "length": 47,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Ordinary controller route instruction starts in round 1 contextual traces. See scenarios.json.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 54235,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 145,
+      "offset": 119834,
+      "length": 228,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "CellVramOffsets",
+      "comment": "",
+      "evidence": "D6C4 combines low and high row and column fields into $2006 writes.",
+      "views": []
+    },
+    {
+      "id": 146,
+      "offset": 120062,
+      "length": 33,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Ordinary controller route instruction starts in round 1 contextual traces. See scenarios.json.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 54510,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 147,
+      "offset": 120095,
+      "length": 32,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "CellTransferIndices",
+      "comment": "",
+      "evidence": "D584/D6B7 select six-byte row starts. Adjacent even-valued permutations bounded by routine entry.",
+      "views": []
+    },
+    {
+      "id": 148,
+      "offset": 120127,
+      "length": 26,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Ordinary controller route instruction starts in round 1 contextual traces. See scenarios.json.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 54575,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 149,
+      "offset": 120153,
+      "length": 16,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Vector-rooted direct 6502 control flow, including branch and return continuations. Fixed upper UxROM slots.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 54601,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 150,
+      "offset": 120169,
+      "length": 26,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Ordinary controller route instruction starts in round 1 contextual traces. See scenarios.json.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 54617,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 151,
+      "offset": 120195,
+      "length": 15,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Vector-rooted direct 6502 control flow, including branch and return continuations. Fixed upper UxROM slots.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 54643,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 152,
+      "offset": 120210,
+      "length": 249,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Ordinary controller route instruction starts in round 1 contextual traces. See scenarios.json.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 54658,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 153,
+      "offset": 120459,
+      "length": 16,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Vector-rooted direct 6502 control flow, including branch and return continuations. Fixed upper UxROM slots.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 54907,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 154,
+      "offset": 120475,
+      "length": 265,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Ordinary controller route instruction starts in round 1 contextual traces. See scenarios.json.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 54923,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 155,
+      "offset": 120740,
+      "length": 823,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "PieceSpriteData",
+      "comment": "",
+      "evidence": "Repeated width/height and tile matrices with offset and coordinate tables read by DAD3..DAF8.",
+      "views": []
+    },
+    {
+      "id": 156,
+      "offset": 121563,
+      "length": 143,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Ordinary controller route instruction starts in round 1 contextual traces. See scenarios.json.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 56011,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 157,
+      "offset": 121706,
+      "length": 15,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Artificial scenario only instruction starts in round 1 contextual traces. See scenarios.json.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 56154,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 158,
+      "offset": 121721,
+      "length": 6,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Vector-rooted direct 6502 control flow, including branch and return continuations. Fixed upper UxROM slots.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 56169,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 159,
+      "offset": 121727,
+      "length": 3,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Artificial scenario only instruction starts in round 1 contextual traces. See scenarios.json.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 56175,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 160,
+      "offset": 121730,
+      "length": 15,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Ordinary controller route instruction starts in round 1 contextual traces. See scenarios.json.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 56178,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 161,
+      "offset": 121745,
+      "length": 26,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Vector-rooted direct 6502 control flow, including branch and return continuations. Fixed upper UxROM slots.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 56193,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 162,
+      "offset": 121771,
+      "length": 51,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Ordinary controller route instruction starts in round 1 contextual traces. See scenarios.json.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 56219,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 163,
+      "offset": 121822,
+      "length": 13,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Vector-rooted direct 6502 control flow, including branch and return continuations. Fixed upper UxROM slots.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 56270,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 164,
+      "offset": 121835,
+      "length": 49,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Ordinary controller route instruction starts in round 1 contextual traces. See scenarios.json.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 56283,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 165,
+      "offset": 121884,
+      "length": 30,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Vector-rooted direct 6502 control flow, including branch and return continuations. Fixed upper UxROM slots.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 56332,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 166,
+      "offset": 121914,
+      "length": 26,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Ordinary controller route instruction starts in round 1 contextual traces. See scenarios.json.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 56362,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 167,
+      "offset": 121940,
+      "length": 255,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "PieceGeometry",
+      "comment": "",
+      "evidence": "Small repeated dimension and connection records with offsets indexed at DD91, E3AF.",
+      "views": []
+    },
+    {
+      "id": 168,
+      "offset": 122195,
+      "length": 373,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Vector-rooted direct 6502 control flow, including branch and return continuations. Fixed upper UxROM slots.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 56643,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 169,
+      "offset": 122568,
+      "length": 35,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Ordinary controller route instruction starts in round 1 contextual traces. See scenarios.json.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 57016,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 170,
+      "offset": 122603,
+      "length": 67,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Vector-rooted direct 6502 control flow, including branch and return continuations. Fixed upper UxROM slots.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 57051,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 171,
+      "offset": 122670,
+      "length": 48,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Ordinary controller route instruction starts in round 1 contextual traces. See scenarios.json.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 57118,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 172,
+      "offset": 122718,
+      "length": 21,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Vector-rooted direct 6502 control flow, including branch and return continuations. Fixed upper UxROM slots.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 57166,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 173,
+      "offset": 122740,
+      "length": 349,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Vector-rooted direct 6502 control flow, including branch and return continuations. Fixed upper UxROM slots.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 57188,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 174,
+      "offset": 123089,
+      "length": 8,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "PieceSelectorBounds",
+      "comment": "",
+      "evidence": "Ascending cutoffs read at E184.",
+      "views": []
+    },
+    {
+      "id": 175,
+      "offset": 123097,
+      "length": 50,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Ordinary controller route instruction starts in round 1 contextual traces. See scenarios.json.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 57545,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 176,
+      "offset": 123147,
+      "length": 230,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Vector-rooted direct 6502 control flow, including branch and return continuations. Fixed upper UxROM slots.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 57595,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 177,
+      "offset": 123377,
+      "length": 14,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Ordinary controller route instruction starts in round 1 contextual traces. See scenarios.json.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 57825,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 178,
+      "offset": 123391,
+      "length": 15,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Vector-rooted direct 6502 control flow, including branch and return continuations. Fixed upper UxROM slots.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 57839,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 180,
+      "offset": 123416,
+      "length": 553,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Vector-rooted direct 6502 control flow, including branch and return continuations. Fixed upper UxROM slots.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 57864,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 181,
+      "offset": 123969,
+      "length": 9,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Ordinary controller route instruction starts in round 1 contextual traces. See scenarios.json.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 58417,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 182,
+      "offset": 123978,
+      "length": 135,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Vector-rooted direct 6502 control flow, including branch and return continuations. Fixed upper UxROM slots.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 58426,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 183,
+      "offset": 124113,
+      "length": 8,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "PuzzleRowStarts",
+      "comment": "",
+      "evidence": "EE79 subtracts these multiples of 18 to recover columns.",
+      "views": []
+    },
+    {
+      "id": 184,
+      "offset": 124121,
+      "length": 68,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Ordinary controller route instruction starts in round 1 contextual traces. See scenarios.json.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 58569,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 185,
+      "offset": 124189,
+      "length": 56,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Vector-rooted direct 6502 control flow, including branch and return continuations. Fixed upper UxROM slots.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 58637,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 186,
+      "offset": 124245,
+      "length": 10,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "TimerRates",
+      "comment": "",
+      "evidence": "E57E indexes increasing level timing values.",
+      "views": []
+    },
+    {
+      "id": 187,
+      "offset": 124255,
+      "length": 68,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Ordinary controller route instruction starts in round 1 contextual traces. See scenarios.json.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 58703,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 188,
+      "offset": 124323,
+      "length": 5,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Artificial scenario only instruction starts in round 1 contextual traces. See scenarios.json.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 58771,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 189,
+      "offset": 124328,
+      "length": 112,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Ordinary controller route instruction starts in round 1 contextual traces. See scenarios.json.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 58776,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 190,
+      "offset": 124440,
+      "length": 8,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "TimerMasks",
+      "comment": "",
+      "evidence": "E5FC reads a progressive high-bit mask.",
+      "views": []
+    },
+    {
+      "id": 191,
+      "offset": 124448,
+      "length": 14,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Ordinary controller route instruction starts in round 1 contextual traces. See scenarios.json.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 58896,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 192,
+      "offset": 124462,
+      "length": 6,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Vector-rooted direct 6502 control flow, including branch and return continuations. Fixed upper UxROM slots.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 58910,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 193,
+      "offset": 124468,
+      "length": 19,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Ordinary controller route instruction starts in round 1 contextual traces. See scenarios.json.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 58916,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 194,
+      "offset": 124487,
+      "length": 11,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Artificial scenario only instruction starts in round 1 contextual traces. See scenarios.json.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 58935,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 195,
+      "offset": 124498,
+      "length": 75,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Vector-rooted direct 6502 control flow, including branch and return continuations. Fixed upper UxROM slots.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 58946,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 196,
+      "offset": 124573,
+      "length": 31,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Ordinary controller route instruction starts in round 1 contextual traces. See scenarios.json.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 59021,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 197,
+      "offset": 124604,
+      "length": 142,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Vector-rooted direct 6502 control flow, including branch and return continuations. Fixed upper UxROM slots.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 59052,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 198,
+      "offset": 124746,
+      "length": 10,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "PasswordScreens",
+      "comment": "",
+      "evidence": "EADB compares ten screen indices spaced five apart.",
+      "views": []
+    },
+    {
+      "id": 199,
+      "offset": 124756,
+      "length": 86,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "HudTables",
+      "comment": "",
+      "evidence": "Repeated short records and coordinate offsets indexed by E691/E6B8/E711.",
+      "views": []
+    },
+    {
+      "id": 200,
+      "offset": 124842,
+      "length": 34,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Vector-rooted direct 6502 control flow, including branch and return continuations. Fixed upper UxROM slots.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 59290,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 201,
+      "offset": 124876,
+      "length": 54,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ShowBonus",
+      "comment": "",
+      "evidence": "Vector-rooted direct 6502 control flow, including branch and return continuations. Fixed upper UxROM slots.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 59324,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 202,
+      "offset": 124930,
+      "length": 15,
+      "kind": "Text",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "BonusText",
+      "comment": "",
+      "evidence": "F6A5 display format with row/FE positioning, readable character sequences and FF terminators.",
+      "views": []
+    },
+    {
+      "id": 203,
+      "offset": 124945,
+      "length": 624,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Vector-rooted direct 6502 control flow, including branch and return continuations. Fixed upper UxROM slots.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 59393,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 204,
+      "offset": 125569,
+      "length": 24,
+      "kind": "Text",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ScreenPasswordText",
+      "comment": "",
+      "evidence": "F6A5 display format with row/FE positioning, readable character sequences and FF terminators.",
+      "views": []
+    },
+    {
+      "id": 205,
+      "offset": 125593,
+      "length": 149,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ShowScreenNumber",
+      "comment": "",
+      "evidence": "Vector-rooted direct 6502 control flow, including branch and return continuations. Fixed upper UxROM slots.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 60041,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 206,
+      "offset": 125742,
+      "length": 13,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Ordinary controller route instruction starts in round 1 contextual traces. See scenarios.json.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 60190,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 207,
+      "offset": 125755,
+      "length": 114,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Vector-rooted direct 6502 control flow, including branch and return continuations. Fixed upper UxROM slots.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 60203,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 208,
+      "offset": 125869,
+      "length": 55,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Artificial scenario only instruction starts in round 1 contextual traces. See scenarios.json.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 60317,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 209,
+      "offset": 125924,
+      "length": 16,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Vector-rooted direct 6502 control flow, including branch and return continuations. Fixed upper UxROM slots.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 60372,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 210,
+      "offset": 125940,
+      "length": 6,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Artificial scenario only instruction starts in round 1 contextual traces. See scenarios.json.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 60388,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 211,
+      "offset": 125946,
+      "length": 43,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Vector-rooted direct 6502 control flow, including branch and return continuations. Fixed upper UxROM slots.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 60394,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 212,
+      "offset": 125989,
+      "length": 41,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Artificial scenario only instruction starts in round 1 contextual traces. See scenarios.json.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 60437,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 213,
+      "offset": 126030,
+      "length": 50,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Vector-rooted direct 6502 control flow, including branch and return continuations. Fixed upper UxROM slots.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 60478,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 214,
+      "offset": 126080,
+      "length": 7,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Artificial scenario only instruction starts in round 1 contextual traces. See scenarios.json.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 60528,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 215,
+      "offset": 126087,
+      "length": 3,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Vector-rooted direct 6502 control flow, including branch and return continuations. Fixed upper UxROM slots.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 60535,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 216,
+      "offset": 126090,
+      "length": 67,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Artificial scenario only instruction starts in round 1 contextual traces. See scenarios.json.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 60538,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 217,
+      "offset": 126157,
+      "length": 60,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Vector-rooted direct 6502 control flow, including branch and return continuations. Fixed upper UxROM slots.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 60605,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 218,
+      "offset": 126220,
+      "length": 24,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Vector-rooted direct 6502 control flow, including branch and return continuations. Fixed upper UxROM slots.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 60668,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 219,
+      "offset": 126244,
+      "length": 6,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Artificial scenario only instruction starts in round 1 contextual traces. See scenarios.json.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 60692,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 220,
+      "offset": 126250,
+      "length": 49,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Vector-rooted direct 6502 control flow, including branch and return continuations. Fixed upper UxROM slots.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 60698,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 221,
+      "offset": 126299,
+      "length": 5,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "RemovalMasks",
+      "comment": "",
+      "evidence": "ED6A masks random draws to choose a puzzle piece.",
+      "views": []
+    },
+    {
+      "id": 222,
+      "offset": 126304,
+      "length": 217,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Vector-rooted direct 6502 control flow, including branch and return continuations. Fixed upper UxROM slots.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 60752,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 223,
+      "offset": 126521,
+      "length": 113,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "LoadPuzzle",
+      "comment": "",
+      "evidence": "Vector-rooted direct 6502 control flow, including branch and return continuations. Fixed upper UxROM slots.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 60969,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 224,
+      "offset": 126634,
+      "length": 25,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Artificial scenario only instruction starts in round 1 contextual traces. See scenarios.json.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 61082,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 225,
+      "offset": 126659,
+      "length": 73,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Vector-rooted direct 6502 control flow, including branch and return continuations. Fixed upper UxROM slots.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 61107,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 226,
+      "offset": 126732,
+      "length": 11,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "RestartViaVector",
+      "comment": "",
+      "evidence": "Disable NMI, write mapper and transfer through the hardware reset vector. Ends at indirect JMP.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 61180,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 227,
+      "offset": 126743,
+      "length": 16,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Vector-rooted direct 6502 control flow, including branch and return continuations. Fixed upper UxROM slots.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 61191,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 228,
+      "offset": 126759,
+      "length": 30,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Ordinary controller route instruction starts in round 1 contextual traces. See scenarios.json.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 61207,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 229,
+      "offset": 126789,
+      "length": 16,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "CallSoundGate",
+      "comment": "",
+      "evidence": "Bank 4 wrapper matches adjacent EF07/EF17 save, switch, call, restore pattern. Its 80FB target checks $0208 and $0200 then returns.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 61237,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 230,
+      "offset": 126805,
+      "length": 48,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Vector-rooted direct 6502 control flow, including branch and return continuations. Fixed upper UxROM slots.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 61253,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 231,
+      "offset": 126853,
+      "length": 115,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Ordinary controller route instruction starts in round 1 contextual traces. See scenarios.json.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 61301,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 232,
+      "offset": 126968,
+      "length": 34,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": "PrepareTitle",
+      "comment": "",
+      "evidence": "Ordinary controller route instruction starts in round 1 contextual traces. See scenarios.json.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 61416,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 233,
+      "offset": 127002,
+      "length": 74,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Vector-rooted direct 6502 control flow, including branch and return continuations. Fixed upper UxROM slots.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 61450,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 234,
+      "offset": 127076,
+      "length": 58,
+      "kind": "Text",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "CongratulationsText",
+      "comment": "",
+      "evidence": "F6A5 display format with row/FE positioning, readable character sequences and FF terminators.",
+      "views": []
+    },
+    {
+      "id": 235,
+      "offset": 127134,
+      "length": 497,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Vector-rooted direct 6502 control flow, including branch and return continuations. Fixed upper UxROM slots.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 61582,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 236,
+      "offset": 127631,
+      "length": 12,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Ordinary controller route instruction starts in round 1 contextual traces. See scenarios.json.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 62079,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 237,
+      "offset": 127643,
+      "length": 13,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Vector-rooted direct 6502 control flow, including branch and return continuations. Fixed upper UxROM slots.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 62091,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 238,
+      "offset": 127656,
+      "length": 9,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Ordinary controller route instruction starts in round 1 contextual traces. See scenarios.json.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 62104,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 239,
+      "offset": 127665,
+      "length": 33,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Vector-rooted direct 6502 control flow, including branch and return continuations. Fixed upper UxROM slots.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 62113,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 240,
+      "offset": 127698,
+      "length": 64,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Ordinary controller route instruction starts in round 1 contextual traces. See scenarios.json.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 62146,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 241,
+      "offset": 127762,
+      "length": 1,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Vector-rooted direct 6502 control flow, including branch and return continuations. Fixed upper UxROM slots.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 62210,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 242,
+      "offset": 127763,
+      "length": 4,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Ordinary controller route instruction starts in round 1 contextual traces. See scenarios.json.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 62211,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 243,
+      "offset": 127767,
+      "length": 6,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Vector-rooted direct 6502 control flow, including branch and return continuations. Fixed upper UxROM slots.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 62215,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 244,
+      "offset": 127773,
+      "length": 10,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Ordinary controller route instruction starts in round 1 contextual traces. See scenarios.json.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 62221,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 245,
+      "offset": 127783,
+      "length": 9,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Vector-rooted direct 6502 control flow, including branch and return continuations. Fixed upper UxROM slots.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 62231,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 246,
+      "offset": 127792,
+      "length": 1,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Ordinary controller route instruction starts in round 1 contextual traces. See scenarios.json.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 62240,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 247,
+      "offset": 127793,
+      "length": 8,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "MenuPalette",
+      "comment": "",
+      "evidence": "E79D and EFB4 menu setup selects F321 for palette writes.",
+      "views": []
+    },
+    {
+      "id": 248,
+      "offset": 127801,
+      "length": 101,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Ordinary controller route instruction starts in round 1 contextual traces. See scenarios.json.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 62249,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 249,
+      "offset": 127902,
+      "length": 310,
+      "kind": "Text",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "TitleOptionsText",
+      "comment": "",
+      "evidence": "F6A5 display format with row/FE positioning, readable character sequences and FF terminators.",
+      "views": []
+    },
+    {
+      "id": 250,
+      "offset": 128212,
+      "length": 14,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "OptionPointers",
+      "comment": "",
+      "evidence": "F0B5..F0CA use split addresses for type and tune strings.",
+      "views": []
+    },
+    {
+      "id": 251,
+      "offset": 128226,
+      "length": 403,
+      "kind": "Text",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "CreditsAndLevelText",
+      "comment": "",
+      "evidence": "F6A5 display format with row/FE positioning, readable character sequences and FF terminators.",
+      "views": []
+    },
+    {
+      "id": 252,
+      "offset": 128629,
+      "length": 64,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "TextRowAddresses",
+      "comment": "",
+      "evidence": "F6B9/F6C0 read split multiples of 32.",
+      "views": []
+    },
+    {
+      "id": 253,
+      "offset": 128693,
+      "length": 132,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": "DrawText",
+      "comment": "",
+      "evidence": "Ordinary controller route instruction starts in round 1 contextual traces. See scenarios.json.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 63141,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 254,
+      "offset": 128825,
+      "length": 110,
+      "kind": "Text",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "LevelSelectionText",
+      "comment": "",
+      "evidence": "F6A5 display format with row/FE positioning, readable character sequences and FF terminators.",
+      "views": []
+    },
+    {
+      "id": 255,
+      "offset": 128935,
+      "length": 246,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Vector-rooted direct 6502 control flow, including branch and return continuations. Fixed upper UxROM slots.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 63383,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 256,
+      "offset": 129181,
+      "length": 20,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "LevelCursorPositions",
+      "comment": "",
+      "evidence": "F8A5/F8BB select coordinate pairs for two rows of five levels.",
+      "views": []
+    },
+    {
+      "id": 257,
+      "offset": 129201,
+      "length": 76,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Vector-rooted direct 6502 control flow, including branch and return continuations. Fixed upper UxROM slots.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 63649,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 258,
+      "offset": 129277,
+      "length": 93,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Ordinary controller route instruction starts in round 1 contextual traces. See scenarios.json.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 63725,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 259,
+      "offset": 129370,
+      "length": 35,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Vector-rooted direct 6502 control flow, including branch and return continuations. Fixed upper UxROM slots.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 63818,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 260,
+      "offset": 129405,
+      "length": 24,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ScoreRecordOffsets",
+      "comment": "",
+      "evidence": "F961 and FC14 use strides of 11 and 14 for score records.",
+      "views": []
+    },
+    {
+      "id": 261,
+      "offset": 129429,
+      "length": 6,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Ordinary controller route instruction starts in round 1 contextual traces. See scenarios.json.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 63877,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 262,
+      "offset": 129435,
+      "length": 97,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Vector-rooted direct 6502 control flow, including branch and return continuations. Fixed upper UxROM slots.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 63883,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 263,
+      "offset": 129532,
+      "length": 132,
+      "kind": "Text",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "GameOverText",
+      "comment": "",
+      "evidence": "F6A5 display format with row/FE positioning, readable character sequences and FF terminators.",
+      "views": []
+    },
+    {
+      "id": 264,
+      "offset": 129664,
+      "length": 231,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Vector-rooted direct 6502 control flow, including branch and return continuations. Fixed upper UxROM slots.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 64112,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 265,
+      "offset": 129895,
+      "length": 148,
+      "kind": "Text",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "HighScoreText",
+      "comment": "",
+      "evidence": "F6A5 display format with row/FE positioning, readable character sequences and FF terminators.",
+      "views": []
+    },
+    {
+      "id": 266,
+      "offset": 130043,
+      "length": 195,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Vector-rooted direct 6502 control flow, including branch and return continuations. Fixed upper UxROM slots.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 64491,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 267,
+      "offset": 130238,
+      "length": 6,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Ordinary controller route instruction starts in round 1 contextual traces. See scenarios.json.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 64686,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 268,
+      "offset": 130244,
+      "length": 397,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Vector-rooted direct 6502 control flow, including branch and return continuations. Fixed upper UxROM slots.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 64692,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 269,
+      "offset": 130641,
+      "length": 29,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "LetterTiles",
+      "comment": "",
+      "evidence": "EB0A translates password symbols into tiles.",
+      "views": []
+    },
+    {
+      "id": 270,
+      "offset": 130670,
+      "length": 60,
+      "kind": "Text",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "PasswordEntryText",
+      "comment": "",
+      "evidence": "F6A5 display format with row/FE positioning, readable character sequences and FF terminators.",
+      "views": []
+    },
+    {
+      "id": 271,
+      "offset": 130730,
+      "length": 107,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Vector-rooted direct 6502 control flow, including branch and return continuations. Fixed upper UxROM slots.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 65178,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 272,
+      "offset": 130837,
+      "length": 37,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "CheckPassword",
+      "comment": "",
+      "evidence": "Vector-rooted direct 6502 control flow, including branch and return continuations. Fixed upper UxROM slots.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 65285,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 273,
+      "offset": 130875,
+      "length": 32,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Vector-rooted direct 6502 control flow, including branch and return continuations. Fixed upper UxROM slots.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 65323,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 275,
+      "offset": 130917,
+      "length": 30,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "PasswordTriples",
+      "comment": "",
+      "evidence": "FF0F compares exactly ten groups of three symbols.",
+      "views": []
+    },
+    {
+      "id": 276,
+      "offset": 130947,
+      "length": 135,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Duplicated password suffix followed by sparse zero-dominant bit patterns before hardware vectors. No separate consumer inferred.",
+      "views": []
+    },
+    {
+      "id": 277,
+      "offset": 131082,
+      "length": 6,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "InterruptVectors",
+      "comment": "",
+      "evidence": "Hardware NMI/reset/IRQ words point to C55C, C000 and C5B4 in fixed PRG.",
+      "views": []
+    },
+    {
+      "id": 278,
+      "offset": 65981,
+      "length": 1,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "8134 calls 8183. Parallel to 8A32, the voice chain ends with a tail transfer to 8805 returning at 885E. 8195 independently calls 81AE. One of four matching single-byte RTS epilogues between a tail JMP and an independent entry. Static structure only. Entry unresolved.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 33197,
+          "context": {
+            "prg_banks": [
+              8,
+              9,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 279,
+      "offset": 68162,
+      "length": 1,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "8137 calls 8A26. Parallel to 81AD, final voice tail at 8A2F enters 8BDC with exits including 8BE1. 8A29 independently calls 8A33. One of four matching single-byte RTS epilogues between a tail JMP and an independent entry. Static structure only. Entry unresolved.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 35378,
+          "context": {
+            "prg_banks": [
+              8,
+              9,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 280,
+      "offset": 122739,
+      "length": 1,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "DF5C branches to DF64 over the failure arm. Like DF4D, its exit takes a balanced frame. EF45 returns via C129. One of four matching single-byte RTS epilogues between a tail JMP and an independent entry. Static structure only. Entry unresolved.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 57187,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 281,
+      "offset": 130874,
+      "length": 1,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "FF16 skips the entire success arm to FF2B. FF27 delegates the exit to FF47, which stores X then returns at FF4A. One of four matching single-byte RTS epilogues between a tail JMP and an independent entry. Static structure only. Entry unresolved.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 65322,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 282,
+      "offset": 126217,
+      "length": 3,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Redundant JMP matches EC74 byte for byte. ECBB and ECBF join at ED14 too. ECF6 instead selects the ED0D prelude to ED14. ECE4 independently targets ECFC. Static structure only. Entry unresolved.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 60665,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 283,
+      "offset": 8208,
+      "length": 7936,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "BoardPatternsBank1",
+      "comment": "",
+      "evidence": "D661 selects $8000/$9F70 based block graphics for high-bit board cells. 64-byte offset pairs at D2D3/D353, repeating bitplanes and sparse masks span this window.",
+      "views": []
+    },
+    {
+      "id": 284,
+      "offset": 16144,
+      "length": 32,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "BoardPalette0",
+      "comment": "",
+      "evidence": "C812 selects [0,1,14,15] for board window 0. C6E9..C708 streams BF00..BF1F to PPU 3F00. All eight groups start with 0F.",
+      "views": []
+    },
+    {
+      "id": 285,
+      "offset": 16176,
+      "length": 224,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "After the 32-byte palette and before bank end. Repetitive sparse bits outside the palette loop, no code path or more precise role established.",
+      "views": []
+    },
+    {
+      "id": 286,
+      "offset": 24592,
+      "length": 7936,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "BoardPatternsBank3",
+      "comment": "",
+      "evidence": "D661 selects $8000/$9F70 based block graphics for high-bit board cells. 64-byte offset pairs at D2D3/D353, repeating bitplanes and sparse masks span this window.",
+      "views": []
+    },
+    {
+      "id": 287,
+      "offset": 32528,
+      "length": 32,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "BoardPalette1",
+      "comment": "",
+      "evidence": "C812 selects [2,3,14,15] for board window 1. C6E9..C708 streams BF00..BF1F to PPU 3F00. All eight groups start with 0F.",
+      "views": []
+    },
+    {
+      "id": 288,
+      "offset": 32560,
+      "length": 224,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "After the 32-byte palette and before bank end. Repetitive sparse bits outside the palette loop, no code path or more precise role established.",
+      "views": []
+    },
+    {
+      "id": 289,
+      "offset": 40976,
+      "length": 7936,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "BoardPatternsBank5",
+      "comment": "",
+      "evidence": "D661 selects $8000/$9F70 based block graphics for high-bit board cells. 64-byte offset pairs at D2D3/D353, repeating bitplanes and sparse masks span this window.",
+      "views": []
+    },
+    {
+      "id": 290,
+      "offset": 48912,
+      "length": 32,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "BoardPalette2",
+      "comment": "",
+      "evidence": "C812 selects [4,5,14,15] for board window 2. C6E9..C708 streams BF00..BF1F to PPU 3F00. All eight groups start with 0F.",
+      "views": []
+    },
+    {
+      "id": 291,
+      "offset": 48944,
+      "length": 224,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "After the 32-byte palette and before bank end. Repetitive sparse bits outside the palette loop, no code path or more precise role established.",
+      "views": []
+    },
+    {
+      "id": 292,
+      "offset": 54736,
+      "length": 2,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "LogoDimensions",
+      "comment": "",
+      "evidence": "14 0C match the immediately following matrix dimensions at F90F/F932. Inferred metadata, no read implied.",
+      "views": []
+    },
+    {
+      "id": 293,
+      "offset": 54738,
+      "length": 240,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "LogoTileOffsets",
+      "comment": "",
+      "evidence": "F35C selects [6,7,14,15]. F8FF..F947 streams 12 rows of 20 offsets from 95C2 to the nametable at 2086. Adding 37 yields menu tiles 37..A5.",
+      "views": []
+    },
+    {
+      "id": 294,
+      "offset": 54978,
+      "length": 2382,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Outside the contiguous transfer, score, or puzzle records. Repeating page-scale FF/00 fields with sparse bit deviations and recurring small motifs. Checked adjacent consumers and bank calls. No precise use or fill origin inferred.",
+      "views": []
+    },
+    {
+      "id": 295,
+      "offset": 68782,
+      "length": 54,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "EffectPointers",
+      "comment": "",
+      "evidence": "Bank 4 [8,9,14,15]. 88F6/88FB read 27 little-endian pointers with doubled index. Targets tile the following descriptor pool.",
+      "views": []
+    },
+    {
+      "id": 296,
+      "offset": 68836,
+      "length": 378,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "EffectDescriptors",
+      "comment": "",
+      "evidence": "Bank 4 [8,9,14,15]. 8900 copies offsets 0D down to zero. 27 records of 14 bytes end at the envelope pointers.",
+      "views": []
+    },
+    {
+      "id": 297,
+      "offset": 69214,
+      "length": 32,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "EffectEnvelopePointers",
+      "comment": "",
+      "evidence": "Bank 4 [8,9,14,15]. 891C doubles descriptor field A for 8921/8929. Sixteen words point to thirteen curves, last four alias.",
+      "views": []
+    },
+    {
+      "id": 298,
+      "offset": 69246,
+      "length": 110,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "EffectEnvelopePool",
+      "comment": "",
+      "evidence": "Bank 4 [8,9,14,15]. Thirteen pointer targets each run to a negative byte immediately before the next curve or pitch table.",
+      "views": []
+    },
+    {
+      "id": 299,
+      "offset": 69356,
+      "length": 12,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "PitchCurvePointers",
+      "comment": "",
+      "evidence": "Bank 4 [8,9,14,15]. 8838 and 883D fetch six low and six high bytes. First target 8EE8.",
+      "views": []
+    },
+    {
+      "id": 300,
+      "offset": 69368,
+      "length": 39,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "PitchCurves",
+      "comment": "",
+      "evidence": "Bank 4 [8,9,14,15]. 8845..8850 loops at 80. Six contiguous curves with this delimiter.",
+      "views": []
+    },
+    {
+      "id": 301,
+      "offset": 69407,
+      "length": 40,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "VolumeCurvePointers",
+      "comment": "",
+      "evidence": "Bank 4 [8,9,14,15]. 8808 and 880D fetch twenty low and twenty high bytes, first target 8F37.",
+      "views": []
+    },
+    {
+      "id": 302,
+      "offset": 69447,
+      "length": 268,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "VolumeCurves",
+      "comment": "",
+      "evidence": "Bank 4 [8,9,14,15]. 8814 loads the rate and 881C..882B advances until a negative hold. Twenty entries share this pool, 8FF7 continues into 9005. Last hold at 9042.",
+      "views": []
+    },
+    {
+      "id": 303,
+      "offset": 69715,
+      "length": 189,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "TuneHeaders",
+      "comment": "",
+      "evidence": "Bank 4 [8,9,14,15]. 8038 steps by nine. 8057 onward reads tempo and four list addresses. Twenty-one headers abut the earliest list.",
+      "views": []
+    },
+    {
+      "id": 304,
+      "offset": 69904,
+      "length": 2113,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "TuneListsAndEvents",
+      "comment": "",
+      "evidence": "Bank 4 [8,9,14,15]. Zero-ended word lists interleaved with voice events. Channel parsers include 8226 onward. Across 62 list/voice pairs, 72 stream/voice pairs end in FF, FE or F5 plus a pointer. Nine F5 tails have spare FF. Final 993C stream ends at 9940 inclusive.",
+      "views": []
+    },
+    {
+      "id": 305,
+      "offset": 123406,
+      "length": 10,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ShapeWeights",
+      "comment": "",
+      "evidence": "E1B8 and E1BC add partner and candidate shape weights. E1BF compares the sum with nine.",
+      "views": []
+    },
+    {
+      "id": 306,
+      "offset": 130907,
+      "length": 10,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "PasswordStartingLevels",
+      "comment": "",
+      "evidence": "FF1B indexes ten password levels, stored at 07F5 and copied into 86 during setup. Life count is separate.",
+      "views": []
+    },
+    {
+      "id": 307,
+      "offset": 72017,
+      "length": 1,
+      "kind": "Data",
+      "provenance": "Manual",
+      "confidence": 0.5,
+      "label": null,
+      "comment": "",
+      "evidence": "User-authorized batch exception for at most ten unknown bytes. Sole gap at CPU $9941 in [8,9,14,15], after the stream terminator and before the $9942 call target. Meaning unknown. Padding and a leading NOP remain plausible. No execution inferred.",
+      "views": []
+    }
+  ],
+  "next_id": 308
+}

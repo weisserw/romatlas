@@ -1,0 +1,7 @@
+# Final editorial review of Lunar Pool
+
+The [pass-002 handoff](../analysis/disassembly/pass-002/handoff.md) supersedes the old carry-transfer explanation. The reviewed source distinguishes ASL from ROL, documents the RAM mask and preserves the uncertain calling context. The [first redirect](../analysis/redirect/r1-contracts/handoff.md) and [second redirect](../analysis/redirect/r2-edges/handoff.md) support the updated audio, rack, computer aim and controller notes. The period table has four equal neighboring pairs at high pitches. The source and review now describe those ties.
+
+The 157 regions and 391 units cover the physical image. The unit references resolve to their named labels. The listing uses symbolic memory operands and named transfer targets. The edge review accounts for the inline records that alter stacked returns and for the two mirrored PRG views. All 5,478 instructions have a static classification. No range awaits review.
+
+The duplicate call at $F2D8 matches two nearby calls with a specific velocity calculation contract. The ordinary path bypasses it. Its different Y handling is explicit in the listing, and a working alternate loop is unproven. The [remaining uncertainties](uncertainties.md) also distinguish a proven rack duplicate from an unproven extra level, and patched input paths from natural play. See the [audit](audit.json) for inventory and rebuild results.

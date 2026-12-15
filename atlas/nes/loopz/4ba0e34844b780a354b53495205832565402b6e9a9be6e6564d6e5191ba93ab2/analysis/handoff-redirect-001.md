@@ -1,0 +1,5 @@
+# Round 1 redirect to disassembly
+
+Pass-001 unchanged. [Ledger, evidence and rejection review](redirect/r001-contracts/results.md), [test output](redirect/r001-contracts/check.log), [leads with recipes](leads.json), [progression](scenarios.json). **131080 / 131088 classified, 8 unknown.** Proposed 7 Static code bytes, accepted 0 this phase. Independently review R1-JOIN at physical 1ED09–1ED0B inclusive and R1-RET at 101BD, 10A42, 1DF73, 1FF3A. Compare redundant joins and stack contracts, no execution implied. R1-EA at 11951 remains blocked after tracing all headers through final FF. Preserve that gap unless new evidence resolves NOP versus data.
+
+R1-SOUND, R1-ART and R1-NAMES refine existing data. Preserve historical traces. Artificial credits add 53 starts in previously mapped code, with [physical coverage](redirect/r001-contracts/credits-coverage.json) in fixed PRG and [route](redirect/r001-contracts/credits.py). All identified continuations reviewed. No map, source or checkpoint edits. [Toolkit](toolkit-issues.md) — no toolkit issues found.

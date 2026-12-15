@@ -1,0 +1,83 @@
+# Round 4 commentary and final editorial acceptance
+
+Status: **done.** Current-source readability is complete on pass-004. The final editorial audit
+has been accepted, and `commentary.py audit` passes. Nothing was published, archived or
+deleted. input/game.nes is unchanged (sha256 0f10d13b...), and so is the toolkit.
+
+## Scope and checkpoint
+- Checkpoint pass-004: maps/pass-004.json == maps/current.json == analysis/state.json (byte
+  identical), map sha256 4442f1d27129bf2ebc463ff83e19c93250a605dc0016d3e79daee90d932895ef.
+- Map diff from pass-003: one new region only. It is physical 100076, length 1 (bank 12 $86DC,
+  L-019), Data, Manual, UserFallbackData_b12_86DC. No other region changed.
+- Preservation:
+  - The complete round-3 commentary/ was copied to analysis/round-3/commentary/. `diff -r`
+    showed it identical, and analysis/round-3/README.md was added.
+  - The working copy was then moved, not deleted, to scratch/commentary-round3-moved/.
+  - `commentary.py prepare` built the fresh pass-004 baseline: 889 scaffold entries,
+    byte_identical true.
+- Carry-over:
+  - notes/*.txt, tools/*.py, uncertainties.md and editorial-audit.md came from round 3. Notes
+    are keyed by physical bank:cpu.
+  - tools/check_notes.py reports no orphaned key.
+  - The source diff against round 3 has three hunks: the HEADER sentence, the $86DC note and
+    the SndNotePeriod wording.
+  - All other review records were regenerated identically apart from source line numbers.
+
+## Edits
+- notes/09-round4.txt (new) has the note on the Manual-fallback byte.
+- HEADER now names pass-004 and the Manual fallback.
+- The builder's L-019 unknown-byte text is now generic (it is no longer emitted). The builder
+  also has a region_note case for the fallback.
+- SndNotePeriod: "unclassified" is now "labelled inside a generic data region".
+- uncertainties.md: new Round 4 section. Historical L-016/L-019 lines were kept, with pointers
+  to it.
+- editorial-audit.md: new Round 4 section; round 3 is kept as history.
+- progress.md and review.json editorial_audit were updated.
+
+## Verification
+- `python3 /root/romatlas/scripts/commentary.py verify <ws>`: ok true, byte_identical true.
+- `python3 /root/romatlas/scripts/commentary.py audit <ws>`: ok true, byte_identical true,
+  reviewed_regions 889, reviewed_units 1004, editorial_audit true.
+- commentary/source/game.asm sha256 02e059a933e939fc4217c97afc3e8c13c1a70c6db62d4e41c35cba830024ed81.
+- `commentary.py read` refreshed the reading copy commentary/reading-after.asm.
+- Artifacts: commentary/audit.json, commentary/verification.json, commentary/review.json.
+
+## Findings (editorial)
+- The generated "Unknown (not classified)" note at $86DC no longer matched the map. It is
+  replaced by a curated, honest note.
+- The HEADER said "pass-003 classifies all but 1 byte". This is fixed.
+- One stale "unclassified" in prose (SndNotePeriod) is fixed.
+- No prose presents $86DC as proven data. There are no TODO/FIXME or Top_/Sub_ placeholders.
+- The round-3 audit findings still hold for all unchanged source.
+
+## Manual fallback (separate from proven classification)
+- Proven classification (Observed + Static): **262159 / 262160** bytes.
+- Manual fallback: **1 byte**: physical 100076, bank 12 $86DC, $60, UserFallbackData_b12_86DC.
+- It is classified as generic Data only because the user explicitly directed a fallback for
+  the residual byte. This is not an observed or statically proven data role.
+- Its meaning is unknown. It may be a vestigial RTS (after `JMP EffectsTick` in SndNextChannel)
+  or padding, and the two readings are equally supported. Nothing references or fetches
+  $86DA-$86DC.
+- The source note, review summary and uncertainties.md all say this and invent no semantics.
+  The L-019 history (r2-a, r3-a, round-003-redirect.md) is unchanged.
+- Total classified: 262160/262160 (0 unknown), including the manual byte.
+
+## Remaining limitations
+- Mechanical names remain for tables of unknown purpose, and RAM is address-named where its
+  role is unknown (Var_xxxx, SndChanVar/SndFxVar, RoundVar006B).
+- Table extents inside large generic regions are inferred.
+- 20 raw ROM operands are intentional.
+- Branch-level comments in the longest handlers cover only the main phases.
+- The open meanings in commentary/uncertainties.md remain: ChampData384/3C0, state-14
+  animation, state 15, scenery-row drawing, L-017 fragments and the meaning of $86DC.
+- The audit tool cannot judge prose quality. commentary/editorial-audit.md records that
+  judgement.
+- No toolkit issues; analysis/toolkit-issues.md is unchanged.
+
+## New Markdown files this round
+- analysis/round-3/README.md
+- analysis/handoffs/round-004-final-acceptance.md
+- analysis/round-3/commentary/** (preserved copy of round-3 commentary, including its *.md)
+- In commentary/, editorial-audit.md, uncertainties.md and progress.md were updated. AGENTS.md,
+  prompt.md and workflow.md were regenerated by prepare.
+- scratch/commentary-round3-moved/ is a disposable duplicate of analysis/round-3/commentary/.

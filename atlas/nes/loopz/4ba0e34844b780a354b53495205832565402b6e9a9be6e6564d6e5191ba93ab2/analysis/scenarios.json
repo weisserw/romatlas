@@ -1,0 +1,118 @@
+[
+  {
+    "milestone": "Round 1 replay conventions and title",
+    "status": "visited",
+    "route": "Use run.py serve, emulator.start then reset, trace.clear. Frame tokens [P1[/P2]:]frames, + simultaneous, omitted ports released, reassert both ports each token including after snapshot load. emulator.step unit frame, timeout_ms 120000, max_operations 60000000 per token (boot 60000/10000000). T[...] is the only trace-enabled portion, capacity 0, clear for each named capture. SNAP and LOAD denote session snapshots, reconstruct from this route. RAM address=value pairs hexadecimal. Four PRG slots always end 14,15, lower pair decimal. T[60] 200 SNAP title start:3 35 SNAP menu",
+    "result": "Reset [0,1] -> title [6,7] and options, 616 distinct fetched starts in boot. Preliminary 150-frame probe timed out during frame 4 with default timeout and was discarded before reset.",
+    "evidence": [
+      "traces/boot1.json",
+      "analysis/gameplay.md"
+    ]
+  },
+  {
+    "milestone": "Game C password and first screen",
+    "status": "visited",
+    "route": "LOAD menu down:3 4 select:3 4 select:3 4 start:3 32 SNAP pw start:3 30 T[right+a:2 b:2] SNAP c",
+    "result": "Three dots accepted. SCREEN 01, $EB1E waiting on countdown, lower pair [6,7]. 89 distinct traced starts. No piece play yet.",
+    "evidence": [
+      "traces/puzzle1.json"
+    ]
+  },
+  {
+    "milestone": "Last puzzle setup, removal and player input",
+    "status": "visited",
+    "route": "LOAD c at frame 391. 07EB=31 07F4=02 35 SNAP last T[a:2 1] 07F4=01 37 07F0=00 07F4=01 45 right:6 a:2 3 b:2 12 SNAP playlast. Frame captures from last and playlast each with one extra neutral frame on separate restores.",
+    "result": "Artificial. Changed the screen after the number banner, before EB52. Lower [2,3]. $7F2/$7F1 = 90/40 decimal matching last record, labyrinth visible. First removal decremented $7F0 from 40 to 39, then skipped remaining removals. $EC17 active player loop and rotated cursor. 225 traced starts.",
+    "evidence": [
+      "traces/last1.json",
+      "traces/round1/last.png",
+      "traces/round1/lastplay.png"
+    ]
+  },
+  {
+    "milestone": "Game over and congratulations",
+    "status": "visited",
+    "route": "LOAD playlast at 536. 0093=FF 07EC=00 00BD=FF 0083=01 T[6] 45 0200=00 50 start:3 20 60 start:3 30",
+    "result": "Artificial. Last-life sentinel, exit path flag, nonzero score. EC7A waits on music. Clearing playback flag allowed E9F4 sweep, FAE9 game over, then F041 congratulations at frame 753 [6,7]. 540 starts in exit window. No claim of a solved puzzle or natural completion.",
+    "evidence": [
+      "traces/exit1.json",
+      "traces/round1/finish.png"
+    ]
+  },
+  {
+    "milestone": "Game B solo play, pause and resume",
+    "status": "visited",
+    "route": "LOAD menu down:3 4 select:3 4 start:3 28 SNAP b start:3 40 SNAP bplay T[a:2 right:3 b:2] 15 left:9 down:5 b:2 15 right:7 a:3 4 b:3 22 start:2 40 start:3 48 right:8 down:5 b:3 20 SNAP bnat",
+    "result": "High score prompt, then [4,5] green board with 1500 target, pause fills board at C47A, resume restores active play, two lives. 860 distinct traced starts.",
+    "evidence": [
+      "traces/gameB1.json",
+      "traces/round1/b.png",
+      "traces/round1/pause.png",
+      "traces/round1/resume.png"
+    ]
+  },
+  {
+    "milestone": "Game B reconstruction bonus",
+    "status": "visited",
+    "route": "LOAD bnat at 607, lower [4,5]. 00DD=01 then emulator.step unit operation count 1 timeout_ms 5000, emulator.registers.set pc=$C279 stack=$FF (solo B award gate with empty main stack). T[5] 28 0200=00 30 0200=00 40 07F4=02 45 right:3 a:2 6",
+    "result": "Artificial. C279 takes award flag as if set by 9A1C. Wait C2EC, BONUS LEVEL E7E3, SCREEN 12 EB21 [6,7], blue/gray puzzle EB9F [2,3], 18 pieces and 9 removals. 675 traced starts. Inputs during preview, no solved bonus claimed.",
+    "evidence": [
+      "traces/bonus1.json",
+      "traces/round1/bonus2.png",
+      "traces/round1/bonus3.png",
+      "traces/round1/bonus4.png"
+    ]
+  },
+  {
+    "milestone": "Game A simultaneous two-player play",
+    "status": "visited",
+    "route": "LOAD menu select:3 5 start:3 30 down:3 5 right:3 5 start:3 25 /left:3 5 /start:3 65 /left:12 12 /start:12 70 T[a/right:3 left/a:2 b/b:3] 20 up/down:9 b/b:3 35",
+    "result": "P1 and P2 prompts. Brief P2 press missed ten-frame poll, longer hold worked. Levels 3 and 2, [4,5] board with two separately moving cursors and score displays. 829 traced starts.",
+    "evidence": [
+      "traces/two1.json",
+      "traces/round1/a2.png",
+      "traces/round1/a5.png"
+    ]
+  },
+  {
+    "milestone": "Boss encounters",
+    "status": "unavailable",
+    "result": "No such mode in the puzzle game menu, documented progression or mode dispatch.",
+    "evidence": [
+      "analysis/gameplay.md"
+    ]
+  },
+  {
+    "milestone": "Separate credits and intervening puzzle permutations",
+    "status": "deferred",
+    "result": "Title credits visible. Longer idle credits and intervening layouts use identified text and puzzle consumers. No new path to residual bytes indicated.",
+    "evidence": [
+      "maps/pass-001.json",
+      "analysis/investigation.md"
+    ]
+  },
+  {
+    "milestone": "Separate idle credits, resolves earlier deferral",
+    "status": "visited",
+    "route": "Artificial. Round 1 frame conventions. Reset, trace clear, untraced 60 200 start:3 35 SNAP clean at frame 298 [6,7,14,15]. 0058=01 0059=01 (was 3C 1A). T[25] start:3 30. Restore clean. See credits.py.",
+    "result": "F2A1 fetched once, F2F0 wait and full credits visible at 323. Returned to Game A options at 356. Same bank view. 291 distinct starts including 53 new, all in mapped code, zero aggregate drops.",
+    "evidence": [
+      "analysis/redirect/r001-contracts/credits.py",
+      "analysis/redirect/r001-contracts/credits.log",
+      "analysis/redirect/r001-contracts/credits-coverage.json",
+      "analysis/redirect/r001-contracts/redirect1-credits.png",
+      "analysis/redirect/r001-contracts/redirect1-return.png"
+    ]
+  },
+  {
+    "milestone": "Round 2 later-game review of intervening puzzles",
+    "status": "deferred",
+    "route": "Reuse the saved last puzzle setup and idle credits recipes above.",
+    "result": "Last puzzle, bonus, game over, congratulations and separate credits already visited artificially. Remaining puzzle permutations share the EE29 consumer. No distinct later transition or boss identified. No new replay.",
+    "evidence": [
+      "analysis/redirect/r002-boundary/results.md",
+      "analysis/investigation.md",
+      "analysis/redirect/r001-contracts/credits.log"
+    ]
+  }
+]

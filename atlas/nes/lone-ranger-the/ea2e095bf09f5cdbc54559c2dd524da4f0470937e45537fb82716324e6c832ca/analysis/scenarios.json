@@ -1,0 +1,1631 @@
+[
+  {
+    "pass_id": "pass-001",
+    "milestone": "Reset and menu",
+    "base": "power on, slots 0/1/30/31",
+    "route": "Fresh start idle 6 traced separately. Fresh reset, idle 280, Start 5, idle 90, Start 4, idle 55, Start 4, idle 55, idle 80, Right 4, idle 4.",
+    "result": "Title at 434, first menu choice. Controller option selected at 581.",
+    "status": "visited",
+    "evidence": [
+      "traces/f375.ppm",
+      "traces/f434.ppm",
+      "traces/f493.ppm",
+      "traces/f573.ppm",
+      "traces/controller.ppm"
+    ],
+    "windows": [
+      {
+        "file": "traces/reset.json",
+        "frames": 6,
+        "artificial": false,
+        "end_frame": 6,
+        "end_prg": [
+          30,
+          6,
+          7,
+          31
+        ],
+        "unique_instructions": 743,
+        "aggregate_dropped": 0
+      }
+    ],
+    "protocol": "NES frames. Buttons per segment replace held input on port 1, including after snapshot restore. Max 35000 ticks/frame, timeout 120s per segment except first 280 frames 12M ticks/60s. Windows replace corresponding segments, clear trace, enable aggregates capacity 0, then disable. Named snapshots are local to original session. Replay from frame 0 via base names. See windows.py and traces/*.json for effective slots and trace drops. Initial timed-out exploratory startup at frame 43 discarded before reset. Frame 280 black, 375 narration.",
+    "patches": "Decimal RAM values, hexadecimal addresses. Verified restore slots map4 and map8 [30,18,19,31], special2 and encounter2 [30,22,23,31]. Final transitions from end use [30,14,13,31]."
+  },
+  {
+    "pass_id": "pass-001",
+    "milestone": "Start and prologue",
+    "base": "controller @581",
+    "route": "Start 7, idle 100 (game @688). Idle 5+120, Right+A 5, Right 45, Start 5, idle 65, Start 4, idle 48 (after2 @985).",
+    "result": "Narrative crawl. Start did not skip.",
+    "status": "visited",
+    "evidence": [
+      "traces/game.ppm",
+      "traces/map1.ppm",
+      "traces/right1.ppm",
+      "traces/after.ppm",
+      "traces/after2.ppm"
+    ],
+    "windows": [
+      {
+        "file": "traces/startgame.json",
+        "frames": 7,
+        "artificial": false,
+        "end_frame": 588,
+        "end_prg": [
+          30,
+          26,
+          27,
+          31
+        ],
+        "unique_instructions": 818,
+        "aggregate_dropped": 0
+      },
+      {
+        "file": "traces/areaLoad.json",
+        "frames": 5,
+        "artificial": false,
+        "end_frame": 693,
+        "end_prg": [
+          30,
+          14,
+          15,
+          31
+        ],
+        "unique_instructions": 413,
+        "aggregate_dropped": 0
+      },
+      {
+        "file": "traces/move1.json",
+        "frames": 5,
+        "artificial": false,
+        "end_frame": 818,
+        "end_prg": [
+          30,
+          14,
+          15,
+          31
+        ],
+        "unique_instructions": 766,
+        "aggregate_dropped": 0
+      },
+      {
+        "file": "traces/skip.json",
+        "frames": 5,
+        "artificial": false,
+        "end_frame": 868,
+        "end_prg": [
+          30,
+          14,
+          15,
+          31
+        ],
+        "unique_instructions": 460,
+        "aggregate_dropped": 0
+      }
+    ]
+  },
+  {
+    "pass_id": "pass-001",
+    "milestone": "Area 1",
+    "base": "game @688 [30,14,15,31]",
+    "route": "RAM $21=7. Idle 9+85, Right+A 6, Right 50.",
+    "result": "Area 1 map and Kemosabe dialogue. B229 substate 7 invokes A0E8 then advances $44.",
+    "status": "visited",
+    "evidence": [
+      "traces/area1.ppm",
+      "traces/walk1.ppm"
+    ],
+    "windows": [
+      {
+        "file": "traces/introEnd.json",
+        "frames": 9,
+        "artificial": true,
+        "end_frame": 697,
+        "end_prg": [
+          30,
+          26,
+          27,
+          31
+        ],
+        "unique_instructions": 549,
+        "aggregate_dropped": 0
+      },
+      {
+        "file": "traces/walk.json",
+        "frames": 6,
+        "artificial": true,
+        "end_frame": 788,
+        "end_prg": [
+          30,
+          16,
+          17,
+          31
+        ],
+        "unique_instructions": 770,
+        "aggregate_dropped": 0
+      }
+    ]
+  },
+  {
+    "pass_id": "pass-001",
+    "milestone": "Area 8",
+    "base": "game @688 [30,14,15,31]",
+    "route": "RAM $59,$5A=8,8. Idle 1+5+100, Left+B 4, Left 28.",
+    "result": "Distinct terrain, HUD, companion portrait and dialogue.",
+    "status": "visited",
+    "evidence": [
+      "traces/map8.ppm",
+      "traces/left8.ppm"
+    ],
+    "windows": [
+      {
+        "file": "traces/init8.json",
+        "frames": 5,
+        "artificial": true,
+        "end_frame": 694,
+        "end_prg": [
+          30,
+          26,
+          27,
+          31
+        ],
+        "unique_instructions": 478,
+        "aggregate_dropped": 0
+      },
+      {
+        "file": "traces/play8.json",
+        "frames": 4,
+        "artificial": true,
+        "end_frame": 798,
+        "end_prg": [
+          30,
+          16,
+          17,
+          31
+        ],
+        "unique_instructions": 838,
+        "aggregate_dropped": 0
+      }
+    ]
+  },
+  {
+    "pass_id": "pass-001",
+    "milestone": "Area 4",
+    "base": "game @688 [30,14,15,31]",
+    "route": "RAM $59,$5A=4,4. Idle 1+5+100, Left+B 4, Left 28.",
+    "result": "Distinct terrain, HUD, companion portrait and dialogue.",
+    "status": "visited",
+    "evidence": [
+      "traces/map4.ppm",
+      "traces/left4.ppm"
+    ],
+    "windows": [
+      {
+        "file": "traces/init4.json",
+        "frames": 5,
+        "artificial": true,
+        "end_frame": 694,
+        "end_prg": [
+          30,
+          26,
+          27,
+          31
+        ],
+        "unique_instructions": 478,
+        "aggregate_dropped": 0
+      },
+      {
+        "file": "traces/play4.json",
+        "frames": 4,
+        "artificial": true,
+        "end_frame": 798,
+        "end_prg": [
+          30,
+          16,
+          17,
+          31
+        ],
+        "unique_instructions": 819,
+        "aggregate_dropped": 0
+      }
+    ]
+  },
+  {
+    "pass_id": "pass-001",
+    "milestone": "town8",
+    "base": "map8",
+    "route": "RAM $45=1,$4D=0,$5D=0. Idle 6+90, Right+A+B 5, Right 26.",
+    "result": "Tile layout changed but $24 stayed 1, images partially initialized. No confirmed town control. Use full $8164 transition next time.",
+    "status": "attempted",
+    "evidence": [
+      "traces/town8.ppm",
+      "traces/town82.ppm"
+    ],
+    "windows": [
+      {
+        "file": "traces/town8Init.json",
+        "frames": 6,
+        "artificial": true,
+        "end_frame": 800,
+        "end_prg": [
+          30,
+          4,
+          5,
+          31
+        ],
+        "unique_instructions": 1413,
+        "aggregate_dropped": 0
+      },
+      {
+        "file": "traces/town8Play.json",
+        "frames": 5,
+        "artificial": true,
+        "end_frame": 895,
+        "end_prg": [
+          30,
+          4,
+          5,
+          31
+        ],
+        "unique_instructions": 575,
+        "aggregate_dropped": 0
+      }
+    ]
+  },
+  {
+    "pass_id": "pass-001",
+    "milestone": "town4",
+    "base": "map4",
+    "route": "RAM $45=1,$4D=0,$5D=0. Idle 6+125, Right+A+B 5, Right 26.",
+    "result": "Tile layout changed but $24 stayed 1, images partially initialized. No confirmed town control. Use full $8164 transition next time.",
+    "status": "attempted",
+    "evidence": [
+      "traces/town4.ppm",
+      "traces/town42.ppm"
+    ],
+    "windows": [
+      {
+        "file": "traces/town4Init.json",
+        "frames": 6,
+        "artificial": true,
+        "end_frame": 800,
+        "end_prg": [
+          30,
+          4,
+          5,
+          31
+        ],
+        "unique_instructions": 1520,
+        "aggregate_dropped": 0
+      },
+      {
+        "file": "traces/town4Play.json",
+        "frames": 5,
+        "artificial": true,
+        "end_frame": 930,
+        "end_prg": [
+          30,
+          4,
+          5,
+          31
+        ],
+        "unique_instructions": 842,
+        "aggregate_dropped": 0
+      }
+    ]
+  },
+  {
+    "pass_id": "pass-001",
+    "milestone": "end",
+    "base": "map8",
+    "route": "RAM $20=6,$21=0. Idle 6+125, Right+A+B 5, Right 26.",
+    "result": "Finale animation with rider crossing the desert.",
+    "status": "visited",
+    "evidence": [
+      "traces/end.ppm",
+      "traces/end2.ppm"
+    ],
+    "windows": [
+      {
+        "file": "traces/endInit.json",
+        "frames": 6,
+        "artificial": true,
+        "end_frame": 800,
+        "end_prg": [
+          30,
+          14,
+          13,
+          31
+        ],
+        "unique_instructions": 1876,
+        "aggregate_dropped": 0
+      },
+      {
+        "file": "traces/endPlay.json",
+        "frames": 5,
+        "artificial": true,
+        "end_frame": 930,
+        "end_prg": [
+          30,
+          14,
+          15,
+          31
+        ],
+        "unique_instructions": 1077,
+        "aggregate_dropped": 0
+      }
+    ]
+  },
+  {
+    "pass_id": "pass-001",
+    "milestone": "Intermediate credits attempt",
+    "base": "end",
+    "route": "RAM $21=4. Idle 5+90.",
+    "result": "Rider remains visible. Staff text not established.",
+    "status": "attempted",
+    "evidence": [
+      "traces/credits.ppm"
+    ],
+    "windows": [
+      {
+        "file": "traces/creditsInit.json",
+        "frames": 5,
+        "artificial": true,
+        "end_frame": 930,
+        "end_prg": [
+          30,
+          14,
+          15,
+          31
+        ],
+        "unique_instructions": 1159,
+        "aggregate_dropped": 0
+      }
+    ]
+  },
+  {
+    "pass_id": "pass-001",
+    "milestone": "Later animation",
+    "base": "end",
+    "route": "RAM $21=9. Idle 5+100.",
+    "result": "Moving figure over black. Credits not confirmed.",
+    "status": "visited",
+    "evidence": [
+      "traces/roll.ppm"
+    ],
+    "windows": [
+      {
+        "file": "traces/rollInit.json",
+        "frames": 5,
+        "artificial": true,
+        "end_frame": 930,
+        "end_prg": [
+          30,
+          26,
+          27,
+          31
+        ],
+        "unique_instructions": 1119,
+        "aggregate_dropped": 0
+      }
+    ]
+  },
+  {
+    "pass_id": "pass-001",
+    "milestone": "Terminal screen",
+    "base": "end",
+    "route": "RAM $21=15,$4B=1,$4C=0. Idle 6+70.",
+    "result": "THE END visible, $21=16. No claim of natural win.",
+    "status": "visited",
+    "evidence": [
+      "traces/final.ppm"
+    ],
+    "windows": [
+      {
+        "file": "traces/finalInit.json",
+        "frames": 6,
+        "artificial": true,
+        "end_frame": 931,
+        "end_prg": [
+          30,
+          26,
+          27,
+          31
+        ],
+        "unique_instructions": 1141,
+        "aggregate_dropped": 0
+      }
+    ]
+  },
+  {
+    "pass_id": "pass-001",
+    "milestone": "action",
+    "base": "map4",
+    "route": "RAM $4D=9,$6E=2 (decimal). Idle 6+125, Right+A+B 5, Right 26.",
+    "result": "First-person blue room with ammunition display.",
+    "status": "visited",
+    "evidence": [
+      "traces/action.ppm",
+      "traces/action2.ppm"
+    ],
+    "windows": [
+      {
+        "file": "traces/actionInit.json",
+        "frames": 6,
+        "artificial": true,
+        "end_frame": 800,
+        "end_prg": [
+          30,
+          16,
+          17,
+          31
+        ],
+        "unique_instructions": 1387,
+        "aggregate_dropped": 0
+      },
+      {
+        "file": "traces/actionPlay.json",
+        "frames": 5,
+        "artificial": true,
+        "end_frame": 930,
+        "end_prg": [
+          30,
+          16,
+          17,
+          31
+        ],
+        "unique_instructions": 813,
+        "aggregate_dropped": 0
+      }
+    ]
+  },
+  {
+    "pass_id": "pass-001",
+    "milestone": "encounter",
+    "base": "map8",
+    "route": "RAM $4D=9,$6E=0 (decimal). Idle 6+115, Right+A+B 5, Right 26.",
+    "result": "Side view exterior. Character jumped and moved.",
+    "status": "visited",
+    "evidence": [
+      "traces/encounter.ppm",
+      "traces/encounter2.ppm"
+    ],
+    "windows": [
+      {
+        "file": "traces/encounterInit.json",
+        "frames": 6,
+        "artificial": true,
+        "end_frame": 800,
+        "end_prg": [
+          30,
+          18,
+          19,
+          31
+        ],
+        "unique_instructions": 1282,
+        "aggregate_dropped": 0
+      },
+      {
+        "file": "traces/encounterPlay.json",
+        "frames": 5,
+        "artificial": true,
+        "end_frame": 920,
+        "end_prg": [
+          30,
+          22,
+          23,
+          31
+        ],
+        "unique_instructions": 1651,
+        "aggregate_dropped": 0
+      }
+    ]
+  },
+  {
+    "pass_id": "pass-001",
+    "milestone": "special",
+    "base": "map8",
+    "route": "RAM $4D=9,$6E=6 (decimal). Idle 6+115, Right+A+B 5, Right 26.",
+    "result": "Indoor enemy and platforms. Player jumps right.",
+    "status": "visited",
+    "evidence": [
+      "traces/special.ppm",
+      "traces/special2.ppm"
+    ],
+    "windows": [
+      {
+        "file": "traces/specialInit.json",
+        "frames": 6,
+        "artificial": true,
+        "end_frame": 800,
+        "end_prg": [
+          30,
+          18,
+          19,
+          31
+        ],
+        "unique_instructions": 1278,
+        "aggregate_dropped": 0
+      },
+      {
+        "file": "traces/specialPlay.json",
+        "frames": 5,
+        "artificial": true,
+        "end_frame": 920,
+        "end_prg": [
+          30,
+          22,
+          23,
+          31
+        ],
+        "unique_instructions": 2006,
+        "aggregate_dropped": 0
+      }
+    ]
+  },
+  {
+    "pass_id": "pass-001",
+    "milestone": "event12",
+    "base": "map8",
+    "route": "RAM $4D=9,$6E=12 (decimal). Idle 6+94, Right+A+B 5, Right 26.",
+    "result": "Open desert first-person scene with reticle.",
+    "status": "visited",
+    "evidence": [
+      "traces/event12.ppm",
+      "traces/event122.ppm"
+    ],
+    "windows": [
+      {
+        "file": "traces/event12Init.json",
+        "frames": 6,
+        "artificial": true,
+        "end_frame": 800,
+        "end_prg": [
+          30,
+          16,
+          17,
+          31
+        ],
+        "unique_instructions": 1510,
+        "aggregate_dropped": 0
+      },
+      {
+        "file": "traces/event12Play.json",
+        "frames": 5,
+        "artificial": true,
+        "end_frame": 899,
+        "end_prg": [
+          30,
+          16,
+          17,
+          31
+        ],
+        "unique_instructions": 1351,
+        "aggregate_dropped": 0
+      }
+    ]
+  },
+  {
+    "pass_id": "pass-001",
+    "milestone": "event13",
+    "base": "map8",
+    "route": "RAM $4D=9,$6E=13 (decimal). Idle 6+90, Right+A+B 5, Right 26.",
+    "result": "Rocky side-view area with jumping character.",
+    "status": "visited",
+    "evidence": [
+      "traces/event13.ppm",
+      "traces/event132.ppm"
+    ],
+    "windows": [
+      {
+        "file": "traces/event13Init.json",
+        "frames": 6,
+        "artificial": true,
+        "end_frame": 800,
+        "end_prg": [
+          30,
+          18,
+          19,
+          31
+        ],
+        "unique_instructions": 1294,
+        "aggregate_dropped": 0
+      },
+      {
+        "file": "traces/event13Play.json",
+        "frames": 5,
+        "artificial": true,
+        "end_frame": 895,
+        "end_prg": [
+          30,
+          22,
+          23,
+          31
+        ],
+        "unique_instructions": 2135,
+        "aggregate_dropped": 0
+      }
+    ]
+  },
+  {
+    "pass_id": "pass-001",
+    "milestone": "Exterior movement",
+    "base": "encounter2",
+    "route": "Right+B 6+80.",
+    "result": "Camera and player advance across outdoor area.",
+    "status": "visited",
+    "evidence": [
+      "traces/road.ppm"
+    ],
+    "windows": [
+      {
+        "file": "traces/dash.json",
+        "frames": 6,
+        "artificial": true,
+        "end_frame": 952,
+        "end_prg": [
+          30,
+          22,
+          23,
+          31
+        ],
+        "unique_instructions": 2310,
+        "aggregate_dropped": 0
+      }
+    ]
+  },
+  {
+    "pass_id": "pass-001",
+    "milestone": "Enemy interaction",
+    "base": "special2",
+    "route": "Left+B 7+60.",
+    "result": "Indoor character moves next to crates with enemy above.",
+    "status": "visited",
+    "evidence": [
+      "traces/enemy.ppm"
+    ],
+    "windows": [
+      {
+        "file": "traces/enemy.json",
+        "frames": 7,
+        "artificial": true,
+        "end_frame": 953,
+        "end_prg": [
+          30,
+          22,
+          23,
+          31
+        ],
+        "unique_instructions": 2386,
+        "aggregate_dropped": 0
+      }
+    ]
+  },
+  {
+    "pass_id": "pass-001",
+    "milestone": "Boss",
+    "base": "map8",
+    "route": "Checked special, event12 and event13 via six-byte area descriptors as above.",
+    "result": "No boss identified. Need selector and progression flag contract for final encounter.",
+    "status": "attempted",
+    "evidence": [
+      "traces/special2.ppm",
+      "traces/event122.ppm",
+      "traces/event132.ppm"
+    ],
+    "windows": []
+  },
+  {
+    "pass_id": "pass-001",
+    "milestone": "Natural area 1 and dialogue",
+    "base": "after2 @985",
+    "route": "A 500+500+450, Left 5+70, idle 330, Right+A 6, Right 45, idle 42, A+Left 6, Left 65, (A 4, idle 15) twice, Left 55.",
+    "result": "Crawl clears then area 1 fades in. Tonto tells the player to find a strong horse.",
+    "status": "visited",
+    "evidence": [
+      "traces/natural1485.ppm",
+      "traces/natural1985.ppm",
+      "traces/natural2435.ppm",
+      "traces/natural2510.ppm",
+      "traces/natural2840.ppm",
+      "traces/natural2891.ppm",
+      "traces/natural3004.ppm",
+      "traces/natural3097.ppm"
+    ],
+    "windows": [
+      {
+        "file": "traces/naturalMove.json",
+        "frames": 5,
+        "artificial": false,
+        "end_frame": 2440,
+        "end_prg": [
+          30,
+          14,
+          15,
+          31
+        ],
+        "unique_instructions": 972,
+        "aggregate_dropped": 0
+      },
+      {
+        "file": "traces/naturalPlay.json",
+        "frames": 6,
+        "artificial": false,
+        "end_frame": 2846,
+        "end_prg": [
+          30,
+          22,
+          23,
+          31
+        ],
+        "unique_instructions": 1317,
+        "aggregate_dropped": 0
+      },
+      {
+        "file": "traces/naturalTalk.json",
+        "frames": 6,
+        "artificial": false,
+        "end_frame": 2939,
+        "end_prg": [
+          30,
+          16,
+          17,
+          31
+        ],
+        "unique_instructions": 1180,
+        "aggregate_dropped": 0
+      }
+    ]
+  },
+  {
+    "pass_id": "pass-001",
+    "attempt": "r01a",
+    "milestone": "Area 8 town via full transition",
+    "base": "town",
+    "route": "Replica game 688 [30,14,15,31] then $59,$5A=8,8 idle 106, restore map8 @794 [30,18,19,31]. $4D=7,$5D=0. Idle 4+140, right+a+b 4, right 32.",
+    "result": "Town 25 with HUD and overhead character. Entered $45=1,$4D=6. Restorable town @974 [30,12,13,31].",
+    "status": "visited",
+    "evidence": [
+      "analysis/redirect/r01a/town.ppm",
+      "analysis/redirect/r01a/town.ram",
+      "analysis/redirect/r01a/test.py",
+      "analysis/redirect/r01a/town798.json",
+      "analysis/redirect/r01a/town942.json"
+    ],
+    "windows": [
+      {
+        "file": "analysis/redirect/r01a/town798.json",
+        "end_frame": 798,
+        "frames": 4,
+        "end_prg": [
+          30,
+          20,
+          21,
+          31
+        ],
+        "artificial": true,
+        "aggregate_dropped": 0,
+        "unique_instructions": 1320
+      },
+      {
+        "file": "analysis/redirect/r01a/town942.json",
+        "end_frame": 942,
+        "frames": 4,
+        "end_prg": [
+          30,
+          12,
+          13,
+          31
+        ],
+        "artificial": true,
+        "aggregate_dropped": 0,
+        "unique_instructions": 1587
+      }
+    ],
+    "protocol": "test.py from power on. Snapshot restore before each branch. $addresses hex, values and durations decimal, negative frame counts designate traced absolute duration. Buttons replace prior input. RAM only. 35000 ticks per frame maximum, 120 s per segment. Full contexts in linked JSON, aggregate-only tracing, capacity 0."
+  },
+  {
+    "pass_id": "pass-001",
+    "attempt": "r01a",
+    "milestone": "Staff roll",
+    "base": "staff",
+    "route": "map8 $20=6,$21=0, idle 131. Restore end @925 [30,14,13,31]. $21=9. Idle 4+490, A 3.",
+    "result": "STAFF heading visible, $21=11.",
+    "status": "visited",
+    "evidence": [
+      "analysis/redirect/r01a/staff.ppm",
+      "analysis/redirect/r01a/staff.ram",
+      "analysis/redirect/r01a/test.py",
+      "analysis/redirect/r01a/staff1422.json",
+      "analysis/redirect/r01a/staff929.json"
+    ],
+    "windows": [
+      {
+        "file": "analysis/redirect/r01a/staff1422.json",
+        "end_frame": 1422,
+        "frames": 3,
+        "end_prg": [
+          30,
+          14,
+          13,
+          31
+        ],
+        "artificial": true,
+        "aggregate_dropped": 0,
+        "unique_instructions": 705
+      },
+      {
+        "file": "analysis/redirect/r01a/staff929.json",
+        "end_frame": 929,
+        "frames": 4,
+        "end_prg": [
+          30,
+          26,
+          27,
+          31
+        ],
+        "artificial": true,
+        "aggregate_dropped": 0,
+        "unique_instructions": 1105
+      }
+    ],
+    "protocol": "test.py from power on. Snapshot restore before each branch. $addresses hex, values and durations decimal, negative frame counts designate traced absolute duration. Buttons replace prior input. RAM only. 35000 ticks per frame maximum, 120 s per segment. Full contexts in linked JSON, aggregate-only tracing, capacity 0."
+  },
+  {
+    "pass_id": "pass-001",
+    "attempt": "r01a",
+    "milestone": "Staff names",
+    "base": "roll",
+    "route": "staff @1422 [30,14,13,31]. Idle 170, Start 3.",
+    "result": "GAME DESIGNED BY and team label below STAFF. Earlier THE END capture remains separate.",
+    "status": "visited",
+    "evidence": [
+      "analysis/redirect/r01a/roll.ppm",
+      "analysis/redirect/r01a/roll.ram",
+      "analysis/redirect/r01a/test.py",
+      "analysis/redirect/r01a/roll1595.json"
+    ],
+    "windows": [
+      {
+        "file": "analysis/redirect/r01a/roll1595.json",
+        "end_frame": 1595,
+        "frames": 3,
+        "end_prg": [
+          30,
+          14,
+          13,
+          31
+        ],
+        "artificial": true,
+        "aggregate_dropped": 0,
+        "unique_instructions": 627
+      }
+    ],
+    "protocol": "test.py from power on. Snapshot restore before each branch. $addresses hex, values and durations decimal, negative frame counts designate traced absolute duration. Buttons replace prior input. RAM only. 35000 ticks per frame maximum, 120 s per segment. Full contexts in linked JSON, aggregate-only tracing, capacity 0."
+  },
+  {
+    "pass_id": "pass-001",
+    "attempt": "r01a",
+    "milestone": "Area 8 interlude after area advance",
+    "base": "victory",
+    "route": "map8 $44=6,$4D=0. Idle 4+150, A 4.",
+    "result": "Jail exterior and barred window. $59=9,$5A=8,$4D=1. No victory inferred.",
+    "status": "visited",
+    "evidence": [
+      "analysis/redirect/r01a/victory.ppm",
+      "analysis/redirect/r01a/victory.ram",
+      "analysis/redirect/r01a/test.py",
+      "analysis/redirect/r01a/victory798.json",
+      "analysis/redirect/r01a/victory952.json"
+    ],
+    "windows": [
+      {
+        "file": "analysis/redirect/r01a/victory798.json",
+        "end_frame": 798,
+        "frames": 4,
+        "end_prg": [
+          30,
+          26,
+          27,
+          31
+        ],
+        "artificial": true,
+        "aggregate_dropped": 0,
+        "unique_instructions": 825
+      },
+      {
+        "file": "analysis/redirect/r01a/victory952.json",
+        "end_frame": 952,
+        "frames": 4,
+        "end_prg": [
+          30,
+          16,
+          17,
+          31
+        ],
+        "artificial": true,
+        "aggregate_dropped": 0,
+        "unique_instructions": 1114
+      }
+    ],
+    "protocol": "test.py from power on. Snapshot restore before each branch. $addresses hex, values and durations decimal, negative frame counts designate traced absolute duration. Buttons replace prior input. RAM only. 35000 ticks per frame maximum, 120 s per segment. Full contexts in linked JSON, aggregate-only tracing, capacity 0."
+  },
+  {
+    "pass_id": "pass-001",
+    "attempt": "r01a",
+    "milestone": "Descriptor initialization checkpoint",
+    "base": "event",
+    "route": "map8 $4D=9,$6E=0. Idle 1.",
+    "result": "At 795 [30,16,17,31] mode 3 phase 0, $5B=2, $5C=0. Used for subsequent actor tests.",
+    "status": "visited",
+    "evidence": [
+      "analysis/redirect/r01a/event.ppm",
+      "analysis/redirect/r01a/event.ram",
+      "analysis/redirect/r01a/test.py",
+      "analysis/redirect/r01a/event795.json"
+    ],
+    "windows": [
+      {
+        "file": "analysis/redirect/r01a/event795.json",
+        "end_frame": 795,
+        "frames": 1,
+        "end_prg": [
+          30,
+          16,
+          17,
+          31
+        ],
+        "artificial": true,
+        "aggregate_dropped": 0,
+        "unique_instructions": 705
+      }
+    ],
+    "protocol": "test.py from power on. Snapshot restore before each branch. $addresses hex, values and durations decimal, negative frame counts designate traced absolute duration. Buttons replace prior input. RAM only. 35000 ticks per frame maximum, 120 s per segment. Full contexts in linked JSON, aggregate-only tracing, capacity 0."
+  },
+  {
+    "pass_id": "pass-001",
+    "attempt": "r01a",
+    "milestone": "Actor camera test duel",
+    "base": "duel",
+    "route": "event $5C=17, $75=0,$76=1. Idle 3+117, right+b 4, right+a+b 22.",
+    "result": "Bare platform, no actor. Wrong camera axis.",
+    "status": "attempted",
+    "evidence": [
+      "analysis/redirect/r01a/duel.ppm",
+      "analysis/redirect/r01a/duel.ram",
+      "analysis/redirect/r01a/test.py",
+      "analysis/redirect/r01a/duel798.json",
+      "analysis/redirect/r01a/duel919.json"
+    ],
+    "windows": [
+      {
+        "file": "analysis/redirect/r01a/duel798.json",
+        "end_frame": 798,
+        "frames": 3,
+        "end_prg": [
+          30,
+          18,
+          19,
+          31
+        ],
+        "artificial": true,
+        "aggregate_dropped": 0,
+        "unique_instructions": 997
+      },
+      {
+        "file": "analysis/redirect/r01a/duel919.json",
+        "end_frame": 919,
+        "frames": 4,
+        "end_prg": [
+          30,
+          22,
+          23,
+          31
+        ],
+        "artificial": true,
+        "aggregate_dropped": 0,
+        "unique_instructions": 1594
+      }
+    ],
+    "protocol": "test.py from power on. Snapshot restore before each branch. $addresses hex, values and durations decimal, negative frame counts designate traced absolute duration. Buttons replace prior input. RAM only. 35000 ticks per frame maximum, 120 s per segment. Full contexts in linked JSON, aggregate-only tracing, capacity 0."
+  },
+  {
+    "pass_id": "pass-001",
+    "attempt": "r01a",
+    "milestone": "Actor camera test gang",
+    "base": "gang",
+    "route": "event $5C=14, $75=0,$76=2. Idle 3+117, right+b 4, right+a+b 22.",
+    "result": "Corrupt scene, no actor. Wrong camera axis.",
+    "status": "attempted",
+    "evidence": [
+      "analysis/redirect/r01a/gang.ppm",
+      "analysis/redirect/r01a/gang.ram",
+      "analysis/redirect/r01a/test.py",
+      "analysis/redirect/r01a/gang798.json",
+      "analysis/redirect/r01a/gang919.json"
+    ],
+    "windows": [
+      {
+        "file": "analysis/redirect/r01a/gang798.json",
+        "end_frame": 798,
+        "frames": 3,
+        "end_prg": [
+          30,
+          18,
+          19,
+          31
+        ],
+        "artificial": true,
+        "aggregate_dropped": 0,
+        "unique_instructions": 1025
+      },
+      {
+        "file": "analysis/redirect/r01a/gang919.json",
+        "end_frame": 919,
+        "frames": 4,
+        "end_prg": [
+          30,
+          22,
+          23,
+          31
+        ],
+        "artificial": true,
+        "aggregate_dropped": 0,
+        "unique_instructions": 1636
+      }
+    ],
+    "protocol": "test.py from power on. Snapshot restore before each branch. $addresses hex, values and durations decimal, negative frame counts designate traced absolute duration. Buttons replace prior input. RAM only. 35000 ticks per frame maximum, 120 s per segment. Full contexts in linked JSON, aggregate-only tracing, capacity 0."
+  },
+  {
+    "pass_id": "pass-001",
+    "attempt": "r01a",
+    "milestone": "Actor camera test arena",
+    "base": "arena",
+    "route": "event $5C=17, $74=1,$76=0. Idle 3+117, right+b 4, right+a+b 22.",
+    "result": "Type $34 active in state 1, gunfighter and shot visible. Upper scenery corrupted. Major encounter candidate only.",
+    "status": "visited",
+    "evidence": [
+      "analysis/redirect/r01a/arena.ppm",
+      "analysis/redirect/r01a/arena.ram",
+      "analysis/redirect/r01a/test.py",
+      "analysis/redirect/r01a/arena798.json",
+      "analysis/redirect/r01a/arena919.json"
+    ],
+    "windows": [
+      {
+        "file": "analysis/redirect/r01a/arena798.json",
+        "end_frame": 798,
+        "frames": 3,
+        "end_prg": [
+          30,
+          18,
+          19,
+          31
+        ],
+        "artificial": true,
+        "aggregate_dropped": 0,
+        "unique_instructions": 993
+      },
+      {
+        "file": "analysis/redirect/r01a/arena919.json",
+        "end_frame": 919,
+        "frames": 4,
+        "end_prg": [
+          30,
+          22,
+          23,
+          31
+        ],
+        "artificial": true,
+        "aggregate_dropped": 0,
+        "unique_instructions": 2677
+      }
+    ],
+    "protocol": "test.py from power on. Snapshot restore before each branch. $addresses hex, values and durations decimal, negative frame counts designate traced absolute duration. Buttons replace prior input. RAM only. 35000 ticks per frame maximum, 120 s per segment. Full contexts in linked JSON, aggregate-only tracing, capacity 0."
+  },
+  {
+    "pass_id": "pass-001",
+    "attempt": "r01a",
+    "milestone": "Actor camera test arena2",
+    "base": "arena2",
+    "route": "event $5C=14, $74=2,$76=0. Idle 3+117, right+b 4, right+a+b 22.",
+    "result": "Types $3B,$3C,$3C in states $0E,1,1. Partial display corruption. See independent full transition.",
+    "status": "visited",
+    "evidence": [
+      "analysis/redirect/r01a/arena2.ppm",
+      "analysis/redirect/r01a/arena2.ram",
+      "analysis/redirect/r01a/test.py",
+      "analysis/redirect/r01a/arena2798.json",
+      "analysis/redirect/r01a/arena2919.json"
+    ],
+    "windows": [
+      {
+        "file": "analysis/redirect/r01a/arena2798.json",
+        "end_frame": 798,
+        "frames": 3,
+        "end_prg": [
+          30,
+          18,
+          19,
+          31
+        ],
+        "artificial": true,
+        "aggregate_dropped": 0,
+        "unique_instructions": 1021
+      },
+      {
+        "file": "analysis/redirect/r01a/arena2919.json",
+        "end_frame": 919,
+        "frames": 4,
+        "end_prg": [
+          30,
+          22,
+          23,
+          31
+        ],
+        "artificial": true,
+        "aggregate_dropped": 0,
+        "unique_instructions": 2617
+      }
+    ],
+    "protocol": "test.py from power on. Snapshot restore before each branch. $addresses hex, values and durations decimal, negative frame counts designate traced absolute duration. Buttons replace prior input. RAM only. 35000 ticks per frame maximum, 120 s per segment. Full contexts in linked JSON, aggregate-only tracing, capacity 0."
+  },
+  {
+    "pass_id": "pass-001",
+    "attempt": "r01a",
+    "milestone": "Train approach via town transition",
+    "base": "entry14",
+    "route": "town $4D=7,$6D=2,$6E=14,$5E=0. Idle 4+115, right+b 4, right+a 30.",
+    "result": "Clean side view with track, phase 4, $5C=14. @1127 [30,22,23,31].",
+    "status": "visited",
+    "evidence": [
+      "analysis/redirect/r01a/entry14.ppm",
+      "analysis/redirect/r01a/entry14.ram",
+      "analysis/redirect/r01a/test.py",
+      "analysis/redirect/r01a/entry141097.json",
+      "analysis/redirect/r01a/entry14978.json"
+    ],
+    "windows": [
+      {
+        "file": "analysis/redirect/r01a/entry141097.json",
+        "end_frame": 1097,
+        "frames": 4,
+        "end_prg": [
+          30,
+          22,
+          23,
+          31
+        ],
+        "artificial": true,
+        "aggregate_dropped": 0,
+        "unique_instructions": 2109
+      },
+      {
+        "file": "analysis/redirect/r01a/entry14978.json",
+        "end_frame": 978,
+        "frames": 4,
+        "end_prg": [
+          30,
+          2,
+          3,
+          31
+        ],
+        "artificial": true,
+        "aggregate_dropped": 0,
+        "unique_instructions": 1306
+      }
+    ],
+    "protocol": "test.py from power on. Snapshot restore before each branch. $addresses hex, values and durations decimal, negative frame counts designate traced absolute duration. Buttons replace prior input. RAM only. 35000 ticks per frame maximum, 120 s per segment. Full contexts in linked JSON, aggregate-only tracing, capacity 0."
+  },
+  {
+    "pass_id": "pass-001",
+    "attempt": "r01a",
+    "milestone": "Train arrival",
+    "base": "ride14",
+    "route": "entry14 right 124, right+b 5, right+a 34.",
+    "result": "Train and type $3D active. @1290 [30,22,23,31].",
+    "status": "visited",
+    "evidence": [
+      "analysis/redirect/r01a/ride14.ppm",
+      "analysis/redirect/r01a/ride14.ram",
+      "analysis/redirect/r01a/test.py",
+      "analysis/redirect/r01a/ride141256.json"
+    ],
+    "windows": [
+      {
+        "file": "analysis/redirect/r01a/ride141256.json",
+        "end_frame": 1256,
+        "frames": 5,
+        "end_prg": [
+          30,
+          22,
+          23,
+          31
+        ],
+        "artificial": true,
+        "aggregate_dropped": 0,
+        "unique_instructions": 1875
+      }
+    ],
+    "protocol": "test.py from power on. Snapshot restore before each branch. $addresses hex, values and durations decimal, negative frame counts designate traced absolute duration. Buttons replace prior input. RAM only. 35000 ticks per frame maximum, 120 s per segment. Full contexts in linked JSON, aggregate-only tracing, capacity 0."
+  },
+  {
+    "pass_id": "pass-001",
+    "attempt": "r01a",
+    "milestone": "Train interaction",
+    "base": "fight14",
+    "route": "ride14 right+b 55, a+b 4, right+b 28.",
+    "result": "Locomotive, visible projectile, $5F falls from 12 to 10. No verified final boss identity or victory.",
+    "status": "visited",
+    "evidence": [
+      "analysis/redirect/r01a/fight14.ppm",
+      "analysis/redirect/r01a/fight14.ram",
+      "analysis/redirect/r01a/test.py",
+      "analysis/redirect/r01a/fight141349.json"
+    ],
+    "windows": [
+      {
+        "file": "analysis/redirect/r01a/fight141349.json",
+        "end_frame": 1349,
+        "frames": 4,
+        "end_prg": [
+          30,
+          22,
+          23,
+          31
+        ],
+        "artificial": true,
+        "aggregate_dropped": 0,
+        "unique_instructions": 2387
+      }
+    ],
+    "protocol": "test.py from power on. Snapshot restore before each branch. $addresses hex, values and durations decimal, negative frame counts designate traced absolute duration. Buttons replace prior input. RAM only. 35000 ticks per frame maximum, 120 s per segment. Full contexts in linked JSON, aggregate-only tracing, capacity 0."
+  },
+  {
+    "pass_id": "pass-002",
+    "milestone": "Area 8 town exit to cave 17",
+    "base": "RAM-edited town, byte-matched to r01a at 974 [30,12,13,31]. See play2.py and redirect/r01a/test.py for full replay.",
+    "route": "Restore town, $4D=7,$6D=2,$6E=17,$5E=0. Idle 3+117, Right+B 3, Right 55. Restore entry at 1152 [30,22,23,31], Right+A 61, Right+B 4, Right 66, B 3, Right+B 35.",
+    "result": "$45=3,$4D=4,$5C=17. Stepped cave floor, player advances and camera reaches 43, no active actor yet.",
+    "status": "visited",
+    "evidence": [
+      "analysis/play2.py",
+      "analysis/p2/enter17.ppm",
+      "analysis/p2/enter17.ram",
+      "analysis/p2/enter171097.json",
+      "analysis/p2/enter17977.json",
+      "analysis/p2/move17.ppm",
+      "analysis/p2/move17.ram",
+      "analysis/p2/move171217.json",
+      "analysis/p2/move171286.json"
+    ],
+    "windows": [
+      {
+        "file": "analysis/p2/enter171097.json",
+        "end_frame": 1097,
+        "frames": 3,
+        "end_prg": [
+          30,
+          22,
+          23,
+          31
+        ],
+        "artificial": true,
+        "aggregate_dropped": 0,
+        "unique_instructions": 1591
+      },
+      {
+        "file": "analysis/p2/enter17977.json",
+        "end_frame": 977,
+        "frames": 3,
+        "end_prg": [
+          30,
+          18,
+          19,
+          31
+        ],
+        "artificial": true,
+        "aggregate_dropped": 0,
+        "unique_instructions": 1186
+      },
+      {
+        "file": "analysis/p2/move171217.json",
+        "end_frame": 1217,
+        "frames": 4,
+        "end_prg": [
+          30,
+          22,
+          23,
+          31
+        ],
+        "artificial": true,
+        "aggregate_dropped": 0,
+        "unique_instructions": 1647
+      },
+      {
+        "file": "analysis/p2/move171286.json",
+        "end_frame": 1286,
+        "frames": 3,
+        "end_prg": [
+          30,
+          22,
+          23,
+          31
+        ],
+        "artificial": true,
+        "aggregate_dropped": 0,
+        "unique_instructions": 1437
+      }
+    ],
+    "protocol": "Snapshots restored per branch, buttons replace prior input. Hex RAM addresses, decimal values and frame counts. NTSC. 35000 ticks/frame maximum, 120 s per segment. Capacity 0, clear before traced windows. Full contexts in linked JSON."
+  },
+  {
+    "pass_id": "pass-002",
+    "milestone": "Area 8 town exit to cave 18",
+    "base": "RAM-edited town, byte-matched to r01a at 974 [30,12,13,31]. See play2.py and redirect/r01a/test.py for full replay.",
+    "route": "Restore town, $4D=7,$6D=2,$6E=18,$5E=0. Idle 3+117, Right+B 3, Right 55. Restore entry at 1152 [30,22,23,31], Right+A 61, Right+B 4, Right 66, B 3, Right+B 35.",
+    "result": "$45=3,$4D=4,$5C=18. Green cave floor, camera reaches 49, no active actor yet.",
+    "status": "visited",
+    "evidence": [
+      "analysis/play2.py",
+      "analysis/p2/enter18.ppm",
+      "analysis/p2/enter18.ram",
+      "analysis/p2/enter181097.json",
+      "analysis/p2/enter18977.json",
+      "analysis/p2/move18.ppm",
+      "analysis/p2/move18.ram",
+      "analysis/p2/move181217.json",
+      "analysis/p2/move181286.json"
+    ],
+    "windows": [
+      {
+        "file": "analysis/p2/enter181097.json",
+        "end_frame": 1097,
+        "frames": 3,
+        "end_prg": [
+          30,
+          22,
+          23,
+          31
+        ],
+        "artificial": true,
+        "aggregate_dropped": 0,
+        "unique_instructions": 1591
+      },
+      {
+        "file": "analysis/p2/enter18977.json",
+        "end_frame": 977,
+        "frames": 3,
+        "end_prg": [
+          30,
+          18,
+          19,
+          31
+        ],
+        "artificial": true,
+        "aggregate_dropped": 0,
+        "unique_instructions": 1186
+      },
+      {
+        "file": "analysis/p2/move181217.json",
+        "end_frame": 1217,
+        "frames": 4,
+        "end_prg": [
+          30,
+          22,
+          23,
+          31
+        ],
+        "artificial": true,
+        "aggregate_dropped": 0,
+        "unique_instructions": 1647
+      },
+      {
+        "file": "analysis/p2/move181286.json",
+        "end_frame": 1286,
+        "frames": 3,
+        "end_prg": [
+          30,
+          22,
+          23,
+          31
+        ],
+        "artificial": true,
+        "aggregate_dropped": 0,
+        "unique_instructions": 1437
+      }
+    ],
+    "protocol": "Snapshots restored per branch, buttons replace prior input. Hex RAM addresses, decimal values and frame counts. NTSC. 35000 ticks/frame maximum, 120 s per segment. Capacity 0, clear before traced windows. Full contexts in linked JSON."
+  },
+  {
+    "pass_id": "pass-002",
+    "milestone": "Area 8 town exit to cave 19",
+    "base": "RAM-edited town, byte-matched to r01a at 974 [30,12,13,31]. See play2.py and redirect/r01a/test.py for full replay.",
+    "route": "Restore town, $4D=7,$6D=2,$6E=19,$5E=0. Idle 3+117, Right+B 3, Right 55. Restore entry at 1152 [30,22,23,31], Right+A 61, Right+B 4, Right 66, B 3, Right+B 35.",
+    "result": "$45=3,$4D=4,$5C=19. Large flying enemy descends toward player, type $37 active in both samples.",
+    "status": "visited",
+    "evidence": [
+      "analysis/play2.py",
+      "analysis/p2/enter19.ppm",
+      "analysis/p2/enter19.ram",
+      "analysis/p2/enter191097.json",
+      "analysis/p2/enter19977.json",
+      "analysis/p2/move19.ppm",
+      "analysis/p2/move19.ram",
+      "analysis/p2/move191217.json",
+      "analysis/p2/move191286.json"
+    ],
+    "windows": [
+      {
+        "file": "analysis/p2/enter191097.json",
+        "end_frame": 1097,
+        "frames": 3,
+        "end_prg": [
+          30,
+          22,
+          23,
+          31
+        ],
+        "artificial": true,
+        "aggregate_dropped": 0,
+        "unique_instructions": 1852
+      },
+      {
+        "file": "analysis/p2/enter19977.json",
+        "end_frame": 977,
+        "frames": 3,
+        "end_prg": [
+          30,
+          18,
+          19,
+          31
+        ],
+        "artificial": true,
+        "aggregate_dropped": 0,
+        "unique_instructions": 1190
+      },
+      {
+        "file": "analysis/p2/move191217.json",
+        "end_frame": 1217,
+        "frames": 4,
+        "end_prg": [
+          30,
+          22,
+          23,
+          31
+        ],
+        "artificial": true,
+        "aggregate_dropped": 0,
+        "unique_instructions": 1843
+      },
+      {
+        "file": "analysis/p2/move191286.json",
+        "end_frame": 1286,
+        "frames": 3,
+        "end_prg": [
+          30,
+          22,
+          23,
+          31
+        ],
+        "artificial": true,
+        "aggregate_dropped": 0,
+        "unique_instructions": 1590
+      }
+    ],
+    "protocol": "Snapshots restored per branch, buttons replace prior input. Hex RAM addresses, decimal values and frame counts. NTSC. 35000 ticks/frame maximum, 120 s per segment. Capacity 0, clear before traced windows. Full contexts in linked JSON."
+  },
+  {
+    "pass_id": "pass-002",
+    "milestone": "Cave 17 forward camera",
+    "base": "Power on, repeated startup through 688 [30,14,15,31]. See boss2.py. No camera patch reached.",
+    "route": "Planned only after repeating startup. Restore town, $4D=7,$6D=2,$6E=17,$5E=0. Idle 1. Restore exit, $73=192,$74=0. Idle 118, Right+B 4, Right 75, Right+A+B 4, Right 68, B 4. Restore advance, Right+B 40, Right+A 3, Right 35, B 3.",
+    "result": "A separate cave 17 camera replay stopped externally (exit 143) after the frame 688 capture, before the planned camera edit. No additional encounter was established.",
+    "status": "attempted",
+    "evidence": [
+      "analysis/boss2.py",
+      "analysis/p2/approach/game.ppm",
+      "analysis/p2/approach/game.ram",
+      "analysis/p2/approach/log"
+    ],
+    "windows": [],
+    "protocol": "Snapshots restored per branch, buttons replace prior input. Hex RAM addresses, decimal values and frame counts. NTSC. 35000 ticks/frame maximum, 120 s per segment. Capacity 0, clear before traced windows. Full contexts in linked JSON."
+  },
+  {
+    "pass_id": "pass-002",
+    "attempt": "r02a",
+    "milestone": "Cave 17 forward camera and opponent",
+    "base": "Reproduced town 974 [30,12,13,31], byte matched to r01a. See camera.py and play2.py.",
+    "route": "Restore town, $4D=7,$6D=2,$6E=17,$5E=0. Idle 1. Restore exit @975 [30,16,17,31], $73=192,$74=0. Idle 118, Right+B 4, Right 75, Right+A+B 4, Right 68, B 4. Restore advance @1248, Right+B 40, Right+A 3, Right 35, B 3.",
+    "result": "Cave 17, type $34 state 1 at frames 1248 and 1329. Camera $C8 to $FF, opponent visible with intact scenery. No verified boss identity.",
+    "status": "visited",
+    "protocol": "Snapshots restored per branch, buttons replace prior input. Hex RAM addresses, decimal values and frame counts. NTSC. 35000 ticks/frame maximum, 120 s per segment. Capacity 0, clear before traced windows. Full contexts in linked JSON.",
+    "evidence": [
+      "analysis/redirect/r02a/camera.py",
+      "analysis/redirect/r02a/run.log",
+      "analysis/redirect/r02a/exit.ram",
+      "analysis/redirect/r02a/advance.ram",
+      "analysis/redirect/r02a/advance.ppm",
+      "analysis/redirect/r02a/contact.ram",
+      "analysis/redirect/r02a/contact.ppm",
+      "analysis/redirect/r02a/advance1097.json",
+      "analysis/redirect/r02a/advance1176.json",
+      "analysis/redirect/r02a/advance1248.json",
+      "analysis/redirect/r02a/contact1291.json",
+      "analysis/redirect/r02a/contact1329.json"
+    ],
+    "windows": [
+      {
+        "file": "analysis/redirect/r02a/advance1097.json",
+        "frames": 4,
+        "end_frame": 1097,
+        "end_prg": [
+          30,
+          22,
+          23,
+          31
+        ],
+        "artificial": true,
+        "aggregate_dropped": 0,
+        "unique_instructions": 2068
+      },
+      {
+        "file": "analysis/redirect/r02a/advance1176.json",
+        "frames": 4,
+        "end_frame": 1176,
+        "end_prg": [
+          30,
+          22,
+          23,
+          31
+        ],
+        "artificial": true,
+        "aggregate_dropped": 0,
+        "unique_instructions": 1982
+      },
+      {
+        "file": "analysis/redirect/r02a/advance1248.json",
+        "frames": 4,
+        "end_frame": 1248,
+        "end_prg": [
+          30,
+          22,
+          23,
+          31
+        ],
+        "artificial": true,
+        "aggregate_dropped": 0,
+        "unique_instructions": 2057
+      },
+      {
+        "file": "analysis/redirect/r02a/contact1291.json",
+        "frames": 3,
+        "end_frame": 1291,
+        "end_prg": [
+          30,
+          22,
+          23,
+          31
+        ],
+        "artificial": true,
+        "aggregate_dropped": 0,
+        "unique_instructions": 2234
+      },
+      {
+        "file": "analysis/redirect/r02a/contact1329.json",
+        "frames": 3,
+        "end_frame": 1329,
+        "end_prg": [
+          30,
+          22,
+          23,
+          31
+        ],
+        "artificial": true,
+        "aggregate_dropped": 0,
+        "unique_instructions": 2122
+      }
+    ]
+  }
+]

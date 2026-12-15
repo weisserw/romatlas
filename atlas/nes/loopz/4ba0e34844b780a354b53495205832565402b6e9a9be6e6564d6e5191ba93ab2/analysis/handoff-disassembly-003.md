@@ -1,0 +1,3 @@
+# Round 3 disassembly to commentary
+
+[Pass-003](../maps/pass-003.json) [rebuilt byte-identically](pass-003-verification.json). [Generated source](../generated/pass-003/game.asm) and [comparison](check3.log). 131088/131088 classified under the user’s batch exception. The only addition is Manual Data ID 307, physical $11951, CPU $9941 in [8,9,14,15]. Preserve its unknown meaning and ambiguity between padding and a leading NOP. No inferred use or entry. [Investigation](investigation.md) and [prior review](redirect/r002-boundary/results.md). Refresh commentary and verification for this map. [Toolkit](toolkit-issues.md) — no toolkit issues found.

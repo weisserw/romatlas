@@ -1,0 +1,35 @@
+# Redirect r02a • pass-002
+
+Current [commentary](../../../commentary/progress.md) verified. The [ledger](ledger.json) recomputed from state agrees with pass-002 and current.json. 87,036 code and 306,184 non-code bytes, 12 unknown across seven intervals. Zero accepted changes here. R1-09 is ready for independent review of six Static Code bytes and six Static Data bytes. R2-01 flags one related byte already counted as Data. No reachability claim. [Prior barrier and revised method](plan.md).
+
+## Rejection review and verification recipe
+
+Run check.py, compare.py and blind.py from the workspace with PYTHONPATH=analysis/redirect/r01a against pass-002, or inspect the saved outputs below. The scripts assume unchanged input state. check.py writes the ledger, so use the archived results after the handoff. File offsets are hex and ends exclusive. The exact views and region neighbors are in the ledger. All 38,369 mapped instruction starts were decoded with their CPU address and slot checked, across comments, generated labels and raw boundaries. No direct edge or operand base resolves to any of the 12. Literal matches in [controls](controls.txt) include other banks and arbitrary alignments. They furnish no validated vector. The [source](../../../commentary/source/game.asm) and pass-001 and r01a path records supply the independent anchors below.
+
+### Copied residue, file 13E21–13E27, bank 9 DE11–DE17
+
+Compare source lines 23585–23709 and 43235–43278 with the last lines of [controls](controls.txt). The fourth stream's stride-two duration test ends at DE10 with FF. Bank 17 has 02 there, the displacement of BNE DE13. The equal suffix is exactly 495 bytes through DFFF. Its start cuts off the instructions determining the branch condition. Its first complete independent transition begins at DE17. Thus the six bytes are a tightly bounded truncated copy, with a stronger local discriminator than overlapping demo records alone.
+
+In bank 17 the BEQ at DE11 after DEY and an untaken BNE targets DDE8 and joins STA $5C. The DE13 path loads $10 and BPL must take the same edge. In bank 9 DDE8 is file 13DF8, opcode 02 KIL. Entry at DE11 with either Z value therefore halts, as does DE13. Neither path writes the mapper. A slot alias translates both branch and target together. Entering BPL alone at DE15 with N set could fall through, but would require an independent mid-path entry and flag contract contradicted by the immediately preceding load. No such edge or selector is supported. The donor explains all three instructions and both displacement values without a local trap hypothesis. Propose generic Static Data with a comment identifying truncated duplicate bytes. Preserve the whole routine beginning DE17. No fill purpose, copy direction or execution inferred.
+
+### Isolated return convention
+
+The old rejection correctly withheld claims about *incoming edges*. The new comparison tests whether a recurrent redundant RTS can be recognized independently. [Controls](controls.txt) count 1,301 absolute jumps. Of 58 followed by 60, 49 have direct control support and two more have independent vectors at files 1FEC9 and 23649 (see [comparison](comparison.txt)). The remaining seven are the six holes and one byte grouped as Data. This count alone would select by opcode.
+
+[Blind comparison](blind.txt) instead selects the byte after a terminating transfer without testing its value, length or map type. Require no direct edge/base there, then a separate edge, operand base or historical fetch one byte later. Inspect the historical origin of each intervening byte. All seven without their own prior instruction path are 60 after absolute JMP. No such case occurs after 1,202 RTS, 16 indirect JMP or 12 RTI. The other rows have their own fetched or vector origins, including 2367C. A '?' indicates unresolved caller banks expanded conservatively, including false aliases into operands. None of the seven relies on a '?' as its right anchor. This also retrieves 20FA5 despite its different classification. Each jump transfers to a body with an independent return path, listed below and decoded in comparison.txt. The proposed RTS would require only the enclosing return address if entered separately. The preceding JMP never falls through to it.
+
+|File|Source line|Tail destination and return CPU|Independent right boundary|
+|---|---:|---|---|
+|007F0|1117|A6DD to A6F2, same target and ending as 0076F|007EB BPL to A7E1|
+|1C07D|27210|9F84 restores stack and returns 9FBB or 9FBD, compare 01664|finale state 1 A06E fetched and indexed separately from state 0|
+|20C03|37163|AC97 to ACE5|20B8D BEQ to ABF4|
+|21231|37913|ADC8 to AE31|211D0 reads B222,Y after AND 03, four bytes 05 09 06 0A|
+|23B18|42875|DD45 to DD52|23D73 reads DB09,Y cycling 0..3 at source 43159, frames 60 61 62 63 then DB0D|
+|3D00B|49408|8F97 continues attribute loop to 8FCF|three direct JSRs to 8FFC and fetch|
+|20FA5|37668|AFC2 to AFDF|20F99 reads AF96,Y. Item setters at 13990–14000 produce 0,1,2 for 28 30 38 before AF99. Password unpacking need not establish a global maximum.|
+
+The rival is single-byte padding or a table prefix. The starts span odd and even addresses with no common alignment, in unrelated tasks and before both code and independently indexed data. At DB08 the extra 60 could appear to repeat the first frame but the cycle directly addresses DB09–0C. At AF95 unsigned indexing of AF96 cannot read backwards. Neither a neighboring table nor arbitrary alignment explains the same byte confined to this tail-transfer pattern, duplicating the independently vector- and branch-supported return position. A deliberate convention of padding these particular tails with an RTS would still preserve a redundant return encoding. Propose Static Code for the separate one-byte endings, with explicit comments about the bypass and unknown entry. No assertion that any particular author optimized JSR or that these are callable handlers. Consider each individually. R2-01 splits only the first byte of pass-002 region 1917, retaining 20FA6–20FD2 as Data. No net coverage gain there.
+
+## Progression review
+
+[Scenario records](../../scenarios.json) cover natural introduction and dialogue, edited map and town, multiple views, train, caves, encounter, finale, STAFF, names and THE END. [Camera replay](camera.py) completed the interrupted cave 17 route. See [log](run.log), [advance](advance.ppm), [contact](contact.ppm) and [fetches](contact1329.json). At 1248 and 1329 type 34 state 1 is active. Camera X advances C8 to FF and the second frame shows the opponent with intact cave scenery. Contextual fetches include file 21CD in [30,0,1,31]. No named boss or natural route inferred. These mechanics repeat the earlier actor and add no residual edge. Forcing further actor states would not distinguish a redundant opcode or a copied fragment. No outstanding later or ending milestone with a promising missing shortcut. The residuals and newly found boundary are all included for review. No toolkit issues found.

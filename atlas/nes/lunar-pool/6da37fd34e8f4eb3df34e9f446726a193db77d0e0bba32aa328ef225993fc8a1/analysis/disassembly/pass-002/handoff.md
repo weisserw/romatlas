@@ -1,0 +1,7 @@
+# Round 2 disassembly | pass-002
+
+ROM classification: 100.00% (24592 / 24592 bytes classified; 0 bytes unknown).
+
+Verified R1-PPUCTRL from pass-001c. [Check](check.py) and [results](results) compare both NROM aliases in context [0,1,0,1] and exhaust the shadow, carry and mask domains. Physical $0A7F–0AA6 inclusive corresponds to $CA6F–CA96 and $8A6F–8A96. Only labels 21 and 23 and evidence 21–23 changed. All retain Static confidence 0.9. The preceding RTS, balanced stack operations, absolute JSR and tail JMP, paired base stores and distinct RTS exits support these boundaries. The absolute transfers use the high CPU alias even if entered via the low one.
+
+Update commentary around old lines 1524–1564. ClearNametableBit shifts A right and leaves $F0 equal to old $F0 AND $FE. PLP restores carry but ASL ignores it. ClearBitAndSelectBase restores A before jumping to SelectNametableBase, which immediately reloads A. A nonzero intersection of $F0 and RAM $01 selects $24/$40, otherwise $20/$00. Mask 1 would force the first pair through the wrapper. No actual mask, live caller or intended rotate inferred. Reopen only with conflicting decode or new entry evidence. Carry forward [redirect editorial findings](../../redirect/r1-contracts/handoff.md) including F2D8, sound, rack suffix and aim. Previous commentary untouched. [Checkpoint verification](../../pass-002-verification.json) confirms byte identity.

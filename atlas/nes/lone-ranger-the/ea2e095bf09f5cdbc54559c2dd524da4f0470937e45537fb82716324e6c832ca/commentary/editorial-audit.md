@@ -1,0 +1,14 @@
+# Editorial acceptance · pass-003
+
+The [previous review](../analysis/round-2/commentary/progress.md) is preserved in full. Both phase-one files changed. I compared physical intervals, IDs, kinds, evidence and execution views before carrying reviews to the new scaffold. The 2,044 unchanged entries retained review credit. The seven former gaps and the former 45-byte parameter range now occupy nine entries. The [readability rebuild](readability-verification.json) passed before final editing.
+
+## Findings and corrections
+
+- The opcode after each of seven tail jumps is a redundant return. I checked the [terminator comparison](../analysis/review3.txt), the independent start of the next routine or lookup and the calling convention. The source describes the path around each return. It assumes no separate caller. Examples include [actor contact](source/game.asm#L1130), [item motion](source/game.asm#L37778) and [attribute merging](source/game.asm#L49573).
+- The [truncated branch tail](source/game.asm#L23776) begins a suffix shared with bank 17. The local targets enter demo data. The complete transition at $DE17 retains its own entry. The [item parameters](source/game.asm#L37785) begin at $AF96 in bank 16. The task speed lookup at $AF95 belongs to another physical bank.
+- Compared indexed bases, strides and consumers. Documented item phases, signed velocity fields, four-step companion motion, the [controller sight limits](source/game.asm#L22312), text row offsets and [five-byte destination records](source/game.asm#L42316). Updated the [map descriptor](source/game.asm#L48925), its three dependent tile, attribute and threshold pointers, and the distinct first-person script aliases. Removed 50 unused lookup equates and reconciled branch names with their operands.
+- Reviewed longer state handlers and control paths including player reactions, support motion, slot allocation, the sound envelope and the room split. For actor $41, the wait ends in state 1 or 8 depending on the page check, comparison and substate. The two neighboring handlers instead decrement state twice. Shared conventions remain documented once for short variants.
+
+The [independent checks](../analysis/checkcomment3.py) walk all source instructions, data includes and words in physical order. They compare instruction starts, CPU addresses and mnemonics with the fresh baseline and check symbol use, review locations, gap-free unit coverage, the expanded reading copy and source hashes. The listing uses 1,938 operand equates, 6,147 labels and 2,376 explicit words. The [toolkit audit](audit.json) checks the frozen baseline and review scaffold, rebuilds from source and refreshes the reading copy.
+
+No pending editorial ranges or structural questions arose. [Interpretation limits](uncertainties.md) remain relevant for porting.

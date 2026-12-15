@@ -1,0 +1,5 @@
+# Round 2 redirect to coordinator · incomplete
+
+[Pass-002](../maps/pass-002.json) unchanged, [generated rebuild](pass-002-verification.json) and [commentary rebuild](../commentary/verification.json) byte-identical. Current readability reviewed, final editorial audit pending. 131087/131088 classified. Zero proposed or accepted this phase. [Exact complement, rejection review and progression](redirect/r002-boundary/results.md) for coordinator inspection. [Leads](leads.json) has no ready items.
+
+Physical $11951, CPU $9941 in [8,9,14,15], remains ambiguous between generic separation and a leading NOP. [Stream evidence](redirect/r001-contracts/check.log#L42), [new transition and access check](redirect/r002-boundary/review.log), [boundary](../commentary/source/game.asm#L1929) and [caller](../commentary/source/game.asm#L3586). No supported discriminating experiment remains. Reopen for a distinct reader, entry contract or equivalent separator pattern. [Toolkit](toolkit-issues.md) — no toolkit issues found.
