@@ -1,0 +1,146 @@
+[
+  {
+    "milestone": "Power through introduction",
+    "route": "P1 tokens button.frames or bare released frames. Frame steps max_operations=100000000 timeout_ms=60000. 180 start.5 90 start.5 100 [logo] start.4 65 a.5 140 start.4 50 start.4 45 select.4 85 b.5 100 [skip] 110 [team].",
+    "result": "Natural title, Lucasfilm logo, meteor opening, team screen. Capacity 0 aggregate windows from boot (140 requested, 60s timeout at 127 frames + part, 3799254 cycles), logo start.4 48, skip 55. Clear trace after each load and reassert controls.",
+    "evidence": [
+      "d1/boot.ctx",
+      "d1/intro.ctx",
+      "d1/team.ctx",
+      "d1/routes.jsonl",
+      "d1/rpc.py",
+      "d1/logo.json",
+      "d1/skip.json",
+      "d1/team.json"
+    ],
+    "status": "visited"
+  },
+  {
+    "milestone": "Choose two kids and begin",
+    "route": "team: down.12 right.9 3 down+right.28 down.22 4 up.28 right.9 4 a.4 5 right.19 4 a.5 8 up+right.20 right.14 4 [picked] a.4 90 select.4 80 [drive] b.5 105 [play]",
+    "result": "Natural portraits 3 and 4 selected, Start sign clicked. Driveway with party and verbs, room 44. Trace from picked a.4 70.",
+    "evidence": [
+      "d1/picked.json",
+      "d1/start.ctx",
+      "d1/drive.json",
+      "d1/play.json"
+    ],
+    "status": "visited"
+  },
+  {
+    "milestone": "Go To and Start menu",
+    "route": "play: left.14 4 a.4 12 with trace. Separate restore play: left.53 3 a.4 80 start.4 45 60.",
+    "result": "Natural movement command and save/restore/new-game menu. No save committed.",
+    "evidence": [
+      "d1/walk.png",
+      "d1/walk.ctx",
+      "d1/menu.png"
+    ],
+    "status": "visited"
+  },
+  {
+    "milestone": "Prepare late-game shortcut",
+    "route": "Import play, release input, run_until main PC $C3FD, max_operations 160000 timeout_ms 25000. Matched after 30344 instructions at frame 1493 cycle 44483551. Save dispatch.",
+    "result": "Scheduler JSR entered from $C086 with stack FD, active script $6314=FF, depth $6C49=0. Banks [22,23,30,31]. Each following experiment independently imports dispatch, clears trace, releases P1. Each patch is artificial.",
+    "evidence": [
+      "d1/dispatch.json",
+      "d1/room.py"
+    ],
+    "status": "visited"
+  },
+  {
+    "milestone": "Room 7",
+    "route": "dispatch: memory.write RAM $AF=7 decimal, registers.set PC=$CBC6 A=7 reproduces decoded $CBC1 operand. Trace 22 neutral, disable trace then 60 left.12 4 a.4 35.",
+    "result": "Artificial kitchen with chainsaw hover. Both $63C5/$63C6 read 7. Room load without actor placement, no puzzle success claimed.",
+    "evidence": [
+      "d1/room7.ctx",
+      "d1/room7.png",
+      "d1/room.py"
+    ],
+    "status": "visited"
+  },
+  {
+    "milestone": "Room 51",
+    "route": "dispatch: memory.write RAM $AF=51 decimal, registers.set PC=$CBC6 A=51 reproduces decoded $CBC1 operand. Trace 24 neutral, disable trace then 60 left.12 4 a.4 35.",
+    "result": "Artificial Meteor chamber with switch, slime and doors. Both $63C5/$63C6 read 51. Room load without actor placement, no puzzle success claimed.",
+    "evidence": [
+      "d1/room51.ctx",
+      "d1/room51.png",
+      "d1/room.py"
+    ],
+    "status": "visited"
+  },
+  {
+    "milestone": "Global script 63",
+    "route": "dispatch: memory.write RAM $2F=0 (already clear), registers.set PC=$C582 A=63 decimal. Trace 45 released frames [run63], disable trace or import into untraced server, then 150 [late63] 230.",
+    "result": "Artificial. Front-door ending in room 1, apology dialogue. Alternate late63 b.4 170 led to blank transition, room 0.",
+    "evidence": [
+      "d1/script63.ctx",
+      "d1/run63.json",
+      "d1/late63.json",
+      "d1/finale.png",
+      "d1/end63.png"
+    ],
+    "status": "visited"
+  },
+  {
+    "milestone": "Global script 124",
+    "route": "dispatch: memory.write RAM $2F=0 (already clear), registers.set PC=$C582 A=124 decimal. Trace 48 released frames [run124], disable trace or import into untraced server, then 120 a.4 55 b.4 80.",
+    "result": "Artificial. Room 42, talk-show ending with presenter and welcome dialogue.",
+    "evidence": [
+      "d1/script124.ctx",
+      "d1/run124.json",
+      "d1/talk.png",
+      "d1/show.png"
+    ],
+    "status": "visited"
+  },
+  {
+    "milestone": "Global script 126",
+    "route": "dispatch: memory.write RAM $2F=0 (already clear), registers.set PC=$C582 A=126 decimal. Trace 20 released frames [run126], disable trace or import into untraced server, then 130 left.8 a.3 50 92.",
+    "result": "Artificial. Room 30 with control equipment and Dr Fred awakening dialogue.",
+    "evidence": [
+      "d1/script126.ctx",
+      "d1/run126.json",
+      "d1/fred.png"
+    ],
+    "status": "visited"
+  },
+  {
+    "milestone": "Purple Tentacle event",
+    "route": "dispatch: PC=$C582 A=125 decimal, 130 released frames without trace.",
+    "result": "Room remained 44 at driveway, no encounter established. Script starts with delay and expects story state. Use the verified control room and Meteor shortcuts for the late systems.",
+    "evidence": [
+      "d1/purple.json"
+    ],
+    "status": "attempted"
+  },
+  {
+    "milestone": "Full puzzle chain and final staff roll",
+    "route": "Long manual progression deferred after representative room and ending scripts.",
+    "result": "Outside easy gains. No proof of puzzle prerequisites, credits completion or ordinary ending reachability.",
+    "evidence": [
+      "d1/show.png",
+      "d1/finale.png"
+    ],
+    "status": "deferred"
+  },
+  {
+    "milestone": "Script 63 final staff credit and replay prompt",
+    "status": "visited",
+    "route": "Artificial independent restores of d1/dispatch, clear trace, release P1, PC=$C582 A=63 decimal. Wait for PC=$C593 then $C596 (each 10000 operations 20000 ms), set A to $06 then $27 for the delay before final music arrangements or $06 then $55 for replay text. Slot offsets exclude four header bytes. Trace first 5 frames at script read interval, then 50,110,50 neutral frames for music or 40 for replay. Frame calls 100000000 operations 60000 ms each. Restore dispatch. See scripts for alternate room transition.",
+    "result": "Initial banks [22,23,30,31], script reads [16,17,30,31]. Music arrangements credit and Press B to play again appeared over driveway with interface still active. Isolated artificial visits. Supersedes final-credit deferral only.",
+    "evidence": [
+      "redirect/r1-boundaries/review.md",
+      "redirect/r1-boundaries/last.py",
+      "redirect/r1-boundaries/last.log",
+      "redirect/r1-boundaries/last3.png",
+      "redirect/r1-boundaries/prompt.py",
+      "redirect/r1-boundaries/prompt.log",
+      "redirect/r1-boundaries/prompt1.png",
+      "redirect/r1-boundaries/staff.py",
+      "redirect/r1-boundaries/staff.log",
+      "redirect/r1-boundaries/staff4.png"
+    ]
+  }
+]

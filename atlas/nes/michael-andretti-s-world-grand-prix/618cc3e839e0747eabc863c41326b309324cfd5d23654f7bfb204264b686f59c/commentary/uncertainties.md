@@ -1,0 +1,10 @@
+# Remaining interpretation limits
+
+The [round 1 redirect](../analysis/redirect/r01-review/handoff.md) checked the open questions from the first commentary pass. The [buildable source](source/game.asm) incorporates its results.
+
+- **Pit entry.** The [edited race replay](../analysis/redirect/r01-review/service.log) separated $4F from $50 at sector $7E and showed the stop, timer and cleared wear. All sixteen courses use type 2 markers. Course index ten has two and the last wins. The alternate-side replay changed the lateral position, so it cannot isolate the threshold. The consecutive BPL and BNE at CheckMarkerSector already bypass the negative-side comparison on that route. Natural selection of another side remains unsupported.
+- **Passwords.** The [artificial round trip](../analysis/redirect/r01-review/roundtrip.log) restored 17 fields after NormalizeName changed a seven-bit $7E blank to $FE. Changing one bit in symbol 21 caused rejection before field unpacking. The RAM harness has no inferred ROM origin. The special prefix and complete manual keyboard path were outside this test.
+- **Text and screen records.** The advice and victory strings contain neither FA nor FB. ReadTextToken handles both, but the intended bank for its $970D lookup is uncertain. PRG 1 contains FF there and PRG 12 contains map coordinates. The scan confirmed the final advice terminator at physical $0371C. Other uniform tails can include delimiters. Some adjoining screen payloads, tile assignments and metadata have no independently established finer division.
+- **Interrupts.** Static writes link the RAM jump to the initial, middle, lower and delayed handlers. The two tile-like intervals between handlers exactly duplicate PRG 5 at the corresponding offsets. Visible use of the copies and exact split scanlines are uncertain. Mechanical explanations of [alternate entries](../analysis/redirect/r01-review/handoff.md) do not imply natural execution.
+
+The [course layout](../analysis/redirect/r01-review/extent.log) now accounts for every PRG 12 byte before EncodePassword. There are no unresolved physical intervals.

@@ -1,0 +1,5538 @@
+{
+  "version": 1,
+  "image_size": 24592,
+  "regions": [
+    {
+      "id": "region-1",
+      "offset": 0,
+      "length": 16,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "NES signature, one 16 KiB PRG and one 8 KiB CHR unit. Mapper 0 with vertical mirroring.",
+        "label": "InesHeader"
+      },
+      "status": "reviewed",
+      "summary": "The iNES header selects mapper zero and vertical mirroring. One 16 KiB PRG repeats at $C000 and one 8 KiB CHR fills pattern memory.",
+      "source": [
+        "game.asm:424"
+      ],
+      "units": [
+        {
+          "name": "InesHeader",
+          "offset": 0,
+          "length": 16,
+          "status": "reviewed",
+          "summary": "The iNES header selects mapper zero and vertical mirroring. One 16 KiB PRG repeats at $C000 and one 8 KiB CHR fills pattern memory.",
+          "source": [
+            "game.asm:424"
+          ],
+          "bank": "header"
+        }
+      ]
+    },
+    {
+      "id": "region-34",
+      "offset": 16,
+      "length": 1517,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 32768,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                0,
+                1
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "Fixed NROM control flow from reset/NMI/IRQ and indexed handlers. $9B05 dispatches commands or movement, $AC32 selects ring drawing. Decoded instruction boundaries checked against data and sampled execution. Static reachability only.",
+        "label": null
+      },
+      "status": "reviewed",
+      "summary": "Wait through two vblanks before using the PPU. Inhibit frame and DMC interrupts, then check retained RAM. This section also covers AddScoreWord.",
+      "source": [
+        "game.asm:432"
+      ],
+      "units": [
+        {
+          "name": "Reset",
+          "offset": 16,
+          "length": 44,
+          "status": "reviewed",
+          "summary": "Wait through two vblanks before using the PPU. Inhibit frame and DMC interrupts, then check retained RAM.",
+          "source": [
+            "game.asm:432"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "RestartSession",
+          "offset": 60,
+          "length": 38,
+          "status": "reviewed",
+          "summary": "Preserve the record score unless the comparison stream detects changed RAM at $0400.",
+          "source": [
+            "game.asm:458"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "CheckRamToken",
+          "offset": 98,
+          "length": 46,
+          "status": "reviewed",
+          "summary": "A positive token specifies one expected byte. A negative token counts zero bytes in its low seven bits. Zero ends the check.",
+          "source": [
+            "game.asm:481"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "TestRamChanges",
+          "offset": 144,
+          "length": 44,
+          "status": "reviewed",
+          "summary": "Restore the initial 200000 points after a mismatch.",
+          "source": [
+            "game.asm:510"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "EnterTitle",
+          "offset": 188,
+          "length": 52,
+          "status": "reviewed",
+          "summary": "Build the title while rendering is off. NMI takes over the cursor, palette and timeout.",
+          "source": [
+            "game.asm:535"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "WaitTitle",
+          "offset": 240,
+          "length": 58,
+          "status": "reviewed",
+          "summary": "A negative completion flag requests a demonstration with the seeded teams.",
+          "source": [
+            "game.asm:560"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "WaitRoster",
+          "offset": 298,
+          "length": 74,
+          "status": "reviewed",
+          "summary": "Solo fills two free slots after the last pick. Rounds two and three cycle again. From round four each replacement search starts at a random slot.",
+          "source": [
+            "game.asm:590"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "StartBout",
+          "offset": 372,
+          "length": 63,
+          "status": "reviewed",
+          "summary": "Clear transient fighter state. Scan the eight choices twice to group the two teams in descending roster order.",
+          "source": [
+            "game.asm:626"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "SetBoutClock",
+          "offset": 435,
+          "length": 63,
+          "status": "reviewed",
+          "summary": "Both fighters start at 99. The clock starts at 30, 25, 20, 15 or 10 as the round crosses each 32-round boundary. The two-pad shortcut reaches the 25 setting at round 33.",
+          "source": [
+            "game.asm:666"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "SetOpeningPositions",
+          "offset": 498,
+          "length": 68,
+          "status": "reviewed",
+          "summary": "Seed both coordinate pairs and the mirrored corner sprites before drawing the ring.",
+          "source": [
+            "game.asm:704"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "PollBout",
+          "offset": 566,
+          "length": 134,
+          "status": "reviewed",
+          "summary": "NMI signals completion or leaves a window for updating the health display and detecting underflow.",
+          "source": [
+            "game.asm:736"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "DivideHealthByTwenty",
+          "offset": 700,
+          "length": 53,
+          "status": "reviewed",
+          "summary": "Shift the divisor down through eight trial subtractions. Roll successful subtractions into the meter quotient.",
+          "source": [
+            "game.asm:814"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "StartRingAudio",
+          "offset": 753,
+          "length": 12,
+          "status": "reviewed",
+          "summary": "Set separate channel cursors and clear their delays so the sequencer reads immediately.",
+          "source": [
+            "game.asm:841"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "StartNoisePart",
+          "offset": 765,
+          "length": 13,
+          "status": "reviewed",
+          "summary": "Restart the noise part alone or as the second half of the ring cue.",
+          "source": [
+            "game.asm:850"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "ResetTitleDelay",
+          "offset": 778,
+          "length": 5,
+          "status": "reviewed",
+          "summary": "Reload the attract countdown and fall through to the opening music.",
+          "source": [
+            "game.asm:860"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "StartTitleMusic",
+          "offset": 783,
+          "length": 43,
+          "status": "reviewed",
+          "summary": "Install four parallel streams, with low and high address bytes in separate arrays.",
+          "source": [
+            "game.asm:865"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "DrawBoutWins",
+          "offset": 826,
+          "length": 41,
+          "status": "reviewed",
+          "summary": "Light one nametable marker for each side that has already taken a bout.",
+          "source": [
+            "game.asm:890"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "DrawMatchHistory",
+          "offset": 867,
+          "length": 31,
+          "status": "reviewed",
+          "summary": "Compose two rows of paired tiles for the three most recent results.",
+          "source": [
+            "game.asm:912"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "DrawHistoryRow",
+          "offset": 898,
+          "length": 39,
+          "status": "reviewed",
+          "summary": "Highlight only entries matching the winning side. Other positions receive blank tiles.",
+          "source": [
+            "game.asm:928"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "ApplyMenuColors",
+          "offset": 937,
+          "length": 14,
+          "status": "reviewed",
+          "summary": "Stage the full 32-color menu palette and send it to the PPU.",
+          "source": [
+            "game.asm:952"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "FinishBout",
+          "offset": 951,
+          "length": 41,
+          "status": "reviewed",
+          "summary": "Award points from remaining health. Two bout victories settle a match.",
+          "source": [
+            "game.asm:962"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "RecordWinner",
+          "offset": 992,
+          "length": 140,
+          "status": "reviewed",
+          "summary": "Rotate through three result slots, then switch to the score display.",
+          "source": [
+            "game.asm:984"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "PlayResults",
+          "offset": 1132,
+          "length": 69,
+          "status": "reviewed",
+          "summary": "Keep the score screen active until the first audio stream ends.",
+          "source": [
+            "game.asm:1050"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "PickBonus",
+          "offset": 1201,
+          "length": 20,
+          "status": "reviewed",
+          "summary": "The combined win bits distinguish a sweep worth 10000 from a split worth 5000.",
+          "source": [
+            "game.asm:1087"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "AwardMatchBonus",
+          "offset": 1221,
+          "length": 109,
+          "status": "reviewed",
+          "summary": "Clear the bout wins. The first three rounds follow a fixed arena sequence, then random choice favors the last arena.",
+          "source": [
+            "game.asm:1101"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "ShowGameOver",
+          "offset": 1330,
+          "length": 74,
+          "status": "reviewed",
+          "summary": "Install the closing music and let the result handler watch for Start.",
+          "source": [
+            "game.asm:1157"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "PlayTransition",
+          "offset": 1404,
+          "length": 42,
+          "status": "reviewed",
+          "summary": "Wait for the first of three transition streams to reach its stop marker.",
+          "source": [
+            "game.asm:1195"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "AddSidePoints",
+          "offset": 1446,
+          "length": 2,
+          "status": "reviewed",
+          "summary": "Select the three-byte score by side. Suppress scoring for computer-controlled sides.",
+          "source": [
+            "game.asm:1220"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "TestScoreOwner",
+          "offset": 1448,
+          "length": 16,
+          "status": "reviewed",
+          "summary": "Alternate entry expects Y and the zero flag to identify the side.",
+          "source": [
+            "game.asm:1224"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "AddScoreWord",
+          "offset": 1464,
+          "length": 69,
+          "status": "reviewed",
+          "summary": "Carry the award through all three bytes, then compare against the record from the most significant end.",
+          "source": [
+            "game.asm:1236"
+          ],
+          "bank": "PRG 0"
+        }
+      ]
+    },
+    {
+      "id": "region-3",
+      "offset": 1533,
+      "length": 76,
+      "kind": "Text",
+      "phase1": {
+        "views": [],
+        "evidence": "Round, score, game over and bonus tile strings. Count and PPU addresses precede C0-terminated streams passed to $ACF5 by $83FF and following results code.",
+        "label": "ResultsMessages"
+      },
+      "status": "reviewed",
+      "summary": "Three addressed runs label the round, record and first score. Tile numbers encode letters, with $30 as space.",
+      "source": [
+        "game.asm:1273"
+      ],
+      "units": [
+        {
+          "name": "ResultsMessages",
+          "offset": 1533,
+          "length": 31,
+          "status": "reviewed",
+          "summary": "Three addressed runs label the round, record and first score. Tile numbers encode letters, with $30 as space.",
+          "source": [
+            "game.asm:1273"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "SecondScoreLabel",
+          "offset": 1564,
+          "length": 12,
+          "status": "reviewed",
+          "summary": "Versus adds the second score caption as a separate run.",
+          "source": [
+            "game.asm:1277"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "GameOverRuns",
+          "offset": 1576,
+          "length": 24,
+          "status": "reviewed",
+          "summary": "Clear earlier marks with repeats before drawing GAME OVER.",
+          "source": [
+            "game.asm:1281"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "BonusLabel",
+          "offset": 1600,
+          "length": 9,
+          "status": "reviewed",
+          "summary": "Bonus caption used while applying the match award.",
+          "source": [
+            "game.asm:1285"
+          ],
+          "bank": "PRG 0"
+        }
+      ]
+    },
+    {
+      "id": "region-35",
+      "offset": 1609,
+      "length": 11,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 34361,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                0,
+                1
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "Fixed NROM control flow from reset/NMI/IRQ and indexed handlers. $9B05 dispatches commands or movement, $AC32 selects ring drawing. Decoded instruction boundaries checked against data and sampled execution. Static reachability only.",
+        "label": null
+      },
+      "status": "reviewed",
+      "summary": "Clear the foreground handshake and reopen NMI processing with rendering enabled.",
+      "source": [
+        "game.asm:1293"
+      ],
+      "units": [
+        {
+          "name": "EnableScene",
+          "offset": 1609,
+          "length": 11,
+          "status": "reviewed",
+          "summary": "Clear the foreground handshake and reopen NMI processing with rendering enabled.",
+          "source": [
+            "game.asm:1293"
+          ],
+          "bank": "PRG 0"
+        }
+      ]
+    },
+    {
+      "id": "region-30",
+      "offset": 1620,
+      "length": 25,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 34372,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                0,
+                1
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "Matched writes to $2000/$FC and $2001/$FD then RTS. Companion JSR calls this and $887C before setting $0320 and returning. Static contract only, caller unknown.",
+        "label": "DisableRendering"
+      },
+      "status": "reviewed",
+      "summary": "Keep PPU register shadows in step when blanking the screen. External entry remains uncertain. This section also covers BlankAndStop.",
+      "source": [
+        "game.asm:1304"
+      ],
+      "units": [
+        {
+          "name": "DisableRendering",
+          "offset": 1620,
+          "length": 15,
+          "status": "reviewed",
+          "summary": "Keep PPU register shadows in step when blanking the screen. External entry remains uncertain.",
+          "source": [
+            "game.asm:1304"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "BlankAndStop",
+          "offset": 1635,
+          "length": 10,
+          "status": "reviewed",
+          "summary": "Local helper to end the scene while keeping the NMI lock set. No outside caller established.",
+          "source": [
+            "game.asm:1314"
+          ],
+          "bank": "PRG 0"
+        }
+      ]
+    },
+    {
+      "id": "region-36",
+      "offset": 1645,
+      "length": 450,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 34397,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                0,
+                1
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "Fixed NROM control flow from reset/NMI/IRQ and indexed handlers. $9B05 dispatches commands or movement, $AC32 selects ring drawing. Decoded instruction boundaries checked against data and sampled execution. Static reachability only.",
+        "label": null
+      },
+      "status": "reviewed",
+      "summary": "Poll Select and Start. The attract timer ticks once per 64 frames and clears both human controls on expiry. This section also covers DrawModeCursor.",
+      "source": [
+        "game.asm:1326"
+      ],
+      "units": [
+        {
+          "name": "TitleFrame",
+          "offset": 1645,
+          "length": 80,
+          "status": "reviewed",
+          "summary": "Poll Select and Start. The attract timer ticks once per 64 frames and clears both human controls on expiry.",
+          "source": [
+            "game.asm:1326"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "RosterFrame",
+          "offset": 1725,
+          "length": 30,
+          "status": "reviewed",
+          "summary": "Poll both selectors and refresh the markers. Restart music once the first three parts have stopped.",
+          "source": [
+            "game.asm:1366"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "FrameNmi",
+          "offset": 1755,
+          "length": 24,
+          "status": "reviewed",
+          "summary": "Save all registers. Locked frames skip scene work but still service sound.",
+          "source": [
+            "game.asm:1381"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "TransferSprites",
+          "offset": 1779,
+          "length": 38,
+          "status": "reviewed",
+          "summary": "DMA page two before dispatch by scene sign. Zero selects bout or results processing.",
+          "source": [
+            "game.asm:1398"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "RunArenaFrame",
+          "offset": 1817,
+          "length": 72,
+          "status": "reviewed",
+          "summary": "Refresh display state and advance play until a new Start press requests pause.",
+          "source": [
+            "game.asm:1418"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "ReleaseFrame",
+          "offset": 1889,
+          "length": 19,
+          "status": "reviewed",
+          "summary": "A completed scene stays locked until the foreground has set up its successor.",
+          "source": [
+            "game.asm:1452"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "ReturnFromInterrupt",
+          "offset": 1908,
+          "length": 1,
+          "status": "reviewed",
+          "summary": "IRQ points directly here. NMI falls through after restoring registers.",
+          "source": [
+            "game.asm:1466"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "StartOpeningCue",
+          "offset": 1909,
+          "length": 23,
+          "status": "reviewed",
+          "summary": "Start the two parts associated with the end of the opening delay.",
+          "source": [
+            "game.asm:1470"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "AdvanceBout",
+          "offset": 1932,
+          "length": 25,
+          "status": "reviewed",
+          "summary": "Count down the opening cue and drain both health values every 128 frames until a loss.",
+          "source": [
+            "game.asm:1485"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "StepArena",
+          "offset": 1957,
+          "length": 42,
+          "status": "reviewed",
+          "summary": "Resolve time, controls, movement and contact before composing poses and auxiliary sprites.",
+          "source": [
+            "game.asm:1501"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "TickAttract",
+          "offset": 1999,
+          "length": 18,
+          "status": "reviewed",
+          "summary": "During demo play expire the scene on the slower title timer.",
+          "source": [
+            "game.asm:1518"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "TogglePlayerCount",
+          "offset": 2017,
+          "length": 33,
+          "status": "reviewed",
+          "summary": "Select toggles solo play on its leading edge. Keep at least five timer ticks for the selection.",
+          "source": [
+            "game.asm:1530"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "DrawModeCursor",
+          "offset": 2050,
+          "length": 45,
+          "status": "reviewed",
+          "summary": "Slide the arrow left after a delay. Solo and versus use different rows.",
+          "source": [
+            "game.asm:1549"
+          ],
+          "bank": "PRG 0"
+        }
+      ]
+    },
+    {
+      "id": "region-4",
+      "offset": 2095,
+      "length": 24,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "Addressed C0-terminated tile runs including ROUND between display routines.",
+        "label": "PauseAndRoundMessages"
+      },
+      "status": "reviewed",
+      "summary": "Addressed runs replace the live banner during pause.",
+      "source": [
+        "game.asm:1580"
+      ],
+      "units": [
+        {
+          "name": "PauseAndRoundMessages",
+          "offset": 2095,
+          "length": 15,
+          "status": "reviewed",
+          "summary": "Addressed runs replace the live banner during pause.",
+          "source": [
+            "game.asm:1580"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "RoundLabel",
+          "offset": 2110,
+          "length": 9,
+          "status": "reviewed",
+          "summary": "Restore the round caption on resuming play.",
+          "source": [
+            "game.asm:1584"
+          ],
+          "bank": "PRG 0"
+        }
+      ]
+    },
+    {
+      "id": "region-37",
+      "offset": 2119,
+      "length": 487,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 34871,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                0,
+                1
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "Fixed NROM control flow from reset/NMI/IRQ and indexed handlers. $9B05 dispatches commands or movement, $AC32 selects ring drawing. Decoded instruction boundaries checked against data and sampled execution. Static reachability only.",
+        "label": null
+      },
+      "status": "reviewed",
+      "summary": "Restore the pause message each frame and keep polling for another Start edge. This section also covers BuildRosterSprites.",
+      "source": [
+        "game.asm:1592"
+      ],
+      "units": [
+        {
+          "name": "PauseFrame",
+          "offset": 2119,
+          "length": 17,
+          "status": "reviewed",
+          "summary": "Restore the pause message each frame and keep polling for another Start edge.",
+          "source": [
+            "game.asm:1592"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "CheckPauseEdge",
+          "offset": 2136,
+          "length": 19,
+          "status": "reviewed",
+          "summary": "Carry requests a pause toggle. Demo input instead ends the scene.",
+          "source": [
+            "game.asm:1602"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "CheckResultStart",
+          "offset": 2155,
+          "length": 17,
+          "status": "reviewed",
+          "summary": "Game over accepts a new Start press to return to initialization.",
+          "source": [
+            "game.asm:1617"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "CheckDemoSelect",
+          "offset": 2172,
+          "length": 16,
+          "status": "reviewed",
+          "summary": "Select cancels an automatic bout.",
+          "source": [
+            "game.asm:1628"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "EndScene",
+          "offset": 2188,
+          "length": 6,
+          "status": "reviewed",
+          "summary": "Signal completion to the waiting foreground with the sign bit set.",
+          "source": [
+            "game.asm:1639"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "PollArenaPads",
+          "offset": 2194,
+          "length": 34,
+          "status": "reviewed",
+          "summary": "In the third arena exchange the last pair of background colors according to frame bit one.",
+          "source": [
+            "game.asm:1646"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "PollRoster",
+          "offset": 2228,
+          "length": 12,
+          "status": "reviewed",
+          "summary": "In versus play process the second side before the first.",
+          "source": [
+            "game.asm:1669"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "ReadRosterChoice",
+          "offset": 2240,
+          "length": 59,
+          "status": "reviewed",
+          "summary": "A or Start locks the current slot with bit seven. Complete selection when both sides hold two places.",
+          "source": [
+            "game.asm:1679"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "ClearChoice",
+          "offset": 2299,
+          "length": 14,
+          "status": "reviewed",
+          "summary": "Find this cursor and remove it before looking for a free slot.",
+          "source": [
+            "game.asm:1709"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "ChooseRandomStart",
+          "offset": 2313,
+          "length": 6,
+          "status": "reviewed",
+          "summary": "Use a random starting point for an eight-slot circular search.",
+          "source": [
+            "game.asm:1720"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "FindNextFree",
+          "offset": 2319,
+          "length": 55,
+          "status": "reviewed",
+          "summary": "Wrap past slot seven and skip every occupied choice, including locked picks.",
+          "source": [
+            "game.asm:1726"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "LocateChoice",
+          "offset": 2374,
+          "length": 13,
+          "status": "reviewed",
+          "summary": "Search backward for the exact cursor or locked value in the comparison byte.",
+          "source": [
+            "game.asm:1762"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "TestRoundShortcut",
+          "offset": 2387,
+          "length": 67,
+          "status": "reviewed",
+          "summary": "On the solo roster hold B on pad one and A+B on pad two. Each fresh Up or Down on pad two changes the round within 1 to 255. Holding Up does not repeat. The arena stays unchanged.",
+          "source": [
+            "game.asm:1775"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "DrawChoiceArrows",
+          "offset": 2454,
+          "length": 72,
+          "status": "reviewed",
+          "summary": "Build eight four-byte sprite records in reverse order. Locked choices blink with frame bit four.",
+          "source": [
+            "game.asm:1815"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "BuildRosterSprites",
+          "offset": 2526,
+          "length": 80,
+          "status": "reviewed",
+          "summary": "Each portrait uses two rows of four sprites. Add 200 tile bytes and 50 attribute bytes after each portrait to reach the next page.",
+          "source": [
+            "game.asm:1863"
+          ],
+          "bank": "PRG 0"
+        }
+      ]
+    },
+    {
+      "id": "region-5",
+      "offset": 2606,
+      "length": 10,
+      "kind": "Text",
+      "phase1": {
+        "views": [],
+        "evidence": "One $21CD write of SELECT tiles with C0 terminator, selected at $80EE.",
+        "label": "SelectMessage"
+      },
+      "status": "reviewed",
+      "summary": "A single addressed SELECT caption at PPU $21CD ends with the stream terminator.",
+      "source": [
+        "game.asm:1912"
+      ],
+      "units": [
+        {
+          "name": "SelectMessage",
+          "offset": 2606,
+          "length": 10,
+          "status": "reviewed",
+          "summary": "A single addressed SELECT caption at PPU $21CD ends with the stream terminator.",
+          "source": [
+            "game.asm:1912"
+          ],
+          "bank": "PRG 0"
+        }
+      ]
+    },
+    {
+      "id": "region-38",
+      "offset": 2616,
+      "length": 341,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 35368,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                0,
+                1
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "Fixed NROM control flow from reset/NMI/IRQ and indexed handlers. $9B05 dispatches commands or movement, $AC32 selects ring drawing. Decoded instruction boundaries checked against data and sampled execution. Static reachability only.",
+        "label": null
+      },
+      "status": "reviewed",
+      "summary": "Refresh four clock digits across the nametable boundary only on divider rollover. Suppress negative time. This section also covers SubtractPlace.",
+      "source": [
+        "game.asm:1921"
+      ],
+      "units": [
+        {
+          "name": "DrawClock",
+          "offset": 2616,
+          "length": 54,
+          "status": "reviewed",
+          "summary": "Refresh four clock digits across the nametable boundary only on divider rollover. Suppress negative time.",
+          "source": [
+            "game.asm:1921"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "UpdateBoutEnd",
+          "offset": 2670,
+          "length": 71,
+          "status": "reviewed",
+          "summary": "With a loss pending, put the other fighter on hold first. Swap sides to queue the fall once the losing action permits it.",
+          "source": [
+            "game.asm:1949"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "TickClock",
+          "offset": 2741,
+          "length": 67,
+          "status": "reviewed",
+          "summary": "Count six frames per low digit. Borrow through digits with radices ten, six and ten before deciding the loser by control flags and health.",
+          "source": [
+            "game.asm:1997"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "DrawRoundBanner",
+          "offset": 2808,
+          "length": 31,
+          "status": "reviewed",
+          "summary": "Write the padded round number and append the addressed caption.",
+          "source": [
+            "game.asm:2034"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "DrawOverride",
+          "offset": 2839,
+          "length": 25,
+          "status": "reviewed",
+          "summary": "Show the manually chosen round only when the shortcut has set a value.",
+          "source": [
+            "game.asm:2050"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "PrintRound",
+          "offset": 2864,
+          "length": 19,
+          "status": "reviewed",
+          "summary": "Use the last two powers of ten to format an eight-bit round with a caller-selected blank tile.",
+          "source": [
+            "game.asm:2066"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "PrintScore",
+          "offset": 2883,
+          "length": 8,
+          "status": "reviewed",
+          "summary": "Start a full 24-bit conversion at the highest decimal place.",
+          "source": [
+            "game.asm:2079"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "SubtractPlace",
+          "offset": 2891,
+          "length": 66,
+          "status": "reviewed",
+          "summary": "Commit the trial difference only when all three bytes subtract without borrowing.",
+          "source": [
+            "game.asm:2087"
+          ],
+          "bank": "PRG 0"
+        }
+      ]
+    },
+    {
+      "id": "region-6",
+      "offset": 2957,
+      "length": 21,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "Seven little-endian 24-bit powers from ten million to ten. $8B3E subtracts each, stepping three until X=$15.",
+        "label": "DecimalPlaceValues"
+      },
+      "status": "reviewed",
+      "summary": "Seven little-endian 24-bit powers descend from ten million through ten. The final units digit needs no subtraction.",
+      "source": [
+        "game.asm:2131"
+      ],
+      "units": [
+        {
+          "name": "DecimalPlaceValues",
+          "offset": 2957,
+          "length": 21,
+          "status": "reviewed",
+          "summary": "Seven little-endian 24-bit powers descend from ten million through ten. The final units digit needs no subtraction.",
+          "source": [
+            "game.asm:2131"
+          ],
+          "bank": "PRG 0"
+        }
+      ]
+    },
+    {
+      "id": "region-39",
+      "offset": 2978,
+      "length": 349,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 35730,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                0,
+                1
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "Fixed NROM control flow from reset/NMI/IRQ and indexed handlers. $9B05 dispatches commands or movement, $AC32 selects ring drawing. Decoded instruction boundaries checked against data and sampled execution. Static reachability only.",
+        "label": null
+      },
+      "status": "reviewed",
+      "summary": "Write the optional second score, the record and the first score in separate vblank windows. This section also covers LocatePoseData.",
+      "source": [
+        "game.asm:2139"
+      ],
+      "units": [
+        {
+          "name": "DrawScores",
+          "offset": 2978,
+          "length": 93,
+          "status": "reviewed",
+          "summary": "Write the optional second score, the record and the first score in separate vblank windows.",
+          "source": [
+            "game.asm:2139"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "PrintScoreAtColumn",
+          "offset": 3071,
+          "length": 9,
+          "status": "reviewed",
+          "summary": "Finish the PPU address, emit all digits and restore scrolling.",
+          "source": [
+            "game.asm:2180"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "WaitVblank",
+          "offset": 3080,
+          "length": 13,
+          "status": "reviewed",
+          "summary": "Disable NMI in the control shadow and poll for the next blank.",
+          "source": [
+            "game.asm:2186"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "DrawSecondTeam",
+          "offset": 3093,
+          "length": 9,
+          "status": "reviewed",
+          "summary": "On solo defeat swap away from the winning CPU team and draw the human pair. The caller selects frame twelve for both tiles and packed attributes.",
+          "source": [
+            "game.asm:2197"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "DrawWinner",
+          "offset": 3102,
+          "length": 3,
+          "status": "reviewed",
+          "summary": "Convert the one-based winner to a team index.",
+          "source": [
+            "game.asm:2204"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "PrepareTeamPortraits",
+          "offset": 3105,
+          "length": 84,
+          "status": "reviewed",
+          "summary": "Look up the two roster IDs, then draw four rows of four cells per fighter. Use the selected bases directly, without adding a pose offset.",
+          "source": [
+            "game.asm:2210"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "DrawFourSprites",
+          "offset": 3189,
+          "length": 83,
+          "status": "reviewed",
+          "summary": "Read one packed attribute byte per row. Combine its high bits with the side palette and emit Y, tile, attributes and X.",
+          "source": [
+            "game.asm:2260"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "LocatePoseData",
+          "offset": 3272,
+          "length": 55,
+          "status": "reviewed",
+          "summary": "For fighter A, add 52 bytes per ID to the attribute base and 208 per ID to the tile base. Return both pointers.",
+          "source": [
+            "game.asm:2307"
+          ],
+          "bank": "PRG 0"
+        }
+      ]
+    },
+    {
+      "id": "region-7",
+      "offset": 3327,
+      "length": 76,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "Contiguous LE script starts ending at first payload $8D3B. $9AD8 scales the state index and $9ADC loads the script cursor. No claim that every masked index is valid.",
+        "label": "ActionScriptPointers"
+      },
+      "status": "reviewed",
+      "summary": "Thirty-eight little-endian starts. The six-bit selector mask admits more values than the table contains. Valid use of every index is unresolved.",
+      "source": [
+        "game.asm:2342"
+      ],
+      "units": [
+        {
+          "name": "ActionScriptPointers",
+          "offset": 3327,
+          "length": 76,
+          "status": "reviewed",
+          "summary": "Thirty-eight little-endian starts. The six-bit selector mask admits more values than the table contains. Valid use of every index is unresolved.",
+          "source": [
+            "game.asm:2342"
+          ],
+          "bank": "PRG 0"
+        }
+      ]
+    },
+    {
+      "id": "region-8",
+      "offset": 3403,
+      "length": 1276,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "Variable action streams with recurring control bytes, durations and signed displacement pairs. $9AEA interprets these through ($1A),Y before the command vector block.",
+        "label": "ActionScripts"
+      },
+      "status": "reviewed",
+      "summary": "Variable token streams mix lift and signed X pairs with single-byte commands and their arguments. Loops save relative offsets. Natural use of individual sequences is uncertain. Storage splits mark entry points, not proven exits. Hold for sixty ticks before releasing the other fighter and returning to idle.",
+      "source": [
+        "game.asm:2390"
+      ],
+      "units": [
+        {
+          "name": "ActionScripts",
+          "offset": 3403,
+          "length": 5,
+          "status": "reviewed",
+          "summary": "Variable token streams mix lift and signed X pairs with single-byte commands and their arguments. Loops save relative offsets. Natural use of individual sequences is uncertain. Storage splits mark entry points, not proven exits. Hold for sixty ticks before releasing the other fighter and returning to idle.",
+          "source": [
+            "game.asm:2390"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "StreamFall",
+          "offset": 3408,
+          "length": 28,
+          "status": "reviewed",
+          "summary": "Place pose six slightly below the ground, hold thirty ticks and change to pose twelve before the scene timer.",
+          "source": [
+            "game.asm:2395"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "StreamEndScene",
+          "offset": 3436,
+          "length": 49,
+          "status": "reviewed",
+          "summary": "Loop through alternating poses using a count of five. Storage boundaries alone do not guarantee termination.",
+          "source": [
+            "game.asm:2400"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "StreamTagFirst",
+          "offset": 3485,
+          "length": 9,
+          "status": "reviewed",
+          "summary": "Hold pose eleven while the two tag arcs each use a 21-tick counter.",
+          "source": [
+            "game.asm:2404"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "StreamTagSecond",
+          "offset": 3494,
+          "length": 9,
+          "status": "reviewed",
+          "summary": "The opposite tag path uses the lateral arcs with 24 ticks per leg.",
+          "source": [
+            "game.asm:2408"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "StreamReactionOne",
+          "offset": 3503,
+          "length": 23,
+          "status": "reviewed",
+          "summary": "Start with pose-six backward displacement. The shortest of the three catch reactions.",
+          "source": [
+            "game.asm:2412"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "StreamReactionTwo",
+          "offset": 3526,
+          "length": 44,
+          "status": "reviewed",
+          "summary": "Start with pose-six backward displacement and continue through the middle-length catch sequence.",
+          "source": [
+            "game.asm:2417"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "StreamReactionThree",
+          "offset": 3570,
+          "length": 75,
+          "status": "reviewed",
+          "summary": "A longer pose-six reaction begins with the same backward steps as the other catches.",
+          "source": [
+            "game.asm:2421"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "StreamOpponentImpact",
+          "offset": 3645,
+          "length": 76,
+          "status": "reviewed",
+          "summary": "Begin in pose six with repeated backward steps before the impact recovery.",
+          "source": [
+            "game.asm:2425"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "StreamProjectileHit",
+          "offset": 3721,
+          "length": 48,
+          "status": "reviewed",
+          "summary": "Align depth, wait eighty ticks, shake and start a pose-six reaction.",
+          "source": [
+            "game.asm:2429"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "StreamPowerFour",
+          "offset": 3769,
+          "length": 75,
+          "status": "reviewed",
+          "summary": "Begin in pose eight and rise while moving forward three units per sample.",
+          "source": [
+            "game.asm:2433"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "StreamPowerFive",
+          "offset": 3844,
+          "length": 38,
+          "status": "reviewed",
+          "summary": "Lift and advance three units per sample at first. The later pose-seven command uses the tile slot reserved on fighter five's page.",
+          "source": [
+            "game.asm:2438"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "StreamPowerOne",
+          "offset": 3882,
+          "length": 6,
+          "status": "reviewed",
+          "summary": "Pose five opens a sixteen-tick close attack window.",
+          "source": [
+            "game.asm:2442"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "StreamCloseAttack",
+          "offset": 3888,
+          "length": 40,
+          "status": "reviewed",
+          "summary": "Copy depth to the target before lifting and advancing one unit at a time.",
+          "source": [
+            "game.asm:2446"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "StreamCloseTarget",
+          "offset": 3928,
+          "length": 41,
+          "status": "reviewed",
+          "summary": "Pose twelve first rises in place, then moves backward while lifted.",
+          "source": [
+            "game.asm:2450"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "StreamPowerTwo",
+          "offset": 3969,
+          "length": 35,
+          "status": "reviewed",
+          "summary": "Repeat the launch-strike command in pose six before the remaining action steps.",
+          "source": [
+            "game.asm:2454"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "StreamPowerZero",
+          "offset": 4004,
+          "length": 105,
+          "status": "reviewed",
+          "summary": "Align depth and begin a pose-eight ascent. The next stored entry also supplies a possible continuation.",
+          "source": [
+            "game.asm:2459"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "StreamStrikeFinish",
+          "offset": 4109,
+          "length": 11,
+          "status": "reviewed",
+          "summary": "Wait thirty ticks, then hold pose zero for a longer interval.",
+          "source": [
+            "game.asm:2463"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "StreamTargetZero",
+          "offset": 4120,
+          "length": 105,
+          "status": "reviewed",
+          "summary": "Pose one rises in place at first. The stored range ends immediately before another entry.",
+          "source": [
+            "game.asm:2467"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "StreamTargetImpact",
+          "offset": 4225,
+          "length": 12,
+          "status": "reviewed",
+          "summary": "Align depth, shake for 120 ticks and move into the pose-six reaction.",
+          "source": [
+            "game.asm:2471"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "StreamJump",
+          "offset": 4237,
+          "length": 4,
+          "status": "reviewed",
+          "summary": "Pose eleven starts an arc. The repeating arc handler advances it through landing.",
+          "source": [
+            "game.asm:2475"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "StreamRebound",
+          "offset": 4241,
+          "length": 37,
+          "status": "reviewed",
+          "summary": "Begin in pose eleven with an eight-tick grab window, then change pose and wait.",
+          "source": [
+            "game.asm:2479"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "StreamImpact",
+          "offset": 4278,
+          "length": 19,
+          "status": "reviewed",
+          "summary": "Start in pose one with a descent in place before switching actions.",
+          "source": [
+            "game.asm:2483"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "StreamGrab",
+          "offset": 4297,
+          "length": 17,
+          "status": "reviewed",
+          "summary": "Hold pose one as lift decreases. The script eventually puts the actor into a hold.",
+          "source": [
+            "game.asm:2487"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "StreamStrike",
+          "offset": 4314,
+          "length": 13,
+          "status": "reviewed",
+          "summary": "Hold pose three for eight ticks before switching to pose eight and testing a standing grab.",
+          "source": [
+            "game.asm:2491"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "StreamFollowUp",
+          "offset": 4327,
+          "length": 7,
+          "status": "reviewed",
+          "summary": "Enable sliding, then use pose five during a timed catch attempt.",
+          "source": [
+            "game.asm:2495"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "StreamJumpStrike",
+          "offset": 4334,
+          "length": 59,
+          "status": "reviewed",
+          "summary": "Alternate air contact checks with short forward steps before the later jump samples.",
+          "source": [
+            "game.asm:2499"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "StreamLanding",
+          "offset": 4393,
+          "length": 24,
+          "status": "reviewed",
+          "summary": "Emit an effect below the fighter and shake for thirty ticks. Another pose sequence follows the first finish token.",
+          "source": [
+            "game.asm:2504"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "StreamUnassignedSix",
+          "offset": 4417,
+          "length": 5,
+          "status": "reviewed",
+          "summary": "Shake for thirty ticks and release the other side. No selector writer was found among the paired action setters or direct script stores.",
+          "source": [
+            "game.asm:2509"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "StreamRearGrab",
+          "offset": 4422,
+          "length": 11,
+          "status": "reviewed",
+          "summary": "Hold pose eight for eight ticks and pose nine for thirty before entering a hold.",
+          "source": [
+            "game.asm:2513"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "StreamRearTarget",
+          "offset": 4433,
+          "length": 52,
+          "status": "reviewed",
+          "summary": "Pause in pose six, move backward while lifted and continue through a separate reaction.",
+          "source": [
+            "game.asm:2517"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "StreamPowerThree",
+          "offset": 4485,
+          "length": 22,
+          "status": "reviewed",
+          "summary": "Align depth and pause in pose eight. Two pose commands select frame seven of fighter three during the powered rear grab.",
+          "source": [
+            "game.asm:2522"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "StreamTargetThree",
+          "offset": 4507,
+          "length": 85,
+          "status": "reviewed",
+          "summary": "Hold pose six briefly, then apply a large backward offset in pose twelve.",
+          "source": [
+            "game.asm:2526"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "StreamPowerSeven",
+          "offset": 4592,
+          "length": 12,
+          "status": "reviewed",
+          "summary": "Align depth and hold pose eight before the switch to pose zero.",
+          "source": [
+            "game.asm:2530"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "StreamTargetSeven",
+          "offset": 4604,
+          "length": 64,
+          "status": "reviewed",
+          "summary": "After a short wait the pose selector requests a vertical flip during displacement.",
+          "source": [
+            "game.asm:2534"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "StreamSlideBack",
+          "offset": 4668,
+          "length": 3,
+          "status": "reviewed",
+          "summary": "Pose three accompanies repeated backward motion. The slide timer controls the exit.",
+          "source": [
+            "game.asm:2538"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "StreamSlideForward",
+          "offset": 4671,
+          "length": 3,
+          "status": "reviewed",
+          "summary": "Pose one accompanies the forward leg of the slide.",
+          "source": [
+            "game.asm:2542"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "StreamShock",
+          "offset": 4674,
+          "length": 5,
+          "status": "reviewed",
+          "summary": "Shake for thirty ticks, deduct ten health and continue the periodic drain.",
+          "source": [
+            "game.asm:2546"
+          ],
+          "bank": "PRG 0"
+        }
+      ]
+    },
+    {
+      "id": "region-9",
+      "offset": 4679,
+      "length": 80,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "Range checks at $9AED admit $C8 through $EF. Forty LE handler addresses indexed after subtraction and doubling feed JMP ($1C).",
+        "label": "CommandVectors"
+      },
+      "status": "reviewed",
+      "summary": "Forty consecutive little-endian destinations in token order, from $C8 through $EF. Handlers either fetch again or yield a pose.",
+      "source": [
+        "game.asm:2555"
+      ],
+      "units": [
+        {
+          "name": "CommandVectors",
+          "offset": 4679,
+          "length": 80,
+          "status": "reviewed",
+          "summary": "Forty consecutive little-endian destinations in token order, from $C8 through $EF. Handlers either fetch again or yield a pose.",
+          "source": [
+            "game.asm:2555"
+          ],
+          "bank": "PRG 0"
+        }
+      ]
+    },
+    {
+      "id": "region-40",
+      "offset": 4759,
+      "length": 2598,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 37511,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                0,
+                1
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "Fixed NROM control flow from reset/NMI/IRQ and indexed handlers. $9B05 dispatches commands or movement, $AC32 selects ring drawing. Decoded instruction boundaries checked against data and sampled execution. Static reachability only.",
+        "label": null
+      },
+      "status": "reviewed",
+      "summary": "Play the opening cue and immediately fetch another script token. This section also covers PositionRow.",
+      "source": [
+        "game.asm:2602"
+      ],
+      "units": [
+        {
+          "name": "CueOpening",
+          "offset": 4759,
+          "length": 6,
+          "status": "reviewed",
+          "summary": "Play the opening cue and immediately fetch another script token.",
+          "source": [
+            "game.asm:2602"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "CueRing",
+          "offset": 4765,
+          "length": 6,
+          "status": "reviewed",
+          "summary": "Restore ring audio without consuming a frame.",
+          "source": [
+            "game.asm:2607"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "CountSceneExit",
+          "offset": 4771,
+          "length": 31,
+          "status": "reviewed",
+          "summary": "Signal completion on expiry. At 200 ticks force the opponent into the designated script.",
+          "source": [
+            "game.asm:2612"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "RiseAlongDepth",
+          "offset": 4802,
+          "length": 27,
+          "status": "reviewed",
+          "summary": "Increase lift by an accelerating amount as the ground position moves down one unit per frame.",
+          "source": [
+            "game.asm:2630"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "DescendAndTag",
+          "offset": 4829,
+          "length": 27,
+          "status": "reviewed",
+          "summary": "Reverse the depth step and reduce vertical speed until the tag countdown expires.",
+          "source": [
+            "game.asm:2645"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "ExchangePartner",
+          "offset": 4856,
+          "length": 68,
+          "status": "reviewed",
+          "summary": "Toggle the active team slot, restore health to 79 and update the palette while preserving the rendering pointers.",
+          "source": [
+            "game.asm:2661"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "RiseAcrossRing",
+          "offset": 4924,
+          "length": 40,
+          "status": "reviewed",
+          "summary": "Step twice in depth and use a sign-preserving shift for half-speed lift.",
+          "source": [
+            "game.asm:2705"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "DescendAcrossRing",
+          "offset": 4964,
+          "length": 40,
+          "status": "reviewed",
+          "summary": "Apply the signed half step in the opposite arc and share the partner exchange on expiry.",
+          "source": [
+            "game.asm:2729"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "EmitAtHeight",
+          "offset": 5004,
+          "length": 40,
+          "status": "reviewed",
+          "summary": "Add a script offset to ground Y minus lift and request an effect at twice the fixed-point X coordinate.",
+          "source": [
+            "game.asm:2755"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "TimedCloseAttack",
+          "offset": 5044,
+          "length": 40,
+          "status": "reviewed",
+          "summary": "Repeat for the countdown. Within eight horizontal units switch both actors to complementary scripts.",
+          "source": [
+            "game.asm:2781"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "TimedImpact",
+          "offset": 5084,
+          "length": 61,
+          "status": "reviewed",
+          "summary": "Like the close attack, with a longer stride and a contact effect at ground Y plus eight.",
+          "source": [
+            "game.asm:2802"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "LaunchStrike",
+          "offset": 5145,
+          "length": 18,
+          "status": "reviewed",
+          "summary": "Test contact and seed a two-unit forward jump with initial fall speed two.",
+          "source": [
+            "game.asm:2835"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "ContinueStrike",
+          "offset": 5163,
+          "length": 74,
+          "status": "reviewed",
+          "summary": "Contact suppresses further drift. Near the floor select pose six, then resolve landing or follow-through.",
+          "source": [
+            "game.asm:2846"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "SetActionTimer",
+          "offset": 5237,
+          "length": 8,
+          "status": "reviewed",
+          "summary": "Consume one byte for the per-side repeat countdown.",
+          "source": [
+            "game.asm:2890"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "MarkScriptLoop",
+          "offset": 5245,
+          "length": 10,
+          "status": "reviewed",
+          "summary": "Remember the iteration count and the offset immediately after it.",
+          "source": [
+            "game.asm:2897"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "LoopScript",
+          "offset": 5255,
+          "length": 9,
+          "status": "reviewed",
+          "summary": "Jump back to the saved offset until the count reaches zero.",
+          "source": [
+            "game.asm:2905"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "StepDownRing",
+          "offset": 5264,
+          "length": 15,
+          "status": "reviewed",
+          "summary": "Advance one token and move the ground anchor down six units.",
+          "source": [
+            "game.asm:2913"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "HoldPose",
+          "offset": 5279,
+          "length": 10,
+          "status": "reviewed",
+          "summary": "Revisit this token until the action timer runs down.",
+          "source": [
+            "game.asm:2922"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "ApplyFixedTable",
+          "offset": 5289,
+          "length": 20,
+          "status": "reviewed",
+          "summary": "Use the opponent as the recipient of the transfer from the fixed fighter table. Preserve the script offset.",
+          "source": [
+            "game.asm:2930"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "ShakeWhileWaiting",
+          "offset": 5309,
+          "length": 19,
+          "status": "reviewed",
+          "summary": "Retain this token and alternate horizontal displacement with frame parity.",
+          "source": [
+            "game.asm:2945"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "EnableSlide",
+          "offset": 5328,
+          "length": 7,
+          "status": "reviewed",
+          "summary": "Arm continued movement when the ice arena permits it.",
+          "source": [
+            "game.asm:2958"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "RepeatToken",
+          "offset": 5335,
+          "length": 1,
+          "status": "reviewed",
+          "summary": "Rewind Y to the opcode so the next frame executes it again.",
+          "source": [
+            "game.asm:2964"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "SaveScriptOffset",
+          "offset": 5336,
+          "length": 7,
+          "status": "reviewed",
+          "summary": "Save Y for the active side, returning the side in X and its four-byte field offset in Y.",
+          "source": [
+            "game.asm:2968"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "FinishAction",
+          "offset": 5343,
+          "length": 47,
+          "status": "reviewed",
+          "summary": "Clear action and lift. If a loss is pending, coordinate the losing script and the other side's hold.",
+          "source": [
+            "game.asm:2976"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "FinishInHold",
+          "offset": 5390,
+          "length": 13,
+          "status": "reviewed",
+          "summary": "Leave the actor in the hold state while clearing pose and checking for a loss.",
+          "source": [
+            "game.asm:3004"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "SetPose",
+          "offset": 5403,
+          "length": 8,
+          "status": "reviewed",
+          "summary": "Consume one frame selector and continue within this tick.",
+          "source": [
+            "game.asm:3013"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "ReleaseOpponent",
+          "offset": 5411,
+          "length": 15,
+          "status": "reviewed",
+          "summary": "Clear the opposite side's hold only if it still has that exact state.",
+          "source": [
+            "game.asm:3020"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "SlideBack",
+          "offset": 5426,
+          "length": 31,
+          "status": "reviewed",
+          "summary": "Repeat a backward step until timeout. A contact flag redirects the actor into a second timed action.",
+          "source": [
+            "game.asm:3032"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "SlideForward",
+          "offset": 5457,
+          "length": 24,
+          "status": "reviewed",
+          "summary": "Move forward until the slide ends, then clear the contact flag and return to idle.",
+          "source": [
+            "game.asm:3050"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "GroundImpact",
+          "offset": 5481,
+          "length": 44,
+          "status": "reviewed",
+          "summary": "Place an effect below the ground anchor and apply the opponent-indexed health transfer.",
+          "source": [
+            "game.asm:3064"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "CheckFrontRange",
+          "offset": 5525,
+          "length": 87,
+          "status": "reviewed",
+          "summary": "Require nearby depth, calculate the contact point for this facing and compare the directed gap with A. Carry means out of range.",
+          "source": [
+            "game.asm:3090"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "TimedGrab",
+          "offset": 5612,
+          "length": 104,
+          "status": "reviewed",
+          "summary": "Try a six-unit catch while the countdown lasts. On success set paired actions and prepare CPU reaction input.",
+          "source": [
+            "game.asm:3152"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "LaunchShortJump",
+          "offset": 5716,
+          "length": 15,
+          "status": "reviewed",
+          "summary": "Set the initial fall speed and move one unit horizontally.",
+          "source": [
+            "game.asm:3207"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "MoveFacing",
+          "offset": 5731,
+          "length": 26,
+          "status": "reviewed",
+          "summary": "Add or subtract A from the whole X coordinate using the current mirror flag.",
+          "source": [
+            "game.asm:3216"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "ContinueShortJump",
+          "offset": 5757,
+          "length": 79,
+          "status": "reviewed",
+          "summary": "Stop horizontal travel after contact and increase downward speed each frame.",
+          "source": [
+            "game.asm:3234"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "ForceAttackPose",
+          "offset": 5836,
+          "length": 6,
+          "status": "reviewed",
+          "summary": "Enter script fifteen through the shared action setter.",
+          "source": [
+            "game.asm:3282"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "ForceImpactPose",
+          "offset": 5842,
+          "length": 6,
+          "status": "reviewed",
+          "summary": "Enter the paired impact script through the same setter.",
+          "source": [
+            "game.asm:3288"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "CheckAirContact",
+          "offset": 5848,
+          "length": 106,
+          "status": "reviewed",
+          "summary": "Reject repeated hits. Require close depth, less than eight units forward and a lift difference below 24.",
+          "source": [
+            "game.asm:3295"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "TryAirStrike",
+          "offset": 5954,
+          "length": 44,
+          "status": "reviewed",
+          "summary": "Latch a hit, turn the opponent, and draw the effect relative to the attacker's elevated position.",
+          "source": [
+            "game.asm:3370"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "TryAirGrab",
+          "offset": 5998,
+          "length": 66,
+          "status": "reviewed",
+          "summary": "A catch restores two points before the table transfer. Select the transfer table from the opponent's contact state.",
+          "source": [
+            "game.asm:3396"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "ResolveCatch",
+          "offset": 6064,
+          "length": 53,
+          "status": "reviewed",
+          "summary": "Choose one of three opponent reactions by fighter ID, then restore the interrupted script cursor.",
+          "source": [
+            "game.asm:3435"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "SeedCpuEscape",
+          "offset": 6117,
+          "length": 39,
+          "status": "reviewed",
+          "summary": "For a computer side choose a reaction interval and synthesize alternating vertical directions.",
+          "source": [
+            "game.asm:3468"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "CheckFacingPair",
+          "offset": 6156,
+          "length": 110,
+          "status": "reviewed",
+          "summary": "Require opposing directions, nearby depth, a gap below thirteen and combined lift below twelve.",
+          "source": [
+            "game.asm:3496"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "TryStandingGrab",
+          "offset": 6266,
+          "length": 70,
+          "status": "reviewed",
+          "summary": "A miss requests a sound. On contact use the standing table and remap fighter IDs to the shared reactions.",
+          "source": [
+            "game.asm:3573"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "HoldCatchWindow",
+          "offset": 6336,
+          "length": 104,
+          "status": "reviewed",
+          "summary": "Repeat until timeout, checking the narrower nine-unit gap with both fighters facing in.",
+          "source": [
+            "game.asm:3612"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "ResolveNarrowCatch",
+          "offset": 6440,
+          "length": 51,
+          "status": "reviewed",
+          "summary": "Flash the contact, transfer health and put the opponent into a flagged reaction.",
+          "source": [
+            "game.asm:3681"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "AlignOpponentDepth",
+          "offset": 6491,
+          "length": 35,
+          "status": "reviewed",
+          "summary": "Copy the active depth fraction to the opposite side and place it one whole unit above.",
+          "source": [
+            "game.asm:3708"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "ChargeTenHealth",
+          "offset": 6526,
+          "length": 14,
+          "status": "reviewed",
+          "summary": "Deduct ten and enter the special action state before reading the next token.",
+          "source": [
+            "game.asm:3728"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "DrainAndShake",
+          "offset": 6540,
+          "length": 39,
+          "status": "reviewed",
+          "summary": "Drain a point every eight frames, hold an idle opponent and restart the audio cue when it ends.",
+          "source": [
+            "game.asm:3739"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "PlayContactCue",
+          "offset": 6579,
+          "length": 13,
+          "status": "reviewed",
+          "summary": "Restart the second channel at the contact stream.",
+          "source": [
+            "game.asm:3763"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "SetArcSpeed",
+          "offset": 6592,
+          "length": 7,
+          "status": "reviewed",
+          "summary": "Seed the scripted arc with an initial speed of eighteen.",
+          "source": [
+            "game.asm:3773"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "RunArc",
+          "offset": 6599,
+          "length": 43,
+          "status": "reviewed",
+          "summary": "Reexecute the arc while lift remains nonnegative. A landing allows 48 ticks of sliding.",
+          "source": [
+            "game.asm:3779"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "TransferToActor",
+          "offset": 6642,
+          "length": 2,
+          "status": "reviewed",
+          "summary": "Select the current side as recipient for the following indexed transfer.",
+          "source": [
+            "game.asm:3806"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "TransferHealth",
+          "offset": 6644,
+          "length": 30,
+          "status": "reviewed",
+          "summary": "Index the amount by the recipient's active fighter. Subtract it from the other side and cap the recipient at 99.",
+          "source": [
+            "game.asm:3811"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "ScoreTransfer",
+          "offset": 6674,
+          "length": 34,
+          "status": "reviewed",
+          "summary": "Shift the transfer amount left six for the score award. Preserve the facing flag across scoring.",
+          "source": [
+            "game.asm:3833"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "SetActorAction",
+          "offset": 6708,
+          "length": 10,
+          "status": "reviewed",
+          "summary": "Install Y as the actor's script selector and A as its state.",
+          "source": [
+            "game.asm:3855"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "SetOpponentAction",
+          "offset": 6718,
+          "length": 17,
+          "status": "reviewed",
+          "summary": "Use the opposite four-byte block and side index for the same change.",
+          "source": [
+            "game.asm:3863"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "FaceOpponentBack",
+          "offset": 6735,
+          "length": 15,
+          "status": "reviewed",
+          "summary": "Give the other fighter the complementary direction and update its stored slide direction too.",
+          "source": [
+            "game.asm:3876"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "AnimatePair",
+          "offset": 6750,
+          "length": 29,
+          "status": "reviewed",
+          "summary": "Use the normal sprite pages, processing side two before falling through to side one.",
+          "source": [
+            "game.asm:3887"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "AnimateSide",
+          "offset": 6779,
+          "length": 109,
+          "status": "reviewed",
+          "summary": "Compute both array offsets and depth order. Resolve the fighter's pose pages and facing before reading the action.",
+          "source": [
+            "game.asm:3903"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "LoadActionScript",
+          "offset": 6888,
+          "length": 16,
+          "status": "reviewed",
+          "summary": "Use six selector bits to fetch a little-endian base. The saved byte offset is relative to that base.",
+          "source": [
+            "game.asm:3970"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "NextToken",
+          "offset": 6904,
+          "length": 29,
+          "status": "reviewed",
+          "summary": "Commands from $C8 through $EF dispatch through forty words. All other values begin two-byte movement samples.",
+          "source": [
+            "game.asm:3982"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "JumpThroughVector",
+          "offset": 6933,
+          "length": 3,
+          "status": "reviewed",
+          "summary": "Also used by the movement dispatcher. The selected routine inherits the caller's stack frame.",
+          "source": [
+            "game.asm:4000"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "ReadMotionPair",
+          "offset": 6936,
+          "length": 29,
+          "status": "reviewed",
+          "summary": "The first byte sets lift. Reverse the second byte's horizontal delta when facing is clear.",
+          "source": [
+            "game.asm:4004"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "RenderPose",
+          "offset": 6965,
+          "length": 124,
+          "status": "reviewed",
+          "summary": "Resolve ring constraints. Offset pose pages by sixteen tile IDs and four packed attribute bytes per frame.",
+          "source": [
+            "game.asm:4024"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "TestVerticalFlip",
+          "offset": 7089,
+          "length": 82,
+          "status": "reviewed",
+          "summary": "A negative selector reverses row order and toggles each tile's vertical flip using a temporary buffer.",
+          "source": [
+            "game.asm:4100"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "PositionPose",
+          "offset": 7171,
+          "length": 89,
+          "status": "reviewed",
+          "summary": "Combine screen position, scrolling and shake. Draw the two ground markers only for positive lift.",
+          "source": [
+            "game.asm:4157"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "PositionRow",
+          "offset": 7260,
+          "length": 97,
+          "status": "reviewed",
+          "summary": "Step through four rows of four cells. Hide empty tiles and coordinates clipped by the screen boundary.",
+          "source": [
+            "game.asm:4212"
+          ],
+          "bank": "PRG 0"
+        }
+      ]
+    },
+    {
+      "id": "region-31",
+      "offset": 7357,
+      "length": 14,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 40109,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                0,
+                1
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "SEC and linked low/high SBC with writeback decrement the ($18,$19) pointer pair used at $9C31. RTS brackets separate routines. Static contract only, caller unknown.",
+        "label": "DecrementWord18"
+      },
+      "status": "reviewed",
+      "summary": "Subtract one from the scratch word with borrow. No caller established.",
+      "source": [
+        "game.asm:4281"
+      ],
+      "units": [
+        {
+          "name": "DecrementWord18",
+          "offset": 7357,
+          "length": 14,
+          "status": "reviewed",
+          "summary": "Subtract one from the scratch word with borrow. No caller established.",
+          "source": [
+            "game.asm:4281"
+          ],
+          "bank": "PRG 0"
+        }
+      ]
+    },
+    {
+      "id": "region-41",
+      "offset": 7371,
+      "length": 569,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 40123,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                0,
+                1
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "Fixed NROM control flow from reset/NMI/IRQ and indexed handlers. $9B05 dispatches commands or movement, $AC32 selects ring drawing. Decoded instruction boundaries checked against data and sampled execution. Static reachability only.",
+        "label": null
+      },
+      "status": "reviewed",
+      "summary": "A depth gap of at most seven enables contact. For eligible action states keep an eight-unit separation on X. This section also covers MirrorPose.",
+      "source": [
+        "game.asm:4297"
+      ],
+      "units": [
+        {
+          "name": "ResolveRing",
+          "offset": 7371,
+          "length": 85,
+          "status": "reviewed",
+          "summary": "A depth gap of at most seven enables contact. For eligible action states keep an eight-unit separation on X.",
+          "source": [
+            "game.asm:4297"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "SplitOverlap",
+          "offset": 7456,
+          "length": 62,
+          "status": "reviewed",
+          "summary": "Average the fixed-point coordinates and place the actors four units either side, preserving their order.",
+          "source": [
+            "game.asm:4352"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "ProjectActor",
+          "offset": 7518,
+          "length": 19,
+          "status": "reviewed",
+          "summary": "Copy the ground position. The unrestricted state bypasses the perspective bounds.",
+          "source": [
+            "game.asm:4391"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "ComputeRopeLimits",
+          "offset": 7537,
+          "length": 117,
+          "status": "reviewed",
+          "summary": "Divide the depth offset by six to widen the legal interval toward the front of the ring.",
+          "source": [
+            "game.asm:4402"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "TriggerRope",
+          "offset": 7654,
+          "length": 16,
+          "status": "reviewed",
+          "summary": "Save the nametable address for the ripple and restart its sound.",
+          "source": [
+            "game.asm:4468"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "ProjectX",
+          "offset": 7670,
+          "length": 51,
+          "status": "reviewed",
+          "summary": "Double the fixed-point horizontal coordinate into screen pixels and keep the ninth bit in the script field.",
+          "source": [
+            "game.asm:4480"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "ElectricContact",
+          "offset": 7721,
+          "length": 85,
+          "status": "reviewed",
+          "summary": "On the flashing ropes replace eligible actions with a shock and hold the other side if idle.",
+          "source": [
+            "game.asm:4511"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "StartRebound",
+          "offset": 7806,
+          "length": 17,
+          "status": "reviewed",
+          "summary": "Remember the rope side, reverse direction and restart with the rebound script.",
+          "source": [
+            "game.asm:4562"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "MirrorPose",
+          "offset": 7823,
+          "length": 117,
+          "status": "reviewed",
+          "summary": "Reverse each row of four sprite records, preserving X slots and toggling horizontal flip.",
+          "source": [
+            "game.asm:4573"
+          ],
+          "bank": "PRG 0"
+        }
+      ]
+    },
+    {
+      "id": "region-10",
+      "offset": 7940,
+      "length": 32,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "32 palette bytes copied backwards into $0300 by $8399 then sent to PPU $3F00.",
+        "label": "MenuPalette"
+      },
+      "status": "reviewed",
+      "summary": "Sixteen background and sixteen sprite colors, staged in RAM before a full palette upload.",
+      "source": [
+        "game.asm:4648"
+      ],
+      "units": [
+        {
+          "name": "MenuPalette",
+          "offset": 7940,
+          "length": 32,
+          "status": "reviewed",
+          "summary": "Sixteen background and sixteen sprite colors, staged in RAM before a full palette upload.",
+          "source": [
+            "game.asm:4648"
+          ],
+          "bank": "PRG 0"
+        }
+      ]
+    },
+    {
+      "id": "region-42",
+      "offset": 7972,
+      "length": 23,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 40724,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                0,
+                1
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "Fixed NROM control flow from reset/NMI/IRQ and indexed handlers. $9B05 dispatches commands or movement, $AC32 selects ring drawing. Decoded instruction boundaries checked against data and sampled execution. Static reachability only.",
+        "label": null
+      },
+      "status": "reviewed",
+      "summary": "Optional clipping hides a sprite when its X sign differs from the supplied reference.",
+      "source": [
+        "game.asm:4656"
+      ],
+      "units": [
+        {
+          "name": "ClipMirrorCell",
+          "offset": 7972,
+          "length": 23,
+          "status": "reviewed",
+          "summary": "Optional clipping hides a sprite when its X sign differs from the supplied reference.",
+          "source": [
+            "game.asm:4656"
+          ],
+          "bank": "PRG 0"
+        }
+      ]
+    },
+    {
+      "id": "region-11",
+      "offset": 7995,
+      "length": 32,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "16 LE vectors. $9F7F masks direction to four bits, doubles and loads the $9B05 trampoline pointer.",
+        "label": "DirectionVectors"
+      },
+      "status": "reviewed",
+      "summary": "Sixteen little-endian targets indexed by the Up, Down, Left and Right bits. Opposite directions can cancel one axis.",
+      "source": [
+        "game.asm:4679"
+      ],
+      "units": [
+        {
+          "name": "DirectionVectors",
+          "offset": 7995,
+          "length": 32,
+          "status": "reviewed",
+          "summary": "Sixteen little-endian targets indexed by the Up, Down, Left and Right bits. Opposite directions can cancel one axis.",
+          "source": [
+            "game.asm:4679"
+          ],
+          "bank": "PRG 0"
+        }
+      ]
+    },
+    {
+      "id": "region-43",
+      "offset": 8027,
+      "length": 1705,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 40779,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                0,
+                1
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "Fixed NROM control flow from reset/NMI/IRQ and indexed handlers. $9B05 dispatches commands or movement, $AC32 selects ring drawing. Decoded instruction boundaries checked against data and sampled execution. Static reachability only.",
+        "label": null
+      },
+      "status": "reviewed",
+      "summary": "Update side two then side one with the same direction decoder. This section also covers WriteColumnReverse.",
+      "source": [
+        "game.asm:4702"
+      ],
+      "units": [
+        {
+          "name": "MovePair",
+          "offset": 8027,
+          "length": 9,
+          "status": "reviewed",
+          "summary": "Update side two then side one with the same direction decoder.",
+          "source": [
+            "game.asm:4702"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "MoveSide",
+          "offset": 8036,
+          "length": 102,
+          "status": "reviewed",
+          "summary": "Point at the selected four-byte position. On ice, an armed countdown can reuse the previous direction without input.",
+          "source": [
+            "game.asm:4710"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "EndMovement",
+          "offset": 8138,
+          "length": 1,
+          "status": "reviewed",
+          "summary": "Neutral or unsupported direction combinations may return here directly.",
+          "source": [
+            "game.asm:4771"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "MoveRight",
+          "offset": 8139,
+          "length": 7,
+          "status": "reviewed",
+          "summary": "Advance the horizontal fixed-point word by the axial step.",
+          "source": [
+            "game.asm:4775"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "MoveLeft",
+          "offset": 8146,
+          "length": 7,
+          "status": "reviewed",
+          "summary": "Subtract the axial step from the horizontal word.",
+          "source": [
+            "game.asm:4781"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "MoveDown",
+          "offset": 8153,
+          "length": 7,
+          "status": "reviewed",
+          "summary": "Add the axial step to the depth word.",
+          "source": [
+            "game.asm:4787"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "MoveUp",
+          "offset": 8160,
+          "length": 7,
+          "status": "reviewed",
+          "summary": "Subtract the axial step from the depth word.",
+          "source": [
+            "game.asm:4793"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "MoveDownRight",
+          "offset": 8167,
+          "length": 8,
+          "status": "reviewed",
+          "summary": "The first addition leaves Y pointing at the horizontal word for the second.",
+          "source": [
+            "game.asm:4799"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "AddAxis",
+          "offset": 8175,
+          "length": 16,
+          "status": "reviewed",
+          "summary": "Add the two-byte step to the selected axis and advance Y by two.",
+          "source": [
+            "game.asm:4805"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "MoveUpRight",
+          "offset": 8191,
+          "length": 11,
+          "status": "reviewed",
+          "summary": "Subtract the diagonal step in depth and add it on X.",
+          "source": [
+            "game.asm:4818"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "MoveDownLeft",
+          "offset": 8202,
+          "length": 8,
+          "status": "reviewed",
+          "summary": "Add the diagonal step in depth and fall through for negative X.",
+          "source": [
+            "game.asm:4825"
+          ],
+          "bank": "PRG 0/1"
+        },
+        {
+          "name": "SubtractAxis",
+          "offset": 8210,
+          "length": 16,
+          "status": "reviewed",
+          "summary": "Subtract one fixed-point step and leave Y on the next axis.",
+          "source": [
+            "game.asm:4831"
+          ],
+          "bank": "PRG 1"
+        },
+        {
+          "name": "MoveUpLeft",
+          "offset": 8226,
+          "length": 11,
+          "status": "reviewed",
+          "summary": "Apply subtraction to both position words.",
+          "source": [
+            "game.asm:4844"
+          ],
+          "bank": "PRG 1"
+        },
+        {
+          "name": "AxialSpeed",
+          "offset": 8237,
+          "length": 69,
+          "status": "reviewed",
+          "summary": "Combine health and the side's tuning byte with a fighter-specific coefficient. Solo opponents receive a round adjustment.",
+          "source": [
+            "game.asm:4852"
+          ],
+          "bank": "PRG 1"
+        },
+        {
+          "name": "AddFighterSpeed",
+          "offset": 8306,
+          "length": 35,
+          "status": "reviewed",
+          "summary": "A powered fighter gains another fifty, saturating on overflow.",
+          "source": [
+            "game.asm:4892"
+          ],
+          "bank": "PRG 1"
+        },
+        {
+          "name": "DivideForSpeed",
+          "offset": 8341,
+          "length": 32,
+          "status": "reviewed",
+          "summary": "Divide the scratch word by the high-byte divisor in eight trials. Return a byte quotient and the remainder.",
+          "source": [
+            "game.asm:4914"
+          ],
+          "bank": "PRG 1"
+        },
+        {
+          "name": "MultiplyBytes",
+          "offset": 8373,
+          "length": 33,
+          "status": "reviewed",
+          "summary": "Shift the first factor out high bit first. Accumulate selected multiples of the second into a word.",
+          "source": [
+            "game.asm:4938"
+          ],
+          "bank": "PRG 1"
+        },
+        {
+          "name": "DivideStep",
+          "offset": 8406,
+          "length": 46,
+          "status": "reviewed",
+          "summary": "Divide a word by a byte with sixteen shift and subtract trials. Return the two-byte quotient in the step pair.",
+          "source": [
+            "game.asm:4962"
+          ],
+          "bank": "PRG 1"
+        },
+        {
+          "name": "DiagonalSpeed",
+          "offset": 8452,
+          "length": 7,
+          "status": "reviewed",
+          "summary": "Scale axial speed by 181 over 256 to approximate equal travel along diagonals.",
+          "source": [
+            "game.asm:4992"
+          ],
+          "bank": "PRG 1"
+        },
+        {
+          "name": "MultiplyStep",
+          "offset": 8459,
+          "length": 51,
+          "status": "reviewed",
+          "summary": "Form a 24-bit product of a word and a byte. Return the upper word and retain the low byte for address arithmetic.",
+          "source": [
+            "game.asm:4999"
+          ],
+          "bank": "PRG 1"
+        },
+        {
+          "name": "TrackCamera",
+          "offset": 8510,
+          "length": 47,
+          "status": "reviewed",
+          "summary": "Add both half-scale X positions, subtract the centering bias and clamp the camera to the ring.",
+          "source": [
+            "game.asm:5032"
+          ],
+          "bank": "PRG 1"
+        },
+        {
+          "name": "DivideDepth",
+          "offset": 8557,
+          "length": 34,
+          "status": "reviewed",
+          "summary": "Shift a byte divisor through eight trials and accumulate the quotient used for the sloping ropes.",
+          "source": [
+            "game.asm:5064"
+          ],
+          "bank": "PRG 1"
+        },
+        {
+          "name": "DrawPartner",
+          "offset": 8591,
+          "length": 209,
+          "status": "reviewed",
+          "summary": "The camera selects a corner and its inactive teammate. Assemble four rows from the second pose in that fighter's pages.",
+          "source": [
+            "game.asm:5089"
+          ],
+          "bank": "PRG 1"
+        },
+        {
+          "name": "LoadTeamPalette",
+          "offset": 8800,
+          "length": 3,
+          "status": "reviewed",
+          "summary": "Resolve a team slot to a roster ID before looking up its colors.",
+          "source": [
+            "game.asm:5204"
+          ],
+          "bank": "PRG 1"
+        },
+        {
+          "name": "LoadFighterPalette",
+          "offset": 8803,
+          "length": 12,
+          "status": "reviewed",
+          "summary": "Each fighter has a four-byte group in the sprite palette table.",
+          "source": [
+            "game.asm:5208"
+          ],
+          "bank": "PRG 1"
+        },
+        {
+          "name": "CopyPaletteGroup",
+          "offset": 8815,
+          "length": 17,
+          "status": "reviewed",
+          "summary": "Copy one group and back the destination up for the next palette.",
+          "source": [
+            "game.asm:5218"
+          ],
+          "bank": "PRG 1"
+        },
+        {
+          "name": "CheckActionButtons",
+          "offset": 8832,
+          "length": 89,
+          "status": "reviewed",
+          "summary": "Compare current accepted buttons with previous pad bits. A new B takes precedence over A on each side.",
+          "source": [
+            "game.asm:5233"
+          ],
+          "bank": "PRG 1"
+        },
+        {
+          "name": "HandleB",
+          "offset": 8921,
+          "length": 111,
+          "status": "reviewed",
+          "summary": "Powered IDs four and five have distinct scripts. Otherwise escape the drain state or pay two health to jump.",
+          "source": [
+            "game.asm:5284"
+          ],
+          "bank": "PRG 1"
+        },
+        {
+          "name": "HandleA",
+          "offset": 9032,
+          "length": 121,
+          "status": "reviewed",
+          "summary": "Powered ID six can launch a two-sprite projectile when the previous one has cleared.",
+          "source": [
+            "game.asm:5348"
+          ],
+          "bank": "PRG 1"
+        },
+        {
+          "name": "TestTagDistance",
+          "offset": 9153,
+          "length": 132,
+          "status": "reviewed",
+          "summary": "A nearby opponent prevents the corner tag. Otherwise test cooldown and the team's own corner bounds.",
+          "source": [
+            "game.asm:5410"
+          ],
+          "bank": "PRG 1"
+        },
+        {
+          "name": "TestRearRange",
+          "offset": 9285,
+          "length": 58,
+          "status": "reviewed",
+          "summary": "Close fighters facing the same way can enter paired scripts selected by power and ID.",
+          "source": [
+            "game.asm:5492"
+          ],
+          "bank": "PRG 1"
+        },
+        {
+          "name": "SetTargetAndClearSlide",
+          "offset": 9343,
+          "length": 48,
+          "status": "reviewed",
+          "summary": "Start the opponent's script and cancel lingering ice movement.",
+          "source": [
+            "game.asm:5526"
+          ],
+          "bank": "PRG 1"
+        },
+        {
+          "name": "SetActorAndClearSlide",
+          "offset": 9391,
+          "length": 11,
+          "status": "reviewed",
+          "summary": "Start the actor's script and disarm movement carryover.",
+          "source": [
+            "game.asm:5557"
+          ],
+          "bank": "PRG 1"
+        },
+        {
+          "name": "TestOpposedGrab",
+          "offset": 9402,
+          "length": 53,
+          "status": "reviewed",
+          "summary": "With opposing directions check the facing-relative gap and set a recovery delay from missing health.",
+          "source": [
+            "game.asm:5567"
+          ],
+          "bank": "PRG 1"
+        },
+        {
+          "name": "PlayNoiseIfFree",
+          "offset": 9455,
+          "length": 19,
+          "status": "reviewed",
+          "summary": "Leave a running noise part alone. Start the attack cue only for an idle channel.",
+          "source": [
+            "game.asm:5602"
+          ],
+          "bank": "PRG 1"
+        },
+        {
+          "name": "PlaySecondCue",
+          "offset": 9474,
+          "length": 13,
+          "status": "reviewed",
+          "summary": "Restart the short second-channel effect.",
+          "source": [
+            "game.asm:5616"
+          ],
+          "bank": "PRG 1"
+        },
+        {
+          "name": "SwapSides",
+          "offset": 9487,
+          "length": 9,
+          "status": "reviewed",
+          "summary": "Toggle X between side indices and Y between four-byte field offsets.",
+          "source": [
+            "game.asm:5626"
+          ],
+          "bank": "PRG 1"
+        },
+        {
+          "name": "ActiveFighterId",
+          "offset": 9496,
+          "length": 10,
+          "status": "reviewed",
+          "summary": "Resolve the active team member to a roster number and restore X to the side.",
+          "source": [
+            "game.asm:5636"
+          ],
+          "bank": "PRG 1"
+        },
+        {
+          "name": "UpdateRopes",
+          "offset": 9506,
+          "length": 9,
+          "status": "reviewed",
+          "summary": "Advance both sides' pending nametable animations.",
+          "source": [
+            "game.asm:5645"
+          ],
+          "bank": "PRG 1"
+        },
+        {
+          "name": "UpdateSideRope",
+          "offset": 9515,
+          "length": 23,
+          "status": "reviewed",
+          "summary": "Zero is inactive. The high bit chooses which side of the ring to redraw.",
+          "source": [
+            "game.asm:5652"
+          ],
+          "bank": "PRG 1"
+        },
+        {
+          "name": "DrawLeftRipple",
+          "offset": 9538,
+          "length": 81,
+          "status": "reviewed",
+          "summary": "Select a frame every four ticks. Use vertical PPU increments for the three unequal columns, then restore control.",
+          "source": [
+            "game.asm:5671"
+          ],
+          "bank": "PRG 1"
+        },
+        {
+          "name": "DrawRightRipple",
+          "offset": 9619,
+          "length": 90,
+          "status": "reviewed",
+          "summary": "Mirror the column address offsets and use the second vector group.",
+          "source": [
+            "game.asm:5712"
+          ],
+          "bank": "PRG 1"
+        },
+        {
+          "name": "WriteColumnReverse",
+          "offset": 9709,
+          "length": 23,
+          "status": "reviewed",
+          "summary": "Write Y plus one tiles in reverse order and advance the source by that count.",
+          "source": [
+            "game.asm:5758"
+          ],
+          "bank": "PRG 1"
+        }
+      ]
+    },
+    {
+      "id": "region-12",
+      "offset": 9732,
+      "length": 36,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "Two groups of LE references at $A5F4 and $A606 selected by $A539 and $A593. First tile payload starts at $A618.",
+        "label": "AnimationTilePointers"
+      },
+      "status": "reviewed",
+      "summary": "Nine left-rope frame pointers, with repeat references for the oscillation.",
+      "source": [
+        "game.asm:5780"
+      ],
+      "units": [
+        {
+          "name": "AnimationTilePointers",
+          "offset": 9732,
+          "length": 18,
+          "status": "reviewed",
+          "summary": "Nine left-rope frame pointers, with repeat references for the oscillation.",
+          "source": [
+            "game.asm:5780"
+          ],
+          "bank": "PRG 1"
+        },
+        {
+          "name": "RightRipplePointers",
+          "offset": 9750,
+          "length": 18,
+          "status": "reviewed",
+          "summary": "Nine right-rope frame pointers indexed by the same phase bits.",
+          "source": [
+            "game.asm:5784"
+          ],
+          "bank": "PRG 1"
+        }
+      ]
+    },
+    {
+      "id": "region-13",
+      "offset": 9768,
+      "length": 72,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "Six 12-byte tile groups referenced by preceding vectors and written to PPU via $A5DD.",
+        "label": "AnimationTiles"
+      },
+      "status": "reviewed",
+      "summary": "Six twelve-byte ripple patterns. Each supplies three vertical columns of three, five and four tiles, read backward per column.",
+      "source": [
+        "game.asm:5793"
+      ],
+      "units": [
+        {
+          "name": "AnimationTiles",
+          "offset": 9768,
+          "length": 72,
+          "status": "reviewed",
+          "summary": "Six twelve-byte ripple patterns. Each supplies three vertical columns of three, five and four tiles, read backward per column.",
+          "source": [
+            "game.asm:5793"
+          ],
+          "bank": "PRG 1"
+        }
+      ]
+    },
+    {
+      "id": "region-44",
+      "offset": 9840,
+      "length": 1204,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 42592,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                0,
+                1
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "Fixed NROM control flow from reset/NMI/IRQ and indexed handlers. $9B05 dispatches commands or movement, $AC32 selects ring drawing. Decoded instruction boundaries checked against data and sampled execution. Static reachability only.",
+        "label": null
+      },
+      "status": "reviewed",
+      "summary": "Cue sound even if both slots are occupied. X supplies orientation, Y the row and the scratch byte the world X. This section also covers ClearNametable.",
+      "source": [
+        "game.asm:5802"
+      ],
+      "units": [
+        {
+          "name": "SpawnImpact",
+          "offset": 9840,
+          "length": 46,
+          "status": "reviewed",
+          "summary": "Cue sound even if both slots are occupied. X supplies orientation, Y the row and the scratch byte the world X.",
+          "source": [
+            "game.asm:5802"
+          ],
+          "bank": "PRG 1"
+        },
+        {
+          "name": "DrawImpacts",
+          "offset": 9886,
+          "length": 7,
+          "status": "reviewed",
+          "summary": "Process two effect slots four bytes apart.",
+          "source": [
+            "game.asm:5834"
+          ],
+          "bank": "PRG 1"
+        },
+        {
+          "name": "DrawImpact",
+          "offset": 9893,
+          "length": 99,
+          "status": "reviewed",
+          "summary": "Pair two hardware sprites horizontally for a positive type or vertically for a negative type. Expire after thirty ticks.",
+          "source": [
+            "game.asm:5841"
+          ],
+          "bank": "PRG 1"
+        },
+        {
+          "name": "DrawHealth",
+          "offset": 9992,
+          "length": 135,
+          "status": "reviewed",
+          "summary": "A timed finish preserves both meters. Otherwise erase the losing side's five cells or draw a ready meter pair.",
+          "source": [
+            "game.asm:5894"
+          ],
+          "bank": "PRG 1"
+        },
+        {
+          "name": "StartPowerEvent",
+          "offset": 10127,
+          "length": 32,
+          "status": "reviewed",
+          "summary": "Crossing either threshold while idle starts a roaming source near the middle of the ring.",
+          "source": [
+            "game.asm:5969"
+          ],
+          "bank": "PRG 1"
+        },
+        {
+          "name": "UpdatePowerEvent",
+          "offset": 10159,
+          "length": 97,
+          "status": "reviewed",
+          "summary": "A fall cancels the event. Negative state moves the source, positive state moves the collectible.",
+          "source": [
+            "game.asm:5992"
+          ],
+          "bank": "PRG 1"
+        },
+        {
+          "name": "FlyPowerItem",
+          "offset": 10256,
+          "length": 52,
+          "status": "reviewed",
+          "summary": "Integrate signed fixed-point velocities and remove the item outside the camera or vertical limits.",
+          "source": [
+            "game.asm:6054"
+          ],
+          "bank": "PRG 1"
+        },
+        {
+          "name": "LaunchPowerItem",
+          "offset": 10308,
+          "length": 157,
+          "status": "reviewed",
+          "summary": "Aim at the side with lower health, favoring side two on ties. Frame parity chooses travel from above or below.",
+          "source": [
+            "game.asm:6088"
+          ],
+          "bank": "PRG 1"
+        },
+        {
+          "name": "NextRandomByte",
+          "offset": 10465,
+          "length": 24,
+          "status": "reviewed",
+          "summary": "Read through a rolling pointer, constraining its next address to the lower NROM window. Choices depend on the call sequence.",
+          "source": [
+            "game.asm:6179"
+          ],
+          "bank": "PRG 1"
+        },
+        {
+          "name": "DrawPowerEvent",
+          "offset": 10489,
+          "length": 96,
+          "status": "reviewed",
+          "summary": "Hide all three sprites while idle. Draw the source as a pair and cycle the flying item's palette.",
+          "source": [
+            "game.asm:6197"
+          ],
+          "bank": "PRG 1"
+        },
+        {
+          "name": "CheckPickups",
+          "offset": 10585,
+          "length": 9,
+          "status": "reviewed",
+          "summary": "Give the second side first chance at the flying item.",
+          "source": [
+            "game.asm:6249"
+          ],
+          "bank": "PRG 1"
+        },
+        {
+          "name": "CheckSidePickup",
+          "offset": 10594,
+          "length": 64,
+          "status": "reviewed",
+          "summary": "Test a small box above the ground point. Restore twenty health up to 99 and grant 150 power ticks.",
+          "source": [
+            "game.asm:6257"
+          ],
+          "bank": "PRG 1"
+        },
+        {
+          "name": "TickStatus",
+          "offset": 10658,
+          "length": 12,
+          "status": "reviewed",
+          "summary": "Power and tag cooldowns count down once per four frames.",
+          "source": [
+            "game.asm:6297"
+          ],
+          "bank": "PRG 1"
+        },
+        {
+          "name": "TickSideStatus",
+          "offset": 10670,
+          "length": 13,
+          "status": "reviewed",
+          "summary": "Stop each countdown at zero.",
+          "source": [
+            "game.asm:6306"
+          ],
+          "bank": "PRG 1"
+        },
+        {
+          "name": "UpdateProjectile",
+          "offset": 10683,
+          "length": 45,
+          "status": "reviewed",
+          "summary": "Travel three pixels per frame. A negative state leaves the projectile flickering in place after contact.",
+          "source": [
+            "game.asm:6319"
+          ],
+          "bank": "PRG 1"
+        },
+        {
+          "name": "FlipProjectile",
+          "offset": 10728,
+          "length": 39,
+          "status": "reviewed",
+          "summary": "Alternate both halves' horizontal flip every fourth frame.",
+          "source": [
+            "game.asm:6348"
+          ],
+          "bank": "PRG 1"
+        },
+        {
+          "name": "TestProjectileHit",
+          "offset": 10767,
+          "length": 87,
+          "status": "reviewed",
+          "summary": "Compare against the target's elevated Y and half-scale X. Begin paired scripts on contact.",
+          "source": [
+            "game.asm:6372"
+          ],
+          "bank": "PRG 1"
+        },
+        {
+          "name": "ReadPads",
+          "offset": 10854,
+          "length": 13,
+          "status": "reviewed",
+          "summary": "Latch both controllers and read port one before falling through to port two.",
+          "source": [
+            "game.asm:6421"
+          ],
+          "bank": "PRG 1"
+        },
+        {
+          "name": "ReadPad",
+          "offset": 10867,
+          "length": 31,
+          "status": "reviewed",
+          "summary": "Save the old mask and shift eight serial bits into button order. Substitute computer decisions for automatic sides in play.",
+          "source": [
+            "game.asm:6431"
+          ],
+          "bank": "PRG 1"
+        },
+        {
+          "name": "FilterButtons",
+          "offset": 10898,
+          "length": 75,
+          "status": "reviewed",
+          "summary": "Action ranges permit all input, directions, face buttons, B, A or no input.",
+          "source": [
+            "game.asm:6449"
+          ],
+          "bank": "PRG 1"
+        },
+        {
+          "name": "EnableRendering",
+          "offset": 10973,
+          "length": 15,
+          "status": "reviewed",
+          "summary": "Show background and sprites and enable NMI with the background pattern table at $1000.",
+          "source": [
+            "game.asm:6498"
+          ],
+          "bank": "PRG 1"
+        },
+        {
+          "name": "ClearScreens",
+          "offset": 10988,
+          "length": 19,
+          "status": "reviewed",
+          "summary": "Blank rendering and clear both horizontally adjacent nametables.",
+          "source": [
+            "game.asm:6508"
+          ],
+          "bank": "PRG 1"
+        },
+        {
+          "name": "ClearNametable",
+          "offset": 11007,
+          "length": 37,
+          "status": "reviewed",
+          "summary": "Write 960 blank tiles followed by 64 zero attributes, starting on PPU page A.",
+          "source": [
+            "game.asm:6519"
+          ],
+          "bank": "PRG 1"
+        }
+      ]
+    },
+    {
+      "id": "region-14",
+      "offset": 11044,
+      "length": 48,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "Three 16-color backgrounds. $AB87 shifts ring selector four times and copies sixteen bytes into $0300.",
+        "label": "RingPalettes"
+      },
+      "status": "reviewed",
+      "summary": "Three sets of sixteen background colors indexed by arena. The last two colors of the electric ring alternate during play.",
+      "source": [
+        "game.asm:6547"
+      ],
+      "units": [
+        {
+          "name": "RingPalettes",
+          "offset": 11044,
+          "length": 48,
+          "status": "reviewed",
+          "summary": "Three sets of sixteen background colors indexed by arena. The last two colors of the electric ring alternate during play.",
+          "source": [
+            "game.asm:6547"
+          ],
+          "bank": "PRG 1"
+        }
+      ]
+    },
+    {
+      "id": "region-15",
+      "offset": 11092,
+      "length": 36,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "Eight wrestler palettes indexed by ID times four at $A250 and one common four-color group loaded at $AB70.",
+        "label": "SpritePalettes"
+      },
+      "status": "reviewed",
+      "summary": "Eight four-color groups selected by roster number.",
+      "source": [
+        "game.asm:6555"
+      ],
+      "units": [
+        {
+          "name": "SpritePalettes",
+          "offset": 11092,
+          "length": 32,
+          "status": "reviewed",
+          "summary": "Eight four-color groups selected by roster number.",
+          "source": [
+            "game.asm:6555"
+          ],
+          "bank": "PRG 1"
+        },
+        {
+          "name": "SharedColors",
+          "offset": 11124,
+          "length": 4,
+          "status": "reviewed",
+          "summary": "Common sprite colors copied to the last palette group.",
+          "source": [
+            "game.asm:6559"
+          ],
+          "bank": "PRG 1"
+        }
+      ]
+    },
+    {
+      "id": "region-45",
+      "offset": 11128,
+      "length": 143,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 43880,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                0,
+                1
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "Fixed NROM control flow from reset/NMI/IRQ and indexed handlers. $9B05 dispatches commands or movement, $AC32 selects ring drawing. Decoded instruction boundaries checked against data and sampled execution. Static reachability only.",
+        "label": null
+      },
+      "status": "reviewed",
+      "summary": "Stage the shared colors and three team groups, then index a sixteen-color background by arena. This section also covers RestoreScroll.",
+      "source": [
+        "game.asm:6568"
+      ],
+      "units": [
+        {
+          "name": "LoadRingColors",
+          "offset": 11128,
+          "length": 59,
+          "status": "reviewed",
+          "summary": "Stage the shared colors and three team groups, then index a sixteen-color background by arena.",
+          "source": [
+            "game.asm:6568"
+          ],
+          "bank": "PRG 1"
+        },
+        {
+          "name": "RepeatBackdrop",
+          "offset": 11187,
+          "length": 14,
+          "status": "reviewed",
+          "summary": "Replicate the universal color across the first entry of each four-color group.",
+          "source": [
+            "game.asm:6603"
+          ],
+          "bank": "PRG 1"
+        },
+        {
+          "name": "UploadPalette",
+          "offset": 11201,
+          "length": 51,
+          "status": "reviewed",
+          "summary": "Temporarily blank rendering, stream all 32 colors to palette RAM and reset the PPU address latch.",
+          "source": [
+            "game.asm:6616"
+          ],
+          "bank": "PRG 1"
+        },
+        {
+          "name": "RestoreScroll",
+          "offset": 11252,
+          "length": 19,
+          "status": "reviewed",
+          "summary": "Reestablish both scroll writes and the shadowed control value after VRAM access.",
+          "source": [
+            "game.asm:6641"
+          ],
+          "bank": "PRG 1"
+        }
+      ]
+    },
+    {
+      "id": "region-32",
+      "offset": 11271,
+      "length": 5,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 44023,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                0,
+                1
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "Four accumulator shifts and RTS form A >> 4 between independent routine boundaries. Same extraction sequence at $9AC6 and $AFFB. Static contract only, caller unknown.",
+        "label": "HighNibble"
+      },
+      "status": "reviewed",
+      "summary": "Return the upper four bits in the low nibble. Caller unknown.",
+      "source": [
+        "game.asm:6656"
+      ],
+      "units": [
+        {
+          "name": "HighNibble",
+          "offset": 11271,
+          "length": 5,
+          "status": "reviewed",
+          "summary": "Return the upper four bits in the low nibble. Caller unknown.",
+          "source": [
+            "game.asm:6656"
+          ],
+          "bank": "PRG 1"
+        }
+      ]
+    },
+    {
+      "id": "region-46",
+      "offset": 11276,
+      "length": 57,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 44028,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                0,
+                1
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "Fixed NROM control flow from reset/NMI/IRQ and indexed handlers. $9B05 dispatches commands or movement, $AC32 selects ring drawing. Decoded instruction boundaries checked against data and sampled execution. Static reachability only.",
+        "label": null
+      },
+      "status": "reviewed",
+      "summary": "Write the offscreen value throughout both hardware OAM and its DMA source. This section also covers DrawArena.",
+      "source": [
+        "game.asm:6668"
+      ],
+      "units": [
+        {
+          "name": "HideSprites",
+          "offset": 11276,
+          "length": 17,
+          "status": "reviewed",
+          "summary": "Write the offscreen value throughout both hardware OAM and its DMA source.",
+          "source": [
+            "game.asm:6668"
+          ],
+          "bank": "PRG 1"
+        },
+        {
+          "name": "DrawArena",
+          "offset": 11293,
+          "length": 40,
+          "status": "reviewed",
+          "summary": "Decode consecutive screen halves and dispatch through the arena-specific attribute or overlay routine.",
+          "source": [
+            "game.asm:6681"
+          ],
+          "bank": "PRG 1"
+        }
+      ]
+    },
+    {
+      "id": "region-16",
+      "offset": 11333,
+      "length": 6,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "Three LE targets selected by doubled $0326 at $AC23. $84EE clamps the ring index to two.",
+        "label": "RingDrawVectors"
+      },
+      "status": "reviewed",
+      "summary": "Normal and ice share the first routine. The third arena also needs a vertical overlay.",
+      "source": [
+        "game.asm:6706"
+      ],
+      "units": [
+        {
+          "name": "RingDrawVectors",
+          "offset": 11333,
+          "length": 6,
+          "status": "reviewed",
+          "summary": "Normal and ice share the first routine. The third arena also needs a vertical overlay.",
+          "source": [
+            "game.asm:6706"
+          ],
+          "bank": "PRG 1"
+        }
+      ]
+    },
+    {
+      "id": "region-47",
+      "offset": 11339,
+      "length": 130,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 44091,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                0,
+                1
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "Fixed NROM control flow from reset/NMI/IRQ and indexed handlers. $9B05 dispatches commands or movement, $AC32 selects ring drawing. Decoded instruction boundaries checked against data and sampled execution. Static reachability only.",
+        "label": null
+      },
+      "status": "reviewed",
+      "summary": "Select the first pair of attribute blocks. This section also covers ExpandRun.",
+      "source": [
+        "game.asm:6716"
+      ],
+      "units": [
+        {
+          "name": "DrawStandardAttributes",
+          "offset": 11339,
+          "length": 8,
+          "status": "reviewed",
+          "summary": "Select the first pair of attribute blocks.",
+          "source": [
+            "game.asm:6716"
+          ],
+          "bank": "PRG 1"
+        },
+        {
+          "name": "DrawAttributePair",
+          "offset": 11347,
+          "length": 9,
+          "status": "reviewed",
+          "summary": "Stream to the final 64 bytes of both nametables, advancing the common source.",
+          "source": [
+            "game.asm:6723"
+          ],
+          "bank": "PRG 1"
+        },
+        {
+          "name": "DrawAttributes",
+          "offset": 11356,
+          "length": 22,
+          "status": "reviewed",
+          "summary": "A gives the destination page. Each byte colors a block of four quadrants.",
+          "source": [
+            "game.asm:6730"
+          ],
+          "bank": "PRG 1"
+        },
+        {
+          "name": "DrawAlternateArena",
+          "offset": 11378,
+          "length": 22,
+          "status": "reviewed",
+          "summary": "Select the second pair and add the vertical tile overlay.",
+          "source": [
+            "game.asm:6744"
+          ],
+          "bank": "PRG 1"
+        },
+        {
+          "name": "DrawNametableStream",
+          "offset": 11400,
+          "length": 10,
+          "status": "reviewed",
+          "summary": "Begin at row two of the specified nametable.",
+          "source": [
+            "game.asm:6757"
+          ],
+          "bank": "PRG 1"
+        },
+        {
+          "name": "ReadTileToken",
+          "offset": 11410,
+          "length": 6,
+          "status": "reviewed",
+          "summary": "A terminator advances past the stream. Other bytes are literals or repeat commands with a following count.",
+          "source": [
+            "game.asm:6765"
+          ],
+          "bank": "PRG 1"
+        },
+        {
+          "name": "AdvanceSource",
+          "offset": 11416,
+          "length": 31,
+          "status": "reviewed",
+          "summary": "Increment the source pointer across page boundaries.",
+          "source": [
+            "game.asm:6771"
+          ],
+          "bank": "PRG 1"
+        },
+        {
+          "name": "ExpandRun",
+          "offset": 11447,
+          "length": 22,
+          "status": "reviewed",
+          "summary": "Index the repeated tile by token minus $B8. Count zero wraps through 256 writes.",
+          "source": [
+            "game.asm:6792"
+          ],
+          "bank": "PRG 1"
+        }
+      ]
+    },
+    {
+      "id": "region-17",
+      "offset": 11469,
+      "length": 12,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "Tile values for $B8..$C3 repeat tokens at $ACAA. $C0 terminates first. DEX loop exit guarantees BEQ at $ACBB, excluding fallthrough.",
+        "label": "RepeatedTiles"
+      },
+      "status": "reviewed",
+      "summary": "Twelve tile substitutions for $B8 through $C3. The $C0 terminator wins before lookup. The run loop exits with zero set, branching past any possible fallthrough.",
+      "source": [
+        "game.asm:6813"
+      ],
+      "units": [
+        {
+          "name": "RepeatedTiles",
+          "offset": 11469,
+          "length": 12,
+          "status": "reviewed",
+          "summary": "Twelve tile substitutions for $B8 through $C3. The $C0 terminator wins before lookup. The run loop exits with zero set, branching past any possible fallthrough.",
+          "source": [
+            "game.asm:6813"
+          ],
+          "bank": "PRG 1"
+        }
+      ]
+    },
+    {
+      "id": "region-48",
+      "offset": 11481,
+      "length": 364,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 44233,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                0,
+                1
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "Fixed NROM control flow from reset/NMI/IRQ and indexed handlers. $9B05 dispatches commands or movement, $AC32 selects ring drawing. Decoded instruction boundaries checked against data and sampled execution. Static reachability only.",
+        "label": null
+      },
+      "status": "reviewed",
+      "summary": "Advance the second scratch pointer by one byte including page carry. This section also covers RandomCpuTurn.",
+      "source": [
+        "game.asm:6821"
+      ],
+      "units": [
+        {
+          "name": "AdvanceSecondPointer",
+          "offset": 11481,
+          "length": 14,
+          "status": "reviewed",
+          "summary": "Advance the second scratch pointer by one byte including page carry.",
+          "source": [
+            "game.asm:6821"
+          ],
+          "bank": "PRG 1"
+        },
+        {
+          "name": "AdvanceThirdPointer",
+          "offset": 11495,
+          "length": 14,
+          "status": "reviewed",
+          "summary": "Advance the packed attribute cursor with page carry.",
+          "source": [
+            "game.asm:6832"
+          ],
+          "bank": "PRG 1"
+        },
+        {
+          "name": "DrawVerticalRuns",
+          "offset": 11509,
+          "length": 16,
+          "status": "reviewed",
+          "summary": "Temporarily select a stride of 32 between data writes.",
+          "source": [
+            "game.asm:6843"
+          ],
+          "bank": "PRG 1"
+        },
+        {
+          "name": "DrawAddressedRuns",
+          "offset": 11525,
+          "length": 36,
+          "status": "reviewed",
+          "summary": "The leading count covers big-endian PPU addresses, each followed by one terminated tile stream.",
+          "source": [
+            "game.asm:6855"
+          ],
+          "bank": "PRG 1"
+        },
+        {
+          "name": "SimulatePad",
+          "offset": 11561,
+          "length": 29,
+          "status": "reviewed",
+          "summary": "Combine computer direction and attack choices while retaining physical Select and Start.",
+          "source": [
+            "game.asm:6874"
+          ],
+          "bank": "PRG 1"
+        },
+        {
+          "name": "ChooseCpuDirection",
+          "offset": 11590,
+          "length": 94,
+          "status": "reviewed",
+          "summary": "React to airborne opponents or keep a prior direction during the hold interval. Low health encourages retreat.",
+          "source": [
+            "game.asm:6894"
+          ],
+          "bank": "PRG 1"
+        },
+        {
+          "name": "ChasePower",
+          "offset": 11684,
+          "length": 46,
+          "status": "reviewed",
+          "summary": "Give a flying pickup priority over approaching the other wrestler.",
+          "source": [
+            "game.asm:6950"
+          ],
+          "bank": "PRG 1"
+        },
+        {
+          "name": "ApproachOpponent",
+          "offset": 11730,
+          "length": 84,
+          "status": "reviewed",
+          "summary": "Compare both axes. Move diagonally at range, switching to the larger gap for fine alignment.",
+          "source": [
+            "game.asm:6980"
+          ],
+          "bank": "PRG 1"
+        },
+        {
+          "name": "RandomCpuTurn",
+          "offset": 11814,
+          "length": 31,
+          "status": "reviewed",
+          "summary": "At sixteen-frame boundaries choose a temporary direction or retreat below fifty health.",
+          "source": [
+            "game.asm:7031"
+          ],
+          "bank": "PRG 1"
+        }
+      ]
+    },
+    {
+      "id": "region-18",
+      "offset": 11845,
+      "length": 16,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "Random low nibble from $AE2C indexes sixteen directional masks for $15.",
+        "label": "CpuDirectionChoices"
+      },
+      "status": "reviewed",
+      "summary": "Sixteen pad masks chosen with the low nibble of a rolling ROM read. Repeated entries weight the result.",
+      "source": [
+        "game.asm:7054"
+      ],
+      "units": [
+        {
+          "name": "CpuDirectionChoices",
+          "offset": 11845,
+          "length": 16,
+          "status": "reviewed",
+          "summary": "Sixteen pad masks chosen with the low nibble of a rolling ROM read. Repeated entries weight the result.",
+          "source": [
+            "game.asm:7054"
+          ],
+          "bank": "PRG 1"
+        }
+      ]
+    },
+    {
+      "id": "region-49",
+      "offset": 11861,
+      "length": 242,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 44613,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                0,
+                1
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "Fixed NROM control flow from reset/NMI/IRQ and indexed handlers. $9B05 dispatches commands or movement, $AC32 selects ring drawing. Decoded instruction boundaries checked against data and sampled execution. Static reachability only.",
+        "label": null
+      },
+      "status": "reviewed",
+      "summary": "Set a long direction hold and choose the diagonal toward the side's home corner. This section also covers SilenceAudio.",
+      "source": [
+        "game.asm:7062"
+      ],
+      "units": [
+        {
+          "name": "RetreatToCorner",
+          "offset": 11861,
+          "length": 17,
+          "status": "reviewed",
+          "summary": "Set a long direction hold and choose the diagonal toward the side's home corner.",
+          "source": [
+            "game.asm:7062"
+          ],
+          "bank": "PRG 1"
+        },
+        {
+          "name": "AlignCpu",
+          "offset": 11878,
+          "length": 69,
+          "status": "reviewed",
+          "summary": "Retain signed differences for choosing direction and absolute magnitudes for the hold time.",
+          "source": [
+            "game.asm:7076"
+          ],
+          "bank": "PRG 1"
+        },
+        {
+          "name": "ChooseCpuButtons",
+          "offset": 11947,
+          "length": 102,
+          "status": "reviewed",
+          "summary": "On even frames consider a corner tag, close-range A or a jump. The drain state requests B directly.",
+          "source": [
+            "game.asm:7124"
+          ],
+          "bank": "PRG 1"
+        },
+        {
+          "name": "TestPoweredButton",
+          "offset": 12049,
+          "length": 36,
+          "status": "reviewed",
+          "summary": "Once per 64 frames use the fighter's special button if powered.",
+          "source": [
+            "game.asm:7187"
+          ],
+          "bank": "PRG 1"
+        },
+        {
+          "name": "SilenceAudio",
+          "offset": 12085,
+          "length": 18,
+          "status": "reviewed",
+          "summary": "Disable the APU and mark all four channel cursors stopped.",
+          "source": [
+            "game.asm:7209"
+          ],
+          "bank": "PRG 1"
+        }
+      ]
+    },
+    {
+      "id": "region-33",
+      "offset": 12103,
+      "length": 4,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 44855,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                0,
+                1
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "Tests demo flag $E9, branching to the preceding RTS or entering $AF3B channel update. Same flag gates sound logic at $B062. Static contract only, caller unknown.",
+        "label": "CheckDemoBeforeAudio"
+      },
+      "status": "reviewed",
+      "summary": "An alternate entry skips audio during demonstrations. NMI enters below this guard.",
+      "source": [
+        "game.asm:7226"
+      ],
+      "units": [
+        {
+          "name": "CheckDemoBeforeAudio",
+          "offset": 12103,
+          "length": 4,
+          "status": "reviewed",
+          "summary": "An alternate entry skips audio during demonstrations. NMI enters below this guard.",
+          "source": [
+            "game.asm:7226"
+          ],
+          "bank": "PRG 1"
+        }
+      ]
+    },
+    {
+      "id": "region-50",
+      "offset": 12107,
+      "length": 400,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 44859,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                0,
+                1
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "Fixed NROM control flow from reset/NMI/IRQ and indexed handlers. $9B05 dispatches commands or movement, $AC32 selects ring drawing. Decoded instruction boundaries checked against data and sampled execution. Static reachability only.",
+        "label": null
+      },
+      "status": "reviewed",
+      "summary": "Nested calls fall through to produce four successive channel updates starting at index zero. This section also covers LoopEvent.",
+      "source": [
+        "game.asm:7235"
+      ],
+      "units": [
+        {
+          "name": "StepSound",
+          "offset": 12107,
+          "length": 5,
+          "status": "reviewed",
+          "summary": "Nested calls fall through to produce four successive channel updates starting at index zero.",
+          "source": [
+            "game.asm:7235"
+          ],
+          "bank": "PRG 1"
+        },
+        {
+          "name": "StepTwoChannels",
+          "offset": 12112,
+          "length": 3,
+          "status": "reviewed",
+          "summary": "Call once and fall through once for the remaining channels.",
+          "source": [
+            "game.asm:7240"
+          ],
+          "bank": "PRG 1"
+        },
+        {
+          "name": "StepChannel",
+          "offset": 12115,
+          "length": 40,
+          "status": "reviewed",
+          "summary": "Convert X to a register offset. Zero initializes a stream, $FF stops it and other cursors wait on the note duration.",
+          "source": [
+            "game.asm:7245"
+          ],
+          "bank": "PRG 1"
+        },
+        {
+          "name": "MuteChannel",
+          "offset": 12155,
+          "length": 8,
+          "status": "reviewed",
+          "summary": "Clear this channel's bit in the shared enable mask.",
+          "source": [
+            "game.asm:7272"
+          ],
+          "bank": "PRG 1"
+        },
+        {
+          "name": "InitializeChannel",
+          "offset": 12163,
+          "length": 56,
+          "status": "reviewed",
+          "summary": "Load format and duty, program control and sweep, then start at word two after the four-byte header.",
+          "source": [
+            "game.asm:7279"
+          ],
+          "bank": "PRG 1"
+        },
+        {
+          "name": "LocateEvent",
+          "offset": 12219,
+          "length": 26,
+          "status": "reviewed",
+          "summary": "Add twice the word cursor to the channel's stream base.",
+          "source": [
+            "game.asm:7309"
+          ],
+          "bank": "PRG 1"
+        },
+        {
+          "name": "DecodeDuty",
+          "offset": 12245,
+          "length": 20,
+          "status": "reviewed",
+          "summary": "Keep the triangle field intact. Move the pulse duty bits to the top of the control byte.",
+          "source": [
+            "game.asm:7326"
+          ],
+          "bank": "PRG 1"
+        },
+        {
+          "name": "PlayPitch",
+          "offset": 12265,
+          "length": 46,
+          "status": "reviewed",
+          "summary": "Resolve the low nibble through twelve periods. The high nibble selects how often to halve the timer.",
+          "source": [
+            "game.asm:7345"
+          ],
+          "bank": "PRG 1"
+        },
+        {
+          "name": "ProgramTimer",
+          "offset": 12311,
+          "length": 51,
+          "status": "reviewed",
+          "summary": "Load the duration, enable output and write timer bytes with a fixed length index.",
+          "source": [
+            "game.asm:7377"
+          ],
+          "bank": "PRG 1"
+        },
+        {
+          "name": "LoadDuration",
+          "offset": 12362,
+          "length": 35,
+          "status": "reviewed",
+          "summary": "The second event byte selects a direct low nibble or a lookup from $F0 upward. Format bit zero doubles it.",
+          "source": [
+            "game.asm:7409"
+          ],
+          "bank": "PRG 1"
+        },
+        {
+          "name": "EnableChannel",
+          "offset": 12397,
+          "length": 5,
+          "status": "reviewed",
+          "summary": "Merge this part's bit with the other active channels.",
+          "source": [
+            "game.asm:7434"
+          ],
+          "bank": "PRG 1"
+        },
+        {
+          "name": "CommitChannels",
+          "offset": 12402,
+          "length": 10,
+          "status": "reviewed",
+          "summary": "In demo mode update only the software mask.",
+          "source": [
+            "game.asm:7439"
+          ],
+          "bank": "PRG 1"
+        },
+        {
+          "name": "DecodeSoundControl",
+          "offset": 12412,
+          "length": 49,
+          "status": "reviewed",
+          "summary": "Return ordinary pitches and stop markers unchanged. The A group rewrites control, the B group redirects the cursor.",
+          "source": [
+            "game.asm:7449"
+          ],
+          "bank": "PRG 1"
+        },
+        {
+          "name": "LoopEvent",
+          "offset": 12461,
+          "length": 46,
+          "status": "reviewed",
+          "summary": "$BF restarts after the header. Other low nibbles set a counted jump to the word index in the second byte.",
+          "source": [
+            "game.asm:7482"
+          ],
+          "bank": "PRG 1"
+        }
+      ]
+    },
+    {
+      "id": "region-19",
+      "offset": 12507,
+      "length": 48,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "Descending two-byte periods read high then low at $AFEA and $AFEF before first sound stream.",
+        "label": "PitchPeriods"
+      },
+      "status": "reviewed",
+      "summary": "Twelve big-endian timer periods in semitone order. Octave shifts reduce the chosen period.",
+      "source": [
+        "game.asm:7515"
+      ],
+      "units": [
+        {
+          "name": "PitchPeriods",
+          "offset": 12507,
+          "length": 24,
+          "status": "reviewed",
+          "summary": "Twelve big-endian timer periods in semitone order. Octave shifts reduce the chosen period.",
+          "source": [
+            "game.asm:7515"
+          ],
+          "bank": "PRG 1"
+        },
+        {
+          "name": "NoteLengths",
+          "offset": 12531,
+          "length": 16,
+          "status": "reviewed",
+          "summary": "Sixteen base durations for event codes $F0 through $FF, before optional doubling.",
+          "source": [
+            "game.asm:7519"
+          ],
+          "bank": "PRG 1"
+        },
+        {
+          "name": "EnableMasks",
+          "offset": 12547,
+          "length": 4,
+          "status": "reviewed",
+          "summary": "One bit per pulse, triangle or noise channel in APU status order.",
+          "source": [
+            "game.asm:7523"
+          ],
+          "bank": "PRG 1"
+        },
+        {
+          "name": "DisableMasks",
+          "offset": 12551,
+          "length": 4,
+          "status": "reviewed",
+          "summary": "Clear just the selected channel, retaining the other three enable bits.",
+          "source": [
+            "game.asm:7527"
+          ],
+          "bank": "PRG 1"
+        }
+      ]
+    },
+    {
+      "id": "region-20",
+      "offset": 12555,
+      "length": 694,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "Repeated channel headers, note commands and FF endings. Results pointers at $8463 and game over at $8533 feed the $AF3B channel interpreter.",
+        "label": "SoundStreams"
+      },
+      "status": "reviewed",
+      "summary": "Four-byte headers give format, duty, control and sweep. Two-byte events encode pitch and duration or control and loop parameters. A leading $FF ends a part. The pulse format header precedes 15 event words and the stop byte.",
+      "source": [
+        "game.asm:7537"
+      ],
+      "units": [
+        {
+          "name": "SoundStreams",
+          "offset": 12555,
+          "length": 35,
+          "status": "reviewed",
+          "summary": "Four-byte headers give format, duty, control and sweep. Two-byte events encode pitch and duration or control and loop parameters. A leading $FF ends a part. The pulse format header precedes 15 event words and the stop byte.",
+          "source": [
+            "game.asm:7537"
+          ],
+          "bank": "PRG 1"
+        },
+        {
+          "name": "ResultsTwo",
+          "offset": 12590,
+          "length": 35,
+          "status": "reviewed",
+          "summary": "The pulse format header precedes 15 event words and the stop byte.",
+          "source": [
+            "game.asm:7541"
+          ],
+          "bank": "PRG 1"
+        },
+        {
+          "name": "ResultsThree",
+          "offset": 12625,
+          "length": 25,
+          "status": "reviewed",
+          "summary": "The triangle format header precedes 10 event words and the stop byte.",
+          "source": [
+            "game.asm:7545"
+          ],
+          "bank": "PRG 1"
+        },
+        {
+          "name": "BonusOne",
+          "offset": 12650,
+          "length": 11,
+          "status": "reviewed",
+          "summary": "The pulse format header precedes 3 event words and the stop byte.",
+          "source": [
+            "game.asm:7549"
+          ],
+          "bank": "PRG 1"
+        },
+        {
+          "name": "BonusTwo",
+          "offset": 12661,
+          "length": 11,
+          "status": "reviewed",
+          "summary": "The pulse format header precedes 3 event words and the stop byte.",
+          "source": [
+            "game.asm:7553"
+          ],
+          "bank": "PRG 1"
+        },
+        {
+          "name": "BonusThree",
+          "offset": 12672,
+          "length": 11,
+          "status": "reviewed",
+          "summary": "The triangle format header precedes 3 event words and the stop byte.",
+          "source": [
+            "game.asm:7557"
+          ],
+          "bank": "PRG 1"
+        },
+        {
+          "name": "RopeSound",
+          "offset": 12683,
+          "length": 31,
+          "status": "reviewed",
+          "summary": "The pulse format header precedes 13 event words and the stop byte.",
+          "source": [
+            "game.asm:7561"
+          ],
+          "bank": "PRG 1"
+        },
+        {
+          "name": "JumpSound",
+          "offset": 12714,
+          "length": 7,
+          "status": "reviewed",
+          "summary": "The pulse format header precedes 1 event word and the stop byte.",
+          "source": [
+            "game.asm:7565"
+          ],
+          "bank": "PRG 1"
+        },
+        {
+          "name": "RingPart",
+          "offset": 12721,
+          "length": 15,
+          "status": "reviewed",
+          "summary": "The pulse format header precedes 5 event words and the stop byte.",
+          "source": [
+            "game.asm:7569"
+          ],
+          "bank": "PRG 1"
+        },
+        {
+          "name": "RingNoise",
+          "offset": 12736,
+          "length": 27,
+          "status": "reviewed",
+          "summary": "The noise format header precedes 11 event words and the stop byte.",
+          "source": [
+            "game.asm:7573"
+          ],
+          "bank": "PRG 1"
+        },
+        {
+          "name": "ImpactSound",
+          "offset": 12763,
+          "length": 15,
+          "status": "reviewed",
+          "summary": "The pulse format header precedes 5 event words and the stop byte.",
+          "source": [
+            "game.asm:7577"
+          ],
+          "bank": "PRG 1"
+        },
+        {
+          "name": "ContactSound",
+          "offset": 12778,
+          "length": 17,
+          "status": "reviewed",
+          "summary": "The pulse format header precedes 6 event words and the stop byte.",
+          "source": [
+            "game.asm:7581"
+          ],
+          "bank": "PRG 1"
+        },
+        {
+          "name": "OpeningOne",
+          "offset": 12795,
+          "length": 27,
+          "status": "reviewed",
+          "summary": "The pulse format header precedes 11 event words and the stop byte.",
+          "source": [
+            "game.asm:7585"
+          ],
+          "bank": "PRG 1"
+        },
+        {
+          "name": "OpeningTwo",
+          "offset": 12822,
+          "length": 27,
+          "status": "reviewed",
+          "summary": "The pulse format header precedes 11 event words and the stop byte.",
+          "source": [
+            "game.asm:7589"
+          ],
+          "bank": "PRG 1"
+        },
+        {
+          "name": "GameOverOne",
+          "offset": 12849,
+          "length": 31,
+          "status": "reviewed",
+          "summary": "The pulse format header precedes 13 event words and the stop byte.",
+          "source": [
+            "game.asm:7593"
+          ],
+          "bank": "PRG 1"
+        },
+        {
+          "name": "GameOverTwo",
+          "offset": 12880,
+          "length": 31,
+          "status": "reviewed",
+          "summary": "The pulse format header precedes 13 event words and the stop byte.",
+          "source": [
+            "game.asm:7597"
+          ],
+          "bank": "PRG 1"
+        },
+        {
+          "name": "GameOverThree",
+          "offset": 12911,
+          "length": 31,
+          "status": "reviewed",
+          "summary": "The triangle format header precedes 13 event words and the stop byte.",
+          "source": [
+            "game.asm:7601"
+          ],
+          "bank": "PRG 1"
+        },
+        {
+          "name": "GameOverNoise",
+          "offset": 12942,
+          "length": 15,
+          "status": "reviewed",
+          "summary": "The noise format header precedes 5 event words and the stop byte.",
+          "source": [
+            "game.asm:7605"
+          ],
+          "bank": "PRG 1"
+        },
+        {
+          "name": "PauseSound",
+          "offset": 12957,
+          "length": 15,
+          "status": "reviewed",
+          "summary": "The pulse format header precedes 5 event words and the stop byte.",
+          "source": [
+            "game.asm:7609"
+          ],
+          "bank": "PRG 1"
+        },
+        {
+          "name": "StrikeSound",
+          "offset": 12972,
+          "length": 11,
+          "status": "reviewed",
+          "summary": "The noise format header precedes 3 event words and the stop byte.",
+          "source": [
+            "game.asm:7613"
+          ],
+          "bank": "PRG 1"
+        },
+        {
+          "name": "GrabSound",
+          "offset": 12983,
+          "length": 7,
+          "status": "reviewed",
+          "summary": "The pulse format header precedes 1 event word and the stop byte.",
+          "source": [
+            "game.asm:7617"
+          ],
+          "bank": "PRG 1"
+        },
+        {
+          "name": "ItemSound",
+          "offset": 12990,
+          "length": 11,
+          "status": "reviewed",
+          "summary": "The pulse format header precedes 3 event words and the stop byte.",
+          "source": [
+            "game.asm:7621"
+          ],
+          "bank": "PRG 1"
+        },
+        {
+          "name": "TitleOne",
+          "offset": 13001,
+          "length": 77,
+          "status": "reviewed",
+          "summary": "The pulse format header precedes 36 event words and the stop byte.",
+          "source": [
+            "game.asm:7625"
+          ],
+          "bank": "PRG 1"
+        },
+        {
+          "name": "TitleTwo",
+          "offset": 13078,
+          "length": 77,
+          "status": "reviewed",
+          "summary": "The pulse format header precedes 36 event words and the stop byte.",
+          "source": [
+            "game.asm:7629"
+          ],
+          "bank": "PRG 1"
+        },
+        {
+          "name": "TitleThree",
+          "offset": 13155,
+          "length": 65,
+          "status": "reviewed",
+          "summary": "The triangle format header precedes 30 event words and the stop byte.",
+          "source": [
+            "game.asm:7633"
+          ],
+          "bank": "PRG 1"
+        },
+        {
+          "name": "TitleNoise",
+          "offset": 13220,
+          "length": 29,
+          "status": "reviewed",
+          "summary": "The noise format header precedes 12 event words and the stop byte.",
+          "source": [
+            "game.asm:7637"
+          ],
+          "bank": "PRG 1"
+        }
+      ]
+    },
+    {
+      "id": "region-21",
+      "offset": 13249,
+      "length": 243,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "Title nametable source loaded at $80C3, containing encoded menu and copyright tile runs through $C0.",
+        "label": "TitleTileStream"
+      },
+      "status": "reviewed",
+      "summary": "Compressed menu, title and copyright tiles. Literals and counted runs fill the title area through the terminator.",
+      "source": [
+        "game.asm:7646"
+      ],
+      "units": [
+        {
+          "name": "TitleTileStream",
+          "offset": 13249,
+          "length": 243,
+          "status": "reviewed",
+          "summary": "Compressed menu, title and copyright tiles. Literals and counted runs fill the title area through the terminator.",
+          "source": [
+            "game.asm:7646"
+          ],
+          "bank": "PRG 1"
+        }
+      ]
+    },
+    {
+      "id": "region-22",
+      "offset": 13492,
+      "length": 715,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "Two consecutive compressed nametable streams through $C0. $AC11 initializes the cursor for consecutive $AC78 calls.",
+        "label": "RingTileStreams"
+      },
+      "status": "reviewed",
+      "summary": "Two successive terminated streams draw adjacent halves. The decoder returns with the cursor at the next token.",
+      "source": [
+        "game.asm:7655"
+      ],
+      "units": [
+        {
+          "name": "RingTileStreams",
+          "offset": 13492,
+          "length": 715,
+          "status": "reviewed",
+          "summary": "Two successive terminated streams draw adjacent halves. The decoder returns with the cursor at the next token.",
+          "source": [
+            "game.asm:7655"
+          ],
+          "bank": "PRG 1"
+        }
+      ]
+    },
+    {
+      "id": "region-23",
+      "offset": 14207,
+      "length": 47,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "Six addressed C0-terminated PPU runs selected by $AC6D for vertical writes.",
+        "label": "RingOverlay"
+      },
+      "status": "reviewed",
+      "summary": "Six address-prefixed vertical runs redraw details on the third arena.",
+      "source": [
+        "game.asm:7663"
+      ],
+      "units": [
+        {
+          "name": "RingOverlay",
+          "offset": 14207,
+          "length": 47,
+          "status": "reviewed",
+          "summary": "Six address-prefixed vertical runs redraw details on the third arena.",
+          "source": [
+            "game.asm:7663"
+          ],
+          "bank": "PRG 1"
+        }
+      ]
+    },
+    {
+      "id": "region-24",
+      "offset": 14254,
+      "length": 256,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "Two groups of paired 64-byte attribute blocks. $AC3B and $AC62 select bases and $AC4C writes to $23C0 and $27C0.",
+        "label": "RingAttributes"
+      },
+      "status": "reviewed",
+      "summary": "Two 64-byte attribute blocks color the adjacent nametables in normal and ice arenas.",
+      "source": [
+        "game.asm:7671"
+      ],
+      "units": [
+        {
+          "name": "RingAttributes",
+          "offset": 14254,
+          "length": 128,
+          "status": "reviewed",
+          "summary": "Two 64-byte attribute blocks color the adjacent nametables in normal and ice arenas.",
+          "source": [
+            "game.asm:7671"
+          ],
+          "bank": "PRG 1"
+        },
+        {
+          "name": "ElectricAttributes",
+          "offset": 14382,
+          "length": 128,
+          "status": "reviewed",
+          "summary": "Alternate left and right quadrant colors for the third arena.",
+          "source": [
+            "game.asm:7675"
+          ],
+          "bank": "PRG 1"
+        }
+      ]
+    },
+    {
+      "id": "region-25",
+      "offset": 14510,
+      "length": 125,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "Reset $8042 points here. Positive literals and high-bit clear counts initialize $0400 onward through zero terminator.",
+        "label": "InitialRamStream"
+      },
+      "status": "reviewed",
+      "summary": "Populate packed sprite attributes at $0400. A high bit encodes a zero run and other nonzero bytes are literals. Reset records mismatches for score initialization.",
+      "source": [
+        "game.asm:7684"
+      ],
+      "units": [
+        {
+          "name": "InitialRamStream",
+          "offset": 14510,
+          "length": 125,
+          "status": "reviewed",
+          "summary": "Populate packed sprite attributes at $0400. A high bit encodes a zero run and other nonzero bytes are literals. Reset records mismatches for score initialization.",
+          "source": [
+            "game.asm:7684"
+          ],
+          "bank": "PRG 1"
+        }
+      ]
+    },
+    {
+      "id": "region-26",
+      "offset": 14635,
+      "length": 85,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "Uniform FF interval after initialization terminator up to first tile group. No intervening control entry or separate consumer established.",
+        "label": null
+      },
+      "status": "reviewed",
+      "summary": "Uniform $FF between the RAM terminator and the first layout. No independent consumer or purpose is established.",
+      "source": [
+        "game.asm:7693"
+      ],
+      "units": [
+        {
+          "name": "UniformBeforeLayouts",
+          "offset": 14635,
+          "length": 85,
+          "status": "reviewed",
+          "summary": "Uniform $FF between the RAM terminator and the first layout. No independent consumer or purpose is established.",
+          "source": [
+            "game.asm:7693"
+          ],
+          "bank": "PRG 1"
+        }
+      ]
+    },
+    {
+      "id": "region-27",
+      "offset": 14720,
+      "length": 1664,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "Eight $D0-byte groups from $841A base, with recurring four-column tile layouts and FF blanks. $8CB8 scales wrestler ID, $8C76 tests transparency.",
+        "label": "WrestlerTileLayouts"
+      },
+      "status": "reviewed",
+      "summary": "Each fighter has thirteen 4 by 4 slots at a 208-byte stride. Tile $FF hides a cell. Only powered IDs three and five request slot seven in the scripts. Each other page places two eight-byte lookup tables there. Solo defeat uses slot twelve on every page.",
+      "source": [
+        "game.asm:7703"
+      ],
+      "units": [
+        {
+          "name": "WrestlerTileLayouts",
+          "offset": 14720,
+          "length": 112,
+          "status": "reviewed",
+          "summary": "Each fighter has thirteen 4 by 4 slots at a 208-byte stride. Tile $FF hides a cell. Only powered IDs three and five request slot seven in the scripts. Each other page places two eight-byte lookup tables there. Solo defeat uses slot twelve on every page.",
+          "source": [
+            "game.asm:7703"
+          ],
+          "bank": "PRG 1"
+        },
+        {
+          "name": "StandingTransfer",
+          "offset": 14832,
+          "length": 8,
+          "status": "reviewed",
+          "summary": "Eight amounts indexed by the recipient's fighter for a standing catch.",
+          "source": [
+            "game.asm:7707"
+          ],
+          "bank": "PRG 1"
+        },
+        {
+          "name": "AirTransfer",
+          "offset": 14840,
+          "length": 8,
+          "status": "reviewed",
+          "summary": "Air catch amounts for an unflagged opponent.",
+          "source": [
+            "game.asm:7711"
+          ],
+          "bank": "PRG 1"
+        },
+        {
+          "name": "FirstLateFrames",
+          "offset": 14848,
+          "length": 64,
+          "status": "reviewed",
+          "summary": "Four 16-tile frames follow the two eight-byte transfer tables, up to the alternate base.",
+          "source": [
+            "game.asm:7715"
+          ],
+          "bank": "PRG 1"
+        },
+        {
+          "name": "AlternateLayouts",
+          "offset": 14912,
+          "length": 16,
+          "status": "reviewed",
+          "summary": "Solo defeat starts at the last 16-tile frame of fighter zero. Each further ID adds one full stride, so ID seven ends at file byte $3FFF before the uniform run.",
+          "source": [
+            "game.asm:7720"
+          ],
+          "bank": "PRG 1"
+        },
+        {
+          "name": "SecondLayouts",
+          "offset": 14928,
+          "length": 112,
+          "status": "reviewed",
+          "summary": "Seven frame slots precede the two transfer tables on the second page.",
+          "source": [
+            "game.asm:7724"
+          ],
+          "bank": "PRG 1"
+        },
+        {
+          "name": "ImpactTransfer",
+          "offset": 15040,
+          "length": 8,
+          "status": "reviewed",
+          "summary": "Eight transfer amounts for the ground impact command.",
+          "source": [
+            "game.asm:7728"
+          ],
+          "bank": "PRG 1"
+        },
+        {
+          "name": "ReboundTransfer",
+          "offset": 15048,
+          "length": 8,
+          "status": "reviewed",
+          "summary": "Alternate air catch amounts after the contact flag is set.",
+          "source": [
+            "game.asm:7732"
+          ],
+          "bank": "PRG 1"
+        },
+        {
+          "name": "SecondLateFrames",
+          "offset": 15056,
+          "length": 80,
+          "status": "reviewed",
+          "summary": "Five more 16-tile groups complete the second page.",
+          "source": [
+            "game.asm:7736"
+          ],
+          "bank": "PRG 1"
+        },
+        {
+          "name": "ThirdLayouts",
+          "offset": 15136,
+          "length": 112,
+          "status": "reviewed",
+          "summary": "Seven frame slots precede the narrow catch and grab amounts.",
+          "source": [
+            "game.asm:7740"
+          ],
+          "bank": "PRG 1"
+        },
+        {
+          "name": "NarrowTransfer",
+          "offset": 15248,
+          "length": 8,
+          "status": "reviewed",
+          "summary": "Transfer amounts for the short facing check.",
+          "source": [
+            "game.asm:7744"
+          ],
+          "bank": "PRG 1"
+        },
+        {
+          "name": "GrabTransfer",
+          "offset": 15256,
+          "length": 8,
+          "status": "reviewed",
+          "summary": "Transfer amounts for the timed grab.",
+          "source": [
+            "game.asm:7748"
+          ],
+          "bank": "PRG 1"
+        },
+        {
+          "name": "ThirdLateFrames",
+          "offset": 15264,
+          "length": 80,
+          "status": "reviewed",
+          "summary": "Five later frames occupy the rest of the third page.",
+          "source": [
+            "game.asm:7752"
+          ],
+          "bank": "PRG 1"
+        },
+        {
+          "name": "FourthLayouts",
+          "offset": 15344,
+          "length": 208,
+          "status": "reviewed",
+          "summary": "Fighter three has all thirteen frame slots. StreamPowerThree requests slot seven twice during the powered rear grab.",
+          "source": [
+            "game.asm:7757"
+          ],
+          "bank": "PRG 1"
+        },
+        {
+          "name": "FifthLayouts",
+          "offset": 15552,
+          "length": 112,
+          "status": "reviewed",
+          "summary": "Seven frames precede the fixed transfer and speed coefficients.",
+          "source": [
+            "game.asm:7761"
+          ],
+          "bank": "PRG 1"
+        },
+        {
+          "name": "FixedTransfer",
+          "offset": 15664,
+          "length": 8,
+          "status": "reviewed",
+          "summary": "Recipient-indexed amounts used by the fixed transfer token.",
+          "source": [
+            "game.asm:7765"
+          ],
+          "bank": "PRG 1"
+        },
+        {
+          "name": "FighterSpeeds",
+          "offset": 15672,
+          "length": 8,
+          "status": "reviewed",
+          "summary": "Eight movement coefficients combined with health, round and power state.",
+          "source": [
+            "game.asm:7769"
+          ],
+          "bank": "PRG 1"
+        },
+        {
+          "name": "FifthLateFrames",
+          "offset": 15680,
+          "length": 80,
+          "status": "reviewed",
+          "summary": "The final five frame slots resume after the eight speed bytes.",
+          "source": [
+            "game.asm:7773"
+          ],
+          "bank": "PRG 1"
+        },
+        {
+          "name": "SixthLayouts",
+          "offset": 15760,
+          "length": 208,
+          "status": "reviewed",
+          "summary": "Fighter five uses slot seven for the powered B move selected by HandleB. All thirteen slots hold tile layouts.",
+          "source": [
+            "game.asm:7778"
+          ],
+          "bank": "PRG 1"
+        },
+        {
+          "name": "SeventhLayouts",
+          "offset": 15968,
+          "length": 112,
+          "status": "reviewed",
+          "summary": "Seven frame slots precede the two eight-byte marker coordinate arrays.",
+          "source": [
+            "game.asm:7782"
+          ],
+          "bank": "PRG 1"
+        },
+        {
+          "name": "ArrowRows",
+          "offset": 16080,
+          "length": 8,
+          "status": "reviewed",
+          "summary": "Roster marker Y positions in fighter order.",
+          "source": [
+            "game.asm:7786"
+          ],
+          "bank": "PRG 1"
+        },
+        {
+          "name": "ArrowColumns",
+          "offset": 16088,
+          "length": 8,
+          "status": "reviewed",
+          "summary": "Corresponding marker X positions around the selection circle.",
+          "source": [
+            "game.asm:7790"
+          ],
+          "bank": "PRG 1"
+        },
+        {
+          "name": "SeventhLateFrames",
+          "offset": 16096,
+          "length": 80,
+          "status": "reviewed",
+          "summary": "Five frame slots follow the marker coordinates.",
+          "source": [
+            "game.asm:7794"
+          ],
+          "bank": "PRG 1"
+        },
+        {
+          "name": "EighthLayouts",
+          "offset": 16176,
+          "length": 112,
+          "status": "reviewed",
+          "summary": "Seven frame slots precede the two portrait coordinate arrays.",
+          "source": [
+            "game.asm:7798"
+          ],
+          "bank": "PRG 1"
+        },
+        {
+          "name": "PortraitRows",
+          "offset": 16288,
+          "length": 8,
+          "status": "reviewed",
+          "summary": "Top rows of the eight roster portraits.",
+          "source": [
+            "game.asm:7802"
+          ],
+          "bank": "PRG 1"
+        },
+        {
+          "name": "PortraitColumns",
+          "offset": 16296,
+          "length": 8,
+          "status": "reviewed",
+          "summary": "Left edges of the eight portraits, twelve pixels left of their markers.",
+          "source": [
+            "game.asm:7806"
+          ],
+          "bank": "PRG 1"
+        },
+        {
+          "name": "EighthLateFrames",
+          "offset": 16304,
+          "length": 80,
+          "status": "reviewed",
+          "summary": "Five 16-tile groups follow the portrait X positions, ending before the uniform run.",
+          "source": [
+            "game.asm:7810"
+          ],
+          "bank": "PRG 1"
+        }
+      ]
+    },
+    {
+      "id": "region-28",
+      "offset": 16384,
+      "length": 10,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "Remaining FF run between scaled tile groups and hardware vectors. No distinct format assumed.",
+        "label": null
+      },
+      "status": "reviewed",
+      "summary": "Ten $FF bytes separate the layout pages and the interrupt vectors. No distinct use identified.",
+      "source": [
+        "game.asm:7819"
+      ],
+      "units": [
+        {
+          "name": "UniformBeforeVectors",
+          "offset": 16384,
+          "length": 10,
+          "status": "reviewed",
+          "summary": "Ten $FF bytes separate the layout pages and the interrupt vectors. No distinct use identified.",
+          "source": [
+            "game.asm:7819"
+          ],
+          "bank": "PRG 1"
+        }
+      ]
+    },
+    {
+      "id": "region-29",
+      "offset": 16394,
+      "length": 6,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "NMI $86CB, reset $8000, IRQ $8764 at mirrored CPU $FFFA..$FFFF.",
+        "label": "CpuVectors"
+      },
+      "status": "reviewed",
+      "summary": "Three little-endian entries at CPU $FFFA through $FFFF via the fixed PRG mirror. NMI, reset and IRQ point into the lower window.",
+      "source": [
+        "game.asm:7828"
+      ],
+      "units": [
+        {
+          "name": "CpuVectors",
+          "offset": 16394,
+          "length": 6,
+          "status": "reviewed",
+          "summary": "Three little-endian entries at CPU $FFFA through $FFFF via the fixed PRG mirror. NMI, reset and IRQ point into the lower window.",
+          "source": [
+            "game.asm:7828"
+          ],
+          "bank": "PRG 1"
+        }
+      ]
+    },
+    {
+      "id": "region-2",
+      "offset": 16400,
+      "length": 8192,
+      "kind": "Image",
+      "phase1": {
+        "views": [],
+        "evidence": "Header and mapper 0 fix both PPU pattern tables here. Planar 8x8 tiles, 16 bytes each.",
+        "label": "PatternTiles"
+      },
+      "status": "reviewed",
+      "summary": "CHR is a separate PPU address space. Each 8 by 8 tile has eight low-plane rows then eight high-plane rows. Sprites normally use the lower 256 tiles.",
+      "source": [
+        "game.asm:7838"
+      ],
+      "units": [
+        {
+          "name": "PatternTiles",
+          "offset": 16400,
+          "length": 4096,
+          "status": "reviewed",
+          "summary": "CHR is a separate PPU address space. Each 8 by 8 tile has eight low-plane rows then eight high-plane rows. Sprites normally use the lower 256 tiles.",
+          "source": [
+            "game.asm:7838"
+          ],
+          "bank": "CHR 0"
+        },
+        {
+          "name": "BackgroundPatterns",
+          "offset": 20496,
+          "length": 4096,
+          "status": "reviewed",
+          "summary": "The control shadow selects the upper 256 tiles for the background. Palette indices combine both pattern bits with nametable attributes.",
+          "source": [
+            "game.asm:7843"
+          ],
+          "bank": "CHR 0"
+        }
+      ]
+    }
+  ],
+  "editorial_audit": {
+    "status": "reviewed",
+    "notes": "Reviewed the unchanged pass-001 scaffold and all affected source dependencies after r1-roster. Corrected selection-loop boundaries, clock and pad constants, result portraits and pose slot use. See editorial-audit.md for evidence and remaining uncertainty."
+  }
+}

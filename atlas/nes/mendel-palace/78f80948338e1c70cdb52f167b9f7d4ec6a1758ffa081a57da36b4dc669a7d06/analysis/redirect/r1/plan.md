@@ -1,0 +1,7 @@
+# Pass 001 → redirect 1
+
+Prior graph found no direct incoming references for six singleton gaps and a pointer with ambiguous BRK continuation for the pair. Check same-bank immediate pairs, operand overlap, parallel jump tails and restored displaced filter instructions against map boundaries. Distinguish static islands from unambiguous operand debris. Enumerate C53A room origins to the neighboring PPU block and walk B865 streams with parity and handler consumption. Stop if parser leaves a valid stream or an unsupported command needs its own contract. Compare selected targets with C068 RTI and C6EA indirect call. Inspect other bank aliases against exact endpoints.
+
+Previous castle timer attempt remained in scene 13. Different contract from 11:A818/A9AC/AA5A suggests actor $22, encounter nonzero, state $80 enters credit initialization then $90. Test slot 3 (A71D writes state slot 3) on restored nat3, trace and compare with FBCD destinations. Stop on demonstrable transfer, derive final transition from flags, or diagnose missing guard before another attempt. No claim of actual victory.
+
+The first 14 frames entered $90 but 03D1 stayed zero and the reporting code mishandled a numeric string. Reuse that initialization and supply A6BE's exact $B6 gate after initialization. Check pointer increments, queue and first page. Restore before testing the final $60-flag record. Previous panel parser drafts omitted persistent $47 bit 0 or the second delimiter advance at BA0B. Only panel3.log accounts for both. Require independent next-start checks.

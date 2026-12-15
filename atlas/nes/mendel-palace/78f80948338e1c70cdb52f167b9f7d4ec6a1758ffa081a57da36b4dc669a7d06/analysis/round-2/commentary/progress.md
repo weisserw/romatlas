@@ -1,0 +1,7 @@
+# Round 2 · pass 002
+
+The frozen inputs match maps/current.json and analysis/state.json (SHA-256 512d32b97c91cf9ed2105581dba53ad8001344d1a6645d2ac98eec0e3bcb7f77). [Round one](../analysis/round-1/commentary/) is preserved. The generated diff changed only $D3, $94E6–94FA and $15C44. The [local carry script](../analysis/comment2/carry.py) checked the prior physical boundaries, image identity and phase-one metadata, then reconciled the changed ranges and their consumers. It is a round-specific working record. Do not replay it over maintained source.
+
+All 1,334 regions and 3,200 units in [review.json](review.json) are reviewed, including the five unknown intervals. Checked every region link against the physical marker and every unit link against its source label. No classified ranges deferred. The [fresh verification](verification.json) matched the input byte for byte and [reading copy](reading-after.asm) was refreshed. Final editorial audit remains pending.
+
+[Source](source/game.asm) covers the split scene table, border timer and drawing steps, shared setup fields, panel placements, fill and symmetry commands, eleven aliased streams, palette indexing, credit page flags, all 24 page extents and terminal fade. Replaced generic call-order comments in motion, targeting, menu, encounter and display code. Previous review of unchanged routines, overlapping entries, graphics, audio, padding and header remains applicable. See [limitations](uncertainties.md).

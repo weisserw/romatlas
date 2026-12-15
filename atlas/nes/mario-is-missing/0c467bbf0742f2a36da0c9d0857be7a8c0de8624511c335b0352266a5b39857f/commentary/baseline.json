@@ -1,0 +1,2723 @@
+{
+  "format": "romatlas-nes-map",
+  "version": 1,
+  "image_sha256": "0c467bbf0742f2a36da0c9d0857be7a8c0de8624511c335b0352266a5b39857f",
+  "image_size": 262160,
+  "regions": [
+    {
+      "id": 1,
+      "offset": 0,
+      "length": 16,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "CartridgeHeader",
+      "comment": "",
+      "evidence": "iNES signature and counts place the 128 KiB PRG before 128 KiB CHR. Mapper 4, no trainer.",
+      "views": []
+    },
+    {
+      "id": 2,
+      "offset": 16,
+      "length": 8852,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "SpriteFrameData",
+      "comment": "",
+      "evidence": "Repeated short counts followed by signed displacement, tile, attribute and horizontal displacement groups. Pointer runs alternate with frame bodies. The renderer at $C248 consumes these records.",
+      "views": []
+    },
+    {
+      "id": 3,
+      "offset": 8868,
+      "length": 224,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "SpritePalettes",
+      "comment": "",
+      "evidence": "Four-color groups arranged in 16-byte palettes. Scene records point here via $38/$39 for $C2F0.",
+      "views": []
+    },
+    {
+      "id": 4,
+      "offset": 9092,
+      "length": 54,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "SceneDirectory",
+      "comment": "",
+      "evidence": "$B895 bounds the even scene ID below $36 before $B8A7 fetches the low and high address bytes.",
+      "views": []
+    },
+    {
+      "id": 5,
+      "offset": 9146,
+      "length": 812,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "SceneDescriptors",
+      "comment": "",
+      "evidence": "$ECBD reads the ID, page pair, scroll limits, map and palette pointers, music and callback. City and castle have extended tails. Directory targets account for the intervening records.",
+      "views": []
+    },
+    {
+      "id": 6,
+      "offset": 9958,
+      "length": 215,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "$BC05 and $B47A dispatch button and tool handlers. Distinctive state stores, position arithmetic and tail calls join the shared player paths. Pair 0 selected through $C19A/$C19D. 0 sampled instruction starts inside this span. Static extent follows branch, stack and return contracts.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 42710,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "offset": 10173,
+      "length": 12,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "ToolCallbacks",
+      "comment": "",
+      "evidence": "$B47A selects a little-endian handler by even tool offset before the synthetic return through $B48D.",
+      "views": []
+    },
+    {
+      "id": 8,
+      "offset": 10185,
+      "length": 52,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "ControlDirectories",
+      "comment": "",
+      "evidence": "$BC05 doubles the current control mode to select a list. The first list directly follows the 26 addresses.",
+      "views": []
+    },
+    {
+      "id": 9,
+      "offset": 10237,
+      "length": 193,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "ButtonRules",
+      "comment": "",
+      "evidence": "$BC23 scans five-byte mask, condition, comparison and callback records up to $FF. The synthetic return resumes the scan.",
+      "views": []
+    },
+    {
+      "id": 10,
+      "offset": 10430,
+      "length": 1273,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "$BC05 and $B47A dispatch button and tool handlers. Distinctive state stores, position arithmetic and tail calls join the shared player paths. Pair 0 selected through $C19A/$C19D. 192 sampled instruction starts inside this span. Static extent follows branch, stack and return contracts.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 43182,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "offset": 11704,
+      "length": 1056,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "$BC05 and $B47A dispatch button and tool handlers. Distinctive state stores, position arithmetic and tail calls join the shared player paths. Pair 0 selected through $C19A/$C19D. 19 sampled instruction starts inside this span. Static extent follows branch, stack and return contracts.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 44456,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "offset": 12760,
+      "length": 3,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "ChoiceBits",
+      "comment": "",
+      "evidence": "Indexed at $B1EF and $B20A. Three one-hot flags separate the answer choices.",
+      "views": []
+    },
+    {
+      "id": 13,
+      "offset": 12763,
+      "length": 1637,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "$BC05 and $B47A dispatch button and tool handlers. Distinctive state stores, position arithmetic and tail calls join the shared player paths. Pair 0 selected through $C19A/$C19D. 8 sampled instruction starts inside this span. Static extent follows branch, stack and return contracts.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 45515,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "offset": 14400,
+      "length": 70,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "InitializeScenes",
+      "comment": "",
+      "evidence": "Reset jumps to $B830. $B876 restores the stack, dispatches scene records and reaches the controller loop. $BC6E continues after the synthetic return. Pair 0 selected through $C19A/$C19D. 0 sampled instruction starts inside this span. Static extent follows branch, stack and return contracts.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 47152,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "offset": 14470,
+      "length": 888,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "SwitchScene",
+      "comment": "",
+      "evidence": "Reset jumps to $B830. $B876 restores the stack, dispatches scene records and reaches the controller loop. $BC6E continues after the synthetic return. Pair 0 selected through $C19A/$C19D. 65 sampled instruction starts inside this span. Static extent follows branch, stack and return contracts.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 47222,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "offset": 15358,
+      "length": 526,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "DispatchButtons",
+      "comment": "",
+      "evidence": "Reset jumps to $B830. $B876 restores the stack, dispatches scene records and reaches the controller loop. $BC6E continues after the synthetic return. Pair 0 selected through $C19A/$C19D. 79 sampled instruction starts inside this span. Static extent follows branch, stack and return contracts.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 48110,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "offset": 15884,
+      "length": 516,
+      "kind": "Padding",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "Pair0Tail",
+      "comment": "",
+      "evidence": "Uniform $FF run to the PRG pair boundary or final vectors, after the last distinct payload.",
+      "views": []
+    },
+    {
+      "id": 18,
+      "offset": 16400,
+      "length": 12065,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "StreetAndMapRecords",
+      "comment": "",
+      "evidence": "Counted offset directory, repeated street tile commands, attribute patterns and packed small indices. Scene $10 selects this pair and $EEA6 follows the city subdirectory. $AF21 follows the final city index lists.",
+      "views": []
+    },
+    {
+      "id": 19,
+      "offset": 28465,
+      "length": 24,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "SelectCityObject",
+      "comment": "",
+      "evidence": "$F34D selects pair 1 and $F3B4 calls $AF21 to index city and object lists, returning the result in RAM. Pair 1 selected through $C19A/$C19D. 0 sampled instruction starts inside this span. Static extent follows branch, stack and return contracts.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 44833,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "offset": 28489,
+      "length": 2846,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "MapNavigationData",
+      "comment": "",
+      "evidence": "$D49A uses $AF39 plus doubled index and the neighboring four-way records at $AFDF. Repeating coordinate and pointer arrays end at the $BA57 scene initializer.",
+      "views": []
+    },
+    {
+      "id": 21,
+      "offset": 31335,
+      "length": 170,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Scene callbacks from the directory or $CC80 initialize actors, screen state or menu choice. Direct branches rejoin display and return paths. Pair 1 selected through $C19A/$C19D. 0 sampled instruction starts inside this span. Static extent follows branch, stack and return contracts.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 47703,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "offset": 31505,
+      "length": 54,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "DoorAttributeRecords",
+      "comment": "",
+      "evidence": "$BAC2 selects three pointers into successive 16-byte blocks. Their 2-bit attribute patterns differ with the two city completion bits.",
+      "views": []
+    },
+    {
+      "id": 23,
+      "offset": 31559,
+      "length": 684,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Scene callbacks from the directory or $CC80 initialize actors, screen state or menu choice. Direct branches rejoin display and return paths. Pair 1 selected through $C19A/$C19D. 0 sampled instruction starts inside this span. Static extent follows branch, stack and return contracts.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 47927,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "offset": 32243,
+      "length": 88,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "TitleMenuTiles",
+      "comment": "",
+      "evidence": "Four length-$10 rows with destinations stepping $20, then a short attribute write. Adjacent menu code starts at $BE3B.",
+      "views": []
+    },
+    {
+      "id": 25,
+      "offset": 32331,
+      "length": 137,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Scene callbacks from the directory or $CC80 initialize actors, screen state or menu choice. Direct branches rejoin display and return paths. Pair 1 selected through $C19A/$C19D. 0 sampled instruction starts inside this span. Static extent follows branch, stack and return contracts.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 48699,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 26,
+      "offset": 32468,
+      "length": 316,
+      "kind": "Padding",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "Pair1Tail",
+      "comment": "",
+      "evidence": "Uniform $FF run to the PRG pair boundary or final vectors, after the last distinct payload.",
+      "views": []
+    },
+    {
+      "id": 27,
+      "offset": 32784,
+      "length": 16252,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "IndexedDialogueAndEndScreen",
+      "comment": "",
+      "evidence": "Nested little-endian directories and short repeating token indices. The $34 descriptor locates the final tile map, attributes and palette at $BB6C, $BF2C and $BF6C before $BF7C.",
+      "views": []
+    },
+    {
+      "id": 28,
+      "offset": 49036,
+      "length": 84,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Scene callbacks from the directory or $CC80 initialize actors, screen state or menu choice. Direct branches rejoin display and return paths. Pair 2 selected through $C19A/$C19D. 0 sampled instruction starts inside this span. Static extent follows branch, stack and return contracts.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 49020,
+          "context": {
+            "prg_banks": [
+              4,
+              5,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 29,
+      "offset": 49120,
+      "length": 48,
+      "kind": "Padding",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "Pair2Tail",
+      "comment": "",
+      "evidence": "Uniform $FF run to the PRG pair boundary or final vectors, after the last distinct payload.",
+      "views": []
+    },
+    {
+      "id": 30,
+      "offset": 49168,
+      "length": 12460,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "TextDictionaryAndMessageData",
+      "comment": "",
+      "evidence": "Sorted word offsets lead to high-bit English fragments with small control tokens. Tail switches to lists of word indices and tile patterns before $B0AC.",
+      "views": []
+    },
+    {
+      "id": 31,
+      "offset": 61628,
+      "length": 167,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Panel code uses $04E2 and adjacent scratch fields for dimensions or addresses. Calls into the bank’s border, text and queued display routines separate these bodies from message rows. Pair 3 selected through $C19A/$C19D. 0 sampled instruction starts inside this span. Static extent follows branch, stack and return contracts.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 45228,
+          "context": {
+            "prg_banks": [
+              6,
+              7,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 32,
+      "offset": 61795,
+      "length": 3,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Three $FF bytes between independent return and entry points.",
+      "views": []
+    },
+    {
+      "id": 33,
+      "offset": 61798,
+      "length": 126,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Panel code uses $04E2 and adjacent scratch fields for dimensions or addresses. Calls into the bank’s border, text and queued display routines separate these bodies from message rows. Pair 3 selected through $C19A/$C19D. 0 sampled instruction starts inside this span. Static extent follows branch, stack and return contracts.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 45398,
+          "context": {
+            "prg_banks": [
+              6,
+              7,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 34,
+      "offset": 61924,
+      "length": 4,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Two PPU destinations selected by $B1D8 through $B32B.",
+      "views": []
+    },
+    {
+      "id": 35,
+      "offset": 61928,
+      "length": 42,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Panel code uses $04E2 and adjacent scratch fields for dimensions or addresses. Calls into the bank’s border, text and queued display routines separate these bodies from message rows. Pair 3 selected through $C19A/$C19D. 0 sampled instruction starts inside this span. Static extent follows branch, stack and return contracts.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 45528,
+          "context": {
+            "prg_banks": [
+              6,
+              7,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 36,
+      "offset": 61970,
+      "length": 9,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Nine zero tiles used as a blank pattern before the panel writer.",
+      "views": []
+    },
+    {
+      "id": 37,
+      "offset": 61979,
+      "length": 53,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Panel code uses $04E2 and adjacent scratch fields for dimensions or addresses. Calls into the bank’s border, text and queued display routines separate these bodies from message rows. Pair 3 selected through $C19A/$C19D. 0 sampled instruction starts inside this span. Static extent follows branch, stack and return contracts.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 45579,
+          "context": {
+            "prg_banks": [
+              6,
+              7,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 38,
+      "offset": 62032,
+      "length": 9,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Repeated $88 tile. $B249 sends this pattern to $B373.",
+      "views": []
+    },
+    {
+      "id": 39,
+      "offset": 62041,
+      "length": 32,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Panel code uses $04E2 and adjacent scratch fields for dimensions or addresses. Calls into the bank’s border, text and queued display routines separate these bodies from message rows. Pair 3 selected through $C19A/$C19D. 0 sampled instruction starts inside this span. Static extent follows branch, stack and return contracts.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 45641,
+          "context": {
+            "prg_banks": [
+              6,
+              7,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 40,
+      "offset": 62073,
+      "length": 9,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Nine border and center tiles addressed by $B272.",
+      "views": []
+    },
+    {
+      "id": 41,
+      "offset": 62082,
+      "length": 146,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Panel code uses $04E2 and adjacent scratch fields for dimensions or addresses. Calls into the bank’s border, text and queued display routines separate these bodies from message rows. Pair 3 selected through $C19A/$C19D. 0 sampled instruction starts inside this span. Static extent follows branch, stack and return contracts.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 45682,
+          "context": {
+            "prg_banks": [
+              6,
+              7,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 42,
+      "offset": 62228,
+      "length": 6,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Three successive screen addresses selected in $B30A.",
+      "views": []
+    },
+    {
+      "id": 43,
+      "offset": 62234,
+      "length": 318,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Panel code uses $04E2 and adjacent scratch fields for dimensions or addresses. Calls into the bank’s border, text and queued display routines separate these bodies from message rows. Pair 3 selected through $C19A/$C19D. 32 sampled instruction starts inside this span. Static extent follows branch, stack and return contracts.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 45834,
+          "context": {
+            "prg_banks": [
+              6,
+              7,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 44,
+      "offset": 62552,
+      "length": 212,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Dialog layout bytes and line pointers mixed with zero-terminated high-bit text. Neighboring panel routines pass line addresses and row counts to the text writer.",
+      "views": []
+    },
+    {
+      "id": 45,
+      "offset": 62764,
+      "length": 32,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Panel code uses $04E2 and adjacent scratch fields for dimensions or addresses. Calls into the bank’s border, text and queued display routines separate these bodies from message rows. Pair 3 selected through $C19A/$C19D. 0 sampled instruction starts inside this span. Static extent follows branch, stack and return contracts.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 46364,
+          "context": {
+            "prg_banks": [
+              6,
+              7,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 46,
+      "offset": 62796,
+      "length": 65,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Dialog layout bytes and line pointers mixed with zero-terminated high-bit text. Neighboring panel routines pass line addresses and row counts to the text writer.",
+      "views": []
+    },
+    {
+      "id": 47,
+      "offset": 62861,
+      "length": 390,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Panel code uses $04E2 and adjacent scratch fields for dimensions or addresses. Calls into the bank’s border, text and queued display routines separate these bodies from message rows. Pair 3 selected through $C19A/$C19D. 0 sampled instruction starts inside this span. Static extent follows branch, stack and return contracts.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 46461,
+          "context": {
+            "prg_banks": [
+              6,
+              7,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 48,
+      "offset": 63251,
+      "length": 148,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Dialog layout bytes and line pointers mixed with zero-terminated high-bit text. Neighboring panel routines pass line addresses and row counts to the text writer.",
+      "views": []
+    },
+    {
+      "id": 49,
+      "offset": 63399,
+      "length": 60,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Panel code uses $04E2 and adjacent scratch fields for dimensions or addresses. Calls into the bank’s border, text and queued display routines separate these bodies from message rows. Pair 3 selected through $C19A/$C19D. 0 sampled instruction starts inside this span. Static extent follows branch, stack and return contracts.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 46999,
+          "context": {
+            "prg_banks": [
+              6,
+              7,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 50,
+      "offset": 63459,
+      "length": 147,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Dialog layout bytes and line pointers mixed with zero-terminated high-bit text. Neighboring panel routines pass line addresses and row counts to the text writer.",
+      "views": []
+    },
+    {
+      "id": 51,
+      "offset": 63606,
+      "length": 60,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Panel code uses $04E2 and adjacent scratch fields for dimensions or addresses. Calls into the bank’s border, text and queued display routines separate these bodies from message rows. Pair 3 selected through $C19A/$C19D. 0 sampled instruction starts inside this span. Static extent follows branch, stack and return contracts.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 47206,
+          "context": {
+            "prg_banks": [
+              6,
+              7,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 52,
+      "offset": 63666,
+      "length": 188,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Dialog layout bytes and line pointers mixed with zero-terminated high-bit text. Neighboring panel routines pass line addresses and row counts to the text writer.",
+      "views": []
+    },
+    {
+      "id": 53,
+      "offset": 63854,
+      "length": 60,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Panel code uses $04E2 and adjacent scratch fields for dimensions or addresses. Calls into the bank’s border, text and queued display routines separate these bodies from message rows. Pair 3 selected through $C19A/$C19D. 0 sampled instruction starts inside this span. Static extent follows branch, stack and return contracts.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 47454,
+          "context": {
+            "prg_banks": [
+              6,
+              7,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 54,
+      "offset": 63914,
+      "length": 335,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Dialog layout bytes and line pointers mixed with zero-terminated high-bit text. Neighboring panel routines pass line addresses and row counts to the text writer.",
+      "views": []
+    },
+    {
+      "id": 55,
+      "offset": 64249,
+      "length": 83,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Panel code uses $04E2 and adjacent scratch fields for dimensions or addresses. Calls into the bank’s border, text and queued display routines separate these bodies from message rows. Pair 3 selected through $C19A/$C19D. 0 sampled instruction starts inside this span. Static extent follows branch, stack and return contracts.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 47849,
+          "context": {
+            "prg_banks": [
+              6,
+              7,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 56,
+      "offset": 64332,
+      "length": 118,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Dialog layout bytes and line pointers mixed with zero-terminated high-bit text. Neighboring panel routines pass line addresses and row counts to the text writer.",
+      "views": []
+    },
+    {
+      "id": 57,
+      "offset": 64450,
+      "length": 125,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Panel code uses $04E2 and adjacent scratch fields for dimensions or addresses. Calls into the bank’s border, text and queued display routines separate these bodies from message rows. Pair 3 selected through $C19A/$C19D. 0 sampled instruction starts inside this span. Static extent follows branch, stack and return contracts.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 48050,
+          "context": {
+            "prg_banks": [
+              6,
+              7,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 58,
+      "offset": 64575,
+      "length": 94,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Dialog layout bytes and line pointers mixed with zero-terminated high-bit text. Neighboring panel routines pass line addresses and row counts to the text writer.",
+      "views": []
+    },
+    {
+      "id": 59,
+      "offset": 64669,
+      "length": 96,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Panel code uses $04E2 and adjacent scratch fields for dimensions or addresses. Calls into the bank’s border, text and queued display routines separate these bodies from message rows. Pair 3 selected through $C19A/$C19D. 0 sampled instruction starts inside this span. Static extent follows branch, stack and return contracts.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 48269,
+          "context": {
+            "prg_banks": [
+              6,
+              7,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 60,
+      "offset": 64765,
+      "length": 97,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Dialog layout bytes and line pointers mixed with zero-terminated high-bit text. Neighboring panel routines pass line addresses and row counts to the text writer.",
+      "views": []
+    },
+    {
+      "id": 61,
+      "offset": 64862,
+      "length": 96,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Panel code uses $04E2 and adjacent scratch fields for dimensions or addresses. Calls into the bank’s border, text and queued display routines separate these bodies from message rows. Pair 3 selected through $C19A/$C19D. 0 sampled instruction starts inside this span. Static extent follows branch, stack and return contracts.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 48462,
+          "context": {
+            "prg_banks": [
+              6,
+              7,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 62,
+      "offset": 64958,
+      "length": 128,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Dialog layout bytes and line pointers mixed with zero-terminated high-bit text. Neighboring panel routines pass line addresses and row counts to the text writer.",
+      "views": []
+    },
+    {
+      "id": 63,
+      "offset": 65086,
+      "length": 109,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Panel code uses $04E2 and adjacent scratch fields for dimensions or addresses. Calls into the bank’s border, text and queued display routines separate these bodies from message rows. Pair 3 selected through $C19A/$C19D. 0 sampled instruction starts inside this span. Static extent follows branch, stack and return contracts.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 48686,
+          "context": {
+            "prg_banks": [
+              6,
+              7,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 64,
+      "offset": 65195,
+      "length": 357,
+      "kind": "Padding",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "Pair3Tail",
+      "comment": "",
+      "evidence": "Uniform $FF run to the PRG pair boundary or final vectors, after the last distinct payload.",
+      "views": []
+    },
+    {
+      "id": 65,
+      "offset": 65552,
+      "length": 15484,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "LocationScreens",
+      "comment": "",
+      "evidence": "Scene $16 through $30 refer to a series of $406-byte screens with width, height, size, tile and attribute fields. The final palette precedes the $BC7C initializer.",
+      "views": []
+    },
+    {
+      "id": 66,
+      "offset": 81036,
+      "length": 203,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Scene callback and $BE47 location lookups use the neighboring selectors, point records and sprite setup calls. Pair 4 selected through $C19A/$C19D. 0 sampled instruction starts inside this span. Static extent follows branch, stack and return contracts.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 48252,
+          "context": {
+            "prg_banks": [
+              8,
+              9,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 67,
+      "offset": 81239,
+      "length": 2,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Two values indexed by the high bit of the record at $BD49.",
+      "views": []
+    },
+    {
+      "id": 68,
+      "offset": 81241,
+      "length": 30,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Scene callback and $BE47 location lookups use the neighboring selectors, point records and sprite setup calls. Pair 4 selected through $C19A/$C19D. 0 sampled instruction starts inside this span. Static extent follows branch, stack and return contracts.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 48457,
+          "context": {
+            "prg_banks": [
+              8,
+              9,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 69,
+      "offset": 81271,
+      "length": 224,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Fourteen scene selectors, matching coordinates, addresses and repeated point records read by $BE47.",
+      "views": []
+    },
+    {
+      "id": 70,
+      "offset": 81495,
+      "length": 252,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Scene callback and $BE47 location lookups use the neighboring selectors, point records and sprite setup calls. Pair 4 selected through $C19A/$C19D. 35 sampled instruction starts inside this span. Static extent follows branch, stack and return contracts.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 48711,
+          "context": {
+            "prg_banks": [
+              8,
+              9,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 71,
+      "offset": 81747,
+      "length": 189,
+      "kind": "Padding",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "Pair4Tail",
+      "comment": "",
+      "evidence": "Uniform $FF run to the PRG pair boundary or final vectors, after the last distinct payload.",
+      "views": []
+    },
+    {
+      "id": 72,
+      "offset": 81936,
+      "length": 10184,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "CastleAndIntroScreens",
+      "comment": "",
+      "evidence": "Scene records select width/height headers followed by repeated nametable tiles, attributes, and 16-color palettes. Wider scrolling screens include column data. Last palette ends at $A7C8.",
+      "views": []
+    },
+    {
+      "id": 73,
+      "offset": 92120,
+      "length": 318,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Scene initialization, timed title callbacks and $F994 encounter dispatch connect to actor, animation and transition code. $B5E0 selects the terminal screen. Pair 5 selected through $C19A/$C19D. 25 sampled instruction starts inside this span. Static extent follows branch, stack and return contracts.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 42952,
+          "context": {
+            "prg_banks": [
+              10,
+              11,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 74,
+      "offset": 92439,
+      "length": 215,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Scene initialization, timed title callbacks and $F994 encounter dispatch connect to actor, animation and transition code. $B5E0 selects the terminal screen. Pair 5 selected through $C19A/$C19D. 13 sampled instruction starts inside this span. Static extent follows branch, stack and return contracts.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 43271,
+          "context": {
+            "prg_banks": [
+              10,
+              11,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 75,
+      "offset": 92654,
+      "length": 48,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "PPU row destinations stepping by $20 and repeated border tile groups.",
+      "views": []
+    },
+    {
+      "id": 76,
+      "offset": 92702,
+      "length": 3034,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Scene initialization, timed title callbacks and $F994 encounter dispatch connect to actor, animation and transition code. $B5E0 selects the terminal screen. Pair 5 selected through $C19A/$C19D. 119 sampled instruction starts inside this span. Static extent follows branch, stack and return contracts.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 43534,
+          "context": {
+            "prg_banks": [
+              10,
+              11,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 77,
+      "offset": 95737,
+      "length": 144,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Scene initialization, timed title callbacks and $F994 encounter dispatch connect to actor, animation and transition code. $B5E0 selects the terminal screen. Pair 5 selected through $C19A/$C19D. 0 sampled instruction starts inside this span. Static extent follows branch, stack and return contracts.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 46569,
+          "context": {
+            "prg_banks": [
+              10,
+              11,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 78,
+      "offset": 95881,
+      "length": 2439,
+      "kind": "Padding",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "Pair5Tail",
+      "comment": "",
+      "evidence": "Uniform $FF run to the PRG pair boundary or final vectors, after the last distinct payload.",
+      "views": []
+    },
+    {
+      "id": 79,
+      "offset": 98320,
+      "length": 562,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "SoundParameterRecords",
+      "comment": "",
+      "evidence": "Repeated channel parameter blocks with recurring duration and envelope fields precede the audio engine. Record ownership unresolved.",
+      "views": []
+    },
+    {
+      "id": 80,
+      "offset": 98882,
+      "length": 515,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "The $CCF1 bank wrapper and NMI reach the channel sequencer. Indexed channel state and APU writes distinguish it from the adjacent music data. Pair 6 selected through $C19A/$C19D. 138 sampled instruction starts inside this span. Static extent follows branch, stack and return contracts.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 33330,
+          "context": {
+            "prg_banks": [
+              12,
+              13,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 81,
+      "offset": 99397,
+      "length": 1286,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "UpdateAudio",
+      "comment": "",
+      "evidence": "The $CCF1 bank wrapper and NMI reach the channel sequencer. Indexed channel state and APU writes distinguish it from the adjacent music data. Pair 6 selected through $C19A/$C19D. 486 sampled instruction starts inside this span. Static extent follows branch, stack and return contracts.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 33845,
+          "context": {
+            "prg_banks": [
+              12,
+              13,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 82,
+      "offset": 100683,
+      "length": 13272,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "MusicAndSoundSequences",
+      "comment": "",
+      "evidence": "Bit masks and descending period words lead into repeated channel event runs, control bytes and pattern addresses. Bank 12 audio player at $8435 and $8259 uses these data.",
+      "views": []
+    },
+    {
+      "id": 83,
+      "offset": 113955,
+      "length": 749,
+      "kind": "Padding",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "Pair6Tail",
+      "comment": "",
+      "evidence": "Uniform $FF run to the PRG pair boundary or final vectors, after the last distinct payload.",
+      "views": []
+    },
+    {
+      "id": 84,
+      "offset": 114704,
+      "length": 2,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Two leading FF bytes before the NMI entry match all seven other 16 KiB pair prefixes. No conflicting code path.",
+      "views": []
+    },
+    {
+      "id": 85,
+      "offset": 114706,
+      "length": 408,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "Nmi",
+      "comment": "",
+      "evidence": "NMI and IRQ save registers and synthesize callback returns. The frame wait, serial controller reads, OAM writes and mapper register pairs establish adjacent helper contracts. Fixed MMC3 pair. 138 sampled instruction starts inside this span. Static extent follows branch, stack and return contracts.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 49154,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 86,
+      "offset": 115114,
+      "length": 114,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "SelectPrgPair",
+      "comment": "",
+      "evidence": "NMI and IRQ save registers and synthesize callback returns. The frame wait, serial controller reads, OAM writes and mapper register pairs establish adjacent helper contracts. Fixed MMC3 pair. 32 sampled instruction starts inside this span. Static extent follows branch, stack and return contracts.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 49562,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 87,
+      "offset": 115228,
+      "length": 329,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "WaitForNextFrame",
+      "comment": "",
+      "evidence": "NMI and IRQ save registers and synthesize callback returns. The frame wait, serial controller reads, OAM writes and mapper register pairs establish adjacent helper contracts. Fixed MMC3 pair. 137 sampled instruction starts inside this span. Static extent follows branch, stack and return contracts.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 49676,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 88,
+      "offset": 115557,
+      "length": 43,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "ReadController",
+      "comment": "",
+      "evidence": "NMI and IRQ save registers and synthesize callback returns. The frame wait, serial controller reads, OAM writes and mapper register pairs establish adjacent helper contracts. Fixed MMC3 pair. 21 sampled instruction starts inside this span. Static extent follows branch, stack and return contracts.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 50005,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 89,
+      "offset": 115600,
+      "length": 174,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "Irq",
+      "comment": "",
+      "evidence": "NMI and IRQ save registers and synthesize callback returns. The frame wait, serial controller reads, OAM writes and mapper register pairs establish adjacent helper contracts. Fixed MMC3 pair. 73 sampled instruction starts inside this span. Static extent follows branch, stack and return contracts.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 50048,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 90,
+      "offset": 115774,
+      "length": 21,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Short $FF separator followed by successive $22xx destinations used by $C443.",
+      "views": []
+    },
+    {
+      "id": 91,
+      "offset": 115795,
+      "length": 174,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed routines chain through the scene update, $CC80 bank calls, collision tests and actor dispatcher. Position arrays and repeated sprite setup feed the frame loop. Fixed MMC3 pair. 20 sampled instruction starts inside this span. Static extent follows branch, stack and return contracts.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 50243,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 92,
+      "offset": 115969,
+      "length": 4,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Two $22xx PPU destinations between panel routines.",
+      "views": []
+    },
+    {
+      "id": 93,
+      "offset": 115973,
+      "length": 1931,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed routines chain through the scene update, $CC80 bank calls, collision tests and actor dispatcher. Position arrays and repeated sprite setup feed the frame loop. Fixed MMC3 pair. 77 sampled instruction starts inside this span. Static extent follows branch, stack and return contracts.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 50421,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 94,
+      "offset": 117904,
+      "length": 1346,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "CallInPrgPair",
+      "comment": "",
+      "evidence": "Fixed routines chain through the scene update, $CC80 bank calls, collision tests and actor dispatcher. Position arrays and repeated sprite setup feed the frame loop. Fixed MMC3 pair. 423 sampled instruction starts inside this span. Static extent follows branch, stack and return contracts.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 52352,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 95,
+      "offset": 119250,
+      "length": 4,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Four direction masks loaded by $D239.",
+      "views": []
+    },
+    {
+      "id": 96,
+      "offset": 119254,
+      "length": 656,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed routines chain through the scene update, $CC80 bank calls, collision tests and actor dispatcher. Position arrays and repeated sprite setup feed the frame loop. Fixed MMC3 pair. 0 sampled instruction starts inside this span. Static extent follows branch, stack and return contracts.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 53702,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 97,
+      "offset": 119910,
+      "length": 28,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Fourteen little-endian addresses spaced by $43, read at $D642.",
+      "views": []
+    },
+    {
+      "id": 98,
+      "offset": 119938,
+      "length": 554,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed routines chain through the scene update, $CC80 bank calls, collision tests and actor dispatcher. Position arrays and repeated sprite setup feed the frame loop. Fixed MMC3 pair. 0 sampled instruction starts inside this span. Static extent follows branch, stack and return contracts.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 54386,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 99,
+      "offset": 120493,
+      "length": 320,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed routines chain through the scene update, $CC80 bank calls, collision tests and actor dispatcher. Position arrays and repeated sprite setup feed the frame loop. Fixed MMC3 pair. 103 sampled instruction starts inside this span. Static extent follows branch, stack and return contracts.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 54941,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 100,
+      "offset": 120813,
+      "length": 2409,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "UpdateScene",
+      "comment": "",
+      "evidence": "Fixed routines chain through the scene update, $CC80 bank calls, collision tests and actor dispatcher. Position arrays and repeated sprite setup feed the frame loop. Fixed MMC3 pair. 546 sampled instruction starts inside this span. Static extent follows branch, stack and return contracts.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 55261,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 101,
+      "offset": 123223,
+      "length": 196,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed routines chain through the scene update, $CC80 bank calls, collision tests and actor dispatcher. Position arrays and repeated sprite setup feed the frame loop. Fixed MMC3 pair. 82 sampled instruction starts inside this span. Static extent follows branch, stack and return contracts.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 57671,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 102,
+      "offset": 123419,
+      "length": 33,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Eleven address and page triples. $E063 indexes from a biased base with three times the nonzero actor type.",
+      "views": []
+    },
+    {
+      "id": 103,
+      "offset": 123452,
+      "length": 917,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Actor dispatch and NMI callbacks update object or palette state. Arithmetic helpers and panel handlers use shared scratch fields and calls into the $E6E1 queue. Fixed MMC3 pair. 27 sampled instruction starts inside this span. Static extent follows branch, stack and return contracts.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 57900,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 104,
+      "offset": 124370,
+      "length": 70,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Actor dispatch and NMI callbacks update object or palette state. Arithmetic helpers and panel handlers use shared scratch fields and calls into the $E6E1 queue. Fixed MMC3 pair. 0 sampled instruction starts inside this span. Static extent follows branch, stack and return contracts.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 58818,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 105,
+      "offset": 124440,
+      "length": 6,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Two three-color sequences after the palette rotation loop.",
+      "views": []
+    },
+    {
+      "id": 106,
+      "offset": 124446,
+      "length": 211,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Actor dispatch and NMI callbacks update object or palette state. Arithmetic helpers and panel handlers use shared scratch fields and calls into the $E6E1 queue. Fixed MMC3 pair. 0 sampled instruction starts inside this span. Static extent follows branch, stack and return contracts.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 58894,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 107,
+      "offset": 124657,
+      "length": 350,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "AppendDisplayByte",
+      "comment": "",
+      "evidence": "Actor dispatch and NMI callbacks update object or palette state. Arithmetic helpers and panel handlers use shared scratch fields and calls into the $E6E1 queue. Fixed MMC3 pair. 3 sampled instruction starts inside this span. Static extent follows branch, stack and return contracts.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 59105,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 108,
+      "offset": 125007,
+      "length": 69,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Dialog layout bytes and line pointers mixed with zero-terminated high-bit text. Neighboring panel routines pass line addresses and row counts to the text writer.",
+      "views": []
+    },
+    {
+      "id": 109,
+      "offset": 125076,
+      "length": 1042,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Actor dispatch and NMI callbacks update object or palette state. Arithmetic helpers and panel handlers use shared scratch fields and calls into the $E6E1 queue. Fixed MMC3 pair. 0 sampled instruction starts inside this span. Static extent follows branch, stack and return contracts.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 59524,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 110,
+      "offset": 126118,
+      "length": 39,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "RestartScene",
+      "comment": "",
+      "evidence": "Scene transitions follow $EC96, $ECBD and the $F009 callback return. City actor logic reads the chosen scene fields and indexes the surrounding frame tables. Fixed MMC3 pair. 12 sampled instruction starts inside this span. Static extent follows branch, stack and return contracts.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 60566,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 111,
+      "offset": 126157,
+      "length": 1063,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "LoadSceneDescriptor",
+      "comment": "",
+      "evidence": "Scene transitions follow $EC96, $ECBD and the $F009 callback return. City actor logic reads the chosen scene fields and indexes the surrounding frame tables. Fixed MMC3 pair. 202 sampled instruction starts inside this span. Static extent follows branch, stack and return contracts.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 60605,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 112,
+      "offset": 127220,
+      "length": 25,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Address pairs and selector bytes indexed from $F0E4 at $F2DD and $F5B8.",
+      "views": []
+    },
+    {
+      "id": 113,
+      "offset": 127245,
+      "length": 1362,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Scene transitions follow $EC96, $ECBD and the $F009 callback return. City actor logic reads the chosen scene fields and indexes the surrounding frame tables. Fixed MMC3 pair. 113 sampled instruction starts inside this span. Static extent follows branch, stack and return contracts.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 61693,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 114,
+      "offset": 128607,
+      "length": 95,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "PollFirstTimer",
+      "comment": "",
+      "evidence": "Paired timer slots dispatch through saved bank and return addresses. Score conversion and password routines index the adjacent character and weight tables. Fixed MMC3 pair. 9 sampled instruction starts inside this span. Static extent follows branch, stack and return contracts.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 63055,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 115,
+      "offset": 128702,
+      "length": 180,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "RunTimerCallback",
+      "comment": "",
+      "evidence": "Paired timer slots dispatch through saved bank and return addresses. Score conversion and password routines index the adjacent character and weight tables. Fixed MMC3 pair. 0 sampled instruction starts inside this span. Static extent follows branch, stack and return contracts.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 63150,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 116,
+      "offset": 128882,
+      "length": 38,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Password alphabet and adjacent mapping bytes accessed by the password editor.",
+      "views": []
+    },
+    {
+      "id": 117,
+      "offset": 128920,
+      "length": 192,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Paired timer slots dispatch through saved bank and return addresses. Score conversion and password routines index the adjacent character and weight tables. Fixed MMC3 pair. 0 sampled instruction starts inside this span. Static extent follows branch, stack and return contracts.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 63368,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 118,
+      "offset": 129112,
+      "length": 15,
+      "kind": "Text",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "ScoreAndPasswordLabels",
+      "comment": "",
+      "evidence": "High-bit glyph strings with zero terminators for the results display.",
+      "views": []
+    },
+    {
+      "id": 119,
+      "offset": 129127,
+      "length": 122,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Paired timer slots dispatch through saved bank and return addresses. Score conversion and password routines index the adjacent character and weight tables. Fixed MMC3 pair. 0 sampled instruction starts inside this span. Static extent follows branch, stack and return contracts.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 63575,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 120,
+      "offset": 129249,
+      "length": 9,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Repeated blank glyphs serving the field erase routine.",
+      "views": []
+    },
+    {
+      "id": 121,
+      "offset": 129258,
+      "length": 158,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Paired timer slots dispatch through saved bank and return addresses. Score conversion and password routines index the adjacent character and weight tables. Fixed MMC3 pair. 0 sampled instruction starts inside this span. Static extent follows branch, stack and return contracts.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 63706,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 122,
+      "offset": 129416,
+      "length": 52,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Password weights accessed at $F807 and ending-state addresses selected by $F9B1.",
+      "views": []
+    },
+    {
+      "id": 123,
+      "offset": 129468,
+      "length": 232,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "DispatchFinalEncounter",
+      "comment": "",
+      "evidence": "$05CA indexes the $F994 dispatch table with a manufactured return to $F9CD. Velocity and sprite helpers share the actor arrays. Fixed MMC3 pair. 19 sampled instruction starts inside this span. Static extent follows branch, stack and return contracts.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 63916,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 124,
+      "offset": 129700,
+      "length": 279,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "Reset",
+      "comment": "",
+      "evidence": "Reset vector and hardware initialization lead through $C19A to the pair-zero entry at $B830. Fixed MMC3 pair. 33 sampled instruction starts inside this span. Static extent follows branch, stack and return contracts.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 64148,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 125,
+      "offset": 129979,
+      "length": 1103,
+      "kind": "Padding",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "Pair7Tail",
+      "comment": "",
+      "evidence": "Uniform $FF run to the PRG pair boundary or final vectors, after the last distinct payload.",
+      "views": []
+    },
+    {
+      "id": 126,
+      "offset": 131082,
+      "length": 6,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "InterruptVectors",
+      "comment": "",
+      "evidence": "Little-endian NMI $C002, Reset $FA94 and IRQ $C380 in fixed banks 14 and 15.",
+      "views": []
+    },
+    {
+      "id": 127,
+      "offset": 131088,
+      "length": 8192,
+      "kind": "Image",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "PatternTiles00",
+      "comment": "",
+      "evidence": "Header CHR extent and planar 8 by 8 tile layout. MMC3 selects pattern pages separately from CPU code.",
+      "views": []
+    },
+    {
+      "id": 128,
+      "offset": 139280,
+      "length": 8192,
+      "kind": "Image",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "PatternTiles01",
+      "comment": "",
+      "evidence": "Header CHR extent and planar 8 by 8 tile layout. MMC3 selects pattern pages separately from CPU code.",
+      "views": []
+    },
+    {
+      "id": 129,
+      "offset": 147472,
+      "length": 8192,
+      "kind": "Image",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "PatternTiles02",
+      "comment": "",
+      "evidence": "Header CHR extent and planar 8 by 8 tile layout. MMC3 selects pattern pages separately from CPU code.",
+      "views": []
+    },
+    {
+      "id": 130,
+      "offset": 155664,
+      "length": 8192,
+      "kind": "Image",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "PatternTiles03",
+      "comment": "",
+      "evidence": "Header CHR extent and planar 8 by 8 tile layout. MMC3 selects pattern pages separately from CPU code.",
+      "views": []
+    },
+    {
+      "id": 131,
+      "offset": 163856,
+      "length": 8192,
+      "kind": "Image",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "PatternTiles04",
+      "comment": "",
+      "evidence": "Header CHR extent and planar 8 by 8 tile layout. MMC3 selects pattern pages separately from CPU code.",
+      "views": []
+    },
+    {
+      "id": 132,
+      "offset": 172048,
+      "length": 8192,
+      "kind": "Image",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "PatternTiles05",
+      "comment": "",
+      "evidence": "Header CHR extent and planar 8 by 8 tile layout. MMC3 selects pattern pages separately from CPU code.",
+      "views": []
+    },
+    {
+      "id": 133,
+      "offset": 180240,
+      "length": 8192,
+      "kind": "Image",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "PatternTiles06",
+      "comment": "",
+      "evidence": "Header CHR extent and planar 8 by 8 tile layout. MMC3 selects pattern pages separately from CPU code.",
+      "views": []
+    },
+    {
+      "id": 134,
+      "offset": 188432,
+      "length": 8192,
+      "kind": "Image",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "PatternTiles07",
+      "comment": "",
+      "evidence": "Header CHR extent and planar 8 by 8 tile layout. MMC3 selects pattern pages separately from CPU code.",
+      "views": []
+    },
+    {
+      "id": 135,
+      "offset": 196624,
+      "length": 8192,
+      "kind": "Image",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "PatternTiles08",
+      "comment": "",
+      "evidence": "Header CHR extent and planar 8 by 8 tile layout. MMC3 selects pattern pages separately from CPU code.",
+      "views": []
+    },
+    {
+      "id": 136,
+      "offset": 204816,
+      "length": 8192,
+      "kind": "Image",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "PatternTiles09",
+      "comment": "",
+      "evidence": "Header CHR extent and planar 8 by 8 tile layout. MMC3 selects pattern pages separately from CPU code.",
+      "views": []
+    },
+    {
+      "id": 137,
+      "offset": 213008,
+      "length": 8192,
+      "kind": "Image",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "PatternTiles10",
+      "comment": "",
+      "evidence": "Header CHR extent and planar 8 by 8 tile layout. MMC3 selects pattern pages separately from CPU code.",
+      "views": []
+    },
+    {
+      "id": 138,
+      "offset": 221200,
+      "length": 8192,
+      "kind": "Image",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "PatternTiles11",
+      "comment": "",
+      "evidence": "Header CHR extent and planar 8 by 8 tile layout. MMC3 selects pattern pages separately from CPU code.",
+      "views": []
+    },
+    {
+      "id": 139,
+      "offset": 229392,
+      "length": 8192,
+      "kind": "Image",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "PatternTiles12",
+      "comment": "",
+      "evidence": "Header CHR extent and planar 8 by 8 tile layout. MMC3 selects pattern pages separately from CPU code.",
+      "views": []
+    },
+    {
+      "id": 140,
+      "offset": 237584,
+      "length": 8192,
+      "kind": "Image",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "PatternTiles13",
+      "comment": "",
+      "evidence": "Header CHR extent and planar 8 by 8 tile layout. MMC3 selects pattern pages separately from CPU code.",
+      "views": []
+    },
+    {
+      "id": 141,
+      "offset": 245776,
+      "length": 8192,
+      "kind": "Image",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "PatternTiles14",
+      "comment": "",
+      "evidence": "Header CHR extent and planar 8 by 8 tile layout. MMC3 selects pattern pages separately from CPU code.",
+      "views": []
+    },
+    {
+      "id": 142,
+      "offset": 253968,
+      "length": 8192,
+      "kind": "Image",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "PatternTiles15",
+      "comment": "",
+      "evidence": "Header CHR extent and planar 8 by 8 tile layout. MMC3 selects pattern pages separately from CPU code.",
+      "views": []
+    },
+    {
+      "id": 143,
+      "offset": 120492,
+      "length": 1,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.94,
+      "label": "RoutePoseSpareReturn",
+      "comment": "",
+      "evidence": "Fixed bank 14. The pose branch at $D67B separates two 32-byte direction selectors. Each tests 8/4/2/1 and dispatches to four corresponding 11-byte frame setters. This RTS occupies the same final slot as $D6BC before the marker routine at $D6BD. Both final mismatches target $D6BC. Entry at $D69C unconfirmed.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 54940,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 144,
+      "offset": 11703,
+      "length": 1,
+      "kind": "Data",
+      "provenance": "Manual",
+      "confidence": 0.0,
+      "label": null,
+      "comment": "",
+      "evidence": "User-authorized batch exception for one byte at file $02DB7. Generic data by convention. Meaning unknown. Code versus data remains ambiguous after boundary review.",
+      "views": []
+    },
+    {
+      "id": 145,
+      "offset": 92438,
+      "length": 1,
+      "kind": "Data",
+      "provenance": "Manual",
+      "confidence": 0.0,
+      "label": null,
+      "comment": "",
+      "evidence": "User-authorized batch exception for one byte at file $16916. Generic data by convention. Meaning unknown. Code versus data remains ambiguous after boundary review.",
+      "views": []
+    },
+    {
+      "id": 146,
+      "offset": 95736,
+      "length": 1,
+      "kind": "Data",
+      "provenance": "Manual",
+      "confidence": 0.0,
+      "label": null,
+      "comment": "",
+      "evidence": "User-authorized batch exception for one byte at file $175F8. Generic data by convention. Meaning unknown. Code versus data remains ambiguous after boundary review.",
+      "views": []
+    },
+    {
+      "id": 147,
+      "offset": 123222,
+      "length": 1,
+      "kind": "Data",
+      "provenance": "Manual",
+      "confidence": 0.0,
+      "label": null,
+      "comment": "",
+      "evidence": "User-authorized batch exception for one byte at file $1E156. Generic data by convention. Meaning unknown. Code versus data remains ambiguous after boundary review.",
+      "views": []
+    },
+    {
+      "id": 148,
+      "offset": 124369,
+      "length": 1,
+      "kind": "Data",
+      "provenance": "Manual",
+      "confidence": 0.0,
+      "label": null,
+      "comment": "",
+      "evidence": "User-authorized batch exception for one byte at file $1E5D1. Generic data by convention. Meaning unknown. Code versus data remains ambiguous after boundary review.",
+      "views": []
+    }
+  ],
+  "next_id": 149
+}

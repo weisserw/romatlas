@@ -1,0 +1,7 @@
+# Limits of the round 1 reading
+
+The three unknown ranges are file $BC10–$BD32, $BD77–$BDCB and $BE01–$C00C. Bank-one reads and the RAM copies agree for four execution spans, with a new load at $BE8B inside the last interval. TitleProgramStorage, HeadingProgramStorage and MenuProgramStorage document them in source. Their storage labels describe evidence and do not change the map. See ../analysis/d1/overlays.json, ../analysis/d1/copy-check.json and ../analysis/toolkit-issues.md NES-01. Only a supported upload view would allow these execution aliases in the structural map.
+
+The batting record and pitcher displays establish strides, offsets and numeric transformations. The names of some statistics, the exact interpretation of several motion ratings and the divisions between later CHR roster resources remain tentative. Menus, play and audio use overlapping scratch areas. Names follow the local consumer or the main use of a shared byte. Rare boundary stores in CheckBallLimits target unexpected bytes and are preserved literally. The writes to expansion addresses during audio initialization have no demonstrated result on this board.
+
+The [redirect walk](../analysis/redirect/r1-overlay/review.md) supersedes the provisional $0355 helper entry in the earlier index. RAM $0356 begins the row routine. Hidden selection was traced through the next screen. Gameplay behavior for that particular selection is inferred from setup and controller handling.

@@ -4,7 +4,7 @@ ROMAtlas aims to reverse engineer every Nintendo Entertainment System game relea
 
 The ROMs selected come from known-good versions ([!]) of the GoodNES listing. Prototypes and alternate versions are omitted.
 
-**198 games · 198 ROM fingerprints**
+**221 games · 221 ROM fingerprints**
 
 Each archive contains reverse-engineered metadata for generating a complete, annotated 6502 assembly listing. ROMAtlas verifies that the source rebuilds the original ROM byte for byte. Individual routines and data structures may still have open questions.
 
@@ -16,7 +16,7 @@ Each archive contains reverse-engineered metadata for generating a complete, ann
 
 Titles are sorted without leading articles.
 
-[0–9](#09) · [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#g) · [L](#l) · [R](#r)
+[0–9](#09) · [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#g) · [L](#l) · [M](#m) · [R](#r)
 
 ## 0–9
 
@@ -229,6 +229,7 @@ Titles are sorted without leading articles.
 | [Flying Dragon: The Secret Scroll](flying-dragon-the-secret-scroll/README.md) | [`3ff7f1d20d8e`](flying-dragon-the-secret-scroll/3ff7f1d20d8e13c6d10b757c5b8d3edffb87d907e5ff0591b0806fd1d0f1c1c2/README.md) |
 | [Flying Warriors](flying-warriors/README.md) | [`0e65e078ad6d`](flying-warriors/0e65e078ad6d27adc602243b34e92777bdb0204f07ca5049d92bfc5c16d4e4a6/README.md) |
 | [Formula One: Built To Win](formula-one-built-to-win/README.md) | [`dc30f357ac5e`](formula-one-built-to-win/dc30f357ac5eec91774a620f2578f58d8ebbc9e6a19a1bc8ecea04fe69ee23a7/README.md) |
+| [Frankenstein: The Monster Returns](frankenstein-the-monster-returns/README.md) | [`efc35bb1bc09`](frankenstein-the-monster-returns/efc35bb1bc0998a59f86c6a3f499a8b4b779f66b131020380ceeab2e7d8e7f03/README.md) |
 | [Freedom Force](freedom-force/README.md) | [`a8a1c0e9ef3c`](freedom-force/a8a1c0e9ef3cd976622c471c98063316f91dfbe08480bda4f2500b3528ad2881/README.md) |
 | [Friday the 13th](friday-the-13th/README.md) | [`3e2bfc0097f5`](friday-the-13th/3e2bfc0097f5913b72dc4c77512e9596231359484423e3a5c26bea06c67b48e4/README.md) |
 | [Fun House](fun-house/README.md) | [`5773ddbc101e`](fun-house/5773ddbc101e14b8940bbf480a13c0dbdcc825d57bf720f526b3e1bb7f888604/README.md) |
@@ -237,6 +238,7 @@ Titles are sorted without leading articles.
 
 | Game | Restore guide by SHA-256 prefix |
 |---|---|
+| [G.I. Joe: A Real American Hero](g-i-joe/README.md) | [`e922150d6f29`](g-i-joe/e922150d6f290cf69ff9c2583ea6b5fff326e9b5f982ccf0bf8488d16927d8a6/README.md) |
 | [G.I. Joe: The Atlantis Factor](g-i-joe-the-atlantis-factor/README.md) | [`85933c94bec4`](g-i-joe-the-atlantis-factor/85933c94bec475d676d93ffbbe0e0097f645c63af9bd11bc5ace15ac0d5150e1/README.md) |
 | [Galaga: Demons of Death](galaga-demons-of-death/README.md) | [`38f999bb2fa8`](galaga-demons-of-death/38f999bb2fa88893446d25a1885b0af1569f1260652d1c49332276c651315541/README.md) |
 | [Galaxy 5000](galaxy-5000/README.md) | [`9d5a70037054`](galaxy-5000/9d5a7003705438e7b006f99910e64044230b971f5066d449a414f1b672bb384e/README.md) |
@@ -259,6 +261,32 @@ Titles are sorted without leading articles.
 | [Loopz](loopz/README.md) | [`4ba0e34844b7`](loopz/4ba0e34844b780a354b53495205832565402b6e9a9be6e6564d6e5191ba93ab2/README.md) |
 | [Low G Man: The Low Gravity Man](low-g-man-the-low-gravity-man/README.md) | [`e22f7a2adda4`](low-g-man-the-low-gravity-man/e22f7a2adda4e63ebb9f9d7f2f66c40322c1ded0c3246dd5a2eeefd2dfeb9ac1/README.md) |
 | [Lunar Pool](lunar-pool/README.md) | [`6da37fd34e8f`](lunar-pool/6da37fd34e8f4eb3df34e9f446726a193db77d0e0bba32aa328ef225993fc8a1/README.md) |
+
+## M
+
+| Game | Restore guide by SHA-256 prefix |
+|---|---|
+| [M.U.L.E.](m-u-l-e/README.md) | [`b924c76d4416`](m-u-l-e/b924c76d441634c3cb31cdc6577ed62197a10e04b446a21118faf7ffe6d0ce18/README.md) |
+| [M.U.S.C.L.E.: Tag Team Match](m-u-s-c-l-e/README.md) | [`b971b9c5d052`](m-u-s-c-l-e/b971b9c5d052dd53d1dca73370c36c4247050ed18a1d7ffb41c3bd047f3107f7/README.md) |
+| [Mad Max](mad-max/README.md) | [`9a617ecbf189`](mad-max/9a617ecbf1895195d9c3ef0abebd1d860f703d44e6a0e198b1789187cfebaf94/README.md) |
+| [The Mafat Conspiracy](mafat-conspiracy-golgo-13/README.md) | [`780f055427d9`](mafat-conspiracy-golgo-13/780f055427d9fb57e0a2e12f4eadc60f59ab66c87f3b2a6b0412f42c6fd07059/README.md) |
+| [Magic Darts](magic-darts/README.md) | [`2675fa20e79a`](magic-darts/2675fa20e79a6ab27fcce4bb50757a133af88563ac426f18b1089b63ba859631/README.md) |
+| [Magic Johnson's Fast Break](magic-johnson-s-fast-break/README.md) | [`49604bf5cfb8`](magic-johnson-s-fast-break/49604bf5cfb87a089d2c9f105a36c981495f4f8c80655bba410159d72bb7ba5e/README.md) |
+| [The Magic of Scheherazade](magic-of-scheherazade-the/README.md) | [`14bdedf0795e`](magic-of-scheherazade-the/14bdedf0795eaa207e9e9346fd506b22d8035a7443779bfd87caeecd61bc408a/README.md) |
+| [Magician](magician/README.md) | [`64ba4e9c5824`](magician/64ba4e9c58243abb4b57a22758916317a26832422e6a7ff4cfb34cf0c76326a8/README.md) |
+| [MagMax](magmax/README.md) | [`0cfe95a7bbec`](magmax/0cfe95a7bbec3e75a508a734445b7dae7378c94177a4fe1733d6a626caa0c04a/README.md) |
+| [Major League Baseball](major-league-baseball/README.md) | [`d97672de71c9`](major-league-baseball/d97672de71c90db952c76105802393bce3536710afe00c40ed8f99838a19da4f/README.md) |
+| [Maniac Mansion](maniac-mansion/README.md) | [`380b8c3f736b`](maniac-mansion/380b8c3f736b2df0aa6dd83ab27c82982668ad4ef7e411c1e2b93bec3249d75a/README.md) |
+| [Mappy-Land](mappy-land/README.md) | [`066d8cf38fa2`](mappy-land/066d8cf38fa2776bc6f90ffbd3fdbe62d0e77fc1a73a3352162fdbbfaa8d3f69/README.md) |
+| [Marble Madness](marble-madness/README.md) | [`e9d16ef89312`](marble-madness/e9d16ef89312839afb8df4dc834e77d7eb4b3e468ff6db4b03a41d6156b4ec9b/README.md) |
+| [Mario Is Missing!](mario-is-missing/README.md) | [`0c467bbf0742`](mario-is-missing/0c467bbf0742f2a36da0c9d0857be7a8c0de8624511c335b0352266a5b39857f/README.md) |
+| [Mario's Time Machine](mario-s-time-machine/README.md) | [`593d549b7563`](mario-s-time-machine/593d549b75636a7bd549627f1539329c7e37fc4a4ea464eff6575f663092acbf/README.md) |
+| [Mechanized Attack](mechanized-attack/README.md) | [`83251e65ef3b`](mechanized-attack/83251e65ef3b01ccb5ce52cb85ca843957060fada1b49fb83e2d0ce695528734/README.md) |
+| [Mendel Palace](mendel-palace/README.md) | [`78f80948338e`](mendel-palace/78f80948338e1c70cdb52f167b9f7d4ec6a1758ffa081a57da36b4dc669a7d06/README.md) |
+| [Metal Gear](metal-gear/README.md) | [`1abb14a68432`](metal-gear/1abb14a68432056b40ff36471a8c067f4c89380c7c47efd2f54e7d8f70c68b62/README.md) |
+| [Metal Mech: Man & Machine](metal-mech-man-machine/README.md) | [`9db15452c34c`](metal-mech-man-machine/9db15452c34c20267dc1b74e5c37fa22868922f92dc7886e28da278ec373bf8e/README.md) |
+| [Metal Storm](metal-storm/README.md) | [`0c38fe5bf1d0`](metal-storm/0c38fe5bf1d049b868f4d746cf804b18852ad8b2724c58603bed85e22418c0d6/README.md) |
+| [Michael Andretti's World GP](michael-andretti-s-world-grand-prix/README.md) | [`618cc3e839e0`](michael-andretti-s-world-grand-prix/618cc3e839e0747eabc863c41326b309324cfd5d23654f7bfb204264b686f59c/README.md) |
 
 ## R
 

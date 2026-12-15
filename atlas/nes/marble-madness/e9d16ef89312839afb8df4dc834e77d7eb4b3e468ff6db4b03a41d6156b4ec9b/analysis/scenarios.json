@@ -1,0 +1,178 @@
+[
+  {
+    "milestone": "Title, one player, keyboard, controls and race loader",
+    "route": "All routes use NTSC emulator.step frame, max_operations 30000000 per segment and timeout_ms 90000. Each segment explicitly replaces all port 1 buttons, neutral releases all. From reset neutral 20, Start 2, neutral 4, Start 2, neutral 4, Up+Left 1, neutral 2, A 2, neutral 6, A 1, neutral 1. Snapshot a2 at frame 45 during $FF41 clear, page 0 [0,1,2,3]. Separate natural sample extra.py traces frames 1-4, 21-37, 44-46 and 67-70.",
+    "result": "First Start advances presentation, second reaches keyboard. Up+Left wraps A to END. A accepts name, second A accepts default controls. Holding A on A instead adds a letter. Separate idle title capture f200. Longer slow trace play.py interrupted after f229, no partial aggregates used.",
+    "evidence": [
+      "r1/frames/title.png",
+      "r1/frames/angle.png",
+      "r1/frames/choose.png",
+      "r1/frames/early.png",
+      "r1/a2.snap",
+      "r1/fast.py",
+      "r1/start.py",
+      "r1/extra.py",
+      "r1/normal.json",
+      "r1/extra.log"
+    ],
+    "status": "visited"
+  },
+  {
+    "milestone": "Practice Race",
+    "route": "Import a2, clear trace, no edits. Neutral 55+360, Down+A 3, Down+Right+A 68, Down+Left+A 3, Down+A 72. Trace both 3-frame windows.",
+    "result": "Road scrolls and player moves, timer 58, score 20. Save race0 at f606.",
+    "evidence": [
+      "r1/race0.snap",
+      "r1/frames/race0.png",
+      "r1/race0.json",
+      "r1/race0.log",
+      "r1/races.py"
+    ],
+    "status": "visited"
+  },
+  {
+    "milestone": "Pause and resume",
+    "route": "Import race0, Start 3, neutral 50, Start 2, Down+Left+A 120, Right+A 4. Trace 3, 2 and 4 frame intervals.",
+    "result": "Pause banner then resumed play with 40 score and 57 seconds.",
+    "evidence": [
+      "r1/finish.py",
+      "r1/pause.json",
+      "r1/finish.log",
+      "r1/frames/pause.png",
+      "r1/frames/after.png"
+    ],
+    "status": "visited"
+  },
+  {
+    "milestone": "Stage-only bypass",
+    "route": "Use Practice sequence independently after restoring a2 and writing RAM $34=2 or 5. Stage-only exploratory runs 1,3,4 stopped after first 55 frames with no aggregate retained.",
+    "result": "Course layouts changed but no active player. ID 2 advanced to Aerial bonus and ID 5 returned to High Rollers. These are invalid as active visits. Replaced by player-aware runs.",
+    "evidence": [
+      "r1/race2.json",
+      "r1/race5.json",
+      "r1/race2.log",
+      "r1/race5.log",
+      "r1/frames/race2.png",
+      "r1/frames/race5.png",
+      "r1/races.py"
+    ],
+    "status": "attempted"
+  },
+  {
+    "milestone": "Beginner Race",
+    "route": "Restore a2 afresh. emulator.memory.write RAM $34=1, $8D=1, $44=30 decimal. Neutral 100, write $50=0 and $CA=1 during award. Neutral 100, Down+A 3, Down+Right+A 75, Down+Left+A 3, Down+A 55. Trace both 3-frame windows.",
+    "result": "Player times out and Game Over overlay appears. Timer reset by $A38A before shortened award.",
+    "evidence": [
+      "r1/active.py",
+      "r1/active1.json",
+      "r1/active1.log",
+      "r1/frames/active1.png"
+    ],
+    "status": "visited"
+  },
+  {
+    "milestone": "Intermediate Race",
+    "route": "Restore a2 afresh. emulator.memory.write RAM $34=2, $8D=1, $44=30 decimal. Neutral 100, write $50=0 and $CA=1 during award. Neutral 100, Down+A 3, Down+Right+A 75, Down+Left+A 3, Down+A 55. Trace both 3-frame windows.",
+    "result": "Orange course, split player animation at ledge, score 10.",
+    "evidence": [
+      "r1/active.py",
+      "r1/active2.json",
+      "r1/active2.log",
+      "r1/frames/active2.png"
+    ],
+    "status": "visited"
+  },
+  {
+    "milestone": "Aerial Race",
+    "route": "Restore a2 afresh. emulator.memory.write RAM $34=3, $8D=1, $44=30 decimal. Neutral 100, write $50=0 and $CA=1 during award. Neutral 100, Down+A 3, Down+Right+A 75, Down+Left+A 3, Down+A 55. Trace both 3-frame windows.",
+    "result": "Red course, marble moving down a slope, 40 points.",
+    "evidence": [
+      "r1/active.py",
+      "r1/active3.json",
+      "r1/active3.log",
+      "r1/frames/active3.png"
+    ],
+    "status": "visited"
+  },
+  {
+    "milestone": "Silly Race",
+    "route": "Restore a2 afresh. emulator.memory.write RAM $34=4, $8D=1, $44=30 decimal. Neutral 100, write $50=0 and $CA=1 during award. Neutral 100, Down+A 3, Down+Right+A 75, Down+Left+A 3, Down+A 55. Trace both 3-frame windows.",
+    "result": "Yellow course and elevated start. Shattering marble, timer 23.",
+    "evidence": [
+      "r1/active.py",
+      "r1/active4.json",
+      "r1/active4.log",
+      "r1/frames/active4.png"
+    ],
+    "status": "visited"
+  },
+  {
+    "milestone": "Ultimate Race",
+    "route": "Restore a2 afresh. emulator.memory.write RAM $34=5, $8D=1, $44=30 decimal. Neutral 100, write $50=0 and $CA=1 during award. Neutral 100, Down+A 3, Down+Right+A 75, Down+Left+A 3, Down+A 55. Trace both 3-frame windows.",
+    "result": "Final course, marble by gold platform, timer 28. Saved active5 at f381.",
+    "evidence": [
+      "r1/active.py",
+      "r1/active5.json",
+      "r1/active5.log",
+      "r1/frames/active5.png"
+    ],
+    "status": "visited"
+  },
+  {
+    "milestone": "Beginner live play",
+    "route": "Restore a2, RAM $34=1 and $8D=1. Neutral 100, $50=0, $CA=1, $44=45 decimal, neutral 98, Down+A 4, Right+Down+A 103, Left+Down+A 3. Trace 4 and 3 frame intervals.",
+    "result": "Blue maze with player, black marble and 43 seconds.",
+    "evidence": [
+      "r1/bonus.json",
+      "r1/extra.py",
+      "r1/extra.log",
+      "r1/frames/bonus.png"
+    ],
+    "status": "visited"
+  },
+  {
+    "milestone": "Final congratulations and tally",
+    "route": "Restore active5 page 0, RAM $48=12 decimal, $49=$FF, $CA=1. Neutral 6+128, Start 4, neutral 95. Trace first 6 and Start 4.",
+    "result": "The $A02E transition incremented $34 to 6. A congratulations screen awards 20000 completion points, 28000 for 28 seconds and subtracts 1000 for a death. Tally animation advances. Artificial result, no ordinary finish asserted.",
+    "evidence": [
+      "r1/active5.snap",
+      "r1/finish.py",
+      "r1/finish.json",
+      "r1/finish.log",
+      "r1/frames/end.png",
+      "r1/frames/end2.png"
+    ],
+    "status": "visited"
+  },
+  {
+    "milestone": "Boss and separate credits stage",
+    "route": "Review six-race course structure and $A040 terminal transition.",
+    "result": "No separate boss or credits route identified. Final results and title credits cover known endpoints.",
+    "evidence": [
+      "r1/frames/title.png",
+      "r1/frames/end.png"
+    ],
+    "status": "unavailable"
+  },
+  {
+    "milestone": "Two player competition",
+    "route": "Select at title ($84C7 tests $20), then confirm separate names and controls.",
+    "result": "Deferred. No remaining interval tied to second player and six representative race systems sampled.",
+    "evidence": [
+      "r1/graph.py"
+    ],
+    "status": "deferred"
+  },
+  {
+    "milestone": "Two-player award overlays, both variants",
+    "route": "Restore clean r1/a2.snap at f45 page 0 [0,1,2,3] separately. Clear trace. RAM $12=$01, $34=$01, $8D=$01, $8E=$01, $FF=$10 or $11. Neutral 90 frames then neutral 3 traced, or neutral 93 untraced for full staging. Each step max_operations 30000000 timeout_ms 90000. Page 3 [12,13,14,15] via slot $06.",
+    "result": "Artificial, f138 overlays $10/$11. Both sampled $ABAB three times and produced the corresponding four digit sprites. No natural competition claim.",
+    "evidence": [
+      "redirect/r1-boundaries/panel.py",
+      "redirect/r1-boundaries/panel.log",
+      "redirect/r1-boundaries/positions.py",
+      "redirect/r1-boundaries/positions.log"
+    ],
+    "status": "visited"
+  }
+]

@@ -1,0 +1,3 @@
+# Redirect 1, pass-001, reviewed 2c9ceadb
+
+Six single-byte gaps remain. Compare sibling structures and the population of return sites, test immediate, indirect and biased addresses with mapped disassembly, and inspect secondary stack/scene contracts. An independently delimited twin or actual hook structure supports a static proposal. Mere adjacency or decoding does not. Check reward bounds, street-axis flags, color consumption, and the state 3 → ending shortcut from boss4, testing actual downstream callbacks without PC intervention. Stop on unsupported selectors, repeated results or resolved structural scope. Use analysis/d1/scratch for exploratory output. 24 GiB free, scratch 9 MiB at start.

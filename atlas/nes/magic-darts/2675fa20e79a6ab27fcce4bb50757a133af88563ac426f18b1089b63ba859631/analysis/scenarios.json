@@ -1,0 +1,432 @@
+[
+  {
+    "milestone": "Natural menu, player setup, name and dart weight",
+    "status": "visited",
+    "route": "120 !start 63 =menu | @menu 3:start 42 !s1 3:a 18 =s2 3:a 18 3:a 18 !s4 3:a 18 3:start 35 =s6 | @s6 3:a 55 3:a 28 3:a 28 !s9 3:a 28 3:start 60 !s11 =s11 | @s11 3:a 22 3:a 22 3:a 22 !s14 3:a 22 !s15 3:a 22 3:start 85 !s17 =s17",
+    "result": "Start opens six choices. Default 301 open/open, 1 player, default character, AAA, middle weight, then Round 1. Preliminary menu tests using singular button field were neutral, including the first 183 frames. Corrected by sending complete buttons arrays. m3/m8/sel3 capture idle branches only.",
+    "evidence": [
+      "r1/start.png",
+      "r1/s1.png",
+      "r1/s4.png",
+      "r1/s9.png",
+      "r1/s14.png",
+      "r1/s15.png",
+      "r1/s17.png"
+    ]
+  },
+  {
+    "milestone": "Natural throw and scoring",
+    "status": "visited",
+    "route": "@s17 10:right 3:a 14 !g1 3:a 14 !g2 3:a 14 !g3 3:a 35 !g4 3:a 60 !g5 80 !g6 =g6",
+    "result": "Animation, flight and hit in single 1. 301 became 300. Ready for the second dart.",
+    "evidence": [
+      "r1/g1.png",
+      "r1/g2.png",
+      "r1/g3.png",
+      "r1/g4.png",
+      "r1/g5.png",
+      "r1/g6.png"
+    ]
+  },
+  {
+    "milestone": "boot",
+    "status": "visited",
+    "artificial": false,
+    "route": "*5",
+    "result": "Power-on, initial banks and graphics transfer",
+    "evidence": [
+      "r1/boot.json"
+    ],
+    "sampledOpcodeStarts": 1498,
+    "newStartsInChecklistOrder": 1498,
+    "effectivePrgSlots": [
+      [
+        0,
+        1,
+        14,
+        15
+      ],
+      [
+        2,
+        3,
+        14,
+        15
+      ],
+      [
+        4,
+        5,
+        14,
+        15
+      ]
+    ],
+    "aggregateDropped": 0
+  },
+  {
+    "milestone": "select",
+    "status": "visited",
+    "artificial": false,
+    "route": "@menu *3:start *3",
+    "result": "Title Start acceptance",
+    "evidence": [
+      "r1/select.json"
+    ],
+    "sampledOpcodeStarts": 1212,
+    "newStartsInChecklistOrder": 432,
+    "effectivePrgSlots": [
+      [
+        0,
+        1,
+        14,
+        15
+      ],
+      [
+        2,
+        3,
+        14,
+        15
+      ]
+    ],
+    "aggregateDropped": 0
+  },
+  {
+    "milestone": "throw",
+    "status": "visited",
+    "artificial": false,
+    "route": "@s17 10:right *3:a 14 *3:a 14 *3:a 14 *3:a 35 3:a 16 *5 !gt",
+    "result": "Timed A inputs and throw, sampled before and during flight",
+    "evidence": [
+      "r1/throw.json",
+      "r1/gt.png"
+    ],
+    "sampledOpcodeStarts": 2241,
+    "newStartsInChecklistOrder": 1267,
+    "effectivePrgSlots": [
+      [
+        0,
+        1,
+        14,
+        15
+      ],
+      [
+        2,
+        3,
+        14,
+        15
+      ],
+      [
+        4,
+        5,
+        14,
+        15
+      ]
+    ],
+    "aggregateDropped": 0
+  },
+  {
+    "milestone": "watch",
+    "status": "visited",
+    "artificial": false,
+    "route": "@s6 50 3:up 8 !watch0 3:a 65 !watch1 3:start 60 !watch2 3:a 55 !watch3 *4 70 !watch4 =watch",
+    "result": "Watch mode selected by Up from 1P. CPU additions decrement remaining slots.",
+    "evidence": [
+      "r1/watch.json",
+      "r1/watch0.png",
+      "r1/watch1.png",
+      "r1/watch2.png",
+      "r1/watch3.png",
+      "r1/watch4.png"
+    ],
+    "sampledOpcodeStarts": 690,
+    "newStartsInChecklistOrder": 103,
+    "effectivePrgSlots": [
+      [
+        0,
+        1,
+        14,
+        15
+      ],
+      [
+        2,
+        3,
+        14,
+        15
+      ]
+    ],
+    "aggregateDropped": 0
+  },
+  {
+    "milestone": "auto",
+    "status": "visited",
+    "artificial": false,
+    "route": "@watch 3:right 8 3:a 35 3:a 50 !auto1 3:start 110 !auto2 *4 120 !auto3 =auto",
+    "result": "Four automated players. Player 1 winds up and throws.",
+    "evidence": [
+      "r1/auto.json",
+      "r1/auto1.png",
+      "r1/auto2.png",
+      "r1/auto3.png"
+    ],
+    "sampledOpcodeStarts": 1193,
+    "newStartsInChecklistOrder": 82,
+    "effectivePrgSlots": [
+      [
+        0,
+        1,
+        14,
+        15
+      ],
+      [
+        2,
+        3,
+        14,
+        15
+      ]
+    ],
+    "aggregateDropped": 0
+  },
+  {
+    "milestone": "win",
+    "status": "visited",
+    "artificial": true,
+    "route": "@s17 %4f4=0001 10:right 3:a 14 3:a 14 3:a 14 3:a 35 3:a 20 *4 45 !w1 ?4f4,16 90 !w2 90 !w3 =w3",
+    "result": "One point replay. Player score 0001 became 0000. FINISH and celebration.",
+    "evidence": [
+      "r1/win.json",
+      "r1/w1.png",
+      "r1/w2.png",
+      "r1/w3.png"
+    ],
+    "sampledOpcodeStarts": 1462,
+    "newStartsInChecklistOrder": 1,
+    "effectivePrgSlots": [
+      [
+        0,
+        1,
+        14,
+        15
+      ],
+      [
+        2,
+        3,
+        14,
+        15
+      ],
+      [
+        4,
+        5,
+        14,
+        15
+      ]
+    ],
+    "aggregateDropped": 0
+  },
+  {
+    "milestone": "result",
+    "status": "visited",
+    "artificial": true,
+    "route": "@w3 125 !w4 *3:start 80 !w5 120 !w6 3:start 60 !w7 =w7",
+    "result": "Winner AAA then Start back to title. No separate credits on this route.",
+    "evidence": [
+      "r1/result.json",
+      "r1/w4.png",
+      "r1/w5.png",
+      "r1/w6.png",
+      "r1/w7.png"
+    ],
+    "sampledOpcodeStarts": 1089,
+    "newStartsInChecklistOrder": 82,
+    "effectivePrgSlots": [
+      [
+        0,
+        1,
+        14,
+        15
+      ],
+      [
+        2,
+        3,
+        14,
+        15
+      ],
+      [
+        4,
+        5,
+        14,
+        15
+      ]
+    ],
+    "aggregateDropped": 0
+  },
+  {
+    "milestone": "half",
+    "status": "visited",
+    "artificial": true,
+    "route": "@s6 %4b0=06 3:a 55 3:a 28 3:a 28 3:a 28 3:start 60 3:a 22 3:a 22 3:a 22 3:a 22 3:a 22 3:start 85 !h0 =half 10:right 3:a 14 3:a 14 3:a 14 3:a 35 3:a 15 *5 40 !h1",
+    "result": "Half It target grid, first throw and hit.",
+    "evidence": [
+      "r1/half.json",
+      "r1/h0.png",
+      "r1/h1.png"
+    ],
+    "sampledOpcodeStarts": 1536,
+    "newStartsInChecklistOrder": 10,
+    "effectivePrgSlots": [
+      [
+        0,
+        1,
+        14,
+        15
+      ],
+      [
+        2,
+        3,
+        14,
+        15
+      ],
+      [
+        4,
+        5,
+        14,
+        15
+      ]
+    ],
+    "aggregateDropped": 0
+  },
+  {
+    "milestone": "clock",
+    "status": "visited",
+    "artificial": true,
+    "route": "@s11 %4b0=05 3:a 22 3:a 22 3:a 22 3:a 22 3:a 22 3:start 85 !clock0 10:right 3:a 14 3:a 14 3:a 14 3:a 35 3:a 28 *5 60 !clock1",
+    "result": "Round The Clock target list, single 1 advances score to 1.",
+    "evidence": [
+      "r1/clock.json",
+      "r1/clock0.png",
+      "r1/clock1.png"
+    ],
+    "sampledOpcodeStarts": 1438,
+    "newStartsInChecklistOrder": 38,
+    "effectivePrgSlots": [
+      [
+        0,
+        1,
+        14,
+        15
+      ],
+      [
+        2,
+        3,
+        14,
+        15
+      ],
+      [
+        4,
+        5,
+        14,
+        15
+      ]
+    ],
+    "aggregateDropped": 0
+  },
+  {
+    "milestone": "count",
+    "status": "visited",
+    "artificial": true,
+    "route": "@s11 %4b0=04 3:a 22 3:a 22 3:a 22 3:a 22 3:a 22 3:start 85 !count0 =count %4d7=08 %4d6=03 10:right 3:a 14 3:a 14 3:a 14 3:a 35 3:a 24 *4 90 !count1 180 !count2 =last",
+    "result": "Count Up. First late-round attempt set $04D6 to 03 too soon. INC at file $2382 produced 04 and missed end condition. A point registered. Do not retry this value.",
+    "evidence": [
+      "r1/count.json",
+      "r1/count0.png",
+      "r1/count1.png",
+      "r1/count2.png"
+    ],
+    "sampledOpcodeStarts": 2057,
+    "newStartsInChecklistOrder": 373,
+    "effectivePrgSlots": [
+      [
+        0,
+        1,
+        14,
+        15
+      ],
+      [
+        2,
+        3,
+        14,
+        15
+      ],
+      [
+        4,
+        5,
+        14,
+        15
+      ]
+    ],
+    "aggregateDropped": 0
+  },
+  {
+    "milestone": "final8",
+    "status": "visited",
+    "artificial": true,
+    "route": "@count %4d7=08 %4d6=02 10:right 3:a 14 3:a 14 3:a 14 3:a 35 3:a 160 *5 !end1 100 !end2 140 !end3 3:start 75 !end4 =end4",
+    "result": "Count Up corrected preincrement to 02. $A72D compares third dart and eighth round. FINISH, Winner 1 point and HIGH SCORE confirmation. Round 1 HUD was drawn before edits.",
+    "evidence": [
+      "r1/final8.json",
+      "r1/end1.png",
+      "r1/end2.png",
+      "r1/end3.png",
+      "r1/end4.png"
+    ],
+    "sampledOpcodeStarts": 1446,
+    "newStartsInChecklistOrder": 14,
+    "effectivePrgSlots": [
+      [
+        0,
+        1,
+        14,
+        15
+      ],
+      [
+        2,
+        3,
+        14,
+        15
+      ],
+      [
+        4,
+        5,
+        14,
+        15
+      ]
+    ],
+    "aggregateDropped": 0
+  },
+  {
+    "milestone": "Alternate countdown lengths, double rules and controller combinations",
+    "status": "deferred",
+    "reason": "501 and 701 share 301 handlers at $A91C/$8F38/$A636 in their respective banks. Timing, CPU, alternate scoring systems and terminal screens already sampled. No distinct unclassified code suggested by further permutations."
+  },
+  {
+    "milestone": "Campaign levels, bosses, ending credits",
+    "status": "unavailable",
+    "reason": "Match selection and results loop. Manual, program dispatch and observed title return show no campaign route."
+  },
+  {
+    "milestone": "CPU scoring",
+    "route": "@auto 120 !auto4",
+    "status": "visited",
+    "result": "Natural CPU hit 20 reduced first score to 281.",
+    "evidence": [
+      "r1/auto4.png"
+    ]
+  },
+  {
+    "milestone": "High score exit",
+    "route": "@end4 3:start 90 !end5",
+    "status": "visited",
+    "artificial": true,
+    "result": "Return to title.",
+    "evidence": [
+      "r1/end5.png"
+    ]
+  }
+]

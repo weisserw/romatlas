@@ -1,0 +1,11 @@
+# Editorial acceptance of pass-001
+
+The [current source](source/game.asm) and [inventory](review.json) retain the 182-region baseline and its evidence. The original review covered all 9,565 instructions, the data imports, and every physical bank. Final review reused that work and revisited the [redirect findings](../analysis/redirect/r01-review/handoff.md), bank aliases, inferred entry contracts and changed anchors.
+
+## Corrections and checks
+
+- Two calls in UpdateMarkerObject at $D890 and $D89A had menu names at matching CPU addresses. The caller retains PRG 11, so they now name ProjectDistance and ProjectLateralPosition. Fixed-bank message and victory code instead call PRG 13. Password calls from the menu require PRG 12 at $8000. The [source check](../analysis/checkeditorial1.py) matched all 1,773 direct transfer sites to 1,098 physical destinations, including the bank context at each cross-window call. It also checked instruction order, symbolic memory operands, physical import order and every unit's source line and offset.
+- Rechecked task selectors, both stacked RTS tables and the IRQ trampoline. The source now names the stacked continuation, first IRQ vectors, pit flags and name-blank values. The two IRQ gaps are identified as exact PRG 5 copies. DelayedLowerIrq has a static vector writer. Other uncertain callers retain explicit limits.
+- Replaced one broad course import with six source units covering the signed strip rows, both pointer columns, sector lists, modifiers and map axes. All sixteen courses repeat the first point at the end of each axis for interpolation. This preserves the original map region and brings the inventory to 442 units.
+- Corrected the final advice terminator and pointer aliases. Distinguished the hypothetical nested-text lookup from actual course coordinates. Updated the service checks and password packing, rejection and name normalization against the recorded artificial tests. See [interpretation limits](uncertainties.md).
+- No unexplained ranges, pending review items or known conflicting operand labels remain. The [audit result](audit.json) records the final rebuild and [reading copy](reading-after.asm) refresh. These checks establish byte fidelity and editorial coverage. Natural execution coverage remains partial.

@@ -1,0 +1,3 @@
+# Pass-001 boundary review
+
+Earlier graph and commentary left seven gaps. Before proposing any role, reconstruct the biased award index domain and exact sprite coordinates, including the second player. Compare other possible inline pairs against immediate pointer construction, table origins and opcode alternatives. Check possible orphan returns against mapped tails and independent branch, stack and dispatch contracts. A matching consumer, bounded non-code pattern or distinctive repeated exit convention would support a proposal. Isolated valid decodes do not. Stop at contradictory domains or absent discriminators. Compare against current state, preserving the map and commentary.

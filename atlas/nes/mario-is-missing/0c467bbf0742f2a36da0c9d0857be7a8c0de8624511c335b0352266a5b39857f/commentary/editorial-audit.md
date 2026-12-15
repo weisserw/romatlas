@@ -1,0 +1,7 @@
+# Final editorial review of pass-003
+
+Accepted the [local listing](source/game.asm) for reading and porting. The [prior editorial review](../analysis/round-2/commentary/editorial-audit.md) covers the unchanged routines, branches, constants and data descriptions. A comparison with that reviewed listing shows exactly five changed comment lines. Each former Unknown header now identifies one Manual Data byte and explicitly leaves its original role open.
+
+Checked the [five locations](uncertainties.md) against the assembly and [authorization record](../analysis/manual-fallback.md). The door, restart and actor transfers jump away, the hall initializer already returned, and the layer path still needs to restore X. The adjacent comments explain those constraints. The labels describe positions without assigning a callback or purpose. No changed header asserts execution, a data consumer or an established return instruction.
+
+Matched the [review inventory](review.json) to the map and checked contiguous region and unit boundaries from the header through CHR. All 585 units have descriptions and matching source labels. All 1,078 conditional branches resolve to named targets. All 86 binary directives match their individual units, including subdivisions within larger map regions. No pending readability work remains. The [strict audit](audit.json) and [verification](verification.json) record the rebuild result.

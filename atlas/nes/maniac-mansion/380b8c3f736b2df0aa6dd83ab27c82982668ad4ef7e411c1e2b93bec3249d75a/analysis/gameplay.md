@@ -1,0 +1,8 @@
+# Gameplay research
+
+The [NES release history](https://www.mobygames.com/game/714/maniac-mansion/releases/nes/) corroborates the 1990 US launch. The [manual](https://www.world-of-nintendo.com/manuals/nes/maniac_mansion.shtml) explains how the skills of the two friends you choose affect puzzle solutions. See the [scenario log](scenarios.json) for the tested controls and separate artificial routes to late scenes, credits and replay.
+
+## D1 • Maniac Mansion (USA), NES
+
+English title, Dave, Meteor Mess and Jaleco logo agree with [US release listing](https://gamefaqs.gamespot.com/nes/563438-maniac-mansion/data) (September 1990, coordinator research). [ScummVM NES reader](https://raw.githubusercontent.com/scummvm/scummvm/master/engines/scumm/file_nes.cpp) lines 1474–76 identify the exact PRG MD5 3905799e081b80a61d4460b7b733c206 as USA. Revision label unknown. US resource offsets plus 16 and lengths are research hypotheses in d1/resources.json. d1/rescheck.py independently tests local sizes and compression, with title inconsistencies addressed separately.
+[Controller manual](https://www.world-of-nintendo.com/manuals/nes/maniac_mansion.shtml) and [NES walkthrough](https://gamefaqs.gamespot.com/nes/563438-maniac-mansion/faqs/81220) suggest pointing and choosing two extra kids with A, clicking Start, getting the key under the doormat, changing kid, entering the house, and using the save menu. [Room layout](https://strategywiki.org/wiki/Maniac_Mansion/Mansion_layout) suggests secret lab, self-destruct and Meteor disposal as late milestones. Those are hypotheses. Locally verified D-pad acceleration, A over two portraits and Start sign, and driveway entrance. See scenarios.json for tested routes. No built-in warp or password established.

@@ -1,0 +1,957 @@
+{
+  "round": 1,
+  "units": "Decimal frames followed by complete port 1 buttons, omitted means release all. RAM $hex=consecutive hex bytes before stepping. Restore by snapshot.import then trace.clear. Per step max_operations 100000000 timeout_ms 60000. Named snapshots under analysis/pass1. Each trace contains summary and [file offset, CPU PC, physical 8 KiB slot banks, aggregate hits]. Capacity zero, aggregate drops zero.",
+  "milestones": [
+    {
+      "milestone": "title",
+      "restore": "cold",
+      "route": "160",
+      "result": "Demo initialization, $10=2. Boot trace covers first 35 frames.",
+      "artificial": false,
+      "status": "visited",
+      "evidence": [
+        "pass1/title.snap"
+      ],
+      "trace": "pass1/boot.json",
+      "physical_starts": 787,
+      "banks": [
+        [
+          0,
+          1,
+          14,
+          15
+        ],
+        [
+          2,
+          3,
+          14,
+          15
+        ],
+        [
+          4,
+          5,
+          14,
+          15
+        ],
+        [
+          6,
+          7,
+          14,
+          15
+        ],
+        [
+          12,
+          13,
+          14,
+          15
+        ]
+      ],
+      "new_starts_in_category": 787
+    },
+    {
+      "milestone": "game",
+      "restore": "title",
+      "route": "203",
+      "result": "Idle demo shows mode menu.",
+      "artificial": false,
+      "status": "visited",
+      "evidence": [
+        "pass1/game.snap"
+      ]
+    },
+    {
+      "milestone": "new",
+      "restore": "game",
+      "route": "58",
+      "result": "Demo selecting transceiver. Menu trace covers first 49 idle frames. Initial singular button/pressed fields ignored by NES adapter. Replaced with buttons array for all actual controller tests.",
+      "artificial": false,
+      "status": "visited",
+      "evidence": [
+        "pass1/new.snap"
+      ],
+      "trace": "pass1/menu.json",
+      "physical_starts": 495,
+      "banks": [
+        [
+          4,
+          5,
+          14,
+          15
+        ],
+        [
+          6,
+          7,
+          14,
+          15
+        ],
+        [
+          12,
+          13,
+          14,
+          15
+        ]
+      ],
+      "new_starts_in_category": 132
+    },
+    {
+      "milestone": "select",
+      "restore": "title",
+      "route": "5 start,22",
+      "result": "Ultra Games English title, Start and Continue choices.",
+      "artificial": false,
+      "status": "visited",
+      "evidence": [
+        "pass1/select.snap",
+        "pass1/select.png"
+      ]
+    },
+    {
+      "milestone": "begin",
+      "restore": "select",
+      "route": "5 start,90",
+      "result": "Mode 7 opening.",
+      "artificial": false,
+      "status": "visited",
+      "evidence": [
+        "pass1/begin.snap"
+      ]
+    },
+    {
+      "milestone": "field",
+      "restore": "begin",
+      "route": "100 up+b",
+      "result": "Aircraft in opening. Intro trace follows this snapshot for four neutral frames.",
+      "artificial": false,
+      "status": "visited",
+      "evidence": [
+        "pass1/field.snap",
+        "pass1/field.png"
+      ],
+      "trace": "pass1/intro.json",
+      "physical_starts": 526,
+      "banks": [
+        [
+          6,
+          7,
+          14,
+          15
+        ],
+        [
+          8,
+          9,
+          14,
+          15
+        ],
+        [
+          12,
+          13,
+          14,
+          15
+        ]
+      ],
+      "new_starts_in_category": 136
+    },
+    {
+      "milestone": "jungle",
+      "restore": "field",
+      "route": "5 start,95",
+      "result": "Parachute descent, still in intro.",
+      "artificial": false,
+      "status": "visited",
+      "evidence": [
+        "pass1/jungle.snap"
+      ]
+    },
+    {
+      "milestone": "land",
+      "restore": "jungle",
+      "route": "330",
+      "result": "Final descent over jungle.",
+      "artificial": false,
+      "status": "visited",
+      "evidence": [
+        "pass1/land.snap"
+      ]
+    },
+    {
+      "milestone": "move",
+      "restore": "land",
+      "route": "80 up+b",
+      "result": "Loader $10=4 room 0.",
+      "artificial": false,
+      "status": "visited",
+      "evidence": [
+        "pass1/move.snap"
+      ]
+    },
+    {
+      "milestone": "walk",
+      "restore": "move",
+      "route": "45,32 up+b",
+      "result": "Room initialization reaches $07CE=12.",
+      "artificial": false,
+      "status": "visited",
+      "evidence": [
+        "pass1/walk.snap"
+      ],
+      "trace": "pass1/walk.json",
+      "physical_starts": 792,
+      "banks": [
+        [
+          0,
+          1,
+          14,
+          15
+        ],
+        [
+          4,
+          5,
+          14,
+          15
+        ],
+        [
+          6,
+          7,
+          14,
+          15
+        ],
+        [
+          8,
+          9,
+          14,
+          15
+        ],
+        [
+          10,
+          11,
+          14,
+          15
+        ],
+        [
+          12,
+          13,
+          14,
+          15
+        ]
+      ],
+      "new_starts_in_category": 309
+    },
+    {
+      "milestone": "gear",
+      "restore": "walk",
+      "route": "5 select,12,4 down,4,6 a,10",
+      "result": "Natural room 0, player moved down from $80 to $83. Call indicator. Gear trace includes walk.",
+      "artificial": false,
+      "status": "visited",
+      "evidence": [
+        "pass1/gear.snap",
+        "pass1/gear.png"
+      ],
+      "trace": "pass1/gear.json",
+      "physical_starts": 2216,
+      "banks": [
+        [
+          0,
+          1,
+          14,
+          15
+        ],
+        [
+          4,
+          5,
+          14,
+          15
+        ],
+        [
+          6,
+          7,
+          14,
+          15
+        ],
+        [
+          8,
+          9,
+          14,
+          15
+        ],
+        [
+          10,
+          11,
+          14,
+          15
+        ],
+        [
+          12,
+          13,
+          14,
+          15
+        ]
+      ],
+      "new_starts_in_category": 1240
+    },
+    {
+      "milestone": "radio",
+      "restore": "gear",
+      "route": "4 select,4,3 down,3,3 down,3,3 a,9",
+      "result": "Menu transition.",
+      "artificial": false,
+      "status": "visited",
+      "evidence": [
+        "pass1/radio.snap"
+      ],
+      "trace": "pass1/radio.json",
+      "physical_starts": 1620,
+      "banks": [
+        [
+          0,
+          1,
+          14,
+          15
+        ],
+        [
+          4,
+          5,
+          14,
+          15
+        ],
+        [
+          6,
+          7,
+          14,
+          15
+        ],
+        [
+          12,
+          13,
+          14,
+          15
+        ]
+      ],
+      "new_starts_in_category": 241
+    },
+    {
+      "milestone": "tune",
+      "restore": "radio",
+      "route": "60,14 right,4 up",
+      "result": "Equipment branch.",
+      "artificial": false,
+      "status": "visited",
+      "evidence": [
+        "pass1/tune.snap"
+      ]
+    },
+    {
+      "milestone": "action",
+      "restore": "tune",
+      "route": "6 a,4",
+      "result": "Equipment Select screen.",
+      "artificial": false,
+      "status": "visited",
+      "evidence": [
+        "pass1/action.snap",
+        "pass1/action.png"
+      ],
+      "trace": "pass1/action.json",
+      "physical_starts": 685,
+      "banks": [
+        [
+          0,
+          1,
+          14,
+          15
+        ],
+        [
+          6,
+          7,
+          14,
+          15
+        ],
+        [
+          12,
+          13,
+          14,
+          15
+        ]
+      ],
+      "new_starts_in_category": 62
+    },
+    {
+      "milestone": "modes",
+      "restore": "gear",
+      "route": "4 select,30",
+      "result": "Mode menu, weapon row.",
+      "artificial": false,
+      "status": "visited",
+      "evidence": [
+        "pass1/modes.snap"
+      ]
+    },
+    {
+      "milestone": "trc",
+      "restore": "modes",
+      "route": "4 down,4,4 down,4,4 a,52",
+      "result": "Transceiver displays 120.85.",
+      "artificial": false,
+      "status": "visited",
+      "evidence": [
+        "pass1/trc.snap"
+      ]
+    },
+    {
+      "milestone": "channel",
+      "restore": "trc",
+      "route": "5 right,5 up,4 a",
+      "result": "Radio now reads 120.26.",
+      "artificial": false,
+      "status": "visited",
+      "evidence": [
+        "pass1/channel.snap",
+        "pass1/channel.png"
+      ],
+      "trace": "pass1/channel.json",
+      "physical_starts": 719,
+      "banks": [
+        [
+          2,
+          3,
+          14,
+          15
+        ],
+        [
+          6,
+          7,
+          14,
+          15
+        ],
+        [
+          10,
+          11,
+          14,
+          15
+        ],
+        [
+          12,
+          13,
+          14,
+          15
+        ]
+      ],
+      "new_starts_in_category": 146
+    },
+    {
+      "milestone": "pass",
+      "restore": "select",
+      "route": "4 select,5,5 start,130",
+      "result": "Password grid, $10=9 $11=2.",
+      "artificial": false,
+      "status": "visited",
+      "evidence": [
+        "pass1/pass.snap",
+        "pass1/pass.png"
+      ]
+    },
+    {
+      "milestone": "letter",
+      "restore": "pass",
+      "route": "4 a,3",
+      "result": "First grid cell gives $A6=1 and $A8=0.",
+      "artificial": false,
+      "status": "visited",
+      "evidence": [
+        "pass1/letter.snap"
+      ]
+    },
+    {
+      "milestone": "end",
+      "restore": "pass",
+      "route": "$A8=0a11110a13090e06130a0f0a13130e0b0a17070e0c07141818, $A6=19, 6",
+      "result": "ELLENDIANEJENNIFERBIGBOSS accepted, $11=5",
+      "artificial": true,
+      "status": "visited",
+      "evidence": [
+        "pass1/end.snap"
+      ],
+      "trace": "pass1/password.json",
+      "physical_starts": 879,
+      "banks": [
+        [
+          6,
+          7,
+          14,
+          15
+        ],
+        [
+          12,
+          13,
+          14,
+          15
+        ]
+      ],
+      "new_starts_in_category": 879
+    },
+    {
+      "milestone": "endplay",
+      "restore": "end",
+      "route": "135",
+      "result": "Room $74 loading",
+      "artificial": true,
+      "status": "visited",
+      "evidence": [
+        "pass1/endplay.snap"
+      ]
+    },
+    {
+      "milestone": "other",
+      "restore": "pass",
+      "route": "$A8=1e000000000000010000000000000000000000000000000003, $A6=19, 6",
+      "result": "Y111111211111111111111114 rejected, $11=4",
+      "artificial": true,
+      "status": "attempted",
+      "evidence": [
+        "pass1/other.snap"
+      ]
+    },
+    {
+      "milestone": "otherplay",
+      "restore": "other",
+      "route": "135",
+      "result": "Error branch remains.",
+      "artificial": true,
+      "status": "attempted",
+      "evidence": [
+        "pass1/otherplay.snap"
+      ]
+    },
+    {
+      "milestone": "boss",
+      "restore": "endplay",
+      "route": "50,18 right+a,8 up+b",
+      "result": "Late interior $74 with crates and timer. X $28 to $39. Password alone did not enter boss fight.",
+      "artificial": true,
+      "status": "visited",
+      "evidence": [
+        "pass1/boss.snap",
+        "pass1/boss.png"
+      ],
+      "trace": "pass1/boss.json",
+      "physical_starts": 2566,
+      "banks": [
+        [
+          0,
+          1,
+          14,
+          15
+        ],
+        [
+          6,
+          7,
+          14,
+          15
+        ],
+        [
+          8,
+          9,
+          14,
+          15
+        ],
+        [
+          10,
+          11,
+          14,
+          15
+        ],
+        [
+          12,
+          13,
+          14,
+          15
+        ]
+      ],
+      "new_starts_in_category": 1902
+    },
+    {
+      "milestone": "room43",
+      "restore": "endplay",
+      "route": "$10=0800, $30=43, $35=8090, $71=00, 65,14 up+b",
+      "result": "Tank visible, mode 5",
+      "artificial": true,
+      "status": "visited",
+      "evidence": [
+        "pass1/room43.snap",
+        "pass1/room43.png"
+      ]
+    },
+    {
+      "milestone": "combatroom43",
+      "restore": "room43",
+      "route": "4 a+left,3 up+b",
+      "result": "Movement and action sample, Tank visible, mode 5",
+      "artificial": true,
+      "status": "visited",
+      "evidence": [
+        "pass1/combatroom43.snap"
+      ],
+      "trace": "pass1/combatroom43.json",
+      "physical_starts": 1939,
+      "banks": [
+        [
+          0,
+          1,
+          14,
+          15
+        ],
+        [
+          4,
+          5,
+          14,
+          15
+        ],
+        [
+          6,
+          7,
+          14,
+          15
+        ],
+        [
+          12,
+          13,
+          14,
+          15
+        ]
+      ],
+      "new_starts_in_category": 281
+    },
+    {
+      "milestone": "room77",
+      "restore": "endplay",
+      "route": "$10=0800, $30=77, $35=8090, $71=00, 65,14 up+b",
+      "result": "Final opponent and crates visible, mode 5",
+      "artificial": true,
+      "status": "visited",
+      "evidence": [
+        "pass1/room77.snap",
+        "pass1/room77.png"
+      ]
+    },
+    {
+      "milestone": "combatroom77",
+      "restore": "room77",
+      "route": "4 a+left,3 up+b",
+      "result": "Movement and action sample, Final opponent and crates visible, mode 5",
+      "artificial": true,
+      "status": "visited",
+      "evidence": [
+        "pass1/combatroom77.snap"
+      ],
+      "trace": "pass1/combatroom77.json",
+      "physical_starts": 1018,
+      "banks": [
+        [
+          0,
+          1,
+          14,
+          15
+        ],
+        [
+          6,
+          7,
+          14,
+          15
+        ],
+        [
+          8,
+          9,
+          14,
+          15
+        ],
+        [
+          10,
+          11,
+          14,
+          15
+        ],
+        [
+          12,
+          13,
+          14,
+          15
+        ]
+      ],
+      "new_starts_in_category": 108
+    },
+    {
+      "milestone": "room76",
+      "restore": "endplay",
+      "route": "$10=0800, $30=76, $35=8090, $71=00, 65,14 up+b",
+      "result": "Computer room still loading, mode 8",
+      "artificial": true,
+      "status": "visited",
+      "evidence": [
+        "pass1/room76.snap"
+      ]
+    },
+    {
+      "milestone": "combatroom76",
+      "restore": "room76",
+      "route": "4 a+left,3 up+b",
+      "result": "Movement and action sample, Computer room still loading, mode 8",
+      "artificial": true,
+      "status": "attempted",
+      "evidence": [
+        "pass1/combatroom76.snap"
+      ],
+      "trace": "pass1/combatroom76.json",
+      "physical_starts": 471,
+      "banks": [
+        [
+          0,
+          1,
+          14,
+          15
+        ],
+        [
+          6,
+          7,
+          14,
+          15
+        ],
+        [
+          12,
+          13,
+          14,
+          15
+        ]
+      ],
+      "new_starts_in_category": 5
+    },
+    {
+      "milestone": "computer",
+      "restore": "room76",
+      "route": "130,5 up+a",
+      "result": "Computer and guards visible.",
+      "artificial": true,
+      "status": "visited",
+      "evidence": [
+        "pass1/computer.snap",
+        "pass1/computer.png"
+      ],
+      "trace": "pass1/computer.json",
+      "physical_starts": 1760,
+      "banks": [
+        [
+          0,
+          1,
+          14,
+          15
+        ],
+        [
+          4,
+          5,
+          14,
+          15
+        ],
+        [
+          6,
+          7,
+          14,
+          15
+        ],
+        [
+          12,
+          13,
+          14,
+          15
+        ]
+      ],
+      "new_starts_in_category": 170
+    },
+    {
+      "milestone": "escape",
+      "restore": "room77",
+      "route": "$2C=0C, $60=00, $71=03, 10",
+      "result": "Ending handler $BE6A in page 5, opening graphics transfer.",
+      "artificial": true,
+      "status": "visited",
+      "evidence": [
+        "pass1/escape.snap"
+      ],
+      "trace": "pass1/escape.json",
+      "physical_starts": 713,
+      "banks": [
+        [
+          6,
+          7,
+          14,
+          15
+        ],
+        [
+          10,
+          11,
+          14,
+          15
+        ],
+        [
+          12,
+          13,
+          14,
+          15
+        ]
+      ],
+      "new_starts_in_category": 90
+    },
+    {
+      "milestone": "credits",
+      "restore": "escape",
+      "route": "230",
+      "result": "Ending transceiver screen $60=3. Snapshot name does not attest a staff roll.",
+      "artificial": true,
+      "status": "visited",
+      "evidence": [
+        "pass1/credits.snap",
+        "pass1/credits.png"
+      ]
+    },
+    {
+      "milestone": "message",
+      "restore": "credits",
+      "route": "$55=FF,28",
+      "result": "Radio text begins.",
+      "artificial": true,
+      "status": "visited",
+      "evidence": [
+        "pass1/message.snap",
+        "pass1/message.png"
+      ]
+    },
+    {
+      "milestone": "scroll",
+      "restore": "credits",
+      "route": "$60=06,$46=18,8",
+      "result": "Frequency update phase.",
+      "artificial": true,
+      "status": "visited",
+      "evidence": [
+        "pass1/scroll.snap"
+      ],
+      "trace": "pass1/scroll.json",
+      "physical_starts": 485,
+      "banks": [
+        [
+          6,
+          7,
+          14,
+          15
+        ],
+        [
+          10,
+          11,
+          14,
+          15
+        ],
+        [
+          12,
+          13,
+          14,
+          15
+        ]
+      ],
+      "new_starts_in_category": 33
+    },
+    {
+      "milestone": "final",
+      "restore": "credits",
+      "route": "$60=0A,$6C=00,$55=00,14",
+      "result": "Final message begins.",
+      "artificial": true,
+      "status": "visited",
+      "evidence": [
+        "pass1/final.snap",
+        "pass1/final.png"
+      ],
+      "trace": "pass1/final.json",
+      "physical_starts": 548,
+      "banks": [
+        [
+          0,
+          1,
+          14,
+          15
+        ],
+        [
+          2,
+          3,
+          14,
+          15
+        ],
+        [
+          6,
+          7,
+          14,
+          15
+        ],
+        [
+          10,
+          11,
+          14,
+          15
+        ],
+        [
+          12,
+          13,
+          14,
+          15
+        ]
+      ],
+      "new_starts_in_category": 38
+    },
+    {
+      "milestone": "return",
+      "restore": "final",
+      "route": "$60=0B,$55=1E,38",
+      "result": "Ending fade completion resets to title.",
+      "artificial": true,
+      "status": "visited",
+      "evidence": [
+        "pass1/return.snap",
+        "pass1/return.png"
+      ]
+    },
+    {
+      "milestone": "separate staff credits",
+      "status": "deferred",
+      "result": "Last ending state goes straight to reset. No independent staff-roll entry established."
+    },
+    {
+      "milestone": "North edge of room $EF selects ending",
+      "restore": "endplay",
+      "route": "$10=0800, $30=EF, $35=8090, $71=03, 100,12 up+b, enable trace, $36=00, 2,4",
+      "result": "Mode 5 room EF before boundary patch, Y stayed $90 during up+B. After Y=0, $E6A8 and $E6AE executed and $2C became $0C, $60=01, room asset selector $F0. $D903 and page 5 $BE6A/$BE87 fetched. Selected contextual roots only, aggregate drops zero. Separate from frozen pass-001 counts.",
+      "artificial": true,
+      "status": "visited",
+      "evidence": [
+        "redirect/r01-fixed-tails/transition.py",
+        "redirect/r01-fixed-tails/transition.txt"
+      ],
+      "banks": [
+        [
+          12,
+          13,
+          14,
+          15
+        ],
+        [
+          10,
+          11,
+          14,
+          15
+        ],
+        [
+          6,
+          7,
+          14,
+          15
+        ]
+      ]
+    }
+  ]
+}

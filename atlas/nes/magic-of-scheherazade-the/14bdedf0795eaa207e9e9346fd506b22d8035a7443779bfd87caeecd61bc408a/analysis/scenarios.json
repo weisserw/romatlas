@@ -1,0 +1,156 @@
+[
+  {
+    "milestone": "US title, Continue and letter entry",
+    "route": "r1/session.txt from boot through dump('natural') in r1/play.py. Decimal frame counts with /held, empty releases all, * traces, +save, -restore, !capture, hex address=hex bytes artificial. Step cap 100000000 CPU ticks and 120 s each.",
+    "status": "visited",
+    "result": "Select, Start, A writes $30 at $400. 937 unique instructions.",
+    "evidence": [
+      "r1/title.png",
+      "r1/pass.png",
+      "r1/naturalcontexts.json"
+    ]
+  },
+  {
+    "milestone": "Ending",
+    "route": "-pass 400=343d33 5=03 *4/start 80 *2",
+    "status": "visited",
+    "result": "Artificial END, entry 12/13/14/15 then 4/5/14/15. Closing dialogue portrait and text.",
+    "evidence": [
+      "r1/end.png",
+      "r1/session.txt"
+    ]
+  },
+  {
+    "milestone": "Chapter 5",
+    "route": "-pass 400=0546 5=02 *4/start 90 *2 then r1/session.txt through +c5play. At +map5 pair [2,3,14,15] write 4c1=00 before the next frames.",
+    "status": "visited",
+    "result": "5W initialized $82=04. Name A, Fighter, portal, EVIL MAGICIAN SABARON chapter 5 card, town dialogue, L25 field. 4508 cumulative coverage entries including artificial contexts.",
+    "evidence": [
+      "r1/c5c.png",
+      "r1/walk.png",
+      "r1/c5area.png",
+      "r1/town.png",
+      "r1/c5play.png"
+    ]
+  },
+  {
+    "milestone": "Jump and inventory",
+    "status": "visited",
+    "route": "-c5play 35/down *2/a 3 40/down *2/select 32 3/start 35",
+    "result": "Artificial chapter, jump and status screen including troopers, partners and inventory. 4792 cumulative coverage entries.",
+    "evidence": [
+      "r1/jump.png",
+      "r1/gear.png",
+      "r1/equip.png",
+      "r1/session.txt",
+      "r1/allcontexts.json"
+    ]
+  },
+  {
+    "milestone": "Ordinary new game",
+    "status": "visited",
+    "route": "-title 3/right 3 *3/start 40 *3/a 4 3/start 130 3/start 135 *2 *3/start 65 *2/a 45 3/start 90 *3/a",
+    "result": "Name A, class selection and Sabaron prologue without edits. More story pages after Start. 5321 cumulative entries.",
+    "evidence": [
+      "r1/newclass.png",
+      "r1/newgame.png",
+      "r1/opening.png",
+      "r1/session.txt",
+      "r1/allcontexts.json"
+    ]
+  },
+  {
+    "milestone": "Fire Division and turn-based command",
+    "status": "visited",
+    "route": "-c5play (frame 1901 $F252 SP=$FB return words $E95D/$E292, [12,13,14,15], $39=06,$3A=00). Write $94=7A and set PC=$E06D to tail-call bank 3 vector 0 at frame wait, inheriting JSR return. *3 65 *3/a 39 *2/start 35/a 3 *3/a 28 3/a 15 *3/b 3 3/a 20",
+    "result": "Encounter lookup accepted selector and first traced frames switched to [6,7,14,15]. Enemy lineup, troop count and command menu. 5669 cumulative entries.",
+    "evidence": [
+      "r1/fight.png",
+      "r1/commands.png",
+      "r1/turn.png",
+      "r1/session.txt",
+      "r1/allcontexts.json"
+    ]
+  },
+  {
+    "milestone": "Final rooms and boss search",
+    "status": "attempted",
+    "route": "-c5play, same return and bank preconditions. Set PC=$8D65 A=$99, *3 32 *3/up,a 42 *2/b 75 *2/a 25 *2/up 55/up 3/a 35 *2/b. Restore -c5play and set PC=$8D65 A=$98, 165 *2/up 25/up *2/b Then 65/up *2/a 4 *2/b 50 *2/start.",
+    "result": "Artificial reload, $99 matches final CHR record. Initial screen black during transition, then hero in darkness. Room $98 loaded a palace scene, actors and HUD. Later inputs remained in a wait at $E8FB\u2013FC and did not establish a boss fight. 5855 coverage entries including provenance, 4621 unique physical opcode sites.",
+    "evidence": [
+      "r1/late.png",
+      "r1/late2.png",
+      "r1/boss98.png",
+      "r1/session.txt",
+      "r1/allcontexts.json",
+      "r1/boss98b.png"
+    ]
+  },
+  {
+    "milestone": "Chapters 2\u20134",
+    "status": "deferred",
+    "route": "Continue buffer digit 02 through 04 followed by 46, count 02. Untested.",
+    "result": "Same indexed initialization as chapter 5. Prioritized final chapter, distinct battle and ending.",
+    "evidence": [
+      "r1/session.txt",
+      "r1/allcontexts.json"
+    ]
+  },
+  {
+    "milestone": "Chapter 2 desert",
+    "status": "visited",
+    "route": "routes.txt loop k=2 via 2W and $4C1=0",
+    "result": "Artificial desert chapter card, movement and Fighter L10 town.",
+    "evidence": [
+      "redirect/r01-contracts/routes.txt",
+      "redirect/r01-contracts/routes.log",
+      "redirect/r01-contracts/card2.png",
+      "redirect/r01-contracts/field2.png",
+      "redirect/r01-contracts/findings.md"
+    ]
+  },
+  {
+    "milestone": "Chapter 3 and 4 fields",
+    "status": "visited",
+    "route": "replay.txt test(2,1) and test(3,0x26), up/right and A",
+    "result": "Artificial mainline room initialization. Chapter indices 2 and 3, rooms 1 and $26, level 11 and 16.",
+    "evidence": [
+      "redirect/r01-contracts/replay.txt",
+      "redirect/r01-contracts/ch3.log",
+      "redirect/r01-contracts/ch3.png",
+      "redirect/r01-contracts/ch4.log",
+      "redirect/r01-contracts/ch4.png",
+      "redirect/r01-contracts/findings.md"
+    ]
+  },
+  {
+    "milestone": "Chapter 5 modes 9 and 10",
+    "status": "visited",
+    "route": "replay.txt test(4,0x98) and test(4,0x99), split bypass and timer edits",
+    "result": "Artificial mode 9 step one and final giant face encounter. Actor $39 moved and actor $3A entered timed updates.",
+    "evidence": [
+      "redirect/r01-contracts/replay.txt",
+      "redirect/r01-contracts/active.png",
+      "redirect/r01-contracts/active.log",
+      "redirect/r01-contracts/progress.png",
+      "redirect/r01-contracts/progress.log",
+      "redirect/r01-contracts/gate.log",
+      "redirect/r01-contracts/check.log",
+      "redirect/r01-contracts/findings.md"
+    ]
+  },
+  {
+    "milestone": "Post-boss transition and ending",
+    "status": "visited",
+    "route": "replay.txt from -active, step 02, shorten Timer15 and clear $639",
+    "result": "Artificial postfight animation, mode $10 fetch and Scheherazade closing dialogue. No natural victory claimed.",
+    "evidence": [
+      "redirect/r01-contracts/replay.txt",
+      "redirect/r01-contracts/after.png",
+      "redirect/r01-contracts/closing.log",
+      "redirect/r01-contracts/endDialogue.png",
+      "redirect/r01-contracts/check.log",
+      "redirect/r01-contracts/findings.md"
+    ]
+  }
+]

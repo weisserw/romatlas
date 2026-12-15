@@ -1,0 +1,5 @@
+# r03-contracts · pass-003
+
+Prior [seam trials](../r02-seams/check.txt) localize duplicates and [direct](../r01-contracts/support.txt) and [split literal](../r01-contracts/split.txt) tests find no decisive entry. [NES-001](../../toolkit-issues.md) rejects the physically disjoint EOR, not its semantics.
+
+Before retry, test a different representation of targets, synthetic RTS transfers (high then low or word minus one), including alternate NOP starts and clipped audio suffix. Compare effective dispatch and table bounds against the actor index writers and service setup. Compare store-return *family* at APU ports, other ORA zpx use and actual NOP adjacency to control transfers across current code, testing whether independent surrounding semantics selects one split, padding or a viable entry. Check all pair tail boundaries for similar wrapper slots. A compatible producer plus valid stack or homologous alignment/consumer could change classification. Stop where incidental words, conventional returns, or multiple equivalent layouts survive. Reuse prior scenarios through dialogue and review current open source questions. No forced entry would distinguish the layouts.

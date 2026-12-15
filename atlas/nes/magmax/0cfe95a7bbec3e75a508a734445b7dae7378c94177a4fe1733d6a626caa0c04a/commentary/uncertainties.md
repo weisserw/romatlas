@@ -1,0 +1,11 @@
+# Round 1 commentary questions
+
+Fixed PRG slots are [0, 1, 2, 3]. Subtract $7FF0 from CPU PRG addresses for physical file offsets. See [the source](source/game.asm) and [phase-one evidence](../analysis/investigation.md).
+
+* **C1-DROP** — CheckDropWrap at $DBAF (file $5BBF) compares the next surface insertion offset with zero-page $E0. That byte is also ColumnTiles+36. Other spawners compare with the immediate pool bound. The byte encoding and the storage alias are definite. Whether a drop actually advances the cursor beyond the pool during play is open. In a bounded edited play snapshot, arrange a class-two target on its last hit and SurfaceInsert=$D8. Compare $81 after the hit with $E0 set to $E0 and to another value. Check the next surface spawn before inferring any gameplay effect. Do not patch the original instruction.
+* **C1-JOIN** — HandleSurfaceContact and CheckLowerPickup mask the stored attachment ID with $7F. AttachComponent at $E965 (file $6975) tests $BC and $C8 before applying the horizontal offset. The two ordinary entry paths would supply $3C or $48. Check other writers of state seven and AttachmentId, especially shot handling during attachment, to establish whether the offset branch can run under a supported contract. No code/data boundary depends on its natural reachability.
+* The shape names of individual enemies, the original audio track names and the author's reason for using terrain bytes as attract input remain unspecified. Motion names describe step patterns. Song labels refer to callers. Packed tables retain local binary bodies where the reader only needs the format and access rules. Directory indices do not imply that every case occurs naturally.
+
+## R1 outcomes
+
+The [experiments and static checks](../analysis/redirect/r1-c1/handoff.md) resolve the two C1 questions under the tested contracts. An unequal tile can let a surface spawn overwrite underground records. The timing required in unedited play remains unverified. Both supported pickups retain their masked IDs and skip the extra 15-pixel shift. A different producer for those high-bit values remains unknown. The attract read crosses into the following tile plane for distances ending in $EA–$FF. The purpose of that overlap is unclear.

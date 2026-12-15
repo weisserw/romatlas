@@ -1,0 +1,903 @@
+{
+  "format": "romatlas-nes-map",
+  "version": 1,
+  "image_sha256": "b971b9c5d052dd53d1dca73370c36c4247050ed18a1d7ffb41c3bd047f3107f7",
+  "image_size": 24592,
+  "regions": [
+    {
+      "id": 1,
+      "offset": 0,
+      "length": 16,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "InesHeader",
+      "comment": "",
+      "evidence": "NES signature, one 16 KiB PRG and one 8 KiB CHR unit. Mapper 0 with vertical mirroring.",
+      "views": []
+    },
+    {
+      "id": 2,
+      "offset": 16400,
+      "length": 8192,
+      "kind": "Image",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "PatternTiles",
+      "comment": "",
+      "evidence": "Header and mapper 0 fix both PPU pattern tables here. Planar 8x8 tiles, 16 bytes each.",
+      "views": []
+    },
+    {
+      "id": 3,
+      "offset": 1533,
+      "length": 76,
+      "kind": "Text",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ResultsMessages",
+      "comment": "",
+      "evidence": "Round, score, game over and bonus tile strings. Count and PPU addresses precede C0-terminated streams passed to $ACF5 by $83FF and following results code.",
+      "views": []
+    },
+    {
+      "id": 4,
+      "offset": 2095,
+      "length": 24,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "PauseAndRoundMessages",
+      "comment": "",
+      "evidence": "Addressed C0-terminated tile runs including ROUND between display routines.",
+      "views": []
+    },
+    {
+      "id": 5,
+      "offset": 2606,
+      "length": 10,
+      "kind": "Text",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "SelectMessage",
+      "comment": "",
+      "evidence": "One $21CD write of SELECT tiles with C0 terminator, selected at $80EE.",
+      "views": []
+    },
+    {
+      "id": 6,
+      "offset": 2957,
+      "length": 21,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "DecimalPlaceValues",
+      "comment": "",
+      "evidence": "Seven little-endian 24-bit powers from ten million to ten. $8B3E subtracts each, stepping three until X=$15.",
+      "views": []
+    },
+    {
+      "id": 7,
+      "offset": 3327,
+      "length": 76,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ActionScriptPointers",
+      "comment": "",
+      "evidence": "Contiguous LE script starts ending at first payload $8D3B. $9AD8 scales the state index and $9ADC loads the script cursor. No claim that every masked index is valid.",
+      "views": []
+    },
+    {
+      "id": 8,
+      "offset": 3403,
+      "length": 1276,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ActionScripts",
+      "comment": "",
+      "evidence": "Variable action streams with recurring control bytes, durations and signed displacement pairs. $9AEA interprets these through ($1A),Y before the command vector block.",
+      "views": []
+    },
+    {
+      "id": 9,
+      "offset": 4679,
+      "length": 80,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "CommandVectors",
+      "comment": "",
+      "evidence": "Range checks at $9AED admit $C8 through $EF. Forty LE handler addresses indexed after subtraction and doubling feed JMP ($1C).",
+      "views": []
+    },
+    {
+      "id": 10,
+      "offset": 7940,
+      "length": 32,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "MenuPalette",
+      "comment": "",
+      "evidence": "32 palette bytes copied backwards into $0300 by $8399 then sent to PPU $3F00.",
+      "views": []
+    },
+    {
+      "id": 11,
+      "offset": 7995,
+      "length": 32,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "DirectionVectors",
+      "comment": "",
+      "evidence": "16 LE vectors. $9F7F masks direction to four bits, doubles and loads the $9B05 trampoline pointer.",
+      "views": []
+    },
+    {
+      "id": 12,
+      "offset": 9732,
+      "length": 36,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "AnimationTilePointers",
+      "comment": "",
+      "evidence": "Two groups of LE references at $A5F4 and $A606 selected by $A539 and $A593. First tile payload starts at $A618.",
+      "views": []
+    },
+    {
+      "id": 13,
+      "offset": 9768,
+      "length": 72,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "AnimationTiles",
+      "comment": "",
+      "evidence": "Six 12-byte tile groups referenced by preceding vectors and written to PPU via $A5DD.",
+      "views": []
+    },
+    {
+      "id": 14,
+      "offset": 11044,
+      "length": 48,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "RingPalettes",
+      "comment": "",
+      "evidence": "Three 16-color backgrounds. $AB87 shifts ring selector four times and copies sixteen bytes into $0300.",
+      "views": []
+    },
+    {
+      "id": 15,
+      "offset": 11092,
+      "length": 36,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "SpritePalettes",
+      "comment": "",
+      "evidence": "Eight wrestler palettes indexed by ID times four at $A250 and one common four-color group loaded at $AB70.",
+      "views": []
+    },
+    {
+      "id": 16,
+      "offset": 11333,
+      "length": 6,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "RingDrawVectors",
+      "comment": "",
+      "evidence": "Three LE targets selected by doubled $0326 at $AC23. $84EE clamps the ring index to two.",
+      "views": []
+    },
+    {
+      "id": 17,
+      "offset": 11469,
+      "length": 12,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "RepeatedTiles",
+      "comment": "",
+      "evidence": "Tile values for $B8..$C3 repeat tokens at $ACAA. $C0 terminates first. DEX loop exit guarantees BEQ at $ACBB, excluding fallthrough.",
+      "views": []
+    },
+    {
+      "id": 18,
+      "offset": 11845,
+      "length": 16,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "CpuDirectionChoices",
+      "comment": "",
+      "evidence": "Random low nibble from $AE2C indexes sixteen directional masks for $15.",
+      "views": []
+    },
+    {
+      "id": 19,
+      "offset": 12507,
+      "length": 48,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "PitchPeriods",
+      "comment": "",
+      "evidence": "Descending two-byte periods read high then low at $AFEA and $AFEF before first sound stream.",
+      "views": []
+    },
+    {
+      "id": 20,
+      "offset": 12555,
+      "length": 694,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "SoundStreams",
+      "comment": "",
+      "evidence": "Repeated channel headers, note commands and FF endings. Results pointers at $8463 and game over at $8533 feed the $AF3B channel interpreter.",
+      "views": []
+    },
+    {
+      "id": 21,
+      "offset": 13249,
+      "length": 243,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "TitleTileStream",
+      "comment": "",
+      "evidence": "Title nametable source loaded at $80C3, containing encoded menu and copyright tile runs through $C0.",
+      "views": []
+    },
+    {
+      "id": 22,
+      "offset": 13492,
+      "length": 715,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "RingTileStreams",
+      "comment": "",
+      "evidence": "Two consecutive compressed nametable streams through $C0. $AC11 initializes the cursor for consecutive $AC78 calls.",
+      "views": []
+    },
+    {
+      "id": 23,
+      "offset": 14207,
+      "length": 47,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "RingOverlay",
+      "comment": "",
+      "evidence": "Six addressed C0-terminated PPU runs selected by $AC6D for vertical writes.",
+      "views": []
+    },
+    {
+      "id": 24,
+      "offset": 14254,
+      "length": 256,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "RingAttributes",
+      "comment": "",
+      "evidence": "Two groups of paired 64-byte attribute blocks. $AC3B and $AC62 select bases and $AC4C writes to $23C0 and $27C0.",
+      "views": []
+    },
+    {
+      "id": 25,
+      "offset": 14510,
+      "length": 125,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "InitialRamStream",
+      "comment": "",
+      "evidence": "Reset $8042 points here. Positive literals and high-bit clear counts initialize $0400 onward through zero terminator.",
+      "views": []
+    },
+    {
+      "id": 26,
+      "offset": 14635,
+      "length": 85,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Uniform FF interval after initialization terminator up to first tile group. No intervening control entry or separate consumer established.",
+      "views": []
+    },
+    {
+      "id": 27,
+      "offset": 14720,
+      "length": 1664,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "WrestlerTileLayouts",
+      "comment": "",
+      "evidence": "Eight $D0-byte groups from $841A base, with recurring four-column tile layouts and FF blanks. $8CB8 scales wrestler ID, $8C76 tests transparency.",
+      "views": []
+    },
+    {
+      "id": 28,
+      "offset": 16384,
+      "length": 10,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Remaining FF run between scaled tile groups and hardware vectors. No distinct format assumed.",
+      "views": []
+    },
+    {
+      "id": 29,
+      "offset": 16394,
+      "length": 6,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "CpuVectors",
+      "comment": "",
+      "evidence": "NMI $86CB, reset $8000, IRQ $8764 at mirrored CPU $FFFA..$FFFF.",
+      "views": []
+    },
+    {
+      "id": 30,
+      "offset": 1620,
+      "length": 25,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.96,
+      "label": "DisableRendering",
+      "comment": "",
+      "evidence": "Matched writes to $2000/$FC and $2001/$FD then RTS. Companion JSR calls this and $887C before setting $0320 and returning. Static contract only, caller unknown.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 34372,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 31,
+      "offset": 7357,
+      "length": 14,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.96,
+      "label": "DecrementWord18",
+      "comment": "",
+      "evidence": "SEC and linked low/high SBC with writeback decrement the ($18,$19) pointer pair used at $9C31. RTS brackets separate routines. Static contract only, caller unknown.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 40109,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 32,
+      "offset": 11271,
+      "length": 5,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.96,
+      "label": "HighNibble",
+      "comment": "",
+      "evidence": "Four accumulator shifts and RTS form A >> 4 between independent routine boundaries. Same extraction sequence at $9AC6 and $AFFB. Static contract only, caller unknown.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 44023,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 33,
+      "offset": 12103,
+      "length": 4,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.96,
+      "label": "CheckDemoBeforeAudio",
+      "comment": "",
+      "evidence": "Tests demo flag $E9, branching to the preceding RTS or entering $AF3B channel update. Same flag gates sound logic at $B062. Static contract only, caller unknown.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 44855,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 34,
+      "offset": 16,
+      "length": 1517,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed NROM control flow from reset/NMI/IRQ and indexed handlers. $9B05 dispatches commands or movement, $AC32 selects ring drawing. Decoded instruction boundaries checked against data and sampled execution. Static reachability only.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 32768,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 35,
+      "offset": 1609,
+      "length": 11,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed NROM control flow from reset/NMI/IRQ and indexed handlers. $9B05 dispatches commands or movement, $AC32 selects ring drawing. Decoded instruction boundaries checked against data and sampled execution. Static reachability only.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 34361,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 36,
+      "offset": 1645,
+      "length": 450,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed NROM control flow from reset/NMI/IRQ and indexed handlers. $9B05 dispatches commands or movement, $AC32 selects ring drawing. Decoded instruction boundaries checked against data and sampled execution. Static reachability only.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 34397,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 37,
+      "offset": 2119,
+      "length": 487,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed NROM control flow from reset/NMI/IRQ and indexed handlers. $9B05 dispatches commands or movement, $AC32 selects ring drawing. Decoded instruction boundaries checked against data and sampled execution. Static reachability only.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 34871,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 38,
+      "offset": 2616,
+      "length": 341,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed NROM control flow from reset/NMI/IRQ and indexed handlers. $9B05 dispatches commands or movement, $AC32 selects ring drawing. Decoded instruction boundaries checked against data and sampled execution. Static reachability only.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 35368,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 39,
+      "offset": 2978,
+      "length": 349,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed NROM control flow from reset/NMI/IRQ and indexed handlers. $9B05 dispatches commands or movement, $AC32 selects ring drawing. Decoded instruction boundaries checked against data and sampled execution. Static reachability only.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 35730,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 40,
+      "offset": 4759,
+      "length": 2598,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed NROM control flow from reset/NMI/IRQ and indexed handlers. $9B05 dispatches commands or movement, $AC32 selects ring drawing. Decoded instruction boundaries checked against data and sampled execution. Static reachability only.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 37511,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 41,
+      "offset": 7371,
+      "length": 569,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed NROM control flow from reset/NMI/IRQ and indexed handlers. $9B05 dispatches commands or movement, $AC32 selects ring drawing. Decoded instruction boundaries checked against data and sampled execution. Static reachability only.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 40123,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 42,
+      "offset": 7972,
+      "length": 23,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed NROM control flow from reset/NMI/IRQ and indexed handlers. $9B05 dispatches commands or movement, $AC32 selects ring drawing. Decoded instruction boundaries checked against data and sampled execution. Static reachability only.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 40724,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 43,
+      "offset": 8027,
+      "length": 1705,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed NROM control flow from reset/NMI/IRQ and indexed handlers. $9B05 dispatches commands or movement, $AC32 selects ring drawing. Decoded instruction boundaries checked against data and sampled execution. Static reachability only.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 40779,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 44,
+      "offset": 9840,
+      "length": 1204,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed NROM control flow from reset/NMI/IRQ and indexed handlers. $9B05 dispatches commands or movement, $AC32 selects ring drawing. Decoded instruction boundaries checked against data and sampled execution. Static reachability only.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 42592,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 45,
+      "offset": 11128,
+      "length": 143,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed NROM control flow from reset/NMI/IRQ and indexed handlers. $9B05 dispatches commands or movement, $AC32 selects ring drawing. Decoded instruction boundaries checked against data and sampled execution. Static reachability only.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 43880,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 46,
+      "offset": 11276,
+      "length": 57,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed NROM control flow from reset/NMI/IRQ and indexed handlers. $9B05 dispatches commands or movement, $AC32 selects ring drawing. Decoded instruction boundaries checked against data and sampled execution. Static reachability only.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 44028,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 47,
+      "offset": 11339,
+      "length": 130,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed NROM control flow from reset/NMI/IRQ and indexed handlers. $9B05 dispatches commands or movement, $AC32 selects ring drawing. Decoded instruction boundaries checked against data and sampled execution. Static reachability only.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 44091,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 48,
+      "offset": 11481,
+      "length": 364,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed NROM control flow from reset/NMI/IRQ and indexed handlers. $9B05 dispatches commands or movement, $AC32 selects ring drawing. Decoded instruction boundaries checked against data and sampled execution. Static reachability only.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 44233,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 49,
+      "offset": 11861,
+      "length": 242,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed NROM control flow from reset/NMI/IRQ and indexed handlers. $9B05 dispatches commands or movement, $AC32 selects ring drawing. Decoded instruction boundaries checked against data and sampled execution. Static reachability only.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 44613,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 50,
+      "offset": 12107,
+      "length": 400,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed NROM control flow from reset/NMI/IRQ and indexed handlers. $9B05 dispatches commands or movement, $AC32 selects ring drawing. Decoded instruction boundaries checked against data and sampled execution. Static reachability only.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 44859,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    }
+  ],
+  "next_id": 51
+}

@@ -1,0 +1,3 @@
+# Pass-001 redirect · R1
+
+Prior CFG found no incoming edge to file $1CD71. That tests ordinary control flow only. Commentary identifies a counterpart at $DCB2. Compare all accepted stack-discard exits, jump/return boundaries and congruent motion routines to test a static redundant RTS convention. Look for stack-built returns (PC minus one), split pointers, indexed data access, alternative aliases and alignment or repeated boundary material independently. A consistent structural return convention, alternate control contract or discriminating data pattern would support referral. Stop if the known exits explain only adjacent instructions and neither role gains independent support. Cross-check progression and source gaps before closing.

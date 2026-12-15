@@ -1,0 +1,502 @@
+[
+ {
+  "id": "boot",
+  "milestone": "Taxan logo, title, briefing, character select, 1-1 card, fly-in, 1-1 play, pause screen",
+  "recipe": "play.py boot/newgame/party: 480 frames idle; Start(4)+60 twice; Right, A, Right, Right, A; Start on the card",
+  "result": "all shown",
+  "status": "visited (inputs only)",
+  "evidence": "analysis/evidence/observed.json"
+ },
+ {
+  "id": "password",
+  "milestone": "password screen",
+  "recipe": "menus.py; select PASSWORD, Up/Down/Left/Right, Start",
+  "result": "6369N5XG6, PSNNDX2Z4, ZND39N5XF, GDDSN5SZ4 accepted; 000000000 rejected",
+  "status": "visited (inputs only)",
+  "evidence": "analysis/evidence/observed.json"
+ },
+ {
+  "id": "stage-1-1",
+  "milestone": "Mission 1 part 1 (stage id 0)",
+  "recipe": "tools/chain.py: mission group started by character select with $B2/$B3 patched, $D8=$9F, $0727=99, $07AF=60; later parts chosen by the game after $BF=$21 or a boss clear",
+  "result": "stage loaded, timer running, inputs exercised",
+  "status": "visited (RAM-patched)",
+  "evidence": "analysis/evidence/observed.json"
+ },
+ {
+  "id": "stage-1-2",
+  "milestone": "Mission 1 part 2 (stage id 1)",
+  "recipe": "tools/chain.py: mission group started by character select with $B2/$B3 patched, $D8=$9F, $0727=99, $07AF=60; later parts chosen by the game after $BF=$21 or a boss clear",
+  "result": "stage loaded, timer running, inputs exercised",
+  "status": "visited (RAM-patched)",
+  "evidence": "analysis/evidence/observed.json"
+ },
+ {
+  "id": "stage-1-3",
+  "milestone": "Mission 1 part 3 (stage id 2)",
+  "recipe": "tools/chain.py: mission group started by character select with $B2/$B3 patched, $D8=$9F, $0727=99, $07AF=60; later parts chosen by the game after $BF=$21 or a boss clear",
+  "result": "stage loaded, timer running, inputs exercised",
+  "status": "visited (RAM-patched)",
+  "evidence": "analysis/evidence/observed.json"
+ },
+ {
+  "id": "stage-1-4",
+  "milestone": "Mission 1 part 4 (stage id 3)",
+  "recipe": "tools/chain.py: mission group started by character select with $B2/$B3 patched, $D8=$9F, $0727=99, $07AF=60; later parts chosen by the game after $BF=$21 or a boss clear",
+  "result": "boss defeated after enemy HP $0440,x=1 and planted projectiles ($05C0/$05CE/$05DC); stage end followed. Defeat is inferred: the stage ended without a forced exit and the arena has no exit box (12:$8711). The log does not say whether $BF bit 5 or $07C2 fired first, and $07C2 has setters outside the hit handlers. The defeat path was not traced.",
+  "status": "visited (RAM-patched)",
+  "evidence": "analysis/evidence/observed.json",
+  "correction": "2026-12-15: the entry said the hit handler was the observed cause in every arena; only the AI Comp defeat path is in observed.json."
+ },
+ {
+  "id": "stage-1-5",
+  "milestone": "Mission 1 part 5 (stage id 4)",
+  "recipe": "tools/chain.py: mission group started by character select with $B2/$B3 patched, $D8=$9F, $0727=99, $07AF=60; later parts chosen by the game after $BF=$21 or a boss clear",
+  "result": "boss defeated after enemy HP $0440,x=1 and planted projectiles ($05C0/$05CE/$05DC); stage end followed. Defeat is inferred: the stage ended without a forced exit and the arena has no exit box (12:$8711). The log does not say whether $BF bit 5 or $07C2 fired first, and $07C2 has setters outside the hit handlers. The defeat path was not traced.",
+  "status": "visited (RAM-patched)",
+  "evidence": "analysis/evidence/observed.json",
+  "correction": "2026-12-15: the entry said the hit handler was the observed cause in every arena; only the AI Comp defeat path is in observed.json."
+ },
+ {
+  "id": "stage-2-1",
+  "milestone": "Mission 2 part 1 (stage id 5)",
+  "recipe": "tools/chain.py: mission group started by character select with $B2/$B3 patched, $D8=$9F, $0727=99, $07AF=60; later parts chosen by the game after $BF=$21 or a boss clear",
+  "result": "stage loaded, timer running, inputs exercised",
+  "status": "visited (RAM-patched)",
+  "evidence": "analysis/evidence/observed.json"
+ },
+ {
+  "id": "stage-2-2",
+  "milestone": "Mission 2 part 2 (stage id 6)",
+  "recipe": "tools/chain.py: mission group started by character select with $B2/$B3 patched, $D8=$9F, $0727=99, $07AF=60; later parts chosen by the game after $BF=$21 or a boss clear",
+  "result": "stage loaded, timer running, inputs exercised",
+  "status": "visited (RAM-patched)",
+  "evidence": "analysis/evidence/observed.json"
+ },
+ {
+  "id": "stage-2-3",
+  "milestone": "Mission 2 part 3 (stage id 7)",
+  "recipe": "tools/chain.py: mission group started by character select with $B2/$B3 patched, $D8=$9F, $0727=99, $07AF=60; later parts chosen by the game after $BF=$21 or a boss clear",
+  "result": "stage loaded, timer running, inputs exercised",
+  "status": "visited (RAM-patched)",
+  "evidence": "analysis/evidence/observed.json"
+ },
+ {
+  "id": "stage-2-4",
+  "milestone": "Mission 2 part 4 (stage id 8)",
+  "recipe": "tools/chain.py: mission group started by character select with $B2/$B3 patched, $D8=$9F, $0727=99, $07AF=60; later parts chosen by the game after $BF=$21 or a boss clear",
+  "result": "boss defeated after enemy HP $0440,x=1 and planted projectiles ($05C0/$05CE/$05DC); stage end followed (an earlier 420-frame attempt did not clear). Defeat is inferred from $BF bit 5 being set without a forced exit: this arena has no exit box (12:$8711), and $DCD6, the routine that sets the bit, is called only from boss hit handlers. The defeat path was not traced.",
+  "status": "visited (RAM-patched)",
+  "evidence": "analysis/evidence/observed.json",
+  "correction": "2026-12-15: the entry said the hit handler was the observed cause in every arena; only the AI Comp defeat path is in observed.json."
+ },
+ {
+  "id": "stage-2-5",
+  "milestone": "Mission 2 part 5 (stage id 9)",
+  "recipe": "tools/chain.py: mission group started by character select with $B2/$B3 patched, $D8=$9F, $0727=99, $07AF=60; later parts chosen by the game after $BF=$21 or a boss clear",
+  "result": "boss defeated after enemy HP $0440,x=1 and planted projectiles ($05C0/$05CE/$05DC); stage end followed. Defeat is inferred: the stage ended without a forced exit and the arena has no exit box (12:$8711). The log does not say whether $BF bit 5 or $07C2 fired first, and $07C2 has setters outside the hit handlers. The defeat path was not traced.",
+  "status": "visited (RAM-patched)",
+  "evidence": "analysis/evidence/observed.json",
+  "correction": "2026-12-15: the entry said the hit handler was the observed cause in every arena; only the AI Comp defeat path is in observed.json."
+ },
+ {
+  "id": "stage-3-1",
+  "milestone": "Mission 3 part 1 (stage id 10)",
+  "recipe": "tools/chain.py: mission group started by character select with $B2/$B3 patched, $D8=$9F, $0727=99, $07AF=60; later parts chosen by the game after $BF=$21 or a boss clear",
+  "result": "stage loaded, timer running, inputs exercised",
+  "status": "visited (RAM-patched)",
+  "evidence": "analysis/evidence/observed.json"
+ },
+ {
+  "id": "stage-3-2",
+  "milestone": "Mission 3 part 2 (stage id 11)",
+  "recipe": "tools/chain.py: mission group started by character select with $B2/$B3 patched, $D8=$9F, $0727=99, $07AF=60; later parts chosen by the game after $BF=$21 or a boss clear",
+  "result": "stage loaded, timer running, inputs exercised",
+  "status": "visited (RAM-patched)",
+  "evidence": "analysis/evidence/observed.json"
+ },
+ {
+  "id": "stage-3-3",
+  "milestone": "Mission 3 part 3 (stage id 12)",
+  "recipe": "tools/chain.py: mission group started by character select with $B2/$B3 patched, $D8=$9F, $0727=99, $07AF=60; later parts chosen by the game after $BF=$21 or a boss clear",
+  "result": "stage loaded, timer running, inputs exercised",
+  "status": "visited (RAM-patched)",
+  "evidence": "analysis/evidence/observed.json"
+ },
+ {
+  "id": "stage-3-4",
+  "milestone": "Mission 3 part 4 (stage id 13)",
+  "recipe": "tools/chain.py: mission group started by character select with $B2/$B3 patched, $D8=$9F, $0727=99, $07AF=60; later parts chosen by the game after $BF=$21 or a boss clear",
+  "result": "boss defeated after enemy HP $0440,x=1 and planted projectiles ($05C0/$05CE/$05DC); stage end followed (tools/bosses.py; two attempts in chain.py failed, see investigation.md I-4). Defeat is inferred from $BF bit 5 being set without a forced exit: this arena has no exit box (12:$8711), and $DCD6, the routine that sets the bit, is called only from boss hit handlers. The defeat path itself was traced (9:$BCB0, 9:$BCC6).",
+  "status": "visited (RAM-patched)",
+  "evidence": "analysis/evidence/observed.json",
+  "correction": "2026-12-15: the entry said the hit handler was the observed cause in every arena; only the AI Comp defeat path is in observed.json."
+ },
+ {
+  "id": "stage-3-5",
+  "milestone": "Mission 3 part 5 (stage id 14)",
+  "recipe": "tools/chain.py: mission group started by character select with $B2/$B3 patched, $D8=$9F, $0727=99, $07AF=60; later parts chosen by the game after $BF=$21 or a boss clear",
+  "result": "boss defeated after enemy HP $0440,x=1 and planted projectiles ($05C0/$05CE/$05DC); stage end followed (tools/bosses.py; chain.py attempt failed). Defeat is inferred from $BF bit 5 being set without a forced exit: this arena has no exit box (12:$8711), and $DCD6, the routine that sets the bit, is called only from boss hit handlers. The defeat path was not traced.",
+  "status": "visited (RAM-patched)",
+  "evidence": "analysis/evidence/observed.json",
+  "correction": "2026-12-15: the entry said the hit handler was the observed cause in every arena; only the AI Comp defeat path is in observed.json."
+ },
+ {
+  "id": "stage-4-1",
+  "milestone": "Mission 4 part 1 (stage id 15)",
+  "recipe": "tools/chain.py: mission group started by character select with $B2/$B3 patched, $D8=$9F, $0727=99, $07AF=60; later parts chosen by the game after $BF=$21 or a boss clear",
+  "result": "stage loaded, timer running, inputs exercised",
+  "status": "visited (RAM-patched)",
+  "evidence": "analysis/evidence/observed.json"
+ },
+ {
+  "id": "stage-4-2",
+  "milestone": "Mission 4 part 2 (stage id 16)",
+  "recipe": "tools/chain.py: mission group started by character select with $B2/$B3 patched, $D8=$9F, $0727=99, $07AF=60; later parts chosen by the game after $BF=$21 or a boss clear",
+  "result": "stage loaded, timer running, inputs exercised",
+  "status": "visited (RAM-patched)",
+  "evidence": "analysis/evidence/observed.json"
+ },
+ {
+  "id": "stage-4-3",
+  "milestone": "Mission 4 part 3 (stage id 17)",
+  "recipe": "tools/chain.py: mission group started by character select with $B2/$B3 patched, $D8=$9F, $0727=99, $07AF=60; later parts chosen by the game after $BF=$21 or a boss clear",
+  "result": "stage loaded, timer running, inputs exercised",
+  "status": "visited (RAM-patched)",
+  "evidence": "analysis/evidence/observed.json"
+ },
+ {
+  "id": "stage-4-4",
+  "milestone": "Mission 4 part 4 (stage id 18)",
+  "recipe": "tools/chain.py: mission group started by character select with $B2/$B3 patched, $D8=$9F, $0727=99, $07AF=60; later parts chosen by the game after $BF=$21 or a boss clear",
+  "result": "Roadpig waits at y=$34 above the start; climb attempts with $E7=0/$DE=90 stalled at camera y=$C1. Part left with $BF=$21. Boss update code ran in the credits roll.",
+  "status": "arena visited, boss not fought",
+  "evidence": "analysis/evidence/observed.json",
+  "update": "2026-12-15 (round1-redirect): Roadpig now fought, see scenario roadpig."
+ },
+ {
+  "id": "stage-4-5",
+  "milestone": "Mission 4 part 5 (stage id 19)",
+  "recipe": "tools/chain.py: mission group started by character select with $B2/$B3 patched, $D8=$9F, $0727=99, $07AF=60; later parts chosen by the game after $BF=$21 or a boss clear",
+  "result": "boss defeated after enemy HP $0440,x=1 and planted projectiles ($05C0/$05CE/$05DC); stage end followed. Defeat is inferred: the stage ended without a forced exit and the arena has no exit box (12:$8711). The log does not say whether $BF bit 5 or $07C2 fired first, and $07C2 has setters outside the hit handlers. The defeat path was not traced.",
+  "status": "visited (RAM-patched)",
+  "evidence": "analysis/evidence/observed.json",
+  "correction": "2026-12-15: the entry said the hit handler was the observed cause in every arena; only the AI Comp defeat path is in observed.json."
+ },
+ {
+  "id": "stage-5-1",
+  "milestone": "Mission 5 part 1 (stage id 20)",
+  "recipe": "tools/chain.py: mission group started by character select with $B2/$B3 patched, $D8=$9F, $0727=99, $07AF=60; later parts chosen by the game after $BF=$21 or a boss clear",
+  "result": "stage loaded, timer running, inputs exercised",
+  "status": "visited (RAM-patched)",
+  "evidence": "analysis/evidence/observed.json"
+ },
+ {
+  "id": "stage-5-2",
+  "milestone": "Mission 5 part 2 (stage id 21)",
+  "recipe": "tools/chain.py: mission group started by character select with $B2/$B3 patched, $D8=$9F, $0727=99, $07AF=60; later parts chosen by the game after $BF=$21 or a boss clear",
+  "result": "stage loaded, timer running, inputs exercised",
+  "status": "visited (RAM-patched)",
+  "evidence": "analysis/evidence/observed.json"
+ },
+ {
+  "id": "stage-5-3",
+  "milestone": "Mission 5 part 3 (stage id 22)",
+  "recipe": "tools/chain.py: mission group started by character select with $B2/$B3 patched, $D8=$9F, $0727=99, $07AF=60; later parts chosen by the game after $BF=$21 or a boss clear",
+  "result": "stage loaded, timer running, inputs exercised",
+  "status": "visited (RAM-patched)",
+  "evidence": "analysis/evidence/observed.json"
+ },
+ {
+  "id": "stage-5-4",
+  "milestone": "Mission 5 part 4 (stage id 23)",
+  "recipe": "tools/chain.py: mission group started by character select with $B2/$B3 patched, $D8=$9F, $0727=99, $07AF=60; later parts chosen by the game after $BF=$21 or a boss clear",
+  "result": "boss defeated after enemy HP $0440,x=1 and planted projectiles ($05C0/$05CE/$05DC); stage end followed (tools/climb.py: $E7=0, $DE=90; $BF became $20; five earlier attempts failed). Defeat is inferred from $BF bit 5 being set without a forced exit: this arena has no exit box (12:$8711), and $DCD6, the routine that sets the bit, is called only from boss hit handlers. The defeat path was not traced.",
+  "status": "visited (RAM-patched)",
+  "evidence": "analysis/evidence/observed.json",
+  "correction": "2026-12-15: the entry said the hit handler was the observed cause in every arena; only the AI Comp defeat path is in observed.json."
+ },
+ {
+  "id": "stage-5-5",
+  "milestone": "Mission 5 part 5 (stage id 24)",
+  "recipe": "tools/chain.py: mission group started by character select with $B2/$B3 patched, $D8=$9F, $0727=99, $07AF=60; later parts chosen by the game after $BF=$21 or a boss clear",
+  "result": "boss defeated after enemy HP $0440,x=1 and planted projectiles ($05C0/$05CE/$05DC); stage end followed. Defeat is inferred: the stage ended without a forced exit and the arena has no exit box (12:$8711). The log does not say whether $BF bit 5 or $07C2 fired first, and $07C2 has setters outside the hit handlers. The defeat path was not traced.",
+  "status": "visited (RAM-patched)",
+  "evidence": "analysis/evidence/observed.json",
+  "correction": "2026-12-15: the entry said the hit handler was the observed cause in every arena; only the AI Comp defeat path is in observed.json."
+ },
+ {
+  "id": "stage-6-1",
+  "milestone": "Mission 6 part 1 (stage id 25)",
+  "recipe": "tools/chain.py: mission group started by character select with $B2/$B3 patched, $D8=$9F, $0727=99, $07AF=60; later parts chosen by the game after $BF=$21 or a boss clear",
+  "result": "stage loaded, timer running, inputs exercised",
+  "status": "visited (RAM-patched)",
+  "evidence": "analysis/evidence/observed.json"
+ },
+ {
+  "id": "stage-6-2",
+  "milestone": "Mission 6 part 2 (stage id 26)",
+  "recipe": "tools/chain.py: mission group started by character select with $B2/$B3 patched, $D8=$9F, $0727=99, $07AF=60; later parts chosen by the game after $BF=$21 or a boss clear",
+  "result": "boss defeated after enemy HP $0440,x=1 and planted projectiles ($05C0/$05CE/$05DC); stage end followed. Defeat is inferred: the stage ended without a forced exit and the arena has no exit box (12:$8711). The log does not say whether $BF bit 5 or $07C2 fired first, and $07C2 has setters outside the hit handlers. The defeat path was not traced.",
+  "status": "visited (RAM-patched)",
+  "evidence": "analysis/evidence/observed.json",
+  "correction": "2026-12-15: the entry said the hit handler was the observed cause in every arena; only the AI Comp defeat path is in observed.json."
+ },
+ {
+  "id": "part-bosses",
+  "milestone": "Bosses at the end of parts x-1 (Condor, Sea Ray, Fang II, A.G.P., Bugg)",
+  "recipe": "not played to; stages were left near their start",
+  "result": "run only by the credits roll",
+  "status": "deferred: code statically classified and update routines executed in the roll",
+  "evidence": "analysis/evidence/observed.json: update entries of types 20, 21, 2C, 2F, 35 observed",
+  "update": "2026-12-15 (round1-redirect): now fought in their stages, see boss-1-1 to boss-5-1."
+ },
+ {
+  "id": "mission-complete",
+  "milestone": "MISSION COMPLETE, password and next mission",
+  "recipe": "1-5 clear, then Start",
+  "result": "password 6369N5XG6 shown, mission 2 select follows",
+  "status": "visited (RAM-patched)",
+  "evidence": "analysis/evidence/observed.json"
+ },
+ {
+  "id": "time-up",
+  "milestone": "TIME UP, Cobra Commander taunt, CONTINUE/END",
+  "recipe": "endings.py timeout: $07AF=1,$07B0=0; CONTINUE chosen",
+  "result": "returns to the mission character select",
+  "status": "visited (RAM-patched)",
+  "evidence": "analysis/evidence/observed.json"
+ },
+ {
+  "id": "member-loss",
+  "milestone": "Character lost, next member",
+  "recipe": "endings.py deaths: stamina 0 and $BF=$81",
+  "result": "next member takes over; all-members-lost game over not reached (script only removed one or two)",
+  "status": "partly visited (RAM-patched)",
+  "evidence": "analysis/evidence/observed.json",
+  "update": "2026-12-15 (round1-redirect): game over reached, see game-over."
+ },
+ {
+  "id": "ending",
+  "milestone": "Ending, congratulations text, 16-boss credits roll",
+  "recipe": "chain.py 6-2 6-2 210: Cobra Commander defeated, then no inputs",
+  "result": "base explosion, text, roll through COBRA COMMANDER. The 16 names are also in the CHR stream (stream offset $2BFA on).",
+  "status": "visited (RAM-patched entry, natural sequence)",
+  "evidence": "analysis/evidence/observed.json"
+ },
+ {
+  "id": "epilogue",
+  "milestone": "Final password and second quest",
+  "recipe": "endings.py epilogue: $73=$10 to shorten the roll, Start",
+  "result": "password ZND39N5XF, \"LET'S GO TO THE SECOND QUEST!!!\", party size 2",
+  "status": "visited (RAM-patched)",
+  "evidence": "analysis/evidence/observed.json"
+ },
+ {
+  "id": "quest2-3",
+  "milestone": "Second/third quest stages",
+  "recipe": "passwords above",
+  "result": "only entry screens seen",
+  "status": "deferred: same stage code; placement tables already classified",
+  "evidence": "analysis/evidence/observed.json",
+  "update": "2026-12-15 (round1-redirect): see quest2-3-stages."
+ },
+ {
+  "id": "vehicles",
+  "milestone": "Three pilotable vehicles",
+  "recipe": "none",
+  "result": "not reached",
+  "status": "deferred: no gap depends on them; update/hit code static only",
+  "evidence": "analysis/evidence/observed.json",
+  "update": "2026-12-15 (round1-redirect): all three ridden, see vehicle-*."
+ },
+ {
+  "id": "roadpig",
+  "milestone": "Roadpig (4-4) fight and defeat",
+  "recipe": "See lead L-4",
+  "result": "RAM-patched state; proves no natural reachability. Roadpig fought: HP 170 -> 0, states 0,1,2,4,5,$F1, $BF=$20, stage end and the part 4 scenes followed.",
+  "status": "visited (RAM-patched)",
+  "evidence": "analysis/redirect/r1-a/observed.json, analysis/redirect/r1-a/results.json",
+  "date": "2026-12-15"
+ },
+ {
+  "id": "boss-1-1",
+  "milestone": "Condor at the end of 1-1",
+  "recipe": "Stage started from character select with $B2/$B3 patched; $D8=$9F, $0727=99, $07AF=60; camera page ($CC or $CE) set once near the boss, then the player kept at the camera edge so the game scrolls and spawns the boss; damage from planted player shots; boss HP not patched. pboss2.py",
+  "result": "HP to 0, $BF=$20, next stage 1-2 loaded",
+  "status": "visited (RAM-patched)",
+  "evidence": "analysis/redirect/r1-a/observed.json, analysis/redirect/r1-a/results.json",
+  "date": "2026-12-15"
+ },
+ {
+  "id": "boss-2-1",
+  "milestone": "Sea Ray at the end of 2-1",
+  "recipe": "Stage started from character select with $B2/$B3 patched; $D8=$9F, $0727=99, $07AF=60; camera page ($CC or $CE) set once near the boss, then the player kept at the camera edge so the game scrolls and spawns the boss; damage from planted player shots; boss HP not patched. pboss2.py",
+  "result": "Segments and body defeated, $BF=$20, next stage 2-2 loaded",
+  "status": "visited (RAM-patched)",
+  "evidence": "analysis/redirect/r1-a/observed.json, analysis/redirect/r1-a/results.json",
+  "date": "2026-12-15"
+ },
+ {
+  "id": "boss-3-1",
+  "milestone": "Fang II at the end of 3-1",
+  "recipe": "Stage started from character select with $B2/$B3 patched; $D8=$9F, $0727=99, $07AF=60; camera page ($CC or $CE) set once near the boss, then the player kept at the camera edge so the game scrolls and spawns the boss; damage from planted player shots; boss HP not patched. pboss.py",
+  "result": "HP to 0, $BF=$20, next stage 3-2 loaded",
+  "status": "visited (RAM-patched)",
+  "evidence": "analysis/redirect/r1-a/observed.json, analysis/redirect/r1-a/results.json",
+  "date": "2026-12-15"
+ },
+ {
+  "id": "boss-4-1",
+  "milestone": "A.G.P. at the end of 4-1",
+  "recipe": "Stage started from character select with $B2/$B3 patched; $D8=$9F, $0727=99, $07AF=60; camera page ($CC or $CE) set once near the boss, then the player kept at the camera edge so the game scrolls and spawns the boss; damage from planted player shots; boss HP not patched. pboss2.py",
+  "result": "HP 210 -> 0, states 0-5, $BF=$20, ClearTimer running",
+  "status": "visited (RAM-patched)",
+  "evidence": "analysis/redirect/r1-a/observed.json, analysis/redirect/r1-a/results.json",
+  "date": "2026-12-15"
+ },
+ {
+  "id": "boss-5-1",
+  "milestone": "Cobra Bugg at the end of 5-1",
+  "recipe": "Stage started from character select with $B2/$B3 patched; $D8=$9F, $0727=99, $07AF=60; camera page ($CC or $CE) set once near the boss, then the player kept at the camera edge so the game scrolls and spawns the boss; damage from planted player shots; boss HP not patched. bugg.py",
+  "result": "HP 90 -> 0, states 0-4, $BF=$20, ClearTimer running",
+  "status": "visited (RAM-patched)",
+  "evidence": "analysis/redirect/r1-a/observed.json, analysis/redirect/r1-a/results.json",
+  "date": "2026-12-15"
+ },
+ {
+  "id": "vehicle-flyer",
+  "milestone": "Flyer, kind 8 (stage 4-3)",
+  "recipe": "vehicle.py 4-3 0: player put on the empty vehicle, Down held",
+  "result": "Boarded, flew, fired shot kind 7, left with Select (object state $40)",
+  "status": "visited (RAM-patched)",
+  "evidence": "analysis/redirect/r1-a/observed.json, analysis/redirect/r1-a/results.json",
+  "date": "2026-12-15"
+ },
+ {
+  "id": "vehicle-walker",
+  "milestone": "Walker, kind 6 (stage 3-3)",
+  "recipe": "vehicle.py 3-3 1",
+  "result": "Boarded, jumped, fired shot kind 6, left with Select (object state $40)",
+  "status": "visited (RAM-patched)",
+  "evidence": "analysis/redirect/r1-a/observed.json, analysis/redirect/r1-a/results.json",
+  "date": "2026-12-15"
+ },
+ {
+  "id": "vehicle-crawler",
+  "milestone": "Crawler, kind 9 (stage 4-2, screen (1,5))",
+  "recipe": "crawler.py ($CE=4 once), then vehicle.py CRAWL 2",
+  "result": "Boarded, climbed a wall, fired shot kind 8, left with Select. Earlier tries in 2-3 and 6-1 found no crawler: the camera did not scroll to it.",
+  "status": "visited (RAM-patched)",
+  "evidence": "analysis/redirect/r1-a/observed.json, analysis/redirect/r1-a/results.json",
+  "date": "2026-12-15"
+ },
+ {
+  "id": "vehicle-stage-end",
+  "milestone": "Finishing a stage inside a vehicle",
+  "recipe": "heal.py",
+  "result": "Kinds 6, 8 and 9: the driver keeps 5 HP. On foot the same member goes from 5 to 8. Confirms the static claim.",
+  "status": "visited (RAM-patched)",
+  "evidence": "analysis/redirect/r1-a/observed.json, analysis/redirect/r1-a/results.json",
+  "date": "2026-12-15"
+ },
+ {
+  "id": "upward-shot",
+  "milestone": "Upward attacks",
+  "recipe": "upshot.py",
+  "result": "Up+B without gun throws shot kind $B; with gun all six members fire upwards",
+  "status": "visited (RAM-patched)",
+  "evidence": "analysis/redirect/r1-a/observed.json, analysis/redirect/r1-a/results.json",
+  "date": "2026-12-15"
+ },
+ {
+  "id": "bomb",
+  "milestone": "Bomb planting and bomb window (6-1)",
+  "recipe": "bomb.py, bomb2.py: player put above a bomb mark, $D8=0",
+  "result": "Planted after 8 frames, $0729 255->251, $072B=1; 10:$863E window ran and read exactly 11:$AA67-$AAF2",
+  "status": "visited (RAM-patched)",
+  "evidence": "analysis/redirect/r1-a/observed.json, analysis/redirect/r1-a/results.json",
+  "date": "2026-12-15"
+ },
+ {
+  "id": "game-over",
+  "milestone": "All members lost",
+  "recipe": "gameover.py: MemberHp=0 and $BF=$81 for each party member",
+  "result": "TACTICS FAILURE / MISSION INCOMPLETE, taunt with CONTINUE/END, then character select. Quest 1 with two members: same.",
+  "status": "visited (RAM-patched)",
+  "evidence": "analysis/redirect/r1-a/observed.json, analysis/redirect/r1-a/results.json",
+  "date": "2026-12-15"
+ },
+ {
+  "id": "hook-soldier",
+  "milestone": "Hook soldier with the player below (4-1)",
+  "recipe": "hook.py 1A 7 0500",
+  "result": "Goes to the rope state although the player is 64 px below; HookSoldier_Drop not executed. Confirms the static claim.",
+  "status": "visited (RAM-patched)",
+  "evidence": "analysis/redirect/r1-a/observed.json, analysis/redirect/r1-a/results.json",
+  "date": "2026-12-15"
+ },
+ {
+  "id": "quest2-3-stages",
+  "milestone": "Second and third quest stages in play",
+  "recipe": "quest.py: passwords and buttons only, no RAM write; quest_patched.py: $72 patched",
+  "result": "ZND39N5XF: stage 1-1 with Quest=1 and two members. GDDSN5SZ4: stage 6-1 with Quest=2 and two members. Patched starts of 1-2 and 2-2: in quest 2 the hit points differ (type $10: 8 instead of 4; type $18: 4 instead of 8); sites, goal, time and ammo are the same. Other stages not played in these quests.",
+  "status": "visited (inputs only)",
+  "evidence": "analysis/redirect/r1-a/observed.json, analysis/redirect/r1-a/results.json",
+  "date": "2026-12-15"
+ },
+ {
+  "id": "tilt-arena",
+  "milestone": "Condor arena in 1-1 at the switch to scroll mode 1",
+  "recipe": "l18.py: camera page patched to 10, player kept at the right edge",
+  "result": "Only attribute byte $2BD0 is set; seven stray writes into the tile area of the second name table; no visible fault",
+  "status": "visited (RAM-patched)",
+  "evidence": "analysis/redirect/r2-a/results.json",
+  "date": "2026-12-15"
+ },
+ {
+  "id": "portrait-attributes",
+  "milestone": "Mission intro portraits of missions 5 (Rock'n Roll) and 4 (Grid-Iron)",
+  "recipe": "l19.py: $B2/$B3 patched at character select",
+  "result": "One attribute byte of Rock'n Roll differs ($2B for $2A); control has no difference",
+  "status": "visited (RAM-patched)",
+  "evidence": "analysis/redirect/r2-a/results.json",
+  "date": "2026-12-15"
+ },
+ {
+  "id": "screen-index-words",
+  "milestone": "Screen index reads in 1-3, 3-1, 3-5, 4-3 and 5-4",
+  "recipe": "snap.py, l13.py STAGE FRAMES: stage start patched, hit points and time held, player position held where needed",
+  "result": "Stage 10 (3-1): all ten words, camera reached the boss. Stage 14 (3-5): both words. Stage 2: 7-9. Stage 17: 1-5. Stage 23: 1 and 2",
+  "status": "visited (RAM-patched)",
+  "evidence": "analysis/redirect/r2-a/results.json",
+  "date": "2026-12-15"
+ },
+ {
+  "id": "raptor-bird",
+  "milestone": "Raptor's defeat in 1-4: the bird leaves",
+  "recipe": "r3-a/bird.py from s1-4; boss hit points set to 1, planted shots",
+  "result": "The bird rises 0.5 pixel per frame while the body falls",
+  "status": "visited (RAM-patched)",
+  "evidence": "analysis/redirect/r3-a/results.json",
+  "date": "2026-12-15"
+ },
+ {
+  "id": "drifting-bomb",
+  "milestone": "Drifting bombs in the Condor arena (1-1)",
+  "recipe": "r3-a/bomb.py, bomb2.py: camera page patched, player held at the right edge; left shot planted",
+  "result": "Shots of gun 0 accelerate by 16/256 to the right; the planted left shot by 239/256",
+  "status": "visited (RAM-patched)",
+  "evidence": "analysis/redirect/r3-a/results.json",
+  "date": "2026-12-15"
+ },
+ {
+  "id": "digger-stones",
+  "milestone": "Object $41 in state $10, planted in 2-1",
+  "recipe": "r3-a/stones.py 0xab0d",
+  "result": "Left stones start 256 pixels too far left for 2 to 8 frames",
+  "status": "visited (RAM-patched)",
+  "evidence": "analysis/redirect/r3-a/results.json",
+  "date": "2026-12-15"
+ }
+]

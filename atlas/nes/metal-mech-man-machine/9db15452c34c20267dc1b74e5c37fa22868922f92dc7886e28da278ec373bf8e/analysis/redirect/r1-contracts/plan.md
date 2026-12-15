@@ -1,0 +1,7 @@
+# Pass 001b redirect
+
+Seven isolated gaps. First pass could not distinguish $60 from padding after tails or $38 from padding before RTS via direct edges. Compare the *complete surrounding* calling conventions, siblings, carry consumers and duplicated control graphs including variation of exit implementation. Audit the distribution of intervening bytes by actual instruction boundaries across all accepted transfers, search alternate entries and reads and compare local padding. A repeated larger contract with an independently anchored counterpart, a discriminating cross-reference or a separate stack entry could distinguish code. A coincident opcode with only absence of flow cannot. Stop when no alternate evidence remains. Review gameplay milestones and investigate any supported missing route.
+
+Stage 6 prior approach stayed above midpoint. Ending shortcut pre-set sequence six and skipped the spawn at $8121. Set X page 12, Y page 9 and sequence zero from stage6.snap, retaining live count $647 = $5EF+2*$2C. Check $8211 fetch, actor type and counter during movement and firing. If entered, test six-target threshold on a restored copy of this setup. Stop after representative behavior or a concrete prerequisite failure.
+
+Both chamber samples reached frame offset $24 after 97 frames. The $F6B9 script's $31 frame is followed by $EE $F9 $0E at +$35. Extend the two inputs into the next decision, measuring the $955A comparison and $9561/$9567 alternatives in pair 6. Stop at branch confirmation, since the room and ending are already visited.

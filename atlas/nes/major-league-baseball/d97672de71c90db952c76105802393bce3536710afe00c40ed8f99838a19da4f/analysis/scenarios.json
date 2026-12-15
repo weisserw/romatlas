@@ -1,0 +1,197 @@
+[
+  {
+    "milestone": "Title",
+    "route": "Boot, 240 empty. Also 565 empty (p9). From 397 empty trace 2 empty.",
+    "observed": "Licensed 1988 MLB title. RAM title loop waiting for Start. Initial single-button RPC shape ignored by NES, producing empty frames.",
+    "status": "visited",
+    "artificial": false,
+    "evidence": [
+      "d1/title.ppm.png",
+      "d1/titleFetch.json"
+    ],
+    "prg_banks": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "budget": "Port 1 button lists held in frames. Empty means all released. Reassert after import. Each emulator.step frame call <=30000000 ticks and 90000 ms. Steps to boundary use operation count 1, max 10000 ticks, 2000 ms."
+  },
+  {
+    "milestone": "One player regular American league",
+    "route": "Title f240, Start 4 empty 65, 13 repetitions of A 4 empty 18 (a3 after 4, a12 after 13), empty 80, Start 5 empty 80 Start 6 empty 100 (roster3).",
+    "observed": "Chose Baltimore vs Boston. Baltimore requests first batter. Start alone did not automate selection.",
+    "status": "visited",
+    "artificial": false,
+    "evidence": [
+      "d1/play.log",
+      "d1/a3.ppm.png",
+      "d1/a8.ppm.png",
+      "d1/roster.ppm.png",
+      "d1/lineup.log"
+    ],
+    "prg_banks": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "budget": "Port 1 button lists held in frames. Empty means all released. Reassert after import. Each emulator.step frame call <=30000000 ticks and 90000 ms. Steps to boundary use operation count 1, max 10000 ticks, 2000 ms."
+  },
+  {
+    "milestone": "All-Star",
+    "route": "Restore a3. Down 3 empty 8 A 3 empty 35 selected Regular because input came early. Restore a3, empty 15 Down 4 empty 10 A 4 empty 45.",
+    "observed": "All Star confirmed. League selection follows. The earlier mistimed branch sampled menu overlay execution.",
+    "status": "visited",
+    "artificial": false,
+    "evidence": [
+      "d1/allStarFetch.json",
+      "d1/allStar.log",
+      "d1/choice.ppm.png",
+      "d1/star.log",
+      "d1/allStarConfirmed.ppm.png"
+    ],
+    "prg_banks": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "budget": "Port 1 button lists held in frames. Empty means all released. Reassert after import. Each emulator.step frame call <=30000000 ticks and 90000 ms. Steps to boundary use operation count 1, max 10000 ticks, 2000 ms."
+  },
+  {
+    "milestone": "World Series demo",
+    "route": "Title f240 Start 4, patch $0303=02 empty 100+120 was too late inside the menu. Restore p9 f565, $0150..0151=01 01, empty 12+120+160+7x100+116 (score f1673).",
+    "observed": "Timer expiry runs $88EA selecting MIN and STL. Automated roster filling, PLAY BALL and WORLD SERIES line score. Earlier run stopped after f1657 during image save, resumed from inning6 f1557.",
+    "status": "visited",
+    "artificial": true,
+    "evidence": [
+      "d1/demo.log",
+      "d1/auto.log",
+      "d1/field.log",
+      "d1/inning.log",
+      "d1/score.log",
+      "d1/inning4.ppm.png",
+      "d1/score.ppm.png"
+    ],
+    "prg_banks": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "budget": "Port 1 button lists held in frames. Empty means all released. Reassert after import. Each emulator.step frame call <=30000000 ticks and 90000 ms. Steps to boundary use operation count 1, max 10000 ticks, 2000 ms."
+  },
+  {
+    "milestone": "Batting and pitching",
+    "route": "From score use bat.py (clear input and finish operation, $0108=00 $0100=42 $01FE..FF=A4 80 PC=$8AE8 stack=$FD P=$24, empty 3+45 A+Right 3 A 15 empty 30). Then A+Right 4 A 18 empty 42 A+Left 14 empty 40+15 A 4+18 Right 38.",
+    "observed": "At-bat state $04. Batter and pitcher actions, see captured outcome. Swing trace during earlier setup is still loading.",
+    "status": "visited",
+    "artificial": true,
+    "evidence": [
+      "d1/bat.py",
+      "d1/bat.log",
+      "d1/batEntry.json",
+      "d1/swing.json",
+      "d1/play.ppm.png",
+      "d1/atBat.log",
+      "d1/atBat.json",
+      "d1/ball.ppm.png",
+      "d1/contact.log",
+      "d1/contact.json",
+      "d1/result.ppm.png"
+    ],
+    "prg_banks": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "budget": "Port 1 button lists held in frames. Empty means all released. Reassert after import. Each emulator.step frame call <=30000000 ticks and 90000 ms. Steps to boundary use operation count 1, max 10000 ticks, 2000 ms."
+  },
+  {
+    "milestone": "Ninth inning defense",
+    "route": "Restore score and follow defense.py. Same as bat.py plus $010F=01 $0113=09. After load A+Down 4+25 Left 30 empty 18.",
+    "observed": "IN 9 displayed with opposing half, state $04. Pitch controls exercised.",
+    "status": "visited",
+    "artificial": true,
+    "evidence": [
+      "d1/defense.py",
+      "d1/defense.log",
+      "d1/defenseEntry.json",
+      "d1/loading.json",
+      "d1/pitchFetch.json",
+      "d1/defensePlay.ppm.png",
+      "d1/defenseBall.ppm.png"
+    ],
+    "prg_banks": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "budget": "Port 1 button lists held in frames. Empty means all released. Reassert after import. Each emulator.step frame call <=30000000 ticks and 90000 ms. Steps to boundary use operation count 1, max 10000 ticks, 2000 ms."
+  },
+  {
+    "milestone": "Game Set and return",
+    "route": "Restore roster3. First branch.py roster3 end set PC=$805B stack=$FF P=$24 after one operation, $0108..A=00 00 01 $0113=09 $010F=10 $0303=06 $0104=03, empty 2+4x30. Entered roster path. Restore roster3 and run terminal.py, same RAM plus $01FE..FF=A4 80 and $0508..052B=00, PC=$8A29 stack=$FD P=$24. Empty 4+55+2, Start 5.",
+    "observed": "Side flips 10 to 01. Home 1-0 skips bottom ninth. GAME SET screen and Start returns to $800C reset loop. Synthetic line has blank team fields and does not represent a naturally completed game.",
+    "status": "visited",
+    "artificial": true,
+    "evidence": [
+      "d1/end.log",
+      "d1/endEntry.json",
+      "d1/terminal.py",
+      "d1/ninth.log",
+      "d1/ninthEntry.json",
+      "d1/finalFetch.json",
+      "d1/ninth.ppm.png"
+    ],
+    "prg_banks": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "budget": "Port 1 button lists held in frames. Empty means all released. Reassert after import. Each emulator.step frame call <=30000000 ticks and 90000 ms. Steps to boundary use operation count 1, max 10000 ticks, 2000 ms."
+  },
+  {
+    "milestone": "Boss or subsequent campaign levels",
+    "route": "Review $9304..931B and manual.",
+    "observed": "No corresponding milestone identified in this baseball game. Result waits for Start and resets.",
+    "status": "unavailable",
+    "artificial": false,
+    "evidence": [
+      "d1/ninth.log"
+    ],
+    "prg_banks": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "budget": "Port 1 button lists held in frames. Empty means all released. Reassert after import. Each emulator.step frame call <=30000000 ticks and 90000 ms. Steps to boundary use operation count 1, max 10000 ticks, 2000 ms."
+  },
+  {
+    "milestone": "Hidden player presets and second pad combination",
+    "route": "Restore title f240. Pad two empty. Pad one A+B+Select+Start+Down+Left 4, empty 140, Up 4, empty 12. Pad two A+B 28 while pad one A 3, empty 25. Both empty 20.",
+    "observed": "Four player choices, Up wraps to 2 PLAYERS SET. $A7=03, $0314=03, $0100=3C. Next screen Regular/All Star/World Series. Initial long trace only supplied f244, replaced with trace on f401\u2013403 (zero aggregate loss, detail capacity zero).",
+    "status": "visited",
+    "artificial": false,
+    "evidence": [
+      "redirect/r1-overlay/short.py",
+      "redirect/r1-overlay/short/trace.log",
+      "redirect/r1-overlay/short/fourth.png",
+      "redirect/r1-overlay/short/next.png",
+      "redirect/r1-overlay/short/secretFetch.json",
+      "redirect/r1-overlay/secret.log"
+    ],
+    "prg_banks": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "budget": "Port 1 button lists held in frames. Empty means all released. Reassert after import. Each emulator.step frame call <=30000000 ticks and 90000 ms. Steps to boundary use operation count 1, max 10000 ticks, 2000 ms."
+  }
+]

@@ -1,0 +1,36 @@
+# Round 1 redirect · pass-001
+
+[Plan](plan.md) · [state scan](check.txt) · [controls](context.txt) · [pass-001 source](../../../commentary/source/game.asm) · [prior evidence](../../investigation.md). Run `python3 analysis/redirect/r1-structure/check.py` and `python3 analysis/redirect/r1-structure/context.py` at this checkpoint. The latter includes the former. Source SHA256 0f5c9e87cc33e4affc733fd13cbc57be675e2e3e5c9b64ab113bbf1faf143cda. State, current map and pass-001 SHA256 00ac3d2f5e595f4ef97f7c8f352c880cce5ebff708019c4c6a0355000c8a7434. No changes to accepted evidence.
+
+## Exact complement
+
+262136 classified of 262160. 24 unknown. Hex half-open. Neighbor numbers are state IDs. Lower slots unspecified for upper code. Upper copy identity supplies placement, not independent votes for the role.
+
+| Physical | CPU | PRG slots | Neighbors | Disposition |
+|---|---|---|---|---|
+| 03E20–03E22 | BE10–BE12 | 0,1,14,15 | 289 PackLowerDigits / 290 AppendSprite | unresolved |
+| 03E48–03E4A | BE38–BE3A | 0,1,14,15 | 290 AppendSprite / 291 SelectController | unresolved |
+| 0CAFD–0CAFE | CAED–CAEE | ?,?,6,7 | 583 ResetVoice / 584 SoundDebugNumbers | unresolved |
+| 1CAFD–1CAFE | CAED–CAEE | ?,?,14,15 | 855 ResetVoice / 856 SoundDebugNumbers | unresolved |
+| 0CDD3–0CDDC | CDC3–CDCC | ?,?,6,7 | 613 SetDebugPreset / 614 DmcPairs | R1-01 |
+| 1CDD3–1CDDC | CDC3–CDCC | ?,?,14,15 | 885 SetDebugPreset / 886 DmcPairs | R1-01 |
+
+## R1-01 · static debug mask fragment
+
+The failed whole-path interpretation correctly excludes a normal return. It does not refute *an incomplete code fragment*. The preceding preset stores $BD in zero page $E3 then returns at $CDC2. ResetDebugCursor stores $FF in the same byte (19312–19322). The editor tests that exact inactive value four times, including a BNE at $CD18's comparison sequence (19325–19435). Here $CDC3 LDA $E3 uses the preset's short addressing form. $CDC5 CMP #$FF supplies exactly the flag consumed by $CDC7 BNE +3. Its displacement skips precisely one three-byte instruction. $CDC9 JMP $CDCC encodes the same endpoint absolutely. This reproduces the engine's comparison, BNE, absolute jump sequence including a redundant jump to the next instruction in **observed** AcceptOctave at $C32E–$C337 (17603–17616, physical 1C344 JMP). That example has distinct branch outcomes. It supports the jump form only.
+
+A separate path anchors the endpoint. SoundHandlers slot 3 (19458–19462) enters PlaySample (17533–17555), which doubles the argument, adds $CC with carry into $CD, then dereferences successive bytes to $4012/13. Thus even index zero already begins at the converged address. An incidental pre-table sequence would have to match both the locally maintained sentinel and two control transfer encodings relative to this independently established boundary. Splitting off the JMP as a three-byte literal lacks a read or format and discards its exact destination match. Isolating the JMP misses the preceding skip and producer. No supported table consumes the gap. The prior RTS and DMC object fence the four complete instructions. Both exits into data are a real defect for any operational routine claim. Stop before $CDCC. No producer of an entry, selection, stack return, earlier build or useful runtime effect inferred.
+
+Cross-check on the debug block's viability. Lines 18972–19012 and 19072–19089 prepare A or a text pointer and X/Y coordinates. $F024 and $F027 (19562–19568) route to 19775 and 19725. Both replace A to select [2,3,14,15] in the normal upper view. The service entries at 9041 and 9649 use SetupSeat/SetupStep and SeatOffset/GameType to dispatch, replacing the proposed arguments. Both wrappers restore the main pair. No display contract here. The bank 6/7 copy has the same bytes with no observed selection. This incompatibility makes a disconnected debug fragment credible without proving a historical cause. Do not force entry. The independent boundary and instruction relationships above carry the static claim.
+
+## Rejection review · six extra $60 bytes
+
+[Lines 8034–8093, 14045–14088, 18930–18974](../../../commentary/source/game.asm) and [scan](check.txt). The first RTS at each site follows a complete result store or increment, with the next body starting independently. None of the six extra bytes is entered by that fallthrough. Full PRG has no little-endian word for any candidate CPU address or its minus-one stacked return form. No accepted relative branch or paired immediate loads within 15 bytes name them. This rules out ordinary local edges and literal directories, not every computed address. The two triple runs are unique and 40 bytes apart, but the intervening 38 bytes are a complete variable-length sprite writer. No matching stride continues at $BE60 (inside controller copying), and the preceding digit routine has different length. Removing either extra byte independently still yields the same ambiguity. The audio singleton has only its identical bank copy for comparison. No accepted aligned adjacent RTS pair supplies a stub precedent, and all 46 established fill regions are zero. Even starts at $BE12/$BE3A/$CAEE cannot explain two surplus bytes at already even $BE10/$BE38 by ordinary word alignment. Short uniform $60 sequences exactly at exit sites fit both inert separators and intentionally encoded empty returns. Neither generic non-code nor code wins on these facts.
+
+[Indirect controls](context.txt), [directories](../../r1/pointers.txt), [additional tables](../../r1/roots.py). All 29 indirect jumps are through $0416 or $ED. The former uses adjacent word loads including the display queue at 20960–20996. Values cannot name these entries given the raw scan. $ED indexes the 16 sound words or subtracts three times a byte-sized shift count from $C6BE (17516–17528 and 18190–18203), which cannot increase to $CAED or decrease as far as $BE10. The only pushes within six preceding instructions of RTS in a straight sequence have matching pulls. No selector construction supporting further probing emerged. The accepted flight no-op paths at 9902–9915 have table-backed cleanup jumps, unlike these returns. A concrete address constructor or independent separator/slot layout would change the assessment. Entering $60 manually demonstrates only RTS semantics.
+
+## Other opportunities and handoff
+
+[Reviewed scope](../../../commentary/progress.md) has no deferred classified sections. Checked raw gap directives, calculated dispatch sites, generic data neighbors and service entries against the exact state complement. No remaining gap is in a graphics, score or message stream. [Scenario routes](../../scenarios.json) include natural play and Watch, edited other rule sets, Winner, High Score and title return. [Gameplay evidence](../../gameplay.md) and the shared countdown dispatch (9668–9676) give no additional campaign or later transition to test. Further controller permutations or a forced debug call do not resolve original byte roles. No new route or unsupported natural execution claim. No separate actionable avenue remains.
+
+Propose 18 Static code bytes, zero accepted here. Six would remain if accepted. Return R1-01 for independent disassembly review. No map edits, toolkit changes or new captures. Disk at handoff 24 GiB free and 188 KiB scratch.

@@ -1,0 +1,6 @@
+# Commentary uncertainties for pass-002
+
+- [MotionBoundary](source/game.asm#L3664), [StripBoundary](source/game.asm#L4534), [EventBoundary](source/game.asm#L4578) and [IntermissionBoundary](source/game.asm#L10782) are isolated $60 bytes before long zero runs. [Consumer and return comparisons](../analysis/redirect/r1-tails/handoff.md) support data at these boundaries. A spare return remains conceivable at $F384, but no second entry was found. The reason for this layout is unknown.
+- [Strip pointers](source/game.asm#L8605) continue past strip 65. [All block values](../analysis/redirect/r2-selectors/results.txt) through the sixteen directory entries in banks 2/3 select at most page 4 and strip 65. The purpose of the additional pointers is unknown.
+- [QuickSpawn](source/game.asm#L1235) takes its first direction from $85F2 via Y=2. Why the load uses a base two bytes earlier remains unclear. [ActorHandlers](source/game.asm#L78) slot seven points inside its own list. The event and successor checks give no supported use for that slot.
+- [ClearMessageRows](source/game.asm#L6985) queues four rows with no confirmed caller. It leaves the first tile at $0400 unchanged. Its intended value is unknown. Light sampling follows static control flow. Peripheral behavior, detailed artwork, audio timbres and exact natural progression remain open.

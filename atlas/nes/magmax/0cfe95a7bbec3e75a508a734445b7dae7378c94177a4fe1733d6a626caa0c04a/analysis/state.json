@@ -1,0 +1,4349 @@
+{
+  "format": "romatlas-nes-map",
+  "version": 1,
+  "image_sha256": "0cfe95a7bbec3e75a508a734445b7dae7378c94177a4fe1733d6a626caa0c04a",
+  "image_size": 40976,
+  "regions": [
+    {
+      "id": 1,
+      "offset": 0,
+      "length": 16,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "INesHeader",
+      "comment": "",
+      "evidence": "NES signature, PRG and CHR counts and mapper flags agree with image length and the fixed NROM layout.",
+      "views": []
+    },
+    {
+      "id": 2,
+      "offset": 16,
+      "length": 204,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "ObjectProperties",
+      "comment": "",
+      "evidence": "Repeated four-byte groups. DB19 and DC6C read properties, D784 and EC28 read fourth fields.",
+      "views": []
+    },
+    {
+      "id": 3,
+      "offset": 220,
+      "length": 73,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "ObjectWidths",
+      "comment": "",
+      "evidence": "Collision distances indexed by object type at E00F and E273.",
+      "views": []
+    },
+    {
+      "id": 4,
+      "offset": 293,
+      "length": 73,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "ObjectHeights",
+      "comment": "",
+      "evidence": "Parallel threshold bytes compared against vertical separations at DA13 and E024.",
+      "views": []
+    },
+    {
+      "id": 5,
+      "offset": 366,
+      "length": 76,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "MotionSequences",
+      "comment": "",
+      "evidence": "DC3D and F8BB load adjacent address bytes. Small step runs with high-bit endings follow the directory.",
+      "views": []
+    },
+    {
+      "id": 6,
+      "offset": 442,
+      "length": 624,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "MotionProfiles",
+      "comment": "",
+      "evidence": "EAAD doubles the selector and loads a stream pointer into the current slot. Monotonic pointer groups lead to runs of 0, 1 and 2 with terminal flags.",
+      "views": []
+    },
+    {
+      "id": 7,
+      "offset": 1066,
+      "length": 4096,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "SceneryBlocks",
+      "comment": "",
+      "evidence": "D07B base plus half-page block offsets at D0F3 and D2BB. Recurrent 128-byte tile patterns.",
+      "views": []
+    },
+    {
+      "id": 8,
+      "offset": 5162,
+      "length": 936,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "SceneryTilePlanes",
+      "comment": "",
+      "evidence": "D13D, D18E, D143 and D194 index four parallel tile lookup planes at EA-byte intervals.",
+      "views": []
+    },
+    {
+      "id": 9,
+      "offset": 6098,
+      "length": 1024,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "SceneryAttributes",
+      "comment": "",
+      "evidence": "D08B base added at D1EB and D312 for scenery attribute updates. Packed repetitive fields.",
+      "views": []
+    },
+    {
+      "id": 10,
+      "offset": 7122,
+      "length": 464,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "ScenerySequence",
+      "comment": "",
+      "evidence": "D07D pointer used at D279. Low values select scenery blocks and high bits update palette state. D064 wraps the cursor.",
+      "views": []
+    },
+    {
+      "id": 11,
+      "offset": 7586,
+      "length": 1467,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "SpawnLists",
+      "comment": "",
+      "evidence": "D087 and D089 locate directories of paired position and object list pointers. D43C and D549 scale selectors by four. Short FF-delimited lists follow.",
+      "views": []
+    },
+    {
+      "id": 12,
+      "offset": 9053,
+      "length": 708,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "SurfaceEvents",
+      "comment": "",
+      "evidence": "D9DA initializes the D3C8 byte stream. FE and FD delimit checkpoints, high codes wait, FF at A610 restarts both streams.",
+      "views": []
+    },
+    {
+      "id": 13,
+      "offset": 9761,
+      "length": 648,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "UndergroundEvents",
+      "comment": "",
+      "evidence": "D9E4 initializes the D510 stream. Parallel boss events, wait lengths and checkpoint markers synchronize with the surface stream. The final zero event precedes the first wave.",
+      "views": []
+    },
+    {
+      "id": 14,
+      "offset": 10409,
+      "length": 305,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "SurfaceWaveRecords",
+      "comment": "",
+      "evidence": "BF29 reads delay, even handler offset and sprite ID until a zero delay. Each record ends exactly before the next distinct pointer target or the directory.",
+      "views": []
+    },
+    {
+      "id": 15,
+      "offset": 10714,
+      "length": 90,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "SurfaceWavePointers",
+      "comment": "",
+      "evidence": "BEEE and BEF3 read 45 address pairs. All 20 distinct targets partition A899 through A9C9 into terminated waves.",
+      "views": []
+    },
+    {
+      "id": 16,
+      "offset": 10804,
+      "length": 677,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "UndergroundWaveRecords",
+      "comment": "",
+      "evidence": "BF29 reads delay, even handler offset and sprite ID until a zero delay. Each record ends exactly before the next distinct pointer target or the directory.",
+      "views": []
+    },
+    {
+      "id": 17,
+      "offset": 11481,
+      "length": 170,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "UndergroundWavePointers",
+      "comment": "",
+      "evidence": "BF1F and BF24 read 85 pairs. All 50 distinct targets partition AA24 through ACC8 into terminated waves.",
+      "views": []
+    },
+    {
+      "id": 18,
+      "offset": 12124,
+      "length": 3303,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "SpriteAnimationData",
+      "comment": "",
+      "evidence": "BF6F and C302 use a common word directory. Hold times, masks and frame pointers lead to repeated sprite attributes, offsets and tile IDs ending before Reset.",
+      "views": []
+    },
+    {
+      "id": 19,
+      "offset": 15826,
+      "length": 22,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "FrameStateHandlers",
+      "comment": "",
+      "evidence": "Adjacent low and high loads form the indirect JMP through $99. Word targets implement the same slot or frame continuation. No claim that every selector is used.",
+      "views": []
+    },
+    {
+      "id": 20,
+      "offset": 16055,
+      "length": 8,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "HiddenMessageTiles",
+      "comment": "",
+      "evidence": "BC77 copies exactly eight tile indices into $0616 during cold initialization. CA2B selects the hidden display after the distance milestone.",
+      "views": []
+    },
+    {
+      "id": 21,
+      "offset": 17537,
+      "length": 21,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "ObjectSpriteAdjustments",
+      "comment": "",
+      "evidence": "Indexed constants or packed records read at $C4CC, $C540. Bounded by a control transfer and the next supported instruction stream.",
+      "views": []
+    },
+    {
+      "id": 22,
+      "offset": 18387,
+      "length": 158,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "PlayerSpriteParameters",
+      "comment": "",
+      "evidence": "Indexed constants or packed records read at $C5DA, $C5FF, $C686, $C68F. Bounded by a control transfer and the next supported instruction stream.",
+      "views": []
+    },
+    {
+      "id": 23,
+      "offset": 18621,
+      "length": 274,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "StagePalettesAndOverlayData",
+      "comment": "",
+      "evidence": "Indexed constants or packed records read at $C9C7, $C9CC, $C9D8, $C9DD. Bounded by a control transfer and the next supported instruction stream.",
+      "views": []
+    },
+    {
+      "id": 24,
+      "offset": 18934,
+      "length": 28,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "PlayerOverlayData",
+      "comment": "",
+      "evidence": "Indexed constants or packed records read at $CA0F, $CA14, $CA22, $CA27. Bounded by a control transfer and the next supported instruction stream.",
+      "views": []
+    },
+    {
+      "id": 25,
+      "offset": 19114,
+      "length": 70,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "FlashPalettes",
+      "comment": "",
+      "evidence": "Indexed constants or packed records read at $CAEE, $CAF3, $CB0D, $CB2B. Bounded by a control transfer and the next supported instruction stream.",
+      "views": []
+    },
+    {
+      "id": 26,
+      "offset": 19315,
+      "length": 4,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "TitleFlashColors",
+      "comment": "",
+      "evidence": "Indexed constants or packed records read at $CB77. Bounded by a control transfer and the next supported instruction stream.",
+      "views": []
+    },
+    {
+      "id": 27,
+      "offset": 19474,
+      "length": 374,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "TitleScreenData",
+      "comment": "",
+      "evidence": "CDDE reads PPU destinations, lengths and tile runs. CE0B and CE48 load additional title and palette bytes.",
+      "views": []
+    },
+    {
+      "id": 28,
+      "offset": 20619,
+      "length": 18,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "WorldDataPointers",
+      "comment": "",
+      "evidence": "Nine little-endian addresses used by D0CA, D114, D1EB, D3D2, D448, D555 and D9DA for scenery and both event layers.",
+      "views": []
+    },
+    {
+      "id": 29,
+      "offset": 21085,
+      "length": 11,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "UndergroundPaletteMap",
+      "comment": "",
+      "evidence": "Indexed constants or packed records read at $D266. Bounded by a control transfer and the next supported instruction stream.",
+      "views": []
+    },
+    {
+      "id": 30,
+      "offset": 22794,
+      "length": 31,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "PlayerStatusText",
+      "comment": "",
+      "evidence": "Indexed constants or packed records read at $D92C, $D931, $D93B, $D940. Bounded by a control transfer and the next supported instruction stream.",
+      "views": []
+    },
+    {
+      "id": 31,
+      "offset": 23498,
+      "length": 6,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "CollisionObjectIds",
+      "comment": "",
+      "evidence": "Indexed constants or packed records read at $DBA3. Bounded by a control transfer and the next supported instruction stream.",
+      "views": []
+    },
+    {
+      "id": 32,
+      "offset": 23660,
+      "length": 12,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "ObjectMotionIndices",
+      "comment": "",
+      "evidence": "Indexed constants or packed records read at $DC2A, $DC31. Bounded by a control transfer and the next supported instruction stream.",
+      "views": []
+    },
+    {
+      "id": 33,
+      "offset": 24493,
+      "length": 8,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "ContactThresholds",
+      "comment": "",
+      "evidence": "Indexed constants or packed records read at $E356. Bounded by a control transfer and the next supported instruction stream.",
+      "views": []
+    },
+    {
+      "id": 34,
+      "offset": 25826,
+      "length": 2,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "LaunchFlashColors",
+      "comment": "",
+      "evidence": "Indexed constants or packed records read at $E4DC. Bounded by a control transfer and the next supported instruction stream.",
+      "views": []
+    },
+    {
+      "id": 35,
+      "offset": 26442,
+      "length": 2,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "RespawnHeights",
+      "comment": "",
+      "evidence": "Indexed constants or packed records read at $E760. Bounded by a control transfer and the next supported instruction stream.",
+      "views": []
+    },
+    {
+      "id": 36,
+      "offset": 26530,
+      "length": 8,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "BossAnimationParameters",
+      "comment": "",
+      "evidence": "Indexed constants or packed records read at $E7BE, $E7C9, $E7FD, $E808. Bounded by a control transfer and the next supported instruction stream.",
+      "views": []
+    },
+    {
+      "id": 37,
+      "offset": 26953,
+      "length": 44,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "ContactResponses",
+      "comment": "",
+      "evidence": "Indexed constants or packed records read at $E19B, $E1CA, $E3E1, $E410. Bounded by a control transfer and the next supported instruction stream.",
+      "views": []
+    },
+    {
+      "id": 38,
+      "offset": 27180,
+      "length": 12,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "ObjectStateValues",
+      "comment": "",
+      "evidence": "Indexed constants or packed records read at $EA74. Bounded by a control transfer and the next supported instruction stream.",
+      "views": []
+    },
+    {
+      "id": 39,
+      "offset": 27340,
+      "length": 32,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "DirectionLookup",
+      "comment": "",
+      "evidence": "Indexed constants or packed records read at $EB08. Bounded by a control transfer and the next supported instruction stream.",
+      "views": []
+    },
+    {
+      "id": 40,
+      "offset": 27772,
+      "length": 46,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "EnemyHandlers",
+      "comment": "",
+      "evidence": "Adjacent low and high loads form the indirect JMP through $99. Word targets implement the same slot or frame continuation. No claim that every selector is used.",
+      "views": []
+    },
+    {
+      "id": 41,
+      "offset": 27927,
+      "length": 10,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "StateHandlersED07",
+      "comment": "",
+      "evidence": "Adjacent low and high loads form the indirect JMP through $99. Word targets implement the same slot or frame continuation. No claim that every selector is used.",
+      "views": []
+    },
+    {
+      "id": 42,
+      "offset": 27937,
+      "length": 16,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "StateParametersED11",
+      "comment": "",
+      "evidence": "Indexed values after the dispatch words. Repeated small magnitudes or flags end at the next handler. Read at $ED26.",
+      "views": []
+    },
+    {
+      "id": 43,
+      "offset": 28116,
+      "length": 20,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "StateHandlersEDC4",
+      "comment": "",
+      "evidence": "Adjacent low and high loads form the indirect JMP through $99. Word targets implement the same slot or frame continuation. No claim that every selector is used.",
+      "views": []
+    },
+    {
+      "id": 44,
+      "offset": 28154,
+      "length": 8,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "StateHandlersEDEA",
+      "comment": "",
+      "evidence": "Adjacent low and high loads form the indirect JMP through $99. Word targets implement the same slot or frame continuation. No claim that every selector is used.",
+      "views": []
+    },
+    {
+      "id": 45,
+      "offset": 28335,
+      "length": 10,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "StateHandlersEE9F",
+      "comment": "",
+      "evidence": "Adjacent low and high loads form the indirect JMP through $99. Word targets implement the same slot or frame continuation. No claim that every selector is used.",
+      "views": []
+    },
+    {
+      "id": 46,
+      "offset": 28345,
+      "length": 4,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "StateParametersEEA9",
+      "comment": "",
+      "evidence": "Indexed values after the dispatch words. Repeated small magnitudes or flags end at the next handler. Read at $EECA, $EEDA.",
+      "views": []
+    },
+    {
+      "id": 47,
+      "offset": 28403,
+      "length": 8,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "EnemyStepPattern",
+      "comment": "",
+      "evidence": "Indexed constants or packed records read at $EEF7, $EF11, $EF30. Bounded by a control transfer and the next supported instruction stream.",
+      "views": []
+    },
+    {
+      "id": 48,
+      "offset": 28520,
+      "length": 4,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "StateHandlersEF58",
+      "comment": "",
+      "evidence": "Adjacent low and high loads form the indirect JMP through $99. Word targets implement the same slot or frame continuation. No claim that every selector is used.",
+      "views": []
+    },
+    {
+      "id": 49,
+      "offset": 28642,
+      "length": 6,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "StateHandlersEFD2",
+      "comment": "",
+      "evidence": "Adjacent low and high loads form the indirect JMP through $99. Word targets implement the same slot or frame continuation. No claim that every selector is used.",
+      "views": []
+    },
+    {
+      "id": 50,
+      "offset": 28648,
+      "length": 12,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "StateParametersEFD8",
+      "comment": "",
+      "evidence": "Indexed values after the dispatch words. Repeated small magnitudes or flags end at the next handler. Read at $EFE9, $F013, $F02F.",
+      "views": []
+    },
+    {
+      "id": 51,
+      "offset": 28801,
+      "length": 16,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "StateHandlersF071",
+      "comment": "",
+      "evidence": "Adjacent low and high loads form the indirect JMP through $99. Word targets implement the same slot or frame continuation. No claim that every selector is used.",
+      "views": []
+    },
+    {
+      "id": 52,
+      "offset": 28864,
+      "length": 8,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "EnemyDirectionValues",
+      "comment": "",
+      "evidence": "Indexed constants or packed records read at $F0C9. Bounded by a control transfer and the next supported instruction stream.",
+      "views": []
+    },
+    {
+      "id": 53,
+      "offset": 29056,
+      "length": 12,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "StateHandlersF170",
+      "comment": "",
+      "evidence": "Adjacent low and high loads form the indirect JMP through $99. Word targets implement the same slot or frame continuation. No claim that every selector is used.",
+      "views": []
+    },
+    {
+      "id": 54,
+      "offset": 29375,
+      "length": 14,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "StateHandlersF2AF",
+      "comment": "",
+      "evidence": "Adjacent low and high loads form the indirect JMP through $99. Word targets implement the same slot or frame continuation. No claim that every selector is used.",
+      "views": []
+    },
+    {
+      "id": 55,
+      "offset": 29538,
+      "length": 12,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "EnemyPathValues",
+      "comment": "",
+      "evidence": "Indexed constants or packed records read at $F3A2. Bounded by a control transfer and the next supported instruction stream.",
+      "views": []
+    },
+    {
+      "id": 56,
+      "offset": 29667,
+      "length": 14,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "StateHandlersF3D3",
+      "comment": "",
+      "evidence": "Adjacent low and high loads form the indirect JMP through $99. Word targets implement the same slot or frame continuation. No claim that every selector is used.",
+      "views": []
+    },
+    {
+      "id": 57,
+      "offset": 29702,
+      "length": 4,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "StateHandlersF3F6",
+      "comment": "",
+      "evidence": "Adjacent low and high loads form the indirect JMP through $99. Word targets implement the same slot or frame continuation. No claim that every selector is used.",
+      "views": []
+    },
+    {
+      "id": 58,
+      "offset": 29771,
+      "length": 40,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "EnemyPositionPatterns",
+      "comment": "",
+      "evidence": "Indexed constants or packed records read at $F46F. Bounded by a control transfer and the next supported instruction stream.",
+      "views": []
+    },
+    {
+      "id": 59,
+      "offset": 29874,
+      "length": 8,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "StateHandlersF4A2",
+      "comment": "",
+      "evidence": "Adjacent low and high loads form the indirect JMP through $99. Word targets implement the same slot or frame continuation. No claim that every selector is used.",
+      "views": []
+    },
+    {
+      "id": 60,
+      "offset": 29882,
+      "length": 8,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "StateParametersF4AA",
+      "comment": "",
+      "evidence": "Indexed values after the dispatch words. Repeated small magnitudes or flags end at the next handler. Read at $F4BA.",
+      "views": []
+    },
+    {
+      "id": 61,
+      "offset": 30116,
+      "length": 18,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "StateHandlersF594",
+      "comment": "",
+      "evidence": "Adjacent low and high loads form the indirect JMP through $99. Word targets implement the same slot or frame continuation. No claim that every selector is used.",
+      "views": []
+    },
+    {
+      "id": 62,
+      "offset": 30263,
+      "length": 12,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "StateHandlersF627",
+      "comment": "",
+      "evidence": "Adjacent low and high loads form the indirect JMP through $99. Word targets implement the same slot or frame continuation. No claim that every selector is used.",
+      "views": []
+    },
+    {
+      "id": 63,
+      "offset": 30275,
+      "length": 12,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "StateParametersF633",
+      "comment": "",
+      "evidence": "Indexed values after the dispatch words. Repeated small magnitudes or flags end at the next handler. Read at $F64F, $F65F, $F6A1.",
+      "views": []
+    },
+    {
+      "id": 64,
+      "offset": 30519,
+      "length": 6,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "StateHandlersF727",
+      "comment": "",
+      "evidence": "Adjacent low and high loads form the indirect JMP through $99. Word targets implement the same slot or frame continuation. No claim that every selector is used.",
+      "views": []
+    },
+    {
+      "id": 65,
+      "offset": 30556,
+      "length": 6,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "StateHandlersF74C",
+      "comment": "",
+      "evidence": "Adjacent low and high loads form the indirect JMP through $99. Word targets implement the same slot or frame continuation. No claim that every selector is used.",
+      "views": []
+    },
+    {
+      "id": 66,
+      "offset": 30562,
+      "length": 8,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "StateParametersF752",
+      "comment": "",
+      "evidence": "Indexed values after the dispatch words. Repeated small magnitudes or flags end at the next handler. Read at $F77A.",
+      "views": []
+    },
+    {
+      "id": 67,
+      "offset": 30702,
+      "length": 8,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "SecondaryObjectHandlers",
+      "comment": "",
+      "evidence": "Adjacent low and high loads form the indirect JMP through $99. Word targets implement the same slot or frame continuation. No claim that every selector is used.",
+      "views": []
+    },
+    {
+      "id": 68,
+      "offset": 30745,
+      "length": 4,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "StateHandlersF809",
+      "comment": "",
+      "evidence": "Adjacent low and high loads form the indirect JMP through $99. Word targets implement the same slot or frame continuation. No claim that every selector is used.",
+      "views": []
+    },
+    {
+      "id": 69,
+      "offset": 30749,
+      "length": 42,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "StateParametersF80D",
+      "comment": "",
+      "evidence": "Indexed values after the dispatch words. Repeated small magnitudes or flags end at the next handler. Read at $EB0D, $EB3D, $F884, $F88D, $F90B, $F910, $F93C.",
+      "views": []
+    },
+    {
+      "id": 70,
+      "offset": 31124,
+      "length": 8,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "StateHandlersF984",
+      "comment": "",
+      "evidence": "Adjacent low and high loads form the indirect JMP through $99. Word targets implement the same slot or frame continuation. No claim that every selector is used.",
+      "views": []
+    },
+    {
+      "id": 71,
+      "offset": 31265,
+      "length": 64,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "SoundSequenceData",
+      "comment": "",
+      "evidence": "FA57 reads APU register index and value pairs until FF and FA69 writes to $4000 plus the index.",
+      "views": []
+    },
+    {
+      "id": 72,
+      "offset": 31359,
+      "length": 26,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "FrequencyValues",
+      "comment": "",
+      "evidence": "Indexed constants or packed records read at $FABD, $FAC2. Bounded by a control transfer and the next supported instruction stream.",
+      "views": []
+    },
+    {
+      "id": 73,
+      "offset": 31835,
+      "length": 8,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "AudioControlValues",
+      "comment": "",
+      "evidence": "FC21, FC30 and FC3F read two short control lookups immediately before the song directory.",
+      "views": []
+    },
+    {
+      "id": 74,
+      "offset": 31843,
+      "length": 18,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "AudioStreamPointers",
+      "comment": "",
+      "evidence": "FAEE and FAF3 fetch address pairs indexed by doubled sound ID. First stream begins at FC65.",
+      "views": []
+    },
+    {
+      "id": 75,
+      "offset": 31861,
+      "length": 917,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "AudioStreams",
+      "comment": "",
+      "evidence": "FAFD reads the initial timing byte. FB55 onward advances through packed channel events. Repeated rhythmic phrases and commands continue up to the vector boundary.",
+      "views": []
+    },
+    {
+      "id": 76,
+      "offset": 32778,
+      "length": 6,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "InterruptVectors",
+      "comment": "",
+      "evidence": "Three 6502 vector words select BD33 for NMI and BC33 for both reset and IRQ.",
+      "views": []
+    },
+    {
+      "id": 77,
+      "offset": 32784,
+      "length": 8192,
+      "kind": "Image",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "PatternTables",
+      "comment": "",
+      "evidence": "One fixed CHR ROM bank selected by the iNES header on mapper zero. Two PPU pattern tables of planar 8 by 8 tiles.",
+      "views": []
+    },
+    {
+      "id": 78,
+      "offset": 15427,
+      "length": 256,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "Reset",
+      "comment": "",
+      "evidence": "Fixed NROM control flow from reset and NMI, including the $99 indexed dispatch chains. Direct calls, branches and fallthrough stop at returns, jumps or separate data barriers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 48179,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 79,
+      "offset": 15683,
+      "length": 142,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "VerticalBlank",
+      "comment": "",
+      "evidence": "Fixed NROM control flow from reset and NMI, including the $99 indexed dispatch chains. Direct calls, branches and fallthrough stop at returns, jumps or separate data barriers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 48435,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 80,
+      "offset": 15825,
+      "length": 1,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "EndVerticalBlank",
+      "comment": "",
+      "evidence": "Fixed NROM control flow from reset and NMI, including the $99 indexed dispatch chains. Direct calls, branches and fallthrough stop at returns, jumps or separate data barriers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 48577,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 81,
+      "offset": 15848,
+      "length": 27,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed NROM control flow from reset and NMI, including the $99 indexed dispatch chains. Frame or object handler with matching continuation and stack contract.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 48600,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 82,
+      "offset": 15875,
+      "length": 6,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed NROM control flow from reset and NMI, including the $99 indexed dispatch chains. Frame or object handler with matching continuation and stack contract.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 48627,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 83,
+      "offset": 15881,
+      "length": 12,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed NROM control flow from reset and NMI, including the $99 indexed dispatch chains. Frame or object handler with matching continuation and stack contract.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 48633,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 84,
+      "offset": 15893,
+      "length": 27,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed NROM control flow from reset and NMI, including the $99 indexed dispatch chains. Frame or object handler with matching continuation and stack contract.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 48645,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 85,
+      "offset": 15920,
+      "length": 18,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed NROM control flow from reset and NMI, including the $99 indexed dispatch chains. Frame or object handler with matching continuation and stack contract.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 48672,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 86,
+      "offset": 15938,
+      "length": 21,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed NROM control flow from reset and NMI, including the $99 indexed dispatch chains. Frame or object handler with matching continuation and stack contract.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 48690,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 87,
+      "offset": 15959,
+      "length": 6,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed NROM control flow from reset and NMI, including the $99 indexed dispatch chains. Frame or object handler with matching continuation and stack contract.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 48711,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 88,
+      "offset": 15965,
+      "length": 21,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed NROM control flow from reset and NMI, including the $99 indexed dispatch chains. Frame or object handler with matching continuation and stack contract.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 48717,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 89,
+      "offset": 15986,
+      "length": 21,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed NROM control flow from reset and NMI, including the $99 indexed dispatch chains. Frame or object handler with matching continuation and stack contract.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 48738,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 90,
+      "offset": 16007,
+      "length": 21,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed NROM control flow from reset and NMI, including the $99 indexed dispatch chains. Frame or object handler with matching continuation and stack contract.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 48759,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 91,
+      "offset": 16028,
+      "length": 27,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed NROM control flow from reset and NMI, including the $99 indexed dispatch chains. Frame or object handler with matching continuation and stack contract.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 48780,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 92,
+      "offset": 16063,
+      "length": 1474,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed NROM control flow from reset and NMI, including the $99 indexed dispatch chains. Direct calls, branches and fallthrough stop at returns, jumps or separate data barriers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 48815,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 93,
+      "offset": 17558,
+      "length": 829,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed NROM control flow from reset and NMI, including the $99 indexed dispatch chains. Direct calls, branches and fallthrough stop at returns, jumps or separate data barriers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 50310,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 94,
+      "offset": 18545,
+      "length": 76,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed NROM control flow from reset and NMI, including the $99 indexed dispatch chains. Direct calls, branches and fallthrough stop at returns, jumps or separate data barriers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 51297,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 95,
+      "offset": 18895,
+      "length": 39,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed NROM control flow from reset and NMI, including the $99 indexed dispatch chains. Direct calls, branches and fallthrough stop at returns, jumps or separate data barriers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 51647,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 96,
+      "offset": 18962,
+      "length": 152,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed NROM control flow from reset and NMI, including the $99 indexed dispatch chains. Direct calls, branches and fallthrough stop at returns, jumps or separate data barriers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 51714,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 97,
+      "offset": 19184,
+      "length": 131,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed NROM control flow from reset and NMI, including the $99 indexed dispatch chains. Direct calls, branches and fallthrough stop at returns, jumps or separate data barriers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 51936,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 98,
+      "offset": 19319,
+      "length": 155,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed NROM control flow from reset and NMI, including the $99 indexed dispatch chains. Direct calls, branches and fallthrough stop at returns, jumps or separate data barriers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 52071,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 99,
+      "offset": 19848,
+      "length": 527,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed NROM control flow from reset and NMI, including the $99 indexed dispatch chains. Direct calls, branches and fallthrough stop at returns, jumps or separate data barriers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 52600,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 100,
+      "offset": 20375,
+      "length": 58,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "ReadControllers",
+      "comment": "",
+      "evidence": "Fixed NROM control flow from reset and NMI, including the $99 indexed dispatch chains. Direct calls, branches and fallthrough stop at returns, jumps or separate data barriers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 53127,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 101,
+      "offset": 20433,
+      "length": 186,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "UpdateWorldScroll",
+      "comment": "",
+      "evidence": "Fixed NROM control flow from reset and NMI, including the $99 indexed dispatch chains. Direct calls, branches and fallthrough stop at returns, jumps or separate data barriers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 53185,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 102,
+      "offset": 20637,
+      "length": 448,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "LoadScenery",
+      "comment": "",
+      "evidence": "Fixed NROM control flow from reset and NMI, including the $99 indexed dispatch chains. Direct calls, branches and fallthrough stop at returns, jumps or separate data barriers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 53389,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 103,
+      "offset": 21096,
+      "length": 359,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed NROM control flow from reset and NMI, including the $99 indexed dispatch chains. Direct calls, branches and fallthrough stop at returns, jumps or separate data barriers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 53848,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 104,
+      "offset": 21455,
+      "length": 1339,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "AdvanceObjectScripts",
+      "comment": "",
+      "evidence": "Fixed NROM control flow from reset and NMI, including the $99 indexed dispatch chains. Direct calls, branches and fallthrough stop at returns, jumps or separate data barriers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 54207,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 105,
+      "offset": 22825,
+      "length": 673,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed NROM control flow from reset and NMI, including the $99 indexed dispatch chains. Direct calls, branches and fallthrough stop at returns, jumps or separate data barriers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 55577,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 106,
+      "offset": 23504,
+      "length": 156,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed NROM control flow from reset and NMI, including the $99 indexed dispatch chains. Direct calls, branches and fallthrough stop at returns, jumps or separate data barriers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 56256,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 107,
+      "offset": 23672,
+      "length": 821,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed NROM control flow from reset and NMI, including the $99 indexed dispatch chains. Direct calls, branches and fallthrough stop at returns, jumps or separate data barriers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 56424,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 108,
+      "offset": 24501,
+      "length": 1325,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed NROM control flow from reset and NMI, including the $99 indexed dispatch chains. Direct calls, branches and fallthrough stop at returns, jumps or separate data barriers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 57253,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 109,
+      "offset": 25828,
+      "length": 375,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "LaunchPlayer",
+      "comment": "",
+      "evidence": "Fixed NROM control flow from reset and NMI, including the $99 indexed dispatch chains. Direct calls, branches and fallthrough stop at returns, jumps or separate data barriers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 58580,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 110,
+      "offset": 26203,
+      "length": 239,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "ResolveLostLife",
+      "comment": "",
+      "evidence": "Fixed NROM control flow from reset and NMI, including the $99 indexed dispatch chains. Direct calls, branches and fallthrough stop at returns, jumps or separate data barriers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 58955,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 111,
+      "offset": 26444,
+      "length": 86,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "RespawnPlayer",
+      "comment": "",
+      "evidence": "Fixed NROM control flow from reset and NMI, including the $99 indexed dispatch chains. Direct calls, branches and fallthrough stop at returns, jumps or separate data barriers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 59196,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 112,
+      "offset": 26538,
+      "length": 130,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed NROM control flow from reset and NMI, including the $99 indexed dispatch chains. Direct calls, branches and fallthrough stop at returns, jumps or separate data barriers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 59290,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 113,
+      "offset": 26668,
+      "length": 78,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "UpdateBossEncounter",
+      "comment": "",
+      "evidence": "Fixed NROM control flow from reset and NMI, including the $99 indexed dispatch chains. Direct calls, branches and fallthrough stop at returns, jumps or separate data barriers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 59420,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 114,
+      "offset": 26746,
+      "length": 207,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "WarpPlayer",
+      "comment": "",
+      "evidence": "Fixed NROM control flow from reset and NMI, including the $99 indexed dispatch chains. Direct calls, branches and fallthrough stop at returns, jumps or separate data barriers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 59498,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 115,
+      "offset": 26997,
+      "length": 183,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed NROM control flow from reset and NMI, including the $99 indexed dispatch chains. Direct calls, branches and fallthrough stop at returns, jumps or separate data barriers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 59749,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 116,
+      "offset": 27192,
+      "length": 148,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed NROM control flow from reset and NMI, including the $99 indexed dispatch chains. Direct calls, branches and fallthrough stop at returns, jumps or separate data barriers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 59944,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 117,
+      "offset": 27372,
+      "length": 400,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed NROM control flow from reset and NMI, including the $99 indexed dispatch chains. Direct calls, branches and fallthrough stop at returns, jumps or separate data barriers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 60124,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 118,
+      "offset": 27818,
+      "length": 66,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "UpdateEnemies",
+      "comment": "",
+      "evidence": "Fixed NROM control flow from reset and NMI, including the $99 indexed dispatch chains. Direct calls, branches and fallthrough stop at returns, jumps or separate data barriers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 60570,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 119,
+      "offset": 27884,
+      "length": 3,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed NROM control flow from reset and NMI, including the $99 indexed dispatch chains. Frame or object handler with matching continuation and stack contract.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 60636,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 120,
+      "offset": 27887,
+      "length": 22,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed NROM control flow from reset and NMI, including the $99 indexed dispatch chains. Frame or object handler with matching continuation and stack contract.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 60639,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 121,
+      "offset": 27909,
+      "length": 18,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed NROM control flow from reset and NMI, including the $99 indexed dispatch chains. Frame or object handler with matching continuation and stack contract.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 60661,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 122,
+      "offset": 27953,
+      "length": 42,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed NROM control flow from reset and NMI, including the $99 indexed dispatch chains. Frame or object handler with matching continuation and stack contract.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 60705,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 123,
+      "offset": 27995,
+      "length": 45,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed NROM control flow from reset and NMI, including the $99 indexed dispatch chains. Frame or object handler with matching continuation and stack contract.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 60747,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 124,
+      "offset": 28040,
+      "length": 5,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed NROM control flow from reset and NMI, including the $99 indexed dispatch chains. Frame or object handler with matching continuation and stack contract.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 60792,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 125,
+      "offset": 28045,
+      "length": 14,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed NROM control flow from reset and NMI, including the $99 indexed dispatch chains. Frame or object handler with matching continuation and stack contract.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 60797,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 126,
+      "offset": 28059,
+      "length": 16,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed NROM control flow from reset and NMI, including the $99 indexed dispatch chains. Frame or object handler with matching continuation and stack contract.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 60811,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 127,
+      "offset": 28075,
+      "length": 20,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed NROM control flow from reset and NMI, including the $99 indexed dispatch chains. Frame or object handler with matching continuation and stack contract.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 60827,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 128,
+      "offset": 28095,
+      "length": 21,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed NROM control flow from reset and NMI, including the $99 indexed dispatch chains. Frame or object handler with matching continuation and stack contract.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 60847,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 129,
+      "offset": 28136,
+      "length": 18,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed NROM control flow from reset and NMI, including the $99 indexed dispatch chains. Frame or object handler with matching continuation and stack contract.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 60888,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 130,
+      "offset": 28162,
+      "length": 56,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed NROM control flow from reset and NMI, including the $99 indexed dispatch chains. Frame or object handler with matching continuation and stack contract.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 60914,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 131,
+      "offset": 28218,
+      "length": 72,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed NROM control flow from reset and NMI, including the $99 indexed dispatch chains. Frame or object handler with matching continuation and stack contract.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 60970,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 132,
+      "offset": 28290,
+      "length": 24,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed NROM control flow from reset and NMI, including the $99 indexed dispatch chains. Frame or object handler with matching continuation and stack contract.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 61042,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 133,
+      "offset": 28314,
+      "length": 21,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed NROM control flow from reset and NMI, including the $99 indexed dispatch chains. Frame or object handler with matching continuation and stack contract.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 61066,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 134,
+      "offset": 28349,
+      "length": 54,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed NROM control flow from reset and NMI, including the $99 indexed dispatch chains. Frame or object handler with matching continuation and stack contract.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 61101,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 135,
+      "offset": 28411,
+      "length": 26,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed NROM control flow from reset and NMI, including the $99 indexed dispatch chains. Frame or object handler with matching continuation and stack contract.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 61163,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 136,
+      "offset": 28437,
+      "length": 26,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed NROM control flow from reset and NMI, including the $99 indexed dispatch chains. Frame or object handler with matching continuation and stack contract.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 61189,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 137,
+      "offset": 28463,
+      "length": 26,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed NROM control flow from reset and NMI, including the $99 indexed dispatch chains. Frame or object handler with matching continuation and stack contract.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 61215,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 138,
+      "offset": 28489,
+      "length": 13,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed NROM control flow from reset and NMI, including the $99 indexed dispatch chains. Frame or object handler with matching continuation and stack contract.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 61241,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 139,
+      "offset": 28502,
+      "length": 18,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed NROM control flow from reset and NMI, including the $99 indexed dispatch chains. Frame or object handler with matching continuation and stack contract.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 61254,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 140,
+      "offset": 28524,
+      "length": 11,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed NROM control flow from reset and NMI, including the $99 indexed dispatch chains. Frame or object handler with matching continuation and stack contract.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 61276,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 141,
+      "offset": 28535,
+      "length": 40,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed NROM control flow from reset and NMI, including the $99 indexed dispatch chains. Frame or object handler with matching continuation and stack contract.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 61287,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 142,
+      "offset": 28575,
+      "length": 46,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed NROM control flow from reset and NMI, including the $99 indexed dispatch chains. Frame or object handler with matching continuation and stack contract.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 61327,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 143,
+      "offset": 28621,
+      "length": 21,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed NROM control flow from reset and NMI, including the $99 indexed dispatch chains. Frame or object handler with matching continuation and stack contract.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 61373,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 144,
+      "offset": 28660,
+      "length": 61,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed NROM control flow from reset and NMI, including the $99 indexed dispatch chains. Frame or object handler with matching continuation and stack contract.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 61412,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 145,
+      "offset": 28721,
+      "length": 31,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed NROM control flow from reset and NMI, including the $99 indexed dispatch chains. Frame or object handler with matching continuation and stack contract.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 61473,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 146,
+      "offset": 28752,
+      "length": 31,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed NROM control flow from reset and NMI, including the $99 indexed dispatch chains. Frame or object handler with matching continuation and stack contract.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 61504,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 147,
+      "offset": 28783,
+      "length": 18,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed NROM control flow from reset and NMI, including the $99 indexed dispatch chains. Frame or object handler with matching continuation and stack contract.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 61535,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 148,
+      "offset": 28817,
+      "length": 47,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed NROM control flow from reset and NMI, including the $99 indexed dispatch chains. Frame or object handler with matching continuation and stack contract.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 61569,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 149,
+      "offset": 28872,
+      "length": 31,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed NROM control flow from reset and NMI, including the $99 indexed dispatch chains. Frame or object handler with matching continuation and stack contract.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 61624,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 150,
+      "offset": 28903,
+      "length": 21,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed NROM control flow from reset and NMI, including the $99 indexed dispatch chains. Frame or object handler with matching continuation and stack contract.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 61655,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 151,
+      "offset": 28924,
+      "length": 43,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed NROM control flow from reset and NMI, including the $99 indexed dispatch chains. Frame or object handler with matching continuation and stack contract.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 61676,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 152,
+      "offset": 28967,
+      "length": 52,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed NROM control flow from reset and NMI, including the $99 indexed dispatch chains. Frame or object handler with matching continuation and stack contract.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 61719,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 153,
+      "offset": 29019,
+      "length": 19,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed NROM control flow from reset and NMI, including the $99 indexed dispatch chains. Frame or object handler with matching continuation and stack contract.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 61771,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 154,
+      "offset": 29038,
+      "length": 18,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed NROM control flow from reset and NMI, including the $99 indexed dispatch chains. Frame or object handler with matching continuation and stack contract.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 61790,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 155,
+      "offset": 29068,
+      "length": 44,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed NROM control flow from reset and NMI, including the $99 indexed dispatch chains. Frame or object handler with matching continuation and stack contract.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 61820,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 156,
+      "offset": 29112,
+      "length": 122,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed NROM control flow from reset and NMI, including the $99 indexed dispatch chains. Frame or object handler with matching continuation and stack contract.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 61864,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 157,
+      "offset": 29234,
+      "length": 37,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed NROM control flow from reset and NMI, including the $99 indexed dispatch chains. Frame or object handler with matching continuation and stack contract.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 61986,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 158,
+      "offset": 29271,
+      "length": 16,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed NROM control flow from reset and NMI, including the $99 indexed dispatch chains. Frame or object handler with matching continuation and stack contract.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 62023,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 159,
+      "offset": 29287,
+      "length": 51,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed NROM control flow from reset and NMI, including the $99 indexed dispatch chains. Frame or object handler with matching continuation and stack contract.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 62039,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 160,
+      "offset": 29338,
+      "length": 16,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed NROM control flow from reset and NMI, including the $99 indexed dispatch chains. Frame or object handler with matching continuation and stack contract.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 62090,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 161,
+      "offset": 29354,
+      "length": 21,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed NROM control flow from reset and NMI, including the $99 indexed dispatch chains. Frame or object handler with matching continuation and stack contract.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 62106,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 162,
+      "offset": 29389,
+      "length": 28,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed NROM control flow from reset and NMI, including the $99 indexed dispatch chains. Frame or object handler with matching continuation and stack contract.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 62141,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 163,
+      "offset": 29417,
+      "length": 40,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed NROM control flow from reset and NMI, including the $99 indexed dispatch chains. Frame or object handler with matching continuation and stack contract.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 62169,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 164,
+      "offset": 29457,
+      "length": 16,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed NROM control flow from reset and NMI, including the $99 indexed dispatch chains. Frame or object handler with matching continuation and stack contract.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 62209,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 165,
+      "offset": 29473,
+      "length": 65,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed NROM control flow from reset and NMI, including the $99 indexed dispatch chains. Frame or object handler with matching continuation and stack contract.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 62225,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 166,
+      "offset": 29550,
+      "length": 51,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed NROM control flow from reset and NMI, including the $99 indexed dispatch chains. Frame or object handler with matching continuation and stack contract.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 62302,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 167,
+      "offset": 29601,
+      "length": 48,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed NROM control flow from reset and NMI, including the $99 indexed dispatch chains. Frame or object handler with matching continuation and stack contract.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 62353,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 168,
+      "offset": 29649,
+      "length": 18,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed NROM control flow from reset and NMI, including the $99 indexed dispatch chains. Frame or object handler with matching continuation and stack contract.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 62401,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 169,
+      "offset": 29681,
+      "length": 21,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed NROM control flow from reset and NMI, including the $99 indexed dispatch chains. Frame or object handler with matching continuation and stack contract.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 62433,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 170,
+      "offset": 29706,
+      "length": 65,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed NROM control flow from reset and NMI, including the $99 indexed dispatch chains. Frame or object handler with matching continuation and stack contract.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 62458,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 171,
+      "offset": 29811,
+      "length": 45,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed NROM control flow from reset and NMI, including the $99 indexed dispatch chains. Frame or object handler with matching continuation and stack contract.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 62563,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 172,
+      "offset": 29856,
+      "length": 18,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed NROM control flow from reset and NMI, including the $99 indexed dispatch chains. Frame or object handler with matching continuation and stack contract.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 62608,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 173,
+      "offset": 29890,
+      "length": 39,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed NROM control flow from reset and NMI, including the $99 indexed dispatch chains. Frame or object handler with matching continuation and stack contract.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 62642,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 174,
+      "offset": 29929,
+      "length": 88,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed NROM control flow from reset and NMI, including the $99 indexed dispatch chains. Frame or object handler with matching continuation and stack contract.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 62681,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 175,
+      "offset": 30017,
+      "length": 51,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed NROM control flow from reset and NMI, including the $99 indexed dispatch chains. Frame or object handler with matching continuation and stack contract.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 62769,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 176,
+      "offset": 30068,
+      "length": 30,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed NROM control flow from reset and NMI, including the $99 indexed dispatch chains. Frame or object handler with matching continuation and stack contract.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 62820,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 177,
+      "offset": 30098,
+      "length": 18,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed NROM control flow from reset and NMI, including the $99 indexed dispatch chains. Frame or object handler with matching continuation and stack contract.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 62850,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 178,
+      "offset": 30134,
+      "length": 60,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed NROM control flow from reset and NMI, including the $99 indexed dispatch chains. Frame or object handler with matching continuation and stack contract.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 62886,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 179,
+      "offset": 30194,
+      "length": 48,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed NROM control flow from reset and NMI, including the $99 indexed dispatch chains. Frame or object handler with matching continuation and stack contract.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 62946,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 180,
+      "offset": 30242,
+      "length": 21,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed NROM control flow from reset and NMI, including the $99 indexed dispatch chains. Frame or object handler with matching continuation and stack contract.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 62994,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 181,
+      "offset": 30287,
+      "length": 49,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed NROM control flow from reset and NMI, including the $99 indexed dispatch chains. Frame or object handler with matching continuation and stack contract.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 63039,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 182,
+      "offset": 30336,
+      "length": 40,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed NROM control flow from reset and NMI, including the $99 indexed dispatch chains. Frame or object handler with matching continuation and stack contract.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 63088,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 183,
+      "offset": 30376,
+      "length": 32,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed NROM control flow from reset and NMI, including the $99 indexed dispatch chains. Frame or object handler with matching continuation and stack contract.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 63128,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 184,
+      "offset": 30408,
+      "length": 31,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed NROM control flow from reset and NMI, including the $99 indexed dispatch chains. Frame or object handler with matching continuation and stack contract.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 63160,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 185,
+      "offset": 30439,
+      "length": 5,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed NROM control flow from reset and NMI, including the $99 indexed dispatch chains. Frame or object handler with matching continuation and stack contract.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 63191,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 186,
+      "offset": 30444,
+      "length": 12,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed NROM control flow from reset and NMI, including the $99 indexed dispatch chains. Frame or object handler with matching continuation and stack contract.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 63196,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 187,
+      "offset": 30456,
+      "length": 45,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed NROM control flow from reset and NMI, including the $99 indexed dispatch chains. Frame or object handler with matching continuation and stack contract.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 63208,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 188,
+      "offset": 30501,
+      "length": 18,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed NROM control flow from reset and NMI, including the $99 indexed dispatch chains. Frame or object handler with matching continuation and stack contract.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 63253,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 189,
+      "offset": 30525,
+      "length": 13,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed NROM control flow from reset and NMI, including the $99 indexed dispatch chains. Frame or object handler with matching continuation and stack contract.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 63277,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 190,
+      "offset": 30538,
+      "length": 18,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed NROM control flow from reset and NMI, including the $99 indexed dispatch chains. Frame or object handler with matching continuation and stack contract.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 63290,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 191,
+      "offset": 30570,
+      "length": 44,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed NROM control flow from reset and NMI, including the $99 indexed dispatch chains. Frame or object handler with matching continuation and stack contract.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 63322,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 192,
+      "offset": 30614,
+      "length": 47,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed NROM control flow from reset and NMI, including the $99 indexed dispatch chains. Frame or object handler with matching continuation and stack contract.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 63366,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 193,
+      "offset": 30661,
+      "length": 41,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed NROM control flow from reset and NMI, including the $99 indexed dispatch chains. Frame or object handler with matching continuation and stack contract.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 63413,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 194,
+      "offset": 30710,
+      "length": 35,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "UpdateSecondaryObjects",
+      "comment": "",
+      "evidence": "Fixed NROM control flow from reset and NMI, including the $99 indexed dispatch chains. Direct calls, branches and fallthrough stop at returns, jumps or separate data barriers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 63462,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 195,
+      "offset": 30791,
+      "length": 18,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed NROM control flow from reset and NMI, including the $99 indexed dispatch chains. Frame or object handler with matching continuation and stack contract.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 63543,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 196,
+      "offset": 30809,
+      "length": 143,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed NROM control flow from reset and NMI, including the $99 indexed dispatch chains. Frame or object handler with matching continuation and stack contract.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 63561,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 197,
+      "offset": 30952,
+      "length": 169,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed NROM control flow from reset and NMI, including the $99 indexed dispatch chains. Frame or object handler with matching continuation and stack contract.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 63704,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 198,
+      "offset": 31121,
+      "length": 3,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed NROM control flow from reset and NMI, including the $99 indexed dispatch chains. Frame or object handler with matching continuation and stack contract.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 63873,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 199,
+      "offset": 31132,
+      "length": 18,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed NROM control flow from reset and NMI, including the $99 indexed dispatch chains. Frame or object handler with matching continuation and stack contract.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 63884,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 200,
+      "offset": 31150,
+      "length": 12,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed NROM control flow from reset and NMI, including the $99 indexed dispatch chains. Frame or object handler with matching continuation and stack contract.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 63902,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 201,
+      "offset": 31162,
+      "length": 27,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed NROM control flow from reset and NMI, including the $99 indexed dispatch chains. Frame or object handler with matching continuation and stack contract.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 63914,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 202,
+      "offset": 31189,
+      "length": 27,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed NROM control flow from reset and NMI, including the $99 indexed dispatch chains. Frame or object handler with matching continuation and stack contract.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 63941,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 203,
+      "offset": 31216,
+      "length": 49,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed NROM control flow from reset and NMI, including the $99 indexed dispatch chains. Frame or object handler with matching continuation and stack contract.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 63968,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 204,
+      "offset": 31329,
+      "length": 30,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed NROM control flow from reset and NMI, including the $99 indexed dispatch chains. Direct calls, branches and fallthrough stop at returns, jumps or separate data barriers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 64081,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 205,
+      "offset": 31385,
+      "length": 93,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed NROM control flow from reset and NMI, including the $99 indexed dispatch chains. Direct calls, branches and fallthrough stop at returns, jumps or separate data barriers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 64137,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 206,
+      "offset": 31478,
+      "length": 52,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "SelectAudioStream",
+      "comment": "",
+      "evidence": "Fixed NROM control flow from reset and NMI, including the $99 indexed dispatch chains. Direct calls, branches and fallthrough stop at returns, jumps or separate data barriers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 64230,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 207,
+      "offset": 31530,
+      "length": 305,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "UpdateAudio",
+      "comment": "",
+      "evidence": "Fixed NROM control flow from reset and NMI, including the $99 indexed dispatch chains. Direct calls, branches and fallthrough stop at returns, jumps or separate data barriers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 64282,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 208,
+      "offset": 11651,
+      "length": 385,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "WaveSelectionStreams",
+      "comment": "",
+      "evidence": "BEDC and BF0D follow selector runs. Negative bytes rewind each cursor. The first pointer following the null entry at AEF4 targets AD73.",
+      "views": []
+    },
+    {
+      "id": 209,
+      "offset": 12036,
+      "length": 56,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "SurfaceWaveSequences",
+      "comment": "",
+      "evidence": "BED2 and BED7 read wave selection pointers using twice the surface checkpoint number.",
+      "views": []
+    },
+    {
+      "id": 210,
+      "offset": 12092,
+      "length": 32,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "UndergroundWaveSequences",
+      "comment": "",
+      "evidence": "BF03 and BF08 use the underground checkpoint number to select an address before the sprite directory.",
+      "views": []
+    }
+  ],
+  "next_id": 211
+}

@@ -1,0 +1,9 @@
+# Round 2 commentary · pass-002
+
+Current-source readability complete. Both map and state changed since pass-001-final. The [entire revised prior phase](../analysis/round-2/commentary/) was moved intact before preparation. Fresh frozen map and state both match pass-002 SHA256 85e0c223b33e2fa4e3365bb62f6bc493fcb73429cdf17c5973578ada69410122.
+
+[Carry and checks](../analysis/r2/carry.py) match 588 entries by physical range, kind and phase evidence including code views. Replaced 21 former gaps with 30 classified slices and two narrower gaps. Checked the old 35,006 instruction starts and all 35,174 current starts against the ROM decoder. [Inventory](review.json) covers all 620 entries and 2,207 units. Every unit links to its label and every code context agrees with the corresponding view. Code 75,668 bytes, Data 186,314 and Text 152. All 26 unknown bytes in 12 intervals retain uncertainty notes. No current-source ranges deferred.
+
+[Assembly](source/game.asm) now connects the class-price pairs to the selector and digit comparison, explains the window address list and flag bypasses, and describes the tile replacement stack, four-sprite frames, scrolling, shifted noise commands and short tails. Overlapping or apparently displaced destinations remain literal. See [open questions and audio correction](uncertainties.md). Existing mechanical names still reflect local uses of shared RAM. Reachability, actor identities and some packet or event fields remain uncertain.
+
+[Fresh verify](../analysis/r2/commentary-verified.log) returned byte_identical true for input SHA256 14bdedf0795eaa207e9e9346fd506b22d8035a7443779bfd87caeecd61bc408a and game.asm SHA256 025c5697841f389eb5fb2e15a93d2a4e4d986bb5a5ceb7489db9232fe6f32c5e. Refreshed [reading copy](reading-after.asm) afterward. No new toolkit issues. [NES-001](../analysis/toolkit-issues.md) remains open. Whole-ROM classification and editorial acceptance remain incomplete. No final audit.

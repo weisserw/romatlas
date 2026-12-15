@@ -1,0 +1,12 @@
+# Editorial review of pass-003
+
+Reused the [current inventory](review.json) and physical checks in [the commentary handoff](progress.md). Reviewed the [terminal findings](../analysis/redirect/r03-contracts/review.md) against source and the [decoded comparisons](../analysis/redirect/r03-contracts/check.txt). No map, evidence or execution-status changes.
+
+* [ActorDirectionMasks](source/game.asm#L29827) holds sixteen one-bit masks indexed by a low nibble. The composite $60 beyond them no longer appears as a possible final field. Updated the [menu service boundary](source/game.asm#L31715), delay candidates and clipped audio ending to distinguish established constraints from possible uses.
+* [StepMusicChannels](source/game.asm#L1125) distinguishes channel number, record offset and silent voice count. The noise request, active effect and channel mask have separate names. The [pending glyph path](source/game.asm#L48693) uses CurrentGlyph, TextDelay and PendingAddrHi consistently. [Video completion](source/game.asm#L48754) now explains the separate mode transitions.
+* Rechecked sixty inline tables against their operand producers. Replaced generic zero-entry caveats with local descriptions of the stored words, selectors and relevant bounds. The [window parameters](source/game.asm#L6698) form four arrays of eleven bytes. Direct actions bypass the two-bit selector. A mask alone does not establish reachability of every word.
+* [Editorial edits](../analysis/r3/editorial.py) and [targeted refinements](../analysis/r3/final_notes.py) refreshed unit names, label locations and summaries. Historical line references in earlier investigation records refer to their respective source revisions. File offsets and effective slot identities are unchanged.
+
+All nine unknown intervals have local notes. Seventeen bytes retain competing interpretations. Two bytes of a split immediate instruction are blocked by [NES-001](../analysis/toolkit-issues.md). Some actor identities, shared scratch roles and displaced entry contracts remain uncertain. No pending editorial range or new toolkit finding.
+
+[Final audit](audit.json) passed with 621 reviewed entries and 2,208 reviewed units. The fresh verification returned byte_identical true and regenerated the [reading copy](reading-after.asm). Final source SHA256 ae97d5633299a361e023f007d95d284514a9e325b6bbe26427700ba072e460bf. Input SHA256 14bdedf0795eaa207e9e9346fd506b22d8035a7443779bfd87caeecd61bc408a.

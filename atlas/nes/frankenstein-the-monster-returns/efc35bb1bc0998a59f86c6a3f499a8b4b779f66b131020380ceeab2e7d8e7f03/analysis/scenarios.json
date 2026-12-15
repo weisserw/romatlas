@@ -1,0 +1,243 @@
+{
+ "version": 1,
+ "notes": "Round 1 disassembly. Inputs use NES emulator.input {buttons:[...]} (held set; [] releases). Frame budgets are emulator.step unit=frame with max_operations=100000000. Full press/release log for the session: analysis/evidence/round1/inputs.log (disposable; key routes reproduced below). Snapshot exports (same-build, local): analysis/evidence/round1/snap_*.json. Tracing (capacity 0, aggregates) was enabled for the windows marked traced. Round-2 disassembly: no new runs; reused S13 (natural, StoryInit_Scene7 Observed) and S14 (artificial, CutS1_InitPart5) evidence. Later-game/boss/ending milestones already visited artificially in S15/S16; no unknown bytes remained that required gameplay. Round-2 redirect r2-a1: S17-S24 added; all are artificial starts from round-1 snapshots. Natural play from start to end was not done.",
+ "scenarios": [
+  {
+   "id": "S01",
+   "milestone": "Boot: Bandai logo -> FRANKENSTEIN title",
+   "route": "emulator.start; ~380 frames no input",
+   "status": "visited",
+   "observed": "mode $28=9 title; logo frames analysis/evidence/round1/f120.png, g1.png",
+   "traced": true
+  },
+  {
+   "id": "S02",
+   "milestone": "Title -> START/CONTINUE menu",
+   "route": "from title wait until frame ~1300 then Start (hold 4) + 60 frames",
+   "status": "visited",
+   "observed": "$28=$0A menu (analysis/evidence/round1/t7.png). Snapshot 'menu' exported analysis/evidence/round1/snap_menu.json",
+   "traced": "partly"
+  },
+  {
+   "id": "S03",
+   "milestone": "Name entry",
+   "route": "menu: A (hold 4) + 100 frames -> INPUT YOUR NAME; A hold 8 enters letter; D-pad hold 6-8; move to OK (row 3 col 10) and A",
+   "status": "visited",
+   "observed": "$28=$0B; letters need >=8-frame hold",
+   "traced": true
+  },
+  {
+   "id": "S04",
+   "milestone": "Story/intro and GO TO STAGE I",
+   "route": "after name OK: 150+120 frames story; Start skips to 'GO TO STAGE I'; Start again starts stage",
+   "status": "visited",
+   "observed": "$28=7 story, $28=6 stage card (analysis/evidence/round1/s3.png)",
+   "traced": true
+  },
+  {
+   "id": "S05",
+   "milestone": "Stage 1 gameplay (village/temple)",
+   "route": "snapshot stage1_play (analysis/evidence/round1/snap_stage1_play.json); loops of Right 30-40f, B, A jumps, Down, Up+B, Select, Start pause",
+   "status": "visited",
+   "observed": "$28=0 gameplay; scrolling, enemies (purple dog), pause (analysis/evidence/round1/p1.png, p2.png, pause.png)",
+   "traced": true
+  },
+  {
+   "id": "S06",
+   "milestone": "Password screen (CONTINUE)",
+   "route": "load 'menu'; Down (hold 4); A (hold 4) + 240 frames -> INPUT PASSWORD; snapshot 'pw_screen'",
+   "status": "visited",
+   "observed": "$28=$0C. Grid 10 columns; row 3 has a gap before OK so navigate columns on row 1 then move down.",
+   "traced": false
+  },
+  {
+   "id": "S07",
+   "milestone": "Stage 2 forest via password PCDBJZMRPNFR",
+   "route": "pw_screen; enter password (A hold 8 per letter) ; OK; +60 frames",
+   "status": "visited",
+   "observed": "forest stage, analysis/evidence/round1/c12.png, st2_play.png; snapshot analysis/evidence/round1/snap_stage2_play.json",
+   "traced": true
+  },
+  {
+   "id": "S08",
+   "milestone": "Stage 3 graveyard via password PHDPJTPDPLDR",
+   "route": "as S07",
+   "status": "visited",
+   "observed": "analysis/evidence/round1/stage3_start.png; snapshot analysis/evidence/round1/snap_stage3.json",
+   "traced": true
+  },
+  {
+   "id": "S09",
+   "milestone": "Stage 4 via password PZZTNLWJLDTJ",
+   "route": "as S07",
+   "status": "visited",
+   "observed": "organic/evil dimension tiles analysis/evidence/round1/stage4_play.png; snapshot analysis/evidence/round1/snap_stage4.json",
+   "traced": true
+  },
+  {
+   "id": "S10",
+   "milestone": "Last stage via password PNDKJNMJPHDN",
+   "route": "as S07",
+   "status": "visited",
+   "observed": "same visuals as stage 4 start (analysis/evidence/round1/last_play.png); exact stage index unconfirmed",
+   "traced": true
+  },
+  {
+   "id": "S11",
+   "milestone": "Main-loop modes via RAM shortcut",
+   "route": "load snapshot 'last'; emulator.memory.write $29=k, $74=1 (main loop at $C1EE exits to $C1B2 and dispatches $29 through table $C1D0); trace 90 frames; Start, A",
+   "status": "visited (artificial)",
+   "observed": "Artificial-state observations (RAM patch, not natural reachability). Resulting $28/$29: k=1 -> $28=5 empty dialogue frame; k=2 -> $28=6 'GO TO STAGE' card with PASSWORD PLDPJTPDPLDF; k=3 -> $28=7 then 6 after Start; k=4 -> $28=8 portrait (Emily?) scene with orbs; k=5 -> $28=9 black; k=9 -> $28=0 black screen with sprite; k=10 -> $28=$0E staff credits 'PROGRAMMER MR.RICE / MR.EXIT / MR.TIME-TABEL' over flame strip. Frames analysis/evidence/round1/mode29_*.png, modes_montage.png. Patch log in analysis/evidence/round1/inputs.log ('PATCH' lines).",
+   "traced": true
+  },
+  {
+   "id": "S12",
+   "milestone": "Bosses, boss dialogue, ending/credits",
+   "route": "not reached by play; RAM contract for boss/ending unknown",
+   "status": "visited (artificial, see S15/S16)",
+   "observed": "Credits screen reached only artificially (S11 k=10). Natural bosses/ending deferred: lead R1-L11.",
+   "traced": false,
+   "history": [
+    {
+     "pass": "round1-redirect r1-a1",
+     "status_before": "deferred",
+     "note": "Bosses and ending reached artificially in S15/S16; natural boss play still not done."
+    }
+   ]
+  },
+  {
+   "id": "S13",
+   "milestone": "Story Select-skip -> story scene 7 (Emily \"HELP ME!\")",
+   "route": "snap_menu.json; exact round-1 name-entry route (start,start,A,...,OK = analysis/redirect/r1-a1/exp1_story.py); press A every 60 frames while story state $0600 < 4; at state 4 press Select (hold 4)",
+   "status": "visited",
+   "observed": "NATURAL input route from snapshot: $0600 4 -> 7, StoryScreen_Init ran and bank-1 $9BAD..$9BEE executed (coverage hits 1). Frames analysis/redirect/r1-a1/evidence/exp1_after_select.png, exp1_later.png; log analysis/redirect/r1-a1/evidence/exp1.out",
+   "traced": "window of 30 frames after Select"
+  },
+  {
+   "id": "S14",
+   "milestone": "Stage-1 cutscene part 5 (burning forest, \"WAIT!EMILY!\")",
+   "route": "snap_stage1_play.json; write $70=1,$CC=5,$29=4,$74=1 (analysis/redirect/r1-a1/exp2_cuts1p5.py); A presses",
+   "status": "visited (artificial)",
+   "observed": "Bank-1 $ABCB, $AC90-$ACC6, then CutS1_Part5 $B1B8 executed; frames analysis/redirect/r1-a1/evidence/exp2_s1p5_a.png/_b.png. Natural trigger of part 5 not identified.",
+   "traced": "3 + 2 frames",
+   "history": [
+    {
+     "pass": "round2-redirect r2-a1",
+     "note": "Trigger of part 5 identified: CutS1_P4_Done (S19)."
+    }
+   ]
+  },
+  {
+   "id": "S15",
+   "milestone": "Boss/event room tour (9 rooms)",
+   "route": "snap_last.json; per room write $71=entrance, $29=0, $74=1; run 240 frames, hold Right 60 (analysis/redirect/r1-a1/exp3_bosstour.py)",
+   "status": "visited (artificial)",
+   "observed": "Rooms $0D,$0E,$11,$1C,$1E,$20 -> NmiMode 2 (boss intro) -> 3 (fight); $15,$1A,$21 -> NmiMode 3 directly; slot-0 types $0A,$08,$16,$0C,$11,$13,$15,$17,$18; several switch to NmiMode 5 boss dialogue with portraits. Montage analysis/redirect/r1-a1/evidence/exp3_montage.png, data exp3.json",
+   "traced": false
+  },
+  {
+   "id": "S16",
+   "milestone": "Final boss defeat -> ending -> staff credits",
+   "route": "S15 room $21 (entrance $3A); write slot0 $060F=$14,$060B=1, state 1 (type $18 final stage -> spawns type $1B); when type $1B (slot 2) in state 3 write its $0607=0,$060B=1,state 1; press A periodically (analysis/redirect/r1-a1/exp4_ending.py)",
+   "status": "visited (artificial)",
+   "observed": "Type $1B flying form appeared and ran (ObjType1B_Hover hits 40); after kill: NmiMode 8 ending cutscene parts $CC 1..7 (Emily portrait dialogue), then MainMode $0A / NmiMode $0E staff credits (PROGRAMMER, CHARACTER DESIGNER ...). Montage analysis/redirect/r1-a1/evidence/exp4_montage.png, log exp4.json/exp4.out. Not natural reachability (HP/state patches).",
+   "traced": "40 frames during type $1B hover"
+  },
+  {
+   "id": "S17",
+   "milestone": "Room tour: 30 rooms by entrance",
+   "route": "snap_last.json; $71=entrance, $29=0, $74=1 (exp1_rooms.py); move PlayerX off $20 before entrance $35",
+   "status": "visited (artificial)",
+   "observed": "Places seen in analysis/redirect/r2-a1/evidence/rooms.png; table analysis/redirect/r2-a1/identities.json. Rooms 0F/18/19/22 have no entrance.",
+   "traced": "single frames"
+  },
+  {
+   "id": "S18",
+   "milestone": "All boss and mini-boss encounters incl. scroll-triggered ones",
+   "route": "exp2_bosses.py, exp7_fights.py, exp10_talk.py (scroll position or NmiMode/SpawnIndex written, health kept at 8)",
+   "status": "visited (artificial)",
+   "observed": "Rooms 00,01,02,06,08,09,0D,0E,11,15,1A,1B,1C,1D,1E,1F,20; analysis/redirect/r2-a1/evidence/bosses.png, fights.png, talk.png",
+   "traced": "single frames"
+  },
+  {
+   "id": "S19",
+   "milestone": "Stage 2 end: Medusa -> cutscene parts 0-5 -> score -> stage III",
+   "route": "exp4_cuts1.py: room $0E, HP patch for types 8 and 9, then A only",
+   "status": "visited (artificial)",
+   "observed": "CutS1_InitPart5 ran through the game's own transition; analysis/redirect/r2-a1/evidence/cuts1.png, exp4.out",
+   "traced": "6 frames around the part 4 to 5 change"
+  },
+  {
+   "id": "S20",
+   "milestone": "Stage 1 and 3 ends: Demon Horse, Dark Warrior -> cutscenes, sword, score, next stage",
+   "route": "exp6_more.py: HP patch, then A only",
+   "status": "visited (artificial)",
+   "observed": "Reached room $08 (stage II) and room $1B (last stage); analysis/redirect/r2-a1/evidence/defeats.png, exp6.out",
+   "traced": "single frames"
+  },
+  {
+   "id": "S21",
+   "milestone": "Continue, score/game-over and taunt screens (main mode 9)",
+   "route": "exp3_modes.py, exp6_more.py: $E2=0/1/2, $29=9, $74=1, Lives 2 or 0",
+   "status": "visited (artificial)",
+   "observed": "CONTINUE x2 / END; score table; Frankenstein taunt. Lives=3 with arg 0 hangs because the table has no string for 3; normal play arrives with at most 2. analysis/redirect/r2-a1/evidence/modes.png",
+   "traced": "single frames"
+  },
+  {
+   "id": "S22",
+   "milestone": "Special gameplay modes: split layer, locked door, earthquake",
+   "route": "exp3_modes.py (entrances $14/$3D; room 1 right edge), exp6_more.py (entrances $28/$2A with $0584=1, Up)",
+   "status": "visited (artificial)",
+   "observed": "NmiMode 1, 4 and 16 seen; analysis/redirect/r2-a1/evidence/modes.png, defeats.png",
+   "traced": "single frames"
+  },
+  {
+   "id": "S23",
+   "milestone": "Last door: Frankenstein defeated -> Emily -> fire -> taunt -> giant fight",
+   "route": "exp9_final.py: HP patch type $17, PlayerX=$30, Up, then A only",
+   "status": "visited (artificial)",
+   "observed": "Continues into room $21; S16 covers the rest to the credits. analysis/redirect/r2-a1/evidence/fights.png, exp9.out",
+   "traced": "single frames"
+  },
+  {
+   "id": "S24",
+   "milestone": "Enemy and item gallery",
+   "route": "exp5_gallery.py, exp8_gallery2.py: one object written to slot $10",
+   "status": "visited (artificial)",
+   "observed": "46 enemy types tried, most seen; not visible: 09, 0A, 0C, 12; unclear: 2B, 2C. analysis/redirect/r2-a1/evidence/enemies*.png, items.png",
+   "traced": "single frames"
+  },
+  {
+   "id": "S25",
+   "milestone": "Story scenes 0-3 with CHR-read trace",
+   "route": "analysis/round3-tools/run_story.py from snap_menu.json: name entry, then A for 6 frames in every 100",
+   "status": "visited (natural input from snapshot)",
+   "observed": "List and text bytes reach $0700 from CHR banks $1C/$1E; no pattern fetches from $1C-$1F in the traced frames. analysis/evidence/round3-run_story.out",
+   "traced": "PPU reads, 3 windows of 12 frames per bank range"
+  },
+  {
+   "id": "S26",
+   "milestone": "Bomb dialogue after the Vampire, KeyItemFlag watched",
+   "route": "exp1_bombkey.py: entrance $36, boss put into its dying state, PlayerX set to the chest, then A",
+   "status": "visited (artificial)",
+   "observed": "KeyItemFlag 0 -> 1, ProjType 5; control with scene $11: flag stays 0. analysis/redirect/r3-a1/evidence/exp1.json",
+   "traced": "the dialogue frames of scenes $12 and $11"
+  },
+  {
+   "id": "S27",
+   "milestone": "Sewer fish (enemy types 9 and $0A)",
+   "route": "exp2_looks.py: entrance 9, object placed at PlayerX+$68, Y $B8",
+   "status": "visited (artificial)",
+   "observed": "ripple, then a leaping fish with a splash. analysis/redirect/r3-a1/evidence/looks.png",
+   "traced": "1 frame"
+  },
+  {
+   "id": "S28",
+   "milestone": "Swamp hand (enemy type $12) to the underwater room",
+   "route": "exp2_looks.py: entrance $15, PlayerY = $D0",
+   "status": "visited (artificial)",
+   "observed": "hand rises, then entrance $18, room $0D. analysis/redirect/r3-a1/evidence/looks.png",
+   "traced": "1 frame"
+  }
+ ]
+}

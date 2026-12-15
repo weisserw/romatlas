@@ -1,0 +1,5 @@
+# Round 1, pass-001 review plan
+
+Input is the verified commentary with zero unknowns and no prior rejection or pending lead. Independently verify the map partition and source graph against the ROM and accepted fetches. Challenge the orphan routine contracts, fixed-to-switched calls and small adjacent data. Test whether all course and advice selectors fit their proposed ranges, and whether any message actually needs a nested link. Stop at mismatches for independent disassembly review or close consistent structures without inferring natural use.
+
+Test the service trigger with the retained race snapshot and the two signed sides, inspecting actual accesses, animation and return to driving. Compare the password encoder and normal decoder on a representative state with a name blank, observing field widths, checksum decision and normalization. Stop when the discriminant is established, or on evidence of an unsatisfied entry contract. Inspect the raster paths for hidden data or conflicting targets, avoiding unsupported scanline claims.

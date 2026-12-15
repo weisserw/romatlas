@@ -1,0 +1,11 @@
+# Gameplay research
+
+No research performed yet. Follow workflow.md's Game familiarization section. Record source URLs, version uncertainty, actionable routes and local confirmation separately.
+
+## Pass 001 — Michael Andretti’s World GP
+
+The [title](../traces/title.png) and 1990 American Sammy copyright agree with the US NES manual. Exact revision uncertain. [Manual, Grand Prix and password](https://www.gamingalexandria.com/highquality/NES/Michael%20Andretti%27s%20World%20GP/Michael%20Andretti%27s%20World%20GP%20-%20Manual.pdf#page=13) describes a five-lap qualifying opportunity, races and Continue via a round password. [Controls](https://www.gamingalexandria.com/highquality/NES/Michael%20Andretti%27s%20World%20GP/Michael%20Andretti%27s%20World%20GP%20-%20Manual.pdf#page=5) suggest B for the previous course. See [tested sequences](scenarios.json). After the initial menu settles, B wraps Brazil to Australia. Up then Start from the title selects Grand Prix. Allow 20 frames after the first GP screen capture before Down and Start to reach Continue. Earlier Down entered name entry instead. Practice with Start through course advice and Up+A after the green signal produced motion. Two-player selection also visited. Qualification, resume from a valid password and a full season were not tested. Synthetic standings, championship win and design credits were confirmed locally. No external information serves as classification evidence.
+
+## US release identification
+
+The headerless CRC32 942B1210 matches [NES Directory](https://nesdir.github.io/) entry NES-W4-USA, Michael Andretti's World GP. [MobyGames release history](https://www.mobygames.com/game/29132/michael-andrettis-world-gp/releases/nes/) and [The Legend of NES](https://www.thelegendofnes.com/licensed-games/m-licensed-games) give June 1990 for the US NES release. The [practice instructions](https://www.gamingalexandria.com/highquality/NES/Michael%20Andretti%27s%20World%20GP/Michael%20Andretti%27s%20World%20GP%20-%20Manual.pdf#page=10) identify Andretti as the speaker. The ROM advice includes braking and downshifting tips. See the [redirect handoff](redirect/r01-review/handoff.md) for the later artificial password and pit tests.

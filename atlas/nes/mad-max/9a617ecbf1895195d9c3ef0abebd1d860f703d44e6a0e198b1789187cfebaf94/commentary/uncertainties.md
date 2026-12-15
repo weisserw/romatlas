@@ -1,0 +1,8 @@
+# Remaining interpretation limits
+
+The [pass-002 exception](../analysis/manual-fallback.md) assigns four isolated bytes to Manual Data at zero confidence. Their original purpose and execution remain unknown. The [prior inspection](../analysis/redirect/r001-contracts/review.md) checked direct and split targets, stack continuations and the alternate arena alias. The exception adds no execution evidence.
+
+* The [road](source/game.asm#L7603), [interior](source/game.asm#L11947) and [arena](source/game.asm#L20007) renderers restore the task index and return before file $05957, $09928 and $19781 respectively. Each installed frame hook begins a byte later. The intervening $60 could be an unused return or inert separation. PRG 12 can also appear in the second slot, where the arena byte has CPU alias $B771.
+* At [file $1C117](source/game.asm#L20725) the engine has already jumped back to its loop. The DMC loader starts at the following byte. Neither the jump nor the five address pairs resolve whether this $60 is a separate return or unused space.
+
+* Area and scene blocks retain their verified physical boundaries. Indexed loads, stage and bank selectors, split graphic pointers, record strides and rendering consumers establish useful internal anchors. Some compressed stream endpoints, unused tune slots, individual tile identities and overlap between asset packs are unresolved. CHR names refer to physical groups. The repeated mapper write's intended effect, exact item names for some shared stock bytes and natural access to static-only paths remain uncertain. Task probe fields and temporary pairs are borrowed by multiple algorithms. Names describe the local use where it can be distinguished.

@@ -1,0 +1,7 @@
+# Round 4 commentary · pass-004
+
+Current-source readability complete. Both frozen inputs changed. Preserved the [entire accepted tree](../round-3/commentary/) before preparation. [Reconciliation](reconcile.py) matched all 955 earlier map regions and views, confirmed the generated source delta was only a blank line and a Manual Data header, and retained the accepted source with three comment lines revised. Corrected 151 scaffold references to skip empty lines. All 956 regions and 1,221 unit references are reviewed. The 478 code units and 420 data units plus padding partition 262,160 bytes. All unit labels resolve. All 9,410 instruction mnemonics and 442 binary ranges match the baseline in order. No deferred ranges.
+
+[Unresolved03C140](../../commentary/source/game.asm#L7146) marks the sole one-byte exception between RunAdventureFrame and RequestReset. Manual Data records the authorized fallback. Neither a literal nor a detached RTS is established. No new research or execution claim. [Uncertainties](../../commentary/uncertainties.md) retain earlier semantic limits.
+
+[Verification](../../commentary/verification.json) returned byte_identical true for game.asm SHA-256 5fded636813e17c5f0a9be6ac7dac47edc45447aba5a4530f1e0c14fd1c28fa9. Refreshed [reading-after.asm](../../commentary/reading-after.asm) and confirmed the revised note is present. Editorial audit pending for the coordinator.
