@@ -6,28 +6,20 @@ This directory contains the reverse-engineered metadata needed to reconstruct a 
 
 ## Generating the source code
 
-You will need your own copy of the original NES ROM image. **This repository does not contain ROMs or extracted game assets.**
+Supply your own iNES or NES 2.0 file for the same game revision. ROMAtlas accepts different headers when the remaining bytes and cartridge layout match. **This repository does not contain ROMs or extracted game assets.**
 
-Run this command and compare the SHA-256 fingerprint of the entire file with the directory name.
-
-```sh
-sha256sum "/path/to/game.nes"
-```
-
-```text
-3e2872c000e97f052b3092e03be2071adca572173cbdc90f48dc9148f06f8450
-```
-
-If the fingerprints match, [install and build ROMAtlas](../../../../README.md#setup). From the repository root, run the following command with your ROM path and a new output directory outside the repository.
+First, [install and build ROMAtlas](../../../../README.md#setup). Run this command from the repository root with a new output directory outside the repository.
 
 ```sh
 python3 scripts/archive.py restore \
-  atlas/nes/dr-jekyll-and-mr-hyde/3e2872c000e97f052b3092e03be2071adca572173cbdc90f48dc9148f06f8450 \
+  atlas/nes/dr-jekyll-and-mr-hyde \
   --rom "/path/to/game.nes" \
   --out /tmp/dr-jekyll-and-mr-hyde-restored
 ```
 
-ROMAtlas reconstructs the assembly source and checks that it assembles into a byte-for-byte identical copy of your ROM.
+ROMAtlas verifies the archived source, then checks that the assembly reproduces your file byte for byte, including your header. The original file stays untouched. Maps and hardware notes describe the archived configuration.
+
+The archived file’s SHA-256 is `3e2872c000e97f052b3092e03be2071adca572173cbdc90f48dc9148f06f8450`. Your full-file hash can differ.
 
 - **`reading-after.asm`** is a single annotated listing for reading and searching.
 - **`source/`** contains the buildable assembly source tree and reconstructed game assets.

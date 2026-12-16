@@ -26,6 +26,27 @@ def retained(root):
 
 with tempfile.TemporaryDirectory(prefix="romatlas-archive-") as temporary:
     base = Path(temporary)
+    # Editorial hex-case changes need no new literals, even when the baseline
+    # contains no uppercase hexadecimal letters (the real queue failure).
+    original = {"game.asm": b"lda $abef\n"}
+    edited = {"game.asm": b"lda $ABEF\n"}
+    case_plan = archive.recipe(original, edited, "nes")
+    assert case_plan["version"] == 3
+    archive.render(case_plan, original, base / "hex-case")
+    assert archive.files(base / "hex-case") == edited
+    assert any("hex_case_copy" in op for op in case_plan["files"]["game.asm"]["operations"])
+    for reference in [["game.asm", -1, 1, "upper"], ["game.asm", 0, 1, "upper"],
+                      ["game.asm", 5, 2, "upper"], ["game.asm", True, 1, "upper"],
+                      ["game.asm", 5, 1, "invalid"]]:
+        invalid = {"version": 3, "baseline_sha256": case_plan["baseline_sha256"], "files": {
+            "bad.asm": {"sha256": archive.sha(b"A"), "operations": [{"hex_case_copy": reference}]}}}
+        try:
+            archive.render(invalid, original, base / "bad-case")
+        except ValueError:
+            pass
+        else:
+            raise AssertionError(f"accepted invalid case reference: {reference}")
+        assert not (base / "bad-case/bad.asm").exists()
     data = bytearray(0x8000)
     data[0x100:0x103] = bytes([0xc3, 0x50, 1])
     data[0x150:0x153] = bytes([0x00, 0x18, 0xfd])
@@ -134,6 +155,62 @@ with tempfile.TemporaryDirectory(prefix="romatlas-archive-") as temporary:
     editorial = destination / "editorial.json"
     editorial.write_text(editorial.read_text() + " ")
     call(*restore, "--out", rejected, ok=False)
+    assert not rejected.exists()
+
+    # NES restore accepts the same revision under either container format.
+    nes = base / "fixture.nes"
+    image = b"NES\x1a" + bytes([1, 1]) + bytes(10 + 16384 + 8192)
+    nes.write_bytes(image)
+    workspace = base / "nes-work"
+    call("python3", ROOT / "scripts/disassemble.py", nes, "--workspace", workspace, "--json")
+    call("python3", ROOT / "scripts/commentary.py", "prepare", workspace, "--json")
+    game = base / "nes" / "fixture"
+    version = game / archive.sha(image)
+    call("python3", SCRIPT, "archive", workspace, "--output", version, "--name", "fixture")
+    metadata = json.loads((version / "archive.json").read_text())
+    assert metadata["nes_payload_sha256"] == archive.sha(image[16:])
+    assert metadata["nes_header"] == image[:16].hex()
+    command = ["python3", SCRIPT, "restore", game, "--rom", nes]
+    assert call(*command, "--out", base / "exact")["exact_source"]
+    alternate = image[:7] + b"\x08" + image[8:]
+    nes.write_bytes(alternate)
+    adapted = base / "adapted"
+    result = call(*command, "--out", adapted)
+    assert result["header_adapted"] and result["byte_identical"] and not result["exact_source"]
+    assert nes.read_bytes() == (adapted / "source/image.nes").read_bytes() == alternate
+    assert call(BIN, "verify", nes, "--generated", adapted / "source")["byte_identical"]
+    assert call("python3", SCRIPT, "restore", version, "--rom", nes,
+                "--out", base / "explicit")["header_adapted"]
+    # A hand-edited header can span several literal rows in an include.
+    literal = base / "literal"
+    literal.mkdir()
+    (literal / "image.nes").write_bytes(alternate)
+    (literal / "layout.cfg").write_bytes((adapted / "source/layout.cfg").read_bytes())
+    (literal / "game.asm").write_text('.segment "IMAGE"\n.include "header.asm"\n'
+                                      '.incbin "image.nes", 16, 24576\n')
+    include = literal / "header.asm"
+    include.write_text("Container:\n.byte $4e, $45, $53, $1A ; magic\n"
+                       ".byte $01, $01" + ", $00" * 10 + "\n")
+    before = include.read_bytes()
+    archive.adapt_literal_header(literal, alternate[:16])
+    assert include.read_bytes() == before
+    archive.adapt_literal_header(literal, image[:16])
+    assert 'Container:' in include.read_text() and '; magic' in include.read_text()
+    assert call(BIN, "verify", nes, "--generated", literal)["byte_identical"]
+    for bad in (alternate[:-1] + b"X", alternate + b"X", b"BAD!" + alternate[4:],
+                alternate[:5] + b"\x00" + alternate[6:], alternate[:6] + b"\x04" + alternate[7:]):
+        nes.write_bytes(bad)
+        call(*command, "--out", rejected, ok=False)
+        assert not rejected.exists()
+    nes.write_bytes(alternate)
+    other = game / ("a" * 64)
+    other.mkdir()
+    (other / "archive.json").write_text(json.dumps(dict(metadata, rom_sha256=other.name)))
+    assert "multiple NES" in call(*command, "--out", rejected, ok=False)["error"]
+    assert archive.resolve_archive(game, image) == version
+    metadata["nes_header"] = alternate[:16].hex()
+    (version / "archive.json").write_text(json.dumps(metadata))
+    call("python3", SCRIPT, "restore", version, "--rom", nes, "--out", rejected, ok=False)
     assert not rejected.exists()
 
 print("archive exact-source/ROM fidelity, evidence exclusions, replacement and failure-preservation regressions passed")

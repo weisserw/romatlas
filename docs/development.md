@@ -56,6 +56,7 @@ actual results instead of asserting that unrun checks passed.
 | Session/API routing | `python3 scripts/test-session.py`, `python3 scripts/test-api.py` |
 | Dependencies or adapter boundaries | `python3 scripts/test-boundaries.py` |
 | Generation or verification | `python3 scripts/test-fidelity.py`, portability and affected platform tests |
+| Batch queue / Codex and Claude goal runners | `python3 scripts/test-batch-disassemble.py` |
 | Disassembly workspace preparation | `python3 scripts/test-disassemble.py` |
 | Commentary or archive workflow | `python3 scripts/test-commentary.py`, `python3 scripts/test-archive.py` as applicable |
 | Native port preparation/runtime | `python3 scripts/test-port.py`; romatlas-port desktop-feature checks below |

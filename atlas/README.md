@@ -10,7 +10,9 @@
 
 ## Generate the source code
 
-[Build ROMAtlas](../README.md#setup), then run `sha256sum "/path/to/game.rom"` on your own ROM image. Look for the directory matching the full fingerprint. Each NES guide includes a ready-to-adapt restore command.
+[Build ROMAtlas](../README.md#setup). For NES, select a game and run its restore command with your own iNES or NES 2.0 file. Compatible headers can differ.
+
+For other platforms, run `sha256sum "/path/to/game.rom"` on your own ROM image. Look for the directory matching the full fingerprint.
 
 Results are organized as `<platform>/<game>/<full-rom-sha256>/`. Each directory
 contains final maps, editorial reconstruction metadata, review records and agent

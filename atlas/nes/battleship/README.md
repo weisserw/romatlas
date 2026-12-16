@@ -2,11 +2,17 @@
 
 Battleship is a naval strategy game released for the NES in North America in 1993. Players deduce where an opposing fleet is hidden on a grid, with special attacks that can cover multiple squares.
 
-## Check your ROM fingerprint
+## Generate the annotated 6502 source
 
-The NES archive omits prototypes and alternate versions.
+[Build ROMAtlas](../../../README.md#setup) and supply your own iNES or NES 2.0 file. The command selects the matching revision automatically, even if the header differs. Run it from the repository root with a new output directory.
 
-Run `sha256sum "/path/to/game.nes"` on your own ROM and follow the matching fingerprint below for the reverse-engineered metadata and instructions to generate the annotated 6502 source. This repository contains no ROMs.
+```sh
+python3 scripts/archive.py restore atlas/nes/battleship --rom "/path/to/game.nes" --out /tmp/battleship-restored
+```
+
+Open `reading-after.asm` to read the listing or `source/` to explore the buildable files.
+
+## Archive guides by original SHA-256
 
 - [`a0c2f6de3927d0849e59e663e83bec37327ed76f55916f4d3775edeb054bf73f`](a0c2f6de3927d0849e59e663e83bec37327ed76f55916f4d3775edeb054bf73f/README.md)
 

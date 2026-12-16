@@ -26,13 +26,92 @@ class Rpc:
   p=p or {}
   snapshot_file=None
   if m=='emulator.snapshot.export' and 'path' not in p:
-   self.serial+=1;snapshot_file=self.directory/f'snapshot-{id(self)}-{self.serial}.json';p=dict(path=str(snapshot_file))
+   self.serial+=1;snapshot_file=self.directory/f'snapshot-{self.p.pid}-{self.serial}.json';p=dict(path=str(snapshot_file))
   if m=='emulator.snapshot.import' and 'snapshot' in p:
-   self.serial+=1;target=self.directory/f'import-{id(self)}-{self.serial}.json';target.write_text(json.dumps(p['snapshot']));p=dict(path=str(target))
+   self.serial+=1;target=self.directory/f'import-{self.p.pid}-{self.serial}.json';target.write_text(json.dumps(p['snapshot']));p=dict(path=str(target))
   self.i+=1;self.p.stdin.write(json.dumps(dict(jsonrpc='2.0',id=self.i,method=m,params=p or {}))+'\n');self.p.stdin.flush();v=json.loads(self.p.stdout.readline())
   if ok:assert 'error' not in v,(m,p,v);return json.loads(snapshot_file.read_text()) if snapshot_file else v['result']
   assert 'error'in v,(m,v);return v['error']
  def close(self):self.p.stdin.close();assert self.p.wait()==0
+
+def nes2_fixture(mapper, submapper, writes, prg_banks=4, chr_banks=0, prg_ram=0):
+    """Run identical register writes from $8000 in every switchable bank."""
+    header = bytearray(b'NES\x1a' + bytes(12))
+    header[4:12] = bytes([prg_banks, chr_banks, (mapper & 15) << 4,
+                          (mapper & 0xf0) | 8, submapper << 4, 0,
+                          prg_ram, 0 if chr_banks else 7])
+    program = bytearray()
+    for address, value in writes:
+        program.extend([0xa9, value, 0x8d, address & 255, address >> 8])
+    program.extend([0x4c, len(program), 0x80])
+    prg = bytearray(16384 * prg_banks)
+    for offset in range(0, len(prg), 8192):
+        prg[offset:offset + len(program)] = program
+        prg[offset + 0x1ffa:offset + 0x2000] = bytes([0, 0x80]) * 3
+    # At $9000 the original PRG bank drives zero, suppressing conflicting writes.
+    chr_rom = b''.join(bytes([i]) * 4096 for i in range(2 * chr_banks))
+    return header + prg + chr_rom
+
+
+def test_submappers(out):
+    def exercise(mapper, sub, writes, expected, *, ppu=None, ram=None, **sizes):
+        path = out / f'board-{mapper}-{sub}.nes'
+        data = nes2_fixture(mapper, sub, writes, **sizes)
+        path.write_bytes(data)
+        info = call('inspect', path)
+        assert (info['mapper'], info['submapper']) == (mapper, sub)
+        assert info['sha256'] == hashlib.sha256(data).hexdigest()
+        rpc = Rpc(path)
+        try:
+            rpc.call('emulator.start')
+            rpc.call('trace.configure', dict(enabled=True, capacity=256))
+            saved = rpc.call('emulator.snapshot.export')
+            for replay in (False, True):
+                if replay:
+                    rpc.call('emulator.snapshot.import', dict(snapshot=saved))
+                state = rpc.call('emulator.step', dict(count=2 * len(writes)))
+                banks = state['context']['prg_banks']
+                assert banks == expected, (mapper, sub, banks, expected)
+                for space, checks in [('ppu', ppu), ('cpu', ram)]:
+                    for address, value in (checks or {}).items():
+                        got = rpc.call('emulator.memory', dict(space=space, address=address, length=1))
+                        assert got['bytes'] == [value], (mapper, sub, address, got)
+        finally:
+            rpc.close()
+
+    # Explicit conflict/no-conflict pairs select different PRG or CHR banks.
+    for sub in (1, 2):
+        bank = 1 if sub == 1 else 0
+        exercise(2, sub, [(0x9000, 1)], [2*bank, 2*bank+1, 6, 7])
+        exercise(3, sub, [(0x9000, 1)], [0, 1, 2, 3],
+                 prg_banks=2, chr_banks=2, ppu={0: 2*bank})
+        exercise(7, sub, [(0x9000, 1)], list(range(4*bank, 4*bank+4)))
+
+    # A serial MMC1 bank-select sequence cannot move SEROM's fixed 32 KiB.
+    select = [(0xe000, value) for value in (1, 0, 0, 0, 0)]
+    exercise(1, 5, select, [0, 1, 2, 3], prg_banks=2, chr_banks=2)
+    exercise(1, 0, select, [2, 3, 2, 3], prg_banks=2, chr_banks=2)
+
+    # MMC6 RAM has two independently protected halves and a 1 KiB mirror.
+    exercise(4, 1, [(0x8000, 0x20), (0xa001, 0x70), (0x7000, 0x53),
+                    (0x6000, 0x11), (0x7200, 0x22)], [0, 1, 6, 7],
+             prg_ram=4, ram={0x7000: 0x53, 0x7400: 0x53, 0x7200: 0})
+    exercise(4, 3, [(0x8000, 0x46), (0x8001, 5)], [6, 1, 5, 7])
+    # Namco 108 ignores MMC3's PRG inversion bit.
+    exercise(206, 0, [(0x8000, 0x46), (0x8001, 5)], [5, 1, 6, 7], chr_banks=8)
+
+    # NINA writes hit both RAM and registers. BNROM uses conflicting ROM writes.
+    exercise(34, 1, [(0x7ffe, 2), (0x7ffd, 1), (0x9000, 0)], [4, 5, 6, 7],
+             prg_ram=7, chr_banks=8, ppu={0: 2}, ram={0x7ffd: 1, 0x7ffe: 2})
+    exercise(34, 2, [(0x7ffd, 1), (0x9000, 1)], [0, 1, 2, 3])
+    exercise(34, 2, [(0x8000, 1)], [4, 5, 6, 7])
+
+    for mapper, sub in [(0, 1), (1, 5), (2, 3), (3, 15), (4, 2), (7, 3), (34, 3), (206, 1)]:
+        path = out / 'invalid-board.nes'
+        path.write_bytes(nes2_fixture(mapper, sub, []))
+        error = call('run', path, '--operations', 1, ok=False)
+        assert 'fixed MMC1' in error['error'] or 'unsupported debugger mapper' in error['error'], error
+
 
 def main():
  parent=ROOT/'target/nes-tests';parent.mkdir(parents=True,exist_ok=True)
@@ -84,6 +163,7 @@ def main():
   s.call('map.annotate',dict(region=dict(region,offset=16+3*16384,length=8,views=[dict(cpu='main',cpu_address=0xc000,context=dict(prg_banks=[4,5,6,7]))])))
   discovered=s.call('analysis.discover',dict(entrypoints=[dict(offset=16+3*16384,cpu_address=0xc000,context=dict(prg_banks=[4,5,6,7]))],max_instructions=10));assert discovered['total']>=1
   s.close()
+  test_submappers(out)
   # Baseline mapper construction and real MMC1/MMC3 register banking.
   for mapper,banks in [(1,4),(3,1),(4,4),(7,2)]:
    path=out/f'mapper-{mapper}.nes';image,_=fixture(mapper,banks,1);path.write_bytes(image);rpc=Rpc(path);rpc.call('emulator.start');rpc.close()

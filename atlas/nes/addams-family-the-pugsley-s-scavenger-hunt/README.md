@@ -2,11 +2,17 @@
 
 The Addams Family: Pugsley's Scavenger Hunt is a platformer released for the NES in North America in 1993. Pugsley searches rooms in the Addams mansion for his family, bouncing on enemies to reach higher platforms.
 
-## Check your ROM fingerprint
+## Generate the annotated 6502 source
 
-The NES archive omits prototypes and alternate versions.
+[Build ROMAtlas](../../../README.md#setup) and supply your own iNES or NES 2.0 file. The command selects the matching revision automatically, even if the header differs. Run it from the repository root with a new output directory.
 
-Run `sha256sum "/path/to/game.nes"` on your own ROM and follow the matching fingerprint below for the reverse-engineered metadata and instructions to generate the annotated 6502 source. This repository contains no ROMs.
+```sh
+python3 scripts/archive.py restore atlas/nes/addams-family-the-pugsley-s-scavenger-hunt --rom "/path/to/game.nes" --out /tmp/addams-family-the-pugsley-s-scavenger-hunt-restored
+```
+
+Open `reading-after.asm` to read the listing or `source/` to explore the buildable files.
+
+## Archive guides by original SHA-256
 
 - [`6038f5d85b862d5c8a896da8d73f94fa6d6446698a20cd76a83b12a757adc20c`](6038f5d85b862d5c8a896da8d73f94fa6d6446698a20cd76a83b12a757adc20c/README.md)
 

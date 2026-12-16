@@ -2,11 +2,17 @@
 
 Championship Bowling is a bowling simulation released for the NES in North America in 1989. Players select a bowler and ball, then set their position, spin and power for each delivery.
 
-## Check your ROM fingerprint
+## Generate the annotated 6502 source
 
-The NES archive omits prototypes and alternate versions.
+[Build ROMAtlas](../../../README.md#setup) and supply your own iNES or NES 2.0 file. The command selects the matching revision automatically, even if the header differs. Run it from the repository root with a new output directory.
 
-Run `sha256sum "/path/to/game.nes"` on your own ROM and follow the matching fingerprint below for the reverse-engineered metadata and instructions to generate the annotated 6502 source. This repository contains no ROMs.
+```sh
+python3 scripts/archive.py restore atlas/nes/championship-bowling --rom "/path/to/game.nes" --out /tmp/championship-bowling-restored
+```
+
+Open `reading-after.asm` to read the listing or `source/` to explore the buildable files.
+
+## Archive guides by original SHA-256
 
 - [`8444dcf85cd236d6e36cbd3b4709d223e37d08f228fd532aae1309eca6b6a5ec`](8444dcf85cd236d6e36cbd3b4709d223e37d08f228fd532aae1309eca6b6a5ec/README.md)
 

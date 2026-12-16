@@ -2,11 +2,17 @@
 
 Bad Dudes is a side-scrolling beat ’em up released for the NES in North America in 1989. Two street fighters set out to rescue the president, battling ninjas on city streets and moving vehicles.
 
-## Check your ROM fingerprint
+## Generate the annotated 6502 source
 
-The NES archive omits prototypes and alternate versions.
+[Build ROMAtlas](../../../README.md#setup) and supply your own iNES or NES 2.0 file. The command selects the matching revision automatically, even if the header differs. Run it from the repository root with a new output directory.
 
-Run `sha256sum "/path/to/game.nes"` on your own ROM and follow the matching fingerprint below for the reverse-engineered metadata and instructions to generate the annotated 6502 source. This repository contains no ROMs.
+```sh
+python3 scripts/archive.py restore atlas/nes/bad-dudes --rom "/path/to/game.nes" --out /tmp/bad-dudes-restored
+```
+
+Open `reading-after.asm` to read the listing or `source/` to explore the buildable files.
+
+## Archive guides by original SHA-256
 
 - [`ad0ba0b8b4f6dc25d0244cf649a1a60e240c86218e4069dd40a3beff04fd9860`](ad0ba0b8b4f6dc25d0244cf649a1a60e240c86218e4069dd40a3beff04fd9860/README.md)
 

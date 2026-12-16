@@ -2,11 +2,17 @@
 
 Bases Loaded 4 is a baseball simulation released for the NES in North America in 1993. Players manage lineups and substitutions over a season while controlling both the pitcher and the fielders.
 
-## Check your ROM fingerprint
+## Generate the annotated 6502 source
 
-The NES archive omits prototypes and alternate versions.
+[Build ROMAtlas](../../../README.md#setup) and supply your own iNES or NES 2.0 file. The command selects the matching revision automatically, even if the header differs. Run it from the repository root with a new output directory.
 
-Run `sha256sum "/path/to/game.nes"` on your own ROM and follow the matching fingerprint below for the reverse-engineered metadata and instructions to generate the annotated 6502 source. This repository contains no ROMs.
+```sh
+python3 scripts/archive.py restore atlas/nes/bases-loaded-4 --rom "/path/to/game.nes" --out /tmp/bases-loaded-4-restored
+```
+
+Open `reading-after.asm` to read the listing or `source/` to explore the buildable files.
+
+## Archive guides by original SHA-256
 
 - [`cc259f071dbf57db0305938a57c32d5c09bc83cbb46b286e3f53a720a08ef621`](cc259f071dbf57db0305938a57c32d5c09bc83cbb46b286e3f53a720a08ef621/README.md)
 

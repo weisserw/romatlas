@@ -2,11 +2,17 @@
 
 Castelian is a puzzle platformer released for the NES in North America in 1991. A tower rotates around the player as he climbs, revealing doors, moving platforms and hazards on its far side.
 
-## Check your ROM fingerprint
+## Generate the annotated 6502 source
 
-The NES archive omits prototypes and alternate versions.
+[Build ROMAtlas](../../../README.md#setup) and supply your own iNES or NES 2.0 file. The command selects the matching revision automatically, even if the header differs. Run it from the repository root with a new output directory.
 
-Run `sha256sum "/path/to/game.nes"` on your own ROM and follow the matching fingerprint below for the reverse-engineered metadata and instructions to generate the annotated 6502 source. This repository contains no ROMs.
+```sh
+python3 scripts/archive.py restore atlas/nes/castelian --rom "/path/to/game.nes" --out /tmp/castelian-restored
+```
+
+Open `reading-after.asm` to read the listing or `source/` to explore the buildable files.
+
+## Archive guides by original SHA-256
 
 - [`3bc1f133af88b950cb7813d7b2804f12753d25501b20f955678aca2ff89c7f12`](3bc1f133af88b950cb7813d7b2804f12753d25501b20f955678aca2ff89c7f12/README.md)
 

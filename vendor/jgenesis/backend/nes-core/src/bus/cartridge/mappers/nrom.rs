@@ -16,6 +16,13 @@ use crate::bus::cartridge::{HasBasicPpuMapping, MapperImpl};
 use bincode::{Decode, Encode};
 use jgenesis_common::num::GetBit;
 
+// A conflict samples the currently selected ROM before the latch changes.
+// This internal sample is neither a CPU read nor the backing of a CPU write.
+fn bus_conflict(value: u8, rom_value: u8) -> u8 {
+    jgenesis_common::romatlas_debug::binding(None);
+    value & rom_value
+}
+
 fn basic_map_ppu_address(
     address: u16,
     chr_type: ChrType,
@@ -132,7 +139,11 @@ impl MapperImpl<Uxrom> {
             (_, 0x0000..=0x401F) => panic!("invalid CPU map address: 0x{address:04X}"),
             (UxromVariant::Uxrom, 0x8000..=0xFFFF)
             | (UxromVariant::Codemasters | UxromVariant::FireHawk, 0xC000..=0xFFFF) => {
-                self.data.prg_bank = value;
+                self.data.prg_bank = if self.cartridge.sub_mapper_number == 2 {
+                    bus_conflict(value, self.read_cpu_address(address, 0))
+                } else {
+                    value
+                };
             }
             (UxromVariant::FireHawk, 0x8000..=0x9FFF) => {
                 self.data.nametable_mirroring = if value.bit(4) {
@@ -224,7 +235,7 @@ impl MapperImpl<Cnrom> {
                 // Cybernoid depends on this or graphics will be corrupted after certain parts of
                 // its audio code run
                 self.data.chr_bank = if self.data.emulate_bus_conflicts {
-                    value & self.cartridge.get_prg_rom(address.into())
+                    bus_conflict(value, self.cartridge.get_prg_rom(address.into()))
                 } else {
                     value
                 };
@@ -280,6 +291,11 @@ impl MapperImpl<Axrom> {
             return;
         }
 
+        let value = if self.cartridge.sub_mapper_number == 2 {
+            bus_conflict(value, self.read_cpu_address(address, 0))
+        } else {
+            value
+        };
         self.data.prg_bank = value & 0x07;
         self.data.nametable_mirroring = if value.bit(4) {
             NametableMirroring::SingleScreenBank1
@@ -413,12 +429,20 @@ impl Bnrom {
 }
 
 impl MapperImpl<Bnrom> {
+    fn is_nina(&self) -> bool {
+        match self.cartridge.sub_mapper_number {
+            1 => true,
+            2 => false,
+            _ => self.cartridge.chr_rom.len() > 8192,
+        }
+    }
+
     pub(crate) fn read_cpu_address(&self, address: u16, cpu_open_bus: u8) -> u8 {
         match address {
             0x0000..=0x401F => panic!("invalid CPU map address: {address:04X}"),
             0x4020..=0x5FFF => cpu_open_bus,
             0x6000..=0x7FFF => {
-                if !self.cartridge.prg_ram.is_empty() {
+                if self.is_nina() && !self.cartridge.prg_ram.is_empty() {
                     self.cartridge.get_prg_ram((address & 0x1FFF).into())
                 } else {
                     cpu_open_bus
@@ -433,22 +457,21 @@ impl MapperImpl<Bnrom> {
     }
 
     pub(crate) fn write_cpu_address(&mut self, address: u16, value: u8) {
-        match address {
-            0x0000..=0x401F => panic!("invalid CPU map address: {address:04X}"),
-            0x4020..=0x5FFF => {}
-            0x6000..=0x7FFC => {
-                if !self.cartridge.prg_ram.is_empty() {
-                    self.cartridge.set_prg_ram((address & 0x1FFF).into(), value);
-                }
+        if !self.is_nina() {
+            if address >= 0x8000 {
+                self.data.prg_bank = bus_conflict(value, self.read_cpu_address(address, 0)) & 0x03;
             }
-            0x7FFD | 0x8000..=0xFFFF => {
-                self.data.prg_bank = value & 0x03;
-            }
-            0x7FFE => {
-                self.data.chr_bank_0 = value & 0x0F;
-            }
-            0x7FFF => {
-                self.data.chr_bank_1 = value & 0x0F;
+            return;
+        }
+
+        // NINA-001 registers overlap writable PRG RAM.
+        if (0x6000..=0x7FFF).contains(&address) {
+            self.cartridge.set_prg_ram((address & 0x1FFF).into(), value);
+            match address {
+                0x7FFD => self.data.prg_bank = value & 1,
+                0x7FFE => self.data.chr_bank_0 = value & 0x0F,
+                0x7FFF => self.data.chr_bank_1 = value & 0x0F,
+                _ => {}
             }
         }
     }

@@ -103,12 +103,16 @@ impl Rom {
             .get(offset..offset.checked_add(length).context("range overflow")?)
             .context("range outside image")
     }
-    /// Only NROM/CNROM have a unique static PRG mapping. Other mappers need explicit slots.
+    pub(crate) fn fixed_prg(&self) -> bool {
+        matches!(self.info.mapper, 0 | 3)
+            || (self.info.mapper, self.info.submapper, self.info.prg_size) == (1, 5, 32768)
+    }
+    /// Banked boards require explicit slots.
     pub fn translate(&self, pc: u32) -> Option<Address> {
         if pc < 0x2000 {
             return Some(address("ram", u64::from(pc & 0x7ff)));
         }
-        if (0x8000..=0xffff).contains(&pc) && matches!(self.info.mapper, 0 | 3) {
+        if (0x8000..=0xffff).contains(&pc) && self.fixed_prg() {
             return Some(address(
                 "rom",
                 (self.info.prg_offset + (pc as usize - 0x8000) % self.info.prg_size) as u64,
@@ -122,7 +126,7 @@ impl Rom {
             "offset is not PRG ROM"
         );
         ensure!(
-            matches!(self.info.mapper, 0 | 3),
+            self.fixed_prg(),
             "banked PRG decoding needs explicit --cpu-address and bank context"
         );
         Ok(0x8000 + (offset - self.info.prg_offset) as u32)

@@ -193,9 +193,11 @@ pub fn discover(
                 && i.references.iter().any(|r| {
                     r["indirect"] == true
                         || r["indexed"] == true
-                        || r["cpu_address"].as_u64().is_some_and(|v| v >= 0x8000)
+                        || r["cpu_address"]
+                            .as_u64()
+                            .is_some_and(|v| v >= 0x8000 || (rom.info.mapper == 34 && v == 0x7ffd))
                 }))
-            && !matches!(rom.info.mapper, 0 | 3);
+            && !rom.fixed_prg();
         if !changes_banks {
             for pc in i.successors {
                 if let Some(a) = resolve(rom, pc, view.context) {

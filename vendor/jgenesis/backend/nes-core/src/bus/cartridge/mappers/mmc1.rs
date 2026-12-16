@@ -71,6 +71,10 @@ impl MapperImpl<Mmc1> {
                     CpuMapResult::None
                 }
             }
+            // SEROM/SHROM/SH1ROM wire the CPU directly to the 32 KiB PRG ROM.
+            0x8000..=0xFFFF if self.cartridge.sub_mapper_number == 5 => {
+                CpuMapResult::PrgROM(u32::from(address & 0x7FFF))
+            }
             0x8000..=0xFFFF => match self.data.prg_banking_mode {
                 PrgBankingMode::Switch32Kb => {
                     // In 32KB mode, treat the bank number as a 16KB bank number but ignore the lowest bit

@@ -2,11 +2,17 @@
 
 Donkey Kong Jr. Math is an educational game released for the NES in North America in 1986. Players climb vines to collect numbers and arithmetic operators that produce a target value.
 
-## Check your ROM fingerprint
+## Generate the annotated 6502 source
 
-The NES archive omits prototypes and alternate versions.
+[Build ROMAtlas](../../../README.md#setup) and supply your own iNES or NES 2.0 file. The command selects the matching revision automatically, even if the header differs. Run it from the repository root with a new output directory.
 
-Run `sha256sum "/path/to/game.nes"` on your own ROM and follow the matching fingerprint below for the reverse-engineered metadata and instructions to generate the annotated 6502 source. This repository contains no ROMs.
+```sh
+python3 scripts/archive.py restore atlas/nes/donkey-kong-jr-math --rom "/path/to/game.nes" --out /tmp/donkey-kong-jr-math-restored
+```
+
+Open `reading-after.asm` to read the listing or `source/` to explore the buildable files.
+
+## Archive guides by original SHA-256
 
 - [`263e5e9602943cfcb28c4d4492375a0e103c1d46c6f641ffab4da6f1f8422b4a`](263e5e9602943cfcb28c4d4492375a0e103c1d46c6f641ffab4da6f1f8422b4a/README.md)
 

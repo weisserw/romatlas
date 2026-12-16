@@ -346,6 +346,18 @@ python3 scripts/archive.py archive /root/rom-work/game --name game
 python3 scripts/archive.py restore atlas/gb/game/FULL_ROM_SHA256 --rom /path/to/original.gb --out /tmp/game-restored
 ```
 
+For NES, you can specify the game directory and let ROMAtlas select the revision.
+
+```sh
+python3 scripts/archive.py restore atlas/nes/10-yard-fight --rom "/path/to/game.nes" --out /tmp/10-yard-fight-restored
+```
+
+An iNES or NES 2.0 header can differ if the trainer and PRG/CHR layout agree and
+every byte after the header matches. ROMAtlas verifies the archived image and
+source first, then rebuilds with your header and checks the entire supplied file.
+Maps and execution evidence remain tied to the archived hardware configuration.
+If multiple revisions match, specify the fingerprint directory explicitly.
+
 Archiving supports incomplete worktrees and records whether editorial review is
 complete. It still requires a valid map and a verified, byte-identical source rebuild.
 It saves comments and symbol edits separately from the portable map; it excludes

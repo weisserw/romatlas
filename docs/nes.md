@@ -23,11 +23,29 @@ leave every byte unknown. This does not satisfy structural or editorial completi
 ## Debugger
 
 The selected [jgenesis core](nes-evaluation.md) runs NTSC with ordinary two-port
-controllers and mappers 0 (NROM), 1 (MMC1), 2 (UxROM), 3 (CNROM), 4 (MMC3) and 7
-(AxROM). Nonzero submappers, trainer execution and other boards fail explicitly.
-Runtime storage sizes must be powers of two. Reconstruction is independent of
-these execution restrictions. NES 2.0 section sizes are parsed, including exponent
-encoding; unsupported console types fail explicitly. PAL is outside the baseline.
+controllers. Execution checks both mapper and submapper. iNES files use
+submapper 0. The debugger keeps the original header and full image SHA-256.
+
+| Mapper | Supported submappers | Behavior |
+|---|---|---|
+| 0 | 0 | NROM |
+| 1 | 0, 5 | MMC1, with fixed 32 KiB PRG on submapper 5 |
+| 2, 3, 7 | 0, 1, 2 | UxROM, CNROM, AxROM. Submapper 1 disables bus conflicts and 2 enables them. The default enables them on CNROM only. |
+| 4 | 0, 1, 3 | MMC3, MMC6 with 1 KiB internal RAM, MC-ACC respectively |
+| 34 | 0, 1, 2 | NINA-001 on 1, BNROM on 2. Submapper 0 selects NINA-001 above 8 KiB CHR ROM and BNROM otherwise. |
+| 206 | 0 | Namco 108 |
+
+On conflicting boards the latch receives the written value ANDed with the
+currently mapped ROM byte. See the NESdev references for
+[NES 2.0 submappers](https://www.nesdev.org/wiki/Submapper),
+[MMC6 RAM protection](https://www.nesdev.org/wiki/MMC6) and
+[mapper 34](https://www.nesdev.org/wiki/INES_Mapper_034).
+
+Other combinations and trainer execution fail explicitly. Runtime PRG and CHR
+ROM sizes must be powers of two and use linear size encoding. NES 2.0 images
+without CHR ROM must declare volatile CHR RAM. Reconstruction remains independent
+of these execution restrictions and supports exponent-encoded section sizes.
+Unsupported console types fail explicitly. PAL is outside the baseline.
 
 Use the same JSON-RPC transport as docs/protocol.md. `api.describe` enumerates
 supported methods. `rom.open/info/read/regions`, `emulator.start/capabilities/state`,
@@ -92,8 +110,8 @@ survive save/load. Maps contain no ROM byte payloads. Uploaded execution views a
 currently rejected; RAM execution does not prove immutable upload origins.
 
 prg_banks holds effective physical 8 KiB PRG banks for the four CPU windows
-$8000/$A000/$C000/$E000. NROM/CNROM can resolve static aliases without explicit
-banks; other boards require context. Context must resolve every instruction and
+$8000/$A000/$C000/$E000. NROM, CNROM and fixed 32 KiB MMC1 submapper 5 can
+resolve static aliases without explicit banks. Other boards require context. Context must resolve every instruction and
 operand byte to the specified physical file region. The decoder covers all 256
 NMOS 6502 encodings with bounded operands, control successors and references.
 `decode --offset N --count N --cpu-address N` is physical decoding; without an

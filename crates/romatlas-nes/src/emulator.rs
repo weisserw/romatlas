@@ -178,14 +178,30 @@ impl Emulator {
     }
     pub fn from_rom(rom: Rom) -> Result<Self> {
         ensure!(
-            matches!(rom.info.mapper, 0 | 1 | 2 | 3 | 4 | 7),
-            "unsupported debugger mapper {}; baseline: 0,1,2,3,4,7",
-            rom.info.mapper
+            matches!(
+                (rom.info.mapper, rom.info.submapper),
+                (0 | 206, 0) | (1, 0 | 5) | (2 | 3 | 7 | 34, 0..=2) | (4, 0 | 1 | 3)
+            ),
+            "unsupported debugger mapper {} submapper {}",
+            rom.info.mapper,
+            rom.info.submapper
         );
-        ensure!(
-            rom.info.submapper == 0,
-            "nonzero submapper unsupported by baseline debugger"
-        );
+        if (rom.info.mapper, rom.info.submapper) == (1, 5) {
+            ensure!(
+                rom.info.prg_size == 32768,
+                "fixed MMC1 requires 32 KiB PRG ROM"
+            );
+        }
+        if rom.info.nes2 {
+            ensure!(
+                rom.bytes[9] & 15 != 15 && rom.bytes[9] >> 4 != 15,
+                "debugger does not support NES 2.0 exponent ROM sizes"
+            );
+            ensure!(
+                rom.info.chr_size != 0 || rom.bytes[11] & 15 != 0,
+                "debugger requires CHR ROM or declared volatile CHR RAM"
+            );
+        }
         ensure!(
             !rom.info.trainer,
             "trainer runtime loading unsupported (rebuilding preserves trainer)"

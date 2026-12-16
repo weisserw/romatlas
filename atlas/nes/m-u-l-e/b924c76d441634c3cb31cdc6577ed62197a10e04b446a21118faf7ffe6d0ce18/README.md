@@ -6,28 +6,20 @@ This directory contains the reverse-engineered metadata needed to reconstruct a 
 
 ## Generating the source code
 
-You will need your own copy of the original NES ROM image. **This repository does not contain ROMs or extracted game assets.**
+Supply your own iNES or NES 2.0 file for the same game revision. ROMAtlas accepts different headers when the remaining bytes and cartridge layout match. **This repository does not contain ROMs or extracted game assets.**
 
-Run this command and compare the SHA-256 fingerprint of the entire file with the directory name.
-
-```sh
-sha256sum "/path/to/game.nes"
-```
-
-```text
-b924c76d441634c3cb31cdc6577ed62197a10e04b446a21118faf7ffe6d0ce18
-```
-
-If the fingerprints match, [install and build ROMAtlas](../../../../README.md#setup). From the repository root, run the following command with your ROM path and a new output directory outside the repository.
+First, [install and build ROMAtlas](../../../../README.md#setup). Run this command from the repository root with a new output directory outside the repository.
 
 ```sh
 python3 scripts/archive.py restore \
-  atlas/nes/m-u-l-e/b924c76d441634c3cb31cdc6577ed62197a10e04b446a21118faf7ffe6d0ce18 \
+  atlas/nes/m-u-l-e \
   --rom "/path/to/game.nes" \
   --out /tmp/m-u-l-e-restored
 ```
 
-ROMAtlas reconstructs the assembly source and checks that it assembles into a byte-for-byte identical copy of your ROM.
+ROMAtlas verifies the archived source, then checks that the assembly reproduces your file byte for byte, including your header. The original file stays untouched. Maps and hardware notes describe the archived configuration.
+
+The archived file’s SHA-256 is `b924c76d441634c3cb31cdc6577ed62197a10e04b446a21118faf7ffe6d0ce18`. Your full-file hash can differ.
 
 - **`reading-after.asm`** is a single annotated listing for reading and searching.
 - **`source/`** contains the buildable assembly source tree and reconstructed game assets.

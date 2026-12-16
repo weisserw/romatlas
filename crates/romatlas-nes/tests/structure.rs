@@ -69,3 +69,46 @@ fn static_aliases_and_banked_identity_are_distinct() {
     assert!(banked.translate(0x4000).is_none());
     assert_eq!(banked.translate(0x1800).unwrap().offset, 0);
 }
+
+#[test]
+fn only_fixed_mmc1_resolves_prg_without_bank_evidence() {
+    let mut bytes = rom(1).bytes;
+    bytes[7] = 8;
+    bytes[11] = 7;
+    let banked = Rom::from_bytes(bytes.clone()).unwrap();
+    assert!(banked.canonical_cpu(16).is_err());
+    bytes[8] = 5 << 4;
+    let fixed = Rom::from_bytes(bytes).unwrap();
+    assert_ne!(banked.info.sha256, fixed.info.sha256);
+    for pc in [0x8000, 0xa000, 0xc000, 0xffff] {
+        let offset = fixed.translate(pc).unwrap().offset as usize;
+        assert_eq!(offset, 16 + pc as usize - 0x8000);
+        assert_eq!(fixed.canonical_cpu(offset).unwrap(), pc);
+        assert!(banked.translate(pc).is_none());
+    }
+}
+
+#[test]
+fn nina_prg_latch_stops_static_discovery_before_the_next_fetch() {
+    let mut bytes = rom(0).bytes;
+    bytes[6..9].copy_from_slice(&[0x20, 0x28, 0x10]);
+    bytes[10] = 7;
+    bytes[4] = 4;
+    bytes[5] = 2;
+    bytes.resize(16 + 65536 + 16384, 0);
+    // STA $7FFD / NOP / RTS. Only STA has a known PRG bank.
+    bytes[16..21].copy_from_slice(&[0x8d, 0xfd, 0x7f, 0xea, 0x60]);
+    let image = Rom::from_bytes(bytes).unwrap();
+    let result = romatlas_nes::analysis::discover(
+        &image,
+        &Mapping::new(&image),
+        &serde_json::json!({"entrypoints": [{
+            "offset": 16, "cpu_address": 0x8000, "context": {"prg_banks": [0,1,2,3]}
+        }]}),
+        &Default::default(),
+        &Default::default(),
+    )
+    .unwrap();
+    assert_eq!(result["total"], 1);
+    assert_eq!(result["visited"], 1);
+}

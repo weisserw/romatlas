@@ -19,7 +19,10 @@ NES extension (same upstream revision): backend/nes-core, backend/ym-opll,
 config/nes-config and cpu/mos6502-emu. Local changes initialize CPU RAM to zero,
 observe actual opcode/bus/backing accesses with optional bounded probes, expose
 immutable baseline mapper inspection, detached PPU peeks, backing storage and
-CPU register access. The adapter owns cycle/frame counts, ROM identity,
+CPU register access. The NES fork preserves immutable submapper selection with
+the ROM across snapshot loads, handles discrete board bus conflicts, fixed MMC1
+PRG, MMC6 RAM protection and mapper 34 register decoding, and sizes CHR RAM
+banking from CHR storage. The adapter owns cycle/frame counts, ROM identity,
 transactional snapshots, effective bank views and output limits. See docs/nes.md.
 No GPL implementation was copied into the independent MIT romatlas-port helpers.
 

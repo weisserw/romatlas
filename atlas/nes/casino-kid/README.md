@@ -2,11 +2,17 @@
 
 Casino Kid is a card game released for the NES in North America in 1989. A young gambler works his way through a casino, challenging opponents to blackjack and poker.
 
-## Check your ROM fingerprint
+## Generate the annotated 6502 source
 
-The NES archive omits prototypes and alternate versions.
+[Build ROMAtlas](../../../README.md#setup) and supply your own iNES or NES 2.0 file. The command selects the matching revision automatically, even if the header differs. Run it from the repository root with a new output directory.
 
-Run `sha256sum "/path/to/game.nes"` on your own ROM and follow the matching fingerprint below for the reverse-engineered metadata and instructions to generate the annotated 6502 source. This repository contains no ROMs.
+```sh
+python3 scripts/archive.py restore atlas/nes/casino-kid --rom "/path/to/game.nes" --out /tmp/casino-kid-restored
+```
+
+Open `reading-after.asm` to read the listing or `source/` to explore the buildable files.
+
+## Archive guides by original SHA-256
 
 - [`3c1e9c836b1d598f2649340e106303657419a2486d19c664170eb92eb85ed9c8`](3c1e9c836b1d598f2649340e106303657419a2486d19c664170eb92eb85ed9c8/README.md)
 

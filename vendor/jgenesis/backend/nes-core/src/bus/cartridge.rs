@@ -29,6 +29,8 @@ pub(crate) use mappers::new_mmc1;
 
 #[derive(Debug, Clone, PartialClone)]
 pub struct Cartridge {
+    // Immutable ROM metadata. Restore with the ROM, keeping the state encoding unchanged.
+    sub_mapper_number: u8,
     timing_mode: TimingMode,
     #[partial_clone(default)]
     prg_rom: Vec<u8>,
@@ -64,6 +66,7 @@ impl<Context> Decode<Context> for Cartridge {
 
         Ok(Self {
             timing_mode,
+            sub_mapper_number: 0,
             prg_rom: vec![],
             prg_ram,
             has_ram_battery,
@@ -86,6 +89,7 @@ impl<'de, Context> BorrowDecode<'de, Context> for Cartridge {
 
         Ok(Self {
             timing_mode,
+            sub_mapper_number: 0,
             prg_rom: vec![],
             prg_ram,
             has_ram_battery,
@@ -157,6 +161,7 @@ impl Cartridge {
     }
 
     fn move_rom_from(&mut self, other: &mut Self) {
+        self.sub_mapper_number = other.sub_mapper_number;
         self.prg_rom = mem::take(&mut other.prg_rom);
         self.chr_rom = mem::take(&mut other.chr_rom);
     }
@@ -590,7 +595,12 @@ impl INesHeader {
             }
         };
 
-        let prg_ram_size = determine_prg_ram_size(header, mapper_number, format);
+        let prg_ram_size = if (mapper_number, sub_mapper_number) == (4, 1) {
+            // MMC6 contains its own 1 KiB RAM, mirrored throughout $7000-$7FFF.
+            1024
+        } else {
+            determine_prg_ram_size(header, mapper_number, format)
+        };
 
         let chr_ram_size = match (chr_type, format) {
             (ChrType::RAM, FileFormat::Nes2Point0) => {
@@ -738,6 +748,7 @@ pub(crate) fn from_ines_file(
     }
 
     let cartridge = Cartridge {
+        sub_mapper_number: header.sub_mapper_number,
         timing_mode,
         prg_rom,
         prg_ram,
@@ -749,7 +760,7 @@ pub(crate) fn from_ines_file(
 
     let chr_size = match header.chr_type {
         ChrType::ROM => cartridge.chr_rom.len() as u32,
-        ChrType::RAM => header.prg_ram_size,
+        ChrType::RAM => header.chr_ram_size,
     };
 
     let mapper = match header.mapper_number {
@@ -925,6 +936,7 @@ impl Mapper {
             Self::Uxrom(m) => Some(m.read_cpu_address(address, open_bus)),
             Self::Cnrom(m) => Some(m.read_cpu_address(address, open_bus)),
             Self::Axrom(m) => Some(m.read_cpu_address(address, open_bus)),
+            Self::Bnrom(m) => Some(m.read_cpu_address(address, open_bus)),
             Self::Mmc1(m) => Some(m.read_cpu_address(address, open_bus)),
             Self::Mmc3(m) => Some(m.read_cpu_address(address, open_bus)),
             _ => None,

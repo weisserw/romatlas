@@ -72,6 +72,7 @@ def recipe(baseline, final, platform="gb", rom=None):
                     end = matches[index + width - 1].end()
                     tokens.setdefault(text[match.start():end], [name, match.start(), end - match.start()])
     output = {}
+    uses_hex_case = False
     for name, data in final.items():
         if baseline.get(name) == data:
             output[name] = {"sha256": sha(data), "baseline": name}
@@ -135,6 +136,17 @@ def recipe(baseline, final, platform="gb", rom=None):
                         for char in token:
                             character = next(([key, text.find(char), 1]
                                               for key, text in texts.items() if char in text), None)
+                            if character is None and char in "abcdefABCDEF":
+                                # Numeric spelling may use a hex case absent from
+                                # the baseline. Reference its opposite case rather
+                                # than introducing an original-data literal.
+                                opposite = char.swapcase()
+                                character = next(([key, text.find(opposite), 1]
+                                                  for key, text in texts.items() if opposite in text), None)
+                                if character is not None:
+                                    operations.append({"hex_case_copy": character + ["upper" if char.isupper() else "lower"]})
+                                    uses_hex_case = True
+                                    continue
                             if character is None:
                                 raise ValueError(f"unrepresentable formatting in {name}: {char!r}")
                             copy(character)
@@ -143,22 +155,31 @@ def recipe(baseline, final, platform="gb", rom=None):
             if comment:
                 operations.append({"comment": comment})
         output[name] = {"sha256": sha(data), "operations": operations}
-    return {"version": 2 if any("rom_slice" in entry for entry in output.values()) else 1, "baseline_sha256": {name: sha(data) for name, data in baseline.items()},
+    return {"version": 3 if uses_hex_case else 2 if any("rom_slice" in entry for entry in output.values()) else 1, "baseline_sha256": {name: sha(data) for name, data in baseline.items()},
             "files": output}
 
 
 def render(plan, baseline, output, rom=None):
-    if plan["version"] not in {1, 2}:
+    if plan["version"] not in {1, 2, 3}:
         raise ValueError("unsupported reconstruction version")
     if {name: sha(data) for name, data in baseline.items()} != plan["baseline_sha256"]:
         raise ValueError("baseline differs; use the documented pinned tools and original ROM filename")
+    # A large NES listing can be referenced tens of thousands of times.
+    # Decode each referenced source once, leaving binary assets untouched.
+    texts = {}
+
+    def source_text(name):
+        if name not in texts:
+            texts[name] = baseline[name].decode("utf-8")
+        return texts[name]
+
     for name, entry in plan["files"].items():
         destination = phase.local(output, name)
         if "baseline" in entry:
             data = baseline[entry["baseline"]]
         elif "rom_slice" in entry:
             bounds = entry["rom_slice"]
-            if (plan["version"] != 2 or rom is None or not isinstance(bounds, list)
+            if (plan["version"] not in {2, 3} or rom is None or not isinstance(bounds, list)
                     or len(bounds) != 2 or any(type(value) is not int for value in bounds)):
                 raise ValueError("invalid ROM slice reference")
             start, length = bounds
@@ -173,10 +194,21 @@ def render(plan, baseline, output, rom=None):
                 kind, value = next(iter(operation.items()))
                 if kind == "copy":
                     source, start, length = value
-                    text = baseline[source].decode("utf-8")
+                    text = source_text(source)
                     if start < 0 or length <= 0 or start + length > len(text):
                         raise ValueError("invalid baseline reference")
                     pieces.append(text[start:start + length])
+                elif kind == "hex_case_copy":
+                    if plan["version"] != 3 or not isinstance(value, list) or len(value) != 4:
+                        raise ValueError("invalid hex case reference")
+                    source, start, length, case = value
+                    if (source not in baseline or type(start) is not int or type(length) is not int
+                            or start < 0 or length != 1 or case not in {"upper", "lower"}):
+                        raise ValueError("invalid hex case reference")
+                    text = source_text(source)
+                    if start >= len(text) or text[start] not in "abcdefABCDEF":
+                        raise ValueError("invalid hex case reference")
+                    pieces.append(text[start].upper() if case == "upper" else text[start].lower())
                 elif kind in {"format", "symbol", "constant", "include", "comment"}:
                     if not isinstance(value, str):
                         raise ValueError("invalid editorial metadata")
@@ -205,10 +237,94 @@ def write_recipe(path, plan):
     path.write_text(header[:-2] + ',\n  "files": {\n' + ",\n".join(entries) + "\n  }\n}\n")
 
 
-def rebuild(archive, rom, output, binary):
+def nes_identity(data):
+    """Record only container metadata and the digest of all remaining bytes."""
+    if len(data) < 16 or not data.startswith(b"NES\x1a"):
+        raise ValueError("expected an iNES or NES 2.0 header")
+    return {"nes_header": data[:16].hex(), "nes_payload_sha256": sha(data[16:])}
+
+
+def resolve_archive(path, rom):
+    """Allow a NES game directory as well as the original fingerprint path."""
+    if (path / "archive.json").is_file():
+        return path
+    identity = nes_identity(rom)
+    exact, compatible = [], []
+    digest = sha(rom)
+    for entry in sorted(path.glob("*/archive.json")):
+        if not re.fullmatch("[0-9a-f]{64}", entry.parent.name):
+            continue
+        manifest = json.loads(entry.read_text())
+        if manifest["platform"] != "nes" or manifest["rom_sha256"] != entry.parent.name:
+            continue
+        if digest == entry.parent.name:
+            exact.append(entry.parent)
+        elif manifest.get("nes_payload_sha256") == identity["nes_payload_sha256"]:
+            compatible.append(entry.parent)
+    candidates = exact or compatible
+    if not candidates:
+        raise ValueError("no matching NES archive for this game data; check the title and revision")
+    if len(candidates) > 1:
+        raise ValueError("multiple NES archives match the game data; specify a fingerprint directory")
+    return candidates[0]
+
+
+def adapt_literal_header(source, header):
+    """Some reviewed listings spell the header out as consecutive ca65 .byte rows."""
+    # Require all 16 archived values, in order, with no other statements or
+    # labels between them. Keep the original label and per-row comments.
+    rows = re.compile(r"^[ \t]*\.byte[ \t]+(\$[\da-f]{2}(?:[ \t]*,[ \t]*\$[\da-f]{2})*)"
+                      r"[ \t]*(?:;[^\n]*)?(?:\n|$)", re.I | re.M)
+    start = re.compile(r"^[ \t]*\.byte[ \t]+\$4e\b", re.I | re.M)
+    for path in source.rglob("*"):
+        if path.suffix.lower() not in {".asm", ".inc"}:
+            continue
+        text = path.read_text()
+        for candidate in start.finditer(text):
+            pos = candidate.start()
+            offset = 0
+            edits = []
+            while offset < len(header) and (row := rows.match(text, pos)):
+                values = bytes(int(token.strip()[1:], 16) for token in row[1].split(","))
+                if not header.startswith(values, offset):
+                    break
+                edits.append(f'.incbin "image.nes", {offset}, {len(values)}' + text[row.end(1):row.end()])
+                offset += len(values)
+                pos = row.end()
+            if offset == len(header):
+                note = "; Header from supplied image. Comments describe the archived header.\n"
+                path.write_text(text[:candidate.start()] + note + "".join(edits) + text[pos:])
+                return
+
+
+def nes_layout(binary, path):
+    # 'inspect' returns the adapter's Info directly, without the usual ok field.
+    result = phase.subprocess.run([binary, "inspect", path], capture_output=True,
+                                  text=True, timeout=330)
+    if result.returncode:
+        raise ValueError(result.stderr.strip() or "invalid NES image")
+    info = json.loads(result.stdout)
+    return tuple(info[key] for key in ("trainer", "prg_offset", "prg_size", "chr_offset", "chr_size"))
+
+
+def rebuild(archive, rom, output, binary, *, allow_nes_header=False):
+    original = rom.read_bytes()
+    if allow_nes_header:
+        archive = resolve_archive(archive, original)
     manifest = json.loads((archive / "archive.json").read_text())
-    if manifest["version"] != 1 or phase.digest(rom) != manifest["rom_sha256"]:
-        raise ValueError("archive version or ROM identity mismatch")
+    if manifest["version"] != 1:
+        raise ValueError("unsupported archive version")
+    adapted = sha(original) != manifest["rom_sha256"]
+    canonical = original
+    if adapted:
+        if not allow_nes_header or manifest["platform"] != "nes" or "nes_header" not in manifest:
+            raise ValueError("ROM identity mismatch")
+        if nes_identity(original)["nes_payload_sha256"] != manifest["nes_payload_sha256"]:
+            raise ValueError("NES game data differs beyond the header; check the title and revision")
+        header = bytes.fromhex(manifest["nes_header"])
+        canonical = header + original[16:]
+        if len(header) != 16 or sha(canonical) != manifest["rom_sha256"]:
+            raise ValueError("canonical NES image does not match the archive fingerprint")
     for name, expected in manifest["artifacts"].items():
         if phase.digest(phase.local(archive, name)) != expected:
             raise ValueError(f"archive artifact changed: {name}")
@@ -217,10 +333,16 @@ def rebuild(archive, rom, output, binary):
         supplied = base / manifest["rom_filename"]
         if supplied.parent != base:
             raise ValueError("invalid original ROM filename")
-        shutil.copyfile(rom, supplied)
+        supplied.write_bytes(canonical)
+        if adapted:
+            user_image = base / "input" / "user.nes"
+            user_image.parent.mkdir()
+            user_image.write_bytes(original)
+            if nes_layout(binary, user_image) != nes_layout(binary, supplied):
+                raise ValueError("NES header changes the trainer, PRG or CHR layout")
         before = base / "baseline"
         phase.call(binary, "generate", supplied, "--map", archive / ("commentary/baseline.json" if manifest["platform"] in {"snes", "nes", "sms", "gg", "genesis", "pce"} else "commentary/baseline.sym"), "--out", before)
-        render(json.loads((archive / "editorial.json").read_text()), files(before), output, supplied.read_bytes())
+        render(json.loads((archive / "editorial.json").read_text()), files(before), output, canonical)
         phase.reading(output)  # Validate include traversal before invoking the assembler.
         for path in output.rglob("*"):
             if path.suffix in {".asm", ".inc"}:
@@ -232,6 +354,19 @@ def rebuild(archive, rom, output, binary):
         result = phase.call(binary, "verify", supplied, "--generated", output)
         if result.get("byte_identical") is not True:
             raise ValueError("restored source is not byte-identical")
+        if adapted:
+            # The NES assembly includes its header from the local backing file.
+            # Keep the reviewed map bound to the archived hardware configuration.
+            backing = output / "image.nes"
+            if backing.read_bytes() != canonical:
+                raise ValueError("unexpected NES backing image")
+            backing.write_bytes(original)
+            adapt_literal_header(output, canonical[:16])
+            result = phase.call(binary, "verify", user_image, "--generated", output)
+            if result.get("byte_identical") is not True:
+                raise ValueError("restored source does not reproduce the supplied NES image")
+            result.update(header_adapted=True, archive_sha256=manifest["rom_sha256"],
+                          supplied_sha256=sha(original))
     return result
 
 
@@ -319,7 +454,7 @@ def editorial_status(work, meta, rom):
     }
 
 
-def archive(workspace, destination, name, binary, documents=(), omitted_documents=()):
+def archive(workspace, destination, name, binary, documents=(), omitted_documents=(), *, game=None):
     work, meta, rom = phase.workspace(workspace)
     binary = binary or Path(meta["binary"])
     meta = dict(meta, binary=str(binary))
@@ -383,17 +518,31 @@ def archive(workspace, destination, name, binary, documents=(), omitted_document
         phase.call(binary, "generate", rom, "--map", stage / ("commentary/baseline.json" if is_snes else "commentary/baseline.sym"), "--out", before)
         final = files(work / "commentary/source")
         write_recipe(stage / "editorial.json", recipe(files(before), final, platform, rom.read_bytes()))
-        (stage / "README.md").write_text("# Archived ROM analysis\n\n"
-            "Final maps, review metadata and agent documents are retained verbatim.\n"
-            "Phase-one classification and phase-two editorial completion are separate;\n"
-            "see their audit records for remaining unknowns. Scratch evidence, toolkit\n"
-            "issue reports, ROMs, generated assembly and extracted assets are omitted.\n"
-            "References to omitted scratch files in historical documents are unavailable.\n\n"
-            "editorial.json stores editorial metadata and baseline references, not a\n"
-            "standalone assembly listing. Restore with the original ROM and pinned tools:\n\n"
-            "```sh\npython3 scripts/archive.py restore PATH_TO_THIS_DIRECTORY --rom ORIGINAL_ROM --out /tmp/restored-game\n```\n")
+        publish_nes = platform == "nes" and destination == ROOT / "atlas/nes" / slug / meta["sha256"]
+        if publish_nes or (platform == "nes" and game is not None):
+            import nes_readmes
+            if game is None and destination.exists():
+                game = json.loads((destination / "archive.json").read_text()).get("game")
+            if game is None:
+                game = {"title": slug.replace("-", " ").title(),
+                        "description": "This NES archive preserves the game's memory map and annotated disassembly."}
+            game = nes_readmes.profile(game)
+            guide = nes_readmes.guide(stage, slug, meta["sha256"], game, standalone=not publish_nes)
+            (stage / "README.md").write_text(guide)
+        else:
+            (stage / "README.md").write_text("# Archived ROM analysis\n\n"
+                "Final maps, review metadata and agent documents are retained verbatim.\n"
+                "Phase-one classification and phase-two editorial completion are separate;\n"
+                "see their audit records for remaining unknowns. Scratch evidence, toolkit\n"
+                "issue reports, ROMs, generated assembly and extracted assets are omitted.\n"
+                "References to omitted scratch files in historical documents are unavailable.\n\n"
+                "editorial.json stores editorial metadata and baseline references, not a\n"
+                "standalone assembly listing. Restore with the original ROM and pinned tools:\n\n"
+                "```sh\npython3 scripts/archive.py restore PATH_TO_THIS_DIRECTORY --rom ORIGINAL_ROM --out /tmp/restored-game\n```\n")
         phase.write_json(stage / "archive.json", {"version": 1, "platform": platform,
             "name": slug, "rom_sha256": meta["sha256"], "rom_filename": rom.name,
+            **(nes_identity(rom.read_bytes()) if platform == "nes" else {}),
+            **({"game": game} if platform == "nes" and game else {}),
             "image_size": rom.stat().st_size, "editorial_complete": review_status["complete"],
             "review_status": review_status,
             "omitted_documents": list(omitted_documents),
@@ -405,6 +554,8 @@ def archive(workspace, destination, name, binary, documents=(), omitted_document
         if files(restored) != final:
             raise ValueError("restoration differs from the authoritative final source tree")
         replace(stage, destination)
+    if publish_nes:
+        nes_readmes.refresh(destination.parent.parent)
     return {"ok": True, "archive": str(destination), "byte_identical": True,
             "exact_source": True, "editorial_complete": review_status["complete"],
             "review_status": review_status, "documents": included}
@@ -439,11 +590,12 @@ def main():
             stage = Path(temporary) / "restored"
             source = stage / "source"
             source.mkdir(parents=True)
-            result = rebuild(args.archive.resolve(strict=True), args.rom.resolve(strict=True), source, args.binary)
+            result = rebuild(args.archive.resolve(strict=True), args.rom.resolve(strict=True),
+                             source, args.binary, allow_nes_header=True)
             # The reading copy is a local convenience alongside the buildable tree.
             (stage / "reading-after.asm").write_text(phase.reading(source))
             stage.rename(output)
-        result.update(ok=True, exact_source=True, source=str(output / "source"),
+        result.update(ok=True, exact_source=not result.get("header_adapted", False), source=str(output / "source"),
                       reading_after=str(output / "reading-after.asm"))
     print(json.dumps(result))
 

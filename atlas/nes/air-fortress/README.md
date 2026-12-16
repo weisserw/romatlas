@@ -2,11 +2,17 @@
 
 Air Fortress is a science fiction action game released for the NES in North America in 1989. Each mission begins with a flight through space and ends with a race to escape a fortress after destroying its core.
 
-## Check your ROM fingerprint
+## Generate the annotated 6502 source
 
-The NES archive omits prototypes and alternate versions.
+[Build ROMAtlas](../../../README.md#setup) and supply your own iNES or NES 2.0 file. The command selects the matching revision automatically, even if the header differs. Run it from the repository root with a new output directory.
 
-Run `sha256sum "/path/to/game.nes"` on your own ROM and follow the matching fingerprint below for the reverse-engineered metadata and instructions to generate the annotated 6502 source. This repository contains no ROMs.
+```sh
+python3 scripts/archive.py restore atlas/nes/air-fortress --rom "/path/to/game.nes" --out /tmp/air-fortress-restored
+```
+
+Open `reading-after.asm` to read the listing or `source/` to explore the buildable files.
+
+## Archive guides by original SHA-256
 
 - [`d72122bb27376997493440c5a693eab566cb96e7150d5c059e2efaeadefeb1e1`](d72122bb27376997493440c5a693eab566cb96e7150d5c059e2efaeadefeb1e1/README.md)
 

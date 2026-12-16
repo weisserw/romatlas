@@ -219,7 +219,10 @@ explicitly described as unavailable in the archive README.
 
 `editorial.json` is a versioned reconstruction recipe holding comments, symbol edits,
 constant definitions and formatting, with references into a regenerated baseline. It
-preserves the final commentary separately from the portable map. The archive contains no
+preserves the final commentary separately from the portable map. Hexadecimal case-only
+formatting edits use recipe version 3 and remain references to baseline characters;
+restore them with the current archive script. Older recipe versions remain supported.
+The archive contains no
 generated assembly, ROM, extracted graphics or build products. Baseline hashes detect
 changes in generator/tool output, and every final source and asset has an expected hash.
 Changed/new binary assets are rejected rather than included. New quoted data literals
@@ -239,9 +242,22 @@ command checks archive hashes and the ROM's SHA-256, regenerates the frozen base
 map, applies editorial metadata, checks every restored file hash, and rebuilds
 byte-identically before publishing any output. The original filename used by the
 workflow is reproduced internally, so your supplied ROM may have a different filename.
-`--binary /path/to/romatlas` selects an alternate built binary. Success returns JSON
+`--binary /path/to/romatlas` selects an alternate built binary. An exact match returns JSON
 with `ok`, `exact_source` and `byte_identical` all true; errors return JSON on stderr
 and exit 1. The original workspace is unnecessary.
+
+For NES, pass either the fingerprint directory or the game directory, e.g.
+`atlas/nes/10-yard-fight`. An exact fingerprint takes priority. Otherwise restore
+accepts a unique match on the SHA-256 of all bytes after the 16-byte header,
+including any trainer and trailing data. The trainer and PRG/CHR layout must agree.
+For ambiguous matches, choose a fingerprint directory explicitly.
+
+With a different header, restore verifies the archived image and source first,
+then puts the supplied image in `source/image.nes` and verifies a second assembly
+against the entire supplied file. The JSON reports `header_adapted: true`,
+`exact_source: false` (the backing image changed), `ok: true`, `byte_identical: true`
+and both full hashes. The map and hardware observations still refer to the archived
+image. Native port preparation continues to require the archived fingerprint.
 
 Keep restored source, reading copies, ROMs and assets local. Test the archive lifecycle
 with `python3 scripts/test-archive.py`, which uses a synthetic ROM only.

@@ -271,8 +271,16 @@ impl MapperImpl<Mmc3> {
             0x0000..=0x401F => panic!("invalid CPU map address: 0x{address:04X}"),
             0x4020..=0x5FFF => cpu_open_bus,
             0x6000..=0x7FFF => {
+                if self.data.variant == Variant::Mmc6 && address < 0x7000 {
+                    return cpu_open_bus;
+                }
                 if self.data.ram_mode.reads_enabled(address) && !self.cartridge.prg_ram.is_empty() {
                     self.cartridge.get_prg_ram(u32::from(address & 0x1FFF))
+                } else if self.data.variant == Variant::Mmc6
+                    && self.data.ram_mode.reads_enabled(address ^ 0x0200)
+                {
+                    // An unreadable half drives zero if the other half is enabled.
+                    0
                 } else {
                     cpu_open_bus
                 }
@@ -288,7 +296,12 @@ impl MapperImpl<Mmc3> {
             0x0000..=0x401F => panic!("invalid CPU map address: 0x{address:04X}"),
             0x4020..=0x5FFF => {}
             0x6000..=0x7FFF => {
-                if self.data.ram_mode.writes_enabled(address) && !self.cartridge.prg_ram.is_empty()
+                if self.data.variant == Variant::Mmc6 && address < 0x7000 {
+                    return;
+                }
+                if self.data.ram_mode.writes_enabled(address)
+                    && self.data.ram_mode.reads_enabled(address)
+                    && !self.cartridge.prg_ram.is_empty()
                 {
                     self.cartridge
                         .set_prg_ram(u32::from(address & 0x1FFF), value);

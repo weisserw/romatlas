@@ -23,8 +23,9 @@ docs/nes.md. Never use Game Boy .sym or SNES Asar syntax. Use bounded headless
 emulator.step and immutable inspection. RAM execution does not prove a ROM upload
 origin. Native helpers in romatlas-port::nes are independent MIT code; do not
 copy GPL core code into the native runtime. Baseline debugger targets NTSC,
-standard controllers and mappers 0/1/2/3/4/7. Other mapper/peripheral support is
-explicitly deferred. No full hardware/game compatibility claim follows.
+standard controllers and the mapper/submapper combinations in docs/nes.md
+(mappers 0/1/2/3/4/7/34/206). Preserve NES 2.0 board metadata. NINA-001
+can change PRG banks via $7FFD. Other combinations fail explicitly. No full hardware/game compatibility claim follows.
 '''
 
 
