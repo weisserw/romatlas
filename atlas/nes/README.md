@@ -2,7 +2,7 @@
 
 ROMAtlas aims to reverse engineer every Nintendo Entertainment System game released in the United States. Games which have an existing disassembly elsewhere on the internet are skipped so as not to duplicate effort.
 
-Use your own iNES or NES 2.0 image. No particular ROM collection is required. ROMAtlas matches the game data after the 16-byte header and checks that the cartridge layout agrees.
+Use your own iNES or NES 2.0 image. ROMAtlas matches the game data after the 16-byte header and checks that the cartridge layout agrees.
 
 **221 games · 221 ROM fingerprints**
 
