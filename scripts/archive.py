@@ -244,31 +244,6 @@ def nes_identity(data):
     return {"nes_header": data[:16].hex(), "nes_payload_sha256": sha(data[16:])}
 
 
-def resolve_archive(path, rom):
-    """Allow a NES game directory as well as the original fingerprint path."""
-    if (path / "archive.json").is_file():
-        return path
-    identity = nes_identity(rom)
-    exact, compatible = [], []
-    digest = sha(rom)
-    for entry in sorted(path.glob("*/archive.json")):
-        if not re.fullmatch("[0-9a-f]{64}", entry.parent.name):
-            continue
-        manifest = json.loads(entry.read_text())
-        if manifest["platform"] != "nes" or manifest["rom_sha256"] != entry.parent.name:
-            continue
-        if digest == entry.parent.name:
-            exact.append(entry.parent)
-        elif manifest.get("nes_payload_sha256") == identity["nes_payload_sha256"]:
-            compatible.append(entry.parent)
-    candidates = exact or compatible
-    if not candidates:
-        raise ValueError("no matching NES archive for this game data; check the title and revision")
-    if len(candidates) > 1:
-        raise ValueError("multiple NES archives match the game data; specify a fingerprint directory")
-    return candidates[0]
-
-
 def adapt_literal_header(source, header):
     """Some reviewed listings spell the header out as consecutive ca65 .byte rows."""
     # Require all 16 archived values, in order, with no other statements or
@@ -309,8 +284,6 @@ def nes_layout(binary, path):
 
 def rebuild(archive, rom, output, binary, *, allow_nes_header=False):
     original = rom.read_bytes()
-    if allow_nes_header:
-        archive = resolve_archive(archive, original)
     manifest = json.loads((archive / "archive.json").read_text())
     if manifest["version"] != 1:
         raise ValueError("unsupported archive version")
@@ -473,7 +446,10 @@ def archive(workspace, destination, name, binary, documents=(), omitted_document
     slug = name or work.name
     if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", slug):
         raise ValueError("ROM name must be a lowercase hyphenated slug; use --name")
-    destination = (destination or ROOT / "atlas" / platform / slug / meta["sha256"]).absolute()
+    default = ROOT / "atlas" / platform / slug
+    if platform != "nes":
+        default /= meta["sha256"]
+    destination = (destination or default).absolute()
     if destination.is_symlink() or (destination.exists() and not destination.is_dir()):
         raise ValueError("archive destination must be a directory, not a symlink")
     resolved = destination.resolve()
@@ -518,7 +494,7 @@ def archive(workspace, destination, name, binary, documents=(), omitted_document
         phase.call(binary, "generate", rom, "--map", stage / ("commentary/baseline.json" if is_snes else "commentary/baseline.sym"), "--out", before)
         final = files(work / "commentary/source")
         write_recipe(stage / "editorial.json", recipe(files(before), final, platform, rom.read_bytes()))
-        publish_nes = platform == "nes" and destination == ROOT / "atlas/nes" / slug / meta["sha256"]
+        publish_nes = platform == "nes" and destination == default
         if publish_nes or (platform == "nes" and game is not None):
             import nes_readmes
             if game is None and destination.exists():
@@ -527,7 +503,7 @@ def archive(workspace, destination, name, binary, documents=(), omitted_document
                 game = {"title": slug.replace("-", " ").title(),
                         "description": "This NES archive preserves the game's memory map and annotated disassembly."}
             game = nes_readmes.profile(game)
-            guide = nes_readmes.guide(stage, slug, meta["sha256"], game, standalone=not publish_nes)
+            guide = nes_readmes.guide(stage, slug, game, standalone=not publish_nes)
             (stage / "README.md").write_text(guide)
         else:
             (stage / "README.md").write_text("# Archived ROM analysis\n\n"
@@ -539,9 +515,10 @@ def archive(workspace, destination, name, binary, documents=(), omitted_document
                 "editorial.json stores editorial metadata and baseline references, not a\n"
                 "standalone assembly listing. Restore with the original ROM and pinned tools:\n\n"
                 "```sh\npython3 scripts/archive.py restore PATH_TO_THIS_DIRECTORY --rom ORIGINAL_ROM --out /tmp/restored-game\n```\n")
+        identity = nes_identity(rom.read_bytes()) if platform == "nes" else {}
         phase.write_json(stage / "archive.json", {"version": 1, "platform": platform,
             "name": slug, "rom_sha256": meta["sha256"], "rom_filename": rom.name,
-            **(nes_identity(rom.read_bytes()) if platform == "nes" else {}),
+            **identity,
             **({"game": game} if platform == "nes" and game else {}),
             "image_size": rom.stat().st_size, "editorial_complete": review_status["complete"],
             "review_status": review_status,
@@ -553,9 +530,13 @@ def archive(workspace, destination, name, binary, documents=(), omitted_document
         rebuild(stage, rom, restored, binary)
         if files(restored) != final:
             raise ValueError("restoration differs from the authoritative final source tree")
+        if platform == "nes" and destination.exists():
+            previous = json.loads((destination / "archive.json").read_text())
+            if previous.get("nes_payload_sha256") != identity["nes_payload_sha256"]:
+                raise ValueError("different NES game data at destination; use a distinct name for this variant")
         replace(stage, destination)
     if publish_nes:
-        nes_readmes.refresh(destination.parent.parent)
+        nes_readmes.refresh(destination.parent)
     return {"ok": True, "archive": str(destination), "byte_identical": True,
             "exact_source": True, "editorial_complete": review_status["complete"],
             "review_status": review_status, "documents": included}

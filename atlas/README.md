@@ -14,7 +14,8 @@
 
 For other platforms, run `sha256sum "/path/to/game.rom"` on your own ROM image. Look for the directory matching the full fingerprint.
 
-Results are organized as `<platform>/<game>/<full-rom-sha256>/`. Each directory
+NES archives live in `nes/<game>/`, with distinct names for different revisions.
+Other platforms use `<platform>/<game>/<full-rom-sha256>/`. Each archive
 contains final maps, editorial reconstruction metadata, review records and agent
 documents. Original ROMs, generated assembly, extracted assets, scratch evidence
 and toolkit-issue reports are excluded.

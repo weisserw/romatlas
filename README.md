@@ -338,15 +338,15 @@ The final requirement review is in [docs/completion-audit.md](docs/completion-au
 ## Archive and restore reviewed commentary
 
 After the disassembly/commentary workflow in [INSTRUCTIONS.md](INSTRUCTIONS.md), retain
-final maps, commentary metadata, reviews and documents in
-`atlas/<platform>/<game>/<sha256>/`:
+final maps, commentary metadata, reviews and documents in `atlas/nes/<game>/` for NES
+and `atlas/<platform>/<game>/<sha256>/` for other platforms.
 
 ```sh
 python3 scripts/archive.py archive /root/rom-work/game --name game
 python3 scripts/archive.py restore atlas/gb/game/FULL_ROM_SHA256 --rom /path/to/original.gb --out /tmp/game-restored
 ```
 
-For NES, you can specify the game directory and let ROMAtlas select the revision.
+For NES, choose the game directory for your revision.
 
 ```sh
 python3 scripts/archive.py restore atlas/nes/10-yard-fight --rom "/path/to/game.nes" --out /tmp/10-yard-fight-restored
@@ -356,7 +356,6 @@ An iNES or NES 2.0 header can differ if the trainer and PRG/CHR layout agree and
 every byte after the header matches. ROMAtlas verifies the archived image and
 source first, then rebuilds with your header and checks the entire supplied file.
 Maps and execution evidence remain tied to the archived hardware configuration.
-If multiple revisions match, specify the fingerprint directory explicitly.
 
 Archiving supports incomplete worktrees and records whether editorial review is
 complete. It still requires a valid map and a verified, byte-identical source rebuild.

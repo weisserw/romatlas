@@ -2,18 +2,38 @@
 
 Bases Loaded II is a baseball simulation released for the NES in North America in 1990. Players manage a team through a pennant race, with individual athletes’ performance affected by their condition.
 
-## Generate the annotated 6502 source
+This directory contains the reverse-engineered metadata needed to reconstruct a complete, annotated 6502 assembly source code listing for Bases Loaded II.
 
-[Build ROMAtlas](../../../README.md#setup) and supply your own iNES or NES 2.0 file. The command selects the matching revision automatically, even if the header differs. Run it from the repository root with a new output directory.
+## Generating the source code
+
+Supply your own iNES or NES 2.0 file for the same game revision. ROMAtlas accepts different headers when the remaining bytes and cartridge layout match. **This repository does not contain ROMs or extracted game assets.**
+
+First, [install and build ROMAtlas](../../../README.md#setup). Run this command from the repository root with a new output directory outside the repository.
 
 ```sh
-python3 scripts/archive.py restore atlas/nes/bases-loaded-ii --rom "/path/to/game.nes" --out /tmp/bases-loaded-ii-restored
+python3 scripts/archive.py restore \
+  atlas/nes/bases-loaded-ii \
+  --rom "/path/to/game.nes" \
+  --out /tmp/bases-loaded-ii-restored
 ```
 
-Open `reading-after.asm` to read the listing or `source/` to explore the buildable files.
+ROMAtlas verifies the archived source, then checks that the assembly reproduces your file byte for byte, including your header. The original file stays untouched. Maps and hardware notes describe the archived configuration.
 
-## Archive guides by original SHA-256
+- **`reading-after.asm`** is a single annotated listing for reading and searching.
+- **`source/`** contains the buildable assembly source tree and reconstructed game assets.
 
-- [`bd987bf8fe5f395671b4b8f13bd8b8277559ab44a509548cf2ca1143acc95ede`](bd987bf8fe5f395671b4b8f13bd8b8277559ab44a509548cf2ca1143acc95ede/README.md)
+## What's in this directory?
 
-[Total NES Disassembly](../README.md) · [Browse all platforms](../../README.md) · [ROMAtlas home](../../../README.md)
+| File or directory | Contents |
+|---|---|
+| [maps/](maps/) | Memory maps identifying code and data in the ROM. |
+| [editorial.json](editorial.json) | Symbol names, comments and other edits used to reconstruct the annotated source. |
+| [analysis/](analysis/) | Gameplay research, investigation notes and reverse-engineering findings. |
+| [commentary/](commentary/) | Review records, verification results and remaining questions. |
+| [archive.json](archive.json) | ROM identity, review status and file checksums. |
+
+Some routines and data structures may still be only partially understood. See the [remaining uncertainties](commentary/uncertainties.md) for details.
+
+## Total NES Disassembly
+
+[Browse all NES games](../README.md) · [Browse all platforms](../../README.md) · [ROMAtlas home](../../../README.md)

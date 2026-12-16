@@ -164,10 +164,16 @@ with tempfile.TemporaryDirectory(prefix="romatlas-archive-") as temporary:
     workspace = base / "nes-work"
     call("python3", ROOT / "scripts/disassemble.py", nes, "--workspace", workspace, "--json")
     call("python3", ROOT / "scripts/commentary.py", "prepare", workspace, "--json")
-    game = base / "nes" / "fixture"
-    version = game / archive.sha(image)
-    call("python3", SCRIPT, "archive", workspace, "--output", version, "--name", "fixture")
-    metadata = json.loads((version / "archive.json").read_text())
+    archive.ROOT = base
+    game = base / "atlas/nes/fixture"
+    result = archive.archive(workspace, None, "fixture", BIN)
+    assert Path(result["archive"]) == game
+    metadata = json.loads((game / "archive.json").read_text())
+    index = (game.parent / "README.md").read_text()
+    guide = (game / "README.md").read_text()
+    assert "[Fixture](fixture/README.md)" in index and "atlas/nes/fixture " in guide
+    assert "fingerprint" not in (index + guide).lower() and archive.sha(image)[:12] not in index + guide
+    assert metadata["artifacts"]["README.md"] == archive.sha(guide.encode())
     assert metadata["nes_payload_sha256"] == archive.sha(image[16:])
     assert metadata["nes_header"] == image[:16].hex()
     command = ["python3", SCRIPT, "restore", game, "--rom", nes]
@@ -179,8 +185,6 @@ with tempfile.TemporaryDirectory(prefix="romatlas-archive-") as temporary:
     assert result["header_adapted"] and result["byte_identical"] and not result["exact_source"]
     assert nes.read_bytes() == (adapted / "source/image.nes").read_bytes() == alternate
     assert call(BIN, "verify", nes, "--generated", adapted / "source")["byte_identical"]
-    assert call("python3", SCRIPT, "restore", version, "--rom", nes,
-                "--out", base / "explicit")["header_adapted"]
     # A hand-edited header can span several literal rows in an include.
     literal = base / "literal"
     literal.mkdir()
@@ -203,14 +207,18 @@ with tempfile.TemporaryDirectory(prefix="romatlas-archive-") as temporary:
         call(*command, "--out", rejected, ok=False)
         assert not rejected.exists()
     nes.write_bytes(alternate)
-    other = game / ("a" * 64)
-    other.mkdir()
-    (other / "archive.json").write_text(json.dumps(dict(metadata, rom_sha256=other.name)))
-    assert "multiple NES" in call(*command, "--out", rejected, ok=False)["error"]
-    assert archive.resolve_archive(game, image) == version
+    (game / "archive.json").write_text(json.dumps(dict(metadata, nes_payload_sha256="a" * 64)))
+    nes.write_bytes(image)
+    try:
+        archive.archive(workspace, None, "fixture", BIN)
+    except ValueError as error:
+        assert "distinct name" in str(error)
+    else:
+        raise AssertionError("replaced a different NES variant")
+    nes.write_bytes(alternate)
     metadata["nes_header"] = alternate[:16].hex()
-    (version / "archive.json").write_text(json.dumps(metadata))
-    call("python3", SCRIPT, "restore", version, "--rom", nes, "--out", rejected, ok=False)
+    (game / "archive.json").write_text(json.dumps(metadata))
+    call("python3", SCRIPT, "restore", game, "--rom", nes, "--out", rejected, ok=False)
     assert not rejected.exists()
 
 print("archive exact-source/ROM fidelity, evidence exclusions, replacement and failure-preservation regressions passed")
