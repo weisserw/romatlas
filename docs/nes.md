@@ -33,6 +33,10 @@ submapper 0. The debugger keeps the original header and full image SHA-256.
 | 2, 3, 7 | 0, 1, 2 | UxROM, CNROM, AxROM. Submapper 1 disables bus conflicts and 2 enables them. The default enables them on CNROM only. |
 | 4 | 0, 1, 3 | MMC3, MMC6 with 1 KiB internal RAM, MC-ACC respectively |
 | 34 | 0, 1, 2 | NINA-001 on 1, BNROM on 2. Submapper 0 selects NINA-001 above 8 KiB CHR ROM and BNROM otherwise. |
+| 9 | 0 | MMC2, two independent graphics latches. iNES defaults to no PRG RAM. |
+| 11, 66 | 0 | Color Dreams (conflict-free default for Free Fall), GxROM (bus conflicts) |
+| 13 | 0 | CPROM, fixed 32 KiB PRG, conflicts, 16 KiB CHR RAM implied for iNES |
+| 69 | 0 | Sunsoft FME-7/5B with CHR ROM. iNES assumes 8 KiB PRG RAM. |
 | 206 | 0 | Namco 108 |
 
 On conflicting boards the latch receives the written value ANDed with the
@@ -110,7 +114,10 @@ survive save/load. Maps contain no ROM byte payloads. Uploaded execution views a
 currently rejected; RAM execution does not prove immutable upload origins.
 
 prg_banks holds effective physical 8 KiB PRG banks for the four CPU windows
-$8000/$A000/$C000/$E000. NROM, CNROM and fixed 32 KiB MMC1 submapper 5 can
+$8000/$A000/$C000/$E000. Mapper 69 adds optional `prg_6000` for $6000–$7FFF.
+Values are `{"rom":2}`, `{"ram":0}` (physical 8 KiB indices) or `"disabled"`.
+An absent field leaves that window unknown. RAM fetches provide no ROM coverage.
+NROM, CNROM, CPROM and fixed 32 KiB MMC1 submapper 5 can
 resolve static aliases without explicit banks. Other boards require context. Context must resolve every instruction and
 operand byte to the specified physical file region. The decoder covers all 256
 NMOS 6502 encodings with bounded operands, control successors and references.

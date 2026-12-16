@@ -315,6 +315,7 @@ impl HasBasicPpuMapping for MapperImpl<Axrom> {
 enum GxromVariant {
     Gxrom,
     ColorDreams,
+    Cprom,
     Jaleco,
 }
 
@@ -330,6 +331,7 @@ impl Gxrom {
     pub(crate) fn new(mapper_number: u16, nametable_mirroring: NametableMirroring) -> Self {
         let variant = match mapper_number {
             11 => GxromVariant::ColorDreams,
+            13 => GxromVariant::Cprom,
             66 => GxromVariant::Gxrom,
             140 => GxromVariant::Jaleco,
             _ => panic!("invalid GxROM mapper number: {mapper_number}"),
@@ -361,14 +363,22 @@ impl MapperImpl<Gxrom> {
         match (self.data.variant, address) {
             (_, 0x0000..=0x401F) => panic!("invalid CPU map address: {address:04X}"),
             (_, 0x4020..=0x5FFF)
-            | (GxromVariant::Gxrom | GxromVariant::ColorDreams, 0x6000..=0x7FFF)
+            | (GxromVariant::Gxrom | GxromVariant::ColorDreams | GxromVariant::Cprom, 0x6000..=0x7FFF)
             | (GxromVariant::Jaleco, 0x8000..=0xFFFF) => {}
-            (GxromVariant::Gxrom | GxromVariant::ColorDreams, 0x8000..=0xFFFF)
+            (GxromVariant::Gxrom | GxromVariant::ColorDreams | GxromVariant::Cprom, 0x8000..=0xFFFF)
             | (GxromVariant::Jaleco, 0x6000..=0x7FFF) => {
-                let high_nibble = (value & 0xF0) >> 4;
+                // Mapper 11 includes conflict-free boards (Free Fall).
+                let value = match self.data.variant {
+                    GxromVariant::Gxrom | GxromVariant::Cprom => {
+                        bus_conflict(value, self.read_cpu_address(address, 0))
+                    }
+                    _ => value,
+                };
+                let high_nibble = value >> 4;
                 let low_nibble = value & 0x0F;
 
                 match self.data.variant {
+                    GxromVariant::Cprom => self.data.chr_bank = value & 3,
                     GxromVariant::ColorDreams => {
                         self.data.prg_bank = low_nibble;
                         self.data.chr_bank = high_nibble;
@@ -384,6 +394,7 @@ impl MapperImpl<Gxrom> {
 
     pub(crate) fn name(&self) -> &'static str {
         match self.data.variant {
+            GxromVariant::Cprom => "CPROM",
             GxromVariant::Gxrom => "GxROM",
             GxromVariant::Jaleco => "Jaleco JF-11 / JF-14",
             GxromVariant::ColorDreams => "Color Dreams",
@@ -394,6 +405,10 @@ impl MapperImpl<Gxrom> {
 impl HasBasicPpuMapping for MapperImpl<Gxrom> {
     fn map_ppu_address(&self, address: u16) -> PpuMapResult {
         match address {
+            0x0000..=0x1FFF if self.data.variant == GxromVariant::Cprom => {
+                let page = if address < 0x1000 { 0 } else { self.data.chr_bank };
+                ChrType::RAM.to_map_result(BankSizeKb::Four.to_absolute_address(page, address))
+            }
             0x0000..=0x1FFF => {
                 let chr_rom_addr =
                     BankSizeKb::Eight.to_absolute_address(self.data.chr_bank, address);

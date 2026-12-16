@@ -43,6 +43,7 @@ fn code_mapping_checks_operand_bank_boundaries_and_rejected_edit_is_transactiona
             cpu_address: 0x9fff,
             context: Context {
                 prg_banks: [Some(0), Some(2), Some(2), Some(3)],
+                ..Context::default()
             },
             uploaded: false,
         }],
@@ -111,4 +112,37 @@ fn nina_prg_latch_stops_static_discovery_before_the_next_fetch() {
     .unwrap();
     assert_eq!(result["total"], 1);
     assert_eq!(result["visited"], 1);
+}
+
+#[test]
+fn sunsoft_low_window_requires_explicit_storage() {
+    use romatlas_nes::{decode::Backing, mapping::resolve};
+    let mut bytes = rom(5).bytes;
+    bytes[7] = 0x40;
+    let r = Rom::from_bytes(bytes).unwrap();
+    let mut ctx: Context = serde_json::from_str(r#"{"prg_banks":[0,1,2,3]}"#).unwrap();
+    assert_eq!(resolve(&r, 0x6001, ctx), None);
+    ctx.prg_6000 = Some(Backing::Rom(2));
+    assert_eq!(
+        resolve(&r, 0x6001, ctx),
+        Some(romatlas_nes::image::address("rom", 16 + 16385))
+    );
+    ctx.prg_6000 = Some(Backing::Ram(0));
+    assert_eq!(
+        resolve(&r, 0x6001, ctx),
+        Some(romatlas_nes::image::address("prg_ram", 1))
+    );
+    ctx.prg_6000 = Some(Backing::Disabled);
+    assert_eq!(resolve(&r, 0x6001, ctx), None);
+}
+
+#[test]
+fn cprom_ines_has_fixed_prg_but_nes2_requires_four_chr_pages() {
+    use romatlas_nes::emulator::Emulator;
+    let r = rom(13);
+    assert_eq!(r.translate(0xffff).unwrap().offset, 16 + 32767);
+    let mut bytes = r.bytes;
+    bytes[7] = 8;
+    bytes[11] = 7;
+    assert!(Emulator::from_rom(Rom::from_bytes(bytes).unwrap()).is_err());
 }

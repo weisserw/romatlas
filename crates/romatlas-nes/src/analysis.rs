@@ -17,10 +17,11 @@ fn observed(a: &Address) -> Option<View> {
     })
 }
 fn compatible(a: Context, b: Context) -> bool {
-    a.prg_banks
-        .iter()
-        .zip(b.prg_banks)
-        .all(|(a, b)| a.is_none() || b.is_none() || *a == b)
+    (a.prg_6000.is_none() || b.prg_6000.is_none() || a.prg_6000 == b.prg_6000)
+        && a.prg_banks
+            .iter()
+            .zip(b.prg_banks)
+            .all(|(a, b)| a.is_none() || b.is_none() || *a == b)
 }
 pub fn discover(
     rom: &Rom,

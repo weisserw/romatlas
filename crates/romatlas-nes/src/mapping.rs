@@ -242,9 +242,21 @@ pub fn resolve(rom: &Rom, pc: u32, context: Context) -> Option<romatlas_core::Ad
     if pc > 65535 {
         return None;
     }
-    if pc >= 0x8000
-        && let Some(bank) = context.prg_banks[((pc - 0x8000) / 8192) as usize]
-    {
+    let bank = match pc {
+        0x6000..=0x7fff if rom.info.mapper == 69 => match context.prg_6000? {
+            crate::decode::Backing::Rom(bank) => Some(bank),
+            crate::decode::Backing::Ram(bank) => {
+                return Some(crate::image::address(
+                    "prg_ram",
+                    u64::from(bank) * 8192 + u64::from(pc & 8191),
+                ));
+            }
+            crate::decode::Backing::Disabled => return None,
+        },
+        0x8000..=0xffff => context.prg_banks[((pc - 0x8000) / 8192) as usize],
+        _ => None,
+    };
+    if let Some(bank) = bank {
         let offset = bank as usize * 8192 + (pc as usize & 8191);
         if offset < rom.info.prg_size {
             return Some(crate::image::address(

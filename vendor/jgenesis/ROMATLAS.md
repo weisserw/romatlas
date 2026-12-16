@@ -46,3 +46,8 @@ inspection/edits and detached I/O reads are exposed without live read side effec
 Snapshot changes include instrumentation-independent prefetch metadata and elapsed
 master clocks. Native runtime helpers are separately authored MIT code; no GPL
 implementation was copied. See docs/genesis.md and docs/genesis-evaluation.md.
+
+NES mapper extensions (same pinned revision). ROMAtlas exposes immutable CPU
+reads on GxROM, MMC2 and Sunsoft, models GxROM conflicts and extends the
+discrete latch for CPROM's split CHR RAM. Mapper 11 defaults to no conflicts
+for the Free Fall variant. See docs/nes.md for iNES defaults.

@@ -7,12 +7,22 @@ use serde_json::{Value, json};
 pub enum Cpu {
     Main,
 }
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum Backing {
+    Rom(u32),
+    Ram(u32),
+    Disabled,
+}
+
 /// Effective physical 8 KiB PRG bank in each CPU slot $8000/$A000/$C000/$E000.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct Context {
     #[serde(default)]
     pub prg_banks: [Option<u32>; 4],
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub prg_6000: Option<Backing>,
 }
 #[derive(Clone, Debug, Serialize)]
 pub struct Instruction {

@@ -612,7 +612,9 @@ impl INesHeader {
                 }
             }
             (ChrType::RAM, FileFormat::INes) => {
-                if mapper_number == unrom512::MAPPER_NUMBER {
+                if mapper_number == 13 {
+                    16 * 1024
+                } else if mapper_number == unrom512::MAPPER_NUMBER {
                     unrom512::INES_CHR_RAM_LEN
                 } else {
                     8 * 1024
@@ -695,6 +697,7 @@ fn determine_prg_ram_size(header: &[u8], mapper_number: u16, format: FileFormat)
     // Default to 64KB for MMC5, 8KB for all other mappers
     let default_ram_size = match mapper_number {
         5 => 64 * 1024,
+        9 | 11 | 13 | 66 => 0,
         _ => 8 * 1024,
     };
     prg_ram_size.unwrap_or(default_ram_size)
@@ -817,7 +820,7 @@ pub(crate) fn from_ines_file(
             cartridge,
             data: Mmc2::new_mmc4(),
         }),
-        11 | 66 | 140 => Mapper::Gxrom(MapperImpl {
+        11 | 13 | 66 | 140 => Mapper::Gxrom(MapperImpl {
             cartridge,
             data: Gxrom::new(header.mapper_number, header.nametable_mirroring),
         }),
@@ -932,6 +935,9 @@ impl Mapper {
 impl Mapper {
     pub(crate) fn debug_cpu_read(&self, address: u16, open_bus: u8) -> Option<u8> {
         match self {
+            Self::Gxrom(m) => Some(m.read_cpu_address(address, open_bus)),
+            Self::Mmc2(m) => Some(m.read_cpu_address(address, open_bus)),
+            Self::Sunsoft(m) => Some(m.read_cpu_address(address, open_bus)),
             Self::Nrom(m) => Some(m.read_cpu_address(address, open_bus)),
             Self::Uxrom(m) => Some(m.read_cpu_address(address, open_bus)),
             Self::Cnrom(m) => Some(m.read_cpu_address(address, open_bus)),

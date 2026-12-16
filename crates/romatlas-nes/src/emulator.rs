@@ -180,7 +180,10 @@ impl Emulator {
         ensure!(
             matches!(
                 (rom.info.mapper, rom.info.submapper),
-                (0 | 206, 0) | (1, 0 | 5) | (2 | 3 | 7 | 34, 0..=2) | (4, 0 | 1 | 3)
+                (0 | 9 | 11 | 13 | 66 | 69 | 206, 0)
+                    | (1, 0 | 5)
+                    | (2 | 3 | 7 | 34, 0..=2)
+                    | (4, 0 | 1 | 3)
             ),
             "unsupported debugger mapper {} submapper {}",
             rom.info.mapper,
@@ -211,6 +214,40 @@ impl Emulator {
                 && (rom.info.chr_size == 0 || rom.info.chr_size.is_power_of_two()),
             "debugger requires power-of-two PRG/CHR storage"
         );
+        let prg = rom.info.prg_size / 1024;
+        let chr = rom.info.chr_size / 1024;
+        let ram = if rom.info.nes2 { rom.bytes[10] } else { 0 };
+        let chr_ram = if rom.info.nes2 { rom.bytes[11] } else { 0 };
+        let valid = match rom.info.mapper {
+            11 | 66 => {
+                (32..=128).contains(&prg)
+                    && (8..=if rom.info.mapper == 11 { 128 } else { 32 }).contains(&chr)
+                    && ram == 0
+                    && chr_ram == 0
+            }
+            13 => prg == 32 && chr == 0 && ram == 0 && (!rom.info.nes2 || chr_ram == 8),
+            9 => {
+                (32..=128).contains(&prg)
+                    && (8..=128).contains(&chr)
+                    && chr_ram == 0
+                    && matches!(ram, 0 | 7 | 0x70)
+            }
+            69 => {
+                prg <= 512
+                    && (8..=256).contains(&chr)
+                    && chr_ram == 0
+                    && matches!(
+                        ram,
+                        0 | 7..=13 | 0x70 | 0x80 | 0x90 | 0xa0 | 0xb0 | 0xc0 | 0xd0
+                    )
+            }
+            _ => true,
+        };
+        ensure!(
+            valid,
+            "unsupported memory layout for mapper {}",
+            rom.info.mapper
+        );
         let mut saves = Saves::default();
         let core = NesEmulator::create(rom.bytes.clone(), config(), &mut saves)?;
         Ok(Self {
@@ -238,7 +275,18 @@ impl Emulator {
         .map_err(|e| anyhow::anyhow!(e.message))
     }
     pub fn bank_context(&self) -> Context {
+        use crate::decode::Backing;
         let mut context = Context::default();
+        if self.rom.info.mapper == 69 {
+            context.prg_6000 = self
+                .core
+                .debug_peek(0x6000)
+                .map(|(_, binding)| match binding {
+                    Some(("prg_rom", offset)) => Backing::Rom((offset / 8192) as u32),
+                    Some(("prg_ram", offset)) => Backing::Ram((offset / 8192) as u32),
+                    _ => Backing::Disabled,
+                });
+        }
         for (slot, bank) in context.prg_banks.iter_mut().enumerate() {
             if let Some((_, Some(("prg_rom", offset)))) =
                 self.core.debug_peek(0x8000 + slot as u16 * 8192)

@@ -104,7 +104,7 @@ impl Rom {
             .context("range outside image")
     }
     pub(crate) fn fixed_prg(&self) -> bool {
-        matches!(self.info.mapper, 0 | 3)
+        matches!(self.info.mapper, 0 | 3 | 13)
             || (self.info.mapper, self.info.submapper, self.info.prg_size) == (1, 5, 32768)
     }
     /// Banked boards require explicit slots.

@@ -106,11 +106,133 @@ def test_submappers(out):
     exercise(34, 2, [(0x7ffd, 1), (0x9000, 1)], [0, 1, 2, 3])
     exercise(34, 2, [(0x8000, 1)], [4, 5, 6, 7])
 
-    for mapper, sub in [(0, 1), (1, 5), (2, 3), (3, 15), (4, 2), (7, 3), (34, 3), (206, 1)]:
+    for mapper, sub in [(0, 1), (1, 5), (2, 3), (3, 15), (4, 2), (7, 3), (34, 3), (206, 1), (9,1), (11,1), (13,1), (66,1), (69,1)]:
         path = out / 'invalid-board.nes'
         path.write_bytes(nes2_fixture(mapper, sub, []))
         error = call('run', path, '--operations', 1, ok=False)
         assert 'fixed MMC1' in error['error'] or 'unsupported debugger mapper' in error['error'], error
+
+
+def ppu_access(address, value=None):
+    return [(0x2006, address >> 8), (0x2006, address & 255), (0x2007, value)]
+
+
+def replay_board(out, mapper, actions, check, *, ines=False, **sizes):
+    """Repeat real CPU bus accesses from identical code in every 8 KiB bank."""
+    image = nes2_fixture(mapper, 0, [], **sizes)
+    if mapper == 13:
+        image[11] = 8
+    if ines:
+        image[7] &= 0xf0
+        image[8:12] = bytes(4)
+    code = bytearray()
+    count = 0
+    for action in actions:
+        if isinstance(action, bytes):
+            code.extend(action)
+            count += 1
+            continue
+        address, value = action
+        if value is not None:
+            code.extend([0xa9, value])
+            count += 1
+        code.extend([0xad if value is None else 0x8d, address & 255, address >> 8])
+        count += 1
+    for i in range(16, 16 + image[4]*16384, 8192):
+        image[i:i+len(code)] = code
+        image[i+0x1001] = 0xff
+    path = out / f'replay-{mapper}.nes'
+    path.write_bytes(image)
+    rpc = Rpc(path)
+    try:
+        initial = rpc.call('emulator.start')
+        rpc.call('trace.configure', dict(enabled=True, capacity=512))
+        def save(name):
+            target = out / name
+            rpc.call('emulator.snapshot.export', dict(path=str(target)))
+            digest = hashlib.sha256(target.read_bytes()).digest()
+            if name != 'start.json':
+                target.unlink()
+            return digest
+        save('start.json')
+        for repeat in range(2):
+            if repeat:
+                rpc.call('emulator.snapshot.import', dict(path=str(out/'start.json')))
+            rpc.call('trace.clear')
+            state = rpc.call('emulator.step', dict(count=count))
+            events = rpc.call('trace.query', dict(limit=512))['events']
+            snapshot = save('before.json')
+            def peek(address, space='ppu'):
+                return rpc.call('emulator.memory', dict(space=space, address=address, length=1))['bytes'][0]
+            check(state['context'], peek, events)
+            assert snapshot == save('after.json')
+            if repeat:
+                assert first == (state, events, snapshot)
+            else:
+                first = state, events, snapshot
+        (out/'start.json').unlink()
+        assert rpc.call('emulator.reset')['context'] == initial['context']
+    finally:
+        rpc.close()
+
+
+def test_discrete(out):
+    for mapper, prg, chr_page in [(11, 8, 2), (66, 4, 4)]:
+        def check(ctx, peek, events):
+            assert ctx['prg_banks'] == list(range(prg, prg+4))
+            assert peek(0) == chr_page
+        replay_board(out, mapper, [(0x9001, 0x12)], check, prg_banks=8, chr_banks=4)
+        def conflict(ctx, peek, events):
+            assert peek(0) == (2 if mapper == 11 else 0)
+        replay_board(out, mapper, [(0x9000, 0x12)], conflict, ines=True, prg_banks=8, chr_banks=4)
+
+    writes = []
+    for page in range(4):
+        writes += [(0x9001, page)] + ppu_access(0x1000, 40+page)
+    for page in range(4):
+        def cprom(ctx, peek, events):
+            assert ctx['prg_banks'] == [0,1,2,3]
+            assert peek(0) == 40 and peek(0x1000) == 40+page
+        replay_board(out, 13, writes + [(0x9000 if not page else 0x9001, page or 3)],
+                     cprom, prg_banks=2, ines=page == 3)
+
+    banks = [(0xa000, 2), (0xb000, 1), (0xc000, 2), (0xd000, 3), (0xe000, 4)]
+    for trigger, expected in [(0xfe8, (2,4)), (0xfd8, (1,3))]:
+        banks += ppu_access(trigger) + ppu_access(trigger+0x1000)
+        def mmc2(ctx, peek, events):
+            assert ctx['prg_banks'] == [2,5,6,7]
+            peek(trigger ^ 0x30)
+            peek((trigger ^ 0x30)+0x1000)
+            assert (peek(0), peek(0x1000)) == expected
+        replay_board(out, 9, banks, mmc2, chr_banks=4)
+
+    def command(reg, value):
+        return [(0x8000,reg),(0xa000,value)]
+    actions = command(9,3)+command(10,4)+command(11,5)+command(0,8)
+    actions += command(12,1)+ppu_access(0x2000,77)
+    actions += command(8,2)+[(0x6000,None)]
+    actions += command(8,0xc0)+[(0x6000,99),(0x6000,None)]
+    actions += command(8,0x40)+[(0x6000,None)]
+    def sunsoft(ctx, peek, events):
+        assert ctx['prg_banks'] == [3,4,5,7] and ctx['prg_6000'] == 'disabled'
+        assert peek(0) == 2 and peek(0x2400) == 77
+        reads = [e for e in events if e['context'].get('cpu_address') == 0x6000]
+        assert [(e['address']['space'],e['address']['offset']) for e in reads] == [
+            ('rom',16+2*8192), ('prg_ram',0), ('prg_ram',0), ('cpu',0x6000)]
+        assert reads[2]['value'] == 99
+    replay_board(out,69,actions,sunsoft,chr_banks=2,prg_ram=7)
+    # Execute the same NOP opcode from RAM, without attributing it to ROM.
+    def ram_fetch(ctx, peek, events):
+        assert ctx['prg_6000'] == {'ram':0}
+        assert events[-2]['address']['space'] == 'prg_ram', events[-3:]
+    replay_board(out,69,command(8,0xc0)+[(0x6000,0xea),bytes.fromhex('4c 00 60'),bytes([0xea])],
+                 ram_fetch,chr_banks=2,prg_ram=7)
+    for delay in [4,8]:
+        def irq(ctx, peek, events):
+            # STA commits at cycle 37. Underflow after delay+1 ticks, then CPU polling.
+            assert next(e['cycle'] for e in events if e['kind']=='Interrupt') == 40+delay
+        replay_board(out,69,[bytes([0x58])]+command(14,delay)+command(15,0)+command(13,0x81)
+                     +[bytes([0xea])]*7,irq,chr_banks=2)
 
 
 def main():
@@ -161,9 +283,15 @@ def main():
   assert s.call('trace.summary')['counts']['BankSwitch']>0
   peek=s.call('emulator.memory',dict(address=0x8000,length=1));assert peek['bytes']==[b[16+2*16384]]
   s.call('map.annotate',dict(region=dict(region,offset=16+3*16384,length=8,views=[dict(cpu='main',cpu_address=0xc000,context=dict(prg_banks=[4,5,6,7]))])))
+  legacy = out/'old-map.json'
+  s.call('map.save', dict(path=str(legacy)))
+  old = json.loads(legacy.read_text())
+  assert old['regions'][0]['views'][0]['context'] == dict(prg_banks=[4,5,6,7])
+  call('map','validate',legacy,'--rom',banked)
   discovered=s.call('analysis.discover',dict(entrypoints=[dict(offset=16+3*16384,cpu_address=0xc000,context=dict(prg_banks=[4,5,6,7]))],max_instructions=10));assert discovered['total']>=1
   s.close()
   test_submappers(out)
+  test_discrete(out)
   # Baseline mapper construction and real MMC1/MMC3 register banking.
   for mapper,banks in [(1,4),(3,1),(4,4),(7,2)]:
    path=out/f'mapper-{mapper}.nes';image,_=fixture(mapper,banks,1);path.write_bytes(image);rpc=Rpc(path);rpc.call('emulator.start');rpc.close()
