@@ -26,8 +26,10 @@ emulator.step and immutable inspection. RAM execution does not prove a ROM uploa
 origin. Native helpers in romatlas-port::nes are independent MIT code; do not
 copy GPL core code into the native runtime. Baseline debugger targets NTSC,
 standard controllers and the mapper/submapper combinations in docs/nes.md
-(mappers 0/1/2/3/4/7/9/11/13/34/66/69/206). Preserve NES 2.0 board metadata. NINA-001
-can change PRG banks via $7FFD. Other combinations fail explicitly. No full hardware/game compatibility claim follows.
+(mappers 0/1/2/3/4/7/9/11/13/34/47/66/69/118/119/206). Preserve NES 2.0 board metadata. NINA-001
+can change PRG banks via $7FFD. Mapper 47 can switch PRG and CHR together via
+$6000-$7FFF. On 118 check CHR mode for nametables. On 119 distinguish CHR RAM
+from CHR ROM in the same pattern table. Other combinations fail explicitly. No full hardware/game compatibility claim follows.
 '''
 
 

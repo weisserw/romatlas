@@ -65,8 +65,9 @@ impl BankMapping {
         }
     }
 
-    fn map_pattern_table_address(&self, address: u16) -> u32 {
-        let mapped_address = match (self.chr_mode, address) {
+    // Preserve select lines even when the physical CHR chip is smaller.
+    fn chr_lines(&self, address: u16) -> u32 {
+        match (self.chr_mode, address) {
             // 2KB banks are treated as 1KB bank numbers while ignoring the lowest bit
             (ChrMode::Mode0, 0x0000..=0x07FF) | (ChrMode::Mode1, 0x1000..=0x17FF) => {
                 BankSizeKb::Two.to_absolute_address(self.chr_banks[0] >> 1, address)
@@ -89,8 +90,11 @@ impl BankMapping {
             (_, 0x2000..=0xFFFF) => {
                 panic!("invalid MMC3 CHR pattern table address: 0x{address:04X}")
             }
-        };
-        mapped_address & (self.chr_len - 1)
+        }
+    }
+
+    fn map_pattern_table_address(&self, address: u16) -> u32 {
+        self.chr_lines(address) & (self.chr_len - 1)
     }
 }
 
@@ -106,6 +110,9 @@ enum Variant {
     Mmc3,
     Mmc6,
     McAcc,
+    TxSrom,
+    Tqrom,
+    Multicart,
     Namco108,
     Namco108LargeChr,
     Namcot3425,
@@ -116,6 +123,9 @@ enum Variant {
 impl Variant {
     fn name(self) -> &'static str {
         match self {
+            Self::TxSrom => "TxSROM",
+            Self::Tqrom => "TQROM",
+            Self::Multicart => "MMC3 multicart",
             Self::Mmc3 => "MMC3",
             Self::Mmc6 => "MMC6",
             Self::McAcc => "MMC3 (MC-ACC variant)",
@@ -200,6 +210,7 @@ pub(crate) struct Mmc3 {
     variant: Variant,
     chr_type: ChrType,
     bank_mapping: BankMapping,
+    outer_base: u32,
     nametable_mirroring: Mmc3NametableMirroring,
     bank_update_select: BankUpdate,
     ram_mode: RamMode,
@@ -229,6 +240,9 @@ impl Mmc3 {
             (4, 1) => Variant::Mmc6,
             (4, 3) => Variant::McAcc,
             (4, _) => Variant::Mmc3,
+            (47, _) => Variant::Multicart,
+            (118, _) => Variant::TxSrom,
+            (119, _) => Variant::Tqrom,
             (76, _) => Variant::Namcot3446,
             (88, _) => Variant::Namco108LargeChr,
             (95, _) => Variant::Namcot3425,
@@ -239,6 +253,7 @@ impl Mmc3 {
         Self {
             variant,
             chr_type,
+            outer_base: 0,
             bank_mapping: BankMapping::new(prg_rom_len, chr_size),
             nametable_mirroring: if has_four_screen_vram {
                 Mmc3NametableMirroring::FourScreenVram {
@@ -285,9 +300,13 @@ impl MapperImpl<Mmc3> {
                     cpu_open_bus
                 }
             }
-            0x8000..=0xFFFF => self
-                .cartridge
-                .get_prg_rom(self.data.bank_mapping.map_prg_rom_address(address)),
+            0x8000..=0xFFFF => {
+                let mut offset = self.data.bank_mapping.map_prg_rom_address(address);
+                if self.data.variant == Variant::Multicart {
+                    offset = self.data.outer_base | (offset & 0x1FFFF);
+                }
+                self.cartridge.get_prg_rom(offset)
+            }
         }
     }
 
@@ -297,6 +316,12 @@ impl MapperImpl<Mmc3> {
             0x4020..=0x5FFF => {}
             0x6000..=0x7FFF => {
                 if self.data.variant == Variant::Mmc6 && address < 0x7000 {
+                    return;
+                }
+                if self.data.variant == Variant::Multicart {
+                    if self.data.ram_mode.writes_enabled(address) {
+                        self.data.outer_base = u32::from(value & 1) << 17;
+                    }
                     return;
                 }
                 if self.data.ram_mode.writes_enabled(address)
@@ -392,7 +417,7 @@ impl MapperImpl<Mmc3> {
                                 }
                             };
                         }
-                        Variant::Mmc3 | Variant::McAcc => {
+                        Variant::Mmc3 | Variant::McAcc | Variant::TxSrom | Variant::Tqrom | Variant::Multicart => {
                             self.data.ram_mode = if !value.bit(7) {
                                 RamMode::Disabled
                             } else if value.bit(6) {
@@ -462,7 +487,7 @@ impl MapperImpl<Mmc3> {
         let a12 = address.bit(12);
 
         match self.data.variant {
-            Variant::Mmc3 | Variant::Mmc6 => {
+            Variant::Mmc3 | Variant::Mmc6 | Variant::TxSrom | Variant::Tqrom | Variant::Multicart => {
                 if a12 && !self.data.last_a12_read && self.data.a12_low_cycles >= 10 {
                     self.clock_irq();
                 }
@@ -488,6 +513,18 @@ impl MapperImpl<Mmc3> {
 
     fn map_pattern_table_address(&self, address: u16) -> PpuMapResult {
         match self.data.variant {
+            Variant::Tqrom => {
+                let lines = self.data.bank_mapping.chr_lines(address);
+                if lines.bit(16) {
+                    PpuMapResult::ChrRAM(lines & 0x1FFF)
+                } else {
+                    PpuMapResult::ChrROM(lines & 0xFFFF)
+                }
+            }
+            Variant::Multicart => {
+                let lines = self.data.bank_mapping.chr_lines(address);
+                PpuMapResult::ChrROM(self.data.outer_base | (lines & 0x1FFFF))
+            }
             Variant::Namco108LargeChr | Variant::Namcot3453 => {
                 let chr_outer_bank = address.bit(12);
                 let chr_addr = (self.data.bank_mapping.map_pattern_table_address(address)
@@ -508,6 +545,12 @@ impl MapperImpl<Mmc3> {
         }
     }
 
+    fn txsrom_nametable(&self, address: u16) -> PpuMapResult {
+        // CHR A17 drives CIRAM A10. A13 is ignored during bank selection.
+        let lines = self.data.bank_mapping.chr_lines(address & 0x1FFF);
+        PpuMapResult::Vram(((lines >> 7) as u16 & 0x400) | (address & 0x3FF))
+    }
+
     fn map_namcot_3425_nametable_addr(&self, address: u16) -> u32 {
         let bank_index = (address & 0x0FFF) / 0x0800;
         let bank_number = self.data.bank_mapping.chr_banks[bank_index as usize];
@@ -521,6 +564,7 @@ impl MapperImpl<Mmc3> {
                 .map_pattern_table_address(address)
                 .read(&self.cartridge, vram),
             0x2000..=0x3EFF => match self.data.variant {
+                Variant::TxSrom => self.txsrom_nametable(address).read(&self.cartridge, vram),
                 Variant::Namcot3425 => {
                     let vram_addr = self.map_namcot_3425_nametable_addr(address);
                     vram[vram_addr as usize]
@@ -547,6 +591,7 @@ impl MapperImpl<Mmc3> {
                     .write(value, &mut self.cartridge, vram);
             }
             0x2000..=0x3EFF => match self.data.variant {
+                Variant::TxSrom => self.txsrom_nametable(address).write(value, &mut self.cartridge, vram),
                 Variant::Namcot3425 => {
                     let vram_addr = self.map_namcot_3425_nametable_addr(address);
                     vram[vram_addr as usize] = value;

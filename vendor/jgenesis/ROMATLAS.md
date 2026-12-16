@@ -51,3 +51,7 @@ NES mapper extensions (same pinned revision). ROMAtlas exposes immutable CPU
 reads on GxROM, MMC2 and Sunsoft, models GxROM conflicts and extends the
 discrete latch for CPROM's split CHR RAM. Mapper 11 defaults to no conflicts
 for the Free Fall variant. See docs/nes.md for iNES defaults.
+
+MMC3 variants share the existing A12 IRQ counter. Local changes preserve raw
+CHR address lines for TxSROM CIRAM and TQROM RAM selection, allocate TQROM
+RAM alongside ROM and gate mapper 47's paired outer bank through $A001.

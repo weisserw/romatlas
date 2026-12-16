@@ -106,7 +106,7 @@ def test_submappers(out):
     exercise(34, 2, [(0x7ffd, 1), (0x9000, 1)], [0, 1, 2, 3])
     exercise(34, 2, [(0x8000, 1)], [4, 5, 6, 7])
 
-    for mapper, sub in [(0, 1), (1, 5), (2, 3), (3, 15), (4, 2), (7, 3), (34, 3), (206, 1), (9,1), (11,1), (13,1), (66,1), (69,1)]:
+    for mapper, sub in [(0, 1), (1, 5), (2, 3), (3, 15), (4, 2), (7, 3), (34, 3), (206, 1), (9,1), (11,1), (13,1), (66,1), (69,1), (47,1), (118,1), (119,1)]:
         path = out / 'invalid-board.nes'
         path.write_bytes(nes2_fixture(mapper, sub, []))
         error = call('run', path, '--operations', 1, ok=False)
@@ -120,6 +120,8 @@ def ppu_access(address, value=None):
 def replay_board(out, mapper, actions, check, *, ines=False, **sizes):
     """Repeat real CPU bus accesses from identical code in every 8 KiB bank."""
     image = nes2_fixture(mapper, 0, [], **sizes)
+    if mapper == 119:
+        image[11] = 7
     if mapper == 13:
         image[11] = 8
     if ines:
@@ -151,7 +153,7 @@ def replay_board(out, mapper, actions, check, *, ines=False, **sizes):
             target = out / name
             rpc.call('emulator.snapshot.export', dict(path=str(target)))
             digest = hashlib.sha256(target.read_bytes()).digest()
-            if name != 'start.json':
+            if name not in ('start.json', 'changed.json'):
                 target.unlink()
             return digest
         save('start.json')
@@ -171,7 +173,11 @@ def replay_board(out, mapper, actions, check, *, ines=False, **sizes):
             else:
                 first = state, events, snapshot
         (out/'start.json').unlink()
+        save('changed.json')
         assert rpc.call('emulator.reset')['context'] == initial['context']
+        rpc.call('emulator.snapshot.import', dict(path=str(out/'changed.json')))
+        (out/'changed.json').unlink()
+        assert save('restored.json') == snapshot
     finally:
         rpc.close()
 
@@ -235,6 +241,36 @@ def test_discrete(out):
                      +[bytes([0xea])]*7,irq,chr_banks=2)
 
 
+def test_mmc3_boards(out):
+    def bank(index, value):
+        return [(0x8000,index),(0x8001,value)]
+
+    # Distinct CIRAM patterns in each CHR mode, independent of $A000.
+    for mode, expected in [(0,[11,11,22,22]), (0x80,[22,11,22,11])]:
+        setup = bank(0,0)+bank(1,128)+ppu_access(0x2000,11)+ppu_access(0x2800,22)
+        setup += bank(2,128)+bank(3,0)+bank(4,128)+bank(5,0)
+        setup += [(0xa000,0),(0x8000,mode)]
+        def txsrom(ctx, peek, events):
+            assert [peek(0x2000+i*1024) for i in range(4)] == expected
+        replay_board(out,118,setup,txsrom,chr_banks=16,ines=not mode)
+
+    setup = bank(0,0x42)+ppu_access(0,77)+bank(0,8)+ppu_access(0,99)
+    setup += ppu_access(0)+bank(1,0x42)+ppu_access(0x800)
+    def tqrom(ctx, peek, events):
+        assert peek(0) == 2 and peek(0x800) == 77
+        reads = [e['address'] for e in events if e['kind']=='Read' and e['context']['origin']=='ppu']
+        assert [(a['space'],a['offset']) for a in reads] == [('rom',16+65536+8192),('chr_ram',2048)]
+    for ines in (False,True):
+        replay_board(out,119,setup,tqrom,chr_banks=8,ines=ines)
+
+    for enable, half in [(0,0),(0xc0,0),(0x80,1)]:
+        setup = bank(6,0x13)+bank(0,0x88)+[(0xa001,enable),(0x7fff,3)]
+        def multicart(ctx, peek, events):
+            assert ctx['prg_banks'] == [half*16+x for x in [3,1,14,15]]
+            assert peek(0)==half*32+2
+        replay_board(out,47,setup,multicart,prg_banks=16,chr_banks=32,ines=not enable)
+
+
 def main():
  parent=ROOT/'target/nes-tests';parent.mkdir(parents=True,exist_ok=True)
  with tempfile.TemporaryDirectory(dir=parent) as tmp:
@@ -292,6 +328,7 @@ def main():
   s.close()
   test_submappers(out)
   test_discrete(out)
+  test_mmc3_boards(out)
   # Baseline mapper construction and real MMC1/MMC3 register banking.
   for mapper,banks in [(1,4),(3,1),(4,4),(7,2)]:
    path=out/f'mapper-{mapper}.nes';image,_=fixture(mapper,banks,1);path.write_bytes(image);rpc=Rpc(path);rpc.call('emulator.start');rpc.close()

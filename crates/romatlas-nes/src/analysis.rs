@@ -194,9 +194,11 @@ pub fn discover(
                 && i.references.iter().any(|r| {
                     r["indirect"] == true
                         || r["indexed"] == true
-                        || r["cpu_address"]
-                            .as_u64()
-                            .is_some_and(|v| v >= 0x8000 || (rom.info.mapper == 34 && v == 0x7ffd))
+                        || r["cpu_address"].as_u64().is_some_and(|v| {
+                            v >= 0x8000
+                                || (rom.info.mapper == 34 && v == 0x7ffd)
+                                || (rom.info.mapper == 47 && v >= 0x6000)
+                        })
                 }))
             && !rom.fixed_prg();
         if !changes_banks {

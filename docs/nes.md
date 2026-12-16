@@ -37,6 +37,9 @@ submapper 0. The debugger keeps the original header and full image SHA-256.
 | 11, 66 | 0 | Color Dreams (conflict-free default for Free Fall), GxROM (bus conflicts) |
 | 13 | 0 | CPROM, fixed 32 KiB PRG, conflicts, 16 KiB CHR RAM implied for iNES |
 | 69 | 0 | Sunsoft FME-7/5B with CHR ROM. iNES assumes 8 KiB PRG RAM. |
+| 47 | 0 | MMC3 multicart, paired 128 KiB halves of both ROMs. $6000–$7FFF selects the half only when $A001 enables writes. |
+| 118 | 0 | TxSROM, CHR A17 selects CIRAM. iNES assumes 8 KiB PRG RAM. |
+| 119 | 0 | TQROM, CHR bank bit 6 selects 8 KiB RAM (implied for iNES) alongside up to 64 KiB ROM. |
 | 206 | 0 | Namco 108 |
 
 On conflicting boards the latch receives the written value ANDed with the

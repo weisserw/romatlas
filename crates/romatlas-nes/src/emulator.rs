@@ -180,7 +180,7 @@ impl Emulator {
         ensure!(
             matches!(
                 (rom.info.mapper, rom.info.submapper),
-                (0 | 9 | 11 | 13 | 66 | 69 | 206, 0)
+                (0 | 9 | 11 | 13 | 47 | 66 | 69 | 118 | 119 | 206, 0)
                     | (1, 0 | 5)
                     | (2 | 3 | 7 | 34, 0..=2)
                     | (4, 0 | 1 | 3)
@@ -231,6 +231,20 @@ impl Emulator {
                     && (8..=128).contains(&chr)
                     && chr_ram == 0
                     && matches!(ram, 0 | 7 | 0x70)
+            }
+            47 | 118 | 119 if rom.bytes[6] & 8 != 0 => false,
+            47 => prg == 256 && chr == 256 && ram == 0 && chr_ram == 0,
+            118 => {
+                (32..=512).contains(&prg)
+                    && (8..=128).contains(&chr)
+                    && chr_ram == 0
+                    && matches!(ram, 0 | 7 | 0x70)
+            }
+            119 => {
+                (32..=512).contains(&prg)
+                    && (8..=64).contains(&chr)
+                    && ram == 0
+                    && (!rom.info.nes2 || chr_ram == 7)
             }
             69 => {
                 prg <= 512

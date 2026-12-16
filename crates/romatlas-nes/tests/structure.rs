@@ -146,3 +146,20 @@ fn cprom_ines_has_fixed_prg_but_nes2_requires_four_chr_pages() {
     bytes[11] = 7;
     assert!(Emulator::from_rom(Rom::from_bytes(bytes).unwrap()).is_err());
 }
+
+#[test]
+fn multicart_outer_writes_end_static_bank_propagation() {
+    for address in [0x6000_u16, 0x7fff, 0x5fff] {
+        let mut bytes = rom(15).bytes;
+        bytes[7] = 0x20;
+        bytes[4] = 16;
+        bytes[5] = 32;
+        bytes.resize(16 + 512 * 1024, 0);
+        bytes[16..20].copy_from_slice(&[0x8d, address as u8, (address >> 8) as u8, 0x60]);
+        let image = Rom::from_bytes(bytes).unwrap();
+        let result=romatlas_nes::analysis::discover(&image,&Mapping::new(&image),
+            &serde_json::json!({"entrypoints":[{"offset":16,"cpu_address":0x8000,"context":{"prg_banks":[0,1,14,15]}}]}),
+            &Default::default(),&Default::default()).unwrap();
+        assert_eq!(result["total"], if address < 0x6000 { 2 } else { 1 });
+    }
+}

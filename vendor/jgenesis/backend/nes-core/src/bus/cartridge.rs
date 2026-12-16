@@ -620,6 +620,7 @@ impl INesHeader {
                     8 * 1024
                 }
             }
+            (ChrType::ROM, _) if mapper_number == 119 => 8192,
             (ChrType::ROM, _) => 0,
         };
 
@@ -697,7 +698,7 @@ fn determine_prg_ram_size(header: &[u8], mapper_number: u16, format: FileFormat)
     // Default to 64KB for MMC5, 8KB for all other mappers
     let default_ram_size = match mapper_number {
         5 => 64 * 1024,
-        9 | 11 | 13 | 66 => 0,
+        9 | 11 | 13 | 47 | 66 | 119 => 0,
         _ => 8 * 1024,
     };
     prg_ram_size.unwrap_or(default_ram_size)
@@ -792,7 +793,7 @@ pub(crate) fn from_ines_file(
                 header.sub_mapper_number,
             ),
         }),
-        4 | 76 | 88 | 95 | 154 | 206 => Mapper::Mmc3(MapperImpl {
+        4 | 47 | 76 | 88 | 95 | 118 | 119 | 154 | 206 => Mapper::Mmc3(MapperImpl {
             cartridge,
             data: Mmc3::new(
                 header.chr_type,
