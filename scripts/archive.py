@@ -416,6 +416,9 @@ def editorial_status(work, meta, rom):
         reasons.append(f"{regions_without_units} code regions have no reviewed units")
     if not editorial_ok:
         reasons.append("final editorial audit is pending")
+    issue = phase.naming_issue(phase_dir / "source")
+    if issue:
+        reasons.append(issue)
     return {
         "complete": not reasons,
         "reviewed_regions": reviewed_regions,

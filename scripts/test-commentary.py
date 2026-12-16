@@ -43,7 +43,8 @@ with tempfile.TemporaryDirectory(prefix="romatlas-commentary-") as temporary:
     for required in ["Preserve valid prior review credit",
                      "fully commented and labeled listing", "ALL currently classified source",
                      "source readability separately", "clear, light prose", "ordinary tentative prose", "not an early exit",
-                     "At final acceptance", "mandatory whole-source reread",
+                     "Never embed CPU addresses or file offsets", "otherwise have to infer",
+                     "simple helper", "At final acceptance", "mandatory whole-source reread",
                      "Do not repeatedly rebuild", "Keep unreviewed work"]:
         assert required in prompt
     assert "A small repair, useful finding or prepared lead is not a stop condition" in prompt
@@ -81,6 +82,12 @@ with tempfile.TemporaryDirectory(prefix="romatlas-commentary-") as temporary:
                              "summary": "Enter synthetic loop", "source": ["bank_000.asm:1"]}]
     review["editorial_audit"] = {"status": "reviewed", "notes": "Synthetic lifecycle acceptance"}
     (phase / "review.json").write_text(json.dumps(review))
+    # Generated phase-one labels are fine for fidelity, but require editorial names.
+    bank.write_text(bank.read_text().replace("code_00_0100", "StartGame_Jump_0100"))
+    call("python3", SCRIPT, "verify", work)
+    failure = call("python3", SCRIPT, "audit", work, ok=False)
+    assert "bank_000.asm:" in failure.stderr and "StartGame_Jump_0100" in failure.stderr
+    bank.write_text(bank.read_text().replace("StartGame_Jump_0100", "StartGame"))
     final = json.loads(call("python3", SCRIPT, "audit", work).stdout)
     assert final["byte_identical"] and final["reviewed_units"] == 1
     review["regions"][0]["length"] += 1
@@ -100,6 +107,15 @@ with tempfile.TemporaryDirectory(prefix="romatlas-commentary-") as temporary:
     spec.loader.exec_module(module)
     source = base / "include checks"
     source.mkdir()
+    (source / "symbols.inc").write_text(
+        "; OldName_8312:\nPlayer2_Fade:\nCounter16 = $832A\nDEF Stage3 EQU $C000\n"
+        '    .byte "Jump_8312:"\n    bne CopyPalette\n')
+    assert module.naming_issue(source) is None
+    (source / "symbols.inc").write_text(
+        "    @Repeat_ABAE:\nDEF Health_c012 EQU $c012\n"
+        "RAM002F = $2F\nregion_01c127:\n.proc Copy_8000_Exit\n")
+    issue = module.naming_issue(source)
+    assert "5 address-like" in issue and "symbols.inc:2 Health_c012" in issue
     (source / "game.asm").write_text('INCLUDE "helper.asm"\n')
     (source / "helper.asm").write_text('INCLUDE "game.asm"\n')
     try:

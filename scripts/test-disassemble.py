@@ -159,6 +159,7 @@ with tempfile.TemporaryDirectory(prefix="romatlas-workspaces-") as temporary:
     commentary = (work / "prompts/commentary.txt").read_text()
     for required in ["ALL currently classified source", "Preserve valid", "prior review credit",
                      "previous commentary under", "ordinary tentative prose",
+                     "including suffixes", "one useful detail", "Keep simple helpers brief",
                      "not a small repair pass", "Reserve audit", "invalidate affected records only"]:
         assert required in commentary
     assert "(???)" not in commentary

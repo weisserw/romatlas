@@ -27,8 +27,7 @@ RAM variable names, object-field offsets and constants used consistently in oper
 Comments explain purpose, algorithms, inputs/outputs, state changes and relevant
 bank/format constraints; they need not paraphrase every instruction. When game
 meaning is unknown, name the established mechanical role and explain the remaining
-uncertainty nearby. Do not invent meanings or treat an address-only label or raw
-address as an adequate explanation of an understood role.
+uncertainty nearby. Never invent game meanings to make a name more specific.
 
 Before falling back to generic data, make a practical attempt to identify its role:
 inspect available references and consumers, nearby code and labels, and obvious
@@ -60,14 +59,23 @@ Use descriptive routine, branch, RAM variable and constant names wherever useful
 Accept the best coherent static interpretation from instructions, callers and
 consumers; runtime proof and the original author's exact intent are not required.
 Replace numeric operands with symbols when their roles are understood, preserving
-exact values. Keep address-based identifiers where roles remain unknown. Explain
-purpose and algorithms rather than translating instructions. Document formats,
-units, bounds, bank context and consumers once, near the relevant structure.
-Write clear, light prose: short functional comments in natural language, with
-only the detail needed to understand purpose, behavior or a material assumption.
-Avoid compressed address-heavy shorthand and mechanical opcode narration.
-Rewrite existing explanations rather
-than stacking duplicate old/new comments; remove redundant opcode paraphrases.
+exact values. Never embed CPU addresses or file offsets in routine, branch, data,
+RAM, field or constant names, even as suffixes on descriptive names. Distinguish
+similar paths by their condition, effect or destination. For example, use
+CopyDamagePalette and RestoreNormalPalette instead of CopyPalette_8312 and
+CopyPalette_8340. Use local scope where supported. Keep meaningful numbers such
+as player slots and bit widths. Addresses belong in operands, comments or evidence.
+
+Write clear, light prose. Open each routine with its purpose. For a nontrivial
+routine, add a short sentence explaining the most useful detail a reader would
+otherwise have to infer, such as why a value wraps, who consumes a result or
+which state must survive a call. For example, "Stage the next palette. The NMI
+handler copies it to video memory during blanking."
+Only include details supported by the code or evidence. Within longer routines,
+put a brief note at a surprising branch or change of strategy. A simple helper
+can stay at one line. Skip filler, opcode narration and repeats of the label.
+Document formats, units, bounds, bank context and consumers once, near the
+relevant structure. Revise existing comments in place to avoid duplication.
 
 Use ordinary tentative prose for material hypotheses, e.g. 'Probably selects the
 landing animation; also called during damage recovery.' Separate exact mechanics
@@ -296,7 +304,8 @@ rgbfix header changes. Do not use make's default game.gb target as fidelity proo
 read refreshes reading-after.asm by expanding .asm includes in source order; it
 retains hardware/constants includes and binary-asset references. It is a reading
 copy, not a separate build target. reading-before.asm is frozen at preparation.
-audit checks full-ROM inventory, reviewed entries/units and editorial notes, then
+audit checks full-ROM inventory, reviewed entries/units, editorial notes and
+address-like symbol definitions in assembly source and includes, then
 performs a fresh verification and refreshes the reading copy. It cannot measure
 whether explanations are good: the agent must perform that editorial review.
 
@@ -353,6 +362,43 @@ def verify(work, meta, rom):
     return result
 
 
+# Match definitions, not references, numeric operands, quoted text or comments.
+SYMBOL = r"[.!@_a-zA-Z][\w.@]*"
+DEFINITION = re.compile(
+    rf"\s*(?:\.(?:proc|define|def|equ|set)\s+({SYMBOL})\b|"
+    rf"(?:(?:re)?def\s+)?({SYMBOL})\s*(?::|=|\b(?:equ|equs|set)\b))", re.I)
+ADDRESS_TOKEN = re.compile(
+    r"(?:^|_)(?:(?:ram|rom|wram|sram|addr|loc|sub|func|byte|word|off|data|region)_?)?"
+    r"(?:0x)?([0-9a-f]{4,6}|[0-9a-f]{8})(?=_|$)", re.I)
+
+
+def naming_issue(source):
+    """Report common address tags without trying to judge semantic quality."""
+    examples = []
+    count = 0
+    for path in sorted(source.rglob("*")):
+        if path.suffix.lower() not in {".asm", ".inc"} or not path.is_file():
+            continue
+        for number, line in enumerate(path.read_text().splitlines(), 1):
+            definition = DEFINITION.match(line)
+            if not definition:
+                continue
+            name = definition[1] or definition[2]
+            # Allow ordinary words such as Fade and Face in descriptive names.
+            for match in ADDRESS_TOKEN.finditer(name.lstrip(".!@")):
+                token = match[1]
+                if token.isalpha() and not token.isupper():
+                    continue
+                count += 1
+                if len(examples) < 5:
+                    examples.append(f"{path.relative_to(source)}:{number} {name}")
+                break
+    if count:
+        return (f"{count} address-like symbol definitions. Rename by role, condition or effect. "
+                + ", ".join(examples))
+    return None
+
+
 def audit(work, meta, rom):
     phase = work / "commentary"
     manifest = json.loads((phase / "manifest.json").read_text())
@@ -387,6 +433,9 @@ def audit(work, meta, rom):
     editorial = review.get("editorial_audit", {})
     if editorial.get("status") != "reviewed" or not editorial.get("notes", "").strip():
         raise ValueError("final editorial audit is pending")
+    issue = naming_issue(phase / "source")
+    if issue:
+        raise ValueError(issue)
     result = verify(work, meta, rom)
     (phase / "reading-after.asm").write_text(reading(phase / "source"))
     result.update(reviewed_regions=len(expected), reviewed_units=units, editorial_audit=True)

@@ -137,7 +137,8 @@ shared archive root:
   failure, and the summary asks you to rerun later. Locks are released
   automatically when a runner exits; the lock files are empty and harmless.
   `atlas/.batch-claims/` is git-ignored.
-- Before research, a runner looks for an existing `*/SHA256/archive.json` or
+- Before research, a runner checks NES manifests for the same ROM digest.
+  For other platforms it looks for `*/SHA256/archive.json` or
   `*/*/SHA256/archive.json` under the archive root. If one exists, from either
   runner or an earlier state directory, the job is recorded as
   `archived_existing` with the archive path and skipped. It is never
@@ -288,9 +289,11 @@ Before handoff, the coordinator writes `workspace/archive-options.json`:
 These are additional final Markdown documents and explicit scratch omissions under
 the existing archive policy. The archive script still validates the selection,
 source, maps and byte-identical restoration; unknown documents produce an explicit
-validation failure for the archive-repair stage rather than being silently dropped. By default, archives go to `atlas/PLATFORM/game-slug/FULL_SHA256`, using the
-existing archive script’s standard destination. An explicit external
-`--archives DIRECTORY` override uses `DIRECTORY/game-slug/FULL_SHA256`. The archive
+validation failure for the archive-repair stage rather than being silently dropped.
+
+NES archives go to `atlas/nes/game-slug/`. Give variants distinct filenames that
+produce different slugs. Other platforms use `atlas/PLATFORM/game-slug/FULL_SHA256`.
+An external `--archives DIRECTORY` replaces the platform directory with `DIRECTORY`. The archive
 records editorial completion separately. Only a successful exact-source,
 byte-identical archive allows `--cleanup` to delete this job's workspace. Without
 `--cleanup`, workspaces remain available. Research, job state and runner logs are
@@ -356,12 +359,11 @@ strings for the public README. The archive repair prompt also requests these
 fields for older workspaces. The archiver stores them in `archive.json` and
 generates the guide before computing checksums and verifying restoration.
 
-For the repository archive, publishing a game also refreshes the version lists
-and [Total NES Disassembly index](../atlas/nes/README.md). A directory lock
+For the repository archive, publishing a game also refreshes the [Total NES Disassembly index](../atlas/nes/README.md). A directory lock
 serializes these updates across queues. Custom output roots receive standalone
 guides without repository navigation.
 
 To correct a title or description, edit `game` in the relevant NES
 `archive.json`, then run `python3 scripts/nes_readmes.py` from the repository
 root. This regenerates the guides, README checksums and navigation without ROMs.
-Editing a fingerprint README directly would invalidate its archive checksum.
+Editing a game README directly would invalidate its archive checksum.

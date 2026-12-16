@@ -75,7 +75,8 @@ with tempfile.TemporaryDirectory(prefix="romatlas-archive-") as temporary:
     assert retained(partial_restore / "source") == retained(work / "commentary/source")
     source = work / "commentary/source"
     bank = source / "bank_000.asm"
-    bank.write_text("; A synthetic entry with an intentional uncertainty (?).\n" + bank.read_text().replace("jp $0150", "jp SyntheticEntry"))
+    program = bank.read_text().replace("code_00_0100", "StartGame").replace("jp $0150", "jp SyntheticEntry")
+    bank.write_text("; A synthetic entry with an intentional uncertainty (?).\n" + program)
     (source / "synthetic_constants.inc").write_text("; Author-defined constant.\nDEF SyntheticEntry EQU $0150\n")
     game = source / "game.asm"
     game.write_text('INCLUDE "synthetic_constants.inc"\n' + game.read_text())
@@ -88,6 +89,13 @@ with tempfile.TemporaryDirectory(prefix="romatlas-archive-") as temporary:
                              "status": "reviewed", "summary": "Synthetic entry", "source": ["bank_000.asm:1"]}]
     review["editorial_audit"] = {"status": "reviewed", "notes": "Synthetic complete editorial pass"}
     review_path.write_text(json.dumps(review))
+    # A hand-edited review cannot bypass the final naming check.
+    constants = source / "synthetic_constants.inc"
+    original_constants = constants.read_text()
+    constants.write_text(original_constants + "DEF Retry_0150 EQU $0150\n")
+    status = archive.editorial_status(work, json.loads((work / "workspace.json").read_text()), owned)
+    assert not status["complete"] and "Retry_0150" in status["reasons"][0]
+    constants.write_text(original_constants)
     scratch = work / "analysis/raw-results.json"
     scratch.write_text(json.dumps({"bytes": list(data)}))
     (work / "analysis/toolkit-issues.md").write_text("EXCLUDED TOOLKIT ISSUE\n")

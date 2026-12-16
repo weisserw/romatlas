@@ -89,6 +89,10 @@ leaves toolkit fixes for later.
 At the end of each pass, including a blocked handoff, the agent summarizes findings and
 links the report, or explicitly says "no toolkit issues found" when empty.
 
+For an unattended sequential directory queue with existing-disassembly research,
+real Codex goals or Claude Code headless sessions, archive validation and optional cleanup, see
+[batch disassembly](docs/batch-disassembly.md).
+
 ## 4. Continue later
 
 Read `goal.md` again in the same workspace. Resume the phase and round recorded in
@@ -131,10 +135,16 @@ Use descriptive symbols and the best coherent static interpretation. Write clear
 prose: short functional comments with useful detail, avoiding compressed address-heavy
 shorthand and mechanical opcode narration. Runtime proof or original-author certainty is
 not required for semantic names. Use ordinary tentative prose for significant
-hypotheses; graded question marks are not required. Keep numeric identifiers where roles
-remain unknown, revise incorrect interpretations, and replace redundant comments rather
-than stacking explanations. Structural classification still requires its original
-evidence standards.
+hypotheses. Give nontrivial routines a short follow-up sentence about a key
+mechanism or consequence. Explain a surprising step where it occurs. One line
+can cover a simple helper. Avoid speculation and repetition.
+
+Keep addresses and file offsets out of symbol names, even as suffixes. Use
+the known mechanical role when the game meaning is uncertain. Distinguish
+similar branches by condition or effect. Meaningful numbers such as player
+slots and bit widths are fine. The final commentary audit flags common address
+patterns in definitions. Review other names and comment quality by hand.
+Structural classification still requires its original evidence standards.
 
 Hand off only after current-source readability is complete and a fresh rebuild passes.
 An interruption leaves a resumable commentary phase; it does not permit skipping to
@@ -197,8 +207,9 @@ From this repository, archive the current commentary workspace:
 python3 scripts/archive.py archive /root/rom-work/game --name game
 ```
 
-The default destination is `atlas/<platform>/game/<full-rom-sha256>/` (`gb` for Game
-Boy/Color). Use a lowercase, hyphenated game name; without `--name`, the workspace
+NES archives go to `atlas/nes/game/`. Give each variant a distinct name with
+`--name`, such as `game-rev-b`. Other platforms use
+`atlas/<platform>/game/<full-rom-sha256>/` (`gb` for Game Boy/Color). Use a lowercase, hyphenated game name; without `--name`, the workspace
 directory name is used. `--output DIRECTORY` selects an explicit archive directory. An
 existing archive is replaced in full only after the new result passes validation,
 exact-source restoration and byte-identical rebuilding. Failure preserves the previous
@@ -246,11 +257,9 @@ workflow is reproduced internally, so your supplied ROM may have a different fil
 with `ok`, `exact_source` and `byte_identical` all true; errors return JSON on stderr
 and exit 1. The original workspace is unnecessary.
 
-For NES, pass either the fingerprint directory or the game directory, e.g.
-`atlas/nes/10-yard-fight`. An exact fingerprint takes priority. Otherwise restore
-accepts a unique match on the SHA-256 of all bytes after the 16-byte header,
+For NES, pass the game directory for your revision, such as
+`atlas/nes/10-yard-fight`. Restore matches all bytes after the 16-byte header,
 including any trainer and trailing data. The trainer and PRG/CHR layout must agree.
-For ambiguous matches, choose a fingerprint directory explicitly.
 
 With a different header, restore verifies the archived image and source first,
 then puts the supplied image in `source/image.nes` and verifies a second assembly

@@ -63,6 +63,9 @@ routines, branches and data structures and use consistent variable/field/constan
 symbols. Each round completes the current readability backlog; final acceptance
 addresses remaining naming/comment gaps even in previously reviewed ranges. Unknown
 meanings must have useful mechanical descriptions and explicit uncertainty.
+Check for address-derived names, including suffixes on descriptive symbols.
+For nontrivial routines, look for a brief explanation of the key mechanism or
+consequence alongside the purpose. Simple helpers can stay at one line.
 
 Commentary handoff gate: the worker must finish readable explanations and consistent
 symbols across ALL currently classified source, including older backlog. A small
