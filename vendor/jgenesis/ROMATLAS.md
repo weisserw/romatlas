@@ -55,3 +55,8 @@ for the Free Fall variant. See docs/nes.md for iNES defaults.
 MMC3 variants share the existing A12 IRQ counter. Local changes preserve raw
 CHR address lines for TxSROM CIRAM and TQROM RAM selection, allocate TQROM
 RAM alongside ROM and gate mapper 47's paired outer bank through $A001.
+
+MMC5 inspection shares the core's PRG and register translation but leaves
+PCM, vector and scanline effects to hardware reads. ROMAtlas honors NES 2.0
+zero-RAM layouts, selects physical SRAM chips even in 16 KiB modes, retains
+only the battery chip of mixed boards and instruments ExRAM separately.

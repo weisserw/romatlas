@@ -33,6 +33,7 @@ submapper 0. The debugger keeps the original header and full image SHA-256.
 | 2, 3, 7 | 0, 1, 2 | UxROM, CNROM, AxROM. Submapper 1 disables bus conflicts and 2 enables them. The default enables them on CNROM only. |
 | 4 | 0, 1, 3 | MMC3, MMC6 with 1 KiB internal RAM, MC-ACC respectively |
 | 34 | 0, 1, 2 | NINA-001 on 1, BNROM on 2. Submapper 0 selects NINA-001 above 8 KiB CHR ROM and BNROM otherwise. |
+| 5 | 0 | MMC5 with CHR ROM up to 256 KiB, four PRG modes, ExRAM and split sprite/background banking |
 | 9 | 0 | MMC2, two independent graphics latches. iNES defaults to no PRG RAM. |
 | 11, 66 | 0 | Color Dreams (conflict-free default for Free Fall), GxROM (bus conflicts) |
 | 13 | 0 | CPROM, fixed 32 KiB PRG, conflicts, 16 KiB CHR RAM implied for iNES |
@@ -47,6 +48,17 @@ currently mapped ROM byte. See the NESdev references for
 [NES 2.0 submappers](https://www.nesdev.org/wiki/Submapper),
 [MMC6 RAM protection](https://www.nesdev.org/wiki/MMC6) and
 [mapper 34](https://www.nesdev.org/wiki/INES_Mapper_034).
+
+MMC5 follows [NESdev's SRAM chip selection](https://www.nesdev.org/wiki/MMC5).
+NES 2.0 supports no RAM, one 8 or 32 KiB chip (volatile or battery),
+or two 8 KiB chips with only the first battery backed. Bit 2 selects
+the chip. An absent chip leaves the window disabled. For iNES, byte 8
+selects 1, 2, 4 or 8 banks. Zero defaults to 64 KiB because iNES cannot
+reliably identify the board. The battery flag retains the first 8 KiB
+of a two-chip 16 KiB layout or the entire allocation otherwise.
+Snapshots retain both kinds. Reset discards volatile contents.
+The pinned core approximates scanline detection and expansion sound.
+Vertical splits and hardware-specific ExRAM corruption remain unverified.
 
 Other combinations and trainer execution fail explicitly. Runtime PRG and CHR
 ROM sizes must be powers of two and use linear size encoding. NES 2.0 images
@@ -69,8 +81,12 @@ RTC/host-time behavior is absent.
 
 `emulator.memory` accepts CPU mapped space or PPU mapped space plus address and
 length (at most 4096 in RPC). CPU I/O peeks fail explicitly; they never read/clear
-hardware registers. `emulator.physical_memory` requires backing space: rom (whole
-file), ram, prg_ram, chr_ram, vram, palette, oam, prg_rom or chr_rom. Physical file
+hardware registers. MMC5 cartridge registers $5010, $5015, $5204–$5206
+support immutable reads, including pending flags. Other MMC5 register
+peeks fail. NMI vector and sample reads have effects only during execution.
+PPU inspection uses a detached bus copy.
+`emulator.physical_memory` requires backing space: rom (whole file), ram,
+prg_ram, chr_ram, vram, palette, oam, prg_rom, chr_rom or MMC5 exram (1 KiB). Physical file
 ROM offsets include the header/trainer. Mapped CPU RAM aliases collapse onto the
 2 KiB backing. PPU reads in traces have origin ppu; unresolved PPU mappings remain
 PPU addresses. Writes to mapper registers stay CPU addresses, never immutable ROM.
@@ -117,9 +133,13 @@ survive save/load. Maps contain no ROM byte payloads. Uploaded execution views a
 currently rejected; RAM execution does not prove immutable upload origins.
 
 prg_banks holds effective physical 8 KiB PRG banks for the four CPU windows
-$8000/$A000/$C000/$E000. Mapper 69 adds optional `prg_6000` for $6000–$7FFF.
+$8000/$A000/$C000/$E000. Mappers 5 and 69 add optional `prg_6000` for $6000–$7FFF.
 Values are `{"rom":2}`, `{"ram":0}` (physical 8 KiB indices) or `"disabled"`.
-An absent field leaves that window unknown. RAM fetches provide no ROM coverage.
+Only mapper 69 can select ROM there. MMC5 also supplies a parallel
+`prg_ram_banks` array for the four high slots. When present, a null entry
+in both arrays means disabled. A physical RAM bank excludes ROM in that
+slot. Older maps without this array retain unknown null slots.
+An absent `prg_6000` field leaves that window unknown. RAM fetches provide no ROM coverage.
 NROM, CNROM, CPROM and fixed 32 KiB MMC1 submapper 5 can
 resolve static aliases without explicit banks. Other boards require context. Context must resolve every instruction and
 operand byte to the specified physical file region. The decoder covers all 256

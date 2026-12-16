@@ -103,6 +103,20 @@ impl Rom {
             .get(offset..offset.checked_add(length).context("range overflow")?)
             .context("range outside image")
     }
+    // Bounds for the switchable RAM windows represented by Context.
+    pub(crate) fn window_ram_size(&self) -> u64 {
+        if self.info.nes2 {
+            let size = |shift| if shift == 0 { 0 } else { 64_u64 << shift };
+            size(self.bytes[10] >> 4) + size(self.bytes[10] & 15)
+        } else if self.info.mapper == 5 {
+            match self.bytes[8] {
+                0 => 65536,
+                banks => u64::from(banks) * 8192,
+            }
+        } else {
+            8192
+        }
+    }
     pub(crate) fn fixed_prg(&self) -> bool {
         matches!(self.info.mapper, 0 | 3 | 13)
             || (self.info.mapper, self.info.submapper, self.info.prg_size) == (1, 5, 32768)

@@ -18,10 +18,7 @@ fn observed(a: &Address) -> Option<View> {
 }
 fn compatible(a: Context, b: Context) -> bool {
     (a.prg_6000.is_none() || b.prg_6000.is_none() || a.prg_6000 == b.prg_6000)
-        && a.prg_banks
-            .iter()
-            .zip(b.prg_banks)
-            .all(|(a, b)| a.is_none() || b.is_none() || *a == b)
+        && (0..4).all(|i| a.slot(i).is_none() || b.slot(i).is_none() || a.slot(i) == b.slot(i))
 }
 pub fn discover(
     rom: &Rom,
@@ -198,6 +195,7 @@ pub fn discover(
                             v >= 0x8000
                                 || (rom.info.mapper == 34 && v == 0x7ffd)
                                 || (rom.info.mapper == 47 && v >= 0x6000)
+                                || (rom.info.mapper == 5 && matches!(v, 0x5100 | 0x5113..=0x5117))
                         })
                 }))
             && !rom.fixed_prg();

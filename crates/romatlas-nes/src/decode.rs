@@ -23,6 +23,23 @@ pub struct Context {
     pub prg_banks: [Option<u32>; 4],
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub prg_6000: Option<Backing>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub prg_ram_banks: Option<[Option<u32>; 4]>,
+}
+
+impl Context {
+    pub(crate) fn slot(self, slot: usize) -> Option<Backing> {
+        match (
+            self.prg_banks[slot],
+            self.prg_ram_banks.map(|banks| banks[slot]),
+        ) {
+            (Some(_), Some(Some(_))) => None,
+            (Some(bank), _) => Some(Backing::Rom(bank)),
+            (None, Some(Some(bank))) => Some(Backing::Ram(bank)),
+            (None, Some(None)) => Some(Backing::Disabled),
+            (None, None) => None,
+        }
+    }
 }
 #[derive(Clone, Debug, Serialize)]
 pub struct Instruction {

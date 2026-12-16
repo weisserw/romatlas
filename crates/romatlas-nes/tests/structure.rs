@@ -163,3 +163,37 @@ fn multicart_outer_writes_end_static_bank_propagation() {
         assert_eq!(result["total"], if address < 0x6000 { 2 } else { 1 });
     }
 }
+
+#[test]
+fn mmc5_stops_at_prg_registers_and_keeps_ram_out_of_rom_views() {
+    use romatlas_nes::mapping::resolve;
+    for address in [0x5100_u16, 0x5113, 0x5114, 0x5115, 0x5116, 0x5117, 0x5205] {
+        let mut bytes = rom(5).bytes;
+        bytes[5] = 1;
+        bytes[7] = 8;
+        bytes[10] = 7;
+        bytes.resize(16 + 40960, 0);
+        bytes[16..20].copy_from_slice(&[0x8d, address as u8, (address >> 8) as u8, 0x60]);
+        let image = Rom::from_bytes(bytes).unwrap();
+        let ctx: Context = serde_json::from_value(serde_json::json!({
+            "prg_banks":[null,null,null,0],"prg_ram_banks":[0,null,null,null],
+            "prg_6000":{"ram":0}
+        }))
+        .unwrap();
+        assert_eq!(resolve(&image, 0x8001, ctx), resolve(&image, 0x6001, ctx));
+        assert_eq!(resolve(&image, 0x8001, ctx).unwrap().space, "prg_ram");
+        assert_eq!(resolve(&image, 0xa000, ctx), None);
+        let mut conflict = ctx;
+        conflict.prg_banks[0] = Some(0);
+        assert_eq!(resolve(&image, 0x8001, conflict), None);
+        let result = romatlas_nes::analysis::discover(
+            &image,
+            &Mapping::new(&image),
+            &serde_json::json!({"entrypoints":[{"offset":16,"cpu_address":0xe000,"context":ctx}]}),
+            &Default::default(),
+            &Default::default(),
+        )
+        .unwrap();
+        assert_eq!(result["total"], if address == 0x5205 { 2 } else { 1 });
+    }
+}

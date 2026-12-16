@@ -9,8 +9,10 @@ PRG ROM, CHR ROM, CPU RAM, cartridge RAM, PPU VRAM, OAM and palette are separate
 spaces. CPU aliases are not physical identities. For banked code supply effective
 physical 8 KiB PRG bank indices in context.prg_banks for CPU slots $8000/$A000/
 $C000/$E000; mapper register values are not bank indices. Static supported entry
-contracts may establish context. On mapper 69 also record context.prg_6000
+contracts may establish context. On mappers 5 and 69 also record context.prg_6000
 for ROM, RAM or disabled access at $6000-$7FFF (see docs/nes.md).
+On MMC5 inspect prg_ram_banks alongside prg_banks. Writes to $5100 and
+$5113-$5117 invalidate static PRG context. Keep ExRAM distinct from PRG RAM.
 RAM execution does not establish ROM identity. Unknown banks remain unresolved locally.
 6502 instruction lengths do not depend on status flags. All official and
 unofficial opcode lengths decode; ambiguous unofficial encodings use exact byte
@@ -26,7 +28,7 @@ emulator.step and immutable inspection. RAM execution does not prove a ROM uploa
 origin. Native helpers in romatlas-port::nes are independent MIT code; do not
 copy GPL core code into the native runtime. Baseline debugger targets NTSC,
 standard controllers and the mapper/submapper combinations in docs/nes.md
-(mappers 0/1/2/3/4/7/9/11/13/34/47/66/69/118/119/206). Preserve NES 2.0 board metadata. NINA-001
+(mappers 0/1/2/3/4/5/7/9/11/13/34/47/66/69/118/119/206). Preserve NES 2.0 board metadata. NINA-001
 can change PRG banks via $7FFD. Mapper 47 can switch PRG and CHR together via
 $6000-$7FFF. On 118 check CHR mode for nametables. On 119 distinguish CHR RAM
 from CHR ROM in the same pattern table. Other combinations fail explicitly. No full hardware/game compatibility claim follows.

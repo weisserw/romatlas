@@ -6,6 +6,7 @@ use crate::apu::pulse::{PulseChannel, SweepStatus};
 use crate::bus::cartridge::mappers::{BankSizeKb, CpuMapResult};
 use crate::bus::cartridge::{Cartridge, MapperImpl};
 use bincode::{Decode, Encode};
+use jgenesis_common::romatlas_debug::binding;
 use jgenesis_common::frontend::TimingMode;
 use jgenesis_common::num::GetBit;
 
@@ -26,7 +27,12 @@ impl PrgBankingMode {
     ) -> CpuMapResult {
         let is_rom = bank_number.bit(7);
 
-        if !is_rom && prg_ram_len == 16 * 1024 && bank_size == BankSizeKb::Eight {
+        if !is_rom && (prg_ram_len == 0
+            || (matches!(prg_ram_len, 8192 | 32768) && bank_number.bit(2)))
+        {
+            return CpuMapResult::None;
+        }
+        if !is_rom && prg_ram_len == 16 * 1024 {
             // Every MMC5 cartridge with 16KB of PRG RAM has it split across two 8KB chips
             // Bank bit 2 is used as a chip select; other bank bits do nothing
             let bank: u8 = bank_number.bit(2).into();
@@ -440,7 +446,7 @@ impl ScanlineCounter {
             self.scanline_tile_byte_fetches = 4;
         }
 
-        self.cpu_ticks_no_read += 1;
+        self.cpu_ticks_no_read = self.cpu_ticks_no_read.saturating_add(1);
     }
 }
 
@@ -540,10 +546,8 @@ impl PcmChannel {
         }
     }
 
-    fn read_control(&mut self) -> u8 {
-        let control = (u8::from(self.irq_pending) << 7) | self.mode.bit();
-        self.irq_pending = false;
-        control
+    fn control(&self) -> u8 {
+        (u8::from(self.irq_pending) << 7) | self.mode.bit()
     }
 
     fn process_cpu_read(&mut self, address: u16, value: u8) {
@@ -597,7 +601,7 @@ impl Mmc5 {
             extended_ram: [0; 1024],
             extended_ram_mode: ExtendedRamMode::ReadOnly,
             prg_banking_mode: PrgBankingMode::Mode3,
-            prg_bank_registers: [0xFF; 5],
+            prg_bank_registers: [0, 0xFF, 0xFF, 0xFF, 0xFF],
             chr_mapper: ChrMapper::new(),
             nametable_mappings: [NametableMapping::VramPage0; 4],
             fill_mode_tile_data: 0,
@@ -618,6 +622,12 @@ impl Mmc5 {
     }
 }
 
+fn exram_index(address: u16) -> usize {
+    let offset = address & 0x03FF;
+    binding(Some(("exram", offset.into())));
+    offset as usize
+}
+
 impl MapperImpl<Mmc5> {
     pub(crate) fn process_ppu_ctrl_update(&mut self, value: u8) {
         self.data.chr_mapper.process_ppu_ctrl_update(value);
@@ -631,25 +641,21 @@ impl MapperImpl<Mmc5> {
         self.data.chr_mapper.next_access_from_ppu_data = true;
     }
 
-    fn read_internal_register(&mut self, address: u16, cpu_open_bus: u8) -> u8 {
-        match address {
-            0x5010 => self.data.pcm_channel.read_control(),
+    fn peek_register(&self, address: u16) -> Option<u8> {
+        Some(match address {
+            0x5010 => self.data.pcm_channel.control(),
             0x5015 => {
                 (u8::from(self.data.pulse_channel_2.length_counter() != 0) << 1)
                     | u8::from(self.data.pulse_channel_1.length_counter() != 0)
             }
             0x5204 => {
-                log::trace!("Scanline IRQ status register read, clearing IRQ pending flag");
-
-                let result = (u8::from(self.data.scanline_counter.irq_pending) << 7)
-                    | (u8::from(self.data.scanline_counter.in_frame) << 6);
-                self.data.scanline_counter.irq_pending = false;
-                result
+                (u8::from(self.data.scanline_counter.irq_pending) << 7)
+                    | (u8::from(self.data.scanline_counter.in_frame) << 6)
             }
             0x5205 => (self.data.multiplier.output() & 0x00FF) as u8,
             0x5206 => (self.data.multiplier.output() >> 8) as u8,
-            _ => cpu_open_bus,
-        }
+            _ => return None,
+        })
     }
 
     fn write_internal_register(&mut self, address: u16, value: u8) {
@@ -807,40 +813,42 @@ impl MapperImpl<Mmc5> {
         }
     }
 
-    pub(crate) fn read_cpu_address(&mut self, address: u16, cpu_open_bus: u8) -> u8 {
-        if address == 0xFFFA || address == 0xFFFB {
-            self.data.scanline_counter.nmi_vector_fetched();
-        }
+    pub(crate) fn exram(&self) -> &[u8] {
+        &self.data.extended_ram
+    }
 
+    fn map_prg(&self, address: u16) -> CpuMapResult {
+        self.data.prg_banking_mode.map_prg_address(
+            self.data.prg_bank_registers,
+            address,
+            self.cartridge.prg_ram.len() as u32,
+        )
+    }
+
+    pub(crate) fn debug_cpu_read(&self, address: u16, open_bus: u8) -> Option<u8> {
         match address {
-            0x0000..=0x401F => panic!("invalid CPU map address: {address:04X}"),
-            0x4020..=0x4FFF => cpu_open_bus,
-            0x5000..=0x5BFF => self.read_internal_register(address, cpu_open_bus),
+            0x5000..=0x5BFF => self.peek_register(address),
             0x5C00..=0x5FFF => match self.data.extended_ram_mode {
                 ExtendedRamMode::ReadWrite | ExtendedRamMode::ReadOnly => {
-                    self.data.extended_ram[(address - 0x5C00) as usize]
+                    Some(self.data.extended_ram[exram_index(address)])
                 }
-                ExtendedRamMode::Nametable | ExtendedRamMode::NametableExtendedAttributes => {
-                    cpu_open_bus
-                }
+                _ => Some(open_bus),
             },
-            0x6000..=0xFFFF => {
-                let value = self
-                    .data
-                    .prg_banking_mode
-                    .map_prg_address(
-                        self.data.prg_bank_registers,
-                        address,
-                        self.cartridge.prg_ram.len() as u32,
-                    )
-                    .read(&self.cartridge)
-                    .unwrap_or(cpu_open_bus);
-
-                self.data.pcm_channel.process_cpu_read(address, value);
-
-                value
-            }
+            0x6000..=0xFFFF => Some(self.map_prg(address).read(&self.cartridge).unwrap_or(open_bus)),
+            _ => None,
         }
+    }
+
+    pub(crate) fn read_cpu_address(&mut self, address: u16, cpu_open_bus: u8) -> u8 {
+        let value = self.debug_cpu_read(address, cpu_open_bus).unwrap_or(cpu_open_bus);
+        match address {
+            0x5010 => self.data.pcm_channel.irq_pending = false,
+            0x5204 => self.data.scanline_counter.irq_pending = false,
+            0xFFFA | 0xFFFB => self.data.scanline_counter.nmi_vector_fetched(),
+            0x8000..=0xBFFF => self.data.pcm_channel.process_cpu_read(address, value),
+            _ => {}
+        }
+        value
     }
 
     pub(crate) fn write_cpu_address(&mut self, address: u16, value: u8) {
@@ -851,20 +859,17 @@ impl MapperImpl<Mmc5> {
                 self.write_internal_register(address, value);
             }
             0x5C00..=0x5FFF => {
-                if self.data.extended_ram_mode != ExtendedRamMode::ReadOnly {
-                    self.data.extended_ram[(address - 0x5C00) as usize] = value;
+                match self.data.extended_ram_mode {
+                    ExtendedRamMode::ReadOnly => return,
+                    ExtendedRamMode::ReadWrite => {}
+                    _ if !self.data.scanline_counter.in_frame => return,
+                    _ => {}
                 }
+                self.data.extended_ram[exram_index(address)] = value;
             }
             0x6000..=0xFFFF => {
                 if self.prg_ram_writes_enabled() {
-                    self.data
-                        .prg_banking_mode
-                        .map_prg_address(
-                            self.data.prg_bank_registers,
-                            address,
-                            self.cartridge.prg_ram.len() as u32,
-                        )
-                        .write(value, &mut self.cartridge);
+                    self.map_prg(address).write(value, &mut self.cartridge);
                 }
             }
         }
@@ -954,7 +959,7 @@ impl MapperImpl<Mmc5> {
                         0x03C0 + (((tile_y_index >> 2) << 3) | (u16::from(tile_x_index) >> 2))
                     };
 
-                    return self.data.extended_ram[extended_ram_addr as usize];
+                    return self.data.extended_ram[exram_index(extended_ram_addr)];
                 }
 
                 let nametable_mapping =
@@ -967,7 +972,7 @@ impl MapperImpl<Mmc5> {
                     NametableMapping::ExtendedRam => match self.data.extended_ram_mode {
                         ExtendedRamMode::Nametable
                         | ExtendedRamMode::NametableExtendedAttributes => {
-                            self.data.extended_ram[(relative_addr & 0x03FF) as usize]
+                            self.data.extended_ram[exram_index(relative_addr)]
                         }
                         ExtendedRamMode::ReadWrite | ExtendedRamMode::ReadOnly => {
                             self.data.ppu_open_bus
@@ -1009,7 +1014,10 @@ impl MapperImpl<Mmc5> {
                         vram[(0x0400 | (relative_addr & 0x03FF)) as usize] = value;
                     }
                     NametableMapping::ExtendedRam => {
-                        self.data.extended_ram[(relative_addr & 0x03FF) as usize] = value;
+                        if matches!(self.data.extended_ram_mode, ExtendedRamMode::Nametable
+                            | ExtendedRamMode::NametableExtendedAttributes) {
+                            self.data.extended_ram[exram_index(relative_addr)] = value;
+                        }
                     }
                     NametableMapping::FillMode => {}
                 }

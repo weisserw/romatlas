@@ -386,6 +386,10 @@ impl Mapper {
     /// has no PRG RAM or EEPROM.
     pub(crate) fn get_prg_ram(&self) -> &[u8] {
         match self {
+            // Two 8 KiB chips. Only chip zero has battery power.
+            Mapper::Mmc5(m) if m.cartridge.prg_ram.len() == 16384 => {
+                return &m.cartridge.prg_ram[..8192];
+            }
             Mapper::BandaiFcg(mapper) => {
                 if let Some(eeprom) = mapper.eeprom() {
                     return eeprom;
@@ -679,18 +683,10 @@ fn determine_prg_ram_size(header: &[u8], mapper_number: u16, format: FileFormat)
             } else {
                 0
             };
-            let total_ram = volatile_ram + non_volatile_ram;
-
-            // Hack to handle MMC5 headers that don't specify PRG RAM size but expect 32KB/64KB of
-            // PRG RAM
-            if mapper_number == 5 && total_ram == 0 {
-                log::info!(
-                    "Ignoring PRG RAM size of 0 in MMC5 NES 2.0 header; setting to 64KB instead"
-                );
-                None
-            } else {
-                Some(total_ram)
-            }
+            Some(volatile_ram + non_volatile_ram)
+        }
+        FileFormat::INes if mapper_number == 5 && header[8] != 0 => {
+            Some(u32::from(header[8]) * 8192)
         }
         FileFormat::INes => None,
     };
@@ -739,6 +735,12 @@ pub(crate) fn from_ines_file(
     }
 
     let prg_ram = match &sav_bytes {
+        Some(bytes) if header.mapper_number == 5 && header.prg_ram_size == 16384
+            && bytes.len() == 8192 => {
+            let mut ram = vec![0xFF; 16384];
+            ram[..8192].copy_from_slice(bytes);
+            ram
+        }
         Some(sav_bytes) if sav_bytes.len() == header.prg_ram_size as usize => sav_bytes.clone(),
         _ => vec![0xFF; header.prg_ram_size as usize],
     };
@@ -924,6 +926,13 @@ pub(crate) fn from_ines_file(
 
 impl Mapper {
     pub(crate) fn debug_storage(&self, space: &str) -> Option<&[u8]> {
+        if let Self::Mmc5(m) = self {
+            match space {
+                "exram" => return Some(m.exram()),
+                "battery_ram" => return Some(self.get_prg_ram()),
+                _ => {}
+            }
+        }
         match_each_variant!(self, m => match space {
             "prg_rom" => Some(m.cartridge.prg_rom.as_slice()),
             "chr_rom" => Some(m.cartridge.chr_rom.as_slice()),
@@ -936,6 +945,7 @@ impl Mapper {
 impl Mapper {
     pub(crate) fn debug_cpu_read(&self, address: u16, open_bus: u8) -> Option<u8> {
         match self {
+            Self::Mmc5(m) => m.debug_cpu_read(address, open_bus),
             Self::Gxrom(m) => Some(m.read_cpu_address(address, open_bus)),
             Self::Mmc2(m) => Some(m.read_cpu_address(address, open_bus)),
             Self::Sunsoft(m) => Some(m.read_cpu_address(address, open_bus)),

@@ -180,7 +180,7 @@ impl Emulator {
         ensure!(
             matches!(
                 (rom.info.mapper, rom.info.submapper),
-                (0 | 9 | 11 | 13 | 47 | 66 | 69 | 118 | 119 | 206, 0)
+                (0 | 5 | 9 | 11 | 13 | 47 | 66 | 69 | 118 | 119 | 206, 0)
                     | (1, 0 | 5)
                     | (2 | 3 | 7 | 34, 0..=2)
                     | (4, 0 | 1 | 3)
@@ -219,6 +219,18 @@ impl Emulator {
         let ram = if rom.info.nes2 { rom.bytes[10] } else { 0 };
         let chr_ram = if rom.info.nes2 { rom.bytes[11] } else { 0 };
         let valid = match rom.info.mapper {
+            5 => {
+                (32..=1024).contains(&prg)
+                    && (8..=256).contains(&chr)
+                    && chr_ram == 0
+                    && rom.bytes[6] & 8 == 0
+                    && if rom.info.nes2 {
+                        matches!(ram, 0 | 7 | 9 | 0x70 | 0x77 | 0x90)
+                            && rom.info.battery == (ram >> 4 != 0)
+                    } else {
+                        matches!(rom.bytes[8], 0 | 1 | 2 | 4 | 8)
+                    }
+            }
             11 | 66 => {
                 (32..=128).contains(&prg)
                     && (8..=if rom.info.mapper == 11 { 128 } else { 32 }).contains(&chr)
@@ -291,22 +303,28 @@ impl Emulator {
     pub fn bank_context(&self) -> Context {
         use crate::decode::Backing;
         let mut context = Context::default();
-        if self.rom.info.mapper == 69 {
-            context.prg_6000 = self
-                .core
-                .debug_peek(0x6000)
+        let backing = |address| {
+            self.core
+                .debug_peek(address)
                 .map(|(_, binding)| match binding {
                     Some(("prg_rom", offset)) => Backing::Rom((offset / 8192) as u32),
                     Some(("prg_ram", offset)) => Backing::Ram((offset / 8192) as u32),
                     _ => Backing::Disabled,
-                });
+                })
+        };
+        if matches!(self.rom.info.mapper, 5 | 69) {
+            context.prg_6000 = backing(0x6000);
         }
+        let mut ram = [None; 4];
         for (slot, bank) in context.prg_banks.iter_mut().enumerate() {
-            if let Some((_, Some(("prg_rom", offset)))) =
-                self.core.debug_peek(0x8000 + slot as u16 * 8192)
-            {
-                *bank = Some((offset / 8192) as u32);
+            match backing(0x8000 + slot as u16 * 8192) {
+                Some(Backing::Rom(index)) => *bank = Some(index),
+                Some(Backing::Ram(index)) => ram[slot] = Some(index),
+                _ => {}
             }
+        }
+        if self.rom.info.mapper == 5 {
+            context.prg_ram_banks = Some(ram);
         }
         context
     }
@@ -550,6 +568,10 @@ impl ExecutionAdapter for Emulator {
                 ("ppu", 16384),
                 ("ram", 2048),
                 ("vram", 2048),
+                (
+                    "exram",
+                    self.core.debug_storage("exram").map_or(0, |s| s.len()) as u64,
+                ),
                 ("oam", 256),
                 ("palette", 32),
                 (
@@ -631,7 +653,11 @@ impl ExecutionAdapter for Emulator {
     }
     fn reset(&mut self) -> Result<(), ApiError> {
         if self.rom.info.battery
-            && let Some(ram) = self.core.debug_storage("prg_ram")
+            && let Some(ram) = self.core.debug_storage(if self.rom.info.mapper == 5 {
+                "battery_ram"
+            } else {
+                "prg_ram"
+            })
         {
             self.saves.0.insert("sav".into(), ram.to_vec());
         }
