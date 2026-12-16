@@ -845,35 +845,28 @@ def finish_small_residual_rom(args, workspace, record, objective, trigger='block
     # The key name predates terminal-incomplete triggers; archive gating relies on it.
     record['blocked_recovery'] = {'unknown_bytes_before': count, 'ranges': ranges, 'trigger': trigger}
     save(workspace.parent / 'job.json', record)
-    stopped = ('stopped BLOCKED' if trigger == 'blocked' else
-               'ended with a terminal incomplete handoff, which the batch does not accept without the final audit')
+    stopped = 'stopped BLOCKED' if trigger == 'blocked' else 'ended with a terminal incomplete handoff'
     outcome = 'stopped blocked' if trigger == 'blocked' else 'ended terminal incomplete'
     log(f'Disassembly {outcome} with {count} unknown bytes; requesting generic-data fallback and final audit.')
-    recovery = f'''The disassembly goal {stopped}. The user explicitly authorizes this
-batch-only exception when at most 10 physical ROM bytes remain unclassified.
-Validated unknown byte count: {count}. Physical ranges: {json.dumps(ranges)}.
-Resume the existing workspace and verify the exact remaining complement first.
-If more than 10 bytes remain, stop blocked; do not broaden this exception.
-Mark the listed remaining bytes as generic Data with unknown meaning using the
-supported annotation API and Manual provenance (or the platform equivalent).
-This is a user-directed fallback, not an observed or statically proven data role.
-Document exact ranges, prior ambiguity and this explicit user authorization in
-analysis/progress.md and the retained final conclusions; preserve prior evidence.
-Do not invent semantics, claim evidence-backed classification for these bytes, or
-modify ROM bytes. Unknown here describes the data's meaning, not an Unknown region
-kind that leaves the bytes unclassified. This user instruction overrides workspace
-rules requiring further structural proof for these at-most-10 residual bytes only.
-Save state, export/validate maps and create a fresh byte-identical checkpoint.
-Then finish commentary across all classified source, reconcile its inventory with
-the updated map while preserving prior work, and perform the final review AND
-strict editorial audit. Require a passing audit and fresh byte-identical verification
-before finishing. Report the manual fallback separately from proven classification.
-If zero bytes remain, skip annotations and perform the final review and audit.
-Do not return to open-ended redirect research for these residual bytes.
-Prepare archive-options.json including the final fallback record for retention.
-Other blockers must remain blocked. Do not archive, delete, publish or edit the toolkit.
+    # Keep even ten disjoint ranges plus the NES profile within Codex's 4,000 characters.
+    pairs = [[row['offset'], row['length']] for row in ranges]
+    recovery = f'''Disassembly {stopped}. Resume and verify the exact unknown complement:
+{count} physical ROM bytes, decimal [offset,length] pairs {json.dumps(pairs, separators=(',', ':'))}.
+Stop blocked on mismatch, more than 10 bytes or any other blocker.
 
-The original coordinator contract follows; apply the explicit exception above:
+Only for these residual bytes, the user explicitly authorizes a batch exception
+to structural proof. Use the supported annotation API to mark them generic Data
+with unknown meaning and Manual provenance (or platform equivalent). Skip annotations
+if zero remain. Preserve the ROM and prior evidence. Record exact ranges, prior
+ambiguity and user authorization in analysis/progress.md and retained conclusions.
+Report this fallback separately from proven classification. Do not invent semantics
+or resume open-ended redirect research. Save state, export and validate maps,
+and create a fresh byte-identical checkpoint.
+
+Reconcile the commentary inventory with the map, preserving prior work. Finish
+all classified source commentary and final review. Require a passing strict editorial audit
+and fresh byte-identical verification. Retain the fallback record in archive-options.json.
+Apply this exception to the coordinator contract below:
 {objective}'''
     run_goal(args, workspace, recovery, record, 'disassembly')
     if unknown_ranges(args, workspace):

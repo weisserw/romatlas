@@ -32,6 +32,7 @@ for line in sys.stdin:
         result = {'thread': {'id': 'thread-1'}}
     elif method == 'thread/goal/set':
         assert msg['params']['origin'] == 'user'
+        assert len(msg['params'].get('objective', '')) <= 4000
         result = {'goal': {'status': 'active'}}
     elif method == 'thread/goal/get':
         result = {'goal': {'status': status}}
@@ -676,6 +677,29 @@ class Tests(unittest.TestCase):
         self.assertTrue((self.directory / 'events.jsonl').exists())
         self.assertFalse((workspace / 'job.json').exists())
         self.assertFalse((workspace / 'events.jsonl').exists())
+
+    def test_fragmented_nes_recovery_fits_codex_goal(self):
+        fake = Path(self.args.codex)
+        fake.write_text(FAKE)
+        fake.chmod(0o755)
+        workspace = self.directory / 'workspace'
+        workspace.mkdir()
+        objective = batch.COORDINATOR_OBJECTIVE + '\n' + batch.NES_PROFILE
+        ranges = [{'offset': 10000000 + 2 * i, 'length': 1} for i in range(10)]
+        record = {}
+        with (patch.object(batch, 'run_goal', wraps=batch.run_goal) as goal,
+              patch.object(batch, 'unknown_ranges', side_effect=[ranges, []]),
+              patch.object(batch.archive.phase, 'workspace', return_value=(workspace, {}, self.rom)),
+              patch.object(batch.archive, 'editorial_status', return_value={'complete': True}),
+              patch.object(batch.archive.phase, 'audit', return_value={'ok': True, 'byte_identical': True, 'editorial_audit': True})):
+            batch.finish_small_residual_rom(self.args, workspace, record, objective, 'terminal_incomplete')
+        prompt = goal.call_args.args[2]
+        self.assertLessEqual(len(prompt), 4000)
+        self.assertTrue(prompt.endswith(objective))
+        for row in ranges:
+            self.assertIn(f"[{row['offset']},1]", prompt)
+        self.assertEqual(record['blocked_recovery']['ranges'], ranges)
+        self.assertTrue(record['blocked_recovery']['final_audit_complete'])
 
     def test_blocked_small_residual_recovery_then_archive(self):
         for count in [0, 1, 10]:
