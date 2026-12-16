@@ -805,6 +805,17 @@ mod tests {
 
     #[test]
     fn event_irq_and_acknowledgement_replay_at_cpu_cycle_boundaries() {
+        // Unoptimized bincode decoding of the boxed PPU frame buffer during
+        // restore needs more than the default 2 MiB test thread stack.
+        std::thread::Builder::new()
+            .stack_size(8 * 1024 * 1024)
+            .spawn(check_event_irq_replay)
+            .unwrap()
+            .join()
+            .unwrap_or_else(|panic| std::panic::resume_unwind(panic));
+    }
+
+    fn check_event_irq_replay() {
         fn serial(value: u8) -> Vec<u8> {
             (0..5)
                 .flat_map(|bit| [0xa9, (value >> bit) & 1, 0x8d, 0, 0xa0])
