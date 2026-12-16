@@ -60,3 +60,7 @@ MMC5 inspection shares the core's PRG and register translation but leaves
 PCM, vector and scanline effects to hardware reads. ROMAtlas honors NES 2.0
 zero-RAM layouts, selects physical SRAM chips even in 16 KiB modes, retains
 only the battery chip of mixed boards and instruments ExRAM separately.
+
+NES-EVENT reuses MMC1 serial writes and mirroring, with isolated startup,
+PRG chip selection, fixed CHR RAM and a CPU-cycle competition IRQ. The
+mapper-tests feature is a dev dependency for near-deadline replay tests.

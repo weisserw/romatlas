@@ -106,7 +106,7 @@ def test_submappers(out):
     exercise(34, 2, [(0x7ffd, 1), (0x9000, 1)], [0, 1, 2, 3])
     exercise(34, 2, [(0x8000, 1)], [4, 5, 6, 7])
 
-    for mapper, sub in [(0, 1), (1, 5), (2, 3), (3, 15), (4, 2), (7, 3), (34, 3), (206, 1), (9,1), (11,1), (13,1), (66,1), (69,1), (47,1), (118,1), (119,1), (5,1)]:
+    for mapper, sub in [(0, 1), (1, 5), (2, 3), (3, 15), (4, 2), (7, 3), (34, 3), (206, 1), (9,1), (11,1), (13,1), (66,1), (69,1), (47,1), (118,1), (119,1), (5,1), (105,1)]:
         path = out / 'invalid-board.nes'
         path.write_bytes(nes2_fixture(mapper, sub, []))
         error = call('run', path, '--operations', 1, ok=False)
@@ -388,6 +388,34 @@ def test_mmc5_render(out):
             rpc.close()
 
 
+def test_event(out):
+    def serial(address, value):
+        return [(address,(value >> i)&1) for i in range(5)]
+
+    low = serial(0xa000,6)
+    unlock = low + serial(0xa000,0x16)
+    def expect(banks):
+        def check(ctx, peek, events):
+            assert ctx['prg_banks'] == banks, ctx
+            for slot, bank in enumerate(banks):
+                assert peek(0x8000+slot*8192,'cpu') == 0xa9
+            if banks != [0,1,2,3]:
+                assert any(e['kind']=='BankSwitch' and e['context']['after']==ctx for e in events)
+        return check
+    for locked in [serial(0xa000,0x16), low]:
+        replay_board(out,105,locked,expect([0,1,2,3]),prg_banks=16,prg_ram=7)
+    replay_board(out,105,unlock,expect([12,13,14,15]),prg_banks=16,ines=True)
+    second = unlock + serial(0xa000,0x18) + serial(0xe000,11)
+    for mode,banks in [(0,[20,21,22,23]),(8,[16,17,22,23]),(12,[22,23,30,31])]:
+        replay_board(out,105,second+serial(0x8000,mode),expect(banks),prg_banks=16,prg_ram=7)
+    setup = unlock + serial(0x8000,0x1e) + ppu_access(0x2000,12) + ppu_access(0x2400,34)
+    setup += ppu_access(0,56) + serial(0xa000,0x13) + serial(0xc000,1)
+    def vertical(ctx, peek, events):
+        assert [peek(0x2000+i*1024) for i in range(4)] == [12,34,12,34]
+        assert peek(0) == 56
+    replay_board(out,105,setup,vertical,prg_banks=16,prg_ram=7)
+
+
 def main():
  parent=ROOT/'target/nes-tests';parent.mkdir(parents=True,exist_ok=True)
  with tempfile.TemporaryDirectory(dir=parent) as tmp:
@@ -448,6 +476,7 @@ def main():
   test_mmc3_boards(out)
   test_mmc5(out)
   test_mmc5_render(out)
+  test_event(out)
   # Baseline mapper construction and real MMC1/MMC3 register banking.
   for mapper,banks in [(1,4),(3,1),(4,4),(7,2)]:
    path=out/f'mapper-{mapper}.nes';image,_=fixture(mapper,banks,1);path.write_bytes(image);rpc=Rpc(path);rpc.call('emulator.start');rpc.close()

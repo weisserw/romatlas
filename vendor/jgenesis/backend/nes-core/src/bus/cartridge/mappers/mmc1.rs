@@ -20,8 +20,50 @@ pub(crate) enum ChrBankingMode {
     Two4KbBanks,
 }
 
+// NES-EVENT competition switches DCBA = 0100 (only C closed).
+const EVENT_LIMIT: u32 = 0x2000_0000 | (0b0100 << 25);
+
+#[derive(Debug, Default, Clone, Encode, Decode)]
+struct Event {
+    unlocked: bool,
+    running: bool,
+    cycles: u32,
+    ram_disabled: bool,
+}
+
+impl Event {
+    fn control(&mut self, value: u8) {
+        if value.bit(4) {
+            self.unlocked |= self.running;
+            self.running = false;
+            self.cycles = 0;
+        } else {
+            self.running = true;
+        }
+    }
+
+    fn map_prg(&self, mmc1: &Mmc1, address: u16) -> u32 {
+        if !self.unlocked {
+            return u32::from(address & 0x7FFF);
+        }
+        // The first chip uses CHR register bits 1-2 as a 32 KiB page.
+        if !mmc1.chr_bank_0.bit(3) {
+            return BankSizeKb::ThirtyTwo.to_absolute_address((mmc1.chr_bank_0 >> 1) & 3, address);
+        }
+        // MMC1 banking is confined to the second 128 KiB chip.
+        let bank = match mmc1.prg_banking_mode {
+            PrgBankingMode::Switch32Kb => (mmc1.prg_bank & 6) | u8::from(address.bit(14)),
+            PrgBankingMode::Switch16KbFirstBankFixed if !address.bit(14) => 0,
+            PrgBankingMode::Switch16KbLastBankFixed if address.bit(14) => 7,
+            _ => mmc1.prg_bank & 7,
+        };
+        BankSizeKb::Sixteen.to_absolute_address(8 | bank, address)
+    }
+}
+
 #[derive(Debug, Clone, Encode, Decode)]
 pub(crate) struct Mmc1 {
+    event: Option<Event>,
     chr_type: ChrType,
     shift_register: u8,
     shift_register_len: u8,
@@ -40,6 +82,7 @@ impl Mmc1 {
     pub(crate) fn new(chr_type: ChrType) -> Self {
         Self {
             chr_type,
+            event: None,
             shift_register: 0,
             shift_register_len: 0,
             written_this_cycle: false,
@@ -54,13 +97,38 @@ impl Mmc1 {
         }
     }
 
+    pub(crate) fn new_event() -> Self {
+        Self { event: Some(Event::default()), ..Self::new(ChrType::RAM) }
+    }
+
     fn full_prg_bank(&self) -> u8 {
         self.prg_bank_upper_bit | self.prg_bank
     }
 }
 
 impl MapperImpl<Mmc1> {
+    pub(crate) fn name(&self) -> &'static str {
+        if self.data.event.is_some() { "NES-EVENT" } else { "MMC1" }
+    }
+
+    pub(crate) fn interrupt_flag(&self) -> bool {
+        self.data.event.as_ref().is_some_and(|event| event.cycles >= EVENT_LIMIT)
+    }
+
+    #[cfg(feature = "mapper-tests")]
+    pub(crate) fn event_cycles_mut(&mut self) -> Option<&mut u32> {
+        self.data.event.as_mut().map(|event| &mut event.cycles)
+    }
+
     fn map_cpu_address(&self, address: u16) -> CpuMapResult {
+        if let Some(event) = &self.data.event {
+            if address >= 0x8000 {
+                return CpuMapResult::PrgROM(event.map_prg(&self.data, address));
+            }
+            if event.ram_disabled {
+                return CpuMapResult::None;
+            }
+        }
         match address {
             0x0000..=0x401F => panic!("invalid CPU map address: 0x{address:04X}"),
             0x4020..=0x5FFF => CpuMapResult::None,
@@ -126,10 +194,7 @@ impl MapperImpl<Mmc1> {
             0x0000..=0x401F => panic!("invalid CPU map address: 0x{address:04X}"),
             0x4020..=0x5FFF => {}
             0x6000..=0x7FFF => {
-                if !self.cartridge.prg_ram.is_empty() {
-                    self.cartridge
-                        .set_prg_ram(u32::from(address & 0x1FFF), value);
-                }
+                self.map_cpu_address(address).write(value, &mut self.cartridge);
             }
             0x8000..=0xFFFF => {
                 self.data.written_this_cycle = true;
@@ -183,6 +248,9 @@ impl MapperImpl<Mmc1> {
                         }
                         0xA000..=0xBFFF => {
                             self.data.chr_bank_0 = shift_register;
+                            if let Some(event) = &mut self.data.event {
+                                event.control(shift_register);
+                            }
 
                             // Some MMC1 variants use bit 4 of CHR bank 0 as PRG ROM A18
                             // Dragon Warrior 3 & 4 depend on this
@@ -203,6 +271,9 @@ impl MapperImpl<Mmc1> {
                         }
                         0xE000..=0xFFFF => {
                             self.data.prg_bank = shift_register & 0x0F;
+                            if let Some(event) = &mut self.data.event {
+                                event.ram_disabled = shift_register.bit(4);
+                            }
                         }
                         _ => unreachable!("match arm should be unreachable"),
                     }
@@ -212,6 +283,12 @@ impl MapperImpl<Mmc1> {
     }
 
     pub(crate) fn tick_cpu(&mut self) {
+        if let Some(event) = &mut self.data.event
+            && event.running && event.cycles < EVENT_LIMIT
+        {
+            // The interrupt stays asserted until a serial timer reset.
+            event.cycles += 1;
+        }
         self.data.written_last_cycle = self.data.written_this_cycle;
         self.data.written_this_cycle = false;
     }
@@ -220,6 +297,7 @@ impl MapperImpl<Mmc1> {
 impl HasBasicPpuMapping for MapperImpl<Mmc1> {
     fn map_ppu_address(&self, address: u16) -> PpuMapResult {
         match address {
+            0x0000..=0x1FFF if self.data.event.is_some() => PpuMapResult::ChrRAM(address.into()),
             0x0000..=0x1FFF => match self.data.chr_banking_mode {
                 ChrBankingMode::Two4KbBanks => {
                     let bank_number = if address < 0x1000 {

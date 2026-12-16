@@ -236,7 +236,7 @@ impl Mapper {
             Self::Bnrom(..) => "BNROM / NINA-001",
             Self::Cnrom(..) => "CNROM",
             Self::Gxrom(gxrom) => gxrom.name(),
-            Self::Mmc1(..) => "MMC1",
+            Self::Mmc1(m) => m.name(),
             Self::Mmc2(mmc2) => mmc2.name(),
             Self::Mmc3(mmc3) => mmc3.name(),
             Self::Mmc5(..) => "MMC5",
@@ -315,6 +315,7 @@ impl Mapper {
     pub(crate) fn interrupt_flag(&self) -> bool {
         match self {
             Self::BandaiFcg(bandai_fcg) => bandai_fcg.interrupt_flag(),
+            Self::Mmc1(mmc1) => mmc1.interrupt_flag(),
             Self::Mmc3(mmc3) => mmc3.interrupt_flag(),
             Self::Mmc5(mmc5) => mmc5.interrupt_flag(),
             Self::Namco163(namco163) => namco163.interrupt_flag(),
@@ -773,6 +774,10 @@ pub(crate) fn from_ines_file(
         0 => Mapper::Nrom(MapperImpl {
             cartridge,
             data: Nrom::new(header.chr_type, header.nametable_mirroring),
+        }),
+        105 => Mapper::Mmc1(MapperImpl {
+            cartridge,
+            data: Mmc1::new_event(),
         }),
         1 => Mapper::Mmc1(MapperImpl {
             cartridge,

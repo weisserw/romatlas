@@ -39,6 +39,7 @@ submapper 0. The debugger keeps the original header and full image SHA-256.
 | 13 | 0 | CPROM, fixed 32 KiB PRG, conflicts, 16 KiB CHR RAM implied for iNES |
 | 69 | 0 | Sunsoft FME-7/5B with CHR ROM. iNES assumes 8 KiB PRG RAM. |
 | 47 | 0 | MMC3 multicart, paired 128 KiB halves of both ROMs. $6000–$7FFF selects the half only when $A001 enables writes. |
+| 105 | 0 | NES-EVENT, 256 KiB PRG, 8 KiB each of PRG RAM and fixed CHR RAM (implied for iNES) |
 | 118 | 0 | TxSROM, CHR A17 selects CIRAM. iNES assumes 8 KiB PRG RAM. |
 | 119 | 0 | TQROM, CHR bank bit 6 selects 8 KiB RAM (implied for iNES) alongside up to 64 KiB ROM. |
 | 206 | 0 | Namco 108 |
@@ -59,6 +60,15 @@ of a two-chip 16 KiB layout or the entire allocation otherwise.
 Snapshots retain both kinds. Reset discards volatile contents.
 The pinned core approximates scanline detection and expansion sound.
 Vertical splits and hardware-specific ExRAM corruption remain unverified.
+
+[NES-EVENT](https://www.nesdev.org/wiki/INES_Mapper_105) starts on the first
+32 KiB. Serial writes to $A000 with bit 4 clear then set unlock switching.
+Bit 3 selects the upper chip with MMC1 PRG modes. Otherwise bits 1–2 select
+a 32 KiB page on the lower chip. Only competition switches DCBA = 0100
+(C closed) are modeled. The threshold is $20000000 + (4 << 25) = $28000000
+(671,088,640 emulated CPU cycles). Clearing bit 4 runs the counter. Setting
+it acknowledges the latched IRQ, clears the count and holds it at zero.
+Reset relocks the board. Snapshots retain the timer and serial state.
 
 Other combinations and trainer execution fail explicitly. Runtime PRG and CHR
 ROM sizes must be powers of two and use linear size encoding. NES 2.0 images

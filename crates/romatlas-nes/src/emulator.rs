@@ -180,8 +180,10 @@ impl Emulator {
         ensure!(
             matches!(
                 (rom.info.mapper, rom.info.submapper),
-                (0 | 5 | 9 | 11 | 13 | 47 | 66 | 69 | 118 | 119 | 206, 0)
-                    | (1, 0 | 5)
+                (
+                    0 | 5 | 9 | 11 | 13 | 47 | 66 | 69 | 105 | 118 | 119 | 206,
+                    0
+                ) | (1, 0 | 5)
                     | (2 | 3 | 7 | 34, 0..=2)
                     | (4, 0 | 1 | 3)
             ),
@@ -246,6 +248,13 @@ impl Emulator {
             }
             47 | 118 | 119 if rom.bytes[6] & 8 != 0 => false,
             47 => prg == 256 && chr == 256 && ram == 0 && chr_ram == 0,
+            105 => {
+                prg == 256
+                    && chr == 0
+                    && !rom.info.battery
+                    && rom.bytes[6] & 8 == 0
+                    && (!rom.info.nes2 || (ram == 7 && chr_ram == 7))
+            }
             118 => {
                 (32..=512).contains(&prg)
                     && (8..=128).contains(&chr)
@@ -787,5 +796,77 @@ impl ExecutionAdapter for Emulator {
             return Err(invalid("trace limit exceeds 1000"));
         }
         Ok(self.trace.query(offset, limit))
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn event_irq_and_acknowledgement_replay_at_cpu_cycle_boundaries() {
+        fn serial(value: u8) -> Vec<u8> {
+            (0..5)
+                .flat_map(|bit| [0xa9, (value >> bit) & 1, 0x8d, 0, 0xa0])
+                .collect()
+        }
+        let mut bytes = vec![0xea; 16 + 256 * 1024];
+        bytes[..16].copy_from_slice(b"NES\x1a\x10\x00\x90\x68\0\0\x07\x07\0\0\0\0");
+        let setup = [serial(0), serial(0x14), serial(4), vec![0x58]].concat();
+        let handler = [serial(0x14), serial(4)].concat();
+        for page in bytes[16..].chunks_exact_mut(32768) {
+            page[..setup.len()].copy_from_slice(&setup);
+            page[256..256 + handler.len()].copy_from_slice(&handler);
+            page[32764..].copy_from_slice(&[0, 0x80, 0, 0x81]);
+        }
+        let mut emu = Emulator::from_rom(Rom::from_bytes(bytes).unwrap()).unwrap();
+        emu.run(31, 1000).unwrap();
+        let banks = emu.bank_context();
+        assert_eq!(banks.prg_banks, [Some(8), Some(9), Some(10), Some(11)]);
+        const LIMIT: u32 = 0x2800_0000;
+        *emu.core.test_event_timer().unwrap().0 = LIMIT - 2;
+        let saved = emu.snapshot().unwrap();
+        emu.trace.config.enabled = true;
+        let mut replay = Vec::new();
+        for _ in 0..2 {
+            emu.restore(&saved).unwrap();
+            emu.clear_trace();
+            for (cycles, asserted) in [(LIMIT - 1, false), (LIMIT, true), (LIMIT, true)] {
+                emu.tick().unwrap();
+                let (counter, irq) = emu.core.test_event_timer().unwrap();
+                assert_eq!((*counter, irq), (cycles, asserted));
+                assert_eq!(emu.bank_context(), banks);
+            }
+            for _ in 0..20 {
+                if emu.state().main.pc == 0x8100 && !emu.state().main.mid_instruction {
+                    break;
+                }
+                emu.tick().unwrap();
+            }
+            assert_eq!(emu.state().main.pc, 0x8100);
+            let events = emu.trace.query(0, 100);
+            let irq = events
+                .iter()
+                .find(|e| e.kind == EventKind::Interrupt)
+                .unwrap();
+            replay.push((
+                irq.cycle,
+                emu.state(),
+                serde_json::to_value(events).unwrap(),
+            ));
+            emu.run(10, 1000).unwrap();
+            let (cycles, irq) = emu.core.test_event_timer().unwrap();
+            assert_eq!((*cycles, irq), (0, false));
+            emu.run(10, 1000).unwrap();
+            let (cycles, irq) = emu.core.test_event_timer().unwrap();
+            assert_eq!((*cycles, irq), (1, false));
+        }
+        assert_eq!(replay[0], replay[1]);
+        emu.reset().unwrap();
+        assert_eq!(
+            emu.bank_context().prg_banks,
+            [Some(0), Some(1), Some(2), Some(3)]
+        );
+        assert_eq!(*emu.core.test_event_timer().unwrap().0, 0);
     }
 }

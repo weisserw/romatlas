@@ -448,3 +448,16 @@ impl NesEmulator {
         self.bus.mapper().name()
     }
 }
+
+#[cfg(feature = "mapper-tests")]
+impl NesEmulator {
+    // Exercise a real CPU tick near the competition deadline without running
+    // hundreds of millions of cycles or exposing an edit through the debugger.
+    pub fn test_event_timer(&mut self) -> Option<(&mut u32, bool)> {
+        let irq = self.bus.mapper().interrupt_flag();
+        match self.bus.mapper_mut() {
+            cartridge::Mapper::Mmc1(m) => Some((m.event_cycles_mut()?, irq)),
+            _ => None,
+        }
+    }
+}

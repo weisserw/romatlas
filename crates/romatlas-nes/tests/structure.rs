@@ -197,3 +197,20 @@ fn mmc5_stops_at_prg_registers_and_keeps_ram_out_of_rom_views() {
         assert_eq!(result["total"], if address == 0x5205 { 2 } else { 1 });
     }
 }
+
+#[test]
+fn competition_board_needs_bank_evidence_and_exact_memory_sizes() {
+    use romatlas_nes::{emulator::Emulator, mapping::resolve};
+    let mut bytes = vec![0; 16 + 256 * 1024];
+    bytes[..16].copy_from_slice(b"NES\x1a\x10\x00\x90\x68\0\0\x07\x07\0\0\0\0");
+    let r = Rom::from_bytes(bytes.clone()).unwrap();
+    assert!(resolve(&r, 0x8000, Context::default()).is_none());
+    let mut ctx = Context::default();
+    ctx.prg_banks[0] = Some(24);
+    assert_eq!(resolve(&r, 0x8000, ctx).unwrap().offset, 16 + 24 * 8192);
+    for (field, value) in [(4, 8), (10, 0), (11, 8), (6, 0x92)] {
+        let mut invalid = bytes.clone();
+        invalid[field] = value;
+        assert!(Emulator::from_rom(Rom::from_bytes(invalid).unwrap()).is_err());
+    }
+}
