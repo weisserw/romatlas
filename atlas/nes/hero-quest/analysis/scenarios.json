@@ -1,0 +1,79 @@
+[
+  {
+    "milestone": "Replay conventions",
+    "route": "NTSC controller 1. Tokens are frames with full button set, bare number releases all. Each step max_operations 50000000 timeout_ms 100000. C(x,y,n) writes single RAM bytes $0502=x and $0510=y in decimal then 2,4a,n. Save/load are session-local snapshot names, reassert all inputs. Initial and branch point PRG=[0,1,14,15]. $C938..$C968 select pairs 0..6.",
+    "result": "Traces use enabled true, capacity 0, Instruction detail filter. Summary dropped detail equals instruction events, aggregate drops 0. Context JSON records exact accepted aliases and bank tuples. Clear before each traced branch. Input edits only after clean name save.",
+    "evidence": "pass1/live.py",
+    "status": "visited"
+  },
+  {
+    "milestone": "Power on and title",
+    "route": "Separate trace from reset, released 120 requested, timed out at 2902280 CPU cycles (97 frames). To match prefix use cycle count 2902280. For full play restart from fresh emulator.start with trace disabled, 360,4start,32,85. Save menu F481.",
+    "result": "HeroQuest title, mode menu. 910645 traced instructions, 1455 unique ROM PCs.",
+    "evidence": "pass1/boot.json",
+    "status": "visited"
+  },
+  {
+    "milestone": "Password and two-player menus",
+    "route": "menu -> 4a,54 opened title cards. Restore menu then 4up,10,4up,10,4up,12,4start,75,4up,22,5up,22,5b,100,4a,72. Save heroes. 4a,60,4b,40,4right,25.",
+    "result": "Mode $15=1, Player One hero choice. Short directional taps moved pointer too little. Password entry itself untested.",
+    "evidence": "pass1/graph.py",
+    "status": "visited"
+  },
+  {
+    "milestone": "One hero and naming",
+    "route": "Restore menu. 25left+up,5,16down,6,4a,80,7down,5,4a,65,5down,5,4a,73. Save one F785. 20up+left,5,4a,87,4a,10,4start,53. Save name F972.",
+    "result": "Barbarian selected naturally. Name keyboard requires cursor selection.",
+    "evidence": "pass1/graph.py",
+    "status": "visited"
+  },
+  {
+    "milestone": "Narrative and quest list",
+    "route": "name -> C(82,82,15), C(152,112,72), [4a,25] x5, 66, [4a,12] x16. Save cards F1538. C(80,110,86), save quests F1630.",
+    "result": "Artificial cursor placement entered A and END. Mentor narrative, two cards, then list starting The Trial. $12=255 permits all quests.",
+    "evidence": "pass1/graph.py",
+    "status": "visited"
+  },
+  {
+    "milestone": "Final quest and movement",
+    "route": "quests -> C(45,199,50), C(52,109,95). Save brief F1787. 4a,130. Save last F1921. Trace C(200,190,3), then untraced C(218,203,12), C(59,159,22).",
+    "result": "More Quests then Witch Lord briefing and dungeon. $0F=23, $75 changed 18 to 19. Last action entered redraw, pair 2/3. 86330 instruction events, +448 new PCs.",
+    "evidence": "pass1/movectx.json",
+    "status": "visited"
+  },
+  {
+    "milestone": "Base campaign finale",
+    "route": "Restore quests. C(55,150,100),4a,135. Save core F1875. Write $06F1=1 and $070F=1. Trace 6, untraced 70. Trace 4a,5 then untraced 90. Trace 4a,4 then untraced 85.",
+    "result": "Quest 13 loaded a distinct starting room. Escape intact, party out, then Emperor narrative. Respectively 51947,79841,70752 instruction events, +168,+49,+289 unique PCs.",
+    "evidence": "pass1/finishctx.json, pass1/endctx.json, pass1/rewardctx.json",
+    "status": "visited"
+  },
+  {
+    "milestone": "Expansion ending and return",
+    "route": "Restore last. Write $06F1=1 and $070F=1. 75,4a,90,4a,105,4a,90,4a,106,[4a,40] x3.",
+    "result": "Witch Lord defeated text, Mentor letter, returned to title cards at F2535. Flag bypasses actual victory. No separate credits seen.",
+    "evidence": "pass1/graph.py",
+    "status": "visited"
+  },
+  {
+    "milestone": "Boss chamber",
+    "route": "Restore last. Write $75=12, $78=9, $13=1 to redraw beside final type 11 actor at (13,9). 80,4a,85. Save boss F2090. Trace C(155,179,7), untraced 55.",
+    "result": "Court of the Witch Lord announcement, room $10=18, several enemies, action reduced movement 10 to 7. 124186 instruction events, +97 PCs. No natural kill claimed.",
+    "evidence": "pass1/bossctx.json",
+    "status": "visited"
+  },
+  {
+    "milestone": "Remaining modes",
+    "route": "Other hero, shop, first quest, individual spells and full encounter variants",
+    "result": "Deferred after two endings and boss. Their dispatch tables and handler code have static support. No known connection to either isolated RTS.",
+    "evidence": "investigation.md",
+    "status": "deferred"
+  },
+  {
+    "milestone": "Separate title credits and both exits",
+    "route": "Fresh 360 released, 4 Select+A+B+Right, 75 released. Save credits at F439. Restore separately for 4 Start or 4 A then 90 released. Trace held frames and last two released frames per branch. No edits.",
+    "result": "Credits rendered, B7B5 and C929 fetched. Both branches fetched C931 and B350 and showed title at F533. 11 new ROM instruction starts.",
+    "evidence": "redirect/r1-credits/review.md",
+    "status": "visited"
+  }
+]

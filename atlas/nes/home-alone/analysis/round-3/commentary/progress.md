@@ -1,0 +1,7 @@
+# Round 3 commentary on pass-003
+
+Preserved the complete [round 2 tree](../analysis/round-2/commentary/) before preparation. The [migration](../analysis/pass3/commentary.py) compared both generated listings and matched unchanged physical records and views. The [editorial check](../analysis/pass3/editorial.py) confirmed the updated unit references and binary includes. All 262,160 bytes are reviewed in 514 regions, 387 distinct units and 641 fragments. No deferred ranges.
+
+The [source](source/game.asm) and [review](review.json) reconcile 68 revised resources and their consumers. Player and burglar frame strides are 11, 13 and 15 bytes. All 27 lists and 12 masks agree with actor sizes. The listing explains 40 scroll pairs, 112 direction rows, 26 shared mask rows, 19 event streams, seven instrument pointers and overlapping DMC reads. The initial rebuild caught a turn constant at physical 118488. The direction table confirms Left (5), now restored. The [uncertainties](uncertainties.md) cover unused or unconfirmed selectors, resource patterns and playback limits. No new structural question.
+
+[Audit](audit.json) and [fresh verification](verification.json) passed with byte-identical SHA-256 1f63803fc6d5f90cdd931a0d0f00a7fd12a131d9d73b96eea50dc61a78358472. Checked the [refreshed reading copy](reading-after.asm) for the frame sizes and named turn threshold. Map and state still match both frozen inputs.

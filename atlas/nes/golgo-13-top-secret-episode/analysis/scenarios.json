@@ -1,0 +1,315 @@
+[
+ {
+  "milestone": "Power-on, Vic Tokai logo, helicopter intro, title",
+  "route": "no input, 3120 frames",
+  "observed_result": "natural intro to the text crawl in the toolkit capture (named tk-title); title screen reached in the helper interpreter and, with Start, as the base for the level select in the toolkit",
+  "evidence": [
+   "analysis/evidence/toolkit-scenes-r01.json",
+   "analysis/captures/tk-boot.png",
+   "analysis/captures/tk-title.png",
+   "analysis/evidence/helper-cdl-r01.pkl (helper interpreter)"
+  ],
+  "status": "visited",
+  "reason": "",
+  "round": 1
+ },
+ {
+  "milestone": "Intro text crawl, act 1 title card and opening dialogue",
+  "route": "Start on title, or cutscene codes $97/$B8 through $29",
+  "observed_result": "crawl, act card, conversation with the client",
+  "evidence": [
+   "analysis/evidence/helper-cdl-r01.pkl (helper interpreter)"
+  ],
+  "status": "visited",
+  "reason": "",
+  "round": 1
+ },
+ {
+  "milestone": "Built-in level select",
+  "route": "title + P1 up/a/b/start, P2 up/left/a/b with $012A patched to 3",
+  "observed_result": "code entry screen, A commits $0107",
+  "evidence": [
+   "analysis/evidence/toolkit-scenes-r01.json",
+   "analysis/captures/tk-levelselect.png"
+  ],
+  "status": "visited",
+  "reason": "",
+  "round": 1
+ },
+ {
+  "milestone": "All 79 side-view scenes $00-$4E",
+  "route": "level select with $0107 patched to each code",
+  "observed_result": "every scene displays; play with random input from each",
+  "evidence": [
+   "analysis/evidence/toolkit-scenes-r01.json",
+   "analysis/evidence/helper-cdl-r01.pkl (helper interpreter)"
+  ],
+  "status": "visited",
+  "reason": "",
+  "round": 1
+ },
+ {
+  "milestone": "Pause screen",
+  "route": "Start in a side-view scene",
+  "observed_result": "GOLGO 13 THE MAN WITH THE CUSTOM M-16 screen (bank 1)",
+  "evidence": [
+   "analysis/evidence/toolkit-scenes-r01.json",
+   "analysis/captures/tk-pause.png"
+  ],
+  "status": "visited",
+  "reason": "",
+  "round": 1
+ },
+ {
+  "milestone": "First-person scenes $50-$68",
+  "route": "$013F=code,$013E=1 in scene 01, then $0301=0 to clear",
+  "observed_result": "all enter; all 25 leave to the destination in their exit record at 2:81C3 ($66 to scene 47, $67 to scene 01)",
+  "evidence": [
+   "analysis/evidence/toolkit-scenes-r01.json",
+   "analysis/evidence/helper-cdl-r01.pkl (helper interpreter)"
+  ],
+  "status": "visited",
+  "reason": "clears were forced by patching $0301",
+  "round": 1
+ },
+ {
+  "milestone": "Maze bases $78-$89",
+  "route": "$013F=code,$013E=1",
+  "observed_result": "all 18 mazes enter and scroll",
+  "evidence": [
+   "analysis/evidence/toolkit-scenes-r01.json",
+   "analysis/captures/tk-maze79.png",
+   "analysis/evidence/helper-cdl-r01.pkl (helper interpreter)"
+  ],
+  "status": "visited",
+  "reason": "maze exits by normal solving not confirmed",
+  "round": 1
+ },
+ {
+  "milestone": "Helicopter approach and first sniper shot",
+  "route": "$29=$90 / $29=$C6; scope moved by patching $0501=$73,$0502=$6F; B then A",
+  "observed_result": "target hit, caption THE AIRBORNE HIT COMPLETED, then scene 03 (Brandenburg Gate)",
+  "evidence": [
+   "analysis/evidence/toolkit-scenes-r01.json",
+   "analysis/evidence/helper-cdl-r01.pkl (helper interpreter)"
+  ],
+  "status": "visited",
+  "reason": "scope position patched",
+  "round": 1
+ },
+ {
+  "milestone": "Final base scenes $49-$4B",
+  "route": "level select",
+  "observed_result": "enter and play",
+  "evidence": [
+   "analysis/evidence/toolkit-scenes-r01.json",
+   "analysis/captures/tk-scene49.png",
+   "analysis/evidence/helper-cdl-r01.pkl (helper interpreter)"
+  ],
+  "status": "visited",
+  "reason": "",
+  "round": 1
+ },
+ {
+  "milestone": "Final boss (first-person $69)",
+  "route": "$29=$69,$28=1; per phase $0301=1,$04AB=0",
+  "observed_result": "five phases, then $14=$0C and the ending",
+  "evidence": [
+   "analysis/evidence/helper-cdl-r01.pkl (helper interpreter)"
+  ],
+  "status": "visited",
+  "reason": "phases advanced by RAM patch, not by damage",
+  "round": 1
+ },
+ {
+  "milestone": "Final sniper shot, ending text, cast roll",
+  "route": "$29=$D5; B then A",
+  "observed_result": "AT LAST THE BATTLE HAS BEEN FINISHED, 13-page cast roll, END",
+  "evidence": [
+   "analysis/evidence/toolkit-scenes-r01.json",
+   "analysis/captures/tk-ending-text.png",
+   "analysis/captures/tk-cast.png",
+   "analysis/evidence/helper-cdl-r01.pkl (helper interpreter)"
+  ],
+  "status": "visited",
+  "reason": "",
+  "round": 1
+ },
+ {
+  "milestone": "Staff roll and END screen",
+  "route": "as above with $0507=1",
+  "observed_result": "staff roll in the toolkit; its run stopped before the END screen. The helper interpreter reached END, where the game stays",
+  "evidence": [
+   "analysis/evidence/toolkit-scenes-r01.json",
+   "analysis/evidence/helper-cdl-r01.pkl (helper interpreter)"
+  ],
+  "status": "visited",
+  "reason": "",
+  "round": 1
+ },
+ {
+  "milestone": "TO BE CONTINUED / continue counter",
+  "route": "$29=$92",
+  "observed_result": "continue screen, then title with counter raised",
+  "evidence": [
+   "analysis/evidence/helper-cdl-r01.pkl (helper interpreter)"
+  ],
+  "status": "visited",
+  "reason": "",
+  "round": 1
+ },
+ {
+  "milestone": "Continue limit (soft reset)",
+  "route": "$050F >= $33",
+  "observed_result": "code read only: 5:872B counts down then JMP ($FFFC)",
+  "evidence": [
+   "5:872B"
+  ],
+  "status": "visited",
+  "reason": "static reading is clear; no byte gain",
+  "round": 1,
+  "note": "Covered by the round 1 redirect visit recorded as \"Continue limit reset\"."
+ },
+ {
+  "milestone": "Whole game without patches",
+  "route": "normal play from title to ending",
+  "observed_result": "not attempted",
+  "evidence": [],
+  "status": "deferred",
+  "reason": "bounded pass; shortcuts reach every engine",
+  "round": 1
+ },
+ {
+  "milestone": "Maze message THE DREK EMPIRE...",
+  "route": "$29=$79, then x=1,y=6,$0301=0, Left, A, B",
+  "observed_result": "message opens and closes in the toolkit and helper",
+  "evidence": [
+   "analysis/redirect/r01-a1/tk.json",
+   "analysis/redirect/r01-a1/tk-l005b.png"
+  ],
+  "status": "visited",
+  "reason": "position patched",
+  "round": 1,
+  "attempt": "redirect r01-a1"
+ },
+ {
+  "milestone": "First sniper hit (toolkit)",
+  "route": "$29=$C6, $0501/$0502=$73/$6F, B then A",
+  "observed_result": "goes on to scene 03, the result of a hit",
+  "evidence": [
+   "analysis/redirect/r01-a1/tk.json",
+   "analysis/redirect/r01-a1/tk-sniper2.png",
+   "analysis/redirect/r01-a1/tk-sniper3.png"
+  ],
+  "status": "visited",
+  "reason": "scope position patched",
+  "round": 1,
+  "attempt": "redirect r01-a1"
+ },
+ {
+  "milestone": "Continue limit reset",
+  "route": "$050F=$33, life 0 in scene 01",
+  "observed_result": "END picture, then cold restart with the counter at 0",
+  "evidence": [
+   "analysis/redirect/r01-a1/tk.json"
+  ],
+  "status": "visited",
+  "reason": "counter and life patched",
+  "round": 1,
+  "attempt": "redirect r01-a1"
+ },
+ {
+  "milestone": "END screen (toolkit)",
+  "route": "$29=$DD, then no input for about 5,000 frames",
+  "observed_result": "cast roll, then END",
+  "evidence": [
+   "analysis/redirect/r01-a1/tk3.json",
+   "analysis/redirect/r01-a1/tk-endrun17.png"
+  ],
+  "status": "visited",
+  "reason": "entered by exit code",
+  "round": 1,
+  "attempt": "redirect r01-a1"
+ },
+ {
+  "milestone": "Scene $44 door without a started maze",
+  "route": "level select $44, then A and Up",
+  "observed_result": "maze engine freezes (L-006)",
+  "evidence": [
+   "analysis/redirect/r01-a1/tk2.json",
+   "analysis/redirect/r01-a1/jam_natural.py"
+  ],
+  "status": "visited",
+  "reason": "level select entry",
+  "round": 1,
+  "attempt": "redirect r01-a1"
+ },
+ {
+  "milestone": "Final boss beaten by damage",
+  "route": "$29=$69,$28=1; scroll and sight aimed by patch, fire with A; life and $049E topped up",
+  "observed_result": "phases 1 to 6, dome destroyed, exit code $91 to the ending; helper and toolkit change phase on the same frames",
+  "evidence": [
+   "analysis/redirect/r01-a1/boss.py",
+   "analysis/redirect/r01-a1/tk2.json",
+   "analysis/redirect/r01-a1/boss_sheet.png"
+  ],
+  "status": "visited",
+  "reason": "aim, life and battle timer patched",
+  "round": 1,
+  "attempt": "redirect r01-a1"
+ },
+ {
+  "milestone": "Wall cannons of scene $1E",
+  "route": "exit request to $1E with exit_screen 106, Y $74, walk right",
+  "observed_result": "type 35 visible; its spawn, update and fire routines (6:88CB, 6:A467, 6:A53E) executed in the helper",
+  "evidence": [
+   "analysis/redirect/r02-a1/cannon.py",
+   "analysis/redirect/r02-a1/cannon.png"
+  ],
+  "status": "visited",
+  "reason": "entry by exit code, life patched",
+  "round": 2,
+  "attempt": "redirect r02-a1"
+ },
+ {
+  "milestone": "Maze items",
+  "route": "maze $79, one object record written per item, then A",
+  "observed_result": "ammunition 400 bullets, medicine full life, rifle both and its flag; goggles and key set their flags; the document is drawn as a green book",
+  "evidence": [
+   "analysis/redirect/r02-a1/items.py",
+   "analysis/redirect/r02-a1/items.png"
+  ],
+  "status": "visited",
+  "reason": "object records patched; helper only",
+  "round": 2,
+  "attempt": "redirect r02-a1"
+ },
+ {
+  "milestone": "Stunning life item (type 39)",
+  "route": "scene $01, object record written on the player",
+  "observed_result": "player action 7 (stunned), life 50 to 200, object removed; no change in the control run or with the item out of reach",
+  "evidence": [
+   "analysis/redirect/r02-a1/id39c.py",
+   "analysis/redirect/r02-a1/id39.png"
+  ],
+  "status": "visited",
+  "reason": "object record and life patched; helper only",
+  "round": 2,
+  "attempt": "redirect r02-a1"
+ },
+ {
+  "milestone": "Built-in level select without a patch",
+  "route": "power on, no input for 2,650 frames (picture of the eyes, $012A = 3), Start 4 frames, wait 200, then P2 up+left+a+b and P1 up+a+b for 4 frames, P1 adds start for 10 frames; A commits the code shown",
+  "observed_result": "code screen shows 02, A starts scene $02. Control with Start at frame 1,200 (story text): the same buttons start the game normally",
+  "evidence": [
+   "analysis/redirect/r03-a1/tk_levelselect.py",
+   "analysis/redirect/r03-a1/tk_levelselect.json",
+   "analysis/redirect/r03-a1/tk_eyes_code.png",
+   "analysis/redirect/r03-a1/tk_eyes_scene.png",
+   "analysis/redirect/r03-a1/levelselect.py"
+  ],
+  "status": "visited",
+  "reason": "no RAM patch; toolkit emulator",
+  "round": 3
+ }
+]

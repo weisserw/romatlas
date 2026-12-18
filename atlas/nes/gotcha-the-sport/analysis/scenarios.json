@@ -1,0 +1,810 @@
+{
+  "version": 1,
+  "context": {
+    "prg_banks": [
+      0,
+      1,
+      2,
+      3
+    ]
+  },
+  "recipe": "pass1/play.py and resume.py. Import predecessor .snap directly, clear trace, apply hex internal RAM patches once, then replace port 1 buttons per segment. Empty string releases all. Signed frame counts mean absolute frames, positive traced and negative untraced. Each step max_operations 30000000 timeout_ms 180000. Instruction detail capacity zero. JSON coverage lists physical fetch offsets. Saves local only.",
+  "exploratory": "Initial test.py timeout after 67 frames discarded. skill/field/menu/forest JSON used wrong singular button syntax and effectively held no buttons, all remained at title. Superseded by choose from title. See NES-02.",
+  "milestones": [
+    {
+      "milestone": "title",
+      "from_snapshot": "power-on",
+      "frames_buttons": [
+        [
+          14,
+          ""
+        ],
+        [
+          -44,
+          ""
+        ],
+        [
+          3,
+          ""
+        ]
+      ],
+      "patch_hex": {},
+      "artificial": false,
+      "observed": "English title, Start prompt",
+      "status": "visited",
+      "fetch_pcs": 791,
+      "new_pcs": 791,
+      "evidence": [
+        "analysis/pass1/title.json",
+        "analysis/pass1/title.ppm",
+        "analysis/pass1/title.snap"
+      ]
+    },
+    {
+      "milestone": "choose",
+      "from_snapshot": "title",
+      "frames_buttons": [
+        [
+          3,
+          "start"
+        ],
+        [
+          5,
+          ""
+        ],
+        [
+          -12,
+          ""
+        ]
+      ],
+      "patch_hex": {},
+      "artificial": false,
+      "observed": "Skill selection displayed",
+      "status": "visited",
+      "fetch_pcs": 1210,
+      "new_pcs": 664,
+      "evidence": [
+        "analysis/pass1/choose.json",
+        "analysis/pass1/choose.ppm",
+        "analysis/pass1/choose.snap"
+      ]
+    },
+    {
+      "milestone": "select",
+      "from_snapshot": "choose",
+      "frames_buttons": [
+        [
+          3,
+          "select"
+        ],
+        [
+          3,
+          ""
+        ]
+      ],
+      "patch_hex": {},
+      "artificial": false,
+      "observed": "Intermediate selected, $25=2",
+      "status": "visited",
+      "fetch_pcs": 946,
+      "new_pcs": 16,
+      "evidence": [
+        "analysis/pass1/select.json",
+        "analysis/pass1/select.ppm",
+        "analysis/pass1/select.snap"
+      ]
+    },
+    {
+      "milestone": "launch",
+      "from_snapshot": "select",
+      "frames_buttons": [
+        [
+          5,
+          "start"
+        ],
+        [
+          -14,
+          ""
+        ],
+        [
+          3,
+          ""
+        ]
+      ],
+      "patch_hex": {},
+      "artificial": false,
+      "observed": "Intermediate round 01 card. PC $9992, SP FA, $1FD saved mode 11",
+      "status": "visited",
+      "fetch_pcs": 912,
+      "new_pcs": 182,
+      "evidence": [
+        "analysis/pass1/launch.json",
+        "analysis/pass1/launch.ppm",
+        "analysis/pass1/launch.snap"
+      ]
+    },
+    {
+      "milestone": "woods",
+      "from_snapshot": "launch",
+      "frames_buttons": [
+        [
+          -104,
+          ""
+        ],
+        [
+          4,
+          "right"
+        ],
+        [
+          -32,
+          "right"
+        ],
+        [
+          4,
+          "right"
+        ]
+      ],
+      "patch_hex": {},
+      "artificial": false,
+      "observed": "Forest and timer, R01",
+      "status": "visited",
+      "fetch_pcs": 955,
+      "new_pcs": 707,
+      "evidence": [
+        "analysis/pass1/woods.json",
+        "analysis/pass1/woods.ppm",
+        "analysis/pass1/woods.snap"
+      ]
+    },
+    {
+      "milestone": "encounter",
+      "from_snapshot": "woods",
+      "frames_buttons": [
+        [
+          -96,
+          "right"
+        ],
+        [
+          6,
+          "right"
+        ],
+        [
+          4,
+          ""
+        ],
+        [
+          3,
+          "start"
+        ],
+        [
+          3,
+          ""
+        ],
+        [
+          3,
+          "start"
+        ],
+        [
+          3,
+          ""
+        ]
+      ],
+      "patch_hex": {},
+      "artificial": false,
+      "observed": "Scroll, Start pause/resume inputs, timer 44, mode 41",
+      "status": "visited",
+      "fetch_pcs": 1226,
+      "new_pcs": 458,
+      "evidence": [
+        "analysis/pass1/encounter.json",
+        "analysis/pass1/encounter.ppm",
+        "analysis/pass1/encounter.snap"
+      ]
+    },
+    {
+      "milestone": "opponent",
+      "from_snapshot": "encounter",
+      "frames_buttons": [
+        [
+          -88,
+          "right"
+        ],
+        [
+          6,
+          "right"
+        ]
+      ],
+      "patch_hex": {},
+      "artificial": false,
+      "observed": "Opponent and supply object visible",
+      "status": "visited",
+      "fetch_pcs": 1658,
+      "new_pcs": 390,
+      "evidence": [
+        "analysis/pass1/opponent.json",
+        "analysis/pass1/opponent.ppm",
+        "analysis/pass1/opponent.snap"
+      ]
+    },
+    {
+      "milestone": "city",
+      "from_snapshot": "launch",
+      "frames_buttons": [
+        [
+          8,
+          ""
+        ],
+        [
+          -30,
+          "right"
+        ],
+        [
+          4,
+          "right"
+        ]
+      ],
+      "patch_hex": {
+        "01FD": "12",
+        "003E": "01",
+        "003F": "01",
+        "061D": "02"
+      },
+      "artificial": true,
+      "observed": "R02 city. $1FD restores mode 12 through $97C5, shorten card delay via $3E/F",
+      "status": "visited",
+      "fetch_pcs": 1110,
+      "new_pcs": 156,
+      "evidence": [
+        "analysis/pass1/city.json",
+        "analysis/pass1/city.ppm",
+        "analysis/pass1/city.snap"
+      ]
+    },
+    {
+      "milestone": "urban",
+      "from_snapshot": "city",
+      "frames_buttons": [
+        [
+          -110,
+          "right"
+        ],
+        [
+          6,
+          "right"
+        ],
+        [
+          3,
+          "left"
+        ]
+      ],
+      "patch_hex": {},
+      "artificial": true,
+      "observed": "Scrolled city with opponent",
+      "status": "visited",
+      "fetch_pcs": 1461,
+      "new_pcs": 78,
+      "evidence": [
+        "analysis/pass1/urban.json",
+        "analysis/pass1/urban.ppm",
+        "analysis/pass1/urban.snap"
+      ]
+    },
+    {
+      "milestone": "snow",
+      "from_snapshot": "launch",
+      "frames_buttons": [
+        [
+          8,
+          ""
+        ],
+        [
+          -40,
+          "right"
+        ],
+        [
+          4,
+          "left"
+        ]
+      ],
+      "patch_hex": {
+        "01FD": "14",
+        "003E": "01",
+        "003F": "01",
+        "061D": "03"
+      },
+      "artificial": true,
+      "observed": "R03 snowy area, mode 14 via same saved mode slot",
+      "status": "visited",
+      "fetch_pcs": 1290,
+      "new_pcs": 45,
+      "evidence": [
+        "analysis/pass1/snow.json",
+        "analysis/pass1/snow.ppm",
+        "analysis/pass1/snow.snap"
+      ]
+    },
+    {
+      "milestone": "alpine",
+      "from_snapshot": "snow",
+      "frames_buttons": [
+        [
+          -110,
+          "right"
+        ],
+        [
+          6,
+          "right"
+        ],
+        [
+          3,
+          "left"
+        ]
+      ],
+      "patch_hex": {},
+      "artificial": true,
+      "observed": "Moved through snow. Mode 24, different foreground",
+      "status": "visited",
+      "fetch_pcs": 1515,
+      "new_pcs": 32,
+      "evidence": [
+        "analysis/pass1/alpine.json",
+        "analysis/pass1/alpine.ppm",
+        "analysis/pass1/alpine.snap"
+      ]
+    },
+    {
+      "milestone": "over",
+      "from_snapshot": "encounter",
+      "frames_buttons": [
+        [
+          12,
+          ""
+        ]
+      ],
+      "patch_hex": {
+        "0022": "80"
+      },
+      "artificial": true,
+      "observed": "Game Over with scores after $22 bit 7 selects immediate results",
+      "status": "visited",
+      "fetch_pcs": 1353,
+      "new_pcs": 138,
+      "evidence": [
+        "analysis/pass1/over.json",
+        "analysis/pass1/over.ppm",
+        "analysis/pass1/over.snap"
+      ]
+    },
+    {
+      "milestone": "loss",
+      "from_snapshot": "city",
+      "frames_buttons": [
+        [
+          10,
+          ""
+        ]
+      ],
+      "patch_hex": {
+        "0022": "80"
+      },
+      "artificial": true,
+      "observed": "Early loss flag set before initialization settled, still in city",
+      "status": "attempted",
+      "fetch_pcs": 695,
+      "new_pcs": 0,
+      "evidence": [
+        "analysis/pass1/loss.json",
+        "analysis/pass1/loss.ppm",
+        "analysis/pass1/loss.snap"
+      ]
+    },
+    {
+      "milestone": "cityover",
+      "from_snapshot": "loss",
+      "frames_buttons": [
+        [
+          -45,
+          ""
+        ],
+        [
+          6,
+          ""
+        ]
+      ],
+      "patch_hex": {},
+      "artificial": true,
+      "observed": "Still city, superseded by over from active play",
+      "status": "attempted",
+      "fetch_pcs": 418,
+      "new_pcs": 0,
+      "evidence": [
+        "analysis/pass1/cityover.json",
+        "analysis/pass1/cityover.ppm",
+        "analysis/pass1/cityover.snap"
+      ]
+    },
+    {
+      "milestone": "bonus",
+      "from_snapshot": "snow",
+      "frames_buttons": [
+        [
+          10,
+          ""
+        ],
+        [
+          -14,
+          ""
+        ],
+        [
+          2,
+          ""
+        ]
+      ],
+      "patch_hex": {
+        "0022": "02",
+        "061E": "00",
+        "061F": "00",
+        "00E4": "02"
+      },
+      "artificial": true,
+      "observed": "Requested completion via $22=2, time zero and $E4 bit 1. Scene still initializes",
+      "status": "attempted",
+      "fetch_pcs": 706,
+      "new_pcs": 1,
+      "evidence": [
+        "analysis/pass1/bonus.json",
+        "analysis/pass1/bonus.ppm",
+        "analysis/pass1/bonus.snap"
+      ]
+    },
+    {
+      "milestone": "award",
+      "from_snapshot": "bonus",
+      "frames_buttons": [
+        [
+          10,
+          ""
+        ],
+        [
+          -30,
+          ""
+        ],
+        [
+          3,
+          ""
+        ]
+      ],
+      "patch_hex": {},
+      "artificial": true,
+      "observed": "Snow persists, completion pending",
+      "status": "attempted",
+      "fetch_pcs": 607,
+      "new_pcs": 0,
+      "evidence": [
+        "analysis/pass1/award.json",
+        "analysis/pass1/award.ppm",
+        "analysis/pass1/award.snap"
+      ]
+    },
+    {
+      "milestone": "countdown",
+      "from_snapshot": "award",
+      "frames_buttons": [
+        [
+          -56,
+          ""
+        ],
+        [
+          8,
+          ""
+        ]
+      ],
+      "patch_hex": {
+        "061A": "00",
+        "061B": "00"
+      },
+      "artificial": true,
+      "observed": "Reached $9990 wait on completion route, ammo digits forced zero",
+      "status": "visited",
+      "fetch_pcs": 445,
+      "new_pcs": 0,
+      "evidence": [
+        "analysis/pass1/countdown.json",
+        "analysis/pass1/countdown.ppm",
+        "analysis/pass1/countdown.snap"
+      ]
+    },
+    {
+      "milestone": "score",
+      "from_snapshot": "countdown",
+      "frames_buttons": [
+        [
+          12,
+          ""
+        ]
+      ],
+      "patch_hex": {
+        "003E": "01",
+        "003F": "01",
+        "061A": "00",
+        "061B": "00"
+      },
+      "artificial": true,
+      "observed": "Bonus conversion underway. Ammo replenished by reserve path",
+      "status": "visited",
+      "fetch_pcs": 802,
+      "new_pcs": 175,
+      "evidence": [
+        "analysis/pass1/score.json",
+        "analysis/pass1/score.ppm",
+        "analysis/pass1/score.snap"
+      ]
+    },
+    {
+      "milestone": "tally",
+      "from_snapshot": "score",
+      "frames_buttons": [
+        [
+          24,
+          ""
+        ]
+      ],
+      "patch_hex": {
+        "003E": "01",
+        "003F": "01"
+      },
+      "artificial": true,
+      "observed": "Accelerated $9990 delay, bonus loop",
+      "status": "visited",
+      "fetch_pcs": 777,
+      "new_pcs": 16,
+      "evidence": [
+        "analysis/pass1/tally.json",
+        "analysis/pass1/tally.ppm",
+        "analysis/pass1/tally.snap"
+      ]
+    },
+    {
+      "milestone": "wrap",
+      "from_snapshot": "tally",
+      "frames_buttons": [
+        [
+          14,
+          ""
+        ]
+      ],
+      "patch_hex": {
+        "003E": "01",
+        "003F": "01"
+      },
+      "artificial": true,
+      "observed": "Still in score conversion. No wrap yet",
+      "status": "visited",
+      "fetch_pcs": 793,
+      "new_pcs": 6,
+      "evidence": [
+        "analysis/pass1/wrap.json",
+        "analysis/pass1/wrap.ppm",
+        "analysis/pass1/wrap.snap"
+      ]
+    },
+    {
+      "milestone": "lastpoint",
+      "from_snapshot": "wrap",
+      "frames_buttons": [
+        [
+          14,
+          ""
+        ]
+      ],
+      "patch_hex": {
+        "061A": "00",
+        "061B": "01",
+        "007A": "00",
+        "007B": "00",
+        "003E": "01",
+        "003F": "01"
+      },
+      "artificial": true,
+      "observed": "Set final unit, clear both reserves. $B3BB exhausts ammo, $22 becomes 40",
+      "status": "visited",
+      "fetch_pcs": 537,
+      "new_pcs": 18,
+      "evidence": [
+        "analysis/pass1/lastpoint.json",
+        "analysis/pass1/lastpoint.ppm",
+        "analysis/pass1/lastpoint.snap"
+      ]
+    },
+    {
+      "milestone": "loop",
+      "from_snapshot": "lastpoint",
+      "frames_buttons": [
+        [
+          14,
+          ""
+        ]
+      ],
+      "patch_hex": {
+        "003E": "01",
+        "003F": "01"
+      },
+      "artificial": true,
+      "observed": "Skipped countdown into final display delay",
+      "status": "visited",
+      "fetch_pcs": 769,
+      "new_pcs": 27,
+      "evidence": [
+        "analysis/pass1/loop.json",
+        "analysis/pass1/loop.ppm",
+        "analysis/pass1/loop.snap"
+      ]
+    },
+    {
+      "milestone": "round4",
+      "from_snapshot": "loop",
+      "frames_buttons": [
+        [
+          16,
+          ""
+        ]
+      ],
+      "patch_hex": {
+        "003E": "01",
+        "003F": "01"
+      },
+      "artificial": true,
+      "observed": "Round 04 card after snow. $061D=4, $22=04",
+      "status": "visited",
+      "fetch_pcs": 824,
+      "new_pcs": 29,
+      "evidence": [
+        "analysis/pass1/round4.json",
+        "analysis/pass1/round4.ppm",
+        "analysis/pass1/round4.snap"
+      ]
+    },
+    {
+      "milestone": "Zapper aiming and natural flag capture",
+      "status": "unavailable",
+      "reason": "Standard pads only. See toolkit-issues.md NES-01. RAM paths tested instead."
+    },
+    {
+      "milestone": "Boss or credits",
+      "status": "unavailable",
+      "reason": "Guide and $8CD8 loop show repeating stages. Round 04 and Game Over observed, no distinct finale identified."
+    },
+    {
+      "milestone": "far",
+      "from_snapshot": "opponent",
+      "frames_buttons": [
+        [
+          3,
+          ""
+        ]
+      ],
+      "patch_hex": {
+        "0070": "07",
+        "0071": "00"
+      },
+      "artificial": true,
+      "observed": "Far marker state $0620=C2. Camera edit does not redraw the full nametable.",
+      "status": "visited",
+      "fetch_pcs": 1250,
+      "new_pcs": 69,
+      "evidence": [
+        "analysis/redirect/r01-static/far.json",
+        "analysis/redirect/r01-static/far.ppm",
+        "analysis/redirect/r01-static/far.snap"
+      ]
+    },
+    {
+      "milestone": "return",
+      "from_snapshot": "far",
+      "frames_buttons": [
+        [
+          3,
+          ""
+        ],
+        [
+          -18,
+          ""
+        ],
+        [
+          5,
+          "left"
+        ]
+      ],
+      "patch_hex": {
+        "006B": "09"
+      },
+      "artificial": true,
+      "observed": "Synthetic pickup result, fetched $86B0 and $91C5, both return flags set. Camera $06FF.",
+      "status": "visited",
+      "fetch_pcs": 1853,
+      "new_pcs": 126,
+      "evidence": [
+        "analysis/redirect/r01-static/return.json",
+        "analysis/redirect/r01-static/return.ppm",
+        "analysis/redirect/r01-static/return.snap"
+      ]
+    },
+    {
+      "milestone": "walk",
+      "from_snapshot": "return",
+      "frames_buttons": [
+        [
+          14,
+          "left"
+        ]
+      ],
+      "patch_hex": {},
+      "artificial": true,
+      "observed": "Left input moved camera to $06F1 with both return flags still set.",
+      "status": "visited",
+      "fetch_pcs": 1499,
+      "new_pcs": 29,
+      "evidence": [
+        "analysis/redirect/r01-static/walk.json",
+        "analysis/redirect/r01-static/walk.ppm",
+        "analysis/redirect/r01-static/walk.snap"
+      ]
+    },
+    {
+      "milestone": "interruption",
+      "from_snapshot": "walk",
+      "frames_buttons": [
+        [
+          6,
+          ""
+        ]
+      ],
+      "patch_hex": {
+        "0022": "01",
+        "0007": "01"
+      },
+      "artificial": true,
+      "observed": "Interruption screen and first reserve consumed. Fetched $8999, $06 and $07 set, $7A cleared.",
+      "status": "visited",
+      "fetch_pcs": 1552,
+      "new_pcs": 69,
+      "evidence": [
+        "analysis/redirect/r01-static/interruption.json",
+        "analysis/redirect/r01-static/interruption.ppm",
+        "analysis/redirect/r01-static/interruption.snap"
+      ]
+    },
+    {
+      "milestone": "restart",
+      "from_snapshot": "interruption",
+      "frames_buttons": [
+        [
+          5,
+          ""
+        ],
+        [
+          -10,
+          ""
+        ],
+        [
+          6,
+          "left"
+        ]
+      ],
+      "patch_hex": {
+        "003E": "01",
+        "003F": "01"
+      },
+      "artificial": true,
+      "observed": "Accelerated restart, fetched $8C6B and woods inbound map $91C5. Field visible, $06/$07/$22 clear, camera $06F4. Status still refreshing.",
+      "status": "visited",
+      "fetch_pcs": 1185,
+      "new_pcs": 17,
+      "evidence": [
+        "analysis/redirect/r01-static/restart.json",
+        "analysis/redirect/r01-static/restart.ppm",
+        "analysis/redirect/r01-static/restart.snap"
+      ]
+    }
+  ]
+}

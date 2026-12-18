@@ -1,0 +1,315 @@
+[
+  {
+    "id": "P1-boot",
+    "milestone": "Staff credits, title and house start",
+    "status": "visited",
+    "start": "power on [0,1,14,15]",
+    "ram_write": null,
+    "frames_buttons_trace_enabled": [
+      [
+        15,
+        "",
+        1
+      ],
+      [
+        225,
+        "",
+        0
+      ],
+      [
+        5,
+        "start",
+        1
+      ],
+      [
+        120,
+        "",
+        0
+      ],
+      [
+        35,
+        "start",
+        1
+      ],
+      [
+        90,
+        "",
+        0
+      ]
+    ],
+    "contract": "Each triple replaces held port 1 buttons including empty release. emulator.step frame max_operations=100000000 timeout_ms=60000, trace Instruction capacity 0.",
+    "result": "House initialized by frame 490. Save floor.snap before branching. See also 120.png and 365.png from probe.py.",
+    "additional_code_bytes_in_list_order": 1433,
+    "evidence": [
+      "pass1/boot.png",
+      "pass1/boot.json",
+      "pass1/log"
+    ]
+  },
+  {
+    "id": "P1-run",
+    "milestone": "Burglar encounter and trap controls",
+    "status": "visited",
+    "start": "floor.snap frame 490 [14,8,0,15]. Reassert port 1 each segment. Clear trace for independent branches. run continues boot.",
+    "ram_write": null,
+    "frames_buttons_trace_enabled": [
+      [
+        12,
+        "left a",
+        1
+      ],
+      [
+        50,
+        "left",
+        0
+      ],
+      [
+        12,
+        "left b",
+        1
+      ],
+      [
+        90,
+        "left up",
+        0
+      ],
+      [
+        12,
+        "up",
+        1
+      ]
+    ],
+    "contract": "Each triple replaces held port 1 buttons including empty release. emulator.step frame max_operations=100000000 timeout_ms=60000, trace Instruction capacity 0.",
+    "result": "Player near stairs with pursuing burglar. A/B exercised. No confirmed hit.",
+    "additional_code_bytes_in_list_order": 2633,
+    "evidence": [
+      "pass1/run.png",
+      "pass1/run.json",
+      "pass1/log"
+    ]
+  },
+  {
+    "id": "P1-pause",
+    "milestone": "Status and resume",
+    "status": "visited",
+    "start": "floor.snap frame 490 [14,8,0,15]. Reassert port 1 each segment. Clear trace for independent branches. run continues boot.",
+    "ram_write": null,
+    "frames_buttons_trace_enabled": [
+      [
+        10,
+        "start",
+        1
+      ],
+      [
+        60,
+        "",
+        0
+      ],
+      [
+        6,
+        "right",
+        1
+      ],
+      [
+        30,
+        "",
+        0
+      ]
+    ],
+    "contract": "Each triple replaces held port 1 buttons including empty release. emulator.step frame max_operations=100000000 timeout_ms=60000, trace Instruction capacity 0.",
+    "result": "Bank 5 selected then game resumed. Map itself visible in late.png.",
+    "additional_code_bytes_in_list_order": 336,
+    "evidence": [
+      "pass1/pause.png",
+      "pass1/pause.json",
+      "pass1/extra.log"
+    ]
+  },
+  {
+    "id": "P1-stairs",
+    "milestone": "Trap pickup attempt and upper floor",
+    "status": "visited",
+    "start": "floor.snap frame 490 [14,8,0,15]. Reassert port 1 each segment. Clear trace for independent branches. run continues boot.",
+    "ram_write": null,
+    "frames_buttons_trace_enabled": [
+      [
+        42,
+        "left",
+        0
+      ],
+      [
+        12,
+        "a",
+        1
+      ],
+      [
+        45,
+        "left",
+        0
+      ],
+      [
+        10,
+        "up left",
+        1
+      ],
+      [
+        120,
+        "up left",
+        0
+      ],
+      [
+        8,
+        "b",
+        1
+      ]
+    ],
+    "contract": "Each triple replaces held port 1 buttons including empty release. emulator.step frame max_operations=100000000 timeout_ms=60000, trace Instruction capacity 0.",
+    "result": "DMC bank 13 appears during A. House scrolls upward, player visible on next landing.",
+    "additional_code_bytes_in_list_order": 1304,
+    "evidence": [
+      "pass1/stairs.png",
+      "pass1/stairs.json",
+      "pass1/extra.log"
+    ]
+  },
+  {
+    "id": "P1-win",
+    "milestone": "Police arrival",
+    "status": "visited",
+    "start": "floor.snap frame 490 [14,8,0,15]. Reassert port 1 each segment. Clear trace for independent branches. run continues boot.",
+    "ram_write": {
+      "0x002e": [
+        1,
+        0
+      ]
+    },
+    "frames_buttons_trace_enabled": [
+      [
+        20,
+        "",
+        1
+      ],
+      [
+        120,
+        "",
+        0
+      ],
+      [
+        8,
+        "",
+        1
+      ],
+      [
+        120,
+        "",
+        0
+      ]
+    ],
+    "contract": "Each triple replaces held port 1 buttons including empty release. emulator.step frame max_operations=100000000 timeout_ms=60000, trace Instruction capacity 0.",
+    "result": "Countdown reached zero. Bank 12, police holding burglars.",
+    "additional_code_bytes_in_list_order": 6,
+    "evidence": [
+      "pass1/win.png",
+      "pass1/win.json",
+      "pass1/log"
+    ]
+  },
+  {
+    "id": "P1-late",
+    "milestone": "Countdown transition and postgame map",
+    "status": "visited",
+    "start": "floor.snap frame 490 [14,8,0,15]. Reassert port 1 each segment. Clear trace for independent branches. run continues boot.",
+    "ram_write": {
+      "0x002e": [
+        1,
+        0
+      ]
+    },
+    "frames_buttons_trace_enabled": [
+      [
+        36,
+        "",
+        0
+      ],
+      [
+        16,
+        "",
+        1
+      ],
+      [
+        64,
+        "",
+        0
+      ],
+      [
+        6,
+        "start",
+        1
+      ],
+      [
+        48,
+        "",
+        0
+      ]
+    ],
+    "contract": "Each triple replaces held port 1 buttons including empty release. emulator.step frame max_operations=100000000 timeout_ms=60000, trace Instruction capacity 0.",
+    "result": "Sampled transition to bank 12. Start brings up house map with zero time left.",
+    "additional_code_bytes_in_list_order": 366,
+    "evidence": [
+      "pass1/late.png",
+      "pass1/late.json",
+      "pass1/extra.log"
+    ]
+  },
+  {
+    "id": "P1-loss",
+    "milestone": "Capture",
+    "status": "visited",
+    "start": "floor.snap frame 490 [14,8,0,15]. Reassert port 1 each segment. Clear trace for independent branches. run continues boot.",
+    "ram_write": {
+      "0x0038": [
+        1
+      ]
+    },
+    "frames_buttons_trace_enabled": [
+      [
+        9,
+        "",
+        1
+      ],
+      [
+        220,
+        "",
+        0
+      ],
+      [
+        6,
+        "",
+        1
+      ],
+      [
+        180,
+        "",
+        0
+      ]
+    ],
+    "contract": "Each triple replaces held port 1 buttons including empty release. emulator.step frame max_operations=100000000 timeout_ms=60000, trace Instruction capacity 0.",
+    "result": "Bank 12, frightened face and Oh no screen.",
+    "additional_code_bytes_in_list_order": 36,
+    "evidence": [
+      "pass1/loss.png",
+      "pass1/loss.json",
+      "pass1/loss.log"
+    ]
+  },
+  {
+    "id": "P1-boss",
+    "milestone": "Separate stages and bosses",
+    "status": "unavailable",
+    "result": "Single house countdown with capture and timeout exits. No separate boss or campaign progression identified.",
+    "evidence": [
+      "gameplay.md",
+      "pass1/flow.py"
+    ]
+  }
+]

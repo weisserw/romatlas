@@ -1,0 +1,310 @@
+[
+  {
+    "milestone": "Boot and automatic intro",
+    "status": "visited",
+    "artificial": false,
+    "route": "Power-on [0,1,14,15]. Neutral 2168 frames. Sample frames 1-9 and first 6 of each 64-frame interval beginning at 221, 285, 349, 413, 477 and 541.",
+    "observed": "1991 Toho USA notice followed by alert panels and Godzilla 2 title. Initial single-button RPC arguments were ignored. Actual input was neutral.",
+    "evidence": [
+      "traces/t1.png",
+      "traces/intro7.png",
+      "traces/selection.png"
+    ],
+    "trace": [
+      {
+        "path": "traces/boot.json.gz",
+        "starts": 383,
+        "new_in_ledger": 383,
+        "frames_sampled": 9
+      },
+      {
+        "path": "traces/s1.json.gz",
+        "starts": 420,
+        "new_in_ledger": 37,
+        "frames_sampled": 15
+      },
+      {
+        "path": "traces/s2.json.gz",
+        "starts": 420,
+        "new_in_ledger": 0,
+        "frames_sampled": 21
+      },
+      {
+        "path": "traces/s3.json.gz",
+        "starts": 423,
+        "new_in_ledger": 3,
+        "frames_sampled": 27
+      },
+      {
+        "path": "traces/s4.json.gz",
+        "starts": 471,
+        "new_in_ledger": 48,
+        "frames_sampled": 33
+      },
+      {
+        "path": "traces/s5.json.gz",
+        "starts": 590,
+        "new_in_ledger": 119,
+        "frames_sampled": 39
+      },
+      {
+        "path": "traces/s6.json.gz",
+        "starts": 740,
+        "new_in_ledger": 150,
+        "frames_sampled": 45
+      }
+    ],
+    "protocol": "All durations in frames, port 1 buttons array replaced each step. Reassert after import. Emulator.step max_operations=60000000, timeout_ms=60000 per call. Neutral waits can be split as in analysis/r1*.py. Traces use fresh server per branch, capacity 0, Instruction detail discarded by design, aggregate_dropped=0. Samples are cumulative per branch. Snapshot bank context [12,13,14,15] after startup. Gzip JSON contains actual effective contexts and physical starts. All paths workspace relative."
+  },
+  {
+    "milestone": "Scenario menu",
+    "status": "visited",
+    "artificial": false,
+    "route": "From 2168, Start 4, neutral 77. Sample first 6.",
+    "observed": "Menu showing missions 1-6. State $0720=2, $0723=3.",
+    "evidence": [
+      "traces/choice.png",
+      "traces/choice.snap"
+    ],
+    "trace": [
+      {
+        "path": "traces/start.json.gz",
+        "starts": 427,
+        "new_in_ledger": 15,
+        "frames_sampled": 6
+      }
+    ]
+  },
+  {
+    "milestone": "Mission 1",
+    "status": "visited",
+    "artificial": false,
+    "route": "Import choice.snap at frame 2249. A 3, neutral 23, A 3, neutral 206. Sample first 6 and first 9 starting at second A. At frame 2484 use Right,A,B,Start each held 3 then neutral 14. Sample each hold.",
+    "observed": "Resurrection of Godzilla, mountain and city map. Briefing and active map differ. $06D8 holds the confirmed 1-based mission. Opening animation still drives cursor movement.",
+    "evidence": [
+      "traces/brief1.png",
+      "traces/map1.png",
+      "traces/map1.ram",
+      "traces/1cmd3.png",
+      "traces/map1.snap"
+    ],
+    "trace": [
+      {
+        "path": "traces/confirm1.json.gz",
+        "starts": 722,
+        "new_in_ledger": 380,
+        "frames_sampled": 6
+      },
+      {
+        "path": "traces/load1.json.gz",
+        "starts": 1241,
+        "new_in_ledger": 508,
+        "frames_sampled": 15
+      },
+      {
+        "path": "traces/play1.json.gz",
+        "starts": 1568,
+        "new_in_ledger": 224,
+        "frames_sampled": 27
+      }
+    ]
+  },
+  {
+    "milestone": "Mission 12",
+    "status": "visited",
+    "artificial": true,
+    "route": "Import choice.snap at frame 2249. Write RAM $079C=1 then $07C5=5. A 3, neutral 23, A 3, neutral 206. Sample first 6 and first 9 starting at second A. At frame 2484 use Right,A,B,Start each held 3 then neutral 14. Sample each hold.",
+    "observed": "The Conclusive Battle, ocean and island map. Briefing and active map differ. $06D8 holds the confirmed 1-based mission. Opening animation still drives cursor movement.",
+    "evidence": [
+      "traces/brief12.png",
+      "traces/map12.png",
+      "traces/map12.ram",
+      "traces/12cmd3.png"
+    ],
+    "trace": [
+      {
+        "path": "traces/confirm12.json.gz",
+        "starts": 726,
+        "new_in_ledger": 4,
+        "frames_sampled": 6
+      },
+      {
+        "path": "traces/load12.json.gz",
+        "starts": 1246,
+        "new_in_ledger": 3,
+        "frames_sampled": 15
+      },
+      {
+        "path": "traces/play12.json.gz",
+        "starts": 1535,
+        "new_in_ledger": 68,
+        "frames_sampled": 27
+      }
+    ]
+  },
+  {
+    "milestone": "First turn and command menu",
+    "status": "visited",
+    "artificial": false,
+    "route": "From mission 1 frame 2552, neutral 90, A 4, neutral 33, A 4, neutral 51, B 4, neutral 25, Start 4, neutral 385. Sample 9 and 10 frames from the two A presses. Then A,Down,A,B each 4 + neutral 30 with first 6 traced.",
+    "observed": "Deployment and Turn 1 banner, then List, Move To, Scientist, Music, Status and End Turn menu at 3288.",
+    "evidence": [
+      "traces/turn.png",
+      "traces/cursor.png",
+      "traces/orders.png",
+      "traces/orders.snap"
+    ],
+    "trace": [
+      {
+        "path": "traces/unit.json.gz",
+        "starts": 482,
+        "new_in_ledger": 39,
+        "frames_sampled": 9
+      },
+      {
+        "path": "traces/action.json.gz",
+        "starts": 1021,
+        "new_in_ledger": 212,
+        "frames_sampled": 19
+      },
+      {
+        "path": "traces/orders.json.gz",
+        "starts": 1440,
+        "new_in_ledger": 354,
+        "frames_sampled": 24
+      }
+    ]
+  },
+  {
+    "milestone": "Unit list",
+    "status": "visited",
+    "artificial": false,
+    "route": "Import orders.snap. Neutral 288 then A,Down,A,B,B each 4 + neutral 16, tracing holds.",
+    "observed": "Fighter and Attacker roster opens, cursor changes, back to map.",
+    "evidence": [
+      "traces/menu0.png",
+      "traces/menu2.png",
+      "traces/menu4.png"
+    ],
+    "trace": [
+      {
+        "path": "traces/menu.json.gz",
+        "starts": 822,
+        "new_in_ledger": 76,
+        "frames_sampled": 20
+      }
+    ]
+  },
+  {
+    "milestone": "Enemy movement",
+    "status": "visited",
+    "artificial": false,
+    "route": "Import orders.snap. Up 4, neutral 12, A 4, neutral 261, sample first 10 from A.",
+    "observed": "End Turn chosen. Monster slot 18 moves from (20,2) to (19,3).",
+    "evidence": [
+      "traces/up.png",
+      "traces/up.snap",
+      "traces/phase.png",
+      "traces/enemy2.png",
+      "traces/enemy2.ram"
+    ],
+    "trace": [
+      {
+        "path": "traces/phase.json.gz",
+        "starts": 945,
+        "new_in_ledger": 29,
+        "frames_sampled": 10
+      }
+    ]
+  },
+  {
+    "milestone": "Adjacent enemy encounter",
+    "status": "visited",
+    "artificial": true,
+    "route": "Import up.snap. Write $0552=13 and $058A=12 (decimal positions of slot 18), A 4, neutral 96. Eight rounds of neutral 37 tracing first two each, A 4 after rounds 4, 6 and 8.",
+    "observed": "Monster at friendly formation. Destruction panel appeared. Manual combat controls not established.",
+    "evidence": [
+      "traces/contact0.png",
+      "traces/contact6.png",
+      "traces/contact7.png"
+    ],
+    "trace": [
+      {
+        "path": "traces/contact.json.gz",
+        "starts": 1315,
+        "new_in_ledger": 435,
+        "frames_sampled": 16
+      }
+    ]
+  },
+  {
+    "milestone": "Loss",
+    "status": "visited",
+    "artificial": true,
+    "route": "Import unedited map1.snap at frame 2484. Write $06EE=1, $0727=0, $0720=6 in order, then neutral 140, A 3, neutral 24. Sample first 5.",
+    "observed": "$F490 result-state contract bypassed victory conditions. YOU LOST screen, then return to mission selection.",
+    "evidence": [
+      "traces/outcome1.png",
+      "traces/exit1.png"
+    ],
+    "trace": [
+      {
+        "path": "traces/terminal1.json.gz",
+        "starts": 592,
+        "new_in_ledger": 69,
+        "frames_sampled": 5
+      }
+    ]
+  },
+  {
+    "milestone": "Victory",
+    "status": "visited",
+    "artificial": true,
+    "route": "Import unedited map1.snap at frame 2484. Write $06EE=2, $0727=0, $0720=6 in order, then neutral 140, A 3, neutral 24. Sample first 5.",
+    "observed": "$F490 result-state contract bypassed victory conditions. YOU WON screen, then return to mission selection.",
+    "evidence": [
+      "traces/outcome2.png",
+      "traces/exit2.png"
+    ],
+    "trace": [
+      {
+        "path": "traces/terminal2.json.gz",
+        "starts": 591,
+        "new_in_ledger": 10,
+        "frames_sampled": 5
+      }
+    ]
+  },
+  {
+    "milestone": "Further maps and separate credits",
+    "status": "deferred",
+    "artificial": false,
+    "route": "Missions 2-11 omitted after first and last.",
+    "observed": "Both terminal paths returned to mission selection. No separate credits path established. More map permutations unlikely to resolve duplicate reset or isolated return bytes.",
+    "evidence": [],
+    "trace": []
+  },
+  {
+    "milestone": "Fighter vs Godzilla action selection, reels and animation",
+    "status": "visited",
+    "artificial": true,
+    "route": "Import clean traces/up.snap [12,13,14,15]. Write RAM $06E5=0, $06E6=18 decimal, $0725=32 decimal, $0720=4. Repeat neutral, Down, A cycle eight times, each 3 frames followed by neutral 27. Reassert port 1 array each call. Trace first three of each 30, capacity zero. Max 60000000 operations and 60000 ms per step.",
+    "observed": "Mode 5, step 25 by +210 frames, step 39 by +270, step 11 by +540, step 14 by +600. Sampled $BB61, $BC2E, $9FA2 and $B483. Budget ends at +720 with step 35. No natural reachability or battle completion claim.",
+    "evidence": [
+      "analysis/redirect/r1-bridge/encounter.py",
+      "analysis/redirect/r1-bridge/encounter.log",
+      "analysis/redirect/r1-bridge/combat3.png",
+      "analysis/redirect/r1-bridge/combat10.png",
+      "analysis/redirect/r1-bridge/combat17.png",
+      "analysis/redirect/r1-bridge/combat23.png"
+    ],
+    "trace": [
+      {
+        "path": "analysis/redirect/r1-bridge/encounter.json.gz",
+        "starts": 1067,
+        "frames_sampled": 72,
+        "aggregate_dropped": 0
+      }
+    ]
+  }
+]

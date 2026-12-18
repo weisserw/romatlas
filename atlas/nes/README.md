@@ -4,7 +4,7 @@ ROMAtlas aims to reverse engineer every Nintendo Entertainment System game relea
 
 Use your own iNES or NES 2.0 image. The 16-byte header can differ as long as the game data after it and the cartridge layout match.
 
-**221 games**
+**254 games**
 
 Each archive contains reverse-engineered metadata for generating a complete, annotated 6502 assembly listing. ROMAtlas verifies that the source rebuilds the original ROM byte for byte. Individual routines and data structures may still have open questions.
 
@@ -16,7 +16,7 @@ Each archive contains reverse-engineered metadata for generating a complete, ann
 
 Titles are sorted without leading articles.
 
-[0–9](#09) · [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#g) · [L](#l) · [M](#m) · [R](#r)
+[0–9](#09) · [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#g) · [H](#h) · [L](#l) · [M](#m) · [R](#r)
 
 ## 0–9
 
@@ -35,6 +35,7 @@ Titles are sorted without leading articles.
 - [Advanced Dungeons & Dragons: Heroes of the Lance](advanced-dungeons-dragons-heroes-of-the-lance/README.md)
 - [Advanced Dungeons & Dragons: Hillsfar](advanced-dungeons-dragons-hillsfar/README.md)
 - [Advanced Dungeons & Dragons: Pool of Radiance](advanced-dungeons-dragons-pool-of-radiance/README.md)
+- [Adventure Island II](hudson-s-adventure-island-ii/README.md)
 - [Adventures in the Magic Kingdom](adventures-in-the-magic-kingdom/README.md)
 - [The Adventures of Bayou Billy](adventures-of-bayou-billy-the/README.md)
 - [Adventures of Dino Riki](adventures-of-dino-riki-the/README.md)
@@ -122,6 +123,7 @@ Titles are sorted without leading articles.
 - [Cabal](cabal/README.md)
 - [Caesars Palace](caesars-palace/README.md)
 - [California Games](california-games/README.md)
+- [Capcom's Gold Medal Challenge '92](gold-medal-challenge-92/README.md)
 - [Captain Planet and The Planeteers](captain-planet-and-the-planeteers/README.md)
 - [Captain Skyhawk](captain-skyhawk/README.md)
 - [Casino Kid](casino-kid/README.md)
@@ -230,11 +232,45 @@ Titles are sorted without leading articles.
 - [Gauntlet](gauntlet/README.md)
 - [Gauntlet II](gauntlet-ii/README.md)
 - [Gemfire](gemfire/README.md)
+- [Genghis Khan](genghis-khan/README.md)
 - [George Foreman's KO Boxing](george-foreman-s-ko-boxing/README.md)
 - [Ghostbusters](ghostbusters/README.md)
 - [Ghostbusters II](ghostbusters-ii/README.md)
 - [Ghosts ’n Goblins](ghosts-n-goblins/README.md)
 - [Ghoul School](ghoul-school/README.md)
+- [Goal!](goal/README.md)
+- [Goal! Two](goal-two/README.md)
+- [Godzilla 2: War of the Monsters](godzilla-2-war-of-the-monsters/README.md)
+- [Godzilla: Monster of Monsters!](godzilla-monster-of-monsters/README.md)
+- [Golf](golf/README.md)
+- [Golf Grand Slam](golf-grand-slam/README.md)
+- [Golgo 13: Top Secret Episode](golgo-13-top-secret-episode/README.md)
+- [The Goonies II](goonies-ii-the/README.md)
+- [Gotcha! The Sport!](gotcha-the-sport/README.md)
+- [Gradius](gradius/README.md)
+- [The Great Waldo Search](great-waldo-search-the/README.md)
+- [Greg Norman's Golf Power](greg-norman-s-golf-power/README.md)
+- [Gremlins 2: The New Batch](gremlins-2-the-new-batch/README.md)
+- [The Guardian Legend](guardian-legend-the/README.md)
+- [Guerrilla War](guerrilla-war/README.md)
+- [Gumshoe](gumshoe/README.md)
+- [Gun-Nac](gun-nac/README.md)
+- [Gun.Smoke](gun-smoke/README.md)
+- [Gyruss](gyruss/README.md)
+
+## H
+
+- [Harlem Globetrotters](harlem-globetrotters/README.md)
+- [Hatris](hatris/README.md)
+- [Heavy Barrel](heavy-barrel/README.md)
+- [Heavy Shreddin'](heavy-shreddin/README.md)
+- [HeroQuest](hero-quest/README.md)
+- [High Speed](high-speed/README.md)
+- [Hollywood Squares](hollywood-squares/README.md)
+- [Home Alone](home-alone/README.md)
+- [Home Alone 2: Lost in New York](home-alone-2-lost-in-new-york/README.md)
+- [Hook](hook/README.md)
+- [Hudson Hawk](hudson-hawk/README.md)
 
 ## L
 

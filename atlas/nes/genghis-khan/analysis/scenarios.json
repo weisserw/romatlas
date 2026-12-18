@@ -1,0 +1,148 @@
+[
+  {
+    "milestone": "Boot and title",
+    "route": "Reset from clean emulator.start. Neutral 2763 frames including scroll.snap at 394 and title.snap at 2675. Start 8, neutral 43 then 50. Save scenario.snap at 2864.",
+    "observed": "Koei, opening scroll, Genghis Khan title, then three-choice scenario screen. Initial exploratory requests using singular button were neutral. See NES-01.",
+    "evidence": [
+      "r1startup.json",
+      "title.snap",
+      "scenario.snap"
+    ],
+    "status": "visited",
+    "budget": "All routes use r1.py go: numeral is neutral frame count. a,b,d,s mean port 1 A,B,Down,Start held for specified count or 4 frames by default then buttons=[] immediately. Each frame segment max_operations=100000000 timeout_ms=60000. Split long idle into segments of at most 300. Separate trace replay of first 60 neutral frames in r1trace.py. Initial 160-frame trace timed out at frame 84 and was not used."
+  },
+  {
+    "milestone": "Mongol setup",
+    "route": "Restore scenario.snap, clear trace and reassert neutral. a 35 a 30 a 60",
+    "observed": "Temujin age 19 and prince review at frame 3001.",
+    "evidence": [
+      "temujin.png"
+    ],
+    "status": "visited"
+  },
+  {
+    "milestone": "World Conquest",
+    "route": "From scenario.snap neutral then d 5 a 40 a 35 a 40 a 40 a 45 a 10 50 a 55 a 55 a 55 a 25 a 25 a 25 a 25 a 25 b 25 a 30 a 30 a 80 a 220",
+    "observed": "One player, Genghis Khan, automatic parameters and prince review. Winter 1205 orders, world.snap at frame 3884. Trace covers a 10 starting frame 3093. Frame capture one neutral frame after restore.",
+    "evidence": [
+      "world.snap",
+      "world.png",
+      "r1traceWorld.json"
+    ],
+    "status": "visited"
+  },
+  {
+    "milestone": "Season and country rotation",
+    "route": "Continue world.snap with a 75 a 75 a 65 a 100 a 120",
+    "observed": "Spring 1206 orders, rate 88, rotation 4 country 24. Save orders.snap at 4339 with PRG [0,1,30,31].",
+    "evidence": [
+      "orders.snap"
+    ],
+    "status": "visited"
+  },
+  {
+    "milestone": "World victory message",
+    "route": "Restore orders.snap, input buttons=[], trace.clear, step operation 339 times to main PC $EFC9 at cycle 129217099 (bounded search 3000 operations, 30000 ticks each, timeout_ms=3000). PRG [0,1,30,31]. emulator.memory.write ram address 6 bytes [246,177] replacing VM IP $DC1F by $B1F6. Trace first 5 neutral frames, then 120 130 a 60.",
+    "observed": "Artificial only. Fetch at $B01B followed by world-unification message for Genghis Khan, year 1206. PC later entered RAM, so this does not certify stable continuation or credits. A preliminary 100-tick operation budget hit DMA and was reset before the documented branch.",
+    "evidence": [
+      "r1artVictory.json",
+      "victory.png",
+      "orders.snap"
+    ],
+    "status": "visited"
+  },
+  {
+    "milestone": "Mongol unification presentation",
+    "route": "Restore orders.snap, reassert neutral, clear trace and repeat same 339 operations at [0,1,30,31]. Write ram address 6 bytes [230,177] for $B1E6. Trace first 5 neutral frames, then 200 a 130 a 80 a 60 a 45.",
+    "observed": "Artificial only. $B07C entry and horseback illustration via [12,13,30,31], Hit any key overlay. Overlay retained stale country text. Full transition unconfirmed.",
+    "evidence": [
+      "r1artUnify.json",
+      "unification.png",
+      "orders.snap"
+    ],
+    "status": "visited"
+  },
+  {
+    "milestone": "Stage bosses",
+    "status": "unavailable",
+    "route": "Scenario and manual review",
+    "observed": "Country conquest strategy, no discrete stage bosses identified.",
+    "evidence": [
+      "gameplay.md"
+    ]
+  },
+  {
+    "milestone": "Campaign war encounter",
+    "status": "attempted",
+    "route": "Restore orders.snap, reassert neutral, a 60 a 70",
+    "observed": "Country rotation advanced from 4 to 6 (country 6). No battle in that interval. An uninitialized jump to the page 4 combat module would omit campaign parameters and country state in cartridge RAM, which is outside the internal RAM edit API.",
+    "evidence": [
+      "orders.snap",
+      "investigation.md"
+    ]
+  },
+  {
+    "milestone": "Campaign war encounter, extended natural route",
+    "route": "From orders.snap reassert neutral, clear trace. Use probe.py run(15,\"a 60\") to frame 5299 (rotation.snap). Trace 3 neutral frames. Then s 60 (war.snap), 3 × (s 45) to frame 5513 (after_scene.snap). Continue 2 × (a 65) to warnews.snap and 1 neutral frame for news.png. Port 1 A or Start for 4 frames, release immediately, step each segment max_operations 100000000 timeout_ms 60000. All redirect traces Instruction capacity 0 with analysis.contexts in pages of 1000.",
+    "observed": "Natural. Spring 1206 turn index 17, $6004/$601F = $18/$10 with 30 days. [26,27,30,31] scene and sound update. Back on [0,1,30,31] day 3 shows To Fam surrendering.",
+    "evidence": [
+      "redirect/r1-review/probe.py",
+      "redirect/r1-review/review.md",
+      "redirect/r1-review/rotation.snap",
+      "redirect/r1-review/encounter.json",
+      "redirect/r1-review/war.snap",
+      "redirect/r1-review/after_scene.snap",
+      "redirect/r1-review/warnews.snap",
+      "redirect/r1-review/news.png"
+    ],
+    "status": "visited"
+  },
+  {
+    "milestone": "Tactical battle, initialized sides",
+    "route": "Restore after_scene.snap at frame 5513 [26,27,30,31], neutral and clear trace. RAM writes, little endian pairs at $0598 and $059B from $94EF to $9310, $05AF and $05B2 from $813D to $8131. Return through the matching drop-two and leave tail, then select campaign phase 2 before simulated resolution. Trace 12 neutral (battle.snap), then 20 neutral (prebattle.snap). Clear and trace 22 neutral. Continue 2 × (a 80) to grid.snap. Clear and trace a 6 then 65 neutral. Same budgets as extended route.",
+    "observed": "Artificial. Entered page four by frame 5545. Accepted fetches include page four and five at frames 5545–5567. Day 1, field and units visible on [10,11,30,31] at 5735. Further page-five AI actions through 5810.",
+    "evidence": [
+      "redirect/r1-review/probe.py",
+      "redirect/r1-review/review.md",
+      "redirect/r1-review/after_scene.snap",
+      "redirect/r1-review/battle.snap",
+      "redirect/r1-review/battle.json",
+      "redirect/r1-review/prebattle.snap",
+      "redirect/r1-review/tactical.json",
+      "redirect/r1-review/grid.snap",
+      "redirect/r1-review/grid.png",
+      "redirect/r1-review/action.json",
+      "redirect/r1-review/action.png"
+    ],
+    "status": "visited"
+  },
+  {
+    "milestone": "Final credit display",
+    "route": "Restore orders.snap, neutral, clear trace. Step 339 operations max_operations 3000000 timeout_ms 3000 to $EFC9 cycle 129217099 with [0,1,30,31]. Same frame budgets as extended route. Write RAM $0006=[120,176] to select no-argument call at $B078. Trace 5 neutral then 95 neutral. At terminal.snap frame 4439 set BusyDelay argument $057F=[0,0] from $0482 in frame $0574. Continue a 80 to endcard.snap. At frame 4523 in CheckScoreEnd frame $0576 replace saved $AD83 at $057C and $057F with [134,173] ($AD86). Continue 2 × 10 neutral.",
+    "observed": "Artificial. $AD2E accepted, title artwork, then Koei producer and licensing card. Last edit bypassed the score gate. VM IP sampled at $AD8C during the $AD89 self-jump at 4533 and 4543. No automatic restart demonstrated.",
+    "evidence": [
+      "redirect/r1-review/probe.py",
+      "redirect/r1-review/review.md",
+      "redirect/r1-review/endcall.json",
+      "redirect/r1-review/terminal.snap",
+      "redirect/r1-review/terminal.png",
+      "redirect/r1-review/endcard.snap",
+      "redirect/r1-review/endcard.png"
+    ],
+    "status": "visited"
+  },
+  {
+    "milestone": "Victory portraits",
+    "route": "Restore orders.snap, neutral, clear trace. Step 339 operations max_operations 3000000 timeout_ms 3000 to $EFC9 cycle 129217099 with [0,1,30,31]. Same frame budgets as extended route. Write RAM $0006=[104,176] to select no-argument call at $B068. Trace 3 neutral then 160, 130, 185 neutral.",
+    "observed": "Artificial. Accepted $AEE5 and $AE9A. World map remained initially, then cleared except sprites, then eight portraits and Thank you at frame 4817, with old map sprites behind. No intact transition claimed.",
+    "evidence": [
+      "redirect/r1-review/probe.py",
+      "redirect/r1-review/review.md",
+      "redirect/r1-review/portrait.json",
+      "redirect/r1-review/portrait.png",
+      "redirect/r1-review/portrait_later.png",
+      "redirect/r1-review/montage.png"
+    ],
+    "status": "visited"
+  }
+]

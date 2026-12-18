@@ -1,0 +1,7 @@
+# Editorial acceptance · pass-003
+
+The complete review covers 699 classified regions and three gaps. The 1,273 unit records include fragments crossing evidence boundaries. The frozen baseline and current state agree. The [reading copy](reading-after.asm) follows the buildable [source](source/game.asm).
+
+I reused the reviewed inventory and checked the four newly inferred entries and all remaining boundary notes against source and map locations. RecoveryPhaseReturn, PatrolSetupReturn, PauseSetupReturn and JumpToAudioToken describe what the instruction would do and preserve the absence of a known entry. The pickup result paths and the equipment phase adjustment explain why the two remaining single bytes cannot simply inherit those names. The charging patrol note distinguishes a possible branch from the actual fall transition.
+
+I checked symbol definitions for address suffixes, direct memory operands for unnamed addresses, and the use of field and input aliases. DispatchInlineWord explains the stacked address bias, TickChannel identifies the cursor and envelope work, and the equipment list gives the selector order. The pattern, actor and shared scratch interpretations retain the limits recorded in [uncertainties](uncertainties.md). No outstanding readability ranges or known naming defects remain. Structural classification is incomplete. See the [audit result](audit.json) and [rebuild evidence](verification.json).

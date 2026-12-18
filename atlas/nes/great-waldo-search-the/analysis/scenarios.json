@@ -1,0 +1,488 @@
+{
+  "version": 1,
+  "pass_id": "pass-001",
+  "notation": "Frames after each button set, N neutral. Lowercase initial means tracing off for that interval. Each step replaces port 1 buttons including releases. Internal RAM values hex, addresses hex. max_operations 100000000, timeout_ms 90000 per call. Restore clears trace, save names are in-session only. JSON retains cumulative physical fetches since last clear with trace enabled, plus state and summary. Detail capacity zero by design. New opcode gains use union in checklist order. No register edits.",
+  "checklist": [
+    {
+      "milestone": "Startup",
+      "route": "Reset N20. Separate neutral frame 470 in traces/t2.png.",
+      "result": "RAM and palette initialization, THQ and title.",
+      "evidence": [
+        {
+          "file": "traces/boot.json",
+          "frame": "traces/boot.png",
+          "end": 20,
+          "prg_banks": [
+            0,
+            1,
+            14,
+            15
+          ],
+          "aggregate_opcodes": 956,
+          "additional_sampled_opcodes": 956
+        }
+      ],
+      "status": "visited",
+      "artificial": false
+    },
+    {
+      "milestone": "Ordinary menu and first search",
+      "route": "Fresh reset n465 A3 n950 N3 then three repetitions of a6 n96 N3. See analysis/r1natural.py.",
+      "result": "A during the PCM intro latches. First confirmation during menu animation, later A selects Normal then first realm. Search HUD and crowd rendered.",
+      "evidence": [
+        {
+          "file": "traces/introA.json",
+          "frame": "traces/introA.png",
+          "end": 468,
+          "prg_banks": [
+            12,
+            13,
+            14,
+            15
+          ],
+          "aggregate_opcodes": 81,
+          "additional_sampled_opcodes": 40
+        },
+        {
+          "file": "traces/ordinary1.json",
+          "frame": "traces/ordinary1.png",
+          "end": 1421,
+          "prg_banks": [
+            6,
+            7,
+            14,
+            15
+          ],
+          "aggregate_opcodes": 508,
+          "additional_sampled_opcodes": 162
+        },
+        {
+          "file": "traces/ordinary2.json",
+          "frame": "traces/ordinary2.png",
+          "end": 1526,
+          "prg_banks": [
+            6,
+            7,
+            14,
+            15
+          ],
+          "aggregate_opcodes": 885,
+          "additional_sampled_opcodes": 318
+        },
+        {
+          "file": "traces/ordinary3.json",
+          "frame": "traces/ordinary3.png",
+          "end": 1631,
+          "prg_banks": [
+            6,
+            7,
+            14,
+            15
+          ],
+          "aggregate_opcodes": 892,
+          "additional_sampled_opcodes": 7
+        },
+        {
+          "file": "traces/ordinary4.json",
+          "frame": "traces/ordinary4.png",
+          "end": 1736,
+          "prg_banks": [
+            0,
+            1,
+            14,
+            15
+          ],
+          "aggregate_opcodes": 1438,
+          "additional_sampled_opcodes": 540
+        }
+      ],
+      "status": "visited",
+      "artificial": false
+    },
+    {
+      "milestone": "RAM shortcut to menu",
+      "route": "From boot n450 N6 N90 save menu. Restore menu. $0606=80 n40 n90 N3 $93=80 n125 N2 $91=80 n145 N3 save normal.",
+      "result": "First two edits did not exit PCM. ECF\u0421 combines latch $91 with input, ED07 copies to $93 when $0606 negative, C5E1 exits. Wizard Normal screen.",
+      "evidence": [
+        {
+          "file": "traces/press.json",
+          "frame": "traces/press.png",
+          "end": 476,
+          "prg_banks": [
+            12,
+            13,
+            14,
+            15
+          ],
+          "aggregate_opcodes": 996,
+          "additional_sampled_opcodes": 0
+        },
+        {
+          "file": "traces/menu.json",
+          "frame": "traces/menu.png",
+          "end": 566,
+          "prg_banks": [
+            10,
+            11,
+            14,
+            15
+          ],
+          "aggregate_opcodes": 1045,
+          "additional_sampled_opcodes": 49
+        },
+        {
+          "file": "traces/choice.json",
+          "frame": "traces/choice.png",
+          "end": 699,
+          "prg_banks": [
+            12,
+            13,
+            14,
+            15
+          ],
+          "aggregate_opcodes": 82,
+          "additional_sampled_opcodes": 1
+        },
+        {
+          "file": "traces/ball.json",
+          "frame": "traces/ball.png",
+          "end": 826,
+          "prg_banks": [
+            10,
+            11,
+            14,
+            15
+          ],
+          "aggregate_opcodes": 99,
+          "additional_sampled_opcodes": 0
+        },
+        {
+          "file": "traces/normal.json",
+          "frame": "traces/normal.png",
+          "end": 974,
+          "prg_banks": [
+            6,
+            7,
+            14,
+            15
+          ],
+          "aggregate_opcodes": 792,
+          "additional_sampled_opcodes": 1
+        }
+      ],
+      "status": "visited",
+      "artificial": true
+    },
+    {
+      "milestone": "Orb and first realm movement",
+      "route": "Restore normal A4 n90 N3 save orb. a5 n90 Right+B4 save search.",
+      "result": "Orb selector $6C=03. Search initialized with HUD, cursor and normal realm scenery.",
+      "evidence": [
+        {
+          "file": "traces/pick.json",
+          "frame": "traces/pick.png",
+          "end": 978,
+          "prg_banks": [
+            6,
+            7,
+            14,
+            15
+          ],
+          "aggregate_opcodes": 836,
+          "additional_sampled_opcodes": 168
+        },
+        {
+          "file": "traces/orb.json",
+          "frame": "traces/orb.png",
+          "end": 1071,
+          "prg_banks": [
+            6,
+            7,
+            14,
+            15
+          ],
+          "aggregate_opcodes": 848,
+          "additional_sampled_opcodes": 0
+        },
+        {
+          "file": "traces/search.json",
+          "frame": "traces/search.png",
+          "end": 1170,
+          "prg_banks": [
+            0,
+            1,
+            14,
+            15
+          ],
+          "aggregate_opcodes": 1321,
+          "additional_sampled_opcodes": 23
+        }
+      ],
+      "status": "visited",
+      "artificial": true
+    },
+    {
+      "milestone": "Armored figures",
+      "route": "Restore orb $6C=04 a4 n90 Left+A3 save area4",
+      "result": "D833 commits selection, D327 and D4D0 initialize scene 1. Distinct field, HUD, cursor and left/select input.",
+      "evidence": [
+        {
+          "file": "traces/area4.json",
+          "frame": "traces/area4.png",
+          "end": 1168,
+          "prg_banks": [
+            0,
+            1,
+            14,
+            15
+          ],
+          "aggregate_opcodes": 1109,
+          "additional_sampled_opcodes": 87
+        }
+      ],
+      "status": "visited",
+      "artificial": true
+    },
+    {
+      "milestone": "Giants",
+      "route": "Restore orb $6C=05 a4 n90 Left+A3 save area5",
+      "result": "D833 commits selection, D327 and D4D0 initialize scene 2. Distinct field, HUD, cursor and left/select input.",
+      "evidence": [
+        {
+          "file": "traces/area5.json",
+          "frame": "traces/area5.png",
+          "end": 1168,
+          "prg_banks": [
+            2,
+            3,
+            14,
+            15
+          ],
+          "aggregate_opcodes": 1177,
+          "additional_sampled_opcodes": 14
+        }
+      ],
+      "status": "visited",
+      "artificial": true
+    },
+    {
+      "milestone": "Monsters",
+      "route": "Restore orb $6C=06 a4 n90 Left+A3 save area6",
+      "result": "D833 commits selection, D327 and D4D0 initialize scene 3. Distinct field, HUD, cursor and left/select input.",
+      "evidence": [
+        {
+          "file": "traces/area6.json",
+          "frame": "traces/area6.png",
+          "end": 1168,
+          "prg_banks": [
+            2,
+            3,
+            14,
+            15
+          ],
+          "aggregate_opcodes": 1198,
+          "additional_sampled_opcodes": 0
+        }
+      ],
+      "status": "visited",
+      "artificial": true
+    },
+    {
+      "milestone": "Land of the Waldos",
+      "route": "Restore orb $6C=07 $3E..41=01 each a4 n90 Left+A3 save area7",
+      "result": "D833 commits selection, D327 and D4D0 initialize scene 4. Distinct field, HUD, cursor and left/select input.",
+      "evidence": [
+        {
+          "file": "traces/area7.json",
+          "frame": "traces/area7.png",
+          "end": 1168,
+          "prg_banks": [
+            4,
+            5,
+            14,
+            15
+          ],
+          "aggregate_opcodes": 1136,
+          "additional_sampled_opcodes": 3
+        }
+      ],
+      "status": "visited",
+      "artificial": true
+    },
+    {
+      "milestone": "Victory and credits",
+      "route": "Restore area7 $BD=41 $BE=1C B3 n98 N2 start4 n78 N3",
+      "result": "CFDE time tally accelerated by B. D044 dispatch 08 and C856 checks all four flags. Wizard scroll return and score, Start advances to named credits.",
+      "evidence": [
+        {
+          "file": "traces/tally.json",
+          "frame": "traces/tally.png",
+          "end": 1171,
+          "prg_banks": [
+            4,
+            5,
+            14,
+            15
+          ],
+          "aggregate_opcodes": 1170,
+          "additional_sampled_opcodes": 64
+        },
+        {
+          "file": "traces/victory.json",
+          "frame": "traces/victory.png",
+          "end": 1271,
+          "prg_banks": [
+            6,
+            7,
+            14,
+            15
+          ],
+          "aggregate_opcodes": 1188,
+          "additional_sampled_opcodes": 10
+        },
+        {
+          "file": "traces/final.json",
+          "frame": "traces/final.png",
+          "end": 1356,
+          "prg_banks": [
+            6,
+            7,
+            14,
+            15
+          ],
+          "aggregate_opcodes": 1205,
+          "additional_sampled_opcodes": 17
+        }
+      ],
+      "status": "visited",
+      "artificial": true
+    },
+    {
+      "milestone": "Woof transition probe",
+      "route": "Restore search $6A=01 $66=FF N2 n70 Up+Right4",
+      "result": "Shortcut skipped blanking. Dog and mixed backdrop. Superseded by full fade below.",
+      "evidence": [
+        {
+          "file": "traces/woofload.json",
+          "frame": "traces/woofload.png",
+          "end": 1172,
+          "prg_banks": [
+            4,
+            5,
+            14,
+            15
+          ],
+          "aggregate_opcodes": 1566,
+          "additional_sampled_opcodes": 475
+        },
+        {
+          "file": "traces/woof.json",
+          "frame": "traces/woof.png",
+          "end": 1246,
+          "prg_banks": [
+            4,
+            5,
+            14,
+            15
+          ],
+          "aggregate_opcodes": 2023,
+          "additional_sampled_opcodes": 316
+        }
+      ],
+      "status": "attempted",
+      "artificial": true
+    },
+    {
+      "milestone": "Flying carpet",
+      "route": "Restore search $6A=01 $66=FA $65=05 $0A=19 $0B=E2 n125 Down+Right5",
+      "result": "C7D4 fade state and C81D dispatch to C36F. Dog, carpet, pickups and coherent scrolling towers.",
+      "evidence": [
+        {
+          "file": "traces/carpet.json",
+          "frame": "traces/carpet.png",
+          "end": 1300,
+          "prg_banks": [
+            4,
+            5,
+            14,
+            15
+          ],
+          "aggregate_opcodes": 1391,
+          "additional_sampled_opcodes": 38
+        }
+      ],
+      "status": "visited",
+      "artificial": true
+    },
+    {
+      "milestone": "Timeout and continue",
+      "route": "Restore search $B7=00 $B8=00 $B9=3F N3 n95 N3",
+      "result": "CEBD expiry and C899 failure screen with Continue.",
+      "evidence": [
+        {
+          "file": "traces/timeout.json",
+          "frame": "traces/timeout.png",
+          "end": 1173,
+          "prg_banks": [
+            0,
+            1,
+            14,
+            15
+          ],
+          "aggregate_opcodes": 1188,
+          "additional_sampled_opcodes": 17
+        },
+        {
+          "file": "traces/over.json",
+          "frame": "traces/over.png",
+          "end": 1271,
+          "prg_banks": [
+            2,
+            3,
+            14,
+            15
+          ],
+          "aggregate_opcodes": 1433,
+          "additional_sampled_opcodes": 0
+        }
+      ],
+      "status": "visited",
+      "artificial": true
+    },
+    {
+      "milestone": "Pause",
+      "route": "Restore search Start3 n90 N3",
+      "result": "C2E9 selects pause. C2FC enters wizard pause panel.",
+      "evidence": [
+        {
+          "file": "traces/pausekey.json",
+          "frame": "traces/pausekey.png",
+          "end": 1173,
+          "prg_banks": [
+            0,
+            1,
+            14,
+            15
+          ],
+          "aggregate_opcodes": 1189,
+          "additional_sampled_opcodes": 4
+        },
+        {
+          "file": "traces/pause.json",
+          "frame": "traces/pause.png",
+          "end": 1266,
+          "prg_banks": [
+            6,
+            7,
+            14,
+            15
+          ],
+          "aggregate_opcodes": 1207,
+          "additional_sampled_opcodes": 0
+        }
+      ],
+      "status": "visited",
+      "artificial": true
+    }
+  ]
+}

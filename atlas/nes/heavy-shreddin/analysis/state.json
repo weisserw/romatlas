@@ -1,0 +1,2219 @@
+{
+  "format": "romatlas-nes-map",
+  "version": 1,
+  "image_sha256": "48acd170ba22ac9e75a78cd0d34394a76202e233ab5126a4e204ac0525132fb7",
+  "image_size": 262160,
+  "regions": [
+    {
+      "id": 1,
+      "offset": 0,
+      "length": 16,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "CartridgeHeader",
+      "comment": "",
+      "evidence": "iNES signature, 8 PRG units and 16 CHR units, MMC1 with no trainer.",
+      "views": []
+    },
+    {
+      "id": 2,
+      "offset": 16,
+      "length": 768,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "GameEntry",
+      "comment": "",
+      "evidence": "Bank zero entry jumps to $8333. NMI saves registers, selects one of seven PPU paths via $8300 and restores through RTI. IRQ vector shares the final RTI. See d1/all.json.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 32768,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "offset": 784,
+      "length": 14,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "NmiHandlers",
+      "comment": "",
+      "evidence": "Seven LE words indexed by doubled $10 at $8097, each handler rejoins the shared interrupt tail before delay code.",
+      "views": []
+    },
+    {
+      "id": 4,
+      "offset": 798,
+      "length": 37,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "NmiDelays",
+      "comment": "",
+      "evidence": "NMI calls three X-counted delay loops with NOP and nested RTS delays before the startup boundary.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 33550,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "offset": 835,
+      "length": 713,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "InitializeGame",
+      "comment": "",
+      "evidence": "Reset jump $8000, vblank waits, APU reset, title controller chord, six trails and event setup. $85F9 jumps past five indexed music bytes.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 33587,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "offset": 1548,
+      "length": 5,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "EventTracks",
+      "comment": "",
+      "evidence": "LDA $85FB,X at $85F1 with event IDs 1..5 from $B10D passes a track to $C026.",
+      "views": []
+    },
+    {
+      "id": 7,
+      "offset": 1553,
+      "length": 3133,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "UpdateRun",
+      "comment": "",
+      "evidence": "Jump from $85F9 enters timing, event-specific movement and collision branches. Direct edges and returning calls in d1/all.json, ending in JMP $9091.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 34305,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "offset": 4686,
+      "length": 6,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "SetRunFailure",
+      "comment": "",
+      "evidence": "Load, OR and store $C1 into status $60 immediately before $9244 checks the same state flags. Matches failure state in ride17. Standalone structural entry, caller unresolved.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 37438,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "offset": 4692,
+      "length": 704,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ResolveRun",
+      "comment": "",
+      "evidence": "Branches from $922C and $9236, qualification, retry and display paths. Retry jumps to $84A6.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 37444,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "offset": 5396,
+      "length": 3,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ExitToLoss",
+      "comment": "",
+      "evidence": "Exact duplicate of the no-lives JMP $95BF at $94D5, in same retry and loss block between two independent paths. Target blanks display and handles life state. Entry not established.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 38148,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "offset": 5399,
+      "length": 1120,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "CheckQualification",
+      "comment": "",
+      "evidence": "Connected condition checks, results, loss and trophy branches. $9628 calls $9796. Screen builders use fixed $C081 and end in RTS before sprite records.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 38151,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "offset": 6519,
+      "length": 264,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ScreenSprites",
+      "comment": "",
+      "evidence": "Repeated four-byte OAM templates. $97A4 copies $9987 to $0700 and $8408 reads $9A29 in steps of four. Includes neighboring screen setup data.",
+      "views": []
+    },
+    {
+      "id": 13,
+      "offset": 6783,
+      "length": 208,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ScreenColors",
+      "comment": "",
+      "evidence": "PPU color sequences with indexed $06E0 palette loads at $9677 and $97C4. Last 32-byte copy starts $9B1F.",
+      "views": []
+    },
+    {
+      "id": 14,
+      "offset": 6991,
+      "length": 5101,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "BuildFrame",
+      "comment": "",
+      "evidence": "Frame builder reached at $84F8, sprite placement, nametable helpers, controller, frame waits and mapper writers. $AAD0 selects control $1E then pair zero. Fixed helpers return to pair zero. Last subroutine ends immediately before repeated tiles.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 39743,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "offset": 12092,
+      "length": 445,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "CourseLayouts",
+      "comment": "",
+      "evidence": "Low-cardinality tile sequences, repeated $1D separators and similar row motifs. Bounded by subroutine return and event pointer array.",
+      "views": []
+    },
+    {
+      "id": 16,
+      "offset": 12537,
+      "length": 36,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "EventPointers",
+      "comment": "",
+      "evidence": "18 little-endian words read at $84C0 and $84C5 by doubled event index into $5A:$5B.",
+      "views": []
+    },
+    {
+      "id": 17,
+      "offset": 12573,
+      "length": 18,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "EventTypes",
+      "comment": "",
+      "evidence": "18 event IDs, repeats 1,2,5,3,4,5. $84A1 stores in $A8, confirmed by level branches.",
+      "views": []
+    },
+    {
+      "id": 18,
+      "offset": 12591,
+      "length": 108,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "EventParameters",
+      "comment": "",
+      "evidence": "Six adjacent 18-byte vectors read via $B11F, $B131, $B143, $B155, $B167 and $B179. Values selected by event or related state.",
+      "views": []
+    },
+    {
+      "id": 19,
+      "offset": 12699,
+      "length": 18,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "EventTimes",
+      "comment": "",
+      "evidence": "18 values. $8515 and $93F1 load the seconds counter $6C by event.",
+      "views": []
+    },
+    {
+      "id": 20,
+      "offset": 12717,
+      "length": 753,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "DisplayAndMotionData",
+      "comment": "",
+      "evidence": "Repeated palettes, digit and state lookup bytes. Consumers include $82CD, $AD15, $896F and $AB2D. Mixed layouts, no more specific common format.",
+      "views": []
+    },
+    {
+      "id": 21,
+      "offset": 13470,
+      "length": 226,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "MessageTiles",
+      "comment": "",
+      "evidence": "Repeated small tile IDs and zero spacing. Screen builders read $B48E and $B4BE, $AB08 and $AE0E also index this area.",
+      "views": []
+    },
+    {
+      "id": 22,
+      "offset": 13696,
+      "length": 1824,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "RunSetupData",
+      "comment": "",
+      "evidence": "Setup copies 18 bytes at $84AC. Indexed data at $B582, repeated page addresses, small masks, sparse runs and repeated packed values. Subformats uncertain.",
+      "views": []
+    },
+    {
+      "id": 23,
+      "offset": 15520,
+      "length": 578,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "AnimationData",
+      "comment": "",
+      "evidence": "State-driven indices at $A1E4, $884B, $8564 and $A9DF. Repeating poses and delimited sequences up to the bank suffix.",
+      "views": []
+    },
+    {
+      "id": 24,
+      "offset": 16098,
+      "length": 249,
+      "kind": "Padding",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Uniform $FF suffix terminates exactly at the repeated reset prologue, outside flow and distinct from preceding records.",
+      "views": []
+    },
+    {
+      "id": 25,
+      "offset": 16347,
+      "length": 45,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ResetCopy0",
+      "comment": "",
+      "evidence": "Same 45-byte bootstrap in all eight PRG pairs. Vector $FFCB, mask rendering, reset MMC1, serialize control and bank zero, JMP $C000. View describes physical copy at reset entry only. MMC1 reset redirects later fetches to the last pair.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 65483,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 26,
+      "offset": 16392,
+      "length": 2,
+      "kind": "Padding",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Two $FF bytes after absolute jump and before architectural vector slots in every copy.",
+      "views": []
+    },
+    {
+      "id": 27,
+      "offset": 16394,
+      "length": 6,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "Vectors0",
+      "comment": "",
+      "evidence": "Replicated little-endian NMI, reset and IRQ words at $FFFA through $FFFF target $8003, $FFCB and $82FF.",
+      "views": []
+    },
+    {
+      "id": 28,
+      "offset": 16400,
+      "length": 12288,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ScreenPages1",
+      "comment": "",
+      "evidence": "Aligned 1 KiB nametable-style pages with blank leading rows and attribute changes at +$3C0. $C081 copies four pages of 256 bytes using $C4, $C0A7 streams banked tile indices. Individual selection unproven.",
+      "views": []
+    },
+    {
+      "id": 29,
+      "offset": 28688,
+      "length": 172,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "TickMusic",
+      "comment": "",
+      "evidence": "Fixed $C011 selects pair 1. Four-channel sequencer, APU writes and indirect modulation dispatch via $CB.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 45056,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 30,
+      "offset": 28860,
+      "length": 12,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ModulationHandlers",
+      "comment": "",
+      "evidence": "Six LE targets for $B09F and $B0A4. Include $B07B return, $B0BB alternate immediate and phase helpers.",
+      "views": []
+    },
+    {
+      "id": 31,
+      "offset": 28872,
+      "length": 37,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ModulateDuty",
+      "comment": "",
+      "evidence": "Two entries use LDY #4 or #2. BIT $02A0 at $B0BA skips the alternate LDY at $B0BB. Index eight phase values and update $0667,X.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 45240,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 32,
+      "offset": 28909,
+      "length": 8,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "DutyPhases",
+      "comment": "",
+      "evidence": "AND #7 then LDA $B0DD,X combines high duty bits with masked channel state.",
+      "views": []
+    },
+    {
+      "id": 33,
+      "offset": 28917,
+      "length": 55,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ModulatePitch",
+      "comment": "",
+      "evidence": "Dispatch presets carry and phase mask, saves status then adjusts note period through $B11C or $B12C.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 45285,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 34,
+      "offset": 28972,
+      "length": 24,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "PitchOffsets",
+      "comment": "",
+      "evidence": "Signed 16-step and 8-step pitch offsets used by masked phase additions at $B10F and $B115.",
+      "views": []
+    },
+    {
+      "id": 35,
+      "offset": 28996,
+      "length": 625,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "SequenceMusic",
+      "comment": "",
+      "evidence": "Channel tick and $C026 entry $B34C manage sequence pointers, durations, envelopes and song state. Both return to callers in pair 1 or fixed code.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 45364,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 36,
+      "offset": 29621,
+      "length": 8,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "AddPointerOffset",
+      "comment": "",
+      "evidence": "Standalone carry helper between returns and DMC routine. A plus zp[X] leaves low result in A and increments zp[X+1] on overflow. Entry not observed.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 45989,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 37,
+      "offset": 29629,
+      "length": 46,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "StartSample",
+      "comment": "",
+      "evidence": "JSR from $B138 multiplies sample ID by four and programs DMC from $C49D while gating $4015.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 45997,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 38,
+      "offset": 29675,
+      "length": 128,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "NotePeriods",
+      "comment": "",
+      "evidence": "Descending LE words selected by doubled note number at $B0FA before channel effect updater.",
+      "views": []
+    },
+    {
+      "id": 39,
+      "offset": 29803,
+      "length": 158,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "TickEffects",
+      "comment": "",
+      "evidence": "Fixed $C041 calls $B45B. Active channel ID selects pointer and JSR $B494 dispatches by JMP ($CB). Fixed $FB13 calls $B497 which reads an eight-byte effect descriptor.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 46171,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 40,
+      "offset": 29961,
+      "length": 42,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "EffectHandlers",
+      "comment": "",
+      "evidence": "21 LE entries at $B47A/$B47F agree with 21 eight-byte presets and $FA69..$FAFA fixed stubs. Several entries deliberately point at RTS.",
+      "views": []
+    },
+    {
+      "id": 41,
+      "offset": 30003,
+      "length": 11,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Effect dispatch $B4F9. Countdown in A, Y selects APU register block. Includes returns and jump tails. BIT skips embedded LDA at $B5A4 and $B63F in respective handlers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 46371,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 42,
+      "offset": 30014,
+      "length": 16,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Indexed effect values read at $B52E by nearby handler before APU write. Bounded by return and next independent preset or handler.",
+      "views": []
+    },
+    {
+      "id": 43,
+      "offset": 30030,
+      "length": 11,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Effect dispatch $B4F9. Countdown in A, Y selects APU register block. Includes returns and jump tails. BIT skips embedded LDA at $B5A4 and $B63F in respective handlers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 46398,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 44,
+      "offset": 30041,
+      "length": 16,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Indexed effect values read at $B549 by nearby handler before APU write. Bounded by return and next independent preset or handler.",
+      "views": []
+    },
+    {
+      "id": 45,
+      "offset": 30057,
+      "length": 28,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Effect dispatch $B4F9. Countdown in A, Y selects APU register block. Includes returns and jump tails. BIT skips embedded LDA at $B5A4 and $B63F in respective handlers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 46425,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 46,
+      "offset": 30085,
+      "length": 32,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Indexed effect values read at $B575 by nearby handler before APU write. Bounded by return and next independent preset or handler.",
+      "views": []
+    },
+    {
+      "id": 47,
+      "offset": 30117,
+      "length": 59,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Effect dispatch $B4F9. Countdown in A, Y selects APU register block. Includes returns and jump tails. BIT skips embedded LDA at $B5A4 and $B63F in respective handlers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 46485,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 48,
+      "offset": 30176,
+      "length": 16,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Indexed effect values read at $B5D0 by nearby handler before APU write. Bounded by return and next independent preset or handler.",
+      "views": []
+    },
+    {
+      "id": 49,
+      "offset": 30192,
+      "length": 38,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Effect dispatch $B4F9. Countdown in A, Y selects APU register block. Includes returns and jump tails. BIT skips embedded LDA at $B5A4 and $B63F in respective handlers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 46560,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 50,
+      "offset": 30230,
+      "length": 2,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Indexed effect values read at $B606 by nearby handler before APU write. Bounded by return and next independent preset or handler.",
+      "views": []
+    },
+    {
+      "id": 51,
+      "offset": 30232,
+      "length": 11,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Effect dispatch $B4F9. Countdown in A, Y selects APU register block. Includes returns and jump tails. BIT skips embedded LDA at $B5A4 and $B63F in respective handlers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 46600,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 52,
+      "offset": 30243,
+      "length": 8,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Indexed effect values read at $B613 by nearby handler before APU write. Bounded by return and next independent preset or handler.",
+      "views": []
+    },
+    {
+      "id": 53,
+      "offset": 30251,
+      "length": 8,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Effect dispatch $B4F9. Countdown in A, Y selects APU register block. Includes returns and jump tails. BIT skips embedded LDA at $B5A4 and $B63F in respective handlers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 46619,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 54,
+      "offset": 30259,
+      "length": 3,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Indexed effect values read at $B623 by nearby handler before APU write. Bounded by return and next independent preset or handler.",
+      "views": []
+    },
+    {
+      "id": 55,
+      "offset": 30262,
+      "length": 88,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Effect dispatch $B4F9. Countdown in A, Y selects APU register block. Includes returns and jump tails. BIT skips embedded LDA at $B5A4 and $B63F in respective handlers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 46630,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 56,
+      "offset": 30350,
+      "length": 8,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Indexed effect values read at $B67E by nearby handler before APU write. Bounded by return and next independent preset or handler.",
+      "views": []
+    },
+    {
+      "id": 57,
+      "offset": 30358,
+      "length": 168,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "EffectPresets",
+      "comment": "",
+      "evidence": "21 eight-byte presets for $B497. Four APU bytes, channel, duration and two trailing bytes. Index multiplied by eight.",
+      "views": []
+    },
+    {
+      "id": 58,
+      "offset": 30526,
+      "length": 2205,
+      "kind": "Padding",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Uniform $FF suffix terminates exactly at the repeated reset prologue, outside flow and distinct from preceding records.",
+      "views": []
+    },
+    {
+      "id": 59,
+      "offset": 32731,
+      "length": 45,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ResetCopy1",
+      "comment": "",
+      "evidence": "Same 45-byte bootstrap in all eight PRG pairs. Vector $FFCB, mask rendering, reset MMC1, serialize control and bank zero, JMP $C000. View describes physical copy at reset entry only. MMC1 reset redirects later fetches to the last pair.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 65483,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 60,
+      "offset": 32776,
+      "length": 2,
+      "kind": "Padding",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Two $FF bytes after absolute jump and before architectural vector slots in every copy.",
+      "views": []
+    },
+    {
+      "id": 61,
+      "offset": 32778,
+      "length": 6,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "Vectors1",
+      "comment": "",
+      "evidence": "Replicated little-endian NMI, reset and IRQ words at $FFFA through $FFFF target $8003, $FFCB and $82FF.",
+      "views": []
+    },
+    {
+      "id": 62,
+      "offset": 32784,
+      "length": 7168,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ScreenPages2",
+      "comment": "",
+      "evidence": "Aligned 1 KiB nametable-style pages with blank leading rows and attribute changes at +$3C0. $C081 copies four pages of 256 bytes using $C4, $C0A7 streams banked tile indices. Individual selection unproven.",
+      "views": []
+    },
+    {
+      "id": 63,
+      "offset": 39952,
+      "length": 1024,
+      "kind": "Padding",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Full $FF page between display pages and packed tile indices.",
+      "views": []
+    },
+    {
+      "id": 64,
+      "offset": 40976,
+      "length": 2360,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "TileGroups",
+      "comment": "",
+      "evidence": "Repeated short ascending tile numbers in zero-separated groups with recurring row patterns. No instruction path or exact record schema inferred.",
+      "views": []
+    },
+    {
+      "id": 65,
+      "offset": 43336,
+      "length": 5779,
+      "kind": "Padding",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Uniform $FF suffix terminates exactly at the repeated reset prologue, outside flow and distinct from preceding records.",
+      "views": []
+    },
+    {
+      "id": 66,
+      "offset": 49115,
+      "length": 45,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ResetCopy2",
+      "comment": "",
+      "evidence": "Same 45-byte bootstrap in all eight PRG pairs. Vector $FFCB, mask rendering, reset MMC1, serialize control and bank zero, JMP $C000. View describes physical copy at reset entry only. MMC1 reset redirects later fetches to the last pair.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 65483,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              4,
+              5
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 67,
+      "offset": 49160,
+      "length": 2,
+      "kind": "Padding",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Two $FF bytes after absolute jump and before architectural vector slots in every copy.",
+      "views": []
+    },
+    {
+      "id": 68,
+      "offset": 49162,
+      "length": 6,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "Vectors2",
+      "comment": "",
+      "evidence": "Replicated little-endian NMI, reset and IRQ words at $FFFA through $FFFF target $8003, $FFCB and $82FF.",
+      "views": []
+    },
+    {
+      "id": 69,
+      "offset": 49168,
+      "length": 8192,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ScreenPages3",
+      "comment": "",
+      "evidence": "Aligned 1 KiB nametable-style pages with blank leading rows and attribute changes at +$3C0. $C081 copies four pages of 256 bytes using $C4, $C0A7 streams banked tile indices. Individual selection unproven.",
+      "views": []
+    },
+    {
+      "id": 70,
+      "offset": 57360,
+      "length": 8139,
+      "kind": "Padding",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Uniform $FF suffix terminates exactly at the repeated reset prologue, outside flow and distinct from preceding records.",
+      "views": []
+    },
+    {
+      "id": 71,
+      "offset": 65499,
+      "length": 45,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ResetCopy3",
+      "comment": "",
+      "evidence": "Same 45-byte bootstrap in all eight PRG pairs. Vector $FFCB, mask rendering, reset MMC1, serialize control and bank zero, JMP $C000. View describes physical copy at reset entry only. MMC1 reset redirects later fetches to the last pair.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 65483,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              6,
+              7
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 72,
+      "offset": 65544,
+      "length": 2,
+      "kind": "Padding",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Two $FF bytes after absolute jump and before architectural vector slots in every copy.",
+      "views": []
+    },
+    {
+      "id": 73,
+      "offset": 65546,
+      "length": 6,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "Vectors3",
+      "comment": "",
+      "evidence": "Replicated little-endian NMI, reset and IRQ words at $FFFA through $FFFF target $8003, $FFCB and $82FF.",
+      "views": []
+    },
+    {
+      "id": 74,
+      "offset": 65552,
+      "length": 7168,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ScreenPages4",
+      "comment": "",
+      "evidence": "Aligned 1 KiB nametable-style pages with blank leading rows and attribute changes at +$3C0. $C081 copies four pages of 256 bytes using $C4, $C0A7 streams banked tile indices. Individual selection unproven.",
+      "views": []
+    },
+    {
+      "id": 75,
+      "offset": 72720,
+      "length": 9163,
+      "kind": "Padding",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Uniform $FF suffix terminates exactly at the repeated reset prologue, outside flow and distinct from preceding records.",
+      "views": []
+    },
+    {
+      "id": 76,
+      "offset": 81883,
+      "length": 45,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ResetCopy4",
+      "comment": "",
+      "evidence": "Same 45-byte bootstrap in all eight PRG pairs. Vector $FFCB, mask rendering, reset MMC1, serialize control and bank zero, JMP $C000. View describes physical copy at reset entry only. MMC1 reset redirects later fetches to the last pair.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 65483,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              8,
+              9
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 77,
+      "offset": 81928,
+      "length": 2,
+      "kind": "Padding",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Two $FF bytes after absolute jump and before architectural vector slots in every copy.",
+      "views": []
+    },
+    {
+      "id": 78,
+      "offset": 81930,
+      "length": 6,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "Vectors4",
+      "comment": "",
+      "evidence": "Replicated little-endian NMI, reset and IRQ words at $FFFA through $FFFF target $8003, $FFCB and $82FF.",
+      "views": []
+    },
+    {
+      "id": 79,
+      "offset": 81936,
+      "length": 7168,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ScreenPages5",
+      "comment": "",
+      "evidence": "Aligned 1 KiB nametable-style pages with blank leading rows and attribute changes at +$3C0. $C081 copies four pages of 256 bytes using $C4, $C0A7 streams banked tile indices. Individual selection unproven.",
+      "views": []
+    },
+    {
+      "id": 80,
+      "offset": 89104,
+      "length": 9163,
+      "kind": "Padding",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Uniform $FF suffix terminates exactly at the repeated reset prologue, outside flow and distinct from preceding records.",
+      "views": []
+    },
+    {
+      "id": 81,
+      "offset": 98267,
+      "length": 45,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ResetCopy5",
+      "comment": "",
+      "evidence": "Same 45-byte bootstrap in all eight PRG pairs. Vector $FFCB, mask rendering, reset MMC1, serialize control and bank zero, JMP $C000. View describes physical copy at reset entry only. MMC1 reset redirects later fetches to the last pair.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 65483,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              10,
+              11
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 82,
+      "offset": 98312,
+      "length": 2,
+      "kind": "Padding",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Two $FF bytes after absolute jump and before architectural vector slots in every copy.",
+      "views": []
+    },
+    {
+      "id": 83,
+      "offset": 98314,
+      "length": 6,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "Vectors5",
+      "comment": "",
+      "evidence": "Replicated little-endian NMI, reset and IRQ words at $FFFA through $FFFF target $8003, $FFCB and $82FF.",
+      "views": []
+    },
+    {
+      "id": 84,
+      "offset": 98320,
+      "length": 7168,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ScreenPages6",
+      "comment": "",
+      "evidence": "Aligned 1 KiB nametable-style pages with blank leading rows and attribute changes at +$3C0. $C081 copies four pages of 256 bytes using $C4, $C0A7 streams banked tile indices. Individual selection unproven.",
+      "views": []
+    },
+    {
+      "id": 85,
+      "offset": 105488,
+      "length": 9163,
+      "kind": "Padding",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Uniform $FF suffix terminates exactly at the repeated reset prologue, outside flow and distinct from preceding records.",
+      "views": []
+    },
+    {
+      "id": 86,
+      "offset": 114651,
+      "length": 45,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ResetCopy6",
+      "comment": "",
+      "evidence": "Same 45-byte bootstrap in all eight PRG pairs. Vector $FFCB, mask rendering, reset MMC1, serialize control and bank zero, JMP $C000. View describes physical copy at reset entry only. MMC1 reset redirects later fetches to the last pair.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 65483,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              12,
+              13
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 87,
+      "offset": 114696,
+      "length": 2,
+      "kind": "Padding",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Two $FF bytes after absolute jump and before architectural vector slots in every copy.",
+      "views": []
+    },
+    {
+      "id": 88,
+      "offset": 114698,
+      "length": 6,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "Vectors6",
+      "comment": "",
+      "evidence": "Replicated little-endian NMI, reset and IRQ words at $FFFA through $FFFF target $8003, $FFCB and $82FF.",
+      "views": []
+    },
+    {
+      "id": 89,
+      "offset": 114704,
+      "length": 659,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "FixedBankServices",
+      "comment": "",
+      "evidence": "Reset sets bank zero, audio wrappers serialize 1, display helpers select $C4, then restore bank zero. $C28C waits for $23 change. Upper pair stays fixed under control $1E.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 49152,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 90,
+      "offset": 115363,
+      "length": 256,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "TileRemap",
+      "comment": "",
+      "evidence": "Full byte index from $C25B, $C262 remaps nonzero entries outside event 2. Next base at $C393.",
+      "views": []
+    },
+    {
+      "id": 91,
+      "offset": 115619,
+      "length": 266,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "TileLookupData",
+      "comment": "",
+      "evidence": "Related indexed values for fixed display helpers at $C118, $C1BA and $C213. Repeated small numbers between remap and DMC parameters.",
+      "views": []
+    },
+    {
+      "id": 92,
+      "offset": 115885,
+      "length": 28,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "SampleSettings",
+      "comment": "",
+      "evidence": "DMC register groups from $B3BA through $B3CC. Four-byte leading slot, six aligned descriptors. Last address $3F and length $34 precede packed bit patterns.",
+      "views": []
+    },
+    {
+      "id": 93,
+      "offset": 115913,
+      "length": 3712,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "SampleArea",
+      "comment": "",
+      "evidence": "DMC starts $C480, $C600, $C880, $CBC0, $CC80 and $CFC0 per descriptor. Dense alternating $AA/$55 and bitstreams through last sample and uniform tail, bounded by envelope pointers. Data role only, not an exclusive DMA span.",
+      "views": []
+    },
+    {
+      "id": 94,
+      "offset": 119625,
+      "length": 207,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "EnvelopeData",
+      "comment": "",
+      "evidence": "LE pointers and repeated nibble envelopes accessed by channel code at $B231, $B1CA, $B18B. Next song pointer base $D408.",
+      "views": []
+    },
+    {
+      "id": 95,
+      "offset": 119832,
+      "length": 9750,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "MusicSequences",
+      "comment": "",
+      "evidence": "Sequencer $B2F3 reads pointers for channel lists. Repeated in-range LE lists, zero terminators and short event strings through track metadata. Internal song boundaries unspecified.",
+      "views": []
+    },
+    {
+      "id": 96,
+      "offset": 129582,
+      "length": 10,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "SongRates",
+      "comment": "",
+      "evidence": "Song ID indexes $FA1E from $B387 for $067F. Small run of rate bytes before APU helper.",
+      "views": []
+    },
+    {
+      "id": 97,
+      "offset": 129592,
+      "length": 18,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "SilenceChannel",
+      "comment": "",
+      "evidence": "Effect expiry jumps from $B46D. Disable selected $4015 bit and clear active flag before restoring registers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 64040,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 98,
+      "offset": 129610,
+      "length": 14,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "SilenceAll",
+      "comment": "",
+      "evidence": "Self-contained X=3..0 loop invokes $FA28 and shares the register restore tail. Caller unconfirmed.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 64058,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 99,
+      "offset": 129624,
+      "length": 23,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "RestoreAudioRegisters",
+      "comment": "",
+      "evidence": "Save and restore CPU registers at $0688..$068A. Entry $FA52 captures carry before shared save.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 64072,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 100,
+      "offset": 129647,
+      "length": 10,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ChannelMasks",
+      "comment": "",
+      "evidence": "Five clear and five set masks for $4015. Read at $FA2E, $B4C0 and $B4C6.",
+      "views": []
+    },
+    {
+      "id": 101,
+      "offset": 129657,
+      "length": 198,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "AudioRequests",
+      "comment": "",
+      "evidence": "Sequential IDs 0..20 use save helper and common MMC1 call to $B497. $FB1D reloads $CA to restore previous pair.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 64105,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 102,
+      "offset": 129855,
+      "length": 240,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "SpriteLayouts",
+      "comment": "",
+      "evidence": "Repeated OAM records. Frame builder reads $FB2F and offsets through $FBE2 with X/Y position progressions.",
+      "views": []
+    },
+    {
+      "id": 103,
+      "offset": 130095,
+      "length": 32,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "RunPalette",
+      "comment": "",
+      "evidence": "32 NES color bytes for $AB7B and $AC62, also indexed directly at $9430.",
+      "views": []
+    },
+    {
+      "id": 104,
+      "offset": 130127,
+      "length": 64,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "SpriteGrid",
+      "comment": "",
+      "evidence": "Indexed at $9C2A. Sixteen OAM-style records in four rows of four.",
+      "views": []
+    },
+    {
+      "id": 105,
+      "offset": 130191,
+      "length": 256,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "TilePatterns",
+      "comment": "",
+      "evidence": "Repeated $A1 spacers among short rising tile IDs, row-aligned motifs followed by uniform suffix. Specific consumer unresolved.",
+      "views": []
+    },
+    {
+      "id": 106,
+      "offset": 130447,
+      "length": 588,
+      "kind": "Padding",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Uniform $FF suffix terminates exactly at the repeated reset prologue, outside flow and distinct from preceding records.",
+      "views": []
+    },
+    {
+      "id": 107,
+      "offset": 131035,
+      "length": 45,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "Reset",
+      "comment": "",
+      "evidence": "Same 45-byte bootstrap in all eight PRG pairs. Vector $FFCB, mask rendering, reset MMC1, serialize control and bank zero, JMP $C000. View describes physical copy at reset entry only. MMC1 reset redirects later fetches to the last pair.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 65483,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 108,
+      "offset": 131080,
+      "length": 2,
+      "kind": "Padding",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Two $FF bytes after absolute jump and before architectural vector slots in every copy.",
+      "views": []
+    },
+    {
+      "id": 109,
+      "offset": 131082,
+      "length": 6,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "Vectors7",
+      "comment": "",
+      "evidence": "Replicated little-endian NMI, reset and IRQ words at $FFFA through $FFFF target $8003, $FFCB and $82FF.",
+      "views": []
+    },
+    {
+      "id": 110,
+      "offset": 131088,
+      "length": 4096,
+      "kind": "Image",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "PatternPage00",
+      "comment": "",
+      "evidence": "iNES CHR backing, MMC1 4 KiB pattern page. Varied 16-byte tile records with recurring planes. NMI shifts $B6 and $B7 into CHR latches. Individual tile use untested.",
+      "views": []
+    },
+    {
+      "id": 111,
+      "offset": 135184,
+      "length": 4096,
+      "kind": "Image",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "PatternPage01",
+      "comment": "",
+      "evidence": "iNES CHR backing, MMC1 4 KiB pattern page. Varied 16-byte tile records with recurring planes. NMI shifts $B6 and $B7 into CHR latches. Individual tile use untested.",
+      "views": []
+    },
+    {
+      "id": 112,
+      "offset": 139280,
+      "length": 4096,
+      "kind": "Image",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "PatternPage02",
+      "comment": "",
+      "evidence": "iNES CHR backing, MMC1 4 KiB pattern page. Varied 16-byte tile records with recurring planes. NMI shifts $B6 and $B7 into CHR latches. Individual tile use untested.",
+      "views": []
+    },
+    {
+      "id": 113,
+      "offset": 143376,
+      "length": 4096,
+      "kind": "Image",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "PatternPage03",
+      "comment": "",
+      "evidence": "iNES CHR backing, MMC1 4 KiB pattern page. Varied 16-byte tile records with recurring planes. NMI shifts $B6 and $B7 into CHR latches. Individual tile use untested.",
+      "views": []
+    },
+    {
+      "id": 114,
+      "offset": 147472,
+      "length": 4096,
+      "kind": "Image",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "PatternPage04",
+      "comment": "",
+      "evidence": "iNES CHR backing, MMC1 4 KiB pattern page. Varied 16-byte tile records with recurring planes. NMI shifts $B6 and $B7 into CHR latches. Individual tile use untested.",
+      "views": []
+    },
+    {
+      "id": 115,
+      "offset": 151568,
+      "length": 4096,
+      "kind": "Image",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "PatternPage05",
+      "comment": "",
+      "evidence": "iNES CHR backing, MMC1 4 KiB pattern page. Varied 16-byte tile records with recurring planes. NMI shifts $B6 and $B7 into CHR latches. Individual tile use untested.",
+      "views": []
+    },
+    {
+      "id": 116,
+      "offset": 155664,
+      "length": 4096,
+      "kind": "Image",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "PatternPage06",
+      "comment": "",
+      "evidence": "iNES CHR backing, MMC1 4 KiB pattern page. Varied 16-byte tile records with recurring planes. NMI shifts $B6 and $B7 into CHR latches. Individual tile use untested.",
+      "views": []
+    },
+    {
+      "id": 117,
+      "offset": 159760,
+      "length": 4096,
+      "kind": "Image",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "PatternPage07",
+      "comment": "",
+      "evidence": "iNES CHR backing, MMC1 4 KiB pattern page. Varied 16-byte tile records with recurring planes. NMI shifts $B6 and $B7 into CHR latches. Individual tile use untested.",
+      "views": []
+    },
+    {
+      "id": 118,
+      "offset": 163856,
+      "length": 4096,
+      "kind": "Image",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "PatternPage08",
+      "comment": "",
+      "evidence": "iNES CHR backing, MMC1 4 KiB pattern page. Varied 16-byte tile records with recurring planes. NMI shifts $B6 and $B7 into CHR latches. Individual tile use untested.",
+      "views": []
+    },
+    {
+      "id": 119,
+      "offset": 167952,
+      "length": 4096,
+      "kind": "Image",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "PatternPage09",
+      "comment": "",
+      "evidence": "iNES CHR backing, MMC1 4 KiB pattern page. Varied 16-byte tile records with recurring planes. NMI shifts $B6 and $B7 into CHR latches. Individual tile use untested.",
+      "views": []
+    },
+    {
+      "id": 120,
+      "offset": 172048,
+      "length": 4096,
+      "kind": "Image",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "PatternPage10",
+      "comment": "",
+      "evidence": "iNES CHR backing, MMC1 4 KiB pattern page. Varied 16-byte tile records with recurring planes. NMI shifts $B6 and $B7 into CHR latches. Individual tile use untested.",
+      "views": []
+    },
+    {
+      "id": 121,
+      "offset": 176144,
+      "length": 4096,
+      "kind": "Image",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "PatternPage11",
+      "comment": "",
+      "evidence": "iNES CHR backing, MMC1 4 KiB pattern page. Varied 16-byte tile records with recurring planes. NMI shifts $B6 and $B7 into CHR latches. Individual tile use untested.",
+      "views": []
+    },
+    {
+      "id": 122,
+      "offset": 180240,
+      "length": 4096,
+      "kind": "Image",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "PatternPage12",
+      "comment": "",
+      "evidence": "iNES CHR backing, MMC1 4 KiB pattern page. Varied 16-byte tile records with recurring planes. NMI shifts $B6 and $B7 into CHR latches. Individual tile use untested.",
+      "views": []
+    },
+    {
+      "id": 123,
+      "offset": 184336,
+      "length": 4096,
+      "kind": "Image",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "PatternPage13",
+      "comment": "",
+      "evidence": "iNES CHR backing, MMC1 4 KiB pattern page. Varied 16-byte tile records with recurring planes. NMI shifts $B6 and $B7 into CHR latches. Individual tile use untested.",
+      "views": []
+    },
+    {
+      "id": 124,
+      "offset": 188432,
+      "length": 4096,
+      "kind": "Image",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "PatternPage14",
+      "comment": "",
+      "evidence": "iNES CHR backing, MMC1 4 KiB pattern page. Varied 16-byte tile records with recurring planes. NMI shifts $B6 and $B7 into CHR latches. Individual tile use untested.",
+      "views": []
+    },
+    {
+      "id": 125,
+      "offset": 192528,
+      "length": 4096,
+      "kind": "Image",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "PatternPage15",
+      "comment": "",
+      "evidence": "iNES CHR backing, MMC1 4 KiB pattern page. Varied 16-byte tile records with recurring planes. NMI shifts $B6 and $B7 into CHR latches. Individual tile use untested.",
+      "views": []
+    },
+    {
+      "id": 126,
+      "offset": 196624,
+      "length": 4096,
+      "kind": "Image",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "PatternPage16",
+      "comment": "",
+      "evidence": "iNES CHR backing, MMC1 4 KiB pattern page. Varied 16-byte tile records with recurring planes. NMI shifts $B6 and $B7 into CHR latches. Individual tile use untested.",
+      "views": []
+    },
+    {
+      "id": 127,
+      "offset": 200720,
+      "length": 4096,
+      "kind": "Image",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "PatternPage17",
+      "comment": "",
+      "evidence": "iNES CHR backing, MMC1 4 KiB pattern page. Varied 16-byte tile records with recurring planes. NMI shifts $B6 and $B7 into CHR latches. Individual tile use untested.",
+      "views": []
+    },
+    {
+      "id": 128,
+      "offset": 204816,
+      "length": 4096,
+      "kind": "Image",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "PatternPage18",
+      "comment": "",
+      "evidence": "iNES CHR backing, MMC1 4 KiB pattern page. Varied 16-byte tile records with recurring planes. NMI shifts $B6 and $B7 into CHR latches. Individual tile use untested.",
+      "views": []
+    },
+    {
+      "id": 129,
+      "offset": 208912,
+      "length": 4096,
+      "kind": "Image",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "PatternPage19",
+      "comment": "",
+      "evidence": "iNES CHR backing, MMC1 4 KiB pattern page. Varied 16-byte tile records with recurring planes. NMI shifts $B6 and $B7 into CHR latches. Individual tile use untested.",
+      "views": []
+    },
+    {
+      "id": 130,
+      "offset": 213008,
+      "length": 4096,
+      "kind": "Image",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "PatternPage20",
+      "comment": "",
+      "evidence": "iNES CHR backing, MMC1 4 KiB pattern page. Varied 16-byte tile records with recurring planes. NMI shifts $B6 and $B7 into CHR latches. Individual tile use untested.",
+      "views": []
+    },
+    {
+      "id": 131,
+      "offset": 217104,
+      "length": 4096,
+      "kind": "Image",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "PatternPage21",
+      "comment": "",
+      "evidence": "iNES CHR backing, MMC1 4 KiB pattern page. Varied 16-byte tile records with recurring planes. NMI shifts $B6 and $B7 into CHR latches. Individual tile use untested.",
+      "views": []
+    },
+    {
+      "id": 132,
+      "offset": 221200,
+      "length": 4096,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Entire MMC1 CHR page is $FF. No specific use inferred.",
+      "views": []
+    },
+    {
+      "id": 133,
+      "offset": 225296,
+      "length": 4096,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Entire MMC1 CHR page is $FF. No specific use inferred.",
+      "views": []
+    },
+    {
+      "id": 134,
+      "offset": 229392,
+      "length": 4096,
+      "kind": "Image",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "PatternPage24",
+      "comment": "",
+      "evidence": "iNES CHR backing, MMC1 4 KiB pattern page. Varied 16-byte tile records with recurring planes. NMI shifts $B6 and $B7 into CHR latches. Individual tile use untested.",
+      "views": []
+    },
+    {
+      "id": 135,
+      "offset": 233488,
+      "length": 4096,
+      "kind": "Image",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "PatternPage25",
+      "comment": "",
+      "evidence": "iNES CHR backing, MMC1 4 KiB pattern page. Varied 16-byte tile records with recurring planes. NMI shifts $B6 and $B7 into CHR latches. Individual tile use untested.",
+      "views": []
+    },
+    {
+      "id": 136,
+      "offset": 237584,
+      "length": 4096,
+      "kind": "Image",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "PatternPage26",
+      "comment": "",
+      "evidence": "iNES CHR backing, MMC1 4 KiB pattern page. Varied 16-byte tile records with recurring planes. NMI shifts $B6 and $B7 into CHR latches. Individual tile use untested.",
+      "views": []
+    },
+    {
+      "id": 137,
+      "offset": 241680,
+      "length": 4096,
+      "kind": "Image",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "PatternPage27",
+      "comment": "",
+      "evidence": "iNES CHR backing, MMC1 4 KiB pattern page. Varied 16-byte tile records with recurring planes. NMI shifts $B6 and $B7 into CHR latches. Individual tile use untested.",
+      "views": []
+    },
+    {
+      "id": 138,
+      "offset": 245776,
+      "length": 4096,
+      "kind": "Image",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "PatternPage28",
+      "comment": "",
+      "evidence": "iNES CHR backing, MMC1 4 KiB pattern page. Varied 16-byte tile records with recurring planes. NMI shifts $B6 and $B7 into CHR latches. Individual tile use untested.",
+      "views": []
+    },
+    {
+      "id": 139,
+      "offset": 249872,
+      "length": 4096,
+      "kind": "Image",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "PatternPage29",
+      "comment": "",
+      "evidence": "iNES CHR backing, MMC1 4 KiB pattern page. Varied 16-byte tile records with recurring planes. NMI shifts $B6 and $B7 into CHR latches. Individual tile use untested.",
+      "views": []
+    },
+    {
+      "id": 140,
+      "offset": 253968,
+      "length": 4096,
+      "kind": "Image",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "PatternPage30",
+      "comment": "",
+      "evidence": "iNES CHR backing, MMC1 4 KiB pattern page. Varied 16-byte tile records with recurring planes. NMI shifts $B6 and $B7 into CHR latches. Individual tile use untested.",
+      "views": []
+    },
+    {
+      "id": 141,
+      "offset": 258064,
+      "length": 4096,
+      "kind": "Image",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "PatternPage31",
+      "comment": "",
+      "evidence": "iNES CHR backing, MMC1 4 KiB pattern page. Varied 16-byte tile records with recurring planes. NMI shifts $B6 and $B7 into CHR latches. Individual tile use untested.",
+      "views": []
+    }
+  ],
+  "next_id": 142
+}

@@ -1,0 +1,350 @@
+[
+ {
+  "id": "S01",
+  "milestone": "Boot, title, PLAY/OPTIONS",
+  "route": "natural: reset, 440 frames, Start 5 frames",
+  "result": "Title and menu cursor shown",
+  "status": "visited",
+  "reachability": "natural",
+  "evidence": "analysis/evidence-r1/: t1.snap start point; screens/o1.png"
+ },
+ {
+  "id": "S02",
+  "milestone": "Options screen",
+  "route": "natural: title Start, Right, Start; Down/Right edits",
+  "result": "All rows drawn; music, time, offside changed",
+  "status": "visited",
+  "reachability": "natural",
+  "evidence": "analysis/evidence-r1/: screens/o1.png"
+ },
+ {
+  "id": "S03",
+  "milestone": "Exhibition setup: mode, teams, formation, lineup",
+  "route": "natural: A/Start through menus",
+  "result": "Italy v England; formation and lineup shown; a lineup swap performed",
+  "status": "visited",
+  "reachability": "natural",
+  "evidence": "analysis/evidence-r1/: screens/p1.png, m7.png"
+ },
+ {
+  "id": "S04",
+  "milestone": "All menu/cutscene states 0-21",
+  "route": "from mode select write $4F=$82,$50=n; 14 traced frames, 80, A, 5 traced, 60",
+  "result": "Every state initialised and drew; states 6 and 7 are empty stubs (init handler is a lone RTS) that leave the previous screen garbled",
+  "status": "visited",
+  "reachability": "artificial-state",
+  "evidence": "analysis/evidence-r1/: screens/scr0.png, scr11.png; tools/scr.py"
+ },
+ {
+  "id": "S05",
+  "milestone": "Kickoff and open play",
+  "route": "state 9, A",
+  "result": "Dribble, pass, shots at goal, overview map, opponent attack, clock running",
+  "status": "visited",
+  "reachability": "artificial-state",
+  "evidence": "analysis/evidence-r1/: screens/m3.png; logs/m3.txt; tools/m3.py"
+ },
+ {
+  "id": "S06",
+  "milestone": "Throw-in",
+  "route": "in match write $0531=$81,00; $49,$A3,$74=0; $4F=$81,00",
+  "result": "THROW IN caption and restart",
+  "status": "visited",
+  "reachability": "artificial-state",
+  "evidence": "analysis/evidence-r1/: screens/m4.png; tools/m4.py"
+ },
+ {
+  "id": "S07",
+  "milestone": "Goal-line restarts",
+  "route": "same with $82 and $83",
+  "result": "$82 repositioned players (goal kick inferred); $83 is a corner",
+  "status": "visited",
+  "reachability": "artificial-state",
+  "evidence": "analysis/evidence-r1/: screens/m4.png"
+ },
+ {
+  "id": "S08",
+  "milestone": "Penalty in match and goal",
+  "route": "same with $84, then Up/A",
+  "result": "Score 0-1, fade, goal celebration",
+  "status": "visited",
+  "reachability": "artificial-state",
+  "evidence": "analysis/evidence-r1/: screens/m4.png"
+ },
+ {
+  "id": "S09",
+  "milestone": "Pause",
+  "route": "natural: Start in match",
+  "result": "PAUSE panel",
+  "status": "visited",
+  "reachability": "natural",
+  "evidence": "analysis/evidence-r1/: screens/m6half.png"
+ },
+ {
+  "id": "S10",
+  "milestone": "Half-time and side swap",
+  "route": "clock $46-$48=0,1,0 with score patched",
+  "result": "Sky/half-time state, sides and scores swapped, second half started",
+  "status": "visited",
+  "reachability": "artificial-state",
+  "evidence": "analysis/evidence-r1/: screens/m6cup.png; logs/m6c.txt"
+ },
+ {
+  "id": "S11",
+  "milestone": "Drawn match to penalty shoot-out to loss",
+  "route": "clock run out at 0-0 in second half",
+  "result": "Shoot-out 1-3, LOSS screen, title",
+  "status": "visited",
+  "reachability": "artificial-state",
+  "evidence": "analysis/evidence-r1/: screens/m6half.png; logs/m6a.txt; tools/m6.py"
+ },
+ {
+  "id": "S12",
+  "milestone": "Super Cup new game",
+  "route": "natural: mode select A, Down, A, then menus",
+  "result": "Cup match Italy v Colombia loaded, $0535=$81",
+  "status": "visited",
+  "reachability": "natural",
+  "evidence": "analysis/evidence-r1/: screens/m8.png; tools/m8.py"
+ },
+ {
+  "id": "S13",
+  "milestone": "Super Cup group win, password, standings, next opponent",
+  "route": "score $052C/$052D=3 plus clock patch",
+  "result": "WIN, YOUR PASSWORD, group table ITA/COL/MEX/RUM, then Italy v Mexico up to the second-half kickoff",
+  "status": "visited",
+  "reachability": "artificial-state",
+  "evidence": "analysis/evidence-r1/: screens/m6cup.png; logs/m6c.txt"
+ },
+ {
+  "id": "S14",
+  "milestone": "Password entry",
+  "route": "natural: SUPER CUP, CONTINUE",
+  "result": "Entry screen, cursor edit, INVALID PASSWORD message",
+  "status": "visited",
+  "reachability": "natural",
+  "evidence": "analysis/evidence-r1/: screens/m5.png"
+ },
+ {
+  "id": "S15",
+  "milestone": "Valid password continue",
+  "route": "24 password values poked at $A8-$BF in state 18, then Start",
+  "result": "Displayed password accepted; group standings and next match restored",
+  "status": "visited",
+  "reachability": "artificial-state",
+  "evidence": "analysis/evidence-r1/: screens/m10.png; tools/m10.py"
+ },
+ {
+  "id": "S16",
+  "milestone": "Ending",
+  "route": "$4F=$82,$50=$13 and 1900 frames",
+  "result": "Trophy, full CONGRATULATIONS text, flag loop, back to title",
+  "status": "visited",
+  "reachability": "artificial-state",
+  "evidence": "analysis/evidence-r1/: screens/m5.png; tools/m5.py"
+ },
+ {
+  "id": "S17",
+  "milestone": "Game over",
+  "route": "$50=$15",
+  "result": "GAME OVER scene then title",
+  "status": "visited",
+  "reachability": "artificial-state",
+  "evidence": "analysis/evidence-r1/: screens/scr11.png"
+ },
+ {
+  "id": "S18",
+  "milestone": "Foul and card",
+  "route": "$50=$11",
+  "result": "FOUL, YELLOW CARD card scene",
+  "status": "visited",
+  "reachability": "artificial-state",
+  "evidence": "analysis/evidence-r1/: screens/scr11.png"
+ },
+ {
+  "id": "S19",
+  "milestone": "Music test",
+  "route": "$50=8",
+  "result": "MUSIC TEST screen; hold P2 A+B at reset is the static route",
+  "status": "visited",
+  "reachability": "artificial-state",
+  "evidence": "analysis/evidence-r1/: screens/scr0.png"
+ },
+ {
+  "id": "S20",
+  "milestone": "Final won through play",
+  "route": "cup_end snapshot: $05C9=1,$05CB=3,$0601=3,$0602=0, score 3-0, clock 1 s; then A",
+  "result": "WIN, $0601 became 4 and the game itself selected state 19, the trophy ending",
+  "status": "visited",
+  "reachability": "artificial-state",
+  "evidence": "analysis/evidence-r1/: screens/m9.png; tools/m9.py; logs/m9.txt"
+ },
+ {
+  "id": "S21",
+  "milestone": "Two-player modes",
+  "route": "natural from power-on: mode select 2P VS COM (type 2) and 1P VS 2P (type 0)",
+  "result": "Both modes reach play; pad 2 drives the partner in the first and side B in the second",
+  "status": "visited",
+  "reachability": "natural",
+  "evidence": "analysis/redirect/r1-a/logs/e7.txt; screens/e7.png",
+  "history": [
+   {
+    "route": "2P VS COM and 1P VS 2P",
+    "result": "Not started; port-2 paths are covered statically only",
+    "status": "deferred",
+    "reachability": "not-tested"
+   }
+  ]
+ },
+ {
+  "id": "S22",
+  "milestone": "Debug flag $0617",
+  "route": "natural: pad 1 A+B+Select+Start+Up held from power-on",
+  "result": "$0617=$80, dark blue title. Effect in play shown only with the flag, ball and holder patched",
+  "status": "visited",
+  "reachability": "natural (boot code); artificial-state (effect)",
+  "evidence": "analysis/redirect/r1-a/logs/e3.txt, e13.txt; screens/e3.png",
+  "history": [
+   {
+    "route": "P1 A+B+Select+Start+Up at reset",
+    "result": "Consumer sites mapped, effect not run",
+    "status": "deferred",
+    "reachability": "not-tested"
+   }
+  ]
+ },
+ {
+  "id": "S23",
+  "milestone": "Knockout rounds 1-3 and bracket with real data",
+  "route": "cup snapshot; clock and score patched in each half, menus by buttons",
+  "result": "Group end, bracket, all four knockout rounds and the trophy ending",
+  "status": "visited",
+  "reachability": "artificial-state",
+  "evidence": "analysis/redirect/r1-a/logs/e5.txt; screens/e5.png",
+  "history": [
+   {
+    "route": "win three group matches, then play each round",
+    "result": "Not run. State 16 was only drawn directly, from an uninitialised tournament (S04)",
+    "status": "deferred",
+    "reachability": "not-tested"
+   }
+  ]
+ },
+ {
+  "id": "S24",
+  "milestone": "Overview map during play",
+  "route": "Select at the kickoff of a two-player match",
+  "result": "Overview opens",
+  "status": "visited",
+  "reachability": "natural",
+  "evidence": "analysis/redirect/r1-a/logs/e7.txt"
+ },
+ {
+  "id": "S25",
+  "milestone": "Music test by its button code",
+  "route": "pad 2 A+B held from power-on",
+  "result": "MUSIC TEST screen (state 8)",
+  "status": "visited",
+  "reachability": "natural",
+  "evidence": "analysis/redirect/r1-a/logs/e3.txt, e4.txt"
+ },
+ {
+  "id": "S26",
+  "milestone": "Bracket fill for group index 2",
+  "route": "CupGroup and teams patched at the group end",
+  "result": "18 writes, two past the 16 slots",
+  "status": "visited",
+  "reachability": "artificial-state",
+  "evidence": "analysis/redirect/r1-a/logs/e11.txt"
+ },
+ {
+  "id": "S27",
+  "milestone": "Warm reset",
+  "route": "PC set to the reset routine $FC6F",
+  "result": "$0617, options and player cards survive",
+  "status": "visited",
+  "reachability": "artificial-state",
+  "evidence": "analysis/redirect/r1-a/logs/e6.txt"
+ },
+ {
+  "id": "S28",
+  "milestone": "Lost knockout match, TRY AGAIN yes and no",
+  "route": "final from bracket_r3.snap with patched score 0-3",
+  "result": "YES replays the final, NO gives GAME OVER",
+  "status": "visited",
+  "reachability": "artificial-state",
+  "evidence": "analysis/redirect/r1-a/logs/e16.txt, e17.txt; screens/e16-loss.png, e17.png"
+ },
+ {
+  "id": "S29",
+  "milestone": "Password from a knockout round",
+  "route": "24 glyph values of the S28 password written at $A8 on the entry screen, then buttons",
+  "result": "Round, opponent and bracket restored",
+  "status": "visited",
+  "reachability": "artificial-state",
+  "evidence": "analysis/redirect/r1-a/logs/e17.txt; screens/e17.png"
+ },
+ {
+  "id": "S30",
+  "milestone": "Drawn knockout match to shoot-out to win",
+  "route": "final with 0-0 patched; shoot-out score patched to 4-0",
+  "result": "Shoot-out 8-4, win, trophy ending. Two button-only attempts ended level at their limits",
+  "status": "visited",
+  "reachability": "artificial-state",
+  "evidence": "analysis/redirect/r1-a/logs/e17.txt, e18.txt, e19.txt"
+ },
+ {
+  "id": "S31",
+  "milestone": "Match type 3 (demonstration match)",
+  "route": "none",
+  "result": "No located code selects it",
+  "status": "deferred",
+  "reachability": "not-tested",
+  "evidence": "analysis/redirect/r1-a/plan-and-results.md"
+ },
+ {
+  "id": "S32",
+  "milestone": "Red card to lineup screen, bench exchanges and back to the match",
+  "route": "match_1p2p.snap; cards and offender patched, state 17; lineup by buttons",
+  "result": "Match resumed with cards on the wrong players",
+  "status": "visited",
+  "reachability": "artificial-state",
+  "evidence": "analysis/redirect/r2-a/logs/e20b.txt; screens/e20-B.png"
+ },
+ {
+  "id": "S33",
+  "milestone": "Offside scene and return to the match",
+  "route": "match_1p2p.snap; the bytes of an offside call patched",
+  "result": "Scene entered by the game, six pictures, fade, free kick state",
+  "status": "visited",
+  "reachability": "artificial-state",
+  "evidence": "analysis/redirect/r2-a/logs/e21.txt; screens/e21-offside.png, e25-frames.png"
+ },
+ {
+  "id": "S34",
+  "milestone": "Reset during and after the Super Cup",
+  "route": "PC set to $FC6F at five moments",
+  "result": "Cold from the first knockout bracket on, and after the password entry screen",
+  "status": "visited",
+  "reachability": "artificial-state",
+  "evidence": "analysis/redirect/r2-a/logs/e22.txt"
+ },
+ {
+  "id": "S35",
+  "milestone": "CHR viewer (menu state 6)",
+  "route": "state bytes $82,$06, then Up",
+  "result": "Pages through all CHR banks by 4; no located code selects this state. Corrects S04, which calls state 6 an empty stub: only its initializer is empty",
+  "status": "visited",
+  "reachability": "artificial-state",
+  "evidence": "analysis/redirect/r2-a/logs/e23.txt"
+ },
+ {
+  "id": "S36",
+  "milestone": "Second player lineup exchange",
+  "route": "modesel.snap, 1P VS 2P, buttons of both pads",
+  "result": "Exchanges made for both teams",
+  "status": "visited",
+  "reachability": "natural",
+  "evidence": "analysis/redirect/r2-a/logs/e20a.txt"
+ }
+]

@@ -1,0 +1,7 @@
+# Pass-003 editorial acceptance
+
+The [physical comparison](../analysis/r3commentary.py) matched the prior audited source to its recorded hash. The fresh generated listing adds only two Data headers. Each of the 763 retained ranges matches the prior kind, identity, evidence, label and views. The [review inventory](review.json) partitions all 262,160 bytes. All 1,101 units fit their ranges, all source references resolve to nonblank lines, and code units cover all 29,864 code bytes in the matching bank contexts. The listing retains descriptive targets and operands. No generated region labels or bare numeric direct addresses surfaced.
+
+The two changes preserve line numbers. At [the input exits](source/game.asm#L13351), the commit path and the no-action branch both return. Selector 17 points to OpenCursorAction after the extra byte. At [the list exit](source/game.asm#L17752), ExitList restores the saved mode. It is the last of the eight MenuHandlers words. ReadActiveTargetType starts after the four intervening bytes. Neither run has an established entry or format. The source leaves them unlabeled and explains both alternatives. See [uncertainties](uncertainties.md).
+
+The [prior review](../analysis/round-2/commentary/editorial-audit.md) remains applicable to the unchanged reset, strategy, motion, sound, data and field descriptions. No pending editorial defects or deferred source ranges remain. The [audit](audit.json) records the build and inventory checks.

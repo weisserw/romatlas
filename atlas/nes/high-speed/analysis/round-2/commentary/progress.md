@@ -1,0 +1,15 @@
+# Round 2 commentary handoff
+
+Verified pass-002. Both frozen JSON files match their live counterparts. Preserved [round 1](../analysis/round-1/commentary/) before preparation. Compared kind, length, views, labels and evidence at each previous classified offset. Reused valid instructions and unit explanations from the maintained source, refreshed affected dependencies and checked assembly boundaries against the current scaffold.
+
+All 49,365 code bytes and 147,253 other classified bytes have current-source review. [Inventory](review.json) covers 1,265 regions with 2,078 reviewed slices across 1,594 named units. The slices cover exactly 196,618 bytes. Checked unit source lines against labels and scanned symbols for address suffixes. The five unclassified regions have individual boundary notes. No classified range deferred. Final editorial audit pending.
+
+[Source](source/game.asm) and [reading copy](reading-after.asm) include the paired ball vectors, spawn highs crossing the slot boundary, object release stack, sweep override exits, indicator handlers and message phases, race lists, RAM template and copied instruction tails. Rechecked shared fields, including the pending ball count, saved impact Y and page, side timers, light mode, action cursor and race list pointers. Retained explicit numeric exits outside copied blocks where the original destination does not identify a local routine. [Questions](uncertainties.md) include C2-EXITS.
+
+[Fresh verification](verification.json) byte-identical after the final edits. The source SHA-256 matches the verified file. Reading copy refreshed. Round-specific working files in analysis/c2.py and commentary/*.txt describe this baseline only. Reuse maintained physical units in later rounds.
+
+## Final editorial acceptance
+
+The [final audit](audit.json) passed on the unchanged pass-002 baseline, including fresh [byte-identical verification](verification.json) and an updated [reading copy](reading-after.asm). The final inventory has 1,265 reviewed regions and 2,079 reviewed slices across 1,596 named units. Slices partition all 196,618 classified bytes. All five gap records explain the [six unresolved bytes](uncertainties.md). Classification remains incomplete.
+
+Checked branch conditions and immediate comparisons against decoded instructions. Reviewed shared destinations, mode-dependent fields, all unit label locations, call targets and isolated starts. Replaced misleading branches inherited from other RAM uses. RaceSpeed feeds the component multiply while RaceTravelAngle selects the sample and RaceFacingAngle approaches the target separately. The marker frame, lifetime and origin link the race, effect and graphics banks. The held-ball links now identify both sides of the association. Corrected the button masks and separated TestActiveBallSlot and AdvancePathSequenceIndex from the preceding routines. The source has no address-derived tags. Confirmed embedded numeric labels refer to values, angles, selectors, bank numbers or record indices. No outstanding editorial ranges. Source line numbers for prior redirect checks remain stable.

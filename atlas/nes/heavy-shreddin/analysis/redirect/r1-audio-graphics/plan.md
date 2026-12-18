@@ -1,0 +1,3 @@
+# pass-001 redirect
+
+The commentary review is complete and rebuilt. No prior redirect or rejected lead. Check exact map coverage and all direct and table-dispatched branches against the decode. Recheck static entries and shared instruction operands. Compare the 18 envelope lengths with the proposed start of the music directory and derive actual track spans with a bounded consumer parser. Check pose stride against the selector source and physical adjacent banks. Reconcile these with the source, distinguish editorial omissions from changes to classification or map evidence, and stop at unsupported game meaning or natural use. Reuse earlier progression trials where supported.

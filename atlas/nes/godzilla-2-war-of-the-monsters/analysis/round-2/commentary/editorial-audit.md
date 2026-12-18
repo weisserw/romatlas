@@ -1,0 +1,7 @@
+# Pass-002 editorial acceptance
+
+The final review used the [current inventory](review.json), [round-two migration](progress.md) and [redirect findings](../analysis/redirect/r2-stack/review.md). All 765 entries have review records. A separate physical-order walk found contiguous unit coverage within each of 630 code regions. The two unexplained structural intervals are explicitly described in [uncertainties](uncertainties.md) and beside their raw source spans.
+
+Targeted source checks covered channel masks and stream waits, scaling health loss, the software stack, cursor movement, the reset copies and the four skipped directional returns. ResetDiscardRead gives the lower-window operand its own name. The startup comments distinguish the static load from the fixed bank fetch. The branch to the next strategy test uses the page-six label. MenuHandlers, ExitList and the separate HoldUpdate stub agree with their selector evidence. The earlier counter alias repair survives migration. Searches found no direct numeric control-flow targets or address-derived label suffixes. No outstanding concrete naming or coverage defect was identified. Some unit attributes, graphics assignments and reused fields remain mechanical descriptions.
+
+Editorial acceptance applies to this source, including its explicit uncertainty. It does not resolve the five unknown bytes. See [fresh audit](audit.json) and [rebuild](verification.json).

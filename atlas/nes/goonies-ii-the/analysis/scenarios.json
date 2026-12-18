@@ -1,0 +1,178 @@
+[
+  {
+    "milestone": "Replay conventions",
+    "status": "visited",
+    "route": "power on, port 1. N,key,key means hold exactly listed buttons N frames. Bare N releases all. Each step max_operations 30000000, timeout_ms 90000. Restore by emulator.snapshot.import from analysis/pass1/<name>.sav and clear traces before branching. Hex CPU RAM edits via emulator.memory.write.",
+    "patch": "none",
+    "result": "Snapshots at named route points include original ROM, local only. Frame steps completed. Trace windows explicitly listed, instruction aggregates with capacity 0, dropped detail by design, aggregate_dropped=0. Effective slot vectors in each JSON context. Initial banks [0,1,14,15], menu [4,5,14,15], field [0,1,14,15], room [2,3,14,15].",
+    "evidence": []
+  },
+  {
+    "milestone": "Title and start menu",
+    "status": "visited",
+    "route": "5 260 = title, 5,start 107 = post, 4,start 135 = start",
+    "patch": "none",
+    "result": "English title and Start/Continue menu. Earlier 160 idle test caught scrolling logo. Startup tracing on first 5 and first 17 frames after title point served as a timing probe. Its incomplete run was resumed from title without reusing trace evidence.",
+    "evidence": [
+      "analysis/pass1/frames/title.png",
+      "analysis/pass1/frames/start.png"
+    ]
+  },
+  {
+    "milestone": "Password",
+    "status": "visited",
+    "route": "start + 3,select 5 4,start 55 [2,a traced] 8 4,right 6 4,a 18",
+    "patch": "none",
+    "result": "Enter password screen and cursor in bank pair 12/13. No password completion claimed.",
+    "evidence": [
+      "analysis/pass1/frames/password2.png",
+      "analysis/pass1/password.json"
+    ]
+  },
+  {
+    "milestone": "Platform, encounter, map, ladder",
+    "status": "visited",
+    "route": "start + 4,start 85 = intro, 5,start 80 = game, 75 = field. [3,right,b traced] 35,right 22,a,right 40,right,b = jump, 3,start 48 = pause, 3,select 36 3,start 48 7,right 65,up = ladder, 65,up 16,right 5,up 95 = door",
+    "patch": "none",
+    "result": "First warehouse, attack and jump inputs, implements and map, ladder climb, enemy contact on upper floor.",
+    "evidence": [
+      "analysis/pass1/frames/intro.png",
+      "analysis/pass1/frames/field.png",
+      "analysis/pass1/frames/jump.png",
+      "analysis/pass1/frames/pause.png",
+      "analysis/pass1/frames/ladder.png",
+      "analysis/pass1/frames/door.png",
+      "analysis/pass1/field.json"
+    ]
+  },
+  {
+    "milestone": "Door alignment",
+    "status": "attempted",
+    "route": "door + 21,right 6,up 110 then 4,up 65. Also separately from door: 13,right 2 8,up 100 / 92,right 2 10,up 90 / 39,right 1 5,up 95 / 29,right 1 6,up 90",
+    "patch": "none",
+    "result": "Remained on platform with enemy contact. Door test at $EF49 checks player plus scroll less $10 against packed door coordinates, tolerance under four. Used supported adventure state entry below.",
+    "evidence": [
+      "analysis/pass1/frames/door.png"
+    ]
+  },
+  {
+    "milestone": "rear",
+    "status": "visited",
+    "route": "Restore field. Apply patch. 92 [2,a,b,right traced] 35,right,b 20,left,a",
+    "patch": "20=03 3D=07 58=5D 59=B0 051F=01 42=00 1C=00 from $961E exit tuple 735db0",
+    "result": "Green cave and lavender door. $1C returned to 03, distinct tiles and actor update execution.",
+    "evidence": [
+      "analysis/pass1/frames/rear.png",
+      "analysis/pass1/rear.json"
+    ]
+  },
+  {
+    "milestone": "deep",
+    "status": "visited",
+    "route": "Restore field. Apply patch. 92 [2,a,b,right traced] 35,right,b 20,left,a",
+    "patch": "20=02 3D=0A 58=65 59=50 051F=01 42=00 1C=00 from $961E exit tuple a26550",
+    "result": "Gray cave, red door and lava. $1C returned to 03, distinct tiles and actor update execution.",
+    "evidence": [
+      "analysis/pass1/frames/deep.png",
+      "analysis/pass1/deep.json"
+    ]
+  },
+  {
+    "milestone": "coast",
+    "status": "visited",
+    "route": "Restore field. Apply patch. 92 [2,a,b,right traced] 35,right,b 20,left,a",
+    "patch": "20=02 3D=00 58=55 59=70 051F=01 42=00 1C=00 from $961E exit tuple 025570",
+    "result": "Orange block building. $1C returned to 03, distinct tiles and actor update execution.",
+    "evidence": [
+      "analysis/pass1/frames/coast.png",
+      "analysis/pass1/coast.json"
+    ]
+  },
+  {
+    "milestone": "zone9",
+    "status": "visited",
+    "route": "Restore field. Apply patch. 92 [2,a,b,right traced] 35,right,b 20,left,a",
+    "patch": "20=00 3D=00 58=07 59=50 051F=01 42=00 1C=00 from $961E exit tuple 000750",
+    "result": "Wooden attic with ladder and animal. $1C returned to 03, distinct tiles and actor update execution.",
+    "evidence": [
+      "analysis/pass1/frames/zone9.png",
+      "analysis/pass1/zone9.json"
+    ]
+  },
+  {
+    "milestone": "zone4",
+    "status": "visited",
+    "route": "Restore field. Apply patch. 92 [2,a,b,right traced] 35,right,b 20,left,a",
+    "patch": "20=00 3D=06 58=55 59=70 051F=01 42=00 1C=00 from $961E exit tuple 605570",
+    "result": "Ice cavern with icicles. $1C returned to 03, distinct tiles and actor update execution.",
+    "evidence": [
+      "analysis/pass1/frames/zone4.png",
+      "analysis/pass1/zone4.json"
+    ]
+  },
+  {
+    "milestone": "zone3",
+    "status": "visited",
+    "route": "Restore field. Apply patch. 92 [2,a,b,right traced] 35,right,b 20,left,a",
+    "patch": "20=03 3D=03 58=23 59=B0 051F=01 42=00 1C=00 from $961E exit tuple 3323b0",
+    "result": "Brick and rock platform. $1C returned to 03, distinct tiles and actor update execution.",
+    "evidence": [
+      "analysis/pass1/frames/zone3.png",
+      "analysis/pass1/zone3.json"
+    ]
+  },
+  {
+    "milestone": "zone6",
+    "status": "visited",
+    "route": "Restore field. Apply patch. 92 [2,a,b,right traced] 35,right,b 20,left,a",
+    "patch": "20=00 3D=03 58=21 59=50 051F=01 42=00 1C=00 from $961E exit tuple 302150",
+    "result": "Skull cavern and moving enemy. $1C returned to 03, distinct tiles and actor update execution.",
+    "evidence": [
+      "analysis/pass1/frames/zone6.png",
+      "analysis/pass1/zone6.json"
+    ]
+  },
+  {
+    "milestone": "Adventure commands",
+    "status": "visited",
+    "route": "field + patch, 30 = inner, 25 4,a 28 = commands",
+    "patch": "1C=04 29=02 051E=1E C2=00 via $E2C0",
+    "result": "Room 4F, door and Go Hit Take Tools menu. A selects Go and exposes direction cursor.",
+    "evidence": [
+      "analysis/pass1/frames/inner.png",
+      "analysis/pass1/frames/commands.png"
+    ]
+  },
+  {
+    "milestone": "Annie and rescue",
+    "status": "visited",
+    "route": "inner + patch, 25 = annie, [2,a traced] 68 = freed, 408 = ending, [2 released traced] 240 = credits",
+    "patch": "43=50 04A6=01 52=01 via $9B9E room override and $8DE8 special handler",
+    "result": "Mermaid seen in tank. Rescue animation advances but not yet complete. The end sample is cumulative with rescue. Snapshot names ending and credits describe targets, not proof of completion.",
+    "evidence": [
+      "analysis/pass1/frames/annie.png",
+      "analysis/pass1/rescue.json",
+      "analysis/pass1/end.json"
+    ]
+  },
+  {
+    "milestone": "Ending sequence",
+    "status": "visited",
+    "route": "credits + patch, 6 = kiss, 260 = finale, [2 released traced] 150 = scroll",
+    "patch": "053E=FF as written by $9B33 and tested at $909C",
+    "result": "Room stage 0C, then $00/$01=08/01. Vehicle and rescue text visible. Ending script confirmed. Full roll not watched.",
+    "evidence": [
+      "analysis/pass1/frames/kiss.png",
+      "analysis/pass1/frames/scroll.png",
+      "analysis/pass1/finale.json"
+    ]
+  },
+  {
+    "milestone": "Boss or dedicated arena",
+    "status": "unavailable",
+    "route": "Inspected mode dispatch, late exits and rescue room.",
+    "patch": "none",
+    "result": "No separate boss state established. Enemy encounters and final rescue covered. Further work requires identifying a separate encounter contract.",
+    "evidence": []
+  }
+]

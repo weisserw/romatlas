@@ -1,0 +1,9 @@
+# Pass-001b • return placement
+
+Disassembly found neither calls nor observed entry for CPU $83E3/$843E/$8897/$88B5. Compare the adjacent helpers' actual paths, all direct, stacked, biased and dispatch origins, and whether any anchored counterpart owns the same byte in the same position. A supported return contract or clear data pattern can discriminate. If the occurrences are unanchored and have neither such a contract nor a repeatable noncode representation, stop short of assigning them. Check selector writers and address calculations before dismissing the screen and HUD cases. Review all other dispatchers, standalone routines and commentary uncertainties for counterexamples or alternative leads.
+
+The last-life patch reached C0, but a banner was unconfirmed. Change method by importing loss.snap (the implemented elimination path), testing the actual $9789 edge sequence from the source, and then bypassing the request gate $B0 and delay $4C if needed. Check sequence length and player restoration versus title reset, plus sampled PCs. Stop after the transition or a failed sequence. The earlier observed lack of a banner decides neither continuation nor structure.
+
+After the tenth match $B0=4, setting it to 0 led to FD after three frames. TickAudio checks VoiceRequest at $B2 before decrementing $B0 (VoiceTicks). Clear both and $4C together on the restored route, testing if gate bypass now preserves the sequence through restoration. Stop on renewed play or another unexplained gate.
+
+Stage 5 previously reached open space at page 8. CheckBossPage and SpawnSegmentWave give a better method. From start.snap restore stage index 4 at page 12 through the setup dispatcher, let phase $82 initialize, then set $68 to $27 for the next multiple-of-four frame. A group owner and segment-handler PCs discriminate actual segment updates from a scrolling empty scene. Stop on movement/fire or no eligible spawn.

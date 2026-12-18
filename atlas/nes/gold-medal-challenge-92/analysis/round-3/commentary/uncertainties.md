@@ -1,0 +1,7 @@
+# Pass-003 remaining questions
+
+Only file [$1FC6F,$1FC70) is unclassified. In fixed PRG 15, CPU $FC5F [*,*,14,15], RunTasks jumps to HideUnusedSprites. That loop returns to the original caller. The extra $60 could be a leftover return or a spare byte. See the [17 comparisons and transfer checks](../analysis/redirect/r2-returns/findings.md) and [latest ledger](../analysis/r3/unknown.json). Reopen if an independent caller, stack contract or storage boundary would distinguish the two. Forcing entry would assume the answer.
+
+The [coordinate checks](../analysis/r3/check.py) resolve the earlier $47EE question. Adjacent unused-looking values following MenuColorPhases and UpperPromptY remain data with uncertain consumers. Natural entry to every script and some event-specific meanings remain uncertain. EnterStatusOperand still reaches CheckPlayerLimit+1 in PRG 4/5. The alternate PHP adds a stack byte whose disposition remains unexplained. Retain the primary comparison and the [earlier analysis](../analysis/round-2/commentary/uncertainties.md).
+
+The leading overflow path in ApplyDigitDelta copies until Y reaches digitWorkHi ($C9 for the two identified radix rows). Whether normal inputs can reach that much longer copy is unresolved. This is a code behavior question and leaves the physical classification unchanged. Two apparent pairs in ExtraDigitPairs point into ScheduleAddends, but no specific selection path was established for them.

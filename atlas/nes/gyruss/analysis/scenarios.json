@@ -1,0 +1,262 @@
+{
+  "platform": "NTSC CNROM",
+  "prg_banks": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "conventions": "Frame counts, dash releases all buttons. Each step replaces port 1 buttons. Max 100000000 operations and 180000 ms per call via analysis/r1rpc.py. Restore named file snapshots and reassert input. Separate branches clear aggregates or start fresh. Traces cumulative within a branch. Capacity 0 for instruction detail, aggregate drops zero. Script patches are backing RAM, decimal literals unless 0x-prefixed. All paths relative to workspace.",
+  "coverage": "analysis/coverage1.json",
+  "milestones": [
+    {
+      "milestone": "title",
+      "status": "visited",
+      "route": "start fresh, 145 -",
+      "result": "Ultra license",
+      "evidence": [
+        "traces/title.ppm",
+        "traces/title.snap"
+      ]
+    },
+    {
+      "milestone": "menu",
+      "status": "visited",
+      "route": "title, 200 -",
+      "result": "Ultra Gyruss title",
+      "evidence": [
+        "traces/menu.ppm",
+        "traces/menu.ram",
+        "traces/menu.snap"
+      ]
+    },
+    {
+      "milestone": "begin",
+      "status": "visited",
+      "route": "menu, 6 Start, 170 -",
+      "result": "Play Select control A",
+      "evidence": [
+        "traces/begin.ppm",
+        "traces/begin.ram",
+        "traces/begin.snap"
+      ]
+    },
+    {
+      "milestone": "controlB",
+      "status": "visited",
+      "route": "begin, 2 Select, 2 -, 2 Start, all traced",
+      "result": "Cursor moves to B",
+      "evidence": [
+        "traces/controlB.ppm",
+        "traces/controlB.json"
+      ]
+    },
+    {
+      "milestone": "sample",
+      "status": "visited",
+      "route": "begin, 3 Start traced",
+      "result": "Start accepted",
+      "evidence": [
+        "traces/sample.json"
+      ]
+    },
+    {
+      "milestone": "play",
+      "status": "visited",
+      "route": "sample, 200 A+Right, snapshot, side probe 12 B+Left traced",
+      "result": "Planet map. Side probe excluded from next branch.",
+      "evidence": [
+        "traces/play.ppm",
+        "traces/play.json",
+        "traces/play.ram",
+        "traces/play.snap"
+      ]
+    },
+    {
+      "milestone": "nat0",
+      "status": "visited",
+      "route": "play, 220 -, snapshot, then 7 traced with same buttons",
+      "result": "Map movement",
+      "evidence": [
+        "traces/nat0.ppm",
+        "traces/nat0.json",
+        "traces/nat0.ram",
+        "traces/nat0.snap"
+      ]
+    },
+    {
+      "milestone": "nat1",
+      "status": "visited",
+      "route": "nat0 plus its trace, 160 A+Right, snapshot, then 7 traced with same buttons",
+      "result": "Stage introduction",
+      "evidence": [
+        "traces/nat1.ppm",
+        "traces/nat1.json",
+        "traces/nat1.ram",
+        "traces/nat1.snap"
+      ]
+    },
+    {
+      "milestone": "nat2",
+      "status": "visited",
+      "route": "nat1 plus its trace, 105 B+Left, snapshot, then 7 traced with same buttons",
+      "result": "Three warps to Neptune, stage one",
+      "evidence": [
+        "traces/nat2.ppm",
+        "traces/nat2.json",
+        "traces/nat2.ram",
+        "traces/nat2.snap"
+      ]
+    },
+    {
+      "milestone": "fight1",
+      "status": "visited",
+      "route": "nat2 then 7 B+Left, 170 A+Up, then 5 traced same buttons and snapshot. See analysis/natb.py",
+      "result": "Opening formation and ship movement",
+      "evidence": [
+        "traces/fight1.ppm",
+        "traces/fight1.json",
+        "traces/fight1.ram",
+        "traces/fight1.snap"
+      ]
+    },
+    {
+      "milestone": "fight2",
+      "status": "visited",
+      "route": "fight1, 100 B+Right, then 5 traced same buttons and snapshot. See analysis/natb.py",
+      "result": "Scoring and enemies closing",
+      "evidence": [
+        "traces/fight2.ppm",
+        "traces/fight2.json",
+        "traces/fight2.ram",
+        "traces/fight2.snap"
+      ]
+    },
+    {
+      "milestone": "fight3",
+      "status": "visited",
+      "route": "fight2, 125 A+Left, then 5 traced same buttons and snapshot. See analysis/natb.py",
+      "result": "Further kills, score 200",
+      "evidence": [
+        "traces/fight3.ppm",
+        "traces/fight3.json",
+        "traces/fight3.ram",
+        "traces/fight3.snap"
+      ]
+    },
+    {
+      "milestone": "ending",
+      "status": "attempted",
+      "route": "Artificial from nat2, see analysis/artificial1.py run(ending) exact RAM patches and frame/button/trace triples",
+      "result": "Ending state 0B:02 reached but stale prior text. Superseded by congrats.",
+      "evidence": [
+        "traces/ending.ppm",
+        "traces/ending.json",
+        "traces/ending.ram"
+      ]
+    },
+    {
+      "milestone": "sun",
+      "status": "attempted",
+      "route": "Artificial from nat2, see analysis/artificial1.py run(sun) exact RAM patches and frame/button/trace triples",
+      "result": "Boss initialization with stale title and graphics. Superseded by final.",
+      "evidence": [
+        "traces/sun.ppm",
+        "traces/sun.json",
+        "traces/sun.ram"
+      ]
+    },
+    {
+      "milestone": "bonus",
+      "status": "visited",
+      "route": "Artificial from nat2, see analysis/artificial1.py run(bonus) exact RAM patches and frame/button/trace triples",
+      "result": "Chance stage index 19, flag $3F=1, wave active and $32=6. Stale background text.",
+      "evidence": [
+        "traces/bonus.ppm",
+        "traces/bonus.json",
+        "traces/bonus.ram"
+      ]
+    },
+    {
+      "milestone": "middle",
+      "status": "visited",
+      "route": "Artificial from fight1, analysis/late1.py loop row middle with exact edits, trace switches and buttons",
+      "result": "Planet 4, stage 18 boss. $32/$33=7/3 and boss parts visible.",
+      "evidence": [
+        "traces/middle.ppm",
+        "traces/middle.json",
+        "traces/middle.ram"
+      ]
+    },
+    {
+      "milestone": "final",
+      "status": "visited",
+      "route": "Artificial from fight1, analysis/late1.py loop row final with exact edits, trace switches and buttons",
+      "result": "Planet 9, stage 38 boss. $32/$33=7/3 and central object visible.",
+      "evidence": [
+        "traces/final.ppm",
+        "traces/final.json",
+        "traces/final.ram"
+      ]
+    },
+    {
+      "milestone": "win",
+      "status": "visited",
+      "route": "Artificial from fight1, analysis/late1.py loop row win with exact edits, trace switches and buttons",
+      "result": "Ending state 11 with initial starfield. Continued in congrats.",
+      "evidence": [
+        "traces/win.ppm",
+        "traces/win.json",
+        "traces/win.ram"
+      ]
+    },
+    {
+      "milestone": "loss",
+      "status": "visited",
+      "route": "Artificial from fight1, analysis/late1.py loop row loss with exact edits, trace switches and buttons",
+      "result": "Game Over banner and $32=10.",
+      "evidence": [
+        "traces/loss.ppm",
+        "traces/loss.json",
+        "traces/loss.ram"
+      ]
+    },
+    {
+      "milestone": "congrats",
+      "status": "visited",
+      "route": "Artificial from fight1, analysis/end1.py, 21 successive $BC=255 writes with one frame each, then 5 neutral",
+      "result": "Ending states 0 through 10, ship flyby in traces/fly.ppm, peace message.",
+      "evidence": [
+        "traces/congrats.ppm",
+        "traces/congrats.json"
+      ]
+    },
+    {
+      "milestone": "second loop",
+      "status": "deferred",
+      "route": "No replay after peace message",
+      "result": "Deferred. Stage wrap and loop increment observed, no residual structural targets.",
+      "evidence": []
+    },
+    {
+      "milestone": "twin turret",
+      "status": "visited",
+      "route": "Artificial stage 22 planet 5 from fight1. Exact edits and buttons in probe.py.",
+      "result": "Two successive pairs turned with opposed angular velocities. Loss state also entered.",
+      "evidence": [
+        "analysis/redirect/r1-twin/probe.py",
+        "analysis/redirect/r1-twin/probe.log"
+      ]
+    },
+    {
+      "milestone": "pause cue",
+      "status": "visited",
+      "route": "Normal fight1 then 1 Start and 40 neutral in pairs.",
+      "result": "Voice 3 request $58 advanced $DFE0 through $DFFC then released.",
+      "evidence": [
+        "analysis/redirect/r1-twin/pause.py",
+        "analysis/redirect/r1-twin/pause.log"
+      ]
+    }
+  ]
+}

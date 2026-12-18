@@ -1,0 +1,476 @@
+{
+  "replay": "Power on with emulator.start. Follow from_endpoint links. Each token is a decimal frame count followed by comma-separated held P1 buttons. Set emulator.input {port:1,buttons:[...]} on every token, [] when absent. + counts are trace windows. trace.clear per segment, Instruction capacity 0, max_operations 50000000 timeout_ms 90000 per frame step request. r1 files contain original input notation, end state, trace summary and physical offset / CPU / banks for accepted ROM starts. For boot/title use normalized neutral tokens here as legacy requests were ignored. All supplied patches are hexadecimal addresses and decimal RAM values. Snapshots are session-local, recipes are durable.",
+  "round1": [
+    {
+      "milestone": "boot",
+      "from_endpoint": "power",
+      "edits": "",
+      "frames_buttons": "+2 178 5 61 5 165 5 280 6 50 4 65 +3 90",
+      "artificial": false,
+      "end_banks": [
+        2,
+        3,
+        14,
+        15
+      ],
+      "observed": "Publisher roll and title. Mis-shaped single button requests in boot and title were effectively neutral.",
+      "status": "visited",
+      "new_physical_instruction_starts": 541,
+      "evidence": "r1boot.json"
+    },
+    {
+      "milestone": "title",
+      "from_endpoint": "boot",
+      "edits": "",
+      "frames_buttons": "+2 18 45",
+      "artificial": false,
+      "end_banks": [
+        2,
+        3,
+        14,
+        15
+      ],
+      "observed": "Press Start prompt remained in $EC1E poll.",
+      "status": "attempted",
+      "new_physical_instruction_starts": 1,
+      "evidence": "r1title.json"
+    },
+    {
+      "milestone": "enter",
+      "from_endpoint": "title",
+      "edits": "116 neutral frames of additional unsuccessful legacy button requests before first working Start. No edits.",
+      "frames_buttons": "20 35 8 48 5 +3,start 50",
+      "artificial": false,
+      "end_banks": [
+        2,
+        3,
+        14,
+        15
+      ],
+      "observed": "Main menu shows practice, amateur and USA. Save choice.",
+      "status": "visited",
+      "new_physical_instruction_starts": 150,
+      "evidence": "r1enter.json"
+    },
+    {
+      "milestone": "practice",
+      "from_endpoint": "enter",
+      "edits": "",
+      "frames_buttons": "+3,start 70",
+      "artificial": false,
+      "end_banks": [
+        12,
+        13,
+        14,
+        15
+      ],
+      "observed": "Start enters practice. Course preprocessing in designer page, $03AE=16.",
+      "status": "visited",
+      "new_physical_instruction_starts": 666,
+      "evidence": "r1practice.json"
+    },
+    {
+      "milestone": "course",
+      "from_endpoint": "practice",
+      "edits": "",
+      "frames_buttons": "+2 90",
+      "artificial": false,
+      "end_banks": [
+        12,
+        13,
+        14,
+        15
+      ],
+      "observed": "Still building previews, $03AE=14. Save pre.",
+      "status": "visited",
+      "new_physical_instruction_starts": 185,
+      "evidence": "r1course.json"
+    },
+    {
+      "milestone": "quick",
+      "from_endpoint": "course",
+      "edits": "Clean snapshot pre at course. RAM $03AE=0 to shorten countdown.",
+      "frames_buttons": "45 +2 95",
+      "artificial": true,
+      "end_banks": [
+        2,
+        3,
+        14,
+        15
+      ],
+      "observed": "Shortened remaining scan, $03AE=0 after page change.",
+      "status": "visited",
+      "new_physical_instruction_starts": 5,
+      "evidence": "r1quick.json"
+    },
+    {
+      "milestone": "tee",
+      "from_endpoint": "quick",
+      "edits": "",
+      "frames_buttons": "+2 160",
+      "artificial": true,
+      "end_banks": [
+        2,
+        3,
+        14,
+        15
+      ],
+      "observed": "USA hole 1, par 5, course overview and leaderboard.",
+      "status": "visited",
+      "new_physical_instruction_starts": 3,
+      "evidence": "r1tee.json"
+    },
+    {
+      "milestone": "play",
+      "from_endpoint": "tee",
+      "edits": "",
+      "frames_buttons": "+2,a 70",
+      "artificial": true,
+      "end_banks": [
+        2,
+        3,
+        14,
+        15
+      ],
+      "observed": "Player tee announcement animates.",
+      "status": "visited",
+      "new_physical_instruction_starts": 1226,
+      "evidence": "r1play.json"
+    },
+    {
+      "milestone": "swing",
+      "from_endpoint": "play",
+      "edits": "",
+      "frames_buttons": "100 +2,a 15 +2,a 45",
+      "artificial": true,
+      "end_banks": [
+        2,
+        3,
+        14,
+        15
+      ],
+      "observed": "Distance 550 and course overview.",
+      "status": "visited",
+      "new_physical_instruction_starts": 544,
+      "evidence": "r1swing.json"
+    },
+    {
+      "milestone": "ready",
+      "from_endpoint": "swing",
+      "edits": "",
+      "frames_buttons": "250 +2,a 30",
+      "artificial": true,
+      "end_banks": [
+        2,
+        3,
+        14,
+        15
+      ],
+      "observed": "First-person tee, golfer and mini-map.",
+      "status": "visited",
+      "new_physical_instruction_starts": 165,
+      "evidence": "r1ready.json"
+    },
+    {
+      "milestone": "shot",
+      "from_endpoint": "ready",
+      "edits": "",
+      "frames_buttons": "+3,right 5,up 5 +3,a 22 3,a 18 3,a 65",
+      "artificial": true,
+      "end_banks": [
+        2,
+        3,
+        14,
+        15
+      ],
+      "observed": "Aimed, changed control and started swing. $DEF9 wait active.",
+      "status": "visited",
+      "new_physical_instruction_starts": 431,
+      "evidence": "r1shot.json"
+    },
+    {
+      "milestone": "flight",
+      "from_endpoint": "shot",
+      "edits": "",
+      "frames_buttons": "28 +2 65 +2 55",
+      "artificial": true,
+      "end_banks": [
+        2,
+        3,
+        14,
+        15
+      ],
+      "observed": "Visible follow-through, $0318 rose 0 to 1, $0718=1.",
+      "status": "visited",
+      "new_physical_instruction_starts": 891,
+      "evidence": "r1flight.json"
+    },
+    {
+      "milestone": "land",
+      "from_endpoint": "flight",
+      "edits": "",
+      "frames_buttons": "100 +2 65",
+      "artificial": true,
+      "end_banks": [
+        2,
+        3,
+        14,
+        15
+      ],
+      "observed": "Overview returned, shot count 1, $0718=0.",
+      "status": "visited",
+      "new_physical_instruction_starts": 5,
+      "evidence": "r1land.json"
+    },
+    {
+      "milestone": "final",
+      "from_endpoint": "course",
+      "edits": "Restore clean pre. RAM $03AE=0 and $0798=17 to request hole 18 at $FE4A.",
+      "frames_buttons": "60 +2 210",
+      "artificial": true,
+      "end_banks": [
+        2,
+        3,
+        14,
+        15
+      ],
+      "observed": "USA hole 18 par 5 and distinct layout. Artificial running total -56.",
+      "status": "visited",
+      "new_physical_instruction_starts": 238,
+      "evidence": "r1final.json"
+    },
+    {
+      "milestone": "lasttee",
+      "from_endpoint": "final",
+      "edits": "",
+      "frames_buttons": "195 +2,right 95 5,a 50",
+      "artificial": true,
+      "end_banks": [
+        2,
+        3,
+        14,
+        15
+      ],
+      "observed": "Right and A during hole intro, 540 yards from hole.",
+      "status": "visited",
+      "new_physical_instruction_starts": 9,
+      "evidence": "r1lasttee.json"
+    },
+    {
+      "milestone": "score",
+      "from_endpoint": "lasttee",
+      "edits": "Save last at lasttee. Clear buttons. Step one operation, max_operations 1000 timeout_ms 5000 to PC $FFC8, SP $FD. Patch RAM $0329=5 and $04=0. Set PC=$DFA4 SP=$FF for main-loop score transition, leaving other registers unchanged. Page 1 initialized, $0733=1, $4F=1, $03AE=17. The path does its own display reset and calls $B424 with final-results flag zero.",
+      "frames_buttons": "+3 47 +2 45",
+      "artificial": true,
+      "end_banks": [
+        2,
+        3,
+        14,
+        15
+      ],
+      "observed": "RESULTS screen with PLR A -56. $03AE=20, $0732=2. Artificial scores, no campaign completion claim.",
+      "status": "visited",
+      "new_physical_instruction_starts": 141,
+      "evidence": "r1score.json"
+    },
+    {
+      "milestone": "after",
+      "from_endpoint": "score",
+      "edits": "",
+      "frames_buttons": "+3,start 45 4,a 45",
+      "artificial": true,
+      "end_banks": [
+        2,
+        3,
+        14,
+        15
+      ],
+      "observed": "Results remained after Start and A. No separate credits demonstrated.",
+      "status": "attempted",
+      "new_physical_instruction_starts": 0,
+      "evidence": "r1after.json"
+    },
+    {
+      "milestone": "cursor",
+      "from_endpoint": "enter",
+      "edits": "Restore clean choice.",
+      "frames_buttons": "+2,up 7,right 8",
+      "artificial": false,
+      "end_banks": [
+        2,
+        3,
+        14,
+        15
+      ],
+      "observed": "Moved toward Designer.",
+      "status": "visited",
+      "new_physical_instruction_starts": 5,
+      "evidence": "r1cursor.json"
+    },
+    {
+      "milestone": "designer",
+      "from_endpoint": "cursor",
+      "edits": "",
+      "frames_buttons": "+3,a 60",
+      "artificial": false,
+      "end_banks": [
+        2,
+        3,
+        14,
+        15
+      ],
+      "observed": "A below button did not enter.",
+      "status": "attempted",
+      "new_physical_instruction_starts": 89,
+      "evidence": "r1designer.json"
+    },
+    {
+      "milestone": "design2",
+      "from_endpoint": "designer",
+      "edits": "",
+      "frames_buttons": "6,up +3,a 40",
+      "artificial": false,
+      "end_banks": [
+        12,
+        13,
+        14,
+        15
+      ],
+      "observed": "Moved up then A. Blue transition, $07B2=1.",
+      "status": "visited",
+      "new_physical_instruction_starts": 76,
+      "evidence": "r1design2.json"
+    },
+    {
+      "milestone": "edit",
+      "from_endpoint": "design2",
+      "edits": "",
+      "frames_buttons": "70 +3,right 8,down 6 +3,a 35",
+      "artificial": false,
+      "end_banks": [
+        12,
+        13,
+        14,
+        15
+      ],
+      "observed": "Editor shows hole 01, Test, Clear, Water, Fairway and other tools, $07B2=1.",
+      "status": "visited",
+      "new_physical_instruction_starts": 618,
+      "evidence": "r1edit.json"
+    },
+    {
+      "milestone": "tools",
+      "from_endpoint": "edit",
+      "edits": "",
+      "frames_buttons": "24,down 6 8,right +3,a 22,right 6 +3,b 8",
+      "artificial": false,
+      "end_banks": [
+        12,
+        13,
+        14,
+        15
+      ],
+      "observed": "Cursor movement, A and B in editor, layout and tool strip remain active. No persistent save attempted.",
+      "status": "visited",
+      "new_physical_instruction_starts": 20,
+      "evidence": "r1tools.json"
+    },
+    {
+      "milestone": "boss",
+      "status": "unavailable",
+      "observed": "Golf rounds and designer. No boss system identified."
+    }
+  ],
+  "coverage": {
+    "natural": 2406,
+    "artificial": 4479,
+    "union": 6009
+  },
+  "redirect1": [
+    {
+      "milestone": "poll",
+      "from_endpoint": "after",
+      "frames_buttons": "80 +2",
+      "artificial": true,
+      "edits": "No further edits. Replay after via redirect/r1-contracts/next.py with same budgets and clean snapshots pre, last and after.",
+      "observed": "Results delay, X=$54",
+      "status": "visited",
+      "end_banks": [
+        2,
+        3,
+        14,
+        15
+      ],
+      "evidence": [
+        "redirect/r1-contracts/poll.json",
+        "redirect/r1-contracts/poll.png"
+      ],
+      "new_physical_instruction_starts": 0
+    },
+    {
+      "milestone": "card",
+      "from_endpoint": "poll",
+      "frames_buttons": "+3,start 105 +2",
+      "artificial": true,
+      "edits": "No further edits. Replay after via redirect/r1-contracts/next.py with same budgets and clean snapshots pre, last and after.",
+      "observed": "Early Start, still delaying at X=$25",
+      "status": "visited",
+      "end_banks": [
+        2,
+        3,
+        14,
+        15
+      ],
+      "evidence": [
+        "redirect/r1-contracts/card.json",
+        "redirect/r1-contracts/card.png"
+      ],
+      "new_physical_instruction_starts": 0
+    },
+    {
+      "milestone": "advance",
+      "from_endpoint": "card",
+      "frames_buttons": "100 +3,a 70 +2",
+      "artificial": true,
+      "edits": "No further edits. Replay after via redirect/r1-contracts/next.py with same budgets and clean snapshots pre, last and after.",
+      "observed": "A after delay reaches practice scorecard",
+      "status": "visited",
+      "end_banks": [
+        2,
+        3,
+        14,
+        15
+      ],
+      "evidence": [
+        "redirect/r1-contracts/advance.json",
+        "redirect/r1-contracts/advance.png"
+      ],
+      "new_physical_instruction_starts": 25
+    },
+    {
+      "milestone": "return",
+      "from_endpoint": "advance",
+      "frames_buttons": "125 +3,start 90 +2",
+      "artificial": true,
+      "edits": "No further edits. Replay after via redirect/r1-contracts/next.py with same budgets and clean snapshots pre, last and after.",
+      "observed": "Start returns to main menu from scorecard",
+      "status": "visited",
+      "end_banks": [
+        2,
+        3,
+        14,
+        15
+      ],
+      "evidence": [
+        "redirect/r1-contracts/return.json",
+        "redirect/r1-contracts/return.png"
+      ],
+      "new_physical_instruction_starts": 57
+    }
+  ],
+  "coverage_after_redirect1": {
+    "natural": 2406,
+    "artificial": 4753,
+    "union": 6091
+  }
+}

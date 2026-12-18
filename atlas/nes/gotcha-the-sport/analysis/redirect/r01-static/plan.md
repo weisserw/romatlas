@@ -1,0 +1,3 @@
+# Redirect 1 on pass-001
+
+First redirect, no inherited rejections. Verify the empty map complement and direct edges. Cross-check audio command widths, directory lengths and selectors through the handlers. Compare actor and stage record spans with their readers and look for a stronger interpretation of the residual tail. Check milestone evidence for terminal transitions and a productive alternative to physical light input. Flag structural conflicts for disassembly, mechanical refinements for editorial audit. Stop each at unsupported reachability, incoherent candidate or an independently delimited structure with no competing role.

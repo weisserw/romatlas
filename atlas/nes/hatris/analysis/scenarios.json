@@ -1,0 +1,324 @@
+{
+  "version": 1,
+  "round": 1,
+  "protocol": "Each row starts at power or named r1/<restore>.snap. Clear traces after restoring. Each semicolon separates sample names. Comma-separated durations are frames with port 1 buttons joined by hyphens, neutral if omitted. Replace entire buttons array each step. Limit per step 30000000 ticks, 60000 ms initially, raised to 180000 ms for later runs. Trace only .contexts samples on independent intervals, except credits as noted. Zero capacity, Frame detail discarded. Aggregate coverage retained.",
+  "scenarios": [
+    {
+      "milestone": "Publisher, license and title",
+      "restore": "power",
+      "steps": "boot:5",
+      "status": "visited",
+      "result": "Short independent boot trace. Reset pins the high page and initializes MMC1. Replay the title separately from power.",
+      "evidence": [
+        "r1/boot.contexts"
+      ]
+    },
+    {
+      "milestone": "Title",
+      "restore": "power",
+      "steps": "title:180;after:186;next:150;menu:106;titles:180",
+      "status": "visited",
+      "result": "Publisher logo then US license and title. All 802 frames neutral. Preliminary button/pressed calls were ignored by the NES adapter. Use buttons arrays.",
+      "evidence": [
+        "r1/title.png",
+        "r1/title.ram",
+        "r1/title.snap",
+        "r1/after.png",
+        "r1/after.ram",
+        "r1/after.snap",
+        "r1/next.png",
+        "r1/next.ram",
+        "r1/menu.png",
+        "r1/menu.ram",
+        "r1/menu.snap",
+        "r1/titles.png",
+        "r1/titles.ram",
+        "r1/titles.snap"
+      ]
+    },
+    {
+      "milestone": "Options",
+      "restore": "titles",
+      "steps": "start:3-start;menus:160",
+      "status": "visited",
+      "result": "Start moves into the shop selector.",
+      "evidence": [
+        "r1/start.png",
+        "r1/start.contexts",
+        "r1/start.ram",
+        "r1/menus.png",
+        "r1/menus.ram",
+        "r1/menus.snap"
+      ]
+    },
+    {
+      "milestone": "Default selection",
+      "restore": "menus",
+      "steps": "choose:3-a,6,3-a,6,3-a,10;play0s:5-start,120;level0s:190",
+      "status": "visited",
+      "result": "Start did not bypass music confirmation. A again accepted it.",
+      "evidence": [
+        "r1/choose.png",
+        "r1/choose.ram",
+        "r1/play0s.png",
+        "r1/play0s.ram",
+        "r1/play0s.snap",
+        "r1/level0s.png",
+        "r1/level0s.ram",
+        "r1/level0s.snap"
+      ]
+    },
+    {
+      "milestone": "Default game",
+      "restore": "level0s",
+      "steps": "defaultplay:4-a,110;defgames:5-a-right-down,5-down,3-b-left;speed:110-down;place:4-down-right,4-a-down,4-left-down",
+      "status": "visited",
+      "result": "Shop 00 and the first pairs. The last long hold after place had no retained sample.",
+      "evidence": [
+        "r1/defaultplay.png",
+        "r1/defaultplay.ram",
+        "r1/defgames.png",
+        "r1/defgames.contexts",
+        "r1/defgames.ram",
+        "r1/defgames.snap",
+        "r1/speed.png",
+        "r1/speed.ram",
+        "r1/place.png",
+        "r1/place.contexts",
+        "r1/place.ram"
+      ]
+    },
+    {
+      "milestone": "Default alternate",
+      "restore": "level0s",
+      "steps": "action:4-a-right-down,4-down,3-left-down,3-a-down;fall:230-down;loss:6-down",
+      "status": "visited",
+      "result": "Transition and playable field. The label loss names a sample, no top-out confirmed.",
+      "evidence": [
+        "r1/action.png",
+        "r1/action.contexts",
+        "r1/action.ram",
+        "r1/fall.png",
+        "r1/fall.ram",
+        "r1/loss.png",
+        "r1/loss.contexts",
+        "r1/loss.ram",
+        "r1/loss.snap"
+      ]
+    },
+    {
+      "milestone": "Shop and stage navigation",
+      "restore": "menus",
+      "steps": "shop5:5-right,5,5-down,5,5-down,6,5-a,10;stage9s:5-right,5,5-down,5,5-down,5,5-down,5,5-down,5,5-a,10;ready:5-a,12;lateS:6-start,200;lates:4-down-right,3-a,3-down",
+      "status": "visited",
+      "result": "Shop 5 and Stage 9 selected. Wait until music selection settles.",
+      "evidence": [
+        "r1/shop5.png",
+        "r1/shop5.ram",
+        "r1/stage9s.png",
+        "r1/stage9s.ram",
+        "r1/stage9s.snap",
+        "r1/ready.png",
+        "r1/ready.ram",
+        "r1/lateS.png",
+        "r1/lateS.ram",
+        "r1/lates.png",
+        "r1/lates.contexts",
+        "r1/lates.ram",
+        "r1/lates.snap"
+      ]
+    },
+    {
+      "milestone": "Earlier confirmation timing",
+      "restore": "stage9s",
+      "steps": "finalstages:55,5-a,140;finalplay:4-a-down-right,4-down",
+      "status": "attempted",
+      "result": "Music selection still visible. Successful timing is the lates branch.",
+      "evidence": [
+        "r1/finalstages.png",
+        "r1/finalstages.ram",
+        "r1/finalstages.snap",
+        "r1/finalplay.png",
+        "r1/finalplay.contexts",
+        "r1/finalplay.ram"
+      ]
+    },
+    {
+      "milestone": "Final shop gameplay",
+      "restore": "lates",
+      "steps": "shop59s:4-a,170;play59s:4-a-down-right,5-down;playing59s:175;act59s:5-down-right,5-down-a",
+      "status": "visited",
+      "result": "Shop 59 display, preset columns, altered hat positions. $03A8/$03A9 = 05/09, target $18. Natural input.",
+      "evidence": [
+        "r1/shop59s.png",
+        "r1/shop59s.ram",
+        "r1/shop59s.snap",
+        "r1/play59s.png",
+        "r1/play59s.contexts",
+        "r1/play59s.ram",
+        "r1/play59s.snap",
+        "r1/playing59s.png",
+        "r1/playing59s.ram",
+        "r1/playing59s.snap",
+        "r1/act59s.png",
+        "r1/act59s.contexts",
+        "r1/act59s.ram",
+        "r1/act59s.snap"
+      ]
+    },
+    {
+      "milestone": "Top-out",
+      "restore": "act59s",
+      "steps": "fullstack:150-down;topouts:4-down;over:175-down",
+      "status": "attempted",
+      "result": "Stack grew and play continued. No confirmed loss. High score was visited via the final-shop transition.",
+      "evidence": [
+        "r1/fullstack.png",
+        "r1/fullstack.ram",
+        "r1/topouts.png",
+        "r1/topouts.contexts",
+        "r1/topouts.ram",
+        "r1/topouts.snap",
+        "r1/over.png",
+        "r1/over.ram"
+      ]
+    },
+    {
+      "milestone": "Stage clear and next stage",
+      "restore": "defgames",
+      "steps": "early0:5-down;early1:145;early2:4-b;early3:110",
+      "status": "visited",
+      "result": "Nothing to cash, then Shop 01 after B.",
+      "evidence": [
+        "r1/early0.png",
+        "r1/early0.contexts",
+        "r1/early0.ram",
+        "r1/early1.png",
+        "r1/early1.ram",
+        "r1/early1.snap",
+        "r1/early2.png",
+        "r1/early2.contexts",
+        "r1/early2.ram",
+        "r1/early3.png",
+        "r1/early3.ram",
+        "r1/early3.snap"
+      ],
+      "edits": "RAM $03A0=$0F, PRG [4,5,14,15]."
+    },
+    {
+      "milestone": "Helper",
+      "restore": "act59s",
+      "steps": "helper0:4-b;helper1:90;assisted:3-a-right,3-down,3-b",
+      "status": "visited",
+      "result": "Single helper entered play. Restore helper1 before assisted. Patched inventory, no claim about normal earning.",
+      "evidence": [
+        "r1/helper0.png",
+        "r1/helper0.contexts",
+        "r1/helper0.ram",
+        "r1/helper1.png",
+        "r1/helper1.ram",
+        "r1/helper1.snap",
+        "r1/assisted.png",
+        "r1/assisted.contexts",
+        "r1/assisted.ram"
+      ],
+      "edits": "RAM $0540=01 and $0548=01, PRG [4,5,14,15]."
+    },
+    {
+      "milestone": "Final stage clear and closing interlude",
+      "restore": "act59s",
+      "steps": "end0:5-down;end1:160;end2:4;end3:270;end4:3",
+      "status": "visited",
+      "result": "HATS fell to zero. Actor scene replaced board, PRG [8,9,14,15]. Further 300 neutral frames timed out, discarded.",
+      "evidence": [
+        "r1/end0.png",
+        "r1/end0.contexts",
+        "r1/end0.ram",
+        "r1/end1.png",
+        "r1/end1.ram",
+        "r1/end1.snap",
+        "r1/end2.png",
+        "r1/end2.contexts",
+        "r1/end2.ram",
+        "r1/end3.png",
+        "r1/end3.ram",
+        "r1/end3.snap",
+        "r1/end4.png",
+        "r1/end4.contexts",
+        "r1/end4.ram"
+      ],
+      "edits": "RAM $03A0=$20 (above $18 target), PRG [4,5,14,15]."
+    },
+    {
+      "milestone": "Terminal high scores",
+      "restore": "end3",
+      "steps": "exit0:5-a;exit1:135;exit2:4;exit3:160",
+      "status": "visited",
+      "result": "Interlude exit, shop advanced to 6, high scores, then reset selection cycle.",
+      "evidence": [
+        "r1/exit0.png",
+        "r1/exit0.contexts",
+        "r1/exit0.ram",
+        "r1/exit1.png",
+        "r1/exit1.ram",
+        "r1/exit1.snap",
+        "r1/exit2.png",
+        "r1/exit2.contexts",
+        "r1/exit2.ram",
+        "r1/exit3.png",
+        "r1/exit3.ram",
+        "r1/exit3.snap"
+      ],
+      "edits": "RAM $00A2=05, PRG [8,9,14,15], the $811A completion condition."
+    },
+    {
+      "milestone": "Separate credit presentation",
+      "restore": "act59s",
+      "steps": "credits:4,140",
+      "status": "attempted",
+      "result": "Bank 3 renderer executed with stale graphics after skipping suspect loader. Garbled output. Natural path unresolved. See r1/credits.py and r1/credits.log for operation bounds.",
+      "evidence": [
+        "r1/credits.png",
+        "r1/credits.contexts",
+        "r1/credits.ram"
+      ],
+      "edits": "PC $C5F1 in [4,5,14,15], then $8104 to $8111 and $8122 to $8125 in [6,7,14,15]. First four frames traced after final edit."
+    },
+    {
+      "milestone": "Boss encounters",
+      "restore": "none",
+      "steps": "",
+      "status": "unavailable",
+      "result": "No boss mechanic identified in the US manual or progression logic.",
+      "evidence": []
+    },
+    {
+      "milestone": "Short-distance drop",
+      "restore": "playing59s",
+      "steps": "12 \u00d7 8 neutral frames, Down until $961E (973 / 40000 operations), then 32 operations",
+      "result": "Award seven naturally copied file 09667 and the first three bytes of the neighboring routine to $03F8\u2013FB.",
+      "status": "visited",
+      "evidence": [
+        "redirect/r1-boundaries/timing.log",
+        "redirect/r1-boundaries/timing.py",
+        "redirect/r1-boundaries/award.py"
+      ],
+      "edits": "None. PRG [4,5,14,15]."
+    },
+    {
+      "milestone": "Credits setup from title",
+      "restore": "titles",
+      "steps": "Neutral. At $8153 enter $817C. Real 16-tick wait. See scripts for exact run_until limits, trace windows, and snapshot branch.",
+      "result": "Overlapping $AF00 fetch confirmed. Shortened loop returned to the menu null slot and reached zero-filled RAM. Separate restored bypass still displayed wrong patterns.",
+      "status": "attempted",
+      "evidence": [
+        "redirect/r1-boundaries/probe.py",
+        "redirect/r1-boundaries/slot.log",
+        "redirect/r1-boundaries/continue.py",
+        "redirect/r1-boundaries/continue.log",
+        "redirect/r1-boundaries/title-credits.png"
+      ],
+      "edits": "PC $8153 to $817C [0,1,14,15]. At $8122 [6,7,14,15] use no edit for first four operations from $AF00 [4,5,14,15]. Separate test $0521=$B2 at $8122 then 16 frames and step to $C183 and $0000. Restore before patch then PC $8125 instead, 8+3+130 frames."
+    }
+  ]
+}

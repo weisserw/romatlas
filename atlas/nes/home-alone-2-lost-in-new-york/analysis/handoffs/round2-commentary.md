@@ -1,0 +1,5 @@
+# Round 2 commentary · pass-002
+
+Current-source readability complete, no deferred classified ranges. [Scope and changes](../../commentary/progress.md), [1,365 reviewed regions and 1,770 units](../../commentary/review.json), [byte-identical rebuild](../../commentary/verification.json), [reading copy](../../commentary/reading-after.asm), [prior source](../round-1/commentary/). Source uses left/right window names for the independent roof callbacks, expands all thirteen lists and documents direct pursuit latch entry. The two-axis sweep directory includes horizontal motion. Artificial house loops and closing sequence are distinguished from natural play. Editorial audit reserved.
+
+ROM classification remains incomplete at 262,156 of 262,160 bytes. [Uncertainties](../../commentary/uncertainties.md) and [rejection review](../redirect/r1-returns/results.md#remaining-rejections) cover single bytes 0x0AF18, 0x18605, 0x1D8A9 and 0x1F98A. No new actionable selector or structural lead. No toolkit issues found in [report](../toolkit-issues.md).

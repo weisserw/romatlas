@@ -1,0 +1,13 @@
+# Gameplay research
+
+No research performed yet. Follow workflow.md's Game familiarization section. Record source URLs, version uncertainty, actionable routes and local confirmation separately.
+
+## Pass 001 • Gun.Smoke, NES
+
+Internal $FFE7 identifier, 1988 Capcom U.S.A. title and coordinator's PRG CRC32 A8784932 match the [US NES-GK-0 record](https://nescartdb.com/profile/view/832/gunsmoke). This analysis concerns only the local image. [StrategyWiki walkthrough](https://strategywiki.org/wiki/Gun.Smoke_%28NES%29/Walkthrough), [gameplay](https://strategywiki.org/wiki/Gun.Smoke_%28NES%29/Gameplay) and [manual](https://www.retrogames.cz/manualy/NES/NintendoNESGunSmoke%28CaptainCommando%29.pdf) search excerpts suggested scrolling, shops, horse and a wanted poster gating each boss. Full StrategyWiki page unavailable. No outside data classified any bytes.
+
+Locally Start passed the title and later gates pause at $F2EC. Directions move, A/B trigger action, Select opens the equipment screen. Poster before stage 1 reads Bandit Bill. The six-stage order is confirmed by the six normal $41 values, the $B9DA increment and $06 ending comparison. Zero-based stage 5 displays Fort Wingate. Stage clear goes through the reward sequence and then either $E757 or $E8DB. $49 gates the scroll event at $FAE6 in agreement with the poster hypothesis. Acquisition itself, shop purchases and horse were not independently tested. $4E differentiates later loops at $B8D8. No working password assumed. The stage-select-like code at 1:$B0E3 is bypassed in the inspected title flow. See scenarios.json for RAM shortcuts, exact milestone captures and execution samples.
+
+Redirect 1 • [artificial route](redirect/r1-boundaries/phase-route.txt). Full stage initialization and defeating the final actor twice through forced hit state and zero health demonstrated the second phase, reward and later ending. A1DD writes strength 0C after BA increments. Entering the reward fade before cleanup produced clean pictures of [scene one](redirect/r1-boundaries/sceneA.png) and [scene two](redirect/r1-boundaries/sceneB.png). The [staff roll](redirect/r1-boundaries/scroll.png) advances every third tick. Skipping most rows left stale text under the terminal message. See scenarios.json for exact controls and caveats. This supersedes the deferral of later phases and credits for representative visits.
+
+Redirect 2 • [service route](redirect/r2-review/review.md). Injected contact, variant and score confirmed the HORSE and WANTED purchases, subsequent mount strength and poster flag. Natural shop contact and earning the cost were not tested.

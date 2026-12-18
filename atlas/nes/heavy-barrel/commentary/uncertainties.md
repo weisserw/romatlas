@@ -1,0 +1,8 @@
+# Commentary uncertainties for pass-002
+
+Both [structural questions](../analysis/leads.json) were resolved by [independent review](../analysis/r2/review.log). No open code or data boundary conflicts emerged during this pass.
+
+* The [first motion word](source/game.asm#L13634) selects [RepeatObjectMotion](source/game.asm#L13837). A [stage 2 cursor edit](../analysis/redirect/r1-motion/handoff.md) produced instruction fetches. Natural selection remains unverified. The [large-object helpers](source/game.asm#L14373) save and restore the return address in two slots also used for ordinary object fields.
+* The [PRG 05 fragments](source/game.asm#L6722) match the PRG 02 [attribute loop](source/game.asm#L3399) and [text decoder](source/game.asm#L3424) at the same CPU addresses. The initial loads are absent and the [cursor](source/game.asm#L6827) stops with a character on the stack. The [sample reader](source/game.asm#L6677) establishes the following data boundary. No entry, execution or source history has been established for this copy.
+* [Object fields](source/symbols.inc) describe their use in context. Some profile values, type and tile identities, and component variants in the [final encounter](source/game.asm#L9612) remain uncertain. Frame and map resources can be interpreted in groups without assigning every trailing byte an individual record. CHR storage alone does not identify a scene.
+* The isolated distance table has 240 entries. A packed index could exceed that extent, but the next bytes begin a separate routine. [Prior checks](../analysis/redirect/r1-motion/handoff.md) found no ordinary route to the final 16 indices. Read bases depend on the active PRG slots. See [gameplay](../analysis/gameplay.md) for the limits of progression evidence.

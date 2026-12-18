@@ -1,0 +1,127 @@
+[
+  {
+    "milestone": "Title, attract and player menu",
+    "route": "Start emulator. Neutral 1371 frames. Trace [0,18), [385,393), [734,744). Restore s9.snap for subsequent branches.",
+    "observed": "Licensed title, car image and speech, then 1-4 player menu. Earlier single-button API probes left all buttons neutral.",
+    "evidence": [
+      "title1.ppm",
+      "s4.ppm",
+      "s9.ppm",
+      "s9.snap",
+      "boot1.json",
+      "menuTrace1.json",
+      "startTrace1.json"
+    ],
+    "status": "visited"
+  },
+  {
+    "milestone": "Menu wait control",
+    "route": "s9.snap neutral 153+101+117+122. Trace first 8 and last segment first 14 frames.",
+    "observed": "Remains on player menu. Single-button fields ignored. Use buttons array.",
+    "evidence": [
+      "playStart1.json",
+      "beginTrace1.json",
+      "s12.ppm"
+    ],
+    "status": "visited"
+  },
+  {
+    "milestone": "Single-player pinball",
+    "route": "s9.snap Start 5, neutral 100 (p1), A 6, neutral 90 (p2), Down+A 60 (first 12 traced), release 38 (p3), Left+A 8 traced, release 45, Start 18, release 10, Start 5, release 90.",
+    "observed": "Ball 1, table, launched ball scroll, score, blank during pause transition and resumed table. p3 frame 1670, banks 14/0/1/15 idle at FA72.",
+    "evidence": [
+      "p1.ppm",
+      "p2.ppm",
+      "p3.ppm",
+      "p3.snap",
+      "ballTrace1.json",
+      "flipTrace1.json",
+      "pause1.ppm",
+      "continue1.ppm"
+    ],
+    "status": "visited"
+  },
+  {
+    "milestone": "cannon1 artificial",
+    "route": "p3.snap, byte writes in hex $04=42 $E6=00 $DE=07 $EF=14 $FE=10. Neutral 7 traced + 92, Right+A 7 traced, Left+B 48, neutral 21, export cannon1.snap. Restore this snapshot then A 188, Left+A 7 traced, Right+A 62. Separately restore same snapshot. Neutral 325, A+Right 22, neutral 26, Left+A 10 traced, A+Right 74. Cannon also neutral 142, A 3, neutral 45. Banner wait persisted. Restore same snapshot, write $06A5=08, A+Left 15, neutral 6, A+Right 8 traced then 60.",
+    "observed": "Timed cannon with launcher, holes and finite balls.",
+    "evidence": [
+      "cannon1.snap",
+      "cannon1Trace1.json",
+      "cannon1ActiveTrace1.json",
+      "cannon1B.ppm",
+      "cannon1D.ppm",
+      "cannon1GameTrace1.json",
+      "cannon1LiveTrace1.json",
+      "cannon1Live.ppm"
+    ],
+    "status": "visited"
+  },
+  {
+    "milestone": "race1 artificial",
+    "route": "p3.snap, byte writes in hex $04=42 $E6=01 $DE=07 $EF=14 $FE=10. Neutral 7 traced + 92, Right+A 7 traced, Left+B 48, neutral 21, export race1.snap. Restore this snapshot then A 188, Left+A 7 traced, Right+A 62. Separately restore same snapshot. Neutral 325, A+Right 22, neutral 26, Left+A 10 traced, A+Right 74. Cannon also neutral 142, A 3, neutral 45. Banner wait persisted. Restore same snapshot, write $06A5=08, A+Left 15, neutral 6, A+Right 8 traced then 60.",
+    "observed": "Timed race with cars and moving ball.",
+    "evidence": [
+      "race1.snap",
+      "race1Trace1.json",
+      "race1ActiveTrace1.json",
+      "race1B.ppm",
+      "race1D.ppm",
+      "race1GameTrace1.json",
+      "race1LiveTrace1.json",
+      "race1Live.ppm"
+    ],
+    "status": "visited"
+  },
+  {
+    "milestone": "space1 artificial",
+    "route": "p3.snap, byte writes in hex $04=42 $E6=03 $DE=04 $EF=0C $FE=1C. Neutral 7 traced + 92, Right+A 7 traced, Left+B 48, neutral 21, export space1.snap. Restore this snapshot then A 145, Left+A 7 traced, Right+A 62.",
+    "observed": "Congratulations, beaten the system so far. Counters retained.",
+    "evidence": [
+      "space1.snap",
+      "space1Trace1.json",
+      "space1ActiveTrace1.json",
+      "space1B.ppm",
+      "space1D.ppm"
+    ],
+    "status": "visited"
+  },
+  {
+    "milestone": "rocket1 artificial",
+    "route": "p3.snap, byte writes in hex $04=42 $E6=02 $DE=08 $EF=18 $FE=18. Neutral 7 traced + 92, Right+A 7 traced, Left+B 48, neutral 21, export rocket1.snap. Restore this snapshot then A 145, Left+A 7 traced, Right+A 62.",
+    "observed": "Congratulations, beaten the system this time. $20=FF, $5B=01, $DE/$EF zeroed, $E6=04.",
+    "evidence": [
+      "rocket1.snap",
+      "rocket1Trace1.json",
+      "rocket1ActiveTrace1.json",
+      "rocket1B.ppm",
+      "rocket1D.ppm"
+    ],
+    "status": "visited"
+  },
+  {
+    "milestone": "Boss and credits",
+    "route": "No separate boss stage or explicit credits identified in available guide or frame handlers.",
+    "observed": "Both award variants visited.",
+    "evidence": [
+      "gameplay.md"
+    ],
+    "status": "unavailable"
+  },
+  {
+    "milestone": "Three players and artificial final results",
+    "route": "s9.snap Down 27, release 2, Start 5, release 100, A 4, release 85. Selector in motion ignored first Start. Start 5, release 100, A 4, release 86 to threeT.snap. Step one operation (max 1000 ticks, 1000 ms). At $FF50, SP FB, banks 14/0/1/15, set PC $9079. Neutral 9 traced +52, A 5, neutral 40.",
+    "observed": "Three players ($13=2), ball 1, table. Artificially invoked independent multiplayer display initialization and reached state $56 with three final score rows.",
+    "evidence": [
+      "players.ppm",
+      "multi.ppm",
+      "threeP.ppm",
+      "threeT.ppm",
+      "threeT.snap",
+      "finalTrace1.json",
+      "scores1.ppm",
+      "scores2.ppm"
+    ],
+    "status": "visited"
+  }
+]

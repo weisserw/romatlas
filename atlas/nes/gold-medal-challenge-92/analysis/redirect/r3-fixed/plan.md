@@ -1,0 +1,3 @@
+# Redirect 003, pass-003
+
+Reuse the [return and consumer review](../r2-returns/findings.md) after checking the current source delta. The local $FC60/$FC80 alignment was inconclusive because ClearTasks itself occupies 32 bytes. Test an independent constraint on the spare-byte interpretation of file [$1FC6F,$1FC70). Compare fixed-bank code starts at 32-byte boundaries against the preceding mapped contents, looking for recurrent one-byte separators or short fills ending in $60. A repeated, independently supported separator convention could substantiate generic data. Stop if alignments are isolated, explained by contiguous code or lack a counterpart. No search over alternative moduli or forced execution.

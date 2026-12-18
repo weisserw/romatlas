@@ -1,0 +1,9 @@
+# Final editorial review · pass-002
+
+Current map and state match both frozen baselines (SHA-256 98a3b44cbf6589eb5dea796ac68d5c9fd69ffc60944cf1ff4560d7c5b9546c14). Retained previous review credit for all eight pages. Checked the inventory against the source, including every unit name at its recorded location and total unit lengths for each code region. The direct JSR target outside the named units is WindowPrimary, a bank-dependent service slot. The 18 data regions without named units retain boundary and uncertainty explanations. Prior resource and consumer checks remain applicable. No pending readability ranges.
+
+Corrected six repetitive names, including BoardJobsDone, PlayCopyEffectByte and SceneNmiHandler. Matched references in the review to the source without moving lines. Checked the credits palette directories and the two eight-byte palette copies. Both copies hold identical colors. The revised notes record the pointer counts, row widths and distinct storage. The five adjacent gaps reflect the [latest comparison](../analysis/redirect/r2-convention/review.md). A shared position before indexed setters still permits either a reserved return or a separator.
+
+The [27 unresolved bytes](uncertainties.md) retain separate boundary notes. AwardBuffers preserves the natural four-byte overread, and the assisted credits path remains distinguished from ordinary input. No classification, natural reachability or compatibility claim follows from editorial acceptance.
+
+[Toolkit audit](audit.json) passed all 876 regions and 1,220 unit records. [Fresh verification](verification.json) rebuilt the original byte-for-byte. Source SHA-256 8a0a54b92126f50d7a9bfe653f62963a152854aa3ffe6bc06bb887fa915f792b. Refreshed [reading copy](reading-after.asm) SHA-256 cc791beb2a1dcaf0fc52a6ed2e61ae3502960688a2c006fe47951546914fa98e.

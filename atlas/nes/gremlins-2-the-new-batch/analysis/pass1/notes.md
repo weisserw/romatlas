@@ -1,0 +1,32 @@
+# Disassembly 001 evidence
+
+File offsets are hexadecimal, half-open, including the header. MMC3 effective 8 KiB banks vary at $8000/$A000 with 14/15 at $C000/$E000. R6/R7 values mask to four bank bits. Nulls in consolidated or static views leave other slots unspecified.
+
+## Replay
+
+[Checklist](../scenarios.json) gives the ordered routes. For a fresh replay use [rpc.py](rpc.py) and [play.py](play.py) helpers with new output names. A signed integer means that many absolute frames with buttons released. A pair adds the listed held buttons for that segment only. Negative counts enable aggregate tracing, positive disable it. Each call replaces all buttons on port 1. @ loads a named snapshot. Hex address=hex bytes uses emulator.memory.write in CPU RAM. Save each milestone by name. Follow the listed parent chain for direct replay. Names are session-local. No ROM or register changes. [Timeline](timeline.jsonl) includes each completed budget, context, PC, trace totals and artificial flag. Calls used max_operations 100000000 and timeout_ms 60000. Initial exploratory fully traced 120-frame startup hit that timeout and was discarded. Short windows and clearing traces per route avoided overrun. Detail capacity zero intentionally drops events. No aggregate drops. Each .roots contains accepted ROM contextual instruction starts as file offset, CPU PC and effective banks. Each .ram holds the final 2048 internal bytes. PNGs are endpoint captures.
+
+$C879 dispatches on $CD. $82 goes through $C906 into $CA3E. $12 counts down, then $CABA adds two to $F2. After saving unmodified stage1, writing $CD=$82, $F2=$16, waiting three frames and shortening $12 from $9E to 1 led to $18 and the [spider](bossPlay.png). Other branches restore fade and change $F2 before shortening the delay. $18 before the addition crosses the $1A bound, resets $F2 and runs scene 4 via $CEF1. [Crowd](end.png), [balcony](ending2.png) and [TV](lastScreen.png) confirm the closing sequence. No claim of natural victory or displayed credits. Ordinary [NXRD](nxrd.png) confirmed [5-1](accepted.png) with $F2=$16. Further ordinary movements did not address copied fragments. No incoming redirect leads.
+
+## Static evidence
+
+[Vector discovery](vectors.json) used fixed NMI $E2DD, reset $E3C6 and IRQ $E36A with the power-on view 0/1/14/15 at reset. Interrupt paths save registers and service PPU, mapper or DMA operations before RTI. Reset initializes stack, hardware and switch slots. [Flow](flow.py), [seeds](static.json), [handler review](batch.py) and [annotation logic](apply.py) extend verified starts through relative branches, direct same-window or fixed-bank jumps, ordinary calls and continuations under the routine return contract. No blind continuation after JSR $C0F2. Its PLA pair consumes the caller address and dispatches through a doubled A index. No accepted overlapping starts or unresolved decode errors.
+
+* Fixed wrappers $C657 onward establish banks 10, 7, 11, 2 and 0 via $C726 before calls. $CDB4 and game-over select 7. $C7B1 and interrupt sound wrappers install 8. Bank 5 $A000 has X/Y row selection, pointer and four-color palette expansion ending in RTS. $C2EB is a paired R6/R7 writer. Short helpers include file 148D7 forming a grid index from $C6/$C9 then reading ($AE), and 17B63 randomizing direction before joining the same $9C31 update as its neighbor.
+* $E0F6 indexes $E163, writes R6 and dispatches on the same entity index via $E103. First 39 words select corresponding $FB actor handlers, contiguous bank 11 JMP directory and bosses in banks 1/3/12. Trailing $E0D9 words match the common exit. File 86F6 and 8E50 hold parallel 52-word scene directories between the inline calls and first routine. The final 8E50 target into a copied bank tail was excluded. Five-word groups feed handler families in 4/7/10/11. Bank 7 $9235 shares the preceding RTS. Second bank 11 directory ends before loop back at 16681. Zeroing loop at F42C runs palette cycles via $94D7 and joins $950C.
+* Audio interpreter loads split high/low tables into $85/86 for JMP indirect at file 101ED, 1022D and 107CB. Reviewed parallel planes and handler semantics, excluding apparent targets 1060E and 106D4 into tables. Driver loads directory at $8925 and programs $4010..13. Repeated bytecode extends across 8/9. Matching tails at 15E4C and 17E4C support data. Delta-like bit runs in fixed bank 15 are data, DMC interpretation tentative.
+* [Gap review](gaps.log) records pre-data gaps, edge bytes and direct same-window or fixed references. Indexed bases are hypotheses. Compared row planes, address pairs, tile/coordinate runs, color planes, masks, repeated bank tails and neighboring exits. Checked long resource blocks for competing load/store sequences ending in jumps or returns. Exceptions coincide with copies below. $CDB4 walks paired source/destination addresses from $C733/$C74B and reads consecutive stage fields. $C000 uses grid and indirect lookups. Repeated level planes precede code in banks 0–3 and 7 and occur in 6. Individual stream meanings and original boundaries are not asserted. Header places remaining 32 slices in CHR ROM, each with 512 aligned tile slots and varied repeated and blank patterns.
+
+## Redirect questions
+
+Compare aligned suffixes against donor code and separate complete interior blocks, partial operands and broken control flow. Static fragments may remain supportable independently of reachability. The original caller model did not settle these cases.
+
+| File interval | Observation and next check |
+|---|---|
+| 9A9F–9C10 | Same as 7A9F–7C10, starts inside indexed load at 7A9E. Final scene word $9A8F points here but JSR $9C67 enters an operand in bank 4. Separate copied body from actual dispatch. |
+| 9E12–9E80 | Matches 7E12–7E80 after BIT $050D lost its first byte. Compare following actor blocks and changed lookup $9C4F. |
+| FB25–FE80 | FB25 begins in an ORA operand relative to 7B25. FC10 matches the bank 4 IRQ dispatcher and handlers. FE12 resumes the truncated bank 3 copy. Investigate each separately including tables. |
+| 17DD0–17E4C | Exact bank 10 collision-loop suffix from 15DD0 starting inside LDX $2A. Final JMP $9DA7 points into unrelated bank 11 code. Test inner branch structure separately. |
+| 1E033–1E036 | Isolated JMP $DED0 follows RTS before another helper. Compare cleanup epilogues or incoming references to establish a tail contract. |
+
+Incomplete. [Verified checkpoint](../pass-001-verification.json). [Toolkit report](../toolkit-issues.md) has no findings.

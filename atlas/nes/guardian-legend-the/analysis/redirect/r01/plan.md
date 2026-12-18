@@ -1,0 +1,3 @@
+# First redirect against pass-001
+
+Input verified round 1 commentary, no prior redirect or incoming IDs. Recompute exact complement from state and audit fetch addresses, direct transfers, conditionally blocked fallthrough and inline barriers against local ROM independently of predecessor traversal. A real entry into alleged data or a mismatched extent warrants a correction lead. Follow pattern request and decoding through consumers to check directory claims and possible bank-tail padding conflicts. Inspect unresolved source labels and reported gameplay gaps. Stop where evidence bounds data without a conflicting instruction or where only individual names or natural activation remain. Keep map and source unchanged.

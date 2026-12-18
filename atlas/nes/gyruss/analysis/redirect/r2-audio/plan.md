@@ -1,0 +1,3 @@
+# Redirect 2 • pass-002
+
+The first pass could not separate individual songs with shared phrase state. Test a narrower claim independently of song ownership. Read the envelope word consumer and repeat counter, compare each physical start to the preceding stream grammar and the successor voice selectors. Check whether the next music stream starts at the exact resulting endpoint. Treat FE FF as a counted operand when required and reject a length inference from an apparent FF alone. Stop expanding a stream at an unsupported mode, address or overlap. Recheck the three isolated code contracts, departure writes, trailer, remaining generic regions and progression for contrary evidence or useful independent tests. No map or source changes.

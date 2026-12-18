@@ -1,0 +1,18 @@
+# Round 1 coordinator decision
+
+Structural work stops incomplete at [pass-001](pass-001-verification.json). The [disassembly](d1/handoff.md), [commentary](c1/handoff.md), [redirect plan](redirect/r1-boundaries/plan.md) and [rejection review](redirect/r1-boundaries/handoff.md) describe the same map. The [lead ledger](leads.json) has no ready proposals. The findings below summarize the local [primary checks](redirect/r1-boundaries/details.txt) so the decision remains readable without the traces.
+
+ROM classification: 100.00% (262154 / 262160 bytes classified; 6 bytes unknown).
+
+## Independent assessment
+
+I checked the physical complement against the internal map, inspected the transfer and seam tests in [check.py](redirect/r1-boundaries/check.py), and compared the actual table words, script groups, nearby bytes and startup contexts with the rejections.
+
+* In slots 10/11/14/15, $151EB follows the publisher's completed palette update and return. A phase of $8E would be required for the nearby indexed read, beyond its eight-step cycle. At $15F28 and $16073 the preceding rows both finish by calling the same formatter and returning. The ten words at $9E1C start with $9EBA and end with $A041. None selects the intervening returns. The middle rows work without a second terminator. This comparison weakens a required row format, while leaving an isolated stub plausible.
+* In slots 12/13/14/15, $1AF39 follows a jump to $AD87. The seven script starts partition through $AD17, with the exchange command's three operands accounted for. The handler words include $AEDA and $AF2A on opposite sides of the candidate. Neither the ten established words nor the larger guard's spill into initializer code selects $AF29. The exchange already balances its stack. A trailing return might be vestigial, but no separate exit behavior distinguishes it from a separator.
+* In fixed slots 14/15, $1D6C1 follows a loop that branches back while short and otherwise returns. The next bank change has its own entry. The byte at $1C010 is $58, a possible CLI. All eight reset tails jump to $C001 and the saved fetches switch low pairs 0/1 to 12/13 before that entry. The preceding physical vectors are in a different page. Neither reset nor IRQ depends on clearing I there. The address matches do not establish another entry or a data field.
+* The strongest common inference is five return opcodes precisely between code blocks. Of 26 comparable seams, the other 21 have a separate branch, continuation or dispatch constraint. The five here have no corresponding operation or independently bounded role. A redundant return and a repeated end byte predict the same local pattern. This is insufficient to distinguish code from non-code in either direction. The split-load search only tests nearby immediates. It does not exclude arbitrary computation, and no concrete unexamined producer emerged.
+
+The [scenario checklist](scenarios.json) covers court play, halftime, overtime and restart. The same unequal-score branch handles either winner. No distinct late route offers a selector for these bytes. Forcing a PC or repeating a match would not discriminate the competing structural claims. Reopen on evidence of an alternate address producer or a boundary convention that separates a return stub from non-code. No corrected premise or additional productive test emerged from this review.
+
+The timer and sample corrections concern interpretation within existing regions. Twelve words occupy $E2A6 through $E2BD. The sample bank switch at $BFF0 allows reads through $BFEF, including part of the reset copies. A possible data read does not invalidate those instruction boundaries. See the [editorial record](../commentary/editorial-audit.md) for final source acceptance.

@@ -1,0 +1,3 @@
+# Pass-001 redirect · six physical singleton claims
+
+The connected direct walk and LE pointer test left five possible RTS and one CLI. Review exact internal boundaries and check whether each adjacent routine independently predicts the orphan opcode. Compare stack-adjusted continuations, split immediate address construction, sibling layouts, and dispatch/table mechanics, including script decoding and mapper reset aliases. A supported role with a forced boundary would warrant static review even without execution. Stop when alternative data or separator interpretations fit comparably, or direct consumers exclude a proposed route with no further supported selector. Check independent progression routes for missing gameplay evidence.

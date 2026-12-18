@@ -1,0 +1,3577 @@
+{
+  "format": "romatlas-nes-map",
+  "version": 1,
+  "image_sha256": "6a513d241e401258add8d56795c8cea13ca7104aad7915338e74c594a2d3387e",
+  "image_size": 24592,
+  "regions": [
+    {
+      "id": 1,
+      "offset": 0,
+      "length": 16,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "InesHeader",
+      "comment": "",
+      "evidence": "iNES signature, one 16 KiB PRG unit and one 8 KiB CHR unit. Mapper 0 without trainer matches file end.",
+      "views": []
+    },
+    {
+      "id": 2,
+      "offset": 16400,
+      "length": 8192,
+      "kind": "Image",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "PatternTiles",
+      "comment": "",
+      "evidence": "iNES CHR unit mapped to PPU pattern space. Two 256-tile pages of 8x8 two-plane graphics. Reset $C087 also reads pattern rows for RAM masks.",
+      "views": []
+    },
+    {
+      "id": 3,
+      "offset": 1835,
+      "length": 3,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "IndicatorTiles",
+      "comment": "",
+      "evidence": "NMI $C6F9 selects successive OAM tile IDs with timer bits. At step three sprite is hidden and the read aliases the following code.",
+      "views": []
+    },
+    {
+      "id": 4,
+      "offset": 1939,
+      "length": 5,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Four repeated $0D values and $06 between sprite helper RTS and club glyph pairs. No direct consumer established.",
+      "views": []
+    },
+    {
+      "id": 5,
+      "offset": 1944,
+      "length": 30,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ClubGlyphPairs",
+      "comment": "",
+      "evidence": "$C855/5B fetch paired tiles for club indices 0..14, ending at the offset array.",
+      "views": []
+    },
+    {
+      "id": 6,
+      "offset": 1974,
+      "length": 15,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ClubStripOffsets",
+      "comment": "",
+      "evidence": "$C86A selects one ten-tile strip offset per club. Last displacement 60.",
+      "views": []
+    },
+    {
+      "id": 7,
+      "offset": 1989,
+      "length": 70,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ClubStrips",
+      "comment": "",
+      "evidence": "$C86F copies ten tiles to the PPU per strip. Seven consecutive rows indexed by $C7A6.",
+      "views": []
+    },
+    {
+      "id": 8,
+      "offset": 2059,
+      "length": 15,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ClubMeterPositions",
+      "comment": "",
+      "evidence": "$CAAA indexes by $17 to place the marker. Fifteen values between club strips and angle tables.",
+      "views": []
+    },
+    {
+      "id": 9,
+      "offset": 2074,
+      "length": 64,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "AimSpriteComponents",
+      "comment": "",
+      "evidence": "$C6A2 masks direction to 4 bits. Four parallel 16-byte arrays supply Y delta, tile, flags and X delta to OAM.",
+      "views": []
+    },
+    {
+      "id": 10,
+      "offset": 3106,
+      "length": 594,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "GolferPoseData",
+      "comment": "",
+      "evidence": "$CAC4 through $CC03 select pose groups, split pointers, tiled bodies and component offsets. Repeated tile runs and parallel sprite fields end in $CE9C lookup before routine $CE64.",
+      "views": []
+    },
+    {
+      "id": 11,
+      "offset": 4416,
+      "length": 26,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "SwingFrameThresholds",
+      "comment": "",
+      "evidence": "$D0C3/$D0DC and $D0FA/$D11A compare meter positions to ordered thresholds for long and short swings. $D0CD loads pose caps from final six entries.",
+      "views": []
+    },
+    {
+      "id": 12,
+      "offset": 5503,
+      "length": 129,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "DirectionCurve",
+      "comment": "",
+      "evidence": "$C05D copies 129 samples into mirrored RAM indices at reset for directional arithmetic such as $D43F.",
+      "views": []
+    },
+    {
+      "id": 13,
+      "offset": 5632,
+      "length": 118,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ShotParameters",
+      "comment": "",
+      "evidence": "Ordered scalar series indexed by shot variables at $D1B7–$D260, including the adjacent club series read by $D18D and $D1A2.",
+      "views": []
+    },
+    {
+      "id": 14,
+      "offset": 5904,
+      "length": 8,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "PixelMasks",
+      "comment": "",
+      "evidence": "Descending one-hot masks for all eight columns. $D6DF and $D7FB test the selected pattern bit.",
+      "views": []
+    },
+    {
+      "id": 15,
+      "offset": 6207,
+      "length": 202,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "TerrainTests",
+      "comment": "",
+      "evidence": "Two-bit field masks at $D7A5, neighbor displacements at $D811/18 and tile classifications via biased base $D819 and $D83A. Repeated flags and sentinels end before math routine.",
+      "views": []
+    },
+    {
+      "id": 16,
+      "offset": 6564,
+      "length": 41,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "AngleLookup",
+      "comment": "",
+      "evidence": "$D984/$D987 use quadrant transforms. $D96C scans the ascending threshold series through its full-scale endpoint.",
+      "views": []
+    },
+    {
+      "id": 17,
+      "offset": 6953,
+      "length": 3,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "MenuCursorY",
+      "comment": "",
+      "evidence": "Three menu rows selected modulo three at $DAE0. $DABD writes the selected vertical position to OAM.",
+      "views": []
+    },
+    {
+      "id": 18,
+      "offset": 7285,
+      "length": 207,
+      "kind": "Image",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "TitleTileMap",
+      "comment": "",
+      "evidence": "$DB50 reads repeated background tile motifs followed by the palette at $DD34.",
+      "views": []
+    },
+    {
+      "id": 19,
+      "offset": 7492,
+      "length": 20,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "TitleColors",
+      "comment": "",
+      "evidence": "$DBA0 indexes PPU colors bounded by the mode caption pool.",
+      "views": []
+    },
+    {
+      "id": 20,
+      "offset": 7512,
+      "length": 60,
+      "kind": "Text",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "TitleCaptions",
+      "comment": "",
+      "evidence": "$DBB8/$DBEA/$DC13 read tile-coded player modes and Nintendo copyright line.",
+      "views": []
+    },
+    {
+      "id": 21,
+      "offset": 8660,
+      "length": 32,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "CourseColors",
+      "comment": "",
+      "evidence": "Eight four-color groups indexed by $E197 for PPU output.",
+      "views": []
+    },
+    {
+      "id": 22,
+      "offset": 8692,
+      "length": 12,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "HudPositions",
+      "comment": "",
+      "evidence": "$E05E/$E061/$E067 use parallel four-entry display fields.",
+      "views": []
+    },
+    {
+      "id": 23,
+      "offset": 8704,
+      "length": 27,
+      "kind": "Text",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "HudCaptions",
+      "comment": "",
+      "evidence": "CLUB, PAR, OUT, IN and SHOT/SCORE glyphs selected by $E0D0..$E14D.",
+      "views": []
+    },
+    {
+      "id": 24,
+      "offset": 8731,
+      "length": 18,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "HoleParFlags",
+      "comment": "",
+      "evidence": "$E13A uses low nibble for par, $D7AC tests sign. $C4EC bounds index to 18 holes.",
+      "views": []
+    },
+    {
+      "id": 25,
+      "offset": 8749,
+      "length": 36,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "HoleDistances",
+      "comment": "",
+      "evidence": "Parallel 18-entry hundreds and packed lower digits for yardage at $E108..$E117.",
+      "views": []
+    },
+    {
+      "id": 26,
+      "offset": 8785,
+      "length": 64,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "CourseAttributes",
+      "comment": "",
+      "evidence": "Repeated quadrant bit patterns loaded by $DDA0 into attribute storage.",
+      "views": []
+    },
+    {
+      "id": 27,
+      "offset": 8849,
+      "length": 377,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "CourseSpriteParts",
+      "comment": "",
+      "evidence": "$DF26/$DF2B select start and end offsets, then $DF2F..$DF4D assemble tile and coordinate arrays. $DEA8..$DEC9 use a second group of offset, tile and flag arrays.",
+      "views": []
+    },
+    {
+      "id": 28,
+      "offset": 9622,
+      "length": 3,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "GreenRunTiles",
+      "comment": "",
+      "evidence": "$E4B6 separates skip code 3 from three run colors at $E4BB.",
+      "views": []
+    },
+    {
+      "id": 29,
+      "offset": 9625,
+      "length": 36,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "GreenSettings",
+      "comment": "",
+      "evidence": "Two packed fields per hole in parallel 18-entry arrays. $E40A/$E419 split grid parameters, $E42A and $E6B0 select map and cup position.",
+      "views": []
+    },
+    {
+      "id": 30,
+      "offset": 9661,
+      "length": 6,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "GreenPointers",
+      "comment": "",
+      "evidence": "$E47B and $E480 combine low and high bytes for three layouts bounded by $40 terminators.",
+      "views": []
+    },
+    {
+      "id": 31,
+      "offset": 9667,
+      "length": 75,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "GreenMap1",
+      "comment": "",
+      "evidence": "$E4A3 consumes literal tiles, runs and skips until $40 immediately preceding the next object.",
+      "views": []
+    },
+    {
+      "id": 32,
+      "offset": 9742,
+      "length": 78,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "GreenMap2",
+      "comment": "",
+      "evidence": "$E4A3 consumes literal tiles, runs and skips until $40 immediately preceding the next object.",
+      "views": []
+    },
+    {
+      "id": 33,
+      "offset": 9820,
+      "length": 89,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "GreenMap3",
+      "comment": "",
+      "evidence": "$E4A3 consumes literal tiles, runs and skips until $40 immediately preceding the next object.",
+      "views": []
+    },
+    {
+      "id": 34,
+      "offset": 9909,
+      "length": 9,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "GreenCoordinates",
+      "comment": "",
+      "evidence": "$E6BB loads target coordinate, $E52F and $E55B select adjustment magnitudes from adjacent short sequences.",
+      "views": []
+    },
+    {
+      "id": 35,
+      "offset": 9937,
+      "length": 36,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "HolePointers",
+      "comment": "",
+      "evidence": "$DDB2/$DDB7 combine parallel 18-entry low and high arrays. $C4EC wraps the hole index at 18.",
+      "views": []
+    },
+    {
+      "id": 36,
+      "offset": 9973,
+      "length": 211,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "Hole01Layout",
+      "comment": "",
+      "evidence": "$DDC8 reads three run tiles. $DDD9..$DE3F decode 30 rows at width >=16 until $FF. Attribute block or $55, target and tee fields, then object triples through $DF11 sentinel exactly meet next boundary.",
+      "views": []
+    },
+    {
+      "id": 37,
+      "offset": 10184,
+      "length": 277,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "Hole13Layout",
+      "comment": "",
+      "evidence": "$DDC8 reads three run tiles. $DDD9..$DE3F decode 30 rows at width >=16 until $FF. Attribute block or $55, target and tee fields, then object triples through $DF11 sentinel exactly meet next boundary.",
+      "views": []
+    },
+    {
+      "id": 38,
+      "offset": 10461,
+      "length": 194,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "Hole14Layout",
+      "comment": "",
+      "evidence": "$DDC8 reads three run tiles. $DDD9..$DE3F decode 30 rows at width >=16 until $FF. Attribute block or $55, target and tee fields, then object triples through $DF11 sentinel exactly meet next boundary.",
+      "views": []
+    },
+    {
+      "id": 39,
+      "offset": 10655,
+      "length": 286,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "Hole05Layout",
+      "comment": "",
+      "evidence": "$DDC8 reads three run tiles. $DDD9..$DE3F decode 30 rows at width >=16 until $FF. Attribute block or $55, target and tee fields, then object triples through $DF11 sentinel exactly meet next boundary.",
+      "views": []
+    },
+    {
+      "id": 40,
+      "offset": 10941,
+      "length": 253,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "Hole02Layout",
+      "comment": "",
+      "evidence": "$DDC8 reads three run tiles. $DDD9..$DE3F decode 30 rows at width >=16 until $FF. Attribute block or $55, target and tee fields, then object triples through $DF11 sentinel exactly meet next boundary.",
+      "views": []
+    },
+    {
+      "id": 41,
+      "offset": 11194,
+      "length": 349,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "Hole16Layout",
+      "comment": "",
+      "evidence": "$DDC8 reads three run tiles. $DDD9..$DE3F decode 30 rows at width >=16 until $FF. Attribute block or $55, target and tee fields, then object triples through $DF11 sentinel exactly meet next boundary.",
+      "views": []
+    },
+    {
+      "id": 42,
+      "offset": 11543,
+      "length": 227,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "Hole12Layout",
+      "comment": "",
+      "evidence": "$DDC8 reads three run tiles. $DDD9..$DE3F decode 30 rows at width >=16 until $FF. Attribute block or $55, target and tee fields, then object triples through $DF11 sentinel exactly meet next boundary.",
+      "views": []
+    },
+    {
+      "id": 43,
+      "offset": 11770,
+      "length": 263,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "Hole11Layout",
+      "comment": "",
+      "evidence": "$DDC8 reads three run tiles. $DDD9..$DE3F decode 30 rows at width >=16 until $FF. Attribute block or $55, target and tee fields, then object triples through $DF11 sentinel exactly meet next boundary.",
+      "views": []
+    },
+    {
+      "id": 44,
+      "offset": 12033,
+      "length": 240,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "Hole06Layout",
+      "comment": "",
+      "evidence": "$DDC8 reads three run tiles. $DDD9..$DE3F decode 30 rows at width >=16 until $FF. Attribute block or $55, target and tee fields, then object triples through $DF11 sentinel exactly meet next boundary.",
+      "views": []
+    },
+    {
+      "id": 45,
+      "offset": 12273,
+      "length": 226,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "Hole10Layout",
+      "comment": "",
+      "evidence": "$DDC8 reads three run tiles. $DDD9..$DE3F decode 30 rows at width >=16 until $FF. Attribute block or $55, target and tee fields, then object triples through $DF11 sentinel exactly meet next boundary.",
+      "views": []
+    },
+    {
+      "id": 46,
+      "offset": 12499,
+      "length": 293,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "Hole07Layout",
+      "comment": "",
+      "evidence": "$DDC8 reads three run tiles. $DDD9..$DE3F decode 30 rows at width >=16 until $FF. Attribute block or $55, target and tee fields, then object triples through $DF11 sentinel exactly meet next boundary.",
+      "views": []
+    },
+    {
+      "id": 47,
+      "offset": 12792,
+      "length": 254,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "Hole18Layout",
+      "comment": "",
+      "evidence": "$DDC8 reads three run tiles. $DDD9..$DE3F decode 30 rows at width >=16 until $FF. Attribute block or $55, target and tee fields, then object triples through $DF11 sentinel exactly meet next boundary.",
+      "views": []
+    },
+    {
+      "id": 48,
+      "offset": 13046,
+      "length": 235,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "Hole03Layout",
+      "comment": "",
+      "evidence": "$DDC8 reads three run tiles. $DDD9..$DE3F decode 30 rows at width >=16 until $FF. Attribute block or $55, target and tee fields, then object triples through $DF11 sentinel exactly meet next boundary.",
+      "views": []
+    },
+    {
+      "id": 49,
+      "offset": 13281,
+      "length": 233,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "Hole15Layout",
+      "comment": "",
+      "evidence": "$DDC8 reads three run tiles. $DDD9..$DE3F decode 30 rows at width >=16 until $FF. Attribute block or $55, target and tee fields, then object triples through $DF11 sentinel exactly meet next boundary.",
+      "views": []
+    },
+    {
+      "id": 50,
+      "offset": 13514,
+      "length": 267,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "Hole04Layout",
+      "comment": "",
+      "evidence": "$DDC8 reads three run tiles. $DDD9..$DE3F decode 30 rows at width >=16 until $FF. Attribute block or $55, target and tee fields, then object triples through $DF11 sentinel exactly meet next boundary.",
+      "views": []
+    },
+    {
+      "id": 51,
+      "offset": 13781,
+      "length": 243,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "Hole17Layout",
+      "comment": "",
+      "evidence": "$DDC8 reads three run tiles. $DDD9..$DE3F decode 30 rows at width >=16 until $FF. Attribute block or $55, target and tee fields, then object triples through $DF11 sentinel exactly meet next boundary.",
+      "views": []
+    },
+    {
+      "id": 52,
+      "offset": 14024,
+      "length": 258,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "Hole09Layout",
+      "comment": "",
+      "evidence": "$DDC8 reads three run tiles. $DDD9..$DE3F decode 30 rows at width >=16 until $FF. Attribute block or $55, target and tee fields, then object triples through $DF11 sentinel exactly meet next boundary.",
+      "views": []
+    },
+    {
+      "id": 53,
+      "offset": 14282,
+      "length": 330,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "Hole08Layout",
+      "comment": "",
+      "evidence": "$DDC8 reads three run tiles. $DDD9..$DE3F decode 30 rows at width >=16 until $FF. Attribute block or $55, target and tee fields, then object triples through $DF11 sentinel exactly meet next boundary.",
+      "views": []
+    },
+    {
+      "id": 54,
+      "offset": 15309,
+      "length": 101,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "SurveyDisplayTables",
+      "comment": "",
+      "evidence": "$F9DF adds signed direction offsets. $F9D8/$FA6F select radii and row indices. $FB15 reads tile patterns alongside attribute masks and glyphs consumed by $FA50..$FA5F and $FB46..$FB50.",
+      "views": []
+    },
+    {
+      "id": 55,
+      "offset": 15640,
+      "length": 8,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "DisplayColors",
+      "comment": "",
+      "evidence": "$FCFB indexes the short PPU palette pairs between routines.",
+      "views": []
+    },
+    {
+      "id": 56,
+      "offset": 16275,
+      "length": 32,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "MessageOffsets",
+      "comment": "",
+      "evidence": "$FF45/$FF6F select offsets for two output runs from parallel 16-entry arrays.",
+      "views": []
+    },
+    {
+      "id": 57,
+      "offset": 16307,
+      "length": 83,
+      "kind": "Text",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ResultMessages",
+      "comment": "",
+      "evidence": "Tile strings for scores, hazards, hole out, winner and wind. $FF4A/$FF74 copy up to six glyphs or stop at zero.",
+      "views": []
+    },
+    {
+      "id": 58,
+      "offset": 16390,
+      "length": 4,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Uniform $FF run after the final glyph field, directly before hardware vectors. No further role assumed.",
+      "views": []
+    },
+    {
+      "id": 59,
+      "offset": 16394,
+      "length": 6,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "InterruptVectors",
+      "comment": "",
+      "evidence": "NROM last six bytes are NMI, reset and IRQ words. Both interrupt vectors point to $C0A6 and reset to $C000.",
+      "views": []
+    },
+    {
+      "id": 60,
+      "offset": 16,
+      "length": 135,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "Reset",
+      "comment": "",
+      "evidence": "NROM vector and handler control flow through $C000. $C0B5 dispatches via $02/03 installed by $C885 and swing handlers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 49152,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 61,
+      "offset": 151,
+      "length": 31,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "NROM vector and handler control flow through $C087. $C0B5 dispatches via $02/03 installed by $C885 and swing handlers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 49287,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 62,
+      "offset": 182,
+      "length": 18,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "Interrupt",
+      "comment": "",
+      "evidence": "NROM vector and handler control flow through $C0A6. $C0B5 dispatches via $02/03 installed by $C885 and swing handlers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 49318,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 63,
+      "offset": 200,
+      "length": 12,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "EndInterrupt",
+      "comment": "",
+      "evidence": "NROM vector and handler control flow through $C0B8. $C0B5 dispatches via $02/03 installed by $C885 and swing handlers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 49336,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 64,
+      "offset": 212,
+      "length": 33,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "StartRound",
+      "comment": "",
+      "evidence": "NROM vector and handler control flow through $C0C4. $C0B5 dispatches via $02/03 installed by $C885 and swing handlers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 49348,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 65,
+      "offset": 245,
+      "length": 78,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "StartHole",
+      "comment": "",
+      "evidence": "NROM vector and handler control flow through $C0E5. $C0B5 dispatches via $02/03 installed by $C885 and swing handlers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 49381,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 66,
+      "offset": 323,
+      "length": 101,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ChoosePlayer",
+      "comment": "",
+      "evidence": "NROM vector and handler control flow through $C133. $C0B5 dispatches via $02/03 installed by $C885 and swing handlers. BIT at $C195 skips an alternate entry at $C196 (lda #$00).",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 49459,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 67,
+      "offset": 424,
+      "length": 745,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "NROM vector and handler control flow through $C198. $C0B5 dispatches via $02/03 installed by $C885 and swing handlers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 49560,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 68,
+      "offset": 1169,
+      "length": 128,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "FinishHole",
+      "comment": "",
+      "evidence": "NROM vector and handler control flow through $C481. $C0B5 dispatches via $02/03 installed by $C885 and swing handlers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 50305,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 69,
+      "offset": 1297,
+      "length": 119,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "FinishRound",
+      "comment": "",
+      "evidence": "NROM vector and handler control flow through $C501. $C0B5 dispatches via $02/03 installed by $C885 and swing handlers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 50433,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 70,
+      "offset": 1416,
+      "length": 11,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "NROM vector and handler control flow through $C578. $C0B5 dispatches via $02/03 installed by $C885 and swing handlers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 50552,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 71,
+      "offset": 1427,
+      "length": 3,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "NROM vector and handler control flow through $C583. $C0B5 dispatches via $02/03 installed by $C885 and swing handlers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 50563,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 72,
+      "offset": 1430,
+      "length": 10,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "NROM vector and handler control flow through $C586. $C0B5 dispatches via $02/03 installed by $C885 and swing handlers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 50566,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 73,
+      "offset": 1440,
+      "length": 6,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "NROM vector and handler control flow through $C590. $C0B5 dispatches via $02/03 installed by $C885 and swing handlers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 50576,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 74,
+      "offset": 1446,
+      "length": 7,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "NROM vector and handler control flow through $C596. $C0B5 dispatches via $02/03 installed by $C885 and swing handlers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 50582,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 75,
+      "offset": 1453,
+      "length": 296,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "AimInterrupt",
+      "comment": "",
+      "evidence": "NROM vector and handler control flow through $C59D. $C0B5 dispatches via $02/03 installed by $C885 and swing handlers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 50589,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 76,
+      "offset": 1749,
+      "length": 86,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "IndicatorInterrupt",
+      "comment": "",
+      "evidence": "NROM vector and handler control flow through $C6C5. $C0B5 dispatches via $02/03 installed by $C885 and swing handlers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 50885,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 77,
+      "offset": 1838,
+      "length": 49,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "NROM vector and handler control flow through $C71E. $C0B5 dispatches via $02/03 installed by $C885 and swing handlers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 50974,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 78,
+      "offset": 1887,
+      "length": 52,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "NROM vector and handler control flow through $C74F. $C0B5 dispatches via $02/03 installed by $C885 and swing handlers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 51023,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 79,
+      "offset": 2138,
+      "length": 52,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "NROM vector and handler control flow through $C84A. $C0B5 dispatches via $02/03 installed by $C885 and swing handlers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 51274,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 80,
+      "offset": 2190,
+      "length": 7,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "WaitAndInstallHandler",
+      "comment": "",
+      "evidence": "NROM vector and handler control flow through $C87E. $C0B5 dispatches via $02/03 installed by $C885 and swing handlers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 51326,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 81,
+      "offset": 2197,
+      "length": 12,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "InstallHandler",
+      "comment": "",
+      "evidence": "NROM vector and handler control flow through $C885. $C0B5 dispatches via $02/03 installed by $C885 and swing handlers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 51333,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 82,
+      "offset": 2209,
+      "length": 6,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "NROM vector and handler control flow through $C891. $C0B5 dispatches via $02/03 installed by $C885 and swing handlers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 51345,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 83,
+      "offset": 2215,
+      "length": 3,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "NROM vector and handler control flow through $C897. $C0B5 dispatches via $02/03 installed by $C885 and swing handlers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 51351,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 84,
+      "offset": 2218,
+      "length": 24,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "NROM vector and handler control flow through $C89A. $C0B5 dispatches via $02/03 installed by $C885 and swing handlers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 51354,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 85,
+      "offset": 2242,
+      "length": 6,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "NROM vector and handler control flow through $C8B2. $C0B5 dispatches via $02/03 installed by $C885 and swing handlers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 51378,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 86,
+      "offset": 2248,
+      "length": 1,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "NROM vector and handler control flow through $C8B8. $C0B5 dispatches via $02/03 installed by $C885 and swing handlers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 51384,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 87,
+      "offset": 2249,
+      "length": 5,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "NROM vector and handler control flow through $C8B9. $C0B5 dispatches via $02/03 installed by $C885 and swing handlers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 51385,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 88,
+      "offset": 2254,
+      "length": 7,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "NROM vector and handler control flow through $C8BE. $C0B5 dispatches via $02/03 installed by $C885 and swing handlers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 51390,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 89,
+      "offset": 2261,
+      "length": 32,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "NROM vector and handler control flow through $C8C5. $C0B5 dispatches via $02/03 installed by $C885 and swing handlers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 51397,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 90,
+      "offset": 2293,
+      "length": 11,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "NROM vector and handler control flow through $C8E5. $C0B5 dispatches via $02/03 installed by $C885 and swing handlers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 51429,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 91,
+      "offset": 2304,
+      "length": 2,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "NROM vector and handler control flow through $C8F0. $C0B5 dispatches via $02/03 installed by $C885 and swing handlers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 51440,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 92,
+      "offset": 2306,
+      "length": 18,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "NROM vector and handler control flow through $C8F2. $C0B5 dispatches via $02/03 installed by $C885 and swing handlers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 51442,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 93,
+      "offset": 2324,
+      "length": 2,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "NROM vector and handler control flow through $C904. $C0B5 dispatches via $02/03 installed by $C885 and swing handlers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 51460,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 94,
+      "offset": 2326,
+      "length": 13,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "NROM vector and handler control flow through $C906. $C0B5 dispatches via $02/03 installed by $C885 and swing handlers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 51462,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 95,
+      "offset": 2339,
+      "length": 48,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "NROM vector and handler control flow through $C913. $C0B5 dispatches via $02/03 installed by $C885 and swing handlers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 51475,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 96,
+      "offset": 2387,
+      "length": 234,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "NROM vector and handler control flow through $C943. $C0B5 dispatches via $02/03 installed by $C885 and swing handlers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 51523,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 97,
+      "offset": 2621,
+      "length": 35,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "NROM vector and handler control flow through $CA2D. $C0B5 dispatches via $02/03 installed by $C885 and swing handlers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 51757,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 98,
+      "offset": 2656,
+      "length": 29,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "NROM vector and handler control flow through $CA50. $C0B5 dispatches via $02/03 installed by $C885 and swing handlers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 51792,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 99,
+      "offset": 2685,
+      "length": 30,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "NROM vector and handler control flow through $CA6D. $C0B5 dispatches via $02/03 installed by $C885 and swing handlers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 51821,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 100,
+      "offset": 2715,
+      "length": 15,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "NROM vector and handler control flow through $CA8B. $C0B5 dispatches via $02/03 installed by $C885 and swing handlers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 51851,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 101,
+      "offset": 2730,
+      "length": 11,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "NROM vector and handler control flow through $CA9A. $C0B5 dispatches via $02/03 installed by $C885 and swing handlers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 51866,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 102,
+      "offset": 2741,
+      "length": 365,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "NROM vector and handler control flow through $CAA5. $C0B5 dispatches via $02/03 installed by $C885 and swing handlers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 51877,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 103,
+      "offset": 3700,
+      "length": 338,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "NROM vector and handler control flow through $CE64. $C0B5 dispatches via $02/03 installed by $C885 and swing handlers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 52836,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 104,
+      "offset": 4038,
+      "length": 25,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "BackswingInterrupt",
+      "comment": "",
+      "evidence": "NROM vector and handler control flow through $CFB6. $C0B5 dispatches via $02/03 installed by $C885 and swing handlers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 53174,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 105,
+      "offset": 4063,
+      "length": 123,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ReverseMeter",
+      "comment": "",
+      "evidence": "NROM vector and handler control flow through $CFCF. $C0B5 dispatches via $02/03 installed by $C885 and swing handlers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 53199,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 106,
+      "offset": 4186,
+      "length": 76,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ImpactInterrupt",
+      "comment": "",
+      "evidence": "NROM vector and handler control flow through $D04A. $C0B5 dispatches via $02/03 installed by $C885 and swing handlers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 53322,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 107,
+      "offset": 4262,
+      "length": 154,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "FollowThroughInterrupt",
+      "comment": "",
+      "evidence": "NROM vector and handler control flow through $D096. $C0B5 dispatches via $02/03 installed by $C885 and swing handlers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 53398,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 108,
+      "offset": 4442,
+      "length": 442,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "NROM vector and handler control flow through $D14A. $C0B5 dispatches via $02/03 installed by $C885 and swing handlers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 53578,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 109,
+      "offset": 4884,
+      "length": 12,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "NROM vector and handler control flow through $D304. $C0B5 dispatches via $02/03 installed by $C885 and swing handlers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 54020,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 110,
+      "offset": 4896,
+      "length": 179,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "FlightInterrupt",
+      "comment": "",
+      "evidence": "NROM vector and handler control flow through $D310. $C0B5 dispatches via $02/03 installed by $C885 and swing handlers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 54032,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 111,
+      "offset": 5075,
+      "length": 107,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "NROM vector and handler control flow through $D3C3. $C0B5 dispatches via $02/03 installed by $C885 and swing handlers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 54211,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 112,
+      "offset": 5182,
+      "length": 5,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "NROM vector and handler control flow through $D42E. $C0B5 dispatches via $02/03 installed by $C885 and swing handlers. BIT at $D430 skips an alternate entry at $D431 (lda #$40).",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 54318,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 113,
+      "offset": 5187,
+      "length": 100,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "NROM vector and handler control flow through $D433. $C0B5 dispatches via $02/03 installed by $C885 and swing handlers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 54323,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 114,
+      "offset": 5287,
+      "length": 102,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "NROM vector and handler control flow through $D497. $C0B5 dispatches via $02/03 installed by $C885 and swing handlers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 54423,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 115,
+      "offset": 5389,
+      "length": 1,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "NROM vector and handler control flow through $D4FD. $C0B5 dispatches via $02/03 installed by $C885 and swing handlers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 54525,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 116,
+      "offset": 5390,
+      "length": 5,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "NROM vector and handler control flow through $D4FE. $C0B5 dispatches via $02/03 installed by $C885 and swing handlers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 54526,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 117,
+      "offset": 5395,
+      "length": 14,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "NROM vector and handler control flow through $D503. $C0B5 dispatches via $02/03 installed by $C885 and swing handlers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 54531,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 118,
+      "offset": 5409,
+      "length": 94,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "NROM vector and handler control flow through $D511. $C0B5 dispatches via $02/03 installed by $C885 and swing handlers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 54545,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 119,
+      "offset": 5750,
+      "length": 3,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "NROM vector and handler control flow through $D666. $C0B5 dispatches via $02/03 installed by $C885 and swing handlers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 54886,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 120,
+      "offset": 5753,
+      "length": 151,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "NROM vector and handler control flow through $D669. $C0B5 dispatches via $02/03 installed by $C885 and swing handlers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 54889,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 121,
+      "offset": 5912,
+      "length": 295,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "NROM vector and handler control flow through $D708. $C0B5 dispatches via $02/03 installed by $C885 and swing handlers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 55048,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 122,
+      "offset": 6409,
+      "length": 25,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "NROM vector and handler control flow through $D8F9. $C0B5 dispatches via $02/03 installed by $C885 and swing handlers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 55545,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 123,
+      "offset": 6434,
+      "length": 130,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "NROM vector and handler control flow through $D912. $C0B5 dispatches via $02/03 installed by $C885 and swing handlers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 55570,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 124,
+      "offset": 6605,
+      "length": 8,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "NROM vector and handler control flow through $D9BD. $C0B5 dispatches via $02/03 installed by $C885 and swing handlers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 55741,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 125,
+      "offset": 6613,
+      "length": 14,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "NROM vector and handler control flow through $D9C5. $C0B5 dispatches via $02/03 installed by $C885 and swing handlers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 55749,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 126,
+      "offset": 6627,
+      "length": 20,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "NROM vector and handler control flow through $D9D3. $C0B5 dispatches via $02/03 installed by $C885 and swing handlers. BIT at $D9E4 skips an alternate entry at $D9E5 (sec then php).",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 55763,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 127,
+      "offset": 6647,
+      "length": 33,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "NROM vector and handler control flow through $D9E7. $C0B5 dispatches via $02/03 installed by $C885 and swing handlers. BIT at $DA05 skips an alternate entry at $DA06 (lda #$ff).",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 55783,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 128,
+      "offset": 6680,
+      "length": 3,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "NROM vector and handler control flow through $DA08. $C0B5 dispatches via $02/03 installed by $C885 and swing handlers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 55816,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 129,
+      "offset": 6683,
+      "length": 30,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "NROM vector and handler control flow through $DA0B. $C0B5 dispatches via $02/03 installed by $C885 and swing handlers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 55819,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 130,
+      "offset": 6713,
+      "length": 1,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "NROM vector and handler control flow through $DA29. $C0B5 dispatches via $02/03 installed by $C885 and swing handlers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 55849,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 131,
+      "offset": 6714,
+      "length": 132,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "NROM vector and handler control flow through $DA2A. $C0B5 dispatches via $02/03 installed by $C885 and swing handlers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 55850,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 132,
+      "offset": 6846,
+      "length": 107,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "MenuInterrupt",
+      "comment": "",
+      "evidence": "NROM vector and handler control flow through $DAAE. $C0B5 dispatches via $02/03 installed by $C885 and swing handlers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 55982,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 133,
+      "offset": 6956,
+      "length": 329,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "NROM vector and handler control flow through $DB1C. $C0B5 dispatches via $02/03 installed by $C885 and swing handlers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 56092,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 134,
+      "offset": 7572,
+      "length": 189,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "BuildCourse",
+      "comment": "",
+      "evidence": "NROM vector and handler control flow through $DD84. $C0B5 dispatches via $02/03 installed by $C885 and swing handlers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 56708,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 135,
+      "offset": 7761,
+      "length": 264,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "NROM vector and handler control flow through $DE41. $C0B5 dispatches via $02/03 installed by $C885 and swing handlers. BIT at $DF46 skips an alternate entry at $DF47 (lda #$02).",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 56897,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 136,
+      "offset": 8025,
+      "length": 183,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "NROM vector and handler control flow through $DF49. $C0B5 dispatches via $02/03 installed by $C885 and swing handlers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 57161,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 137,
+      "offset": 8208,
+      "length": 429,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "NROM vector and handler control flow through $E000. $C0B5 dispatches via $02/03 installed by $C885 and swing handlers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 57344,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 138,
+      "offset": 8637,
+      "length": 10,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "NROM vector and handler control flow through $E1AD. $C0B5 dispatches via $02/03 installed by $C885 and swing handlers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 57773,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 139,
+      "offset": 8647,
+      "length": 13,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "NROM vector and handler control flow through $E1B7. $C0B5 dispatches via $02/03 installed by $C885 and swing handlers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 57783,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 140,
+      "offset": 9226,
+      "length": 307,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "BuildGreen",
+      "comment": "",
+      "evidence": "NROM vector and handler control flow through $E3FA. $C0B5 dispatches via $02/03 installed by $C885 and swing handlers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 58362,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 141,
+      "offset": 9533,
+      "length": 89,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "NROM vector and handler control flow through $E52D. $C0B5 dispatches via $02/03 installed by $C885 and swing handlers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 58669,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 142,
+      "offset": 9918,
+      "length": 19,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "NROM vector and handler control flow through $E6AE. $C0B5 dispatches via $02/03 installed by $C885 and swing handlers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 59054,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 143,
+      "offset": 14612,
+      "length": 43,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "NROM vector and handler control flow through $F904. $C0B5 dispatches via $02/03 installed by $C885 and swing handlers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 63748,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 144,
+      "offset": 14655,
+      "length": 34,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "NROM vector and handler control flow through $F92F. $C0B5 dispatches via $02/03 installed by $C885 and swing handlers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 63791,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 145,
+      "offset": 14689,
+      "length": 75,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "NROM vector and handler control flow through $F951. $C0B5 dispatches via $02/03 installed by $C885 and swing handlers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 63825,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 146,
+      "offset": 14764,
+      "length": 393,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "NROM vector and handler control flow through $F99C. $C0B5 dispatches via $02/03 installed by $C885 and swing handlers. BIT at $FB22 skips an alternate entry at $FB23 (lda #$b8).",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 63900,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 147,
+      "offset": 15157,
+      "length": 95,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "NROM vector and handler control flow through $FB25. $C0B5 dispatches via $02/03 installed by $C885 and swing handlers. BIT at $FB81 skips an alternate entry at $FB82 (lda #$ff).",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 64293,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 148,
+      "offset": 15252,
+      "length": 40,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "NROM vector and handler control flow through $FB84. $C0B5 dispatches via $02/03 installed by $C885 and swing handlers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 64388,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 149,
+      "offset": 15292,
+      "length": 4,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "NROM vector and handler control flow through $FBAC. $C0B5 dispatches via $02/03 installed by $C885 and swing handlers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 64428,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 150,
+      "offset": 15296,
+      "length": 13,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "NROM vector and handler control flow through $FBB0. $C0B5 dispatches via $02/03 installed by $C885 and swing handlers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 64432,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 151,
+      "offset": 15410,
+      "length": 3,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "NROM vector and handler control flow through $FC22. $C0B5 dispatches via $02/03 installed by $C885 and swing handlers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 64546,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 152,
+      "offset": 15413,
+      "length": 63,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "NROM vector and handler control flow through $FC25. $C0B5 dispatches via $02/03 installed by $C885 and swing handlers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 64549,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 153,
+      "offset": 15476,
+      "length": 7,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "NROM vector and handler control flow through $FC64. $C0B5 dispatches via $02/03 installed by $C885 and swing handlers. BIT at $FC69 skips an alternate entry at $FC6A (clc).",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 64612,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 154,
+      "offset": 15483,
+      "length": 1,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "NROM vector and handler control flow through $FC6B. $C0B5 dispatches via $02/03 installed by $C885 and swing handlers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 64619,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 155,
+      "offset": 15484,
+      "length": 10,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "NROM vector and handler control flow through $FC6C. $C0B5 dispatches via $02/03 installed by $C885 and swing handlers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 64620,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 156,
+      "offset": 15494,
+      "length": 32,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "NROM vector and handler control flow through $FC76. $C0B5 dispatches via $02/03 installed by $C885 and swing handlers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 64630,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 157,
+      "offset": 15526,
+      "length": 78,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "NROM vector and handler control flow through $FC96. $C0B5 dispatches via $02/03 installed by $C885 and swing handlers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 64662,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 158,
+      "offset": 15604,
+      "length": 11,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "NROM vector and handler control flow through $FCE4. $C0B5 dispatches via $02/03 installed by $C885 and swing handlers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 64740,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 159,
+      "offset": 15615,
+      "length": 25,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "NROM vector and handler control flow through $FCEF. $C0B5 dispatches via $02/03 installed by $C885 and swing handlers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 64751,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 160,
+      "offset": 15648,
+      "length": 85,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "NROM vector and handler control flow through $FD10. $C0B5 dispatches via $02/03 installed by $C885 and swing handlers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 64784,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 161,
+      "offset": 15733,
+      "length": 215,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "NROM vector and handler control flow through $FD65. $C0B5 dispatches via $02/03 installed by $C885 and swing handlers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 64869,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 162,
+      "offset": 15948,
+      "length": 18,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "NROM vector and handler control flow through $FE3C. $C0B5 dispatches via $02/03 installed by $C885 and swing handlers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 65084,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 163,
+      "offset": 15966,
+      "length": 17,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "NROM vector and handler control flow through $FE4E. $C0B5 dispatches via $02/03 installed by $C885 and swing handlers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 65102,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 164,
+      "offset": 15983,
+      "length": 17,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "NROM vector and handler control flow through $FE5F. $C0B5 dispatches via $02/03 installed by $C885 and swing handlers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 65119,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 165,
+      "offset": 16000,
+      "length": 67,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "NROM vector and handler control flow through $FE70. $C0B5 dispatches via $02/03 installed by $C885 and swing handlers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 65136,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 166,
+      "offset": 16067,
+      "length": 10,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "NROM vector and handler control flow through $FEB3. $C0B5 dispatches via $02/03 installed by $C885 and swing handlers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 65203,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 167,
+      "offset": 16077,
+      "length": 68,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "NROM vector and handler control flow through $FEBD. $C0B5 dispatches via $02/03 installed by $C885 and swing handlers. BIT at $FEFE skips an alternate entry at $FEFF (lda #$00).",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 65213,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 168,
+      "offset": 16145,
+      "length": 40,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "NROM vector and handler control flow through $FF01. $C0B5 dispatches via $02/03 installed by $C885 and swing handlers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 65281,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 169,
+      "offset": 16185,
+      "length": 90,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "NROM vector and handler control flow through $FF29. $C0B5 dispatches via $02/03 installed by $C885 and swing handlers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 65321,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    }
+  ],
+  "next_id": 170
+}

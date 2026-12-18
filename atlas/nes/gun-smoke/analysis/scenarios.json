@@ -1,0 +1,340 @@
+{
+  "protocol": "NES NTSC, port 1 complete button set per step, all others released, decimal frames, hex RAM. Each step max_operations 100000000 timeout_ms 60000. Every alternate starts from clean play1.snapshot, neutral reasserted, traces cleared. Context values are page i for [2i,2i+1,14,15]. Play starts on page 0. Traces retain aggregate instruction starts only, capacity 0. Some samples include previous trace segments on same timeline. See rpc1.py and route1.py.",
+  "milestones": [
+    {
+      "milestone": "Natural startup and first stage",
+      "route": "Reset, neutral 120, Start 4, neutral 85+160+140, Start 240, A+B+Right 330. Save play1.snapshot at frame 1079. Left+A+B 6 traced then Left+B 66 untraced. Independent reset sample traced first 32 frames.",
+      "result": "Title, wanted card, town, opposing sprites and lateral movement. Initial 180-frame trace timed out in frame 66. Continued untraced to frame 120. Retained aggregates use separate bounded runs.",
+      "evidence": "boot1.json natural1.json play1.snapshot",
+      "status": "visited",
+      "sample_counts": {
+        "boot1.json": {
+          "distinct_instruction_starts": 1458,
+          "new_in_list_order": 1458
+        },
+        "natural1.json": {
+          "distinct_instruction_starts": 1461,
+          "new_in_list_order": 782
+        }
+      }
+    },
+    {
+      "milestone": "Natural equipment menu",
+      "route": "Restore play1, Select 35, Down 4 traced, A 20.",
+      "result": "Normal option with infinity indicator and selection arrow.",
+      "evidence": "menu1.json menu1.png",
+      "status": "visited",
+      "sample_counts": {
+        "menu1.json": {
+          "distinct_instruction_starts": 595,
+          "new_in_list_order": 53
+        }
+      }
+    },
+    {
+      "milestone": "Artificial stage 2",
+      "route": "Restore play1, $41=1, $012F:0130=5C E7 (RTS destination E75D). Left+B 65, A+B 3 traced. Second route from play1, $41=1, $012F:0130=56 E7 and $FE=00, neutral 35, $12=2C, $012F:0130=5C E7, $FE=00, A+B 90.",
+      "result": "First shortcut initialized page 1 and ran gameplay with incomplete graphics. Second includes card assets, showing cactus and cliff, avatar and enemies.",
+      "evidence": "stage1.json stage1.png full1.png",
+      "status": "visited",
+      "sample_counts": {
+        "stage1.json": {
+          "distinct_instruction_starts": 1486,
+          "new_in_list_order": 316
+        }
+      }
+    },
+    {
+      "milestone": "Artificial stage 3",
+      "route": "Restore play1, $41=2, $012F:0130=5C E7 (RTS destination E75D). Left+B 65, A+B 3 traced. Second route from play1, $41=2, $012F:0130=56 E7 and $FE=00, neutral 35, $12=2C, $012F:0130=5C E7, $FE=00, A+B 90.",
+      "result": "First shortcut initialized page 2 and ran gameplay with incomplete graphics. Second includes card assets, showing forest trail, avatar and enemies.",
+      "evidence": "stage2.json stage2.png full2.png",
+      "status": "visited",
+      "sample_counts": {
+        "stage2.json": {
+          "distinct_instruction_starts": 1537,
+          "new_in_list_order": 4
+        }
+      }
+    },
+    {
+      "milestone": "Artificial stage 4",
+      "route": "Restore play1, $41=3, $012F:0130=5C E7 (RTS destination E75D). Left+B 65, A+B 3 traced. Second route from play1, $41=3, $012F:0130=56 E7 and $FE=00, neutral 35, $12=2C, $012F:0130=5C E7, $FE=00, A+B 90.",
+      "result": "First shortcut initialized page 3 and ran gameplay with incomplete graphics. Second includes card assets, showing rock walls, avatar and enemies.",
+      "evidence": "stage3.json stage3.png full3.png",
+      "status": "visited",
+      "sample_counts": {
+        "stage3.json": {
+          "distinct_instruction_starts": 1537,
+          "new_in_list_order": 0
+        }
+      }
+    },
+    {
+      "milestone": "Artificial stage 5",
+      "route": "Restore play1, $41=4, $012F:0130=5C E7 (RTS destination E75D). Left+B 65, A+B 3 traced. Second route from play1, $41=4, $012F:0130=56 E7 and $FE=00, neutral 35, $12=2C, $012F:0130=5C E7, $FE=00, A+B 90.",
+      "result": "First shortcut initialized page 4 and ran gameplay with incomplete graphics. Second includes card assets, showing green corridor, avatar and enemies.",
+      "evidence": "stage4.json stage4.png full4.png",
+      "status": "visited",
+      "sample_counts": {
+        "stage4.json": {
+          "distinct_instruction_starts": 1588,
+          "new_in_list_order": 0
+        }
+      }
+    },
+    {
+      "milestone": "Artificial stage 6",
+      "route": "Restore play1, $41=5, $012F:0130=5C E7 (RTS destination E75D). Left+B 65, A+B 3 traced. Second route from play1, $41=5, $012F:0130=56 E7 and $FE=00, neutral 35, $12=2C, $012F:0130=5C E7, $FE=00, A+B 90.",
+      "result": "First shortcut initialized page 5 and ran gameplay with incomplete graphics. Second includes card assets, showing Fort Wingate brick road, avatar and enemies.",
+      "evidence": "stage5.json stage5.png full5.png",
+      "status": "visited",
+      "sample_counts": {
+        "stage5.json": {
+          "distinct_instruction_starts": 1696,
+          "new_in_list_order": 0
+        }
+      }
+    },
+    {
+      "milestone": "Artificial last stage boss",
+      "route": "Continue first stage5.json route, $49=01 $43:44=D8 8F $5A:5B=00 84 $5D=0F $60=02. A+B 3 traced, A+B 172. Clear $410..416 to zero, A 98. Reduce $15 from E9 to 01. A+B 90, Right+B 4 traced.",
+      "result": "Event accepted, $4B=1, $63=1 and slot 1 active. C390 waiting on slot $410 state F8 type 59. Clearing actor state and reducing sleep released it. Boss sprite, health strip and secondary task visible. Background partially corrupt from abbreviated load.",
+      "evidence": "finaltrigger.json boss5.json boss5.png",
+      "status": "visited",
+      "sample_counts": {
+        "finaltrigger.json": {
+          "distinct_instruction_starts": 1965,
+          "new_in_list_order": 213
+        },
+        "boss5.json": {
+          "distinct_instruction_starts": 2094,
+          "new_in_list_order": 84
+        }
+      }
+    },
+    {
+      "milestone": "Artificial ending ending1",
+      "route": "Restore play1, $41=06, $012F:0130=DA E8, neutral 90, A 3 traced.",
+      "result": "Ending bank 1 and scene animation. Early frame dark. Later graphics partially stale. Clearing rendering shadow alone did not remove stale tiles.",
+      "evidence": "ending1.json ending1.png",
+      "status": "visited",
+      "sample_counts": {
+        "ending1.json": {
+          "distinct_instruction_starts": 476,
+          "new_in_list_order": 0
+        }
+      }
+    },
+    {
+      "milestone": "Artificial ending credits1",
+      "route": "Restore play1, $41=06, $012F:0130=DA E8, neutral 196, Start 3 traced.",
+      "result": "Ending bank 1 and scene animation. Early frame dark. Later graphics partially stale. Clearing rendering shadow alone did not remove stale tiles.",
+      "evidence": "credits1.json credits1.png",
+      "status": "visited",
+      "sample_counts": {
+        "credits1.json": {
+          "distinct_instruction_starts": 598,
+          "new_in_list_order": 36
+        }
+      }
+    },
+    {
+      "milestone": "Artificial ending scene1",
+      "route": "Restore play1, $41=06, $012F:0130=DA E8, $FE=00, neutral 196, Start 3 traced.",
+      "result": "Ending bank 1 and scene animation. Early frame dark. Later graphics partially stale. Clearing rendering shadow alone did not remove stale tiles.",
+      "evidence": "scene1.json scene1.png",
+      "status": "visited",
+      "sample_counts": {
+        "scene1.json": {
+          "distinct_instruction_starts": 598,
+          "new_in_list_order": 0
+        }
+      }
+    },
+    {
+      "milestone": "Artificial clear and narrative",
+      "route": "Restore play1, $41=05, $012F:0130=BC B9, $FE=$F0=00, neutral 205+330, A 4 traced, $07=23, neutral 75, Start 3 traced.",
+      "result": "B9BD cleanup incremented $41 to 6 and switched to page 1. Ending text and rider visible over corrupted tiles. $07 edit occurred within B917 text routine, did not jump to end.",
+      "evidence": "endclear.png endroll.png roll1.json endwait.png loop1.json",
+      "status": "visited",
+      "sample_counts": {
+        "roll1.json": {
+          "distinct_instruction_starts": 640,
+          "new_in_list_order": 42
+        },
+        "loop1.json": {
+          "distinct_instruction_starts": 661,
+          "new_in_list_order": 2
+        }
+      }
+    },
+    {
+      "milestone": "Artificial third-loop terminal path",
+      "route": "Restore play1 and repeat B9BD route through neutral 205. Save scene, $12=2C $012F:0130=D2 B8 $4E=02, neutral 200, Start 3 traced.",
+      "result": "Terminal branch entered. Stale graphics persisted. Does not prove correct ending presentation.",
+      "evidence": "terminal.png terminal.json",
+      "status": "visited",
+      "sample_counts": {
+        "terminal.json": {
+          "distinct_instruction_starts": 452,
+          "new_in_list_order": 35
+        }
+      }
+    },
+    {
+      "milestone": "Other boss phases, horse, purchases and continuous credits",
+      "route": "Deferred after representative final encounter, menu and narrative.",
+      "result": "No new structural target beyond the two isolated post-jump bytes. Full completion or clean ending not claimed.",
+      "evidence": "investigation.md",
+      "status": "deferred"
+    },
+    {
+      "milestone": "Redirect 1 artificial Phase two and last reward",
+      "status": "visited",
+      "route": "redirect/r1-boundaries/phase.py then redirect/r1-boundaries/phase-route.txt. Imported play1.snapshot, neutral on restore, frames and patches there. Named moves use fresh aggregate samples, zero aggregate drops. Page 6 transient for audio.",
+      "result": "First full-stage shortcut plus forced zero health and hit type. At frame 1504 boss type A3, health 05, Y=50. E279 increment traced, BA=01 by frame 1578. Frame 1746 still preparing. At 1810 A1DD traced and $046E=0C. First controls lost both arena jobs. Restored before hit, repeated setup, then Left+A kept both jobs alive with Y=40 at frame 1907. Second forced hit plus grace traced E283. Frame 2060 reward poster on page 0. See reward.png.",
+      "evidence": [
+        {
+          "sample": "redirect/r1-boundaries/first.json",
+          "capture": "redirect/r1-boundaries/first.png",
+          "distinct_starts": 1335,
+          "effective_pages": [
+            5,
+            6
+          ]
+        },
+        {
+          "sample": "redirect/r1-boundaries/restart.json",
+          "capture": "redirect/r1-boundaries/restart.png",
+          "distinct_starts": 1598,
+          "effective_pages": [
+            5,
+            6
+          ]
+        },
+        {
+          "sample": "redirect/r1-boundaries/second.json",
+          "capture": "redirect/r1-boundaries/second.png",
+          "distinct_starts": 790,
+          "effective_pages": [
+            5,
+            6
+          ]
+        },
+        {
+          "sample": "redirect/r1-boundaries/phase2.json",
+          "capture": "redirect/r1-boundaries/phase2.png",
+          "distinct_starts": 1471,
+          "effective_pages": [
+            5,
+            6
+          ]
+        },
+        {
+          "sample": "redirect/r1-boundaries/fight2.json",
+          "capture": "redirect/r1-boundaries/fight2.png",
+          "distinct_starts": 654,
+          "effective_pages": [
+            5,
+            6
+          ]
+        },
+        {
+          "sample": "redirect/r1-boundaries/alive.json",
+          "capture": "redirect/r1-boundaries/alive.png",
+          "distinct_starts": 1392,
+          "effective_pages": [
+            5,
+            6
+          ]
+        },
+        {
+          "sample": "redirect/r1-boundaries/clear2.json",
+          "capture": "redirect/r1-boundaries/clear2.png",
+          "distinct_starts": 1505,
+          "effective_pages": [
+            5,
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "milestone": "Redirect 1 artificial Both ending scenes, scrolling credits and terminal hold",
+      "status": "visited",
+      "route": "redirect/r1-boundaries/phase.py then redirect/r1-boundaries/phase-route.txt. Imported play1.snapshot, neutral on restore, frames and patches there. Named moves use fresh aggregate samples, zero aggregate drops. Page 6 transient for audio.",
+      "result": "Skip reward delay to B9B8 preserving fade and stage increment. SceneA.png (filename sceneA.png) and sceneB.png show distinct clean pictures. Resume at B813 then B857 to skip remaining dialogue. At frames 2642 and 2840, $07 advanced 01 to 05 and $FC from 16 to 58. B881 and B8C3 fetched, STAFF and GAME DESIGN visible. Advance row and scroll near final comparison with loop 2. A partial final message over stale staff text at frame 3033, B911 hold traced through Start by 3106. This is discontinuous and does not validate full credits rendering.",
+      "evidence": [
+        {
+          "sample": "redirect/r1-boundaries/narrative.json",
+          "capture": "redirect/r1-boundaries/narrative.png",
+          "distinct_starts": 401,
+          "effective_pages": [
+            1,
+            6
+          ]
+        },
+        {
+          "sample": "redirect/r1-boundaries/sceneB.json",
+          "capture": "redirect/r1-boundaries/sceneB.png",
+          "distinct_starts": 440,
+          "effective_pages": [
+            1,
+            6
+          ]
+        },
+        {
+          "sample": "redirect/r1-boundaries/roll.json",
+          "capture": "redirect/r1-boundaries/roll.png",
+          "distinct_starts": 490,
+          "effective_pages": [
+            1,
+            6
+          ]
+        },
+        {
+          "sample": "redirect/r1-boundaries/scroll.json",
+          "capture": "redirect/r1-boundaries/scroll.png",
+          "distinct_starts": 714,
+          "effective_pages": [
+            1,
+            6
+          ]
+        },
+        {
+          "sample": "redirect/r1-boundaries/terminal.json",
+          "capture": "redirect/r1-boundaries/terminal.png",
+          "distinct_starts": 542,
+          "effective_pages": [
+            1,
+            6
+          ]
+        },
+        {
+          "sample": "redirect/r1-boundaries/hold.json",
+          "capture": "redirect/r1-boundaries/hold.png",
+          "distinct_starts": 573,
+          "effective_pages": [
+            1,
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "milestone": "Redirect 2 artificial service shop, horse and poster",
+      "status": "visited",
+      "route": "redirect/r2-review/after.py from play1.snapshot. RAM A5=41 A7=10 6F2=59. Neutral 320, Down 2, neutral 2, A 2, neutral 6, Down 2, neutral 2, A 2, neutral 6, Select 3, neutral 23, Left 2, Right+A 85, Left+B 2. Page 0 with page 6 audio. Restore clean. Earlier shop.py inputs during text failed.",
+      "result": "Horse request 76=02 at frame 1405. Poster 49=01 at 1417. Score 100000 to 80000 to 60000. After closing, strength 77=03 at 1536 and 1538. Arrival between samples. No natural contact claim.",
+      "evidence": [
+        "redirect/r2-review/review.md",
+        "redirect/r2-review/after.txt",
+        "redirect/r2-review/check.txt",
+        "redirect/r2-review/after-buy.json",
+        "redirect/r2-review/after-poster.json",
+        "redirect/r2-review/after-ride.json"
+      ]
+    }
+  ]
+}

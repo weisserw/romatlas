@@ -1,0 +1,10 @@
+# Final editorial review · pass-002
+
+Accepted current-source readability. The [baseline](manifest.json) still matches both live inputs. The prior physical review remains valid. [Targeted checks](../analysis/r2/editorial.py) examined the 661 source boundaries, every review location and the 995 units covering the 262,156 classified bytes. Each location points into its corresponding source block. Some units intentionally describe continuations within a larger routine or a group of related tables.
+
+- Examined all 1,947 definitions for address tags and checked the digit-bearing names individually. Numbers identify resource windows, menu choices, briefing variants and CHR banks. The 1,934 direct branch, call and jump operands resolve to 997 named targets. Indirect dispatch remains explicit. Non-immediate memory operands use symbols.
+- Compared the mode table with reset, score timeout, attract and briefing paths. Named the splash and attract modes and the demo briefing selector. Both [fade loops](source/game.asm#L5266) have secondary entries for a single step. The title selector also supplies the audio bank value.
+- Rechecked [packet handling](source/game.asm#L14977), the [leader scan](source/game.asm#L10224), [height comparison](source/game.asm#L11090), [player freeze](source/game.asm#L11231) and [credit movement](source/game.asm#L15868). Reused bank, palette, packet, time and slot constants where their roles match. Clarified effect ownership, the wrapped comparison, unconditional graphics writes to both players and odd-frame skipping.
+- Reviewed data coverage including inline payloads, directory and shared record boundaries, fixed-slot suffixes and planar tile groups. Retained uncertainty where a window contains multiple uses. The [four unexplained bytes](uncertainties.md) remain separate unknown entries. [The final structural review](../analysis/redirect/r02-a/results.md) found no independent entry or separator rule.
+
+Editorial acceptance covers the local source and review records. Structural classification remains incomplete. The [audit result](audit.json) records inventory and rebuild checks separately from this judgment.

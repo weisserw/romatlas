@@ -1,0 +1,5 @@
+# Round 1 commentary
+
+Verified pass-001 unchanged. All 188,261 classified bytes reviewed across all PRG pairs, header and CHR. 8,363 bytes in 45 gaps remain unknown with local notes. No classified readability range deferred. [Source](../commentary/source/game.asm), [reading copy](../commentary/reading-after.asm), [scope](../commentary/progress.md), [inventory](../commentary/review.json), [fresh byte-identical rebuild](../commentary/verification.json). Final editorial audit pending.
+
+No incoming lead IDs. C1-RAM is a new investigation question, not an accepted map change. The installer and private stack with two exits strongly constrain a copied template. [Details and related dispatch questions](../commentary/uncertainties.md). Recheck the pair 2 action and light vectors, pair 4 HUD and race record bounds, and duplicated tails separately. Some event and display names describe mechanical effects only. The source names CPU bases even for unresolved or biased indexed reads. They do not imply mapped extents.

@@ -1,0 +1,1692 @@
+[
+  {
+    "milestone": "Replay convention",
+    "status": "visited",
+    "source": "Power on unless a named source is given",
+    "route": "Port 1 complete button masks for decimal frame counts. A dash releases all buttons. Every segment replaces the previous mask, including after restore. Each frame step uses max_operations 100000000 and timeout_ms 120000. Hex patch lists are backing RAM writes before stepping. No register changes.",
+    "result": "Snapshot names denote the end of that segment. Aggregates cleared between samples. Natural probes trace the indicated short press. Edited routes trace the last frame of each segment with the same input. Each sample records all effective PRG contexts below. Contextual counts are in the linked gzip JSON by sample then physical offset.",
+    "evidence": [
+      "r1/fetches.json.gz"
+    ],
+    "samples": {},
+    "new_opcodes_in_ledger_order": 0
+  },
+  {
+    "milestone": "Title to first corridor",
+    "status": "visited",
+    "source": "cold",
+    "route": "180 - (boot), 5 start, 90 - (menu), 5 start, 150 - (intro), 300 b (shoot, frame 730), 900 b (shoot2), 1200 b (shoot3). Separate unedited probes from boot 3 start, menu 4 start, intro 3 right+b, shoot2 3 left+b.",
+    "result": "Title, new game, flight, shots, obstacles and score increases. Saved shoot.snap.gz has PRG [12,13,14,15].",
+    "evidence": [
+      "r1/fetches.json.gz",
+      "r1/boot.png",
+      "r1/menu.png",
+      "r1/shoot2.png",
+      "r1/shoot3.png"
+    ],
+    "samples": {
+      "bootRun": {
+        "opcodes": 502,
+        "banks": [
+          [
+            0,
+            1,
+            14,
+            15
+          ]
+        ]
+      },
+      "menuRun": {
+        "opcodes": 526,
+        "banks": [
+          [
+            0,
+            1,
+            14,
+            15
+          ]
+        ]
+      },
+      "introRun": {
+        "opcodes": 1589,
+        "banks": [
+          [
+            0,
+            1,
+            14,
+            15
+          ],
+          [
+            6,
+            7,
+            14,
+            15
+          ],
+          [
+            8,
+            9,
+            14,
+            15
+          ],
+          [
+            10,
+            11,
+            14,
+            15
+          ],
+          [
+            12,
+            13,
+            14,
+            15
+          ]
+        ]
+      },
+      "shoot2Run": {
+        "opcodes": 1950,
+        "banks": [
+          [
+            0,
+            1,
+            14,
+            15
+          ],
+          [
+            2,
+            3,
+            14,
+            15
+          ],
+          [
+            6,
+            7,
+            14,
+            15
+          ],
+          [
+            8,
+            9,
+            14,
+            15
+          ],
+          [
+            10,
+            11,
+            14,
+            15
+          ],
+          [
+            12,
+            13,
+            14,
+            15
+          ]
+        ]
+      }
+    },
+    "new_opcodes_in_ledger_order": 2322
+  },
+  {
+    "milestone": "Password and map",
+    "status": "visited",
+    "source": "menu",
+    "route": "3 down, 45 - (choice), 4 start, 45 - (password), 5 a, 45 -. Separately from shoot2 use 4 select, 45 -.",
+    "result": "Password grid and selectable character, map and status subscreen. No successful password claimed.",
+    "evidence": [
+      "r1/fetches.json.gz",
+      "r1/password.png",
+      "r1/map.png"
+    ],
+    "samples": {
+      "choice": {
+        "opcodes": 707,
+        "banks": [
+          [
+            0,
+            1,
+            14,
+            15
+          ]
+        ]
+      },
+      "password": {
+        "opcodes": 657,
+        "banks": [
+          [
+            0,
+            1,
+            14,
+            15
+          ],
+          [
+            6,
+            7,
+            14,
+            15
+          ]
+        ]
+      },
+      "passwordRun": {
+        "opcodes": 836,
+        "banks": [
+          [
+            0,
+            1,
+            14,
+            15
+          ],
+          [
+            6,
+            7,
+            14,
+            15
+          ]
+        ]
+      },
+      "map": {
+        "opcodes": 2204,
+        "banks": [
+          [
+            0,
+            1,
+            14,
+            15
+          ],
+          [
+            2,
+            3,
+            14,
+            15
+          ],
+          [
+            4,
+            5,
+            14,
+            15
+          ],
+          [
+            6,
+            7,
+            14,
+            15
+          ],
+          [
+            8,
+            9,
+            14,
+            15
+          ],
+          [
+            10,
+            11,
+            14,
+            15
+          ],
+          [
+            12,
+            13,
+            14,
+            15
+          ]
+        ]
+      }
+    },
+    "new_opcodes_in_ledger_order": 749
+  },
+  {
+    "milestone": "Labyrinth introduction",
+    "status": "visited",
+    "source": "shoot",
+    "route": "A0=05, B8=00 00 00 00. Hold b for 2,135 (maze1),240 (maze2),350.",
+    "result": "Corridor exit enters on-foot room, mode $20 and introductory message.",
+    "evidence": [
+      "r1/fetches.json.gz",
+      "r1/maze1.png"
+    ],
+    "samples": {
+      "maze0": {
+        "opcodes": 965,
+        "banks": [
+          [
+            0,
+            1,
+            14,
+            15
+          ],
+          [
+            6,
+            7,
+            14,
+            15
+          ],
+          [
+            12,
+            13,
+            14,
+            15
+          ]
+        ]
+      },
+      "maze1": {
+        "opcodes": 1487,
+        "banks": [
+          [
+            0,
+            1,
+            14,
+            15
+          ],
+          [
+            4,
+            5,
+            14,
+            15
+          ],
+          [
+            6,
+            7,
+            14,
+            15
+          ],
+          [
+            10,
+            11,
+            14,
+            15
+          ],
+          [
+            12,
+            13,
+            14,
+            15
+          ]
+        ]
+      },
+      "maze2": {
+        "opcodes": 1006,
+        "banks": [
+          [
+            0,
+            1,
+            14,
+            15
+          ],
+          [
+            4,
+            5,
+            14,
+            15
+          ],
+          [
+            6,
+            7,
+            14,
+            15
+          ],
+          [
+            10,
+            11,
+            14,
+            15
+          ],
+          [
+            12,
+            13,
+            14,
+            15
+          ]
+        ]
+      },
+      "maze3": {
+        "opcodes": 917,
+        "banks": [
+          [
+            0,
+            1,
+            14,
+            15
+          ],
+          [
+            4,
+            5,
+            14,
+            15
+          ],
+          [
+            6,
+            7,
+            14,
+            15
+          ],
+          [
+            10,
+            11,
+            14,
+            15
+          ],
+          [
+            12,
+            13,
+            14,
+            15
+          ]
+        ]
+      }
+    },
+    "new_opcodes_in_ledger_order": 380
+  },
+  {
+    "milestone": "Room interaction",
+    "status": "visited",
+    "source": "maze2",
+    "route": "3 a, 40 -, 3 a, 35 -, 3 a, 36 -, 3 a, 90 up+b.",
+    "result": "Dialogue advanced to Naju origin page. Still in dialogue at endpoint.",
+    "evidence": [
+      "r1/fetches.json.gz",
+      "r1/mazeMove7.png"
+    ],
+    "samples": {
+      "mazeMove0": {
+        "opcodes": 947,
+        "banks": [
+          [
+            0,
+            1,
+            14,
+            15
+          ],
+          [
+            4,
+            5,
+            14,
+            15
+          ],
+          [
+            6,
+            7,
+            14,
+            15
+          ],
+          [
+            10,
+            11,
+            14,
+            15
+          ],
+          [
+            12,
+            13,
+            14,
+            15
+          ]
+        ]
+      },
+      "mazeMove1": {
+        "opcodes": 808,
+        "banks": [
+          [
+            0,
+            1,
+            14,
+            15
+          ],
+          [
+            4,
+            5,
+            14,
+            15
+          ],
+          [
+            6,
+            7,
+            14,
+            15
+          ],
+          [
+            10,
+            11,
+            14,
+            15
+          ],
+          [
+            12,
+            13,
+            14,
+            15
+          ]
+        ]
+      },
+      "mazeMove2": {
+        "opcodes": 808,
+        "banks": [
+          [
+            0,
+            1,
+            14,
+            15
+          ],
+          [
+            4,
+            5,
+            14,
+            15
+          ],
+          [
+            6,
+            7,
+            14,
+            15
+          ],
+          [
+            10,
+            11,
+            14,
+            15
+          ],
+          [
+            12,
+            13,
+            14,
+            15
+          ]
+        ]
+      },
+      "mazeMove3": {
+        "opcodes": 817,
+        "banks": [
+          [
+            0,
+            1,
+            14,
+            15
+          ],
+          [
+            4,
+            5,
+            14,
+            15
+          ],
+          [
+            6,
+            7,
+            14,
+            15
+          ],
+          [
+            10,
+            11,
+            14,
+            15
+          ],
+          [
+            12,
+            13,
+            14,
+            15
+          ]
+        ]
+      },
+      "mazeMove4": {
+        "opcodes": 823,
+        "banks": [
+          [
+            0,
+            1,
+            14,
+            15
+          ],
+          [
+            4,
+            5,
+            14,
+            15
+          ],
+          [
+            6,
+            7,
+            14,
+            15
+          ],
+          [
+            10,
+            11,
+            14,
+            15
+          ],
+          [
+            12,
+            13,
+            14,
+            15
+          ]
+        ]
+      },
+      "mazeMove5": {
+        "opcodes": 810,
+        "banks": [
+          [
+            0,
+            1,
+            14,
+            15
+          ],
+          [
+            4,
+            5,
+            14,
+            15
+          ],
+          [
+            6,
+            7,
+            14,
+            15
+          ],
+          [
+            10,
+            11,
+            14,
+            15
+          ],
+          [
+            12,
+            13,
+            14,
+            15
+          ]
+        ]
+      },
+      "mazeMove6": {
+        "opcodes": 814,
+        "banks": [
+          [
+            0,
+            1,
+            14,
+            15
+          ],
+          [
+            4,
+            5,
+            14,
+            15
+          ],
+          [
+            6,
+            7,
+            14,
+            15
+          ],
+          [
+            10,
+            11,
+            14,
+            15
+          ],
+          [
+            12,
+            13,
+            14,
+            15
+          ]
+        ]
+      },
+      "mazeMove7": {
+        "opcodes": 840,
+        "banks": [
+          [
+            0,
+            1,
+            14,
+            15
+          ],
+          [
+            4,
+            5,
+            14,
+            15
+          ],
+          [
+            6,
+            7,
+            14,
+            15
+          ],
+          [
+            12,
+            13,
+            14,
+            15
+          ]
+        ]
+      }
+    },
+    "new_opcodes_in_ledger_order": 34
+  },
+  {
+    "milestone": "Exit of corridor 21",
+    "status": "attempted",
+    "source": "shoot",
+    "route": "A0=05, B8=00 00 00 00, 51=15. Hold b for 2 then 135.",
+    "result": "Exit animation. No confirmed next level here. Longer batch interrupted, replaced by dedicated entry routes below.",
+    "evidence": [
+      "r1/fetches.json.gz"
+    ],
+    "samples": {
+      "last0": {
+        "opcodes": 974,
+        "banks": [
+          [
+            0,
+            1,
+            14,
+            15
+          ],
+          [
+            6,
+            7,
+            14,
+            15
+          ],
+          [
+            12,
+            13,
+            14,
+            15
+          ]
+        ]
+      },
+      "last1": {
+        "opcodes": 735,
+        "banks": [
+          [
+            0,
+            1,
+            14,
+            15
+          ],
+          [
+            6,
+            7,
+            14,
+            15
+          ],
+          [
+            12,
+            13,
+            14,
+            15
+          ]
+        ]
+      }
+    },
+    "new_opcodes_in_ledger_order": 69
+  },
+  {
+    "milestone": "Opening boss approach",
+    "status": "attempted",
+    "source": "shoot3",
+    "route": "48=40 40, B0=4D 07, AF=0F. 140 b, 150 b, 150 b (boss), 95 b, 135 left+b (bossFollow), 180 b, 225 right+b.",
+    "result": "Script advanced to boss cue and exit animation. No clear boss portrait in these samples. Switched to final stage for a sustained encounter.",
+    "evidence": [
+      "r1/fetches.json.gz"
+    ],
+    "samples": {
+      "boss0": {
+        "opcodes": 1123,
+        "banks": [
+          [
+            0,
+            1,
+            14,
+            15
+          ],
+          [
+            6,
+            7,
+            14,
+            15
+          ],
+          [
+            8,
+            9,
+            14,
+            15
+          ],
+          [
+            12,
+            13,
+            14,
+            15
+          ]
+        ]
+      },
+      "boss1": {
+        "opcodes": 1135,
+        "banks": [
+          [
+            0,
+            1,
+            14,
+            15
+          ],
+          [
+            6,
+            7,
+            14,
+            15
+          ],
+          [
+            8,
+            9,
+            14,
+            15
+          ],
+          [
+            10,
+            11,
+            14,
+            15
+          ],
+          [
+            12,
+            13,
+            14,
+            15
+          ]
+        ]
+      },
+      "boss2": {
+        "opcodes": 923,
+        "banks": [
+          [
+            0,
+            1,
+            14,
+            15
+          ],
+          [
+            6,
+            7,
+            14,
+            15
+          ],
+          [
+            8,
+            9,
+            14,
+            15
+          ],
+          [
+            12,
+            13,
+            14,
+            15
+          ]
+        ]
+      },
+      "bossFollow_0": {
+        "opcodes": 1004,
+        "banks": [
+          [
+            0,
+            1,
+            14,
+            15
+          ],
+          [
+            6,
+            7,
+            14,
+            15
+          ],
+          [
+            8,
+            9,
+            14,
+            15
+          ],
+          [
+            12,
+            13,
+            14,
+            15
+          ]
+        ]
+      },
+      "bossFollow_1": {
+        "opcodes": 1016,
+        "banks": [
+          [
+            0,
+            1,
+            14,
+            15
+          ],
+          [
+            6,
+            7,
+            14,
+            15
+          ],
+          [
+            8,
+            9,
+            14,
+            15
+          ],
+          [
+            12,
+            13,
+            14,
+            15
+          ]
+        ]
+      },
+      "bossFinal_0": {
+        "opcodes": 924,
+        "banks": [
+          [
+            0,
+            1,
+            14,
+            15
+          ],
+          [
+            6,
+            7,
+            14,
+            15
+          ],
+          [
+            8,
+            9,
+            14,
+            15
+          ],
+          [
+            12,
+            13,
+            14,
+            15
+          ]
+        ]
+      },
+      "bossFinal_1": {
+        "opcodes": 607,
+        "banks": [
+          [
+            0,
+            1,
+            14,
+            15
+          ],
+          [
+            6,
+            7,
+            14,
+            15
+          ],
+          [
+            12,
+            13,
+            14,
+            15
+          ]
+        ]
+      }
+    },
+    "new_opcodes_in_ledger_order": 133
+  },
+  {
+    "milestone": "Area 21 entry 05",
+    "status": "attempted",
+    "source": "shoot",
+    "route": "30=22, A0=05, A4=04, E4=FC 02, 02FE=15. 5 b, 86 b, 128 right+b",
+    "result": "Scroll stalled, old stage held. Corrected bit 1 selects $EBD4.",
+    "evidence": [
+      "r1/fetches.json.gz",
+      "r1/stage21_1.png"
+    ],
+    "samples": {
+      "stage21_0": {
+        "opcodes": 595,
+        "banks": [
+          [
+            0,
+            1,
+            14,
+            15
+          ],
+          [
+            10,
+            11,
+            14,
+            15
+          ]
+        ]
+      },
+      "stage21_1": {
+        "opcodes": 302,
+        "banks": [
+          [
+            0,
+            1,
+            14,
+            15
+          ],
+          [
+            10,
+            11,
+            14,
+            15
+          ]
+        ]
+      },
+      "stage21_2": {
+        "opcodes": 310,
+        "banks": [
+          [
+            0,
+            1,
+            14,
+            15
+          ],
+          [
+            10,
+            11,
+            14,
+            15
+          ]
+        ]
+      }
+    },
+    "new_opcodes_in_ledger_order": 32
+  },
+  {
+    "milestone": "Area 9 entry 05",
+    "status": "attempted",
+    "source": "shoot",
+    "route": "30=22, A0=05, A4=04, E4=FC 02, 02FE=09. 4 b, 110 left+b",
+    "result": "Same failure. No later stage claim.",
+    "evidence": [
+      "r1/fetches.json.gz"
+    ],
+    "samples": {
+      "stage9_0": {
+        "opcodes": 606,
+        "banks": [
+          [
+            0,
+            1,
+            14,
+            15
+          ],
+          [
+            10,
+            11,
+            14,
+            15
+          ]
+        ]
+      },
+      "stage9_1": {
+        "opcodes": 2,
+        "banks": [
+          [
+            10,
+            11,
+            14,
+            15
+          ]
+        ]
+      }
+    },
+    "new_opcodes_in_ledger_order": 2
+  },
+  {
+    "milestone": "Area 21 entry 07",
+    "status": "visited",
+    "source": "shoot",
+    "route": "30=22, A0=07, A4=04, E4=FC 02, 02FE=15. 5 b, 86 b, 128 right+b",
+    "result": "HUD 21, gold scrolling terrain and enemies.",
+    "evidence": [
+      "r1/fetches.json.gz",
+      "r1/stage21b_2.png"
+    ],
+    "samples": {
+      "stage21b_0": {
+        "opcodes": 866,
+        "banks": [
+          [
+            0,
+            1,
+            14,
+            15
+          ],
+          [
+            6,
+            7,
+            14,
+            15
+          ],
+          [
+            12,
+            13,
+            14,
+            15
+          ]
+        ]
+      },
+      "stage21b_1": {
+        "opcodes": 1059,
+        "banks": [
+          [
+            0,
+            1,
+            14,
+            15
+          ],
+          [
+            4,
+            5,
+            14,
+            15
+          ],
+          [
+            6,
+            7,
+            14,
+            15
+          ],
+          [
+            8,
+            9,
+            14,
+            15
+          ],
+          [
+            12,
+            13,
+            14,
+            15
+          ]
+        ]
+      },
+      "stage21b_2": {
+        "opcodes": 1609,
+        "banks": [
+          [
+            0,
+            1,
+            14,
+            15
+          ],
+          [
+            4,
+            5,
+            14,
+            15
+          ],
+          [
+            6,
+            7,
+            14,
+            15
+          ],
+          [
+            8,
+            9,
+            14,
+            15
+          ],
+          [
+            10,
+            11,
+            14,
+            15
+          ],
+          [
+            12,
+            13,
+            14,
+            15
+          ]
+        ]
+      }
+    },
+    "new_opcodes_in_ledger_order": 97
+  },
+  {
+    "milestone": "Area 9 entry 07",
+    "status": "visited",
+    "source": "shoot",
+    "route": "30=22, A0=07, A4=04, E4=FC 02, 02FE=09. 4 b, 110 left+b",
+    "result": "HUD 9, distinct obstacle layout and enemies.",
+    "evidence": [
+      "r1/fetches.json.gz",
+      "r1/stage9b_1.png"
+    ],
+    "samples": {
+      "stage9b_0": {
+        "opcodes": 877,
+        "banks": [
+          [
+            0,
+            1,
+            14,
+            15
+          ],
+          [
+            6,
+            7,
+            14,
+            15
+          ],
+          [
+            12,
+            13,
+            14,
+            15
+          ]
+        ]
+      },
+      "stage9b_1": {
+        "opcodes": 1193,
+        "banks": [
+          [
+            0,
+            1,
+            14,
+            15
+          ],
+          [
+            6,
+            7,
+            14,
+            15
+          ],
+          [
+            8,
+            9,
+            14,
+            15
+          ],
+          [
+            12,
+            13,
+            14,
+            15
+          ]
+        ]
+      }
+    },
+    "new_opcodes_in_ledger_order": 7
+  },
+  {
+    "milestone": "Area 5 entry 07",
+    "status": "visited",
+    "source": "shoot",
+    "route": "30=22, A0=07, A4=04, E4=FC 02, 02FE=05. 4 b, 110 left+b",
+    "result": "HUD 5, gray terrain and different actor slots.",
+    "evidence": [
+      "r1/fetches.json.gz",
+      "r1/stage5c_1.png"
+    ],
+    "samples": {
+      "stage5c_0": {
+        "opcodes": 877,
+        "banks": [
+          [
+            0,
+            1,
+            14,
+            15
+          ],
+          [
+            6,
+            7,
+            14,
+            15
+          ],
+          [
+            12,
+            13,
+            14,
+            15
+          ]
+        ]
+      },
+      "stage5c_1": {
+        "opcodes": 1093,
+        "banks": [
+          [
+            0,
+            1,
+            14,
+            15
+          ],
+          [
+            6,
+            7,
+            14,
+            15
+          ],
+          [
+            8,
+            9,
+            14,
+            15
+          ],
+          [
+            12,
+            13,
+            14,
+            15
+          ]
+        ]
+      }
+    },
+    "new_opcodes_in_ledger_order": 9
+  },
+  {
+    "milestone": "Area 22 entry 07",
+    "status": "visited",
+    "source": "shoot",
+    "route": "30=22, A0=07, A4=04, E4=FC 02, 02FE=16. 5 b, 86 b, 128 right+b, 212 b",
+    "result": "HUD 22 and enemies against starfield. Saved stage22c.snap.gz.",
+    "evidence": [
+      "r1/fetches.json.gz",
+      "r1/stage22c_3.png"
+    ],
+    "samples": {
+      "stage22c_0": {
+        "opcodes": 866,
+        "banks": [
+          [
+            0,
+            1,
+            14,
+            15
+          ],
+          [
+            6,
+            7,
+            14,
+            15
+          ],
+          [
+            12,
+            13,
+            14,
+            15
+          ]
+        ]
+      },
+      "stage22c_1": {
+        "opcodes": 1075,
+        "banks": [
+          [
+            0,
+            1,
+            14,
+            15
+          ],
+          [
+            6,
+            7,
+            14,
+            15
+          ],
+          [
+            8,
+            9,
+            14,
+            15
+          ],
+          [
+            12,
+            13,
+            14,
+            15
+          ]
+        ]
+      },
+      "stage22c_2": {
+        "opcodes": 1237,
+        "banks": [
+          [
+            0,
+            1,
+            14,
+            15
+          ],
+          [
+            6,
+            7,
+            14,
+            15
+          ],
+          [
+            8,
+            9,
+            14,
+            15
+          ],
+          [
+            12,
+            13,
+            14,
+            15
+          ]
+        ]
+      },
+      "stage22c_3": {
+        "opcodes": 1123,
+        "banks": [
+          [
+            0,
+            1,
+            14,
+            15
+          ],
+          [
+            6,
+            7,
+            14,
+            15
+          ],
+          [
+            8,
+            9,
+            14,
+            15
+          ],
+          [
+            12,
+            13,
+            14,
+            15
+          ]
+        ]
+      }
+    },
+    "new_opcodes_in_ledger_order": 35
+  },
+  {
+    "milestone": "Final boss",
+    "status": "visited",
+    "source": "stage22c",
+    "route": "B0=63 00, AF=0F. 26 left+b, 110 left+b, 195 b, 240 right+b.",
+    "result": "Scroll threshold $0064 then $0078 passed. Large animated boss in starfield, active actor $CF. Snapshot finale.snap.gz. Victory not inferred.",
+    "evidence": [
+      "r1/fetches.json.gz",
+      "r1/finale3.png"
+    ],
+    "samples": {
+      "finale0": {
+        "opcodes": 1221,
+        "banks": [
+          [
+            0,
+            1,
+            14,
+            15
+          ],
+          [
+            6,
+            7,
+            14,
+            15
+          ],
+          [
+            8,
+            9,
+            14,
+            15
+          ],
+          [
+            12,
+            13,
+            14,
+            15
+          ]
+        ]
+      },
+      "finale1": {
+        "opcodes": 1189,
+        "banks": [
+          [
+            0,
+            1,
+            14,
+            15
+          ],
+          [
+            6,
+            7,
+            14,
+            15
+          ],
+          [
+            8,
+            9,
+            14,
+            15
+          ],
+          [
+            12,
+            13,
+            14,
+            15
+          ]
+        ]
+      },
+      "finale2": {
+        "opcodes": 1069,
+        "banks": [
+          [
+            0,
+            1,
+            14,
+            15
+          ],
+          [
+            6,
+            7,
+            14,
+            15
+          ],
+          [
+            8,
+            9,
+            14,
+            15
+          ],
+          [
+            12,
+            13,
+            14,
+            15
+          ]
+        ]
+      },
+      "finale3": {
+        "opcodes": 1482,
+        "banks": [
+          [
+            0,
+            1,
+            14,
+            15
+          ],
+          [
+            2,
+            3,
+            14,
+            15
+          ],
+          [
+            6,
+            7,
+            14,
+            15
+          ],
+          [
+            8,
+            9,
+            14,
+            15
+          ],
+          [
+            12,
+            13,
+            14,
+            15
+          ]
+        ]
+      }
+    },
+    "new_opcodes_in_ledger_order": 249
+  },
+  {
+    "milestone": "Final score",
+    "status": "visited",
+    "source": "shoot",
+    "route": "A0=05, B8=00 00 00 00, 51=16. Hold b for 3,86,120 (end2),200 (end3). From end3 use 210 start,150 a.",
+    "result": "Final score and congratulations with portrait. Later 450-frame continuation from end3 interrupted before capture. Saved end2.snap.gz uses PRG [0,1,14,15].",
+    "evidence": [
+      "r1/fetches.json.gz",
+      "r1/end1.png",
+      "r1/credits_1.png"
+    ],
+    "samples": {
+      "end0": {
+        "opcodes": 773,
+        "banks": [
+          [
+            0,
+            1,
+            14,
+            15
+          ],
+          [
+            6,
+            7,
+            14,
+            15
+          ],
+          [
+            12,
+            13,
+            14,
+            15
+          ]
+        ]
+      },
+      "end1": {
+        "opcodes": 373,
+        "banks": [
+          [
+            0,
+            1,
+            14,
+            15
+          ]
+        ]
+      },
+      "end2": {
+        "opcodes": 360,
+        "banks": [
+          [
+            0,
+            1,
+            14,
+            15
+          ]
+        ]
+      },
+      "end3": {
+        "opcodes": 358,
+        "banks": [
+          [
+            0,
+            1,
+            14,
+            15
+          ]
+        ]
+      },
+      "credits_0": {
+        "opcodes": 348,
+        "banks": [
+          [
+            0,
+            1,
+            14,
+            15
+          ]
+        ]
+      },
+      "credits_1": {
+        "opcodes": 355,
+        "banks": [
+          [
+            0,
+            1,
+            14,
+            15
+          ]
+        ]
+      }
+    },
+    "new_opcodes_in_ledger_order": 27
+  },
+  {
+    "milestone": "Staff roll",
+    "status": "visited",
+    "source": "end2",
+    "route": "Check 01F7=31 61 89 09. Set 01F7=01, 01FA=01, 16=35 8A, F0=02. 15 -, 100 start, 90 -.",
+    "result": "Shortened saved delay counters, pointed to the first staff credit page. Program and password staff appear, pointer advanced to $8A75.",
+    "evidence": [
+      "r1/fetches.json.gz",
+      "r1/staff1.png"
+    ],
+    "samples": {
+      "staff0": {
+        "opcodes": 346,
+        "banks": [
+          [
+            0,
+            1,
+            14,
+            15
+          ]
+        ]
+      },
+      "staff1": {
+        "opcodes": 460,
+        "banks": [
+          [
+            0,
+            1,
+            14,
+            15
+          ]
+        ]
+      },
+      "staff2": {
+        "opcodes": 361,
+        "banks": [
+          [
+            0,
+            1,
+            14,
+            15
+          ]
+        ]
+      }
+    },
+    "new_opcodes_in_ledger_order": 2
+  }
+]

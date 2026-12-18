@@ -1,0 +1,3 @@
+# pass-002 redirect
+
+The prior direct scan and recognized selector tables left ambiguous return-shaped bytes. Test for split immediate construction or target-minus-one words with stack provenance, including known return controls. Inspect consumer index ranges for adjacent masks, rows, menu words and text, including stale indices. Compare independent run endpoints and known single-instruction return conventions with narrower claims inside each run. Promote only if an independent selector, layout or calling contract discriminates a role. Stop where incidental matches or both separator and stub readings survive. Check later milestones against prior trace and source before considering further experiments.

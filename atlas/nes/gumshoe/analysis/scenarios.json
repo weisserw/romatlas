@@ -1,0 +1,286 @@
+[
+  {
+    "milestone": "Replay conventions",
+    "status": "visited",
+    "route": "All steps in frames at NTSC, port 1, all buttons released unless specified, port 2 neutral. Per step max_operations 100000000, timeout_ms 60000. Named snapshots in-session, reload reasserts neutral before next input. Each traced comparison branch clears traces. Files relative to analysis/.",
+    "result": "G0..3 map [4g,4g+1,4g+2,4g+3]. Coverage files use physical offsets. See counts.txt for union ordering. Capacity zero deliberately discards event details. Aggregate drops zero.",
+    "evidence": [
+      "r1/rpc.py",
+      "r1/quick.py",
+      "r1/counts.txt"
+    ],
+    "execution": {}
+  },
+  {
+    "milestone": "Reset, title and ordinary attract mode",
+    "status": "visited",
+    "route": "Fresh boot, neutral 12 traced then 138 neutral. Separately boot neutral 150, Start 5, neutral 90+220+118+2 (last 2 traced).",
+    "result": "G0 reset to G3 title. Start leaves the title unchanged, then autonomous transition to G0 demo with runner and fence, $24=1. Longer tracing of startup timed out, superseded by these short windows.",
+    "evidence": [
+      "r1/reset.json",
+      "r1/title.png",
+      "r1/start.png",
+      "r1/natural.png",
+      "r1/natural.json",
+      "r1/attract.py",
+      "r1/attract.log"
+    ],
+    "execution": {
+      "reset": {
+        "unique_starts": 532,
+        "additional_in_report_order": 532
+      },
+      "natural": {
+        "unique_starts": 187,
+        "additional_in_report_order": 187
+      }
+    }
+  },
+  {
+    "milestone": "Zapper start and ransom note",
+    "status": "visited",
+    "route": "Clean G3 frame 150. $C5=1, neutral 10+150. Restore clean. $24=0, neutral 10+150.",
+    "result": "First patch cleared by port poll, second shows the ransom note. Natural Zapper gameplay unavailable.",
+    "evidence": [
+      "r1/story.png",
+      "r1/init.png"
+    ],
+    "execution": {}
+  },
+  {
+    "milestone": "Stage initialization shortcut",
+    "status": "visited",
+    "route": "Clean G3 snapshot neutral frame 150, $26=2, neutral 1. Save stage at frame 151 in G3, inside $AB10 following $881F initialization. Restore before each phase. Set $24=0 and $E7=i.",
+    "result": "G3:$800B selects phase via $803D and $8042. Stage context G0/G0/G1/G2 for i=0/1/2/3. Artificial from first edit.",
+    "evidence": [
+      "r1/routes.py",
+      "r1/routes.log",
+      "r1/advanced.py",
+      "r1/advanced.log",
+      "r1/late.py",
+      "r1/late.log"
+    ],
+    "execution": {}
+  },
+  {
+    "milestone": "Phase 1",
+    "status": "visited",
+    "route": "Restore stage, set phase 0. Neutral 12 traced, 78 untraced, Start 3 / neutral 3 / Start 2 / neutral 3 traced. Separately restore stage with same edits. Neutral 90+120+230, Start 3 / neutral 4 / Start 2 / neutral 3 (last 3 traced).",
+    "result": "Balloons, bushes, score popup and green platforms. Autoscroll, scene setup and Start edge handling sampled. Early transition screenshots alone do not show active play.",
+    "evidence": [
+      "r1/phase0.json",
+      "r1/active0.png",
+      "r1/active0.json"
+    ],
+    "execution": {
+      "phase0": {
+        "unique_starts": 1942,
+        "additional_in_report_order": 1273
+      },
+      "active0": {
+        "unique_starts": 1430,
+        "additional_in_report_order": 757
+      }
+    }
+  },
+  {
+    "milestone": "Phase 2",
+    "status": "visited",
+    "route": "Restore stage, set phase 1. Neutral 12 traced, 78 untraced, Start 3 / neutral 3 / Start 2 / neutral 3 traced. Separately restore stage with same edits. Neutral 90+120+230, Start 3 / neutral 4 / Start 2 / neutral 3 (last 3 traced).",
+    "result": "Elevated bridge, vertical supports and runner. Autoscroll, scene setup and Start edge handling sampled. Early transition screenshots alone do not show active play.",
+    "evidence": [
+      "r1/phase1.json",
+      "r1/active1.png",
+      "r1/active1.json"
+    ],
+    "execution": {
+      "phase1": {
+        "unique_starts": 1937,
+        "additional_in_report_order": 202
+      },
+      "active1": {
+        "unique_starts": 1050,
+        "additional_in_report_order": 41
+      }
+    }
+  },
+  {
+    "milestone": "Phase 3",
+    "status": "visited",
+    "route": "Restore stage, set phase 2. Neutral 12 traced, 78 untraced, Start 3 / neutral 3 / Start 2 / neutral 3 traced. Separately restore stage with same edits. Neutral 90+120+230, Start 3 / neutral 4 / Start 2 / neutral 3 (last 3 traced).",
+    "result": "Waterline, underwater scene, balloons and swimmer. Autoscroll, scene setup and Start edge handling sampled. Early transition screenshots alone do not show active play.",
+    "evidence": [
+      "r1/phase2.json",
+      "r1/active2.png",
+      "r1/active2.json"
+    ],
+    "execution": {
+      "phase2": {
+        "unique_starts": 1935,
+        "additional_in_report_order": 1416
+      },
+      "active2": {
+        "unique_starts": 1153,
+        "additional_in_report_order": 614
+      }
+    }
+  },
+  {
+    "milestone": "Phase 4",
+    "status": "visited",
+    "route": "Restore stage, set phase 3. Neutral 12 traced, 78 untraced, Start 3 / neutral 3 / Start 2 / neutral 3 traced. Separately restore stage with same edits. Neutral 90+120+300, save late at 661, trace neutral 4 / Start 3 / neutral 4 / Start 2 / neutral 3.",
+    "result": "Forest, moving runner and countdown. Autoscroll, scene setup and Start edge handling sampled. Early transition screenshots alone do not show active play.",
+    "evidence": [
+      "r1/phase3.json",
+      "r1/active3.png",
+      "r1/active3.json"
+    ],
+    "execution": {
+      "phase3": {
+        "unique_starts": 1776,
+        "additional_in_report_order": 1651
+      },
+      "active3": {
+        "unique_starts": 1415,
+        "additional_in_report_order": 770
+      }
+    }
+  },
+  {
+    "milestone": "Final encounter",
+    "status": "attempted",
+    "route": "Restore G2 late. $25=5, $36=1, $2C=0, $4E=3. Trace 8 neutral, skip tracing for 100 neutral, trace 4 neutral.",
+    "result": "G2:$833E sequence spawned $17 at $0600, advanced substate, partial descending actor. Forest retained. Earlier substate 0 / $4F=1 / $0B=0 for 90 frames continued scrolling. No legitimate victory inferred.",
+    "evidence": [
+      "r1/boss.png",
+      "r1/boss.json",
+      "r1/advanced.py",
+      "r1/advanced.log"
+    ],
+    "execution": {
+      "boss": {
+        "unique_starts": 1499,
+        "additional_in_report_order": 264
+      }
+    }
+  },
+  {
+    "milestone": "Ending message",
+    "status": "visited",
+    "route": "Restore G2 late. $25=5, $36=11, $2C=0. Same 8+100+4 neutral, tracing first 8 and last 4.",
+    "result": "G2:$8538 calls $8566. Thanks and Jennifer message rendered over current forest. Natural diamond gate, preceding fight and complete ending composition unverified.",
+    "evidence": [
+      "r1/end.png",
+      "r1/end.json",
+      "r1/advanced.log"
+    ],
+    "execution": {
+      "end": {
+        "unique_starts": 630,
+        "additional_in_report_order": 157
+      }
+    }
+  },
+  {
+    "milestone": "Game over",
+    "status": "visited",
+    "route": "Restore clean G3 frame 150. $24=0, $25=11. Neutral 10+46+2, first 10 and last 2 traced.",
+    "result": "Game over screen with score and Black Panther line.",
+    "evidence": [
+      "r1/over.py",
+      "r1/over.log",
+      "r1/over.png",
+      "r1/over.json"
+    ],
+    "execution": {
+      "over": {
+        "unique_starts": 988,
+        "additional_in_report_order": 254
+      }
+    }
+  },
+  {
+    "milestone": "Natural targeting, jumps, collection and boss victory",
+    "status": "unavailable",
+    "route": "Port 2 light-gun sensor and trigger required for normal play.",
+    "result": "Standard controller adapter lacks this input. No demonstrated connection to residual byte.",
+    "evidence": [
+      "r1/../toolkit-issues.md"
+    ],
+    "execution": {}
+  },
+  {
+    "milestone": "Initialized final encounter entrance",
+    "status": "visited",
+    "route": "Fresh boot G3 title frame 150 save clean, $26=2, neutral 1, save/restore stage frame 151. $24=0 $E7=4 $EC=1 $57=$26. G3 [12,13,14,15] to G2 [8,9,10,11]. Replay conventions above, all additional runs neutral unless stated. Trace 4, skip 58, trace 3/Start 2/release 3/Start 2/release 4, skip 42, trace 3.",
+    "result": "At frame 272 screen 3 step 8, tiger and player on the encounter terrain during fade-in, actor $17 state 1.",
+    "evidence": [
+      "redirect/r1-883d/encounter.py",
+      "redirect/r1-883d/encounter.log",
+      "redirect/r1-883d/arena.json",
+      "redirect/r1-883d/arena.png",
+      "redirect/r1-883d/coverage.txt"
+    ],
+    "execution": {
+      "artificial": true,
+      "aggregate_dropped": 0
+    }
+  },
+  {
+    "milestone": "Boss motion, simulated threshold hit and camera release",
+    "status": "visited",
+    "route": "Fresh boot G3 title frame 150 save clean, $26=2, neutral 1, save/restore stage frame 151. $24=0 $E7=4 $EC=1 $57=$26. G3 [12,13,14,15] to G2 [8,9,10,11]. Replay conventions above, all additional runs neutral unless stated. Skip 160, trace 4. Restore frame 315, set $0601=$1E $0602=2 $060B=$80 $0606=$5D, emulating the slot-zero side of G2CheckWeakPoint. Trace 3, skip 5\u00d7140, trace 4.",
+    "result": "Screen 5 step 3 with moving tiger. Steps 4\u20137 followed, including actor change to $0C and camera release. No natural hit, diamond collection or seamless ending claimed.",
+    "evidence": [
+      "redirect/r1-883d/fight.py",
+      "redirect/r1-883d/fight.log",
+      "redirect/r1-883d/fight.json",
+      "redirect/r1-883d/fight.png",
+      "redirect/r1-883d/after.json",
+      "redirect/r1-883d/after.png",
+      "redirect/r1-883d/coverage.txt"
+    ],
+    "execution": {
+      "artificial": true,
+      "aggregate_dropped": 0
+    }
+  },
+  {
+    "milestone": "Five icons and ending panel setup",
+    "status": "visited",
+    "route": "Fresh boot G3 title frame 150 save clean, $26=2, neutral 1, save/restore stage frame 151. $24=0 $E7=4 $EC=1 $57=$26. G3 [12,13,14,15] to G2 [8,9,10,11]. Replay conventions above, all additional runs neutral unless stated. Skip 160, restore frame 311. Set $36=8 $2C=$10 $CD=0 $D9=1 $0600=0. Trace 3, skip 24\u00d720, trace 4, skip 100, trace 3.",
+    "result": "Five icons and actor visible. Step 9 at both late captures, timer still running. The return filename records this check, not a successful exit.",
+    "evidence": [
+      "redirect/r1-883d/finish.py",
+      "redirect/r1-883d/finish.log",
+      "redirect/r1-883d/finish.json",
+      "redirect/r1-883d/finish.png",
+      "redirect/r1-883d/return.json",
+      "redirect/r1-883d/return.png",
+      "redirect/r1-883d/coverage.txt"
+    ],
+    "execution": {
+      "artificial": true,
+      "aggregate_dropped": 0
+    }
+  },
+  {
+    "milestone": "Rescue message and return to G3",
+    "status": "visited",
+    "route": "Fresh boot G3 title frame 150 save clean, $26=2, neutral 1, save/restore stage frame 151. $24=0 $E7=4 $EC=1 $57=$26. G3 [12,13,14,15] to G2 [8,9,10,11]. Replay conventions above, all additional runs neutral unless stated. Skip 160, restore frame 311. $36=8 $2C=0 $CD=5 $D9=1 $0600=0. Trace 8, restore pose, $2C=0. Skip 11\u00d716, trace 5, restore hold, $2C=0, trace 5, skip 190, trace 3.",
+    "result": "Skipped icon buildup, reached step 12 with player, rescued character and thanks text at frame 500. G3 screen $12 at frame 698. Artificial sequence edits bypassed aim, boss defeat and scroll alignment.",
+    "evidence": [
+      "redirect/r1-883d/rescue.py",
+      "redirect/r1-883d/rescue.log",
+      "redirect/r1-883d/rescue.json",
+      "redirect/r1-883d/rescue.png",
+      "redirect/r1-883d/exit.json",
+      "redirect/r1-883d/exit.png",
+      "redirect/r1-883d/coverage.txt"
+    ],
+    "execution": {
+      "artificial": true,
+      "aggregate_dropped": 0
+    }
+  }
+]

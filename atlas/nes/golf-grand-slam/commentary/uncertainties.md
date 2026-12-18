@@ -1,0 +1,7 @@
+# Commentary uncertainties
+
+## Round 2 · pass-002
+
+* Physical [0x1C035,0x1C036), fixed PRG 14 at CPU $C025, is unlabeled generic Data by user direction, with Manual provenance. [VBlank](source/game.asm#L8667) consumes its frame at $C024. The IRQ vector selects the loop and [ServiceVideoQueue](source/game.asm#L8699) takes an ordinary subroutine call. The [intervening byte](source/game.asm#L8691) could encode a detached RTI. The [prior review](../analysis/redirect/r1-c025/review.md) found no independent frame or distinguishing data layout. The frame mixer and ranking seed read other fixed-window bytes. R1-IRQ25 and R1-DATA25 remain blocked as evidence claims. The classification conveys no specific use or reachability.
+* File-backed graphics and data retain their physical identities. The terrain and slope grids, display and audio record families are identified by their consumers. No claim of exhaustive per-tile use, artistic intent, complete sound vocabulary or a decoded ten-byte trailer follows. Uniform runs and six-byte tails have boundary notes only. See [prior evidence](../analysis/investigation.md).
+* Some interface and shot terms, especially stance, bias, lie depth and spin, describe the best static interpretation of input ranges and calculations. Exact real-world units remain unsettled. Scratch names denote storage reused by unrelated helpers. The mixed-byte generator is deterministic. Ordinary gameplay was not demonstrated for all dispatch entries or alternative helpers.

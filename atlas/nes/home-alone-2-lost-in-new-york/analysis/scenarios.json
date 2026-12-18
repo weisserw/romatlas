@@ -1,0 +1,703 @@
+[
+  {
+    "milestone": "Copyright, title, phone cutscene and hotel entry",
+    "status": "visited",
+    "restore": null,
+    "artificial": false,
+    "route": [
+      [
+        "title",
+        175,
+        "",
+        0
+      ],
+      [
+        "start",
+        10,
+        "start",
+        1
+      ],
+      [
+        "next",
+        140,
+        "",
+        0
+      ],
+      [
+        "begin",
+        12,
+        "start",
+        1
+      ],
+      [
+        "opening",
+        160,
+        "",
+        0
+      ],
+      [
+        "play",
+        80,
+        "right",
+        0
+      ],
+      [
+        "skip",
+        8,
+        "start",
+        1
+      ],
+      [
+        "hotel",
+        100,
+        "right",
+        0
+      ],
+      [
+        "jump",
+        18,
+        "right a b",
+        1
+      ]
+    ],
+    "result": "Title and phone scene advance to playable hotel lobby. Moving jump with HUD and actor slots.",
+    "evidence": [
+      "pass1/natural.json",
+      "pass1/title.png",
+      "pass1/next.png",
+      "pass1/opening.png",
+      "pass1/hotel.png",
+      "pass1/jump.png"
+    ],
+    "ramAndContext": "For each named step see pass1/<name>.ram and .png. Trace file contains [physical offset, CPU address, effective 8 KiB slots, hits]."
+  },
+  {
+    "milestone": "Hotel movement and obstacles",
+    "status": "visited",
+    "restore": "jump",
+    "artificial": false,
+    "route": [
+      [
+        "run",
+        55,
+        "right b",
+        0
+      ],
+      [
+        "slide",
+        22,
+        "right down",
+        1
+      ],
+      [
+        "advance",
+        64,
+        "right",
+        0
+      ],
+      [
+        "enemy",
+        15,
+        "right a",
+        1
+      ]
+    ],
+    "result": "Slide near luggage, advance into another hotel screen, change health.",
+    "evidence": [
+      "pass1/lobby.json",
+      "pass1/slide.png",
+      "pass1/enemy.png"
+    ],
+    "ramAndContext": "For each named step see pass1/<name>.ram and .png. Trace file contains [physical offset, CPU address, effective 8 KiB slots, hits]."
+  },
+  {
+    "milestone": "Exterior street with brick wall and running player",
+    "status": "visited",
+    "restore": "jump",
+    "artificial": true,
+    "route": {
+      "writesHex": [
+        [
+          "0719",
+          "00"
+        ],
+        [
+          "0788",
+          "00"
+        ],
+        [
+          "0031",
+          "0B"
+        ],
+        [
+          "0026",
+          "01"
+        ],
+        [
+          "0718",
+          "FF"
+        ],
+        [
+          "0410",
+          "0F"
+        ]
+      ],
+      "steps": [
+        [
+          "streetInit",
+          6,
+          "",
+          1
+        ],
+        [
+          "street",
+          54,
+          "right",
+          0
+        ],
+        [
+          "streetAction",
+          9,
+          "right a b",
+          1
+        ]
+      ]
+    },
+    "result": "Exterior street with brick wall and running player. Confirmed $30=0B and active handler fetches.",
+    "evidence": [
+      "pass1/street.json",
+      "pass1/street.png",
+      "pass1/streetAction.png"
+    ],
+    "ramAndContext": "For each named step see pass1/<name>.ram and .png. Trace file contains [physical offset, CPU address, effective 8 KiB slots, hits]."
+  },
+  {
+    "milestone": "Interior with upstairs door and player",
+    "status": "visited",
+    "restore": "jump",
+    "artificial": true,
+    "route": {
+      "writesHex": [
+        [
+          "0719",
+          "00"
+        ],
+        [
+          "0788",
+          "00"
+        ],
+        [
+          "0031",
+          "0C"
+        ],
+        [
+          "0026",
+          "01"
+        ],
+        [
+          "0718",
+          "FF"
+        ],
+        [
+          "0410",
+          "0F"
+        ]
+      ],
+      "steps": [
+        [
+          "houseInit",
+          6,
+          "",
+          1
+        ],
+        [
+          "house",
+          54,
+          "right",
+          0
+        ],
+        [
+          "houseAction",
+          9,
+          "right a b",
+          1
+        ]
+      ]
+    },
+    "result": "Interior with upstairs door and player. Confirmed $30=0C and active handler fetches.",
+    "evidence": [
+      "pass1/house.json",
+      "pass1/house.png",
+      "pass1/houseAction.png"
+    ],
+    "ramAndContext": "For each named step see pass1/<name>.ram and .png. Trace file contains [physical offset, CPU address, effective 8 KiB slots, hits]."
+  },
+  {
+    "milestone": "Rooftop with outdoor door",
+    "status": "visited",
+    "restore": "jump",
+    "artificial": true,
+    "route": {
+      "writesHex": [
+        [
+          "0719",
+          "00"
+        ],
+        [
+          "0788",
+          "00"
+        ],
+        [
+          "0031",
+          "0A"
+        ],
+        [
+          "0026",
+          "01"
+        ],
+        [
+          "0718",
+          "FF"
+        ],
+        [
+          "0410",
+          "0F"
+        ]
+      ],
+      "steps": [
+        [
+          "parkInit",
+          6,
+          "",
+          1
+        ],
+        [
+          "park",
+          54,
+          "right",
+          0
+        ],
+        [
+          "parkAction",
+          9,
+          "right a b",
+          1
+        ]
+      ]
+    },
+    "result": "Rooftop with outdoor door, ladder and jumping player. Confirmed $30=0A and active handler fetches.",
+    "evidence": [
+      "pass1/park.json",
+      "pass1/park.png",
+      "pass1/parkAction.png"
+    ],
+    "ramAndContext": "For each named step see pass1/<name>.ram and .png. Trace file contains [physical offset, CPU address, effective 8 KiB slots, hits]."
+  },
+  {
+    "milestone": "Hall of Fame portrait",
+    "status": "visited",
+    "restore": "jump",
+    "artificial": true,
+    "route": {
+      "writesHex": [
+        [
+          "0719",
+          "00"
+        ],
+        [
+          "0788",
+          "00"
+        ],
+        [
+          "0031",
+          "06"
+        ],
+        [
+          "0026",
+          "01"
+        ],
+        [
+          "0718",
+          "FF"
+        ],
+        [
+          "0410",
+          "0F"
+        ]
+      ],
+      "steps": [
+        [
+          "finalInit",
+          6,
+          "",
+          1
+        ],
+        [
+          "final",
+          54,
+          "right",
+          0
+        ],
+        [
+          "finalAction",
+          9,
+          "right a b",
+          1
+        ]
+      ]
+    },
+    "result": "Hall of Fame portrait, not proof of a win. Confirmed $30=06 and active handler fetches.",
+    "evidence": [
+      "pass1/final.json",
+      "pass1/final.png",
+      "pass1/finalAction.png"
+    ],
+    "ramAndContext": "For each named step see pass1/<name>.ram and .png. Trace file contains [physical offset, CPU address, effective 8 KiB slots, hits]."
+  },
+  {
+    "milestone": "Escape cinematic with two pursuers",
+    "status": "visited",
+    "restore": "jump",
+    "artificial": true,
+    "route": {
+      "writesHex": [
+        [
+          "0719",
+          "00"
+        ],
+        [
+          "0788",
+          "00"
+        ],
+        [
+          "0031",
+          "05"
+        ],
+        [
+          "0026",
+          "01"
+        ],
+        [
+          "0718",
+          "FF"
+        ],
+        [
+          "0410",
+          "0F"
+        ]
+      ],
+      "steps": [
+        [
+          "endingInit",
+          6,
+          "",
+          1
+        ],
+        [
+          "ending",
+          54,
+          "right",
+          0
+        ],
+        [
+          "endingAction",
+          9,
+          "right a b",
+          1
+        ]
+      ]
+    },
+    "result": "Escape cinematic with two pursuers, not the ending. Confirmed $30=05 and active handler fetches.",
+    "evidence": [
+      "pass1/ending.json",
+      "pass1/ending.png",
+      "pass1/endingAction.png"
+    ],
+    "ramAndContext": "For each named step see pass1/<name>.ram and .png. Trace file contains [physical offset, CPU address, effective 8 KiB slots, hits]."
+  },
+  {
+    "milestone": "Game over and continue prompt",
+    "status": "visited",
+    "restore": "jump",
+    "artificial": true,
+    "route": {
+      "writesHex": [
+        [
+          "0719",
+          "00"
+        ],
+        [
+          "0788",
+          "00"
+        ],
+        [
+          "0031",
+          "07"
+        ],
+        [
+          "0026",
+          "01"
+        ],
+        [
+          "0718",
+          "FF"
+        ],
+        [
+          "0410",
+          "0F"
+        ]
+      ],
+      "steps": [
+        [
+          "terminalInit",
+          6,
+          "",
+          1
+        ],
+        [
+          "terminal",
+          54,
+          "right",
+          0
+        ],
+        [
+          "terminalAction",
+          9,
+          "right a b",
+          1
+        ]
+      ]
+    },
+    "result": "Game over and continue prompt. Confirmed $30=07 and active handler fetches.",
+    "evidence": [
+      "pass1/terminal.json",
+      "pass1/terminal.png",
+      "pass1/terminalAction.png"
+    ],
+    "ramAndContext": "For each named step see pass1/<name>.ram and .png. Trace file contains [physical offset, CPU address, effective 8 KiB slots, hits]."
+  },
+  {
+    "milestone": "Tom Heidt memorial",
+    "status": "visited",
+    "restore": "jump",
+    "artificial": true,
+    "route": {
+      "writesHex": [
+        [
+          "0719",
+          "00"
+        ],
+        [
+          "0788",
+          "00"
+        ],
+        [
+          "0031",
+          "08"
+        ],
+        [
+          "0026",
+          "01"
+        ],
+        [
+          "0718",
+          "FF"
+        ],
+        [
+          "0410",
+          "0F"
+        ]
+      ],
+      "steps": [
+        [
+          "deathInit",
+          6,
+          "",
+          1
+        ],
+        [
+          "death",
+          54,
+          "right",
+          0
+        ],
+        [
+          "deathAction",
+          9,
+          "right a b",
+          1
+        ]
+      ]
+    },
+    "result": "Tom Heidt memorial. Confirmed $30=08 and active handler fetches.",
+    "evidence": [
+      "pass1/death.json",
+      "pass1/death.png",
+      "pass1/deathAction.png"
+    ],
+    "ramAndContext": "For each named step see pass1/<name>.ram and .png. Trace file contains [physical offset, CPU address, effective 8 KiB slots, hits]."
+  },
+  {
+    "milestone": "Family reunion cinematic. Ending presentation reached directly",
+    "status": "visited",
+    "restore": "jump",
+    "artificial": true,
+    "route": {
+      "writesHex": [
+        [
+          "0719",
+          "00"
+        ],
+        [
+          "0788",
+          "00"
+        ],
+        [
+          "0031",
+          "04"
+        ],
+        [
+          "0026",
+          "01"
+        ],
+        [
+          "0718",
+          "FF"
+        ],
+        [
+          "0410",
+          "0F"
+        ]
+      ],
+      "steps": [
+        [
+          "extraInit",
+          6,
+          "",
+          1
+        ],
+        [
+          "extra",
+          54,
+          "right",
+          0
+        ],
+        [
+          "extraAction",
+          9,
+          "right a b",
+          1
+        ]
+      ]
+    },
+    "result": "Family reunion cinematic. Ending presentation reached directly, victory transition not established.. Confirmed $30=04 and active handler fetches.",
+    "evidence": [
+      "pass1/extra.json",
+      "pass1/extra.png",
+      "pass1/extraAction.png"
+    ],
+    "ramAndContext": "For each named step see pass1/<name>.ram and .png. Trace file contains [physical offset, CPU address, effective 8 KiB slots, hits]."
+  },
+  {
+    "milestone": "Tree encounter",
+    "status": "visited",
+    "restore": "parkAction",
+    "artificial": true,
+    "route": {
+      "writesHex": [
+        [
+          "0719",
+          "01"
+        ],
+        [
+          "0764",
+          "01"
+        ]
+      ],
+      "steps": [
+        [
+          "bossInit",
+          8,
+          "",
+          1
+        ],
+        [
+          "boss",
+          44,
+          "left",
+          0
+        ],
+        [
+          "bossAction",
+          10,
+          "left a b",
+          1
+        ]
+      ]
+    },
+    "result": "Scene 10 room 1 initialized the Christmas tree, Kevin and enemy. Movement and jump inputs applied. Defeat not tested.",
+    "evidence": [
+      "pass1/boss.json",
+      "pass1/boss.png",
+      "pass1/bossAction.png"
+    ],
+    "ramAndContext": "For each named step see pass1/<name>.ram and .png. Trace file contains [physical offset, CPU address, effective 8 KiB slots, hits]."
+  },
+  {
+    "milestone": "Unmodified progression from tree to ending, full credits",
+    "status": "deferred",
+    "reason": "Scene 4 and 6 presentation, 7 and 8 terminal screens and tree already sampled. Natural victory and credits sequence order would require play through scripted combat or new trigger analysis. No unresolved interval lies in cinematic scripts."
+  },
+  {
+    "milestone": "Rooftop paired idle trigger windows",
+    "restore": "parkAction",
+    "artificial": true,
+    "status": "visited",
+    "route": "X=7F or 4F. Set $0527/28 and $05C1/CB to X/02, $0529/2A and $05D5/DF to 50/05. Neutral one frame.",
+    "result": "Fetched $AC92 and $AC91 respectively, [4,5,14,15].",
+    "evidence": [
+      "redirect/r1-returns/live.py",
+      "redirect/r1-returns/trigger7f.json",
+      "redirect/r1-returns/trigger4f.json"
+    ],
+    "budget": "Per step 30000000 max operations, timeout_ms 240000, port 2 idle. Restore separately before alternatives."
+  },
+  {
+    "milestone": "House special jump contact retries",
+    "restore": "houseAction",
+    "artificial": true,
+    "status": "visited",
+    "route": "$005A=08 or 0D, $05C3=E7, $05CD=00, $05FF=80, $0789=81. Neutral three frames.",
+    "result": "Repeated $9343 or $9510 with MinimalNmi and no ordinary exit, [8,9,14,15].",
+    "evidence": [
+      "redirect/r1-returns/live.py",
+      "redirect/r1-returns/house8.json",
+      "redirect/r1-returns/house13.json"
+    ],
+    "budget": "Per step 30000000 max operations, timeout_ms 240000, port 2 idle. Restore separately before alternatives."
+  },
+  {
+    "milestone": "Tree exit, reunion, THE END and Start to Game Over",
+    "restore": "bossAction",
+    "artificial": true,
+    "status": "visited",
+    "route": "$005A=24 $0064=FF, neutral 6+65+3 frames. Save before each $07F3=27 then 29 then 2E, neutral 3+14 frames each. Save then Start 4 frames and release 50.",
+    "result": "Observed roof exit actor, scene 4 and family sequence ending in jail image with THE END, then scene 7. No natural win or distinct credits established.",
+    "evidence": [
+      "redirect/r1-returns/live.py",
+      "redirect/r1-returns/finale.py",
+      "redirect/r1-returns/exit.json",
+      "redirect/r1-returns/reunion.png",
+      "redirect/r1-returns/dialogue.json",
+      "redirect/r1-returns/film0.json",
+      "redirect/r1-returns/film0.png",
+      "redirect/r1-returns/film1.json",
+      "redirect/r1-returns/film1.png",
+      "redirect/r1-returns/film2.json",
+      "redirect/r1-returns/film2.png",
+      "redirect/r1-returns/close.json",
+      "redirect/r1-returns/close.png"
+    ],
+    "budget": "Per step 30000000 max operations, timeout_ms 240000, port 2 idle. Restore separately before alternatives."
+  }
+]

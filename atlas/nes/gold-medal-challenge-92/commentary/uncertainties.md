@@ -1,0 +1,7 @@
+# Pass-004 remaining questions
+
+File [$1FC6F,$1FC70) at $FC5F in fixed PRG 15 [*,*,14,15] is now Manual Data by user direction. Its purpose remains unknown. RunTasks jumps to HideUnusedSprites, whose RTS returns to the original caller. ClearTasks begins at $FC60. The [transfer comparisons](../analysis/redirect/r2-returns/findings.md) and [alignment review](../analysis/redirect/r3-fixed/findings.md) found no independent entry or fill convention. The $60 could be a separate or vestigial RTS or a spare byte. Revisit if a caller, indexed read or corroborated layout distinguishes these possibilities.
+
+The [coordinate checks](../analysis/r3/check.py) resolve the earlier $47EE question. Adjacent unused-looking values following MenuColorPhases and UpperPromptY remain data with uncertain consumers. Natural entry to every script and some event-specific meanings remain uncertain. EnterStatusOperand still reaches CheckPlayerLimit+1 in PRG 4/5. The alternate PHP adds a stack byte whose disposition remains unexplained. Retain the primary comparison and the [earlier analysis](../analysis/round-2/commentary/uncertainties.md).
+
+The leading overflow path in ApplyDigitDelta copies until Y reaches digitWorkHi ($C9 for the two identified radix rows). Whether normal inputs can reach that much longer copy is unresolved. This is a code behavior question and leaves the physical classification unchanged. Two apparent pairs in ExtraDigitPairs point into ScheduleAddends, but no specific selection path was established for them.

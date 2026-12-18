@@ -1,0 +1,394 @@
+[
+ {
+  "id": "boot-to-board",
+  "milestone": "Boot, title, menu, intro, Earth board",
+  "kind": "natural",
+  "route": "300 idle; start 30; idle 90; start 30; idle 90; start 10; idle 300; start 20; idle 450 (batch2.py natural)",
+  "result": "Title, NEW/LAST/PASSWORD menu, star map intro, THE EARTH, board displayed",
+  "status": "visited",
+  "evidence": [
+   "analysis/round-1/captures/c_natural.png"
+  ]
+ },
+ {
+  "id": "level-00-natural",
+  "milestone": "Earth board move into level $00",
+  "kind": "natural",
+  "route": "from the board: a 8; idle 40; right 20; idle 30; right+down 20; idle 30; a 8; idle 270; then the ATK input cycle",
+  "result": "Level $00 displayed and played for about 420 frames with attacks; not cleared",
+  "status": "visited",
+  "evidence": [
+   "analysis/round-1/captures/c_natural.png"
+  ]
+ },
+ {
+  "id": "level-clear",
+  "milestone": "Clear a side-scrolling level by reaching its end",
+  "kind": "artificial start",
+  "route": "batch2.py nextlvl ($E1 bit 3 forced) and walk (held inputs with life refill)",
+  "result": "nextlvl: still in level 0 after 600 more frames. walk, first input cycle: scroll stuck near 102 at an obstacle. walk, second cycle: level ended and the board returned, but whether by exit or defeat was not isolated. Queued level $08 was not seen starting. Superseded by natural-level-08-clear.",
+  "status": "visited",
+  "evidence": [
+   "analysis/round-1/captures/runs.log"
+  ]
+ },
+ {
+  "id": "level-05",
+  "milestone": "Level $05 (planet index 1)",
+  "kind": "artificial",
+  "route": "artificial: from the board snapshot (made by batch2.py natural) $0158=planet, $0127=player monster, $0159=$05 then $FF, PC=$EBB2, S=$FF, PRG context [x,x,14,15]; tools/levels.py + batch1.py l05",
+  "result": "green machinery area, Mothra; displayed and played about 500-700 frames, not cleared",
+  "status": "visited",
+  "evidence": [
+   "analysis/round-1/captures/b_l05.png"
+  ]
+ },
+ {
+  "id": "level-0f",
+  "milestone": "Level $0F (planet index 3)",
+  "kind": "artificial",
+  "route": "artificial: from the board snapshot (made by batch2.py natural) $0158=planet, $0127=player monster, $0159=$0F then $FF, PC=$EBB2, S=$FF, PRG context [x,x,14,15]; tools/levels.py + batch1.py l0f",
+  "result": "giant battleship, Mothra; displayed and played about 500-700 frames, not cleared",
+  "status": "visited",
+  "evidence": [
+   "analysis/round-1/captures/b_l0f.png"
+  ]
+ },
+ {
+  "id": "level-1f",
+  "milestone": "Level $1F (planet index 6)",
+  "kind": "artificial",
+  "route": "artificial: from the board snapshot (made by batch2.py natural) $0158=planet, $0127=player monster, $0159=$1F then $FF, PC=$EBB2, S=$FF, PRG context [x,x,14,15]; tools/levels.py + batch1.py l1f",
+  "result": "red rock cave, Godzilla; displayed and played about 500-700 frames, not cleared",
+  "status": "visited",
+  "evidence": [
+   "analysis/round-1/captures/b_l1f.png"
+  ]
+ },
+ {
+  "id": "level-27",
+  "milestone": "Level $27 (planet index 7)",
+  "kind": "artificial",
+  "route": "artificial: from the board snapshot (made by batch2.py natural) $0158=planet, $0127=player monster, $0159=$27 then $FF, PC=$EBB2, S=$FF, PRG context [x,x,14,15]; tools/levels.py + batch1.py l27",
+  "result": "red rock variant, Planet X slot, Godzilla; displayed and played about 500-700 frames, not cleared",
+  "status": "visited",
+  "evidence": [
+   "analysis/round-1/captures/b_l27.png"
+  ]
+ },
+ {
+  "id": "level-09-14",
+  "milestone": "Levels $09 and $14",
+  "kind": "artificial",
+  "route": "artificial: from the board snapshot (made by batch2.py natural) $0158=planet, $0127=player monster, $0159=level then $FF, PC=$EBB2, S=$FF, PRG context [x,x,14,15]; tools/levels.py + batch1.py (earlier manual runs)",
+  "result": "Displayed and played briefly; frames viewed, captures not retained",
+  "status": "visited",
+  "evidence": []
+ },
+ {
+  "id": "levels-other",
+  "milestone": "The remaining level indices among $00-$27",
+  "kind": "artificial",
+  "route": "artificial: from the board snapshot (made by batch2.py natural) $0158=planet, $0127=player monster, $0159=level then $FF, PC=$EBB2, S=$FF, PRG context [x,x,14,15]; tools/levels.py + batch1.py any tag",
+  "result": "Not run; levels share one engine and static tables bound all 40 Round 2: all 34 remaining indices started, drew their terrain and scrolled under pad input (miles.py levels).",
+  "status": "visited",
+  "evidence": [
+   "analysis/redirect/r2-a/captures/levels.png",
+   "analysis/redirect/r2-a/levels.log"
+  ]
+ },
+ {
+  "id": "duel-0",
+  "milestone": "Boss duel $80: King Ghidorah",
+  "kind": "artificial",
+  "route": "artificial: from the board snapshot (made by batch2.py natural) $0158=planet, $0127=player monster, $0159=$80 then $FF, PC=$EBB2, S=$FF, PRG context [x,x,14,15]; tools/levels.py + batch1.py b0",
+  "result": "HUD name and monster displayed; about 260 frames of exchange",
+  "status": "visited",
+  "evidence": [
+   "analysis/round-1/captures/b_b0.png"
+  ]
+ },
+ {
+  "id": "duel-1",
+  "milestone": "Boss duel $81: Mechagodzilla",
+  "kind": "artificial",
+  "route": "artificial: from the board snapshot (made by batch2.py natural) $0158=planet, $0127=player monster, $0159=$81 then $FF, PC=$EBB2, S=$FF, PRG context [x,x,14,15]; tools/levels.py + batch1.py b1",
+  "result": "HUD name and monster displayed; about 260 frames of exchange",
+  "status": "visited",
+  "evidence": [
+   "analysis/round-1/captures/b_b1.png"
+  ]
+ },
+ {
+  "id": "duel-2",
+  "milestone": "Boss duel $82: Hedorah",
+  "kind": "artificial",
+  "route": "artificial: from the board snapshot (made by batch2.py natural) $0158=planet, $0127=player monster, $0159=$82 then $FF, PC=$EBB2, S=$FF, PRG context [x,x,14,15]; tools/levels.py + batch1.py b2",
+  "result": "HUD name and monster displayed; about 260 frames of exchange",
+  "status": "visited",
+  "evidence": [
+   "analysis/round-1/captures/b_b2.png"
+  ]
+ },
+ {
+  "id": "duel-3",
+  "milestone": "Boss duel $83: Gigan",
+  "kind": "artificial",
+  "route": "artificial: from the board snapshot (made by batch2.py natural) $0158=planet, $0127=player monster, $0159=$83 then $FF, PC=$EBB2, S=$FF, PRG context [x,x,14,15]; tools/levels.py + batch1.py b3",
+  "result": "HUD name and monster displayed; about 260 frames of exchange",
+  "status": "visited",
+  "evidence": [
+   "analysis/round-1/captures/b_b3.png"
+  ]
+ },
+ {
+  "id": "duel-4",
+  "milestone": "Boss duel $84: Baragon",
+  "kind": "artificial",
+  "route": "artificial: from the board snapshot (made by batch2.py natural) $0158=planet, $0127=player monster, $0159=$84 then $FF, PC=$EBB2, S=$FF, PRG context [x,x,14,15]; tools/levels.py + batch1.py b4",
+  "result": "HUD name and monster displayed; about 260 frames of exchange",
+  "status": "visited",
+  "evidence": [
+   "analysis/round-1/captures/b_b4.png"
+  ]
+ },
+ {
+  "id": "duel-5",
+  "milestone": "Boss duel $85: Moguera",
+  "kind": "artificial",
+  "route": "artificial: from the board snapshot (made by batch2.py natural) $0158=planet, $0127=player monster, $0159=$85 then $FF, PC=$EBB2, S=$FF, PRG context [x,x,14,15]; tools/levels.py + batch1.py b5",
+  "result": "HUD name and monster displayed; about 260 frames of exchange",
+  "status": "visited",
+  "evidence": [
+   "analysis/round-1/captures/b_b5.png"
+  ]
+ },
+ {
+  "id": "duel-6",
+  "milestone": "Boss duel $86: Varan",
+  "kind": "artificial",
+  "route": "artificial: from the board snapshot (made by batch2.py natural) $0158=planet, $0127=player monster, $0159=$86 then $FF, PC=$EBB2, S=$FF, PRG context [x,x,14,15]; tools/levels.py + batch1.py b6",
+  "result": "HUD name and monster displayed; about 260 frames of exchange",
+  "status": "visited",
+  "evidence": [
+   "analysis/round-1/captures/b_b6.png"
+  ]
+ },
+ {
+  "id": "duel-7",
+  "milestone": "Boss duel $87: Gezora",
+  "kind": "artificial",
+  "route": "artificial: from the board snapshot (made by batch2.py natural) $0158=planet, $0127=player monster, $0159=$87 then $FF, PC=$EBB2, S=$FF, PRG context [x,x,14,15]; tools/levels.py + batch1.py b7",
+  "result": "HUD name and monster displayed; about 260 frames of exchange",
+  "status": "visited",
+  "evidence": [
+   "analysis/round-1/captures/b_b7.png"
+  ]
+ },
+ {
+  "id": "duel-result",
+  "milestone": "Duel finish and return to the board",
+  "kind": "artificial",
+  "route": "batch2.py win: duels $80/Godzilla and $83/Mothra; enemy life ($018C+$0128) held at 1, player life refilled",
+  "result": "Both returned to the board. The natural board-clear transition to the next planet was not tested.",
+  "status": "visited",
+  "evidence": [
+   "analysis/round-1/captures/c_win.png"
+  ]
+ },
+ {
+  "id": "boards-1-7",
+  "milestone": "Boards of planets 1-7",
+  "kind": "artificial",
+  "route": "artificial: from the board snapshot (made by batch2.py natural) $0158=n, $017A=$80, PC=$EAD1; batch2.py boards",
+  "result": "All seven boards displayed and accepted a selection/move input",
+  "status": "visited",
+  "evidence": [
+   "analysis/round-1/captures/c_boards.png"
+  ]
+ },
+ {
+  "id": "game-over",
+  "milestone": "Game over",
+  "kind": "artificial",
+  "route": "batch2.py gameover: level $05 with player life held at 1 and the other monster at 0",
+  "result": "GAME OVER displayed, then the title restarted after Start",
+  "status": "visited",
+  "evidence": [
+   "analysis/round-1/captures/c_gameover.png"
+  ]
+ },
+ {
+  "id": "passwords",
+  "milestone": "Password screen and built-in passwords",
+  "kind": "mixed",
+  "route": "Screen and letter entry by normal inputs (batch2.py password). Passwords written to $0660 then PC=$E5BF (batch2.py pwds)",
+  "result": "S0UND opened the sound test; START T0 END ran the ending; JUP set $0158=2 without its board being shown. Typed with the pad (pw.py): DESTR0Y ALL M0NSTERS puts all ten monsters on Earth at level index 7, both players too; M0NSTER 0 puts only King Ghidorah (cell $26, index 7) there, players at index 0; JUP opens the Jupiter board. The other words were not typed with the pad. Round 2: MAR, SAT, URA, PLU, NEP, X STAR, START, START T0 END and S0UND typed with the pad (miles.py words).",
+  "status": "visited",
+  "evidence": [
+   "analysis/round-1/captures/c_pwds.png",
+   "analysis/redirect/r1-a/captures/pw.png",
+   "analysis/redirect/r1-a/runs.log",
+   "analysis/redirect/r2-a/captures/words.png",
+   "analysis/redirect/r2-a/words.log"
+  ]
+ },
+ {
+  "id": "ending",
+  "milestone": "Ending",
+  "kind": "artificial",
+  "route": "artificial: from the board snapshot (made by batch2.py natural) A=$26, PC=$C0CF (batch2.py ending); also via START T0 END",
+  "result": "Godzilla/defeated-monster scene, Earth rising, then the scrolling \"War is over.\" text. Last sampled frame was still inside the text. Round 2: run to the last screen: epilogue, CAST, monster pages, closing text, THE END, then a permanent wait at 6:B9A7 (miles.py ending).",
+  "status": "visited",
+  "evidence": [
+   "analysis/round-1/captures/c_ending.png",
+   "analysis/redirect/r2-a/captures/ending.png",
+   "analysis/redirect/r2-a/ending.log"
+  ]
+ },
+ {
+  "id": "natural-ending",
+  "milestone": "Ending by leaving Planet X",
+  "kind": "patched start, natural input",
+  "route": "planets.py 7 (recipe of planet-change with planet 7)",
+  "result": "Question accepted, planet became 8 and the ending of bank 6 ran. Not done from power-on: it needs eight boards of play, and the code path is now shown",
+  "status": "visited",
+  "evidence": [
+   "analysis/redirect/r1-a/captures/planets7.png",
+   "analysis/redirect/r1-a/runs.log"
+  ]
+ },
+ {
+  "id": "orphan-3-9CB1",
+  "milestone": "Unreferenced text page 3:9CB1",
+  "kind": "artificial",
+  "route": "artificial: from the board snapshot (made by batch2.py natural) PC=$9CB1, bank 3",
+  "result": "Drew a bordered text page; no natural caller known",
+  "status": "visited",
+  "evidence": [
+   "analysis/round-1/captures/c_orphans.png"
+  ]
+ },
+ {
+  "id": "orphan-7-DCEB",
+  "milestone": "Unreferenced staff roll 7:DCEB",
+  "kind": "artificial",
+  "route": "from the menu snapshot PC=$DCEB",
+  "result": "Only misplaced columns over the menu; none of its opcodes were in the sampled coverage. Setup contract unknown. Settled in r1-a: its text uses ASCII+1 tiles, no CHR page has such a font, and the names belong to another title.",
+  "status": "unavailable",
+  "evidence": [
+   "analysis/round-1/captures/c_orphans.png",
+   "analysis/redirect/r1-a/notes.md"
+  ]
+ },
+ {
+  "id": "natural-level-08-clear",
+  "milestone": "Clear a side-scrolling level by reaching its end",
+  "kind": "natural",
+  "route": "boot.py, then natural.py 7: cursor to cell 1, pick up Mothra, one hex to cell 7, confirm, fly right with B and A. Inputs in natural_inputs.json; replay.py repeats it from power-on",
+  "result": "Level $08 ended at its marker: levelFlags $08, queuePos 1, board returned, Mothra life 57 of 64. Same end state in the replay",
+  "status": "visited",
+  "evidence": [
+   "analysis/redirect/r1-a/captures/natural_level08.png",
+   "analysis/redirect/r1-a/runs.log"
+  ]
+ },
+ {
+  "id": "planet-change",
+  "milestone": "Leave a board for the next planet",
+  "kind": "patched start, natural input",
+  "route": "planets.py 0 3 6: $0158=planet, $0198=terrain-7 cell, monsters 1-11 life 0, PC=$EAD1; then cursor, A, A, A with the pad",
+  "result": "Question shown, accepted; planets 0 to 1, 3 to 4 and 6 to 7 loaded with full life for all monsters. Planets 1, 2, 4 and 5 not run; same code Round 2: planets 1, 2, 4 and 5 also lead to the next one (planets4.py).",
+  "status": "visited",
+  "evidence": [
+   "analysis/redirect/r1-a/captures/planets0.png",
+   "analysis/redirect/r1-a/runs.log",
+   "analysis/redirect/r2-a/captures/planets.png",
+   "analysis/redirect/r2-a/planets4.log"
+  ]
+ },
+ {
+  "id": "planet-change-blocked",
+  "milestone": "Terrain-7 cell with an enemy beside it",
+  "kind": "patched start, natural input",
+  "route": "As planet-change on planet 0 with Moguera alive in cell 37",
+  "result": "The game asks for the fight instead of the next planet",
+  "status": "visited",
+  "evidence": [
+   "analysis/redirect/r1-a/captures/hq_enemy_adjacent.png"
+  ]
+ },
+ {
+  "id": "exit-requests",
+  "milestone": "Exit request bits of $05",
+  "kind": "patched",
+  "route": "exits.py: bit written at 7:EC48 in level $00",
+  "result": "$01 starts the duel in $017E, $02 ends the scene, $10 loads the next planet after the scene, $20 nothing. No natural setter for $01/$10/$20",
+  "status": "visited",
+  "evidence": [
+   "analysis/redirect/r1-a/captures/exits.png",
+   "analysis/redirect/r1-a/runs.log"
+  ]
+ },
+ {
+  "id": "unused-player-3",
+  "milestone": "Player monster 3 (Angilas)",
+  "kind": "patched",
+  "route": "monsters.py: $0127=3 before StartLevel, level $00 and duel $85",
+  "result": "Walks; name ANGILAS; figure drawn from title logo tiles",
+  "status": "visited",
+  "evidence": [
+   "analysis/redirect/r1-a/captures/angilas.png",
+   "analysis/redirect/r1-a/captures/unused_players.png"
+  ]
+ },
+ {
+  "id": "unused-player-2",
+  "milestone": "Player monster 2 (Rodan)",
+  "kind": "patched",
+  "route": "monsters.py, rodan.py, rodan2.py: $0127=2; then also $0400=$0F at 7:D93A; then also $E8=$08",
+  "result": "Plain: the level ends at once. With type $0F: hang in the sprite 0 split. With page $08: flies with three pictures",
+  "status": "visited",
+  "evidence": [
+   "analysis/redirect/r1-a/captures/rodan2.png",
+   "analysis/redirect/r1-a/runs.log"
+  ]
+ },
+ {
+  "id": "password-display",
+  "milestone": "Password display from the board",
+  "kind": "natural",
+  "route": "board snapshot; select; a, b, start, up; select (rt.py password)",
+  "result": "Only Select returns to the board",
+  "status": "visited",
+  "evidence": [
+   "analysis/redirect/r2-a/captures/password.png",
+   "analysis/redirect/r2-a/password.log"
+  ]
+ },
+ {
+  "id": "helper-object",
+  "milestone": "Helper object $34 and its bombs",
+  "kind": "natural and patched",
+  "route": "natural_inputs.json of r1-a from the board snapshot (rt.py natural34); level $00 with placed objects (rt.py helper, helper2)",
+  "result": "Appears in level $08 at scroll 225; no direct harm to the player, but bombing shot-like targets costs him a point",
+  "status": "visited",
+  "evidence": [
+   "analysis/redirect/r2-a/natural34.log",
+   "analysis/redirect/r2-a/helper.log",
+   "analysis/redirect/r2-a/helper2.log"
+  ]
+ },
+ {
+  "id": "duel-level-up",
+  "milestone": "Level-up after a won duel",
+  "kind": "patched",
+  "route": "rt.py tally, levelwatch: duel $83, enemy life 1, experience $F0",
+  "result": "Level 0 to 1, ten-step tally with 1000 points per step",
+  "status": "visited",
+  "evidence": [
+   "analysis/redirect/r2-a/rt2.log",
+   "analysis/redirect/r2-a/levelwatch.log"
+  ]
+ }
+]

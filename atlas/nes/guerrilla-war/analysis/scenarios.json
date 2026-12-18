@@ -1,0 +1,333 @@
+[
+  {
+    "id": "r1-intro",
+    "milestone": "Startup and one-player menu",
+    "route": "+11,109,3 start,90,4 start,180,+3 start,30,+3 a start,40,@menu",
+    "status": "visited",
+    "result": "SNK, revolution, title and menu",
+    "artificial": false,
+    "evidence": [
+      "r1/intro.json",
+      "r1/runintro.png",
+      "r1/routes.log"
+    ],
+    "new_instruction_bytes": 1824,
+    "syntax": "Each decimal frame count replaces all port 1 buttons with those listed, blank releases all. + enables trace during that step. @ saves, < restores with trace clear, = writes hex RAM address then hex values. 100000000 ticks and 60000 ms per step. Snapshot names local. Effective banks per step in routes.log."
+  },
+  {
+    "id": "r1-play",
+    "milestone": "Landing, area 1 movement and both attacks",
+    "route": "<menu,+3 start,30,@boat,+4 start a,30,90 up b,+10 up b,30 up a,80 up right b,+10 up right b,@game",
+    "status": "visited",
+    "result": "Boat intro skipped, jungle, moved and lost a life",
+    "artificial": false,
+    "evidence": [
+      "r1/play.json",
+      "r1/runplay.png",
+      "r1/routes.log"
+    ],
+    "new_instruction_bytes": 6059,
+    "syntax": "Each decimal frame count replaces all port 1 buttons with those listed, blank releases all. + enables trace during that step. @ saves, < restores with trace clear, = writes hex RAM address then hex values. 100000000 ticks and 60000 ms per step. Snapshot names local. Effective banks per step in routes.log."
+  },
+  {
+    "id": "r1-ninth",
+    "milestone": "Area 9 by command selection",
+    "route": "<menu,4 start a,40,+3 a,10,+3 start,82 up b,+8 up b,32 up a,+8 up a",
+    "status": "visited",
+    "result": "Airstrip, enemies, both inputs and scrolling",
+    "artificial": false,
+    "evidence": [
+      "r1/ninth.json",
+      "r1/runninth.png",
+      "r1/routes.log"
+    ],
+    "new_instruction_bytes": 1329,
+    "syntax": "Each decimal frame count replaces all port 1 buttons with those listed, blank releases all. + enables trace during that step. @ saves, < restores with trace clear, = writes hex RAM address then hex values. 100000000 ticks and 60000 ms per step. Snapshot names local. Effective banks per step in routes.log."
+  },
+  {
+    "id": "r1-end",
+    "milestone": "Congratulations",
+    "route": "<game,=08 09,+8,104,+8",
+    "status": "visited",
+    "result": "Mode 0A and victory message",
+    "artificial": true,
+    "evidence": [
+      "r1/end.json",
+      "r1/runend.png",
+      "r1/routes.log"
+    ],
+    "new_instruction_bytes": 453,
+    "syntax": "Each decimal frame count replaces all port 1 buttons with those listed, blank releases all. + enables trace during that step. @ saves, < restores with trace clear, = writes hex RAM address then hex values. 100000000 ticks and 60000 ms per step. Snapshot names local. Effective banks per step in routes.log."
+  },
+  {
+    "id": "r1-late",
+    "milestone": "Area 10 palace",
+    "route": "<game,=0b 08,=08 0d,+8,95 up b,+8 up b,32 up a,+8 up a",
+    "status": "visited",
+    "result": "Mode 10 with $0B=09 and palace columns",
+    "artificial": true,
+    "evidence": [
+      "r1/late.json",
+      "r1/runlate.png",
+      "r1/routes.log"
+    ],
+    "new_instruction_bytes": 125,
+    "syntax": "Each decimal frame count replaces all port 1 buttons with those listed, blank releases all. + enables trace during that step. @ saves, < restores with trace clear, = writes hex RAM address then hex values. 100000000 ticks and 60000 ms per step. Snapshot names local. Effective banks per step in routes.log."
+  },
+  {
+    "id": "r1-pause",
+    "milestone": "Pause, resume and score screen",
+    "route": "<game,+4 start,40,+4 start,30,+3 select,40,+4",
+    "status": "visited",
+    "result": "11 to 10 to 0C, rest and score shown",
+    "artificial": false,
+    "evidence": [
+      "r1/pause.json",
+      "r1/runpause.png",
+      "r1/routes.log"
+    ],
+    "new_instruction_bytes": 759,
+    "syntax": "Each decimal frame count replaces all port 1 buttons with those listed, blank releases all. + enables trace during that step. @ saves, < restores with trace clear, = writes hex RAM address then hex values. 100000000 ticks and 60000 ms per step. Snapshot names local. Effective banks per step in routes.log."
+  },
+  {
+    "id": "r1-selection",
+    "milestone": "selection",
+    "route": "<menu,4 start a,40,@select,3 right,12,3 left,6,3 left,12,3 start,80",
+    "status": "attempted",
+    "result": "Direction changes did not select a later area. Area 1 loaded.",
+    "artificial": false,
+    "evidence": [
+      "r1/begin9.png",
+      "r1/begin9.ram"
+    ],
+    "banks": "Start menu/boat/select 10/11 or game 12/13. End 12/13. Upper 14/15. Frame and RAM inspection only."
+  },
+  {
+    "id": "r1-wrap",
+    "milestone": "wrap",
+    "route": "<select,3 a,10,3 b,10",
+    "status": "visited",
+    "result": "Area 9 then back to 1.",
+    "artificial": false,
+    "evidence": [
+      "r1/optb.png",
+      "r1/optb.ram"
+    ],
+    "banks": "Start menu/boat/select 10/11 or game 12/13. End 10/11. Upper 14/15. Frame and RAM inspection only."
+  },
+  {
+    "id": "r1-skip",
+    "milestone": "skip",
+    "route": "<boat,=39 0f,4 start,100 up b",
+    "status": "attempted",
+    "result": "Boat exit reset the selector. Area 1 remained.",
+    "artificial": true,
+    "evidence": [
+      "r1/last.png",
+      "r1/last.ram"
+    ],
+    "banks": "Start menu/boat/select 10/11 or game 12/13. End 6/7. Upper 14/15. Frame and RAM inspection only."
+  },
+  {
+    "id": "r1-mine",
+    "milestone": "mine",
+    "route": "<game,=0b 03,=08 0d,110 up b,30 up a",
+    "status": "visited",
+    "result": "Area 5, vertical track and moving character.",
+    "artificial": true,
+    "evidence": [
+      "r1/mine.png",
+      "r1/mine.ram"
+    ],
+    "banks": "Start menu/boat/select 10/11 or game 12/13. End 12/13. Upper 14/15. Frame and RAM inspection only."
+  },
+  {
+    "id": "r1-rail",
+    "milestone": "rail",
+    "route": "<game,=0b 05,=08 0d,115 up b,35 up a",
+    "status": "visited",
+    "result": "Area 7, waterway and pickups.",
+    "artificial": true,
+    "evidence": [
+      "r1/rail.png",
+      "r1/rail.ram"
+    ],
+    "banks": "Start menu/boat/select 10/11 or game 12/13. End 12/13. Upper 14/15. Frame and RAM inspection only."
+  },
+  {
+    "id": "r1-boss",
+    "milestone": "boss",
+    "route": "<game,=0b 0e,=08 0d,130 up b,180 up b",
+    "status": "attempted",
+    "result": "Out-of-range record produced corrupted graphics. Exclude from evidence and do not retry.",
+    "artificial": true,
+    "evidence": [
+      "r1/boss2.png",
+      "r1/boss2.ram"
+    ],
+    "banks": "Start menu/boat/select 10/11 or game 12/13. End 2/3. Upper 14/15. Frame and RAM inspection only."
+  },
+  {
+    "id": "r1-palace",
+    "milestone": "palace",
+    "route": "<game,=0b 08,=08 0d,111 up b,40 up a,=05 50,=23 50,=a0 50,=a1 50,110 up b,40 up a",
+    "status": "attempted",
+    "result": "Area 10 page change did not initialize final boss. Need event row and corresponding spawn state.",
+    "artificial": true,
+    "evidence": [
+      "r1/palace2.png",
+      "r1/palace2.ram"
+    ],
+    "banks": "Start menu/boat/select 10/11 or game 12/13. End 12/13. Upper 14/15. Frame and RAM inspection only."
+  },
+  {
+    "id": "r1-victory",
+    "milestone": "victory",
+    "route": "<game,=0b 0f,=08 0d,110",
+    "status": "visited",
+    "result": "Increment to $10 and ending confirmed. No boss completion inferred.",
+    "artificial": true,
+    "evidence": [
+      "r1/victory.png",
+      "r1/victory.ram"
+    ],
+    "banks": "Start menu/boat/select 10/11 or game 12/13. End 10/11. Upper 14/15. Frame and RAM inspection only."
+  },
+  {
+    "id": "r1-story",
+    "milestone": "story",
+    "route": "<game,=08 09,300",
+    "status": "visited",
+    "result": "Victory screen persists.",
+    "artificial": true,
+    "evidence": [
+      "r1/story.png",
+      "r1/story.ram"
+    ],
+    "banks": "Start menu/boat/select 10/11 or game 12/13. End 10/11. Upper 14/15. Frame and RAM inspection only."
+  },
+  {
+    "id": "r1-credits",
+    "milestone": "credits",
+    "route": "<game,=08 09,120,=4d 01,=41 00,=43 00,=4c 00,120,=41 03,=43 00,=4c 00,50",
+    "status": "visited",
+    "result": "Game credit then director and designer screen.",
+    "artificial": true,
+    "evidence": [
+      "r1/staff.png",
+      "r1/staff.ram"
+    ],
+    "banks": "Start menu/boat/select 10/11 or game 12/13. End 10/11. Upper 14/15. Frame and RAM inspection only."
+  },
+  {
+    "id": "r1-over",
+    "milestone": "over",
+    "route": "<game,=08 0e,110",
+    "status": "visited",
+    "result": "Game over message.",
+    "artificial": true,
+    "evidence": [
+      "r1/over.png",
+      "r1/over.ram"
+    ],
+    "banks": "Start menu/boat/select 10/11 or game 12/13. End 4/5. Upper 14/15. Frame and RAM inspection only."
+  },
+  {
+    "id": "r1-redirect-guards",
+    "milestone": "Area 10 guard line",
+    "route": "<late,=02 80 00 da 48 00,=80 00,=a0 01,=c0 50,+5 up b,+12 up b,+12 up b,55 up b,+6 up a,@guards",
+    "status": "visited",
+    "result": "Four state 21 guards in slots 4\u20137. Strength decreased, then player entered return state.",
+    "artificial": true,
+    "evidence": [
+      "redirect/r01-a/play.py",
+      "redirect/r01-a/commands.txt",
+      "redirect/r01-a/play.log",
+      "redirect/r01-a/hits.txt",
+      "redirect/r01-a/results.md",
+      "redirect/r01-a/guards.png",
+      "redirect/r01-a/guards.ram",
+      "redirect/r01-a/guards.json"
+    ],
+    "syntax": "Replay play.py setup through @late then commands.txt in order. r1-intro syntax. Pipe separates steps or !capture commands. Restore clears trace. Port 1 replaced each step. 100000000 operations, 60000 ms max per step. See play.log for effective banks, camera and slots."
+  },
+  {
+    "id": "r1-redirect-boss",
+    "milestone": "Area 10 leader and guard group",
+    "route": "!guards|<late,=02 80 00 da 48 00,=80 00,=a0 01,=c0 50,5 up b,12 up b,@preboss,<preboss,=04 ea 47,=c0 60,+6 up b,+6 up a,24 left b,+4 up b,@boss|!boss",
+    "status": "visited",
+    "result": "Wrapped camera lookahead spawned slot 11 state 22, script DF, cursor 03 and strength 7F. DBD9 fetched twelve times.",
+    "artificial": true,
+    "evidence": [
+      "redirect/r01-a/play.py",
+      "redirect/r01-a/commands.txt",
+      "redirect/r01-a/play.log",
+      "redirect/r01-a/hits.txt",
+      "redirect/r01-a/results.md",
+      "redirect/r01-a/boss.png",
+      "redirect/r01-a/boss.ram",
+      "redirect/r01-a/boss.json"
+    ],
+    "syntax": "Replay play.py setup through @late then commands.txt in order. r1-intro syntax. Pipe separates steps or !capture commands. Restore clears trace. Port 1 replaced each step. 100000000 operations, 60000 ms max per step. See play.log for effective banks, camera and slots."
+  },
+  {
+    "id": "r1-redirect-weak",
+    "milestone": "Leader defeat transition",
+    "route": "<boss,=548 00 00 00,=5ab 01,=80 d0,=a0 00,+10 up b,25 up b,+6 up a,@weak|!weak",
+    "status": "visited",
+    "result": "Cleared guards, set strength 1 and repositioned. Attacks led to state 23 and CDA0 fetches.",
+    "artificial": true,
+    "evidence": [
+      "redirect/r01-a/play.py",
+      "redirect/r01-a/commands.txt",
+      "redirect/r01-a/play.log",
+      "redirect/r01-a/hits.txt",
+      "redirect/r01-a/results.md",
+      "redirect/r01-a/weak.png",
+      "redirect/r01-a/weak.ram",
+      "redirect/r01-a/weak.json"
+    ],
+    "syntax": "Replay play.py setup through @late then commands.txt in order. r1-intro syntax. Pipe separates steps or !capture commands. Restore clears trace. Port 1 replaced each step. 100000000 operations, 60000 ms max per step. See play.log for effective banks, camera and slots."
+  },
+  {
+    "id": "r1-redirect-after",
+    "milestone": "Post-fight animation",
+    "route": "<weak,=5ab 01,+4,50,+4|!scene|80,+6,90,+5|!after",
+    "status": "visited",
+    "result": "Accelerated the new state countdown to 1 and observed the defeated central figure.",
+    "artificial": true,
+    "evidence": [
+      "redirect/r01-a/play.py",
+      "redirect/r01-a/commands.txt",
+      "redirect/r01-a/play.log",
+      "redirect/r01-a/hits.txt",
+      "redirect/r01-a/results.md",
+      "redirect/r01-a/scene.png",
+      "redirect/r01-a/scene.ram",
+      "redirect/r01-a/scene.json",
+      "redirect/r01-a/after.png",
+      "redirect/r01-a/after.ram",
+      "redirect/r01-a/after.json"
+    ],
+    "syntax": "Replay play.py setup through @late then commands.txt in order. r1-intro syntax. Pipe separates steps or !capture commands. Restore clears trace. Port 1 replaced each step. 100000000 operations, 60000 ms max per step. See play.log for effective banks, camera and slots."
+  },
+  {
+    "id": "r1-redirect-victory",
+    "milestone": "Congratulations following encounter",
+    "route": "118,+5,110,+5|!victory",
+    "status": "visited",
+    "result": "Mode 0A at frame 1486. Congratulations names the destroyed leader. Continues directly from previous capture.",
+    "artificial": true,
+    "evidence": [
+      "redirect/r01-a/play.py",
+      "redirect/r01-a/commands.txt",
+      "redirect/r01-a/play.log",
+      "redirect/r01-a/hits.txt",
+      "redirect/r01-a/results.md",
+      "redirect/r01-a/victory.png",
+      "redirect/r01-a/victory.ram",
+      "redirect/r01-a/victory.json"
+    ],
+    "syntax": "Replay play.py setup through @late then commands.txt in order. r1-intro syntax. Pipe separates steps or !capture commands. Restore clears trace. Port 1 replaced each step. 100000000 operations, 60000 ms max per step. See play.log for effective banks, camera and slots."
+  }
+]

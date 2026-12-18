@@ -1,0 +1,179 @@
+[
+ {
+  "id": "attract",
+  "milestone": "Copyright, title and High Scores attract loop",
+  "recipe": "Power on, 330 frames to title; $82=2 forces the timeout to High Scores; $29=$36 skips to the last score row (artificial)",
+  "observed": "Handlers D6D3, F2D1, E02B",
+  "status": "visited",
+  "evidence": [
+   "python3 analysis/tools/scenarios.py attract",
+   "analysis/coverage/attract.json"
+  ]
+ },
+ {
+  "id": "boot",
+  "milestone": "Contestant count, character choice, name entry",
+  "recipe": "Start at title, Right/A, pad movement; $1B set to the backspace/END index of the $C2B8 string (artificial cursor)",
+  "observed": "Name entry and second contestant prompt reached",
+  "status": "visited",
+  "evidence": [
+   "python3 analysis/tools/scenarios.py boot",
+   "analysis/coverage/boot.json"
+  ]
+ },
+ {
+  "id": "twoplayer",
+  "milestone": "Games 1, 2 and 3 of a two-player match",
+  "recipe": "analysis/snapshots/select-2p.json; at square selection set $61/$62 to current player+1, $63=0, $6A=0,$6B=2; at AGREE set $4C=$42^1 for a right answer. Player 2 presses use port 2",
+  "observed": "Scores 500/500/1000 and \"goes for the Car\"",
+  "status": "visited",
+  "evidence": [
+   "python3 analysis/tools/scenarios.py twoplayer",
+   "analysis/coverage/twoplayer.json"
+  ]
+ },
+ {
+  "id": "secret_win",
+  "milestone": "Secret Square found and won",
+  "recipe": "As twoplayer with $60=2, $80=2",
+  "observed": "Holiday prize screen CC30, then play resumes",
+  "status": "visited",
+  "evidence": [
+   "python3 analysis/tools/scenarios.py secret_win",
+   "analysis/coverage/secret_win.json"
+  ]
+ },
+ {
+  "id": "secret_lose",
+  "milestone": "Secret Square lost",
+  "recipe": "As secret_win with $4C=$42",
+  "observed": "Play resumes, no prize",
+  "status": "visited",
+  "evidence": [
+   "python3 analysis/tools/scenarios.py secret_lose",
+   "analysis/coverage/secret_lose.json"
+  ]
+ },
+ {
+  "id": "nodefault",
+  "milestone": "Cannot win by default",
+  "recipe": "$61=$62=1 for the opponent, player 2 answers wrong at square 2",
+  "observed": "\"You can't win by default!\", square stays empty",
+  "status": "visited",
+  "evidence": [
+   "python3 analysis/tools/scenarios.py nodefault",
+   "analysis/coverage/nodefault.json"
+  ]
+ },
+ {
+  "id": "fullboard",
+  "milestone": "Board filled without a line",
+  "recipe": "$61..$69 = 0,2,1,1,1,2,2,1,2; answer last square correctly",
+  "observed": "400/500 awarded per square, next game starts",
+  "status": "visited",
+  "evidence": [
+   "python3 analysis/tools/scenarios.py fullboard",
+   "analysis/coverage/fullboard.json"
+  ]
+ },
+ {
+  "id": "timeout",
+  "milestone": "Answer countdown expires",
+  "recipe": "$06=1,$05=2 at the AGREE prompt",
+  "observed": "\"Out of Time. The answer is\"",
+  "status": "visited",
+  "evidence": [
+   "python3 analysis/tools/scenarios.py timeout",
+   "analysis/coverage/timeout.json"
+  ]
+ },
+ {
+  "id": "tiebreak",
+  "milestone": "Tie-breaker question",
+  "recipe": "$60=3 and scores set so both total 1000",
+  "observed": "Round 4 tie-breaker question reached; correct answer wins the match",
+  "status": "visited",
+  "evidence": [
+   "python3 analysis/tools/scenarios.py tiebreak",
+   "analysis/coverage/tiebreak.json"
+  ],
+  "correction": "Round 1 redirect: the recipe resets $60 to 3 at square selection, so this run shows only the tie-break opening screen and then replays game 3. The claim that a correct answer wins the match is supported by tiebreak_resolve, not by this run"
+ },
+ {
+  "id": "tiebreak_resolve",
+  "milestone": "Tie-breaker answered right and wrong",
+  "recipe": "As tiebreak, but $60 is left at 4 once the tie-breaker starts; $4C=$42^1 for right, $42 for wrong",
+  "observed": "Right: the player asked wins. Wrong: the other player wins. Both fetch $CDF9-$CE01, add $200 and continue to the car round",
+  "status": "visited",
+  "evidence": [
+   "python3 analysis/redirect/round-1-redirect-01/tiebreak.py",
+   "analysis/redirect/round-1-redirect-01/tiebreak-output.txt"
+  ]
+ },
+ {
+  "id": "cpu",
+  "milestone": "Computer opponent",
+  "recipe": "analysis/snapshots/game1-1p.json; $82=8 shortens waits",
+  "observed": "Handler D2FC picks squares, then Thinks and Agrees/Disagrees",
+  "status": "visited",
+  "evidence": [
+   "python3 analysis/tools/scenarios.py cpu",
+   "analysis/coverage/cpu.json"
+  ]
+ },
+ {
+  "id": "cpu_secret",
+  "milestone": "Computer finds the Secret Square",
+  "recipe": "As cpu with $60=2, $80 held at 0",
+  "observed": "BtnTbl_D483 path",
+  "status": "visited",
+  "evidence": [
+   "python3 analysis/tools/scenarios.py cpu_secret",
+   "analysis/coverage/cpu_secret.json"
+  ]
+ },
+ {
+  "id": "carwin",
+  "milestone": "Car round won (ending)",
+  "recipe": "analysis/snapshots/goesforcar-2p.json; $8D=$6A at the key turn",
+  "observed": "Car value added, \"has won the Car\", then High Scores with the new entry",
+  "status": "visited",
+  "evidence": [
+   "python3 analysis/tools/scenarios.py carwin",
+   "analysis/coverage/carwin.json"
+  ]
+ },
+ {
+  "id": "carlose",
+  "milestone": "Car round lost",
+  "recipe": "$8D=($6A+1)%5",
+  "observed": "\"key doesn't fit\", then Continue prompt",
+  "status": "visited",
+  "evidence": [
+   "python3 analysis/tools/scenarios.py carlose",
+   "analysis/coverage/carlose.json"
+  ]
+ },
+ {
+  "id": "carcpu",
+  "milestone": "Computer plays the car round",
+  "recipe": "$40=0 from goesforcar-2p",
+  "observed": "Computer picks key and car, then High Scores",
+  "status": "visited",
+  "evidence": [
+   "python3 analysis/tools/scenarios.py carcpu",
+   "analysis/coverage/carcpu.json"
+  ]
+ },
+ {
+  "id": "cont",
+  "milestone": "Continue Yes/No",
+  "recipe": "analysis/snapshots/continue-prompt.json",
+  "observed": "Yes starts a new match, No shows High Scores",
+  "status": "visited",
+  "evidence": [
+   "python3 analysis/tools/scenarios.py cont",
+   "analysis/coverage/cont.json"
+  ]
+ }
+]

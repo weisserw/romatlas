@@ -1,0 +1,5 @@
+# Round 3 commentary · pass-003
+
+Current-source readability and [editorial review](../../commentary/editorial-audit.md) complete. [Audit](../../commentary/audit.json) passed all 1,365 regions and 1,770 units. [Fresh verification](../../commentary/verification.json) matched input SHA-256 96d43e57eefa0703920b35f65ad3293a3e60e7428203ff51a92433c86a94494a. [Reading copy](../../commentary/reading-after.asm) refreshed. [Progress](../../commentary/progress.md) records the roof page corrections and [prior commentary](../round-2/commentary/). No deferred readability ranges.
+
+[Checkpoint](round3-disassembly.md) accounts for 262,160 bytes including four user-authorized Manual Data bytes of confidence zero at 0x0AF18, 0x18605, 0x1D8A9 and 0x1F98A. Source lines 6827, 17804, 22614 and 27587 preserve [RTS versus spacer uncertainty](../redirect/r2-boundaries/results.md). [Leads](../leads.json) unchanged, four role hypotheses blocked and three verified. No new scenario or execution claim. [Toolkit report](../toolkit-issues.md) records no toolkit issues found.

@@ -1,0 +1,9 @@
+# Round 2 commentary complete • pass-002
+
+The [source](source/game.asm), [symbols](source/symbols.inc) and [refreshed reading copy](reading-after.asm) cover the full image. The [review](review.json) tracks 788 distinct units across 1,423 physical intersections and 1,086 regions. All 18,922 decoded instructions, 39,305 code bytes and 222,855 other bytes are covered. No pending readability ranges. The separate map reports zero unknown bytes.
+
+Preserved [pass-001 commentary](../analysis/round-1/commentary/) intact. The [transfer checks](../analysis/r2/editorial.py) matched the unchanged 1,079 regions by physical extent, type, identity and evidence. They also checked every unit's label and each execution view against its region. Reviewed seven replacements, corrected 21 table locations and replaced table-derived branch labels with effects such as CheckMusicOwnership and WrapRepeatCursor. All 4,046 direct control transfers have symbolic targets.
+
+The [motion dispatch](source/game.asm#L13634) now points directly to [RepeatObjectMotion](source/game.asm#L13837). The [sound phrase boundary](source/game.asm#L6710), [attribute transfer](source/game.asm#L6722), [decoder](source/game.asm#L6749), [cursor prefix](source/game.asm#L6827) and [DAC sample](source/game.asm#L6839) explain the mixed contents of PRG 05. Both text copies share names for the cursor, spacing, blank rows and control tokens. [Uncertainties](uncertainties.md) distinguish the assisted motion observation from normal play and the fragment from the complete PRG 02 decoder. No new structural leads.
+
+[Editorial audit](audit.json) passed. [Fresh rebuild](verification.json) was byte-identical to SHA-256 95fff1464595e45dd36db814ace2d1d79905749db7d653fbfc7d8fed0109f869. Both frozen references match the current map and state at SHA-256 d3aee7936f08c66c6381b9287fd858036f0c70e87b20b1502869d74eff4fab95. No toolkit issues found. See the [report](../analysis/toolkit-issues.md).

@@ -1,0 +1,105 @@
+[
+  {
+    "milestone": "Title and first mission",
+    "status": "visited",
+    "route": "From emulator.start with trace clear, P1 neutral 180 frames, Start 7 during logo, neutral 28, Start 5, neutral 100 + 145. Snapshot field at 465. P2 always neutral. Buttons replace prior state. Each step max_operations 100000000 timeout_ms 60000, trace off except indicated samples.",
+    "result": "First Start too early. Second starts the briefing with the title choice unchanged.",
+    "evidence": [
+      "r1/title.png",
+      "r1/after.png",
+      "r1/field.png"
+    ]
+  },
+  {
+    "milestone": "Beach landing and movement",
+    "status": "visited",
+    "route": "From field, trace Instruction aggregates for 3 up+b+a, disable for 210 up+b then 80 a. Snapshot s1 at 758 [1,13,14,15]. Trace 2 up+b. Restore s1 and clear trace, 225 up+b untraced then 3 up+right+a+b traced. Save s1live, restore and clear, 210 up+b untraced then 4 up+b+a traced.",
+    "result": "Mission animation, parachute, then beach combat and active HUD. 1089 physical starts in natural, 1688 cumulative in s1, 2135 and 2808 in later separate samples.",
+    "evidence": [
+      "r1/natural.json",
+      "r1/s1.json",
+      "r1/s1.png",
+      "r1/s1action.json",
+      "r1/run.json",
+      "r1/runa.png"
+    ]
+  },
+  {
+    "milestone": "Stage 3",
+    "status": "visited",
+    "route": "Restore clean s1, clear trace, emulator.memory.write RAM $96=2 and $97=$38, then 63 up+b untraced, 3 right+a+b traced, save L3. Restore, clear, 225 up+b untraced then 3 up+right+a+b traced, save L3live.",
+    "result": "Artificial. Stage setup [bank 8,1,14,15] and 440 ROM starts, then $97=$0C. Sand and ladder with HUD and object loop.",
+    "evidence": [
+      "r1/level3.json",
+      "r1/L3action.json",
+      "r1/L3fire.png"
+    ]
+  },
+  {
+    "milestone": "Stage 6",
+    "status": "visited",
+    "route": "Restore clean s1, clear trace, emulator.memory.write RAM $96=5 and $97=$38, then 63 up+b untraced, 3 right+a+b traced, save L6. Restore, clear, 225 up+b untraced then 3 up+right+a+b traced, save L6live.",
+    "result": "Artificial. Stage setup [bank 11,1,14,15] and 440 ROM starts, then $97=$0C. Green platform with HUD and object loop.",
+    "evidence": [
+      "r1/level6.json",
+      "r1/L6action.json",
+      "r1/L6fire.png"
+    ]
+  },
+  {
+    "milestone": "Stage 7",
+    "status": "visited",
+    "route": "Restore clean s1, clear trace, emulator.memory.write RAM $96=6 and $97=$38, then 63 up+b untraced, 3 right+a+b traced, save L7. Restore, clear, 225 up+b untraced then 3 up+right+a+b traced, save L7live.",
+    "result": "Artificial. Stage setup [bank 12,1,14,15] and 440 ROM starts, then $97=$0C. Mechanical interior with HUD and object loop.",
+    "evidence": [
+      "r1/level7.json",
+      "r1/L7action.json",
+      "r1/L7fire.png"
+    ]
+  },
+  {
+    "milestone": "Stage 7 encounter",
+    "status": "visited",
+    "route": "Restore L7live at 1052 [1,2,14,15], clear, write $5C=8, 80 up+b untraced then 3 a+b+right traced.",
+    "result": "Artificial multi-object encounter. Event handler advanced from physical $13821 to $139A3 and two mechanical assemblies appear. No defeat or normal boss route claimed.",
+    "evidence": [
+      "r1/boss.json",
+      "r1/boss2.png"
+    ]
+  },
+  {
+    "milestone": "Victory scroll",
+    "status": "visited",
+    "route": "Restore L7live, clear, set $97=$8C, neutral 165 then trace A 2. Restore again, clear, same edit, neutral 300 then trace neutral 3.",
+    "result": "Artificial ending. First sample black during scroll setup, next shows congratulations. Both fetch in bank 2 $AA9F onward with [4,2,14,15]. Staff and THE END text present statically, last screen not awaited.",
+    "evidence": [
+      "r1/ending.json",
+      "r1/epilogue.json",
+      "r1/epilogue2.png"
+    ]
+  },
+  {
+    "milestone": "Remaining stage permutations and two players",
+    "status": "deferred",
+    "route": "Not repeated.",
+    "result": "Representative transitions, mechanics and ending covered, full physical structure assigned. Natural advancement, stage 2/4/5 presentations and two-player differences untested.",
+    "evidence": [
+      "r1/run.json"
+    ]
+  },
+  {
+    "milestone": "Stage 2 paired motion test",
+    "status": "visited",
+    "route": "From start P2 neutral, P1 neutral 180, Start 7, neutral 28, Start 5, neutral 100+145, Up+B+A 3, Up+B 210, A 80, trace off. Save and restore s1 at 758. Write RAM $96=1 $97=$38. Up+B 63, Right+A+B 3, Up+B 225, Up+Right+A+B 3. Save and restore stage2 at 1052 [1,2,14,15]. Write $38=$CE $39=$83 $77=0 $078C=1 (screen XOR 1). Trace Instruction aggregates capacity 0, Right+A+B 5 frames, then restore stage2 and s1. Steps use max_operations 100000000 timeout_ms 60000, clear trace on restore. Reproduce via python3 analysis/redirect/r1-motion/visit.py < analysis/redirect/r1-motion/trigger.py in separate output directory by changing rpc.D.",
+    "result": "Artificial. Mechanical scenery with pipes and HUD. Two type $13 objects appeared at opposite edges and left $B487 continuations. 3691 contextual roots, zero aggregate drops, 43297 detail drops by design. All three disputed instructions fetched.",
+    "evidence": [
+      "redirect/r1-motion/visit.py",
+      "redirect/r1-motion/trigger.py",
+      "redirect/r1-motion/run.log",
+      "redirect/r1-motion/stage2.png",
+      "redirect/r1-motion/spawn.png",
+      "redirect/r1-motion/sample.json",
+      "redirect/r1-motion/check.log"
+    ]
+  }
+]

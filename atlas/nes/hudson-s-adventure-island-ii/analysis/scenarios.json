@@ -1,0 +1,358 @@
+[
+  {
+    "id": "boot",
+    "milestone": "Title, world map, island map, item select, first stage",
+    "inputs": "natural",
+    "route": "python3 scripts/natural.py (power-on, START, START, A, START)",
+    "observed": "reaches play state 02/05 in stage 15",
+    "evidence": [
+      "analysis/captures/nat.png"
+    ],
+    "status": "visited"
+  },
+  {
+    "id": "walk",
+    "milestone": "Ordinary play in the first stage",
+    "inputs": "natural",
+    "route": "python3 scripts/special.py walk",
+    "observed": "running, jumping, eggs, fruit and enemies; stage not finished",
+    "evidence": [
+      "analysis/captures/sp_walk.png"
+    ],
+    "status": "visited"
+  },
+  {
+    "id": "demo",
+    "milestone": "Attract mode",
+    "inputs": "natural",
+    "route": "python3 scripts/special.py demo (no input for 3600 frames)",
+    "observed": "first demo (stage 0B) plays recorded input, then returns to the title",
+    "evidence": [
+      "analysis/captures/sp_demo.png"
+    ],
+    "status": "visited"
+  },
+  {
+    "id": "worldselect",
+    "milestone": "World select",
+    "inputs": "natural",
+    "route": "python3 scripts/special.py worldselect / worldpick (title: Right Left Right Left A B A B, then A)",
+    "observed": "code opens WORLD SELECT MODE (state 0B/0E). START does not confirm; Down, Down, A goes to the world map at Desert Island",
+    "evidence": [
+      "analysis/captures/sp_worldselect.png",
+      "analysis/captures/sp_worldpick.png"
+    ],
+    "status": "visited"
+  },
+  {
+    "id": "pause",
+    "milestone": "Pause and resume",
+    "inputs": "natural",
+    "route": "python3 scripts/special.py pause",
+    "observed": "pause entered and left",
+    "evidence": [
+      "analysis/captures/sp_pause.png"
+    ],
+    "status": "visited"
+  },
+  {
+    "id": "stages",
+    "milestone": "All stage ids 00-57",
+    "inputs": "RAM-patched",
+    "route": "python3 scripts/tour.py all 00-0f 10-1f 20-2f 30-3f 40-4f 50-5e: $D2=id, $8C/$8D=02/00, $70/$71=0A/04",
+    "observed": "each id loads and accepts about 50 frames of movement, jump and attack; only opening screens were played",
+    "evidence": [
+      "analysis/captures/tour_all_00-0f.png",
+      "analysis/captures/tour_all_10-1f.png",
+      "analysis/captures/tour_all_20-2f.png",
+      "analysis/captures/tour_all_30-3f.png",
+      "analysis/captures/tour_all_40-4f.png",
+      "analysis/captures/tour_all_50-5e.png"
+    ],
+    "status": "visited"
+  },
+  {
+    "id": "mounts",
+    "milestone": "Skateboard and four dinosaurs",
+    "inputs": "RAM-patched",
+    "route": "python3 scripts/special.py dinos ($7C=10,20,30,40,50 at stage load)",
+    "observed": "all five ride, jump and attack",
+    "evidence": [
+      "analysis/captures/sp_dinos.png"
+    ],
+    "status": "visited"
+  },
+  {
+    "id": "bosses",
+    "milestone": "Boss of each of the eight islands",
+    "inputs": "RAM-patched",
+    "route": "python3 scripts/special.py bosskill ($D0=w, stage 4F+w, $F8=1, $07D5=1, boss HP set to 1)",
+    "observed": "boss on screen in all eight stages",
+    "evidence": [
+      "analysis/captures/sp_bosskill.png",
+      "analysis/captures/runs.log"
+    ],
+    "status": "visited"
+  },
+  {
+    "id": "boss-defeat",
+    "milestone": "Boss defeat",
+    "inputs": "RAM-patched",
+    "route": "python3 scripts/special.py bosskill2 (worlds 1, 5, 8; HP and player position patched)",
+    "observed": "bosses 1 and 5 die through the game path and the world map follows; boss 8 reached its second object (id 91) and was not finished",
+    "evidence": [
+      "analysis/captures/sp_bosskill2.png",
+      "analysis/captures/runs.log"
+    ],
+    "status": "visited"
+  },
+  {
+    "id": "gameover",
+    "milestone": "Life lost, game over, continue",
+    "inputs": "RAM-patched",
+    "route": "python3 scripts/special.py death / lifelost ($07D3=0, $07D2=2 or 0)",
+    "observed": "life lost returns to the island map; last life shows GAME OVER then the title; CONTINUE with Left held reaches the world map",
+    "evidence": [
+      "analysis/captures/sp_death.png",
+      "analysis/captures/sp_lifelost.png"
+    ],
+    "status": "visited"
+  },
+  {
+    "id": "clear",
+    "milestone": "Stage clear and choose-an-egg room",
+    "inputs": "RAM-patched",
+    "route": "python3 scripts/special.py clear2 ($3E=1, $0610=F4, $0527 held at 0) / egg ($D2=58)",
+    "observed": "energy tally, fade, choose-an-egg room; in the egg run the room ends and the island map resumes (the egg pick itself was not captured). The pick is captured in stage-chain",
+    "evidence": [
+      "analysis/captures/sp_clear2.png",
+      "analysis/captures/sp_egg.png"
+    ],
+    "status": "visited"
+  },
+  {
+    "id": "rooms",
+    "milestone": "Warp room and secret item room",
+    "inputs": "RAM-patched",
+    "route": "python3 scripts/special.py rooms ($8C/$8D=06/00 and 07/00)",
+    "observed": "skip-this-island question, YES leads to the world map; secret room gives an item. The later item-room frames are black apart from the player because no valid return stage was saved",
+    "evidence": [
+      "analysis/captures/sp_rooms.png"
+    ],
+    "status": "visited"
+  },
+  {
+    "id": "ending",
+    "milestone": "Final win, ending and credits",
+    "inputs": "RAM-patched",
+    "route": "python3 scripts/special.py finalwin / ending / bosswin2 (main state 04 or 05; or $07CF=FF with $71=0E in world 8)",
+    "observed": "congratulations scene, beach scene and full staff roll to PRESENTED BY HUDSON SOFT",
+    "evidence": [
+      "analysis/captures/sp_finalwin.png",
+      "analysis/captures/sp_ending.png",
+      "analysis/captures/sp_bosswin2.png"
+    ],
+    "status": "visited"
+  },
+  {
+    "id": "debug",
+    "milestone": "Built-in test mode, scene select and debug world select",
+    "inputs": "RAM-patched",
+    "route": "python3 scripts/special.py debug (main states 0C and 0B)",
+    "observed": "TEST MODE menu, object and CHR viewers, sound screen, SCENE SELECT MODE and debug WORLD SELECT MODE ran",
+    "evidence": [
+      "analysis/captures/sp_debug.png"
+    ],
+    "status": "visited"
+  },
+  {
+    "id": "stage-ids-60-7e",
+    "milestone": "Stage ids 60-7E forced into play",
+    "inputs": "RAM-patched",
+    "route": "tour.py 60-70 72-7e",
+    "observed": "the 96-entry handler table B:A3E9 is overrun and execution leaves real code; 40 such records were discarded by scripts/cleancov.py. These ids are backdrops used by the map and item-select states",
+    "evidence": [
+      "analysis/captures/runs.log"
+    ],
+    "status": "unavailable: out of contract"
+  },
+  {
+    "id": "boss8-finish",
+    "milestone": "Defeat of boss 8 second object",
+    "inputs": "RAM-patched",
+    "route": "python3 analysis/redirect/r1-semantics/scenes.py boss8 ($D0=8, stage 57, $F8=1, $07D5=1; player placed beside the boss, B pressed every 10 frames)",
+    "observed": "both forms beaten with real axe hits (32 and 64 hit points); princess scene, then ending state 05. Earlier result: not completed (bosskill2)",
+    "evidence": [
+      "analysis/redirect/r1-semantics/boss8-run.log",
+      "analysis/redirect/r1-semantics/captures/sc_boss8.png"
+    ],
+    "status": "visited"
+  },
+  {
+    "id": "full-traversal",
+    "milestone": "Complete traversal of later stages, natural warps and hidden eggs",
+    "inputs": "natural",
+    "route": "-",
+    "observed": "only opening screens sampled in natural play; warps, hidden eggs and the stage-to-stage chain now run with patched starts (round 3 scenarios)",
+    "evidence": [],
+    "status": "deferred: complete natural play only; slow by input and no classification question depends on it"
+  },
+  {
+    "id": "object-pictures",
+    "milestone": "Pictures of object ids",
+    "inputs": "RAM-patched",
+    "route": "python3 analysis/redirect/r1-semantics/pics.py <sheet> <id>[:stage] ... (slot 4 filled from the definition)",
+    "observed": "nearly all ids seen; list in objects.json",
+    "evidence": [
+      "analysis/redirect/r1-semantics/captures/objects_a.png",
+      "analysis/redirect/r1-semantics/captures/objects_b.png",
+      "analysis/redirect/r1-semantics/captures/objects_d.png",
+      "analysis/redirect/r1-semantics/captures/objects_e.png",
+      "analysis/redirect/r1-semantics/captures/objects_g.png",
+      "analysis/redirect/r1-semantics/captures/objects_h.png",
+      "analysis/redirect/r1-semantics/captures/objects_i.png"
+    ],
+    "status": "visited"
+  },
+  {
+    "id": "boss-identities",
+    "milestone": "All nine bosses and the companions",
+    "inputs": "RAM-patched",
+    "route": "python3 analysis/redirect/r1-semantics/zoom.py bosses; python3 analysis/redirect/r1-semantics/scenes.py boss3",
+    "observed": "nine boss forms, red, blue, pteranodon and swimming elasmosaurus companions. Boss 3 appears only after the camera lock",
+    "evidence": [
+      "analysis/redirect/r1-semantics/captures/zoom_bosses.png",
+      "analysis/redirect/r1-semantics/captures/sc_boss3.png"
+    ],
+    "status": "visited"
+  },
+  {
+    "id": "title-cast",
+    "milestone": "Title intro for each demo number",
+    "inputs": "RAM-patched",
+    "route": "python3 analysis/redirect/r1-semantics/zoom.py title ($45=0-3)",
+    "observed": "sleeping hero, coconut, egg chase, four mounts",
+    "evidence": [
+      "analysis/redirect/r1-semantics/captures/zoom_title.png"
+    ],
+    "status": "visited"
+  },
+  {
+    "id": "death-poses",
+    "milestone": "Three death poses and island 8 map",
+    "inputs": "RAM-patched",
+    "route": "python3 analysis/redirect/r1-semantics/zoom.py misc ($76=1-3; state 01/08 with $D0=8)",
+    "observed": "normal, burnt and icicle poses; water bird on the island 8 lake",
+    "evidence": [
+      "analysis/redirect/r1-semantics/captures/zoom_misc.png"
+    ],
+    "status": "visited"
+  },
+  {
+    "id": "keys",
+    "milestone": "Keys from hidden eggs",
+    "inputs": "RAM-patched",
+    "route": "python3 analysis/redirect/r1-semantics/scenes.py key (object 86 or 88 placed on the player)",
+    "observed": "the key calls a cloud or platform that lifts the player; the scene change was not awaited. Awaited in round 3, see hidden-egg-bonus, hidden-egg-item-room and hidden-egg-warp-room",
+    "evidence": [
+      "analysis/redirect/r1-semantics/captures/sc_key.png"
+    ],
+    "status": "visited"
+  },
+  {
+    "id": "r2-claims",
+    "milestone": "Comment claims measured frame by frame",
+    "inputs": "RAM-patched",
+    "route": "python3 analysis/redirect/r2-review/checks.py energy eggplant fairy stone food clearbonus life hover spring blue trapped paths bubble armed octopusfrog sound bossenergy",
+    "observed": "17 checks of timings, scores, energy, motion and sound; see runtime.log",
+    "evidence": [
+      "analysis/redirect/r2-review/runtime.log"
+    ],
+    "status": "visited"
+  },
+  {
+    "id": "elasmosaurus-land",
+    "milestone": "Elasmosaurus beside the player in boss stages without water",
+    "inputs": "RAM-patched",
+    "route": "python3 analysis/redirect/r2-review/checks.py elasmo ($7C=50, boss stages 50, 51, 54)",
+    "observed": "land form 55 walks and jumps in stages 50 and 54; in stage 51 it becomes 73 in the water",
+    "evidence": [
+      "analysis/redirect/r2-review/captures/elasmosaurus_land.png"
+    ],
+    "status": "visited"
+  },
+  {
+    "id": "odd-objects",
+    "milestone": "Objects 28, 2E, 38 in motion",
+    "inputs": "RAM-patched",
+    "route": "python3 analysis/redirect/r2-review/checks.py odd3 (stage 3B, object placed in slot 4)",
+    "observed": "28 creeps and arches, 2E moves up and down, 38 swells and shoots",
+    "evidence": [
+      "analysis/redirect/r2-review/captures/ids_28_2E_38.png"
+    ],
+    "status": "visited"
+  },
+  {
+    "id": "hidden-egg-bonus",
+    "milestone": "Hidden egg, key, lift, bonus area and return",
+    "inputs": "RAM-patched",
+    "route": "python3 analysis/redirect/r3-acceptance/flows.py egg 01 0c 17 and egg 03 5c 17; stage loaded through ReturnStage/ReturnScreen, player placed at the egg (AirState 8, JumpPhase $4F) and at the key",
+    "observed": "the eggs of the spawn lists of stages 01 and 03 hatch a key, the cloud lifts the player, stages 59 and 5E load and accept play; falling out by ordinary input returns to the saved screen, costs no life and the used egg does not come back. egg 07 3f 0f failed: the egg lay just outside the start view",
+    "evidence": [
+      "analysis/redirect/r3-acceptance/eggs.log",
+      "analysis/redirect/r3-acceptance/egg_b.log",
+      "analysis/redirect/r3-acceptance/captures/r3_egg01_.png",
+      "analysis/redirect/r3-acceptance/captures/r3_egg03_.png"
+    ],
+    "status": "visited"
+  },
+  {
+    "id": "hidden-egg-item-room",
+    "milestone": "Hidden egg to the item room with the bees and back",
+    "inputs": "RAM-patched",
+    "route": "python3 analysis/redirect/r3-acceptance/flows.py egg 20 4d 13; stage loaded through ReturnStage/ReturnScreen, player placed at the egg (AirState 8, JumpPhase $4F) and at the key",
+    "observed": "room 5A gives gift 9 (bees), then play returns to stage 20; BeeRoomFound and ItemRoomVisited are set",
+    "evidence": [
+      "analysis/redirect/r3-acceptance/eggs.log",
+      "analysis/redirect/r3-acceptance/captures/r3_egg20_.png"
+    ],
+    "status": "visited"
+  },
+  {
+    "id": "hidden-egg-warp-room",
+    "milestone": "Hidden egg to the warp room, answers NO and YES",
+    "inputs": "RAM-patched",
+    "route": "python3 analysis/redirect/r3-acceptance/flows.py egg 21 49 13 no / yes; stage loaded through ReturnStage/ReturnScreen, player placed at the egg (AirState 8, JumpPhase $4F) and at the key",
+    "observed": "NO returns to stage 21; YES goes through the boss-beaten step to the world map and walks to the next island in 128 frames. Answers given by pad",
+    "evidence": [
+      "analysis/redirect/r3-acceptance/eggs.log",
+      "analysis/redirect/r3-acceptance/captures/r3_egg21_no.png",
+      "analysis/redirect/r3-acceptance/captures/r3_egg21_yes.png"
+    ],
+    "status": "visited"
+  },
+  {
+    "id": "stage-chain",
+    "milestone": "Goal, tally, egg round pick, island walk, item screen, next stage",
+    "inputs": "RAM-patched",
+    "route": "python3 analysis/redirect/r3-acceptance/flows.py chain 15 8 (stage 15 loaded at its last screen, invulnerable on the way to the goal, player placed on the egg of slot 8)",
+    "observed": "goal reached by walking; energy tally; node 18 marked F0; egg of one life picked (3 to 4 lives); walk from node 18 to 11; item screen; stage 00 starts. First attempt from one screen earlier died and is kept",
+    "evidence": [
+      "analysis/redirect/r3-acceptance/chain.log",
+      "analysis/redirect/r3-acceptance/chain-attempt1.log",
+      "analysis/redirect/r3-acceptance/captures/r3_chain15_8.png"
+    ],
+    "status": "visited"
+  },
+  {
+    "id": "continue-bees",
+    "milestone": "CONTINUE with and without bees and a held direction",
+    "inputs": "RAM-patched",
+    "route": "python3 analysis/redirect/r3-acceptance/flows.py cont (last life, energy 0, stock 1-5, BeeRoomFound patched)",
+    "observed": "the stock survives only with both; world 3 is kept in all three cases",
+    "evidence": [
+      "analysis/redirect/r3-acceptance/cont.log"
+    ],
+    "status": "visited"
+  }
+]

@@ -1,0 +1,184 @@
+[
+  {
+    "id": "SCN-00",
+    "milestone": "Input note",
+    "route": "emulator.input needs {buttons:[...],port:1}. N/M means hold N frames, release M frames. Any $ write below is an artificial debugger edit, not natural reachability.",
+    "result": "convention",
+    "status": "visited",
+    "evidence": [
+      "analysis/progress.md#round-1-disassembly"
+    ]
+  },
+  {
+    "id": "SCN-01",
+    "milestone": "Boot, legal, Sony and title screens, top ten",
+    "route": "Reset; run 980 frames without input.",
+    "result": "Legal screen, title, Sony logo and top-ten attract loop seen. Natural.",
+    "status": "visited",
+    "evidence": [
+      "analysis/progress.md#round-1-disassembly"
+    ]
+  },
+  {
+    "id": "SCN-02",
+    "milestone": "Level 1 start (INGAME)",
+    "route": "From the attract loop: Start 5/60 (intro text), Start 5/120.",
+    "result": "Level 1 intro text, then bank 0 room 8 at x=68 y=192. Natural.",
+    "status": "visited",
+    "evidence": [
+      "analysis/progress.md#round-1-disassembly"
+    ]
+  },
+  {
+    "id": "SCN-03",
+    "milestone": "Pause screen, sound option, resume",
+    "route": "INGAME: Start 4/25; Select 4/10 twice; Start 4/20.",
+    "result": "Pause screen; option text changed; game resumed. Natural.",
+    "status": "visited",
+    "evidence": [
+      "analysis/progress.md#round-1-disassembly"
+    ]
+  },
+  {
+    "id": "SCN-04",
+    "milestone": "Quit from pause",
+    "route": "INGAME: Start 4/20; A+B 6/60.",
+    "result": "Returned to the title. Natural.",
+    "status": "visited",
+    "evidence": [
+      "analysis/progress.md#round-1-disassembly"
+    ]
+  },
+  {
+    "id": "SCN-05",
+    "milestone": "Life loss",
+    "route": "INGAME: $044B=$FF; 120 frames.",
+    "result": "Lives 5 to 4, level reloaded.",
+    "status": "visited",
+    "evidence": [
+      "analysis/progress.md#round-1-disassembly"
+    ]
+  },
+  {
+    "id": "SCN-06",
+    "milestone": "Game over and continue",
+    "route": "INGAME: $F2=1, $044B=$FF; 220 frames; Start 5/120; A 5/120.",
+    "result": "GAME OVER, continue countdown, continues 3 to 2, lives reset to 3.",
+    "status": "visited",
+    "evidence": [
+      "analysis/progress.md#round-1-disassembly"
+    ]
+  },
+  {
+    "id": "SCN-07",
+    "milestone": "High-score name entry",
+    "route": "INGAME: $F2=1, $F9=0, $EF-$F1=09 00 00, $044B=$FF; 60 frames; Start 5/100; Up/Right 4/6; Start 4/120.",
+    "result": "90000 inserted in first place, letters edited, returned to title.",
+    "status": "visited",
+    "evidence": [
+      "analysis/progress.md#round-1-disassembly"
+    ]
+  },
+  {
+    "id": "SCN-08",
+    "milestone": "Title cheat",
+    "route": "At title/attract: Up,Up,Left,Left,Right,Left,Down,Select, each 3/4.",
+    "result": "$F5=8, $F6=$FF. Natural inputs.",
+    "status": "visited",
+    "evidence": [
+      "analysis/progress.md#round-1-disassembly"
+    ]
+  },
+  {
+    "id": "SCN-09",
+    "milestone": "All gameplay rooms",
+    "route": "For bank0 rooms 0-4,8,9; bank1 0-8; bank2 2-7; bank3 0-7,11; bank4 5,7: Start from INGAME, then write room request: $0232=entry, $0233=bank, then $0231=room; run 90 frames untraced. Then traced: move player x ($57/$58) in steps of 420 px (y $59/$5A in steps of 150 for vertical rooms), $F2/$F3=5/$FF, and at each position four 8-frame inputs cycling Right, Right+A, B, Down, Down+B, Up, Left, Left+A, Up+B.",
+    "result": "All 33 rooms loaded and ran with their enemies.",
+    "status": "visited",
+    "evidence": [
+      "analysis/progress.md#round-1-disassembly"
+    ]
+  },
+  {
+    "id": "SCN-10",
+    "milestone": "Level 1 end",
+    "route": "Request bank 4 room 7; $57/$58=$A0/$01; 60 frames; find slot k with object $0A in $8D+k; write $AD+k=1; 240 frames; Start 5/100; Start 5/160.",
+    "result": "Object timer requested bank 4 room 13; congratulations text, horse picture, level 2 intro; $73=1.",
+    "status": "visited",
+    "evidence": [
+      "analysis/progress.md#round-1-disassembly"
+    ]
+  },
+  {
+    "id": "SCN-11",
+    "milestone": "Level 2 end",
+    "route": "$73=1; request bank 2 room 7; $57-$5A=10 06 B0 00; 290 frames; Start 5/100; Start 5/160.",
+    "result": "Codex pedestal scene, congratulations text, level 3 intro; $73=2.",
+    "status": "visited",
+    "evidence": [
+      "analysis/progress.md#round-1-disassembly"
+    ]
+  },
+  {
+    "id": "SCN-12",
+    "milestone": "Level 3 end, ending and top ten",
+    "route": "$73=2; request bank 3 room 0; 20 frames; free slot 0: $AD=1, $B5=0, $BD=0, $A5=8, $0200/1=80 00, $0210/1=80 00, $0220/1=0, then $8D=$3A; run up to 720 frames; 150 frames; Start 5/100; Start 5/100; Start 5/160.",
+    "result": "Bank 4 room 15 requested; crystal text, crystal picture, ending text, top ten; $73=3. The defeat object was injected, the machine was not beaten by play.",
+    "status": "visited",
+    "evidence": [
+      "analysis/progress.md#round-1-disassembly"
+    ]
+  },
+  {
+    "id": "SCN-13",
+    "milestone": "Natural completion of a level",
+    "route": "Not attempted: rooms were reached by the supported room-request path.",
+    "result": "No level was walked from start to end. Every room transition is now exercised separately (SCN-15), so a full walkthrough would add route order only.",
+    "status": "deferred",
+    "evidence": [
+      "analysis/progress.md#round-1-disassembly"
+    ]
+  },
+  {
+    "id": "SCN-14",
+    "milestone": "Bank 1 room 6 by natural route",
+    "route": "None exists; see LEAD-001.",
+    "result": "Closed static room graph does not reach the room. Requested directly, its pipe slide leads to bank 0 room 9 entry 0.",
+    "status": "unavailable",
+    "evidence": [
+      "analysis/leads.json",
+      "analysis/redirect/r1-a1/reach.txt"
+    ]
+  },
+  {
+    "id": "SCN-15",
+    "milestone": "Every live room exit",
+    "route": "For each room: request it, clear objects, place the player inside the exit area with motion in its direction (or Up at a door). Script: exit_sweep.py. Artificial positions.",
+    "result": "103 of 103 exits fired. 102 gave the exact room and entry. Bank 3 room 4 record 4 gave entry 0 instead of 1, because the test point also lies inside record 1, which comes first.",
+    "status": "visited",
+    "evidence": [
+      "analysis/redirect/r1-a1/exit-sweep.txt",
+      "analysis/redirect/r1-a1/exit_sweep.py"
+    ]
+  },
+  {
+    "id": "SCN-16",
+    "milestone": "Contact bugs",
+    "route": "INGAME; inject object $2A, or $12 with a punch, beside the player. Script: bug_checks.py. Artificial state.",
+    "result": "Plate: damage without knockback, stray write to slot 2X. Biker: punch ignored when slot 0 state is nonzero.",
+    "status": "visited",
+    "evidence": [
+      "analysis/redirect/r1-a1/bug-checks.txt"
+    ]
+  },
+  {
+    "id": "SCN-17",
+    "milestone": "Falling speed, hover soldier frames, crate at a wall, distant spawning",
+    "route": "INGAME; inject objects $1E, $31 and $06, then enter rooms normally for spawning. Script: analysis/redirect/r2-a1/bug_checks.py. Artificial state except spawning, where only the room was requested by RAM edit.",
+    "result": "Fall speed passed the intended limit of 8 and reached 16. Soldier frames start one entry early in sprite bank $1e. The crate jumps to the player's other side. Bit 3 objects exist at x 1059 with the camera at 0.",
+    "status": "visited",
+    "evidence": [
+      "analysis/redirect/r2-a1/bug-checks.txt"
+    ]
+  }
+]

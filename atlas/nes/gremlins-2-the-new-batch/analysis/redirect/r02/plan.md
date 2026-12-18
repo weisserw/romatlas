@@ -1,0 +1,5 @@
+# Redirect 2 · pass-002
+
+The [current handoff](../../../commentary/progress.md) has no review gaps. Use the [corrections](../../pass2/handoff.md) to distinguish a mask-address reference from a CPU entry and a biased operand read from a longer heading table. Check all final instruction boundaries for new branch, jump or call conflicts and compare with the documented displaced dependencies. Retain the [prior review](../r01/handoff.md) where its premises hold. Stop if the endpoints agree and no other entry is supported.
+
+The [uncertainties](../../../commentary/uncertainties.md) leave sample use open. The sample dispatcher tests only the sign although the high and low planes have 16 entries. Independently trace channel lists and sample commands from the directory to look for a concrete lower command or sample record conflicting with existing roles. Follow actual phrase and repeat contracts until termination or repeated state. Check referenced records against the fixed bank. Stop at unsupported selectors or stable loops, without inferring full resource bounds from selected records. No arbitrary playback.

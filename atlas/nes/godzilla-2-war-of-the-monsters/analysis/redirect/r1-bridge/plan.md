@@ -1,0 +1,7 @@
+# Pass 001 redirect
+
+Input map and state SHA256 97adfc892ccf846e7879e0b479aa9b5839694e3e474f00156f2b900247f58d3f. Commentary reviewed all current spans, see ../../../commentary/progress.md. No earlier leads. Prior walk left four differing reset triples, five isolated returns and four consecutive returns unresolved. See ../../pass-001-notes.md and ../../../commentary/uncertainties.md.
+
+Test the footprint and bus contract of each replicated bootstrap, including the reset alias contents and mapper transition. Compare the differing bytes as a possible instruction-sized template slot, independently of bank remapping and actual use. Test whether the direction and menu alignment repeats a distinct *code* convention across other known exits, or independent runs of non-code $60 imply padding. Seek actual dispatch and address arithmetic targets including adjacent alternate entries. Stop where competing interpretations remain indistinguishable. Check result-mode continuation against prior progression before deciding what gameplay could add.
+
+Contact experiment reached destruction, with manual combat uncertain. Revised experiment from traces/up.snap uses the map fade and transition itself, with nonzero player and monster slots instead of relying on proximity. Inspect encounter progression, input and exit with bounded intervals. Stop on restored map after combat, repeated unchanged state, or budget.

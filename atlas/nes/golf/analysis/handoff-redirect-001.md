@@ -1,0 +1,3 @@
+# Redirect 001 handoff
+
+Input pass-001 and verified commentary-001. [Audit and branch evidence](redirect/r1-nrom-01/results.md) agree with the map. Header, PRG 0, PRG 1 and CHR have zero unknown bytes. Static code coverage by structural graph is exactly 9,003 bytes. No added, updated or ready [leads](leads.json), no proposed or accepted bytes. [Artificial scenarios](scenarios.json) confirmed both unusual branches and match victory through title. Author intent, specific tail uses and unassisted completion remain unproven. No productive structural frontier. Preserve commentary and proceed to final editorial audit and verification. [Toolkit report](toolkit-issues.md) — no toolkit issues found.
