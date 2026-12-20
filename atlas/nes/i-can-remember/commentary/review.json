@@ -1,0 +1,6561 @@
+{
+  "version": 1,
+  "image_size": 65552,
+  "regions": [
+    {
+      "id": "region-1",
+      "offset": 0,
+      "length": 16,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "iNES signature, two PRG and four CHR units, mapper 3 per inspection.",
+        "label": "CartridgeHeader"
+      },
+      "status": "reviewed",
+      "summary": "iNES signature, two PRG and four CHR units, mapper 3 per inspection.",
+      "source": [
+        "game.asm:317"
+      ],
+      "units": [
+        {
+          "name": "CartridgeHeader",
+          "offset": 0,
+          "length": 16,
+          "summary": "iNES signature, two PRG and four CHR units, mapper 3 per inspection.",
+          "source": [
+            "game.asm:317"
+          ],
+          "status": "reviewed",
+          "context": {}
+        }
+      ]
+    },
+    {
+      "id": "region-2",
+      "offset": 16,
+      "length": 114,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 32768,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                2,
+                3
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "Fixed PRG. Direct 6502 flow from interrupt vectors or $B70D NMI handlers via branches, calls and fallthrough. See pass1/cfg.py. Reachability not assumed.",
+        "label": "UpdateSound"
+      },
+      "status": "reviewed",
+      "summary": "Consume one sound request. Bit 7 selects effects and the other bits become a word offset. With no request both sets advance.",
+      "source": [
+        "game.asm:325"
+      ],
+      "units": [
+        {
+          "name": "UpdateSound",
+          "offset": 16,
+          "length": 17,
+          "summary": "Consume one sound request. Bit 7 selects effects and the other bits become a word offset. With no request both sets advance.",
+          "source": [
+            "game.asm:325"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "StartMusic",
+          "offset": 33,
+          "length": 43,
+          "summary": "Silence the four generators before loading the new song directories.",
+          "source": [
+            "game.asm:335"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "StartEffect",
+          "offset": 76,
+          "length": 54,
+          "summary": "Release channels held by the last effect, leaving other voices running.",
+          "source": [
+            "game.asm:354"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-3",
+      "offset": 130,
+      "length": 8,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "Four aligned words into $83CE onward at stride $2A, indexed by $810C/$8124.",
+        "label": "AudioPointers"
+      },
+      "status": "reviewed",
+      "summary": "One word per part points into PartLists. Effect voices reuse the first three.",
+      "source": [
+        "game.asm:383"
+      ],
+      "units": [
+        {
+          "name": "AudioPointers",
+          "offset": 130,
+          "length": 8,
+          "summary": "One word per part points into PartLists. Effect voices reuse the first three.",
+          "source": [
+            "game.asm:383"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-4",
+      "offset": 138,
+      "length": 794,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 32890,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                2,
+                3
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "Fixed PRG. Direct 6502 flow from interrupt vectors or $B70D NMI handlers via branches, calls and fallthrough. See pass1/cfg.py. Reachability not assumed.",
+        "label": null
+      },
+      "status": "reviewed",
+      "summary": "Service active music slots from three down to zero. Each gets the same zero-page workspace.",
+      "source": [
+        "game.asm:392"
+      ],
+      "units": [
+        {
+          "name": "TickMusic",
+          "offset": 138,
+          "length": 23,
+          "summary": "Service active music slots from three down to zero. Each gets the same zero-page workspace.",
+          "source": [
+            "game.asm:392"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "TickEffects",
+          "offset": 161,
+          "length": 25,
+          "summary": "Service the three upper slots first so effects can claim channels.",
+          "source": [
+            "game.asm:407"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "InitMusic",
+          "offset": 186,
+          "length": 15,
+          "summary": "Start all four parts and save their initial stream positions.",
+          "source": [
+            "game.asm:423"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "InitEffects",
+          "offset": 201,
+          "length": 17,
+          "summary": "Start three effect parts using the upper slots.",
+          "source": [
+            "game.asm:435"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "SaveVoice",
+          "offset": 218,
+          "length": 31,
+          "summary": "Preserve both stream pointers and their byte cursors for slot X.",
+          "source": [
+            "game.asm:448"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "LoadVoice",
+          "offset": 249,
+          "length": 31,
+          "summary": "Bring slot X back into the decoder workspace.",
+          "source": [
+            "game.asm:464"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "OpenMusicPart",
+          "offset": 280,
+          "length": 13,
+          "summary": "Index the part directory by voice and the song by its doubled ID.",
+          "source": [
+            "game.asm:480"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "OpenEffectPart",
+          "offset": 293,
+          "length": 13,
+          "summary": "Rebase effect slots to reuse the first three directory words.",
+          "source": [
+            "game.asm:490"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "InitVoice",
+          "offset": 306,
+          "length": 41,
+          "summary": "Follow the selected word and clear timing and loop state. A negative channel marks an unassigned voice.",
+          "source": [
+            "game.asm:502"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "DecodeOrder",
+          "offset": 347,
+          "length": 35,
+          "summary": "Read the order stream until a pattern begins or this part ends. Jumps and repeats use byte offsets within the order.",
+          "source": [
+            "game.asm:524"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "SelectPattern",
+          "offset": 382,
+          "length": 51,
+          "summary": "Resolve a relative word through the active set’s directory and base.",
+          "source": [
+            "game.asm:546"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "RepeatOrder",
+          "offset": 433,
+          "length": 48,
+          "summary": "A single saved target and counter per part support counted loops.",
+          "source": [
+            "game.asm:579"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "ChangeInstrument",
+          "offset": 481,
+          "length": 26,
+          "summary": "Each instrument occupies eight bytes. Its first two fields choose octave bias and output channel.",
+          "source": [
+            "game.asm:607"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "TickVoice",
+          "offset": 507,
+          "length": 8,
+          "summary": "Continue a held note or fetch a new event when its time runs out.",
+          "source": [
+            "game.asm:622"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "DecodePattern",
+          "offset": 515,
+          "length": 11,
+          "summary": "The end marker returns to the order stream. Other high-bit values switch instruments.",
+          "source": [
+            "game.asm:629"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "ReadNote",
+          "offset": 526,
+          "length": 96,
+          "summary": "Split pitch from octave, then decode duration from the next byte. Pitch zero leaves a tied channel sounding.",
+          "source": [
+            "game.asm:638"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "ContinueNote",
+          "offset": 622,
+          "length": 37,
+          "summary": "Release on the last tick unless tied. Negative counts take the channel recovery path.",
+          "source": [
+            "game.asm:690"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "SilenceVoice",
+          "offset": 659,
+          "length": 38,
+          "summary": "Music cannot mute a channel still owned by an effect.",
+          "source": [
+            "game.asm:712"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "SoundVoice",
+          "offset": 697,
+          "length": 172,
+          "summary": "Program the selected generator. Effects reserve the channel until they release it.",
+          "source": [
+            "game.asm:734"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "AdjustVolume",
+          "offset": 869,
+          "length": 29,
+          "summary": "Clamp the adjusted low nibble to the hardware volume range and preserve control bits.",
+          "source": [
+            "game.asm:809"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "AdjustTriangle",
+          "offset": 898,
+          "length": 34,
+          "summary": "Scale the linear counter by shifting roughly once per two adjustment steps.",
+          "source": [
+            "game.asm:829"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-5",
+      "offset": 932,
+      "length": 226,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "Audio engine indexes duration, bit mask and period sequences at $821D/$8296/$8233, followed by four equal parameter runs targeted from $8072.",
+        "label": "AudioParameters"
+      },
+      "status": "reviewed",
+      "summary": "Sixteen duration codes in ticks. A negative duration enters the channel recovery path.",
+      "source": [
+        "game.asm:860"
+      ],
+      "units": [
+        {
+          "name": "AudioParameters",
+          "offset": 932,
+          "length": 16,
+          "summary": "Sixteen duration codes in ticks. A negative duration enters the channel recovery path.",
+          "source": [
+            "game.asm:860"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "DisableMasks",
+          "offset": 948,
+          "length": 8,
+          "summary": "Clear one channel bit while preserving the others.",
+          "source": [
+            "game.asm:864"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "EnableMasks",
+          "offset": 956,
+          "length": 8,
+          "summary": "Single-bit masks for channel arbitration.",
+          "source": [
+            "game.asm:868"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "PitchPeriods",
+          "offset": 964,
+          "length": 26,
+          "summary": "Timer words for nonzero pitches. The decoder uses twice the pitch, so its base points two bytes before this table.",
+          "source": [
+            "game.asm:873"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "PartLists",
+          "offset": 990,
+          "length": 168,
+          "summary": "Four lists of 21 order pointers, indexed by the doubled request.",
+          "source": [
+            "game.asm:877"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-6",
+      "offset": 1158,
+      "length": 84,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "Two 21-word arrays with null leaders, loaded as paired streams at $801F-$802E.",
+        "label": "TrackDirectory"
+      },
+      "status": "reviewed",
+      "summary": "The first 21 words point to relative pattern offsets for each request.",
+      "source": [
+        "game.asm:885"
+      ],
+      "units": [
+        {
+          "name": "TrackDirectory",
+          "offset": 1158,
+          "length": 42,
+          "summary": "The first 21 words point to relative pattern offsets for each request.",
+          "source": [
+            "game.asm:885"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "PatternBases",
+          "offset": 1200,
+          "length": 42,
+          "summary": "Add each relative offset to the corresponding base word here.",
+          "source": [
+            "game.asm:889"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-7",
+      "offset": 1242,
+      "length": 3269,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "Audio parameters indexed at $81DC and $82DD-$834E, recurring channel records then note/duration pairs with FF delimiters anchored by $8476/$84A0. Last pointer $917F has paired stream through FF.",
+        "label": "SoundRecords"
+      },
+      "status": "reviewed",
+      "summary": "Eight-byte instruments start with octave and generator, then control, sweep, noise mode and length. Order and pattern streams follow in the same block.",
+      "source": [
+        "game.asm:898"
+      ],
+      "units": [
+        {
+          "name": "SoundRecords",
+          "offset": 1242,
+          "length": 232,
+          "summary": "Eight-byte instruments start with octave and generator, then control, sweep, noise mode and length. Order and pattern streams follow in the same block.",
+          "source": [
+            "game.asm:898"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "SequenceData",
+          "offset": 1474,
+          "length": 3037,
+          "summary": "Voice orders select patterns through the two directories. Notes pair an octave and pitch byte with duration and tie flags.",
+          "source": [
+            "game.asm:903"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-8",
+      "offset": 4511,
+      "length": 369,
+      "kind": "Padding",
+      "phase1": {
+        "views": [],
+        "evidence": "Uniform FF following last audio terminator up to first compressed screen.",
+        "label": "AudioGap"
+      },
+      "status": "reviewed",
+      "summary": "Uniform FF following last audio terminator up to first compressed screen.",
+      "source": [
+        "game.asm:911"
+      ],
+      "units": [
+        {
+          "name": "AudioGap",
+          "offset": 4511,
+          "length": 369,
+          "summary": "Uniform FF following last audio terminator up to first compressed screen.",
+          "source": [
+            "game.asm:911"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-9",
+      "offset": 4880,
+      "length": 345,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "Directory entry 8, $B23C decoder. First byte marks runs of count and value, zero count ends. Exactly 1024 output bytes.",
+        "label": "Screen08"
+      },
+      "status": "reviewed",
+      "summary": "Compressed board theme 1, variant 1 nametable. UnpackScreen expands this to 960 tiles and 64 attribute bytes.",
+      "source": [
+        "game.asm:920"
+      ],
+      "units": [
+        {
+          "name": "Screen08",
+          "offset": 4880,
+          "length": 345,
+          "summary": "Compressed board theme 1, variant 1 nametable. UnpackScreen expands this to 960 tiles and 64 attribute bytes.",
+          "source": [
+            "game.asm:920"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-10",
+      "offset": 5225,
+      "length": 239,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "Directory entry 9, $B23C decoder. First byte marks runs of count and value, zero count ends. Exactly 1024 output bytes.",
+        "label": "Screen09"
+      },
+      "status": "reviewed",
+      "summary": "Compressed board theme 1, variant 2 nametable. UnpackScreen expands this to 960 tiles and 64 attribute bytes.",
+      "source": [
+        "game.asm:929"
+      ],
+      "units": [
+        {
+          "name": "Screen09",
+          "offset": 5225,
+          "length": 239,
+          "summary": "Compressed board theme 1, variant 2 nametable. UnpackScreen expands this to 960 tiles and 64 attribute bytes.",
+          "source": [
+            "game.asm:929"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-11",
+      "offset": 5464,
+      "length": 331,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "Directory entry 10, $B23C decoder. First byte marks runs of count and value, zero count ends. Exactly 1024 output bytes.",
+        "label": "Screen10"
+      },
+      "status": "reviewed",
+      "summary": "Compressed board theme 1, variant 3 nametable. UnpackScreen expands this to 960 tiles and 64 attribute bytes.",
+      "source": [
+        "game.asm:938"
+      ],
+      "units": [
+        {
+          "name": "Screen10",
+          "offset": 5464,
+          "length": 331,
+          "summary": "Compressed board theme 1, variant 3 nametable. UnpackScreen expands this to 960 tiles and 64 attribute bytes.",
+          "source": [
+            "game.asm:938"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-12",
+      "offset": 5795,
+      "length": 297,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "Directory entry 11, $B23C decoder. First byte marks runs of count and value, zero count ends. Exactly 1024 output bytes.",
+        "label": "Screen11"
+      },
+      "status": "reviewed",
+      "summary": "Compressed board theme 2, variant 1 nametable. UnpackScreen expands this to 960 tiles and 64 attribute bytes.",
+      "source": [
+        "game.asm:947"
+      ],
+      "units": [
+        {
+          "name": "Screen11",
+          "offset": 5795,
+          "length": 297,
+          "summary": "Compressed board theme 2, variant 1 nametable. UnpackScreen expands this to 960 tiles and 64 attribute bytes.",
+          "source": [
+            "game.asm:947"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-13",
+      "offset": 6092,
+      "length": 268,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "Directory entry 12, $B23C decoder. First byte marks runs of count and value, zero count ends. Exactly 1024 output bytes.",
+        "label": "Screen12"
+      },
+      "status": "reviewed",
+      "summary": "Compressed board theme 2, variant 2 nametable. UnpackScreen expands this to 960 tiles and 64 attribute bytes.",
+      "source": [
+        "game.asm:956"
+      ],
+      "units": [
+        {
+          "name": "Screen12",
+          "offset": 6092,
+          "length": 268,
+          "summary": "Compressed board theme 2, variant 2 nametable. UnpackScreen expands this to 960 tiles and 64 attribute bytes.",
+          "source": [
+            "game.asm:956"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-14",
+      "offset": 6360,
+      "length": 379,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "Directory entry 13, $B23C decoder. First byte marks runs of count and value, zero count ends. Exactly 1024 output bytes.",
+        "label": "Screen13"
+      },
+      "status": "reviewed",
+      "summary": "Compressed board theme 2, variant 3 nametable. UnpackScreen expands this to 960 tiles and 64 attribute bytes.",
+      "source": [
+        "game.asm:965"
+      ],
+      "units": [
+        {
+          "name": "Screen13",
+          "offset": 6360,
+          "length": 379,
+          "summary": "Compressed board theme 2, variant 3 nametable. UnpackScreen expands this to 960 tiles and 64 attribute bytes.",
+          "source": [
+            "game.asm:965"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-15",
+      "offset": 6739,
+      "length": 267,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "Directory entry 14, $B23C decoder. First byte marks runs of count and value, zero count ends. Exactly 1024 output bytes.",
+        "label": "Screen14"
+      },
+      "status": "reviewed",
+      "summary": "Compressed board theme 3, variant 1 nametable. UnpackScreen expands this to 960 tiles and 64 attribute bytes.",
+      "source": [
+        "game.asm:974"
+      ],
+      "units": [
+        {
+          "name": "Screen14",
+          "offset": 6739,
+          "length": 267,
+          "summary": "Compressed board theme 3, variant 1 nametable. UnpackScreen expands this to 960 tiles and 64 attribute bytes.",
+          "source": [
+            "game.asm:974"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-16",
+      "offset": 7006,
+      "length": 293,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "Directory entry 15, $B23C decoder. First byte marks runs of count and value, zero count ends. Exactly 1024 output bytes.",
+        "label": "Screen15"
+      },
+      "status": "reviewed",
+      "summary": "Compressed board theme 3, variant 2 nametable. UnpackScreen expands this to 960 tiles and 64 attribute bytes.",
+      "source": [
+        "game.asm:983"
+      ],
+      "units": [
+        {
+          "name": "Screen15",
+          "offset": 7006,
+          "length": 293,
+          "summary": "Compressed board theme 3, variant 2 nametable. UnpackScreen expands this to 960 tiles and 64 attribute bytes.",
+          "source": [
+            "game.asm:983"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-17",
+      "offset": 7299,
+      "length": 310,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "Directory entry 16, $B23C decoder. First byte marks runs of count and value, zero count ends. Exactly 1024 output bytes.",
+        "label": "Screen16"
+      },
+      "status": "reviewed",
+      "summary": "Compressed board theme 3, variant 3 nametable. UnpackScreen expands this to 960 tiles and 64 attribute bytes.",
+      "source": [
+        "game.asm:992"
+      ],
+      "units": [
+        {
+          "name": "Screen16",
+          "offset": 7299,
+          "length": 310,
+          "summary": "Compressed board theme 3, variant 3 nametable. UnpackScreen expands this to 960 tiles and 64 attribute bytes.",
+          "source": [
+            "game.asm:992"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-18",
+      "offset": 7609,
+      "length": 284,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "Directory entry 1, $B23C decoder. First byte marks runs of count and value, zero count ends. Exactly 1024 output bytes.",
+        "label": "Screen01"
+      },
+      "status": "reviewed",
+      "summary": "Compressed timed title nametable. UnpackScreen expands this to 960 tiles and 64 attribute bytes.",
+      "source": [
+        "game.asm:1001"
+      ],
+      "units": [
+        {
+          "name": "Screen01",
+          "offset": 7609,
+          "length": 284,
+          "summary": "Compressed timed title nametable. UnpackScreen expands this to 960 tiles and 64 attribute bytes.",
+          "source": [
+            "game.asm:1001"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-19",
+      "offset": 7893,
+      "length": 418,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "Directory entry 2, $B23C decoder. First byte marks runs of count and value, zero count ends. Exactly 1024 output bytes.",
+        "label": "Screen02"
+      },
+      "status": "reviewed",
+      "summary": "Compressed opening animation nametable. UnpackScreen expands this to 960 tiles and 64 attribute bytes.",
+      "source": [
+        "game.asm:1010"
+      ],
+      "units": [
+        {
+          "name": "Screen02",
+          "offset": 7893,
+          "length": 418,
+          "summary": "Compressed opening animation nametable. UnpackScreen expands this to 960 tiles and 64 attribute bytes.",
+          "source": [
+            "game.asm:1010"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-20",
+      "offset": 8311,
+      "length": 295,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "Directory entry 3, $B23C decoder. First byte marks runs of count and value, zero count ends. Exactly 1024 output bytes.",
+        "label": "Screen03"
+      },
+      "status": "reviewed",
+      "summary": "Compressed play or help nametable. UnpackScreen expands this to 960 tiles and 64 attribute bytes.",
+      "source": [
+        "game.asm:1019"
+      ],
+      "units": [
+        {
+          "name": "Screen03",
+          "offset": 8311,
+          "length": 295,
+          "summary": "Compressed play or help nametable. UnpackScreen expands this to 960 tiles and 64 attribute bytes.",
+          "source": [
+            "game.asm:1019"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-21",
+      "offset": 8606,
+      "length": 295,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "Directory entry 4, $B23C decoder. First byte marks runs of count and value, zero count ends. Exactly 1024 output bytes.",
+        "label": "Screen04"
+      },
+      "status": "reviewed",
+      "summary": "Compressed player count nametable. UnpackScreen expands this to 960 tiles and 64 attribute bytes.",
+      "source": [
+        "game.asm:1028"
+      ],
+      "units": [
+        {
+          "name": "Screen04",
+          "offset": 8606,
+          "length": 295,
+          "summary": "Compressed player count nametable. UnpackScreen expands this to 960 tiles and 64 attribute bytes.",
+          "source": [
+            "game.asm:1028"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-22",
+      "offset": 8901,
+      "length": 299,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "Directory entry 5, $B23C decoder. First byte marks runs of count and value, zero count ends. Exactly 1024 output bytes.",
+        "label": "Screen05"
+      },
+      "status": "reviewed",
+      "summary": "Compressed opponent nametable. UnpackScreen expands this to 960 tiles and 64 attribute bytes.",
+      "source": [
+        "game.asm:1037"
+      ],
+      "units": [
+        {
+          "name": "Screen05",
+          "offset": 8901,
+          "length": 299,
+          "summary": "Compressed opponent nametable. UnpackScreen expands this to 960 tiles and 64 attribute bytes.",
+          "source": [
+            "game.asm:1037"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-23",
+      "offset": 9200,
+      "length": 344,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "Directory entry 6, $B23C decoder. First byte marks runs of count and value, zero count ends. Exactly 1024 output bytes.",
+        "label": "Screen06"
+      },
+      "status": "reviewed",
+      "summary": "Compressed difficulty nametable. UnpackScreen expands this to 960 tiles and 64 attribute bytes.",
+      "source": [
+        "game.asm:1046"
+      ],
+      "units": [
+        {
+          "name": "Screen06",
+          "offset": 9200,
+          "length": 344,
+          "summary": "Compressed difficulty nametable. UnpackScreen expands this to 960 tiles and 64 attribute bytes.",
+          "source": [
+            "game.asm:1046"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-24",
+      "offset": 9544,
+      "length": 157,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "Directory entry 7, $B23C decoder. First byte marks runs of count and value, zero count ends. Exactly 1024 output bytes.",
+        "label": "Screen07"
+      },
+      "status": "reviewed",
+      "summary": "Compressed replay nametable. UnpackScreen expands this to 960 tiles and 64 attribute bytes.",
+      "source": [
+        "game.asm:1055"
+      ],
+      "units": [
+        {
+          "name": "Screen07",
+          "offset": 9544,
+          "length": 157,
+          "summary": "Compressed replay nametable. UnpackScreen expands this to 960 tiles and 64 attribute bytes.",
+          "source": [
+            "game.asm:1055"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-25",
+      "offset": 9701,
+      "length": 71,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "Directory entry 17, $B23C decoder. First byte marks runs of count and value, zero count ends. Exactly 1024 output bytes.",
+        "label": "Screen17"
+      },
+      "status": "reviewed",
+      "summary": "Compressed round result nametable. UnpackScreen expands this to 960 tiles and 64 attribute bytes.",
+      "source": [
+        "game.asm:1064"
+      ],
+      "units": [
+        {
+          "name": "Screen17",
+          "offset": 9701,
+          "length": 71,
+          "summary": "Compressed round result nametable. UnpackScreen expands this to 960 tiles and 64 attribute bytes.",
+          "source": [
+            "game.asm:1064"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-26",
+      "offset": 9772,
+      "length": 73,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "Directory entry 18, $B23C decoder. First byte marks runs of count and value, zero count ends. Exactly 1024 output bytes.",
+        "label": "Screen18"
+      },
+      "status": "reviewed",
+      "summary": "Compressed series result nametable. UnpackScreen expands this to 960 tiles and 64 attribute bytes.",
+      "source": [
+        "game.asm:1073"
+      ],
+      "units": [
+        {
+          "name": "Screen18",
+          "offset": 9772,
+          "length": 73,
+          "summary": "Compressed series result nametable. UnpackScreen expands this to 960 tiles and 64 attribute bytes.",
+          "source": [
+            "game.asm:1073"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-27",
+      "offset": 9845,
+      "length": 184,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "Directory entry 19, $B23C decoder. First byte marks runs of count and value, zero count ends. Exactly 1024 output bytes.",
+        "label": "Screen19"
+      },
+      "status": "reviewed",
+      "summary": "Compressed instructions page 1 nametable. UnpackScreen expands this to 960 tiles and 64 attribute bytes.",
+      "source": [
+        "game.asm:1082"
+      ],
+      "units": [
+        {
+          "name": "Screen19",
+          "offset": 9845,
+          "length": 184,
+          "summary": "Compressed instructions page 1 nametable. UnpackScreen expands this to 960 tiles and 64 attribute bytes.",
+          "source": [
+            "game.asm:1082"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-28",
+      "offset": 10029,
+      "length": 246,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "Directory entry 20, $B23C decoder. First byte marks runs of count and value, zero count ends. Exactly 1024 output bytes.",
+        "label": "Screen20"
+      },
+      "status": "reviewed",
+      "summary": "Compressed instructions page 2 nametable. UnpackScreen expands this to 960 tiles and 64 attribute bytes.",
+      "source": [
+        "game.asm:1091"
+      ],
+      "units": [
+        {
+          "name": "Screen20",
+          "offset": 10029,
+          "length": 246,
+          "summary": "Compressed instructions page 2 nametable. UnpackScreen expands this to 960 tiles and 64 attribute bytes.",
+          "source": [
+            "game.asm:1091"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-29",
+      "offset": 10275,
+      "length": 368,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "Directory entry 21, $B23C decoder. First byte marks runs of count and value, zero count ends. Exactly 1024 output bytes.",
+        "label": "Screen21"
+      },
+      "status": "reviewed",
+      "summary": "Compressed instructions page 3 nametable. UnpackScreen expands this to 960 tiles and 64 attribute bytes.",
+      "source": [
+        "game.asm:1100"
+      ],
+      "units": [
+        {
+          "name": "Screen21",
+          "offset": 10275,
+          "length": 368,
+          "summary": "Compressed instructions page 3 nametable. UnpackScreen expands this to 960 tiles and 64 attribute bytes.",
+          "source": [
+            "game.asm:1100"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-30",
+      "offset": 10643,
+      "length": 356,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "Directory entry 22, $B23C decoder. First byte marks runs of count and value, zero count ends. Exactly 1024 output bytes.",
+        "label": "Screen22"
+      },
+      "status": "reviewed",
+      "summary": "Compressed instructions page 4 nametable. UnpackScreen expands this to 960 tiles and 64 attribute bytes.",
+      "source": [
+        "game.asm:1109"
+      ],
+      "units": [
+        {
+          "name": "Screen22",
+          "offset": 10643,
+          "length": 356,
+          "summary": "Compressed instructions page 4 nametable. UnpackScreen expands this to 960 tiles and 64 attribute bytes.",
+          "source": [
+            "game.asm:1109"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-31",
+      "offset": 10999,
+      "length": 265,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "Directory entry 23, $B23C decoder. First byte marks runs of count and value, zero count ends. Exactly 1024 output bytes.",
+        "label": "Screen23"
+      },
+      "status": "reviewed",
+      "summary": "Compressed instructions page 5 nametable. UnpackScreen expands this to 960 tiles and 64 attribute bytes.",
+      "source": [
+        "game.asm:1118"
+      ],
+      "units": [
+        {
+          "name": "Screen23",
+          "offset": 10999,
+          "length": 265,
+          "summary": "Compressed instructions page 5 nametable. UnpackScreen expands this to 960 tiles and 64 attribute bytes.",
+          "source": [
+            "game.asm:1118"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-32",
+      "offset": 11264,
+      "length": 297,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "Directory entry 24, $B23C decoder. First byte marks runs of count and value, zero count ends. Exactly 1024 output bytes.",
+        "label": "Screen24"
+      },
+      "status": "reviewed",
+      "summary": "Compressed instructions page 6 nametable. UnpackScreen expands this to 960 tiles and 64 attribute bytes.",
+      "source": [
+        "game.asm:1127"
+      ],
+      "units": [
+        {
+          "name": "Screen24",
+          "offset": 11264,
+          "length": 297,
+          "summary": "Compressed instructions page 6 nametable. UnpackScreen expands this to 960 tiles and 64 attribute bytes.",
+          "source": [
+            "game.asm:1127"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-33",
+      "offset": 11561,
+      "length": 337,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "Directory entry 25, $B23C decoder. First byte marks runs of count and value, zero count ends. Exactly 1024 output bytes.",
+        "label": "Screen25"
+      },
+      "status": "reviewed",
+      "summary": "Compressed instructions page 7 nametable. UnpackScreen expands this to 960 tiles and 64 attribute bytes.",
+      "source": [
+        "game.asm:1136"
+      ],
+      "units": [
+        {
+          "name": "Screen25",
+          "offset": 11561,
+          "length": 337,
+          "summary": "Compressed instructions page 7 nametable. UnpackScreen expands this to 960 tiles and 64 attribute bytes.",
+          "source": [
+            "game.asm:1136"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-34",
+      "offset": 11898,
+      "length": 82,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "Directory entry 26, $B23C decoder. First byte marks runs of count and value, zero count ends. Exactly 1024 output bytes.",
+        "label": "Screen26"
+      },
+      "status": "reviewed",
+      "summary": "Compressed name and ranking backdrop nametable. UnpackScreen expands this to 960 tiles and 64 attribute bytes.",
+      "source": [
+        "game.asm:1145"
+      ],
+      "units": [
+        {
+          "name": "Screen26",
+          "offset": 11898,
+          "length": 82,
+          "summary": "Compressed name and ranking backdrop nametable. UnpackScreen expands this to 960 tiles and 64 attribute bytes.",
+          "source": [
+            "game.asm:1145"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-35",
+      "offset": 11980,
+      "length": 551,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 44732,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                2,
+                3
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "Fixed PRG. Direct 6502 flow from interrupt vectors or $B70D NMI handlers via branches, calls and fallthrough. See pass1/cfg.py. Reachability not assumed.",
+        "label": "Reset"
+      },
+      "status": "reviewed",
+      "summary": "Wait through two blanking intervals before clearing all eight RAM pages and seeding the generator.",
+      "source": [
+        "game.asm:1154"
+      ],
+      "units": [
+        {
+          "name": "Reset",
+          "offset": 11980,
+          "length": 68,
+          "summary": "Wait through two blanking intervals before clearing all eight RAM pages and seeding the generator.",
+          "source": [
+            "game.asm:1154"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "ShowIntro",
+          "offset": 12048,
+          "length": 106,
+          "summary": "Initialize video and rankings, then time the first screens in groups of sixty frames.",
+          "source": [
+            "game.asm:1191"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "ShowTimedTitle",
+          "offset": 12154,
+          "length": 17,
+          "summary": "Leave the second screen up for ten delay units before fading.",
+          "source": [
+            "game.asm:1240"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "ShowOpeningBoard",
+          "offset": 12171,
+          "length": 9,
+          "summary": "Animate the opening board, then wait for a fresh press before fading.",
+          "source": [
+            "game.asm:1250"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "AskPlay",
+          "offset": 12180,
+          "length": 13,
+          "summary": "Choose between playing and reading the instructions.",
+          "source": [
+            "game.asm:1257"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "AskPlayers",
+          "offset": 12193,
+          "length": 13,
+          "summary": "Select one or two players.",
+          "source": [
+            "game.asm:1266"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "AskOpponent",
+          "offset": 12206,
+          "length": 13,
+          "summary": "Select solo play or the computer.",
+          "source": [
+            "game.asm:1275"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "AskLevel",
+          "offset": 12219,
+          "length": 16,
+          "summary": "Keep the zero-based choice for board setup.",
+          "source": [
+            "game.asm:1284"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "AskReplay",
+          "offset": 12235,
+          "length": 13,
+          "summary": "Offer another series with the current settings.",
+          "source": [
+            "game.asm:1294"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "ShowInstructions",
+          "offset": 12248,
+          "length": 26,
+          "summary": "Advance through seven consecutive pages, fading between them.",
+          "source": [
+            "game.asm:1303"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "SetupSolo",
+          "offset": 12274,
+          "length": 13,
+          "summary": "Collect one name and a level before play.",
+          "source": [
+            "game.asm:1322"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "SetupPair",
+          "offset": 12287,
+          "length": 22,
+          "summary": "Collect two eight-byte name fields before choosing the level.",
+          "source": [
+            "game.asm:1331"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "PlaySeries",
+          "offset": 12309,
+          "length": 76,
+          "summary": "Reset the totals for three rounds. A replay returns here without reentering names.",
+          "source": [
+            "game.asm:1345"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "RoundReport",
+          "offset": 12385,
+          "length": 52,
+          "summary": "Compose the round result and run two timed effects before waiting for dismissal.",
+          "source": [
+            "game.asm:1382"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "TotalReport",
+          "offset": 12437,
+          "length": 37,
+          "summary": "Draw the final standings and wait before the records update.",
+          "source": [
+            "game.asm:1405"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "UpdateRecords",
+          "offset": 12474,
+          "length": 23,
+          "summary": "Submit both player fields to the ranking list, then display it.",
+          "source": [
+            "game.asm:1422"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "WaitAndFade",
+          "offset": 12497,
+          "length": 9,
+          "summary": "Preserve the wait result across the fade so callers can test timeout.",
+          "source": [
+            "game.asm:1435"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "DrawResultName",
+          "offset": 12506,
+          "length": 25,
+          "summary": "Double the player’s four-byte score offset to select the corresponding eight-tile name for the result screen.",
+          "source": [
+            "game.asm:1444"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-36",
+      "offset": 12531,
+      "length": 129,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 45283,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                2,
+                3
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "Enables second pulse and sets all four APU registers before RTS. Static contract only.",
+        "label": "PulseTest"
+      },
+      "status": "reviewed",
+      "summary": "Isolated second-pulse setup. Its caller is unclear.",
+      "source": [
+        "game.asm:1464"
+      ],
+      "units": [
+        {
+          "name": "PulseTest",
+          "offset": 12531,
+          "length": 26,
+          "summary": "Isolated second-pulse setup. Its caller is unclear.",
+          "source": [
+            "game.asm:1464"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "DelaySeconds",
+          "offset": 12557,
+          "length": 9,
+          "summary": "Consume X groups of sixty frame signals.",
+          "source": [
+            "game.asm:1478"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "LoadScreen",
+          "offset": 12566,
+          "length": 94,
+          "summary": "Use A to select an eight-byte screen descriptor with rendering suspended. Keep the CHR choice for split screens.",
+          "source": [
+            "game.asm:1487"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-37",
+      "offset": 12660,
+      "length": 216,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "27 eight-byte records per $B110 scaling. CHR/control, PPU destination, palette index, source word, two zero bytes. Each source expands to a full nametable.",
+        "label": "ScreenDirectory"
+      },
+      "status": "reviewed",
+      "summary": "Each eight-byte row gives CHR bank with table flag, PPU address word, palette ID and compressed source word. The loader skips the last two bytes.",
+      "source": [
+        "game.asm:1541"
+      ],
+      "units": [
+        {
+          "name": "ScreenDirectory",
+          "offset": 12660,
+          "length": 216,
+          "summary": "Each eight-byte row gives CHR bank with table flag, PPU address word, palette ID and compressed source word. The loader skips the last two bytes.",
+          "source": [
+            "game.asm:1541"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-38",
+      "offset": 12876,
+      "length": 300,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 45628,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                2,
+                3
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "Fixed PRG. Direct 6502 flow from interrupt vectors or $B70D NMI handlers via branches, calls and fallthrough. See pass1/cfg.py. Reachability not assumed.",
+        "label": null
+      },
+      "status": "reviewed",
+      "summary": "Stream bytes to the PPU. The first byte defines an escape followed by a repeat count and value. Count zero ends the stream.",
+      "source": [
+        "game.asm:1550"
+      ],
+      "units": [
+        {
+          "name": "UnpackScreen",
+          "offset": 12876,
+          "length": 69,
+          "summary": "Stream bytes to the PPU. The first byte defines an escape followed by a repeat count and value. Count zero ends the stream.",
+          "source": [
+            "game.asm:1550"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "FadeOut",
+          "offset": 12945,
+          "length": 61,
+          "summary": "Choose a simpler NMI when neither split is active. Otherwise queue the change at a frame boundary.",
+          "source": [
+            "game.asm:1593"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "DarkenPalette",
+          "offset": 13006,
+          "length": 47,
+          "summary": "Walk colors down one luminance band toward black. Once all entries settle, the phase still counts down.",
+          "source": [
+            "game.asm:1626"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "FadeIn",
+          "offset": 13053,
+          "length": 59,
+          "summary": "Begin from black under the palette handler and stop when a pass makes no changes.",
+          "source": [
+            "game.asm:1657"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "LightenPalette",
+          "offset": 13112,
+          "length": 40,
+          "summary": "Keep each target hue and raise its high nibble until it matches. Index zero stays black.",
+          "source": [
+            "game.asm:1690"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "UploadPalette",
+          "offset": 13152,
+          "length": 24,
+          "summary": "Send the staged 32 colors during blanking.",
+          "source": [
+            "game.asm:1714"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-39",
+      "offset": 13176,
+      "length": 22,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "Eleven successive words indexed by $B69A, all point to consecutive 32-byte records.",
+        "label": "PalettePointers"
+      },
+      "status": "reviewed",
+      "summary": "Eleven little-endian words select complete screen palettes.",
+      "source": [
+        "game.asm:1734"
+      ],
+      "units": [
+        {
+          "name": "PalettePointers",
+          "offset": 13176,
+          "length": 22,
+          "summary": "Eleven little-endian words select complete screen palettes.",
+          "source": [
+            "game.asm:1734"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-40",
+      "offset": 13198,
+      "length": 352,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "Eleven NES palette blocks of 32 bytes each copied to $3F00 by $B6A4-$B6B9.",
+        "label": "ScreenPalettes"
+      },
+      "status": "reviewed",
+      "summary": "Eleven sets of sixteen background and sixteen sprite colors, staged for fading or copied directly.",
+      "source": [
+        "game.asm:1743"
+      ],
+      "units": [
+        {
+          "name": "ScreenPalettes",
+          "offset": 13198,
+          "length": 352,
+          "summary": "Eleven sets of sixteen background and sixteen sprite colors, staged for fading or copied directly.",
+          "source": [
+            "game.asm:1743"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-41",
+      "offset": 13550,
+      "length": 99,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 46302,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                2,
+                3
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "Fixed PRG. Direct 6502 flow from interrupt vectors or $B70D NMI handlers via branches, calls and fallthrough. See pass1/cfg.py. Reachability not assumed.",
+        "label": null
+      },
+      "status": "reviewed",
+      "summary": "Clear both nametables with pattern bank three selected and install the gameplay interrupt.",
+      "source": [
+        "game.asm:1752"
+      ],
+      "units": [
+        {
+          "name": "InitVideo",
+          "offset": 13550,
+          "length": 61,
+          "summary": "Clear both nametables with pattern bank three selected and install the gameplay interrupt.",
+          "source": [
+            "game.asm:1752"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "WaitBlank",
+          "offset": 13611,
+          "length": 6,
+          "summary": "Poll the PPU until it reports vertical blank.",
+          "source": [
+            "game.asm:1780"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "ClearNametable",
+          "offset": 13617,
+          "length": 32,
+          "summary": "A selects the destination page. Four full byte-counter passes cover tiles and attributes.",
+          "source": [
+            "game.asm:1787"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-42",
+      "offset": 13649,
+      "length": 186,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 46401,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                2,
+                3
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "Sets $23C0 and writes 32 zeros to PPUDATA before RTS. Static contract only.",
+        "label": "ClearAttributes"
+      },
+      "status": "reviewed",
+      "summary": "Clear the first 32 attribute bytes of the first nametable.",
+      "source": [
+        "game.asm:1810"
+      ],
+      "units": [
+        {
+          "name": "ClearAttributes",
+          "offset": 13649,
+          "length": 32,
+          "summary": "Clear the first 32 attribute bytes of the first nametable.",
+          "source": [
+            "game.asm:1810"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "DisableBackground",
+          "offset": 13681,
+          "length": 13,
+          "summary": "Wait for blanking before hiding the background.",
+          "source": [
+            "game.asm:1828"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "StageBackground",
+          "offset": 13694,
+          "length": 7,
+          "summary": "Request background display on the next mask refresh.",
+          "source": [
+            "game.asm:1837"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "DisableSprites",
+          "offset": 13701,
+          "length": 15,
+          "summary": "Hide sprites and stop OAM transfers.",
+          "source": [
+            "game.asm:1844"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "EnableSprites",
+          "offset": 13716,
+          "length": 10,
+          "summary": "Make sprites visible in the live and saved masks.",
+          "source": [
+            "game.asm:1854"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "DisableNmi",
+          "offset": 13726,
+          "length": 10,
+          "summary": "Suspend frame interrupts in both copies of the control byte.",
+          "source": [
+            "game.asm:1862"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "EnableNmi",
+          "offset": 13736,
+          "length": 16,
+          "summary": "Allow frame interrupts and wait twice for blanking.",
+          "source": [
+            "game.asm:1870"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "WaitForPress",
+          "offset": 13752,
+          "length": 61,
+          "summary": "Wait for both pads to clear. A zero timeout waits indefinitely, otherwise count groups of sixty frame signals.",
+          "source": [
+            "game.asm:1881"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "HideAllSprites",
+          "offset": 13813,
+          "length": 14,
+          "summary": "Put each sprite offscreen by changing only its Y coordinate.",
+          "source": [
+            "game.asm:1912"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "SelectChr",
+          "offset": 13827,
+          "length": 8,
+          "summary": "Write the bank number back over an identical ROM byte to avoid a CNROM bus conflict.",
+          "source": [
+            "game.asm:1925"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-43",
+      "offset": 13835,
+      "length": 4,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "Four CHR bank values read and written back by $B5F3 for conflict-safe CNROM selection.",
+        "label": "ChrSelectValues"
+      },
+      "status": "reviewed",
+      "summary": "Four consecutive values match the four CNROM banks. SelectChr writes each back at its own address.",
+      "source": [
+        "game.asm:1937"
+      ],
+      "units": [
+        {
+          "name": "ChrSelectValues",
+          "offset": 13835,
+          "length": 4,
+          "summary": "Four consecutive values match the four CNROM banks. SelectChr writes each back at its own address.",
+          "source": [
+            "game.asm:1937"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-86",
+      "offset": 13839,
+      "length": 1,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "User-authorized exception for the sole pass-001 gap at file $360F (PRG 1, CPU $B5FF). Generic data of unknown meaning. Isolated RTS versus literal unresolved. No structural or execution proof.",
+        "label": null
+      },
+      "status": "reviewed",
+      "summary": "User-authorized generic data between four selectors and the shadow restore entry. No evidence distinguishes a standalone RTS from a literal.",
+      "source": [
+        "game.asm:1944"
+      ],
+      "units": [
+        {
+          "name": "BankBoundary",
+          "offset": 13839,
+          "length": 1,
+          "summary": "User-authorized generic data between four selectors and the shadow restore entry. No evidence distinguishes a standalone RTS from a literal.",
+          "source": [
+            "game.asm:1944"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-44",
+      "offset": 13840,
+      "length": 7,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 46592,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                2,
+                3
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "Loads saved value and calls adjacent bank exchange before RTS. Static contract only.",
+        "label": "RestoreBank"
+      },
+      "status": "reviewed",
+      "summary": "Reapply the previous shadow through the general bank writer. No caller is established.",
+      "source": [
+        "game.asm:1953"
+      ],
+      "units": [
+        {
+          "name": "RestoreBank",
+          "offset": 13840,
+          "length": 7,
+          "summary": "Reapply the previous shadow through the general bank writer. No caller is established.",
+          "source": [
+            "game.asm:1953"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-45",
+      "offset": 13847,
+      "length": 18,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 46599,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                2,
+                3
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "Balanced PHA/PLA saves A across shadow swap then combines bits and writes $FFF1 before RTS. Static contract only.",
+        "label": "SaveAndSelectBank"
+      },
+      "status": "reviewed",
+      "summary": "Save the old selection and combine the new value with a mask for a cartridge write. PRG remains fixed on this board.",
+      "source": [
+        "game.asm:1964"
+      ],
+      "units": [
+        {
+          "name": "SaveAndSelectBank",
+          "offset": 13847,
+          "length": 18,
+          "summary": "Save the old selection and combine the new value with a mask for a cartridge write. PRG remains fixed on this board.",
+          "source": [
+            "game.asm:1964"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-46",
+      "offset": 13865,
+      "length": 20,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 46617,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                2,
+                3
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "Five sequential low-bit writes separated by shifts to a single mapper address then RTS. Parallel serial routines, no claim of CNROM suitability. Static contract only.",
+        "label": "SerialWrite0"
+      },
+      "status": "reviewed",
+      "summary": "Emit five low bits first to the first cartridge window. This family resembles MMC1 support and has no established caller here.",
+      "source": [
+        "game.asm:1980"
+      ],
+      "units": [
+        {
+          "name": "SerialWriteControl",
+          "offset": 13865,
+          "length": 20,
+          "summary": "Emit five low bits first to the first cartridge window. This family resembles MMC1 support and has no established caller here.",
+          "source": [
+            "game.asm:1980"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-47",
+      "offset": 13885,
+      "length": 20,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 46637,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                2,
+                3
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "Five sequential low-bit writes separated by shifts to a single mapper address then RTS. Parallel serial routines, no claim of CNROM suitability. Static contract only.",
+        "label": "SerialWrite1"
+      },
+      "status": "reviewed",
+      "summary": "Emit five serial bits to the second window.",
+      "source": [
+        "game.asm:1997"
+      ],
+      "units": [
+        {
+          "name": "SerialWriteLower",
+          "offset": 13885,
+          "length": 20,
+          "summary": "Emit five serial bits to the second window.",
+          "source": [
+            "game.asm:1997"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-48",
+      "offset": 13905,
+      "length": 20,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 46657,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                2,
+                3
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "Five sequential low-bit writes separated by shifts to a single mapper address then RTS. Parallel serial routines, no claim of CNROM suitability. Static contract only.",
+        "label": "SerialWrite2"
+      },
+      "status": "reviewed",
+      "summary": "Emit five serial bits to the third window.",
+      "source": [
+        "game.asm:2014"
+      ],
+      "units": [
+        {
+          "name": "SerialWriteUpper",
+          "offset": 13905,
+          "length": 20,
+          "summary": "Emit five serial bits to the third window.",
+          "source": [
+            "game.asm:2014"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-49",
+      "offset": 13925,
+      "length": 20,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 46677,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                2,
+                3
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "Five sequential low-bit writes separated by shifts to a single mapper address then RTS. Parallel serial routines, no claim of CNROM suitability. Static contract only.",
+        "label": "SerialWrite3"
+      },
+      "status": "reviewed",
+      "summary": "Emit five serial bits to the last window.",
+      "source": [
+        "game.asm:2031"
+      ],
+      "units": [
+        {
+          "name": "SerialWriteProgram",
+          "offset": 13925,
+          "length": 20,
+          "summary": "Emit five serial bits to the last window.",
+          "source": [
+            "game.asm:2031"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-50",
+      "offset": 13945,
+      "length": 22,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 46697,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                2,
+                3
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "Five sequential low-bit writes separated by shifts to a single mapper address then RTS. Parallel serial routines, no claim of CNROM suitability. Static contract only.",
+        "label": "SerialWrite4"
+      },
+      "status": "reviewed",
+      "summary": "Limit the second-window value to five bits first.",
+      "source": [
+        "game.asm:2048"
+      ],
+      "units": [
+        {
+          "name": "MaskedSerialLower",
+          "offset": 13945,
+          "length": 22,
+          "summary": "Limit the second-window value to five bits first.",
+          "source": [
+            "game.asm:2048"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-51",
+      "offset": 13967,
+      "length": 142,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 46719,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                2,
+                3
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "Five sequential low-bit writes separated by shifts to a single mapper address then RTS. Parallel serial routines, no claim of CNROM suitability. Static contract only.",
+        "label": "SerialWrite5"
+      },
+      "status": "reviewed",
+      "summary": "Limit the third-window value to five bits first.",
+      "source": [
+        "game.asm:2066"
+      ],
+      "units": [
+        {
+          "name": "MaskedSerialUpper",
+          "offset": 13967,
+          "length": 22,
+          "summary": "Limit the third-window value to five bits first.",
+          "source": [
+            "game.asm:2066"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "LoadPaletteDirect",
+          "offset": 13989,
+          "length": 47,
+          "summary": "Bypass the fade buffer during setup and copy a full palette from the selected word pointer.",
+          "source": [
+            "game.asm:2081"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "ReadPads",
+          "offset": 14036,
+          "length": 36,
+          "summary": "Latch both ports together. Eight rotations put A in the high bit and Right in the low bit.",
+          "source": [
+            "game.asm:2108"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "SwitchNmi",
+          "offset": 14072,
+          "length": 8,
+          "summary": "Wait for blanking and stop interrupts before changing the dispatch word.",
+          "source": [
+            "game.asm:2128"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "InstallHandler",
+          "offset": 14080,
+          "length": 15,
+          "summary": "Select a vector by doubling A for the word table.",
+          "source": [
+            "game.asm:2135"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "CommitHandler",
+          "offset": 14095,
+          "length": 14,
+          "summary": "A high bit schedules a switch. Clear it on consumption and retain the selected index.",
+          "source": [
+            "game.asm:2146"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-52",
+      "offset": 14109,
+      "length": 4,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "Two little-endian targets copied to $030B/C by $B6F0 and dispatched by NMI. Both preserve registers and return from interrupt.",
+        "label": "NmiHandlers"
+      },
+      "status": "reviewed",
+      "summary": "GameNmi followed by AlternateNmi. InstallHandler copies one word into the RAM dispatch vector.",
+      "source": [
+        "game.asm:2161"
+      ],
+      "units": [
+        {
+          "name": "NmiHandlers",
+          "offset": 14109,
+          "length": 4,
+          "summary": "GameNmi followed by AlternateNmi. InstallHandler copies one word into the RAM dispatch vector.",
+          "source": [
+            "game.asm:2161"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-53",
+      "offset": 14113,
+      "length": 3,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 46865,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                2,
+                3
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "Fixed PRG. Direct 6502 flow from interrupt vectors or $B70D NMI handlers via branches, calls and fallthrough. See pass1/cfg.py. Reachability not assumed.",
+        "label": "DispatchNmi"
+      },
+      "status": "reviewed",
+      "summary": "Route vertical blank through the RAM vector.",
+      "source": [
+        "game.asm:2169"
+      ],
+      "units": [
+        {
+          "name": "DispatchNmi",
+          "offset": 14113,
+          "length": 3,
+          "summary": "Route vertical blank through the RAM vector.",
+          "source": [
+            "game.asm:2169"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-54",
+      "offset": 14116,
+      "length": 1,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 46868,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                2,
+                3
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "Fixed PRG. Direct 6502 flow from interrupt vectors or $B70D NMI handlers via branches, calls and fallthrough. See pass1/cfg.py. Reachability not assumed.",
+        "label": "ReturnIrq"
+      },
+      "status": "reviewed",
+      "summary": "Ignore maskable interrupts.",
+      "source": [
+        "game.asm:2177"
+      ],
+      "units": [
+        {
+          "name": "ReturnIrq",
+          "offset": 14116,
+          "length": 1,
+          "summary": "Ignore maskable interrupts.",
+          "source": [
+            "game.asm:2177"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-55",
+      "offset": 14117,
+      "length": 191,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 46869,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                2,
+                3
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "Fixed PRG. Direct 6502 flow from interrupt vectors or $B70D NMI handlers via branches, calls and fallthrough. See pass1/cfg.py. Reachability not assumed.",
+        "label": "GameNmi"
+      },
+      "status": "reviewed",
+      "summary": "Refresh video and inputs, then consume pending board and text updates before restoring scroll.",
+      "source": [
+        "game.asm:2186"
+      ],
+      "units": [
+        {
+          "name": "GameNmi",
+          "offset": 14117,
+          "length": 79,
+          "summary": "Refresh video and inputs, then consume pending board and text updates before restoring scroll.",
+          "source": [
+            "game.asm:2186"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "FinishFrame",
+          "offset": 14196,
+          "length": 112,
+          "summary": "Both handlers share timing and scroll work. The third tick of each five skips sound and vector changes.",
+          "source": [
+            "game.asm:2225"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-56",
+      "offset": 14308,
+      "length": 1359,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 47060,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                2,
+                3
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "Fixed PRG. Direct 6502 flow from interrupt vectors or $B70D NMI handlers via branches, calls and fallthrough. See pass1/cfg.py. Reachability not assumed.",
+        "label": "AlternateNmi"
+      },
+      "status": "reviewed",
+      "summary": "Keep input and palette transfers alive during fades while bypassing the gameplay uploads.",
+      "source": [
+        "game.asm:2288"
+      ],
+      "units": [
+        {
+          "name": "AlternateNmi",
+          "offset": 14308,
+          "length": 50,
+          "summary": "Keep input and palette transfers alive during fades while bypassing the gameplay uploads.",
+          "source": [
+            "game.asm:2288"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "SplitPatterns",
+          "offset": 14358,
+          "length": 35,
+          "summary": "Wait for sprite zero before selecting bank three and changing the visible nametable and scroll.",
+          "source": [
+            "game.asm:2316"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "InitRankings",
+          "offset": 14393,
+          "length": 34,
+          "summary": "Fill eight records with eight dash tiles and four zero digits apiece.",
+          "source": [
+            "game.asm:2333"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "ShowRankings",
+          "offset": 14427,
+          "length": 182,
+          "summary": "Combine sprite scores with background names. A sprite-zero split scrolls the list separately from the heading.",
+          "source": [
+            "game.asm:2358"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "PrintRankingNames",
+          "offset": 14609,
+          "length": 61,
+          "summary": "Copy eight name tiles per record. The next name begins twelve bytes later and two tile rows lower.",
+          "source": [
+            "game.asm:2437"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "CopyTiles",
+          "offset": 14670,
+          "length": 27,
+          "summary": "Stream A bytes from the source pointer to PPU address Y:X.",
+          "source": [
+            "game.asm:2475"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "PrepareRankSprites",
+          "offset": 14697,
+          "length": 44,
+          "summary": "Reserve sprite zero for timing, then allocate a four-digit score strip per entry.",
+          "source": [
+            "game.asm:2492"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "ScrollRankings",
+          "offset": 14741,
+          "length": 20,
+          "summary": "Wrap the horizontal offset into the adjacent nametable.",
+          "source": [
+            "game.asm:2520"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "ShiftRankDigits",
+          "offset": 14761,
+          "length": 27,
+          "summary": "Match the four-pixel background step with nine-bit sprite coordinates.",
+          "source": [
+            "game.asm:2533"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "WaitFrames",
+          "offset": 14788,
+          "length": 9,
+          "summary": "The NMI decrements the requested frame count.",
+          "source": [
+            "game.asm:2550"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "InsertScore",
+          "offset": 14797,
+          "length": 43,
+          "summary": "Scan upward from the bottom. Shift beaten records down before inserting the new one.",
+          "source": [
+            "game.asm:2558"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "CompareScore",
+          "offset": 14840,
+          "length": 30,
+          "summary": "Compare most significant digits first after converting tile sets. Equal scores clear carry.",
+          "source": [
+            "game.asm:2587"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "ShiftRank",
+          "offset": 14870,
+          "length": 17,
+          "summary": "Copy the preceding twelve-byte record over the current one.",
+          "source": [
+            "game.asm:2608"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "WriteRank",
+          "offset": 14887,
+          "length": 48,
+          "summary": "Skip a nonqualifying result, otherwise store the player name followed by converted digits.",
+          "source": [
+            "game.asm:2622"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "EnterName",
+          "offset": 14935,
+          "length": 361,
+          "summary": "A selects the controller and X the start of its name field. Eight sprite placeholders echo the saved tiles.",
+          "source": [
+            "game.asm:2653"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "EndName",
+          "offset": 15296,
+          "length": 25,
+          "summary": "Require at least one entry before accepting END.",
+          "source": [
+            "game.asm:2827"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "AppendLetter",
+          "offset": 15321,
+          "length": 59,
+          "summary": "Alphabet tiles are two bytes apart. The space key supplies a blank instead.",
+          "source": [
+            "game.asm:2841"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "DeleteLetter",
+          "offset": 15380,
+          "length": 51,
+          "summary": "Replace the last sprite with a dash and clear its stored character.",
+          "source": [
+            "game.asm:2873"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "KeyLeft",
+          "offset": 15431,
+          "length": 25,
+          "summary": "Refuse movement beyond the first column of each row.",
+          "source": [
+            "game.asm:2900"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "KeyRight",
+          "offset": 15456,
+          "length": 21,
+          "summary": "Stop at the tenth column.",
+          "source": [
+            "game.asm:2915"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "KeyUp",
+          "offset": 15477,
+          "length": 16,
+          "summary": "Move up one keyboard row unless already at the top.",
+          "source": [
+            "game.asm:2927"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "KeyDown",
+          "offset": 15493,
+          "length": 13,
+          "summary": "Advance to the next row when available.",
+          "source": [
+            "game.asm:2937"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "PositionKeyCursor",
+          "offset": 15506,
+          "length": 95,
+          "summary": "Divide by ten to select tile coordinates and center a two-by-two sprite frame.",
+          "source": [
+            "game.asm:2946"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "PatchRankingText",
+          "offset": 15601,
+          "length": 66,
+          "summary": "On a split-page request, write the two halves of the continuation prompt then acknowledge by clearing bit zero.",
+          "source": [
+            "game.asm:2998"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-57",
+      "offset": 15667,
+      "length": 117,
+      "kind": "Text",
+      "phase1": {
+        "views": [],
+        "evidence": "Prompt and keyboard rows copied at $BA6F-$BAE1, ending in Hall of Fame heading.",
+        "label": "NameEntryText"
+      },
+      "status": "reviewed",
+      "summary": "Prompt tiles include two positions overwritten with the player number.",
+      "source": [
+        "game.asm:3038"
+      ],
+      "units": [
+        {
+          "name": "NameEntryText",
+          "offset": 15667,
+          "length": 26,
+          "summary": "Prompt tiles include two positions overwritten with the player number.",
+          "source": [
+            "game.asm:3038"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "NamePrompt",
+          "offset": 15693,
+          "length": 19,
+          "summary": "Second line of the name prompt.",
+          "source": [
+            "game.asm:3042"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "KeyTiles",
+          "offset": 15712,
+          "length": 20,
+          "summary": "Letters occupy every other tile. The keyboard uses the same spacing to fetch a selected character.",
+          "source": [
+            "game.asm:3047"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "MiddleKeys",
+          "offset": 15732,
+          "length": 20,
+          "summary": "Second keyboard row.",
+          "source": [
+            "game.asm:3051"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "CommandKeys",
+          "offset": 15752,
+          "length": 20,
+          "summary": "Last letters and the editing commands.",
+          "source": [
+            "game.asm:3055"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "RankingTitle",
+          "offset": 15772,
+          "length": 12,
+          "summary": "Twelve heading tiles for the records screen.",
+          "source": [
+            "game.asm:3059"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-58",
+      "offset": 15784,
+      "length": 13,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "Ten columns and three rows indexed by $BC91/$BCA9.",
+        "label": "KeyboardPositions"
+      },
+      "status": "reviewed",
+      "summary": "Ten horizontal tile coordinates, including the command column.",
+      "source": [
+        "game.asm:3067"
+      ],
+      "units": [
+        {
+          "name": "KeyboardPositions",
+          "offset": 15784,
+          "length": 10,
+          "summary": "Ten horizontal tile coordinates, including the command column.",
+          "source": [
+            "game.asm:3067"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "KeyRows",
+          "offset": 15794,
+          "length": 3,
+          "summary": "Three vertical tile coordinates for the selection frame.",
+          "source": [
+            "game.asm:3071"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-59",
+      "offset": 15797,
+      "length": 242,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 48549,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                2,
+                3
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "Fixed PRG. Direct 6502 flow from interrupt vectors or $B70D NMI handlers via branches, calls and fallthrough. See pass1/cfg.py. Reachability not assumed.",
+        "label": null
+      },
+      "status": "reviewed",
+      "summary": "Mark all eight composite sprites inactive with unaligned OAM offsets.",
+      "source": [
+        "game.asm:3079"
+      ],
+      "units": [
+        {
+          "name": "ResetObjects",
+          "offset": 15797,
+          "length": 11,
+          "summary": "Mark all eight composite sprites inactive with unaligned OAM offsets.",
+          "source": [
+            "game.asm:3079"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "AssignObject",
+          "offset": 15808,
+          "length": 68,
+          "summary": "Save image A in slot Y with size class X. Reject allocations extending past 64 hardware sprites.",
+          "source": [
+            "game.asm:3090"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "BuildObjects",
+          "offset": 15876,
+          "length": 80,
+          "summary": "Positive DMA mode expands objects into OAM. Negative mode leaves manually drawn sprites intact.",
+          "source": [
+            "game.asm:3128"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "ObjectTile",
+          "offset": 15956,
+          "length": 83,
+          "summary": "Emit row-major tiles. An X position outside the visible page forces the hardware coordinate to zero.",
+          "source": [
+            "game.asm:3170"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-60",
+      "offset": 16039,
+      "length": 30,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "RAM field words indexed at $BE2C and paired parameters loaded by $BDB4/$BDBA/$BDD7.",
+        "label": "RankingFields"
+      },
+      "status": "reviewed",
+      "summary": "Twelve RAM pointers to rank digits, cursor buffers and total displays. Object image IDs index these words.",
+      "source": [
+        "game.asm:3225"
+      ],
+      "units": [
+        {
+          "name": "RankingFields",
+          "offset": 16039,
+          "length": 24,
+          "summary": "Twelve RAM pointers to rank digits, cursor buffers and total displays. Object image IDs index these words.",
+          "source": [
+            "game.asm:3225"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "ObjectWidths",
+          "offset": 16063,
+          "length": 2,
+          "summary": "Width in tiles for each size class.",
+          "source": [
+            "game.asm:3229"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "ObjectHeights",
+          "offset": 16065,
+          "length": 2,
+          "summary": "One row for a field or four for a cursor.",
+          "source": [
+            "game.asm:3233"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "ObjectCosts",
+          "offset": 16067,
+          "length": 2,
+          "summary": "Hardware sprites required by each size class.",
+          "source": [
+            "game.asm:3237"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-61",
+      "offset": 16069,
+      "length": 1297,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 48821,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                2,
+                3
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "Fixed PRG. Direct 6502 flow from interrupt vectors or $B70D NMI handlers via branches, calls and fallthrough. See pass1/cfg.py. Reachability not assumed.",
+        "label": null
+      },
+      "status": "reviewed",
+      "summary": "Prepare a fresh board and draw its round number. Reject samples of three for both theme and variant, and retry a repeated background.",
+      "source": [
+        "game.asm:3246"
+      ],
+      "units": [
+        {
+          "name": "PlayRound",
+          "offset": 16069,
+          "length": 231,
+          "summary": "Prepare a fresh board and draw its round number. Reject samples of three for both theme and variant, and retry a repeated background.",
+          "source": [
+            "game.asm:3246"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "ResetBoard",
+          "offset": 16300,
+          "length": 65,
+          "summary": "Suspend rendering and clear per-round state before dealing cards.",
+          "source": [
+            "game.asm:3354"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "SetupCursors",
+          "offset": 16365,
+          "length": 45,
+          "summary": "Initialize two cursor images at the same coordinates with different object slots.",
+          "source": [
+            "game.asm:3384"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "TakeTurn",
+          "offset": 16410,
+          "length": 48,
+          "summary": "Convert the active score offset to a pad number. Mode bits independently allow automatic moves for either side.",
+          "source": [
+            "game.asm:3411"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "HandleControls",
+          "offset": 16458,
+          "length": 102,
+          "summary": "Process directions separately so computer moves can use the same path. Select exits and Start pauses.",
+          "source": [
+            "game.asm:3438"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "MoveBackward",
+          "offset": 16560,
+          "length": 22,
+          "summary": "Subtract the requested step and wrap in the twenty-position grid.",
+          "source": [
+            "game.asm:3491"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "MoveForward",
+          "offset": 16582,
+          "length": 24,
+          "summary": "Add the requested step modulo twenty.",
+          "source": [
+            "game.asm:3505"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "PlaceBoardCursor",
+          "offset": 16606,
+          "length": 67,
+          "summary": "Divide the position by four and use the active cursor’s slot to store pixel coordinates.",
+          "source": [
+            "game.asm:3521"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "PauseGame",
+          "offset": 16673,
+          "length": 128,
+          "summary": "Slide to the neighboring page while compensating two sprite positions. Require a fresh button before returning.",
+          "source": [
+            "game.asm:3563"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "FlashPlayer",
+          "offset": 16801,
+          "length": 59,
+          "summary": "Alternate the active player marker on a countdown. During pause use the fixed attribute.",
+          "source": [
+            "game.asm:3622"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "PaintMarker",
+          "offset": 16860,
+          "length": 225,
+          "summary": "The last twelve hardware sprites form two rows over the active name and score.",
+          "source": [
+            "game.asm:3655"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "ComputerTurn",
+          "offset": 17085,
+          "length": 54,
+          "summary": "Reveal a candidate and then try its remembered partner. Difficulty controls whether a known pair is used.",
+          "source": [
+            "game.asm:3757"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "TestMemory",
+          "offset": 17139,
+          "length": 10,
+          "summary": "Compare a random byte against the level threshold. Carry allows a remembered match.",
+          "source": [
+            "game.asm:3784"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "FindPartner",
+          "offset": 17149,
+          "length": 22,
+          "summary": "Search remembered identities backwards, excluding the first choice. Equality returns X as the partner.",
+          "source": [
+            "game.asm:3792"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "ChooseCard",
+          "offset": 17171,
+          "length": 40,
+          "summary": "Prefer unseen cards while any empty memory slots remain.",
+          "source": [
+            "game.asm:3808"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "WalkComputer",
+          "offset": 17211,
+          "length": 155,
+          "summary": "Pause thirty frames between steps and keep polling for interruption.",
+          "source": [
+            "game.asm:3834"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-62",
+      "offset": 17366,
+      "length": 15,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "Column and row coordinates at $C0F0/$C104 plus screen and music bases at $BEF5/$BF06.",
+        "label": "BoardOffsets"
+      },
+      "status": "reviewed",
+      "summary": "Four column origins in tiles.",
+      "source": [
+        "game.asm:3911"
+      ],
+      "units": [
+        {
+          "name": "BoardOffsets",
+          "offset": 17366,
+          "length": 4,
+          "summary": "Four column origins in tiles.",
+          "source": [
+            "game.asm:3911"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "BoardRows",
+          "offset": 17370,
+          "length": 5,
+          "summary": "Five row origins. Multiply by 32 for a nametable displacement.",
+          "source": [
+            "game.asm:3915"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "ThemeScreens",
+          "offset": 17375,
+          "length": 3,
+          "summary": "First screen ID per group of three variants.",
+          "source": [
+            "game.asm:3919"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "ThemeSongs",
+          "offset": 17378,
+          "length": 3,
+          "summary": "Sound requests use the same variant index.",
+          "source": [
+            "game.asm:3923"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-63",
+      "offset": 17381,
+      "length": 8,
+      "kind": "Text",
+      "phase1": {
+        "views": [],
+        "evidence": "Eight characters copied at $BEB8-$BEC6.",
+        "label": "RoundCaption"
+      },
+      "status": "reviewed",
+      "summary": "Eight background tiles. The printer replaces the last tile with the round number.",
+      "source": [
+        "game.asm:3931"
+      ],
+      "units": [
+        {
+          "name": "RoundCaption",
+          "offset": 17381,
+          "length": 8,
+          "summary": "Eight background tiles. The printer replaces the last tile with the round number.",
+          "source": [
+            "game.asm:3931"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-64",
+      "offset": 17389,
+      "length": 3,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "Three descending comparison thresholds for $C2E9 before PPU writer.",
+        "label": "ChoiceThresholds"
+      },
+      "status": "reviewed",
+      "summary": "A random byte at least this large lets the computer use its remembered partner. Higher levels lower the threshold.",
+      "source": [
+        "game.asm:3940"
+      ],
+      "units": [
+        {
+          "name": "ChoiceThresholds",
+          "offset": 17389,
+          "length": 3,
+          "summary": "A random byte at least this large lets the computer use its remembered partner. Higher levels lower the threshold.",
+          "source": [
+            "game.asm:3940"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-65",
+      "offset": 17392,
+      "length": 33,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 50144,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                2,
+                3
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "YX supplies PPU address. Both nibbles of A index adjacent hex alphabet for consecutive PPUDATA writes before RTS. Static contract only.",
+        "label": "PrintHex"
+      },
+      "status": "reviewed",
+      "summary": "Write two hexadecimal digit tiles at PPU address Y:X, selecting the alternate font.",
+      "source": [
+        "game.asm:3948"
+      ],
+      "units": [
+        {
+          "name": "PrintHex",
+          "offset": 17392,
+          "length": 33,
+          "summary": "Write two hexadecimal digit tiles at PPU address Y:X, selecting the alternate font.",
+          "source": [
+            "game.asm:3948"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-66",
+      "offset": 17425,
+      "length": 16,
+      "kind": "Text",
+      "phase1": {
+        "views": [],
+        "evidence": "Both nibble domains index exactly these sixteen glyphs at $C3EC/$C3F8.",
+        "label": "HexDigits"
+      },
+      "status": "reviewed",
+      "summary": "Glyph lookup in nibble order. PrintHex sets the font bit after indexing.",
+      "source": [
+        "game.asm:3973"
+      ],
+      "units": [
+        {
+          "name": "HexDigits",
+          "offset": 17425,
+          "length": 16,
+          "summary": "Glyph lookup in nibble order. PrintHex sets the font bit after indexing.",
+          "source": [
+            "game.asm:3973"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-67",
+      "offset": 17441,
+      "length": 982,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 50193,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                2,
+                3
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "Fixed PRG. Direct 6502 flow from interrupt vectors or $B70D NMI handlers via branches, calls and fallthrough. See pass1/cfg.py. Reachability not assumed.",
+        "label": null
+      },
+      "status": "reviewed",
+      "summary": "Deal the largest layout and visit each card in a fixed order. The frame handler drives each transition.",
+      "source": [
+        "game.asm:3982"
+      ],
+      "units": [
+        {
+          "name": "AnimateIntro",
+          "offset": 17441,
+          "length": 96,
+          "summary": "Deal the largest layout and visit each card in a fixed order. The frame handler drives each transition.",
+          "source": [
+            "game.asm:3982"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "RevealCard",
+          "offset": 17537,
+          "length": 114,
+          "summary": "Save the exposed identity in computer memory and load its themed picture. The active tile offset distinguishes the first and second picks.",
+          "source": [
+            "game.asm:4032"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "ResolvePair",
+          "offset": 17651,
+          "length": 86,
+          "summary": "Compare only the identity bits. On a miss, turn both cards back and switch sides unless playing alone.",
+          "source": [
+            "game.asm:4089"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "RemovePair",
+          "offset": 17737,
+          "length": 208,
+          "summary": "Reveal the underlying picture at both positions and award points before looking for another playable card.",
+          "source": [
+            "game.asm:4128"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "ExposeBackground",
+          "offset": 17945,
+          "length": 38,
+          "summary": "Ask the interrupt to restore attributes first. Mode minus two also reads the concealed tiles from the other page.",
+          "source": [
+            "game.asm:4234"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "CoverCard",
+          "offset": 17983,
+          "length": 33,
+          "summary": "Clear the exposed flag by toggling it and run the numbered back animation in reverse.",
+          "source": [
+            "game.asm:4255"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "BeginFlip",
+          "offset": 18016,
+          "length": 27,
+          "summary": "Initialize the column timer and clear the selected sixteen-tile sprite buffer.",
+          "source": [
+            "game.asm:4272"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "BuildCardBack",
+          "offset": 18043,
+          "length": 80,
+          "summary": "Copy four rows of eight tiles and stamp a two-row decimal number unless the position is unnumbered.",
+          "source": [
+            "game.asm:4289"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "RestorePointer",
+          "offset": 18123,
+          "length": 35,
+          "summary": "Restore the cursor image for this pick and return its attributes to normal.",
+          "source": [
+            "game.asm:4334"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "DealBoard",
+          "offset": 18158,
+          "length": 152,
+          "summary": "Block unused cells by level and deal each chosen identity twice. Avoid adjacent indices for the second copy except on the final pair.",
+          "source": [
+            "game.asm:4358"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "DrawDealtCard",
+          "offset": 18310,
+          "length": 45,
+          "summary": "With rendering suspended the main thread runs both animation phases itself.",
+          "source": [
+            "game.asm:4445"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "RandomByte",
+          "offset": 18355,
+          "length": 19,
+          "summary": "Mix two seed bytes through carry and rotate the three-byte state. A retains the mixed value.",
+          "source": [
+            "game.asm:4471"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "RandomNibble",
+          "offset": 18374,
+          "length": 6,
+          "summary": "Choose a zero-based toy index.",
+          "source": [
+            "game.asm:4483"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "RandomPosition",
+          "offset": 18380,
+          "length": 10,
+          "summary": "Reject values outside the twenty-cell array.",
+          "source": [
+            "game.asm:4489"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "SyncMarker",
+          "offset": 18390,
+          "length": 33,
+          "summary": "Let the active marker reach its high phase before revealing a card.",
+          "source": [
+            "game.asm:4497"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-68",
+      "offset": 18423,
+      "length": 119,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "Twenty-cell permutation at $C442, repeated tile rows and coordinate pairs at $C6C3/$C66D/$C69F, level offsets at $C48C/$C700.",
+        "label": "BoardTables"
+      },
+      "status": "reviewed",
+      "summary": "Opening animation visits twenty positions in this order.",
+      "source": [
+        "game.asm:4520"
+      ],
+      "units": [
+        {
+          "name": "BoardTables",
+          "offset": 18423,
+          "length": 20,
+          "summary": "Opening animation visits twenty positions in this order.",
+          "source": [
+            "game.asm:4520"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "CursorImages",
+          "offset": 18443,
+          "length": 32,
+          "summary": "Two four-by-four tile frames selected by the active pick offset.",
+          "source": [
+            "game.asm:4524"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "BackTemplate",
+          "offset": 18475,
+          "length": 32,
+          "summary": "Four eight-tile rows with space for a two-digit number.",
+          "source": [
+            "game.asm:4528"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "NumberGlyphs",
+          "offset": 18507,
+          "length": 20,
+          "summary": "Top and bottom tiles for each decimal digit.",
+          "source": [
+            "game.asm:4532"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "ThemeBase",
+          "offset": 18527,
+          "length": 3,
+          "summary": "Each theme contributes sixteen picture IDs.",
+          "source": [
+            "game.asm:4536"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "PairLimits",
+          "offset": 18530,
+          "length": 3,
+          "summary": "Initial countdowns of five, seven or nine include the zero iteration.",
+          "source": [
+            "game.asm:4540"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "BlockedPositions",
+          "offset": 18533,
+          "length": 9,
+          "summary": "Level masks use the first four or eight positions after the leading unused byte.",
+          "source": [
+            "game.asm:4544"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-69",
+      "offset": 18542,
+      "length": 652,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 51294,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                2,
+                3
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "Fixed PRG. Direct 6502 flow from interrupt vectors or $B70D NMI handlers via branches, calls and fallthrough. See pass1/cfg.py. Reachability not assumed.",
+        "label": null
+      },
+      "status": "reviewed",
+      "summary": "Draw a two-sprite pointer at column X for A options. Return the zero-based row after fading.",
+      "source": [
+        "game.asm:4553"
+      ],
+      "units": [
+        {
+          "name": "RunMenu",
+          "offset": 18542,
+          "length": 191,
+          "summary": "Draw a two-sprite pointer at column X for A options. Return the zero-based row after fading.",
+          "source": [
+            "game.asm:4553"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "WaitPad",
+          "offset": 18733,
+          "length": 12,
+          "summary": "Wait for a nonzero sample from pad X and request feedback.",
+          "source": [
+            "game.asm:4643"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "WaitEitherPad",
+          "offset": 18745,
+          "length": 15,
+          "summary": "Accept a press on either controller.",
+          "source": [
+            "game.asm:4652"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "ReleasePad",
+          "offset": 18760,
+          "length": 16,
+          "summary": "Allow a held button to repeat after 25 frames.",
+          "source": [
+            "game.asm:4662"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "ReleaseBoth",
+          "offset": 18776,
+          "length": 19,
+          "summary": "Bound the wait for both pads to go idle.",
+          "source": [
+            "game.asm:4674"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "ClearScores",
+          "offset": 18795,
+          "length": 19,
+          "summary": "Reset both players’ round and cumulative words and their four-digit tile fields.",
+          "source": [
+            "game.asm:4687"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "AddPoint",
+          "offset": 18814,
+          "length": 7,
+          "summary": "Increment the little-endian score at offset X.",
+          "source": [
+            "game.asm:4703"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "SpendPoint",
+          "offset": 18821,
+          "length": 11,
+          "summary": "Decrement the pending award or transfer word.",
+          "source": [
+            "game.asm:4711"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "AwardPoints",
+          "offset": 18832,
+          "length": 55,
+          "summary": "Count up one point at a time using the selected word award. Conversion requests an interrupt refresh.",
+          "source": [
+            "game.asm:4722"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "BankRoundScore",
+          "offset": 18887,
+          "length": 67,
+          "summary": "Transfer round points into the following total word while updating both displays.",
+          "source": [
+            "game.asm:4754"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "RefreshScores",
+          "offset": 18954,
+          "length": 62,
+          "summary": "Service dirty digits in blanking. A negative request refreshes only the total sprites.",
+          "source": [
+            "game.asm:4795"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "FormatScore",
+          "offset": 19016,
+          "length": 87,
+          "summary": "Generate four decimal tiles by subtracting descending powers of ten from a working copy.",
+          "source": [
+            "game.asm:4829"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "WriteScore",
+          "offset": 19103,
+          "length": 19,
+          "summary": "Send four tiles starting at digit offset A to PPU address Y:X.",
+          "source": [
+            "game.asm:4881"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "StageTotal",
+          "offset": 19122,
+          "length": 12,
+          "summary": "Copy four digits into the corresponding sprite image.",
+          "source": [
+            "game.asm:4895"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "RoundWinner",
+          "offset": 19134,
+          "length": 29,
+          "summary": "Compare round words high byte first. On a tie keep the side opposite the active player.",
+          "source": [
+            "game.asm:4907"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "SeriesWinner",
+          "offset": 19163,
+          "length": 31,
+          "summary": "Compare cumulative words and favor the current side on equality.",
+          "source": [
+            "game.asm:4928"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-70",
+      "offset": 19194,
+      "length": 26,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "Descending decimal divisors subtracted by $CA64/$CA6B followed by score words indexed at $C980.",
+        "label": "ScoreConstants"
+      },
+      "status": "reviewed",
+      "summary": "Decimal place divisors as descending words.",
+      "source": [
+        "game.asm:4954"
+      ],
+      "units": [
+        {
+          "name": "ScoreConstants",
+          "offset": 19194,
+          "length": 6,
+          "summary": "Decimal place divisors as descending words.",
+          "source": [
+            "game.asm:4954"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "Awards",
+          "offset": 19200,
+          "length": 20,
+          "summary": "Ten word awards by pair. The completion bonus also indexes this table.",
+          "source": [
+            "game.asm:4958"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-71",
+      "offset": 19220,
+      "length": 956,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 51972,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                2,
+                3
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "Fixed PRG. Direct 6502 flow from interrupt vectors or $B70D NMI handlers via branches, calls and fallthrough. See pass1/cfg.py. Reachability not assumed.",
+        "label": null
+      },
+      "status": "reviewed",
+      "summary": "Draw names and pause text in advance, then reserve sprite zero and two strips for score display.",
+      "source": [
+        "game.asm:4967"
+      ],
+      "units": [
+        {
+          "name": "PrepareStatus",
+          "offset": 19220,
+          "length": 180,
+          "summary": "Draw names and pause text in advance, then reserve sprite zero and two strips for score display.",
+          "source": [
+            "game.asm:4967"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "PrintPlayers",
+          "offset": 19400,
+          "length": 110,
+          "summary": "Choose human or computer tiles from the mode flags. Only multiplayer needs the second label.",
+          "source": [
+            "game.asm:5051"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "DrawBadge",
+          "offset": 19510,
+          "length": 47,
+          "summary": "Write three pairs of tiles down successive nametable rows.",
+          "source": [
+            "game.asm:5108"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "DrawPlayerName",
+          "offset": 19557,
+          "length": 26,
+          "summary": "Mirror the eight tiles into player RAM so computer names also appear in reports.",
+          "source": [
+            "game.asm:5135"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "WriteCaption",
+          "offset": 19583,
+          "length": 28,
+          "summary": "Consume the request to overwrite the lower message with a 28-tile strip.",
+          "source": [
+            "game.asm:5152"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "RestoreAttributes",
+          "offset": 19611,
+          "length": 70,
+          "summary": "Copy the selected attribute pair from the hidden page. Discard the first buffered PPU read.",
+          "source": [
+            "game.asm:5170"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "StepBackground",
+          "offset": 19681,
+          "length": 51,
+          "summary": "Count down to the next column update. Forward motion advances here while reverse motion finishes in the sprite phase.",
+          "source": [
+            "game.asm:5207"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "StepSprites",
+          "offset": 19732,
+          "length": 45,
+          "summary": "Synchronize the four-column sprite face with the eight-column background animation.",
+          "source": [
+            "game.asm:5235"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "ShrinkBack",
+          "offset": 19777,
+          "length": 82,
+          "summary": "Write the remaining back from its next source column, then erase the trailing edge. The PPU increments vertically.",
+          "source": [
+            "game.asm:5263"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "ShowFace",
+          "offset": 19859,
+          "length": 39,
+          "summary": "Map steps two through five to sprite columns in reverse order.",
+          "source": [
+            "game.asm:5303"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "ReadHiddenColumn",
+          "offset": 19898,
+          "length": 53,
+          "summary": "Fetch four vertical tiles from the hidden page after priming the PPU read buffer.",
+          "source": [
+            "game.asm:5329"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "GrowBack",
+          "offset": 19951,
+          "length": 53,
+          "summary": "Repaint from the current source column through the right edge.",
+          "source": [
+            "game.asm:5353"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "HideFace",
+          "offset": 20004,
+          "length": 38,
+          "summary": "Erase one sprite column as the background closes over it.",
+          "source": [
+            "game.asm:5380"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "CardAddress",
+          "offset": 20042,
+          "length": 50,
+          "summary": "Convert card coordinates into a nametable address. A supplies the page and each tile row costs 32 bytes.",
+          "source": [
+            "game.asm:5407"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "LoadFace",
+          "offset": 20092,
+          "length": 84,
+          "summary": "Copy a four-by-four tile image and one sprite palette. Wait until the frame handler has uploaded the change.",
+          "source": [
+            "game.asm:5436"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-72",
+      "offset": 20176,
+      "length": 16,
+      "kind": "Text",
+      "phase1": {
+        "views": [],
+        "evidence": "Two eight-character display strings ending at indexed offset table.",
+        "label": "OpponentNames"
+      },
+      "status": "reviewed",
+      "summary": "Two eight-character display strings ending at indexed offset table.",
+      "source": [
+        "game.asm:5491"
+      ],
+      "units": [
+        {
+          "name": "OpponentNames",
+          "offset": 20176,
+          "length": 16,
+          "summary": "Two eight-character display strings ending at indexed offset table.",
+          "source": [
+            "game.asm:5491"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-73",
+      "offset": 20192,
+      "length": 12,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "Two sets of six values indexed at $CC36 and $CC3D.",
+        "label": "TileOffsets"
+      },
+      "status": "reviewed",
+      "summary": "Two badge images of three tile pairs each.",
+      "source": [
+        "game.asm:5499"
+      ],
+      "units": [
+        {
+          "name": "TileOffsets",
+          "offset": 20192,
+          "length": 12,
+          "summary": "Two badge images of three tile pairs each.",
+          "source": [
+            "game.asm:5499"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-74",
+      "offset": 20204,
+      "length": 68,
+      "kind": "Text",
+      "phase1": {
+        "views": [],
+        "evidence": "High-bit tile text decodes as GAME PAUSED and continuation instructions. $BCF8 and $BD10 read portions.",
+        "label": "PauseMessage"
+      },
+      "status": "reviewed",
+      "summary": "Twelve tiles for the pause heading.",
+      "source": [
+        "game.asm:5507"
+      ],
+      "units": [
+        {
+          "name": "PauseMessage",
+          "offset": 20204,
+          "length": 12,
+          "summary": "Twelve tiles for the pause heading.",
+          "source": [
+            "game.asm:5507"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "ResumeMessage",
+          "offset": 20216,
+          "length": 28,
+          "summary": "The continuation line also supplies two strips on the rankings screen.",
+          "source": [
+            "game.asm:5511"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "LowerStrip",
+          "offset": 20244,
+          "length": 28,
+          "summary": "The frame handler writes these 28 tiles over the bottom of the first page.",
+          "source": [
+            "game.asm:5515"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-75",
+      "offset": 20272,
+      "length": 16,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "16 zero tiles selected by entry zero at $CF30.",
+        "label": "BlankCard"
+      },
+      "status": "reviewed",
+      "summary": "Sixteen blank sprite tiles selected by picture zero.",
+      "source": [
+        "game.asm:5523"
+      ],
+      "units": [
+        {
+          "name": "BlankCard",
+          "offset": 20272,
+          "length": 16,
+          "summary": "Sixteen blank sprite tiles selected by picture zero.",
+          "source": [
+            "game.asm:5523"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-76",
+      "offset": 20288,
+      "length": 98,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "49 words including blank card. $CE6C doubles selector, next structure starts at hardcoded palette base.",
+        "label": "CardPointers"
+      },
+      "status": "reviewed",
+      "summary": "Blank followed by three groups of sixteen image pointers. Each addresses a square of four by four tiles.",
+      "source": [
+        "game.asm:5532"
+      ],
+      "units": [
+        {
+          "name": "CardPointers",
+          "offset": 20288,
+          "length": 98,
+          "summary": "Blank followed by three groups of sixteen image pointers. Each addresses a square of four by four tiles.",
+          "source": [
+            "game.asm:5532"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-77",
+      "offset": 20386,
+      "length": 196,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "49 quartets indexed by four times card ID at $CE8E-$CEB5, bounded by first nonblank tile record.",
+        "label": "CardPalettes"
+      },
+      "status": "reviewed",
+      "summary": "One quartet of sprite colors for each pointer, including the blank.",
+      "source": [
+        "game.asm:5540"
+      ],
+      "units": [
+        {
+          "name": "CardPalettes",
+          "offset": 20386,
+          "length": 196,
+          "summary": "One quartet of sprite colors for each pointer, including the blank.",
+          "source": [
+            "game.asm:5540"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-78",
+      "offset": 20582,
+      "length": 768,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "48 consecutive sixteen-tile records addressed by pointers 1..48 and copied to $03CE by $CE7A-$CE8C.",
+        "label": "CardTiles"
+      },
+      "status": "reviewed",
+      "summary": "Forty-eight pictures in pointer order. Each provides four rows of four sprite tile IDs for LoadFace.",
+      "source": [
+        "game.asm:5549"
+      ],
+      "units": [
+        {
+          "name": "CardTiles",
+          "offset": 20582,
+          "length": 768,
+          "summary": "Forty-eight pictures in pointer order. Each provides four rows of four sprite tile IDs for LoadFace.",
+          "source": [
+            "game.asm:5549"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-79",
+      "offset": 21350,
+      "length": 452,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "Directory entry 0, $B23C decoder. First byte marks runs of count and value, zero count ends. Exactly 1024 output bytes.",
+        "label": "Screen00"
+      },
+      "status": "reviewed",
+      "summary": "Compressed opening nametable. UnpackScreen expands this to 960 tiles and 64 attribute bytes.",
+      "source": [
+        "game.asm:5558"
+      ],
+      "units": [
+        {
+          "name": "Screen00",
+          "offset": 21350,
+          "length": 452,
+          "summary": "Compressed opening nametable. UnpackScreen expands this to 960 tiles and 64 attribute bytes.",
+          "source": [
+            "game.asm:5558"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-80",
+      "offset": 21802,
+      "length": 10976,
+      "kind": "Padding",
+      "phase1": {
+        "views": [],
+        "evidence": "Uniform FF after final compressed screen until interrupt vectors.",
+        "label": "PrgTail"
+      },
+      "status": "reviewed",
+      "summary": "Uniform FF after final compressed screen until interrupt vectors.",
+      "source": [
+        "game.asm:5566"
+      ],
+      "units": [
+        {
+          "name": "PrgTail",
+          "offset": 21802,
+          "length": 10976,
+          "summary": "Uniform FF after final compressed screen until interrupt vectors.",
+          "source": [
+            "game.asm:5566"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-81",
+      "offset": 32778,
+      "length": 6,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "NES NMI, reset, IRQ little-endian words to $B711/$AEBC/$B714.",
+        "label": "InterruptVectors"
+      },
+      "status": "reviewed",
+      "summary": "Little-endian targets for DispatchNmi, Reset and ReturnIrq in hardware order.",
+      "source": [
+        "game.asm:5574"
+      ],
+      "units": [
+        {
+          "name": "InterruptVectors",
+          "offset": 32778,
+          "length": 6,
+          "summary": "Little-endian targets for DispatchNmi, Reset and ReturnIrq in hardware order.",
+          "source": [
+            "game.asm:5574"
+          ],
+          "status": "reviewed",
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-82",
+      "offset": 32784,
+      "length": 8192,
+      "kind": "Image",
+      "phase1": {
+        "views": [],
+        "evidence": "CNROM bank selected through $B5F3. Planar 8x8 decode shows numbered cards, icons and glyphs including blank tiles.",
+        "label": "PatternBank0"
+      },
+      "status": "reviewed",
+      "summary": "CNROM selection 0 exposes two pattern tables. Each tile stores eight low-plane rows followed by eight high-plane rows.",
+      "source": [
+        "game.asm:5582"
+      ],
+      "units": [
+        {
+          "name": "PatternBank0",
+          "offset": 32784,
+          "length": 8192,
+          "summary": "CNROM selection 0 exposes two pattern tables. Each tile stores eight low-plane rows followed by eight high-plane rows.",
+          "source": [
+            "game.asm:5582"
+          ],
+          "status": "reviewed",
+          "context": {
+            "chr_bank": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-83",
+      "offset": 40976,
+      "length": 8192,
+      "kind": "Image",
+      "phase1": {
+        "views": [],
+        "evidence": "CNROM bank selected through $B5F3. Planar 8x8 decode shows numbered cards, icons and glyphs including blank tiles.",
+        "label": "PatternBank1"
+      },
+      "status": "reviewed",
+      "summary": "CNROM selection 1 exposes two pattern tables. Each tile stores eight low-plane rows followed by eight high-plane rows.",
+      "source": [
+        "game.asm:5589"
+      ],
+      "units": [
+        {
+          "name": "PatternBank1",
+          "offset": 40976,
+          "length": 8192,
+          "summary": "CNROM selection 1 exposes two pattern tables. Each tile stores eight low-plane rows followed by eight high-plane rows.",
+          "source": [
+            "game.asm:5589"
+          ],
+          "status": "reviewed",
+          "context": {
+            "chr_bank": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-84",
+      "offset": 49168,
+      "length": 8192,
+      "kind": "Image",
+      "phase1": {
+        "views": [],
+        "evidence": "CNROM bank selected through $B5F3. Planar 8x8 decode shows numbered cards, icons and glyphs including blank tiles.",
+        "label": "PatternBank2"
+      },
+      "status": "reviewed",
+      "summary": "CNROM selection 2 exposes two pattern tables. Each tile stores eight low-plane rows followed by eight high-plane rows.",
+      "source": [
+        "game.asm:5596"
+      ],
+      "units": [
+        {
+          "name": "PatternBank2",
+          "offset": 49168,
+          "length": 8192,
+          "summary": "CNROM selection 2 exposes two pattern tables. Each tile stores eight low-plane rows followed by eight high-plane rows.",
+          "source": [
+            "game.asm:5596"
+          ],
+          "status": "reviewed",
+          "context": {
+            "chr_bank": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-85",
+      "offset": 57360,
+      "length": 8192,
+      "kind": "Image",
+      "phase1": {
+        "views": [],
+        "evidence": "CNROM bank selected through $B5F3. Planar 8x8 decode shows numbered cards, icons and glyphs including blank tiles.",
+        "label": "PatternBank3"
+      },
+      "status": "reviewed",
+      "summary": "CNROM selection 3 exposes two pattern tables. Each tile stores eight low-plane rows followed by eight high-plane rows.",
+      "source": [
+        "game.asm:5603"
+      ],
+      "units": [
+        {
+          "name": "PatternBank3",
+          "offset": 57360,
+          "length": 8192,
+          "summary": "CNROM selection 3 exposes two pattern tables. Each tile stores eight low-plane rows followed by eight high-plane rows.",
+          "source": [
+            "game.asm:5603"
+          ],
+          "status": "reviewed",
+          "context": {
+            "chr_bank": 3
+          }
+        }
+      ]
+    }
+  ],
+  "editorial_audit": {
+    "status": "reviewed",
+    "notes": "Verified contiguous coverage by 86 regions and 260 units and checked all unit labels at their cited lines. Reused unchanged pass-001 review and checked the selector, BankBoundary and shadow restore against the redirect findings. Only BankBoundary carries the user exception. Its comment keeps both the literal and standalone RTS interpretations open. No stale address suffixes, missing ranges or pending editorial changes found."
+  }
+}

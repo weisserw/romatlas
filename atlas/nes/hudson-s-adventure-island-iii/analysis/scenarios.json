@@ -1,0 +1,173 @@
+[
+ {
+  "id": "S1-boot",
+  "milestone": "Power-on intro, title, world map, item select, area 1-1",
+  "route": "analysis/tools/play2.py (no args): 240 frames; start 4+150; start 4+240; A 4+120; start 4+180; 6x(right 20, right+A 10, B 5)",
+  "budget": "emulator.step unit=frame, max_operations=1e8 per 60-frame chunk; trace kinds Instruction+BankSwitch, capacity 0",
+  "result": "Visited. 6191 unique ROM instruction offsets fetched; all inside planned code regions; banks observed $C000=14,$E000=15, $A000 in 10..13, $8000 in 0..9",
+  "evidence": [
+   "traces/scratch/cov2.json",
+   "traces/scratch/s1.png",
+   "traces/scratch/s2.png",
+   "traces/scratch/s3.png"
+  ],
+  "status": "visited",
+  "artificial": false
+ },
+ {
+  "id": "S2-item1",
+  "milestone": "Item select screen snapshot (NEXT AREA 1-1)",
+  "route": "From title snapshot map0: start 4+240 (map, $D2=$58), A 4+120 -> item select; exported traces/scratch/snap/item1.snap",
+  "result": "Visited; base for RAM-patch area loads",
+  "evidence": [
+   "traces/scratch/snap/item1.snap"
+  ],
+  "status": "visited",
+  "artificial": false
+ },
+ {
+  "id": "S3-area-sweep",
+  "milestone": "Representative areas incl. caves, water, clouds, desert/dinosaur, boss rooms, late indices",
+  "route": "import item1.snap; emulator.memory.write cpu $00D2=<idx>; start 4+116 frames; 3x(right 20, right+A 10, B 5). idx list in analysis/tools/play2.py invocation (round 1: 00,08,18,19,1a,1b,1c,1d,20,26,27,29,2d,2e,2f,30,32,34,35,36,3a,3d,43,44,45,48,4b,4c,4d,50,54,56,58,59,5c,5f) ; round 1 actually traced: 00,08,18,19,1a (play2.py, cov3.json; sweep stopped early for diminishing gains: +2 new instructions on 1a) and 29,40,48,4d,54,5f (play3.py, cov4.json)",
+  "result": "Visited (artificial): cave/cliff/water ($08), boss room snake ($29), desert+dinosaur ($40), clouds ($48), mountain/water ($4D,$54). $5F produced a corrupted state (bank 14 mapped at $8000, runaway execution through $FF fill 15:$FE1F-$FF5F); its fetches (contexts with prg_banks[0]=14) are excluded from evidence. Union of valid fetches: 7947 ROM instruction starts, zero conflicts with the map.",
+  "evidence": [
+   "traces/scratch/cov3.json",
+   "traces/scratch/cov4.json",
+   "traces/scratch/cov4.png",
+   "traces/scratch/s4.png",
+   "traces/scratch/play2b-part1.log",
+   "traces/scratch/play3.log"
+  ],
+  "status": "visited",
+  "artificial": true
+ },
+ {
+  "id": "S4-ending",
+  "milestone": "Ending / credits",
+  "route": "import lv10.snap (area 1-1 gameplay); emulator.memory.write cpu $0070=3, $0071=0 (main mode 3 -> 15:$F125 -> bank 10 $A00F -> $A62A sub-state dispatch); run 2400 frames (play3.py part a)",
+  "result": "Visited (artificial): ending sequence runs: area $2D crystal corridor escape, $2E sky/alien ship + pterodactyl ride, $2F beach with \"PRODUCED ... URACHAN\" credits; $71 advances 0->3->4->8->9->13->17. +~680 new instructions over levels sweep.",
+  "status": "visited",
+  "artificial": true,
+  "evidence": [
+   "traces/scratch/s5.png",
+   "traces/scratch/s6.png",
+   "traces/scratch/cov4.json",
+   "traces/scratch/snap/mode3.snap"
+  ]
+ },
+ {
+  "id": "S5-levelselect-code",
+  "milestone": "Sourced level select (Down,Up,Left,Right,B,A,B,A)",
+  "route": "import traces/scratch/snap/map0.snap (title menu, $70=0 $71=11, natural); press Down,Up,Left,Right,B,A,B,A (4 frames each + 8 idle) -> $71 14..17 STAGE SELECT screen (islands 1-8); Start -> island map (mode 1). analysis/redirect/r001-a/play5.py lvlsel",
+  "result": "Visited by controller input only (no RAM patch): 'STAGE SELECT' screen listing stages 1-8; Start returns to island map. CheckLevelSelectCode 10:$A60E is entered from TitleMenuInput (sub-state 11) on the first eight presses.",
+  "status": "visited",
+  "evidence": [
+   "analysis/redirect/r001-a/play5.json",
+   "analysis/redirect/r001-a/play5.log",
+   "traces/scratch/r001-play5.png"
+  ],
+  "artificial": false
+ },
+ {
+  "id": "S6-mode-table",
+  "milestone": "Main mode dispatch",
+  "route": "static: 15:$F0E8 jmp ($F0FE + 2*$70); 13 modes -> banks 10/11 export entries",
+  "result": "Static producer scan (analysis/redirect/r001-a/modewrites.py): MainMode/PendingMainMode only ever receive 0..10; modes 11 (IdleMode) and 12 (RunModeTwelveInvalid) have no producer. Modes 6, 7, 8 visited in r001-a (S8-S10).",
+  "status": "visited",
+  "evidence": [
+   "analysis/redirect/r001-a/modewrites.txt"
+  ]
+ },
+ {
+  "id": "S7-death",
+  "milestone": "Player death (energy out) and life loss",
+  "route": "import lv10.snap; write $0390 (EnergyMeter)=1, $0030 (EnergyTickTimer)=2; run 600 frames (play4.py death)",
+  "result": "Visited (artificial energy patch): sub-state 8 death animation -> mode 10 fade -> mode 7 (life lost, transient) -> island map (mode 1, $71=11); LivesBcd 3->2.",
+  "evidence": [
+   "analysis/redirect/r001-a/play4.json",
+   "analysis/redirect/r001-a/play4.log",
+   "traces/scratch/r001-play4.png"
+  ],
+  "status": "visited",
+  "artificial": true
+ },
+ {
+  "id": "S8-game-over",
+  "milestone": "Game over screen and return to title",
+  "route": "import lv10.snap; write $0394 (LivesBcd)=0, $0390=1, $0030=2; run 900 frames (play4.py gover)",
+  "result": "Visited (artificial): death -> mode 7 sub-state 2 game-over screen ~300 frames -> fade -> mode 0 title (sub-state 4), lives reset to 3.",
+  "evidence": [
+   "analysis/redirect/r001-a/play4.json"
+  ],
+  "status": "visited",
+  "artificial": true
+ },
+ {
+  "id": "S9-mode6",
+  "milestone": "Door kind 2 room (main mode 6)",
+  "route": "import item1.snap; $00D2=$06; Start 4+140; then replicate ScriptEnterDoor kind-2 writes: $03DE/$03DF=$B0/$B1, $058F=$07E4, $8C=6, $8D=0, $70=$0A, $71=4; run 600 frames (play4.py door6)",
+  "result": "Visited (artificial): mode 6 loads area $2A; screen text 'WOULD YOU LIKE TO SKIP THE BOSS IN THIS STAGE? NO / YES' (boss-skip offer room). Areas with door kind 2: $06,$36,$45 (DoorDestinationByArea+1).",
+  "evidence": [
+   "analysis/redirect/r001-a/play4.json",
+   "traces/scratch/r001-play4.png"
+  ],
+  "status": "visited",
+  "artificial": true
+ },
+ {
+  "id": "S10-mode8",
+  "milestone": "Door kind 3 room (main mode 8)",
+  "route": "as S9 with $00D2=$0B and $8C=8 (play4.py door8)",
+  "result": "Visited (artificial): mode 8 loads area $2B; room with 'EXIT' and 'SKIP' signs; energy keeps draining. Door kind 3 areas: $0B,$11,$20,$22,$28,$30,$39,$3A.",
+  "evidence": [
+   "analysis/redirect/r001-a/play4.json",
+   "traces/scratch/r001-play4.png"
+  ],
+  "status": "visited",
+  "artificial": true
+ },
+ {
+  "id": "S11-boss-fight",
+  "milestone": "Boss fight (snake/dragon boss room $29)",
+  "route": "import item1.snap; $00D2=$29; Start 4+140; hold B 900 frames (play4.py boss) || r002-a: boss rooms are areas $18-$1F (area $29 spawns no boss). item1.snap; $D2=$18,$D0=0,$D1=5; Start 4+140; 240 idle (boss3.py 18 0); hold Right 16x30 frames -> BossState 1 (boss5.py); $05D4 (boss ObjHitPoints)=1, $038D (PlayerWeapon)=1; Left 2; B 2+10 idle cycles (boss4.py 1 80).",
+  "result": "Visited (artificial area load): boss present, mode 2 sub-state 4 for 900 frames; boss not defeated by held-B input (energy 11->6). Boss defeat itself not reached by play. || r002-a: boss defeated with one axe hit (RAM-assisted): BossState $FF->$FE, sub-state 10 GameplayIslandClear, IslandIndex 0->1, mode 10 -> island map. Unpatched HP 20: each axe hit -4 (20->16->12) before player death.",
+  "evidence": [
+   "analysis/redirect/r001-a/play4.json",
+   "traces/scratch/r001-play4.png",
+   "analysis/redirect/r002-a/boss4.log",
+   "analysis/redirect/r002-a/boss4-hp1.json",
+   "analysis/redirect/r002-a/boss4-hp20.log",
+   "traces/scratch/r002-boss4-hp1.png",
+   "traces/scratch/snap/r002-boss-18-fight.snap"
+  ],
+  "status": "visited",
+  "artificial": true
+ },
+ {
+  "id": "S12-island-clear-to-ending",
+  "milestone": "Final island clear -> ending (natural trigger path)",
+  "route": "item1.snap; $00D2=$29; Start 4+140; write $00D0 (IslandIndex)=7, $07DF (BossState)=$FE, $0071=$0A (GameplayIslandClear), $053A (SoundChannels+19)=0; 1800 frames (play5.py islclr2). Without the $053A write the sub-state waits on the playing music (play5.py islclr).",
+  "result": "Visited (artificial preconditions): GameplayIslandClear 15:$F6F8 increments IslandIndex to 8 and sets PendingMainMode=3 -> ending sequence (mode 3 sub-states 3,4,8,9; areas $2D,$2E). Confirms the static natural ending trigger.",
+  "evidence": [
+   "analysis/redirect/r001-a/play5.json",
+   "analysis/redirect/r001-a/play5b.log",
+   "traces/scratch/r001-play5b.png"
+  ],
+  "status": "visited",
+  "artificial": true
+ },
+ {
+  "id": "S13-stage-skip-exits",
+  "milestone": "Stage-skip room (mode 8) EXIT and SKIP exits",
+  "route": "skiproom.py <area> <dir>: item1.snap; $D2=area; Start 4+140; door kind-3 writes as S10; 300 frames; hold dir 30-frame chunks",
+  "result": "Visited (artificial entry): from $0B EXIT(left) -> PlayerForm 0->1, back to area $0B (mode 5 sub 8 -> mode 2); from $11 EXIT -> no form change; from $0B SKIP(right) -> island map (stage skipped).",
+  "evidence": [
+   "analysis/redirect/r002-a/skiproom-0b-left.json",
+   "analysis/redirect/r002-a/skiproom-11-left.json",
+   "analysis/redirect/r002-a/skiproom-0b-right.json",
+   "traces/scratch/r002-skip-0b-left.png"
+  ],
+  "status": "visited",
+  "artificial": true
+ }
+]

@@ -1,0 +1,3 @@
+## Redirect 002 → disassembly
+
+Verified pass-002 unchanged. 20501 code, 241658 data, one unknown. [scroll-first](../leads.json) ready for independent review, proposing one Static generic data byte at 1982F, CPU $981F [12,13,14,15]. Zero accepted here. [Review](../redirect/r2-scroll/review.md) and [physical comparison](../redirect/r2-scroll/palette.txt) show the only other PRG RTS 00 15 ends the directly called LoadCourt and starts its two court palette IDs. The complementary shot pair uses the same court ordering. No read or reachability claim for this duplicate. Check competing BRK before annotation. No toolkit issues found ([report](../toolkit-issues.md)).

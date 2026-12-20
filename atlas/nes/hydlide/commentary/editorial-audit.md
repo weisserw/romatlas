@@ -1,0 +1,11 @@
+# Hydlide final editorial review
+
+The review covers pass-001 with fixed PRG banks [0,1,2,3]. The live map, analysis state and frozen baseline share SHA-256 prefix 28f1250fe06e. Reused the full first commentary review and [redirect cross-check](../analysis/redirect/r01-7816845fff92/findings.md), then checked and revised concrete issues in the maintained source.
+
+* Followed the directional trials to [CheckPlayerContact](source/game.asm#L2441). A blocked attempt keeps the direction mask, so contact checks can run without a successful step. Corrected the old description. Updated routine notes for actor placement, movement probes, attack behavior, menu and save state.
+* Traced the two buffers through [PrepareScroll](source/game.asm#L13171) and each directional loop. Each first shifts the outgoing field by two cells opposite the subsequent copies. [ScrollNorth](source/game.asm#L13405) imports the lower rows at the top and wraps the player row to zero on the unpainted first pass. Ten visible steps follow. The other directions use the same pass counter.
+* Checked routine boundaries around the wave effect. The row helper returns before [PresentWave](source/game.asm#L4675) resumes the spell. Split the review unit at physical offset $1F8F so both the effect helper and collision scan have independent summaries.
+* Checked equipment writers, inventory, [Varalys placement](source/game.asm#L10944), music and password validation against redirect. Jewel, ring and ruby directly control placement. The retained samples do not show execution of the gate itself. Updated [uncertainties](uncertainties.md) and preserved limits on sound wrappers, sprite patterns, special entries and natural progression.
+* Verified that source labels and review locations agree and that 473 units exactly tile all 151 original regions, including header, PRG and CHR. No deferred scope or outstanding editorial defect identified. Earlier line numbers in historical evidence refer to the pre-edit source. The inventory and links here use current locations.
+
+The [toolkit audit](audit.json) records editorial acceptance and build fidelity. The [verification report](verification.json) and [reading copy](reading-after.asm) correspond to the final assembly.

@@ -4,7 +4,7 @@ ROMAtlas aims to reverse engineer every Nintendo Entertainment System game relea
 
 Use your own iNES or NES 2.0 image. The 16-byte header can differ as long as the game data after it and the cartridge layout match.
 
-**254 games**
+**259 games**
 
 Each archive contains reverse-engineered metadata for generating a complete, annotated 6502 assembly listing. ROMAtlas verifies that the source rebuilds the original ROM byte for byte. Individual routines and data structures may still have open questions.
 
@@ -16,7 +16,7 @@ Each archive contains reverse-engineered metadata for generating a complete, ann
 
 Titles are sorted without leading articles.
 
-[0–9](#09) · [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#g) · [H](#h) · [L](#l) · [M](#m) · [R](#r)
+[0–9](#09) · [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#g) · [H](#h) · [I](#i) · [L](#l) · [M](#m) · [R](#r)
 
 ## 0–9
 
@@ -210,6 +210,7 @@ Titles are sorted without leading articles.
 - [Fester's Quest](fester-s-quest/README.md)
 - [Fire 'n Ice](fire-n-ice/README.md)
 - [Fisher-Price: Firehouse Rescue](firehouse-rescue/README.md)
+- [Fisher-Price: I Can Remember](i-can-remember/README.md)
 - [Fist of the North Star](fist-of-the-north-star/README.md)
 - [Flight of the Intruder](flight-of-the-intruder/README.md)
 - [The Flintstones: The Rescue of Dino & Hoppy](flintstones-the-the-rescue-of-dino-hoppy/README.md)
@@ -270,7 +271,14 @@ Titles are sorted without leading articles.
 - [Home Alone](home-alone/README.md)
 - [Home Alone 2: Lost in New York](home-alone-2-lost-in-new-york/README.md)
 - [Hook](hook/README.md)
+- [Hoops](hoops/README.md)
 - [Hudson Hawk](hudson-hawk/README.md)
+- [Hudson's Adventure Island III](hudson-s-adventure-island-iii/README.md)
+- [Hydlide](hydlide/README.md)
+
+## I
+
+- [Ice Hockey](ice-hockey/README.md)
 
 ## L
 

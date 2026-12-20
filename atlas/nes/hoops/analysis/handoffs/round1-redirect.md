@@ -1,0 +1,3 @@
+## Redirect 001 → disassembly
+
+Verified pass-001 unchanged. [Ledger and primary evidence review](../redirect/r1-contracts/review.md) · [leads and recipes](../leads.json). Exact complement checked against internal regions. 20489 code, 241654 data, 17 unknown. No new accepted bytes. Five ready IDs propose 16 Static bytes for independent review. reserved-brk 4, retained-exits 7, guard-singleton 1, stop-tail 3, scroll-second 1. Test singleton arguments separately, especially weaker isolated RTS examples. scroll-first 1982F remains ambiguous. No execution claims. Correct ActionDispatchWords commentary to distinguish six weighted choices and one further duplicate word. No toolkit issues found in this phase ([report](../toolkit-issues.md)).

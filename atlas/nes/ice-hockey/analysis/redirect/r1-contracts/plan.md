@@ -1,0 +1,1 @@
+Round 1 pass-001. Compare encoded destinations against independent consumer boundaries, particularly 171. Review special data claims against actual operands in current commentary. Propose narrower evidence when roles conflict, stop where only field terminology remains.

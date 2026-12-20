@@ -1,0 +1,5 @@
+# pass-001 redirect
+
+No prior redirect. Pass 1 found no direct entry or literal word to fixed $B5FF. Test a different premise before deciding on file $360F. Is there a repeated template for an RTS after embedded data, a null entry with a supported convention, or an indexed access to the fifth cell? Check other region ends, selector producers including NMI, indirect/stack and prebiased pointers, alignment and plausible literal formats. A matching convention, a writer supporting selector 4 or a distinct grounded consumer could separate the two claims. Stop if isolated without discriminating evidence. Review distinct progression states and independent source gaps before handoff.
+
+Hall and totals visited. Test a distinct computer turn in level 2, then Select exit to replay and reinitialize. Derive route from natural title, patch END as before, set PlayerOffset to 4 from an initialized board to get the second turn on return from HandleControls. Look for independent bank sources or selection conflicts in this alternate control path. No forced invalid bank or PC.

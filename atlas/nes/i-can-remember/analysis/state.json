@@ -1,0 +1,1391 @@
+{
+  "format": "romatlas-nes-map",
+  "version": 1,
+  "image_sha256": "82ca3ebc310e4e969b454731597117805c90a98b01d316b7738b02ba693956e8",
+  "image_size": 65552,
+  "regions": [
+    {
+      "id": 1,
+      "offset": 0,
+      "length": 16,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "CartridgeHeader",
+      "comment": "",
+      "evidence": "iNES signature, two PRG and four CHR units, mapper 3 per inspection.",
+      "views": []
+    },
+    {
+      "id": 2,
+      "offset": 16,
+      "length": 114,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "UpdateSound",
+      "comment": "",
+      "evidence": "Fixed PRG. Direct 6502 flow from interrupt vectors or $B70D NMI handlers via branches, calls and fallthrough. See pass1/cfg.py. Reachability not assumed.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 32768,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "offset": 130,
+      "length": 8,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "AudioPointers",
+      "comment": "",
+      "evidence": "Four aligned words into $83CE onward at stride $2A, indexed by $810C/$8124.",
+      "views": []
+    },
+    {
+      "id": 4,
+      "offset": 138,
+      "length": 794,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed PRG. Direct 6502 flow from interrupt vectors or $B70D NMI handlers via branches, calls and fallthrough. See pass1/cfg.py. Reachability not assumed.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 32890,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "offset": 932,
+      "length": 226,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "AudioParameters",
+      "comment": "",
+      "evidence": "Audio engine indexes duration, bit mask and period sequences at $821D/$8296/$8233, followed by four equal parameter runs targeted from $8072.",
+      "views": []
+    },
+    {
+      "id": 6,
+      "offset": 1158,
+      "length": 84,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "TrackDirectory",
+      "comment": "",
+      "evidence": "Two 21-word arrays with null leaders, loaded as paired streams at $801F-$802E.",
+      "views": []
+    },
+    {
+      "id": 7,
+      "offset": 1242,
+      "length": 3269,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "SoundRecords",
+      "comment": "",
+      "evidence": "Audio parameters indexed at $81DC and $82DD-$834E, recurring channel records then note/duration pairs with FF delimiters anchored by $8476/$84A0. Last pointer $917F has paired stream through FF.",
+      "views": []
+    },
+    {
+      "id": 8,
+      "offset": 4511,
+      "length": 369,
+      "kind": "Padding",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "AudioGap",
+      "comment": "",
+      "evidence": "Uniform FF following last audio terminator up to first compressed screen.",
+      "views": []
+    },
+    {
+      "id": 9,
+      "offset": 4880,
+      "length": 345,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "Screen08",
+      "comment": "",
+      "evidence": "Directory entry 8, $B23C decoder. First byte marks runs of count and value, zero count ends. Exactly 1024 output bytes.",
+      "views": []
+    },
+    {
+      "id": 10,
+      "offset": 5225,
+      "length": 239,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "Screen09",
+      "comment": "",
+      "evidence": "Directory entry 9, $B23C decoder. First byte marks runs of count and value, zero count ends. Exactly 1024 output bytes.",
+      "views": []
+    },
+    {
+      "id": 11,
+      "offset": 5464,
+      "length": 331,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "Screen10",
+      "comment": "",
+      "evidence": "Directory entry 10, $B23C decoder. First byte marks runs of count and value, zero count ends. Exactly 1024 output bytes.",
+      "views": []
+    },
+    {
+      "id": 12,
+      "offset": 5795,
+      "length": 297,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "Screen11",
+      "comment": "",
+      "evidence": "Directory entry 11, $B23C decoder. First byte marks runs of count and value, zero count ends. Exactly 1024 output bytes.",
+      "views": []
+    },
+    {
+      "id": 13,
+      "offset": 6092,
+      "length": 268,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "Screen12",
+      "comment": "",
+      "evidence": "Directory entry 12, $B23C decoder. First byte marks runs of count and value, zero count ends. Exactly 1024 output bytes.",
+      "views": []
+    },
+    {
+      "id": 14,
+      "offset": 6360,
+      "length": 379,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "Screen13",
+      "comment": "",
+      "evidence": "Directory entry 13, $B23C decoder. First byte marks runs of count and value, zero count ends. Exactly 1024 output bytes.",
+      "views": []
+    },
+    {
+      "id": 15,
+      "offset": 6739,
+      "length": 267,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "Screen14",
+      "comment": "",
+      "evidence": "Directory entry 14, $B23C decoder. First byte marks runs of count and value, zero count ends. Exactly 1024 output bytes.",
+      "views": []
+    },
+    {
+      "id": 16,
+      "offset": 7006,
+      "length": 293,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "Screen15",
+      "comment": "",
+      "evidence": "Directory entry 15, $B23C decoder. First byte marks runs of count and value, zero count ends. Exactly 1024 output bytes.",
+      "views": []
+    },
+    {
+      "id": 17,
+      "offset": 7299,
+      "length": 310,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "Screen16",
+      "comment": "",
+      "evidence": "Directory entry 16, $B23C decoder. First byte marks runs of count and value, zero count ends. Exactly 1024 output bytes.",
+      "views": []
+    },
+    {
+      "id": 18,
+      "offset": 7609,
+      "length": 284,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "Screen01",
+      "comment": "",
+      "evidence": "Directory entry 1, $B23C decoder. First byte marks runs of count and value, zero count ends. Exactly 1024 output bytes.",
+      "views": []
+    },
+    {
+      "id": 19,
+      "offset": 7893,
+      "length": 418,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "Screen02",
+      "comment": "",
+      "evidence": "Directory entry 2, $B23C decoder. First byte marks runs of count and value, zero count ends. Exactly 1024 output bytes.",
+      "views": []
+    },
+    {
+      "id": 20,
+      "offset": 8311,
+      "length": 295,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "Screen03",
+      "comment": "",
+      "evidence": "Directory entry 3, $B23C decoder. First byte marks runs of count and value, zero count ends. Exactly 1024 output bytes.",
+      "views": []
+    },
+    {
+      "id": 21,
+      "offset": 8606,
+      "length": 295,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "Screen04",
+      "comment": "",
+      "evidence": "Directory entry 4, $B23C decoder. First byte marks runs of count and value, zero count ends. Exactly 1024 output bytes.",
+      "views": []
+    },
+    {
+      "id": 22,
+      "offset": 8901,
+      "length": 299,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "Screen05",
+      "comment": "",
+      "evidence": "Directory entry 5, $B23C decoder. First byte marks runs of count and value, zero count ends. Exactly 1024 output bytes.",
+      "views": []
+    },
+    {
+      "id": 23,
+      "offset": 9200,
+      "length": 344,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "Screen06",
+      "comment": "",
+      "evidence": "Directory entry 6, $B23C decoder. First byte marks runs of count and value, zero count ends. Exactly 1024 output bytes.",
+      "views": []
+    },
+    {
+      "id": 24,
+      "offset": 9544,
+      "length": 157,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "Screen07",
+      "comment": "",
+      "evidence": "Directory entry 7, $B23C decoder. First byte marks runs of count and value, zero count ends. Exactly 1024 output bytes.",
+      "views": []
+    },
+    {
+      "id": 25,
+      "offset": 9701,
+      "length": 71,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "Screen17",
+      "comment": "",
+      "evidence": "Directory entry 17, $B23C decoder. First byte marks runs of count and value, zero count ends. Exactly 1024 output bytes.",
+      "views": []
+    },
+    {
+      "id": 26,
+      "offset": 9772,
+      "length": 73,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "Screen18",
+      "comment": "",
+      "evidence": "Directory entry 18, $B23C decoder. First byte marks runs of count and value, zero count ends. Exactly 1024 output bytes.",
+      "views": []
+    },
+    {
+      "id": 27,
+      "offset": 9845,
+      "length": 184,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "Screen19",
+      "comment": "",
+      "evidence": "Directory entry 19, $B23C decoder. First byte marks runs of count and value, zero count ends. Exactly 1024 output bytes.",
+      "views": []
+    },
+    {
+      "id": 28,
+      "offset": 10029,
+      "length": 246,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "Screen20",
+      "comment": "",
+      "evidence": "Directory entry 20, $B23C decoder. First byte marks runs of count and value, zero count ends. Exactly 1024 output bytes.",
+      "views": []
+    },
+    {
+      "id": 29,
+      "offset": 10275,
+      "length": 368,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "Screen21",
+      "comment": "",
+      "evidence": "Directory entry 21, $B23C decoder. First byte marks runs of count and value, zero count ends. Exactly 1024 output bytes.",
+      "views": []
+    },
+    {
+      "id": 30,
+      "offset": 10643,
+      "length": 356,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "Screen22",
+      "comment": "",
+      "evidence": "Directory entry 22, $B23C decoder. First byte marks runs of count and value, zero count ends. Exactly 1024 output bytes.",
+      "views": []
+    },
+    {
+      "id": 31,
+      "offset": 10999,
+      "length": 265,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "Screen23",
+      "comment": "",
+      "evidence": "Directory entry 23, $B23C decoder. First byte marks runs of count and value, zero count ends. Exactly 1024 output bytes.",
+      "views": []
+    },
+    {
+      "id": 32,
+      "offset": 11264,
+      "length": 297,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "Screen24",
+      "comment": "",
+      "evidence": "Directory entry 24, $B23C decoder. First byte marks runs of count and value, zero count ends. Exactly 1024 output bytes.",
+      "views": []
+    },
+    {
+      "id": 33,
+      "offset": 11561,
+      "length": 337,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "Screen25",
+      "comment": "",
+      "evidence": "Directory entry 25, $B23C decoder. First byte marks runs of count and value, zero count ends. Exactly 1024 output bytes.",
+      "views": []
+    },
+    {
+      "id": 34,
+      "offset": 11898,
+      "length": 82,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "Screen26",
+      "comment": "",
+      "evidence": "Directory entry 26, $B23C decoder. First byte marks runs of count and value, zero count ends. Exactly 1024 output bytes.",
+      "views": []
+    },
+    {
+      "id": 35,
+      "offset": 11980,
+      "length": 551,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "Reset",
+      "comment": "",
+      "evidence": "Fixed PRG. Direct 6502 flow from interrupt vectors or $B70D NMI handlers via branches, calls and fallthrough. See pass1/cfg.py. Reachability not assumed.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 44732,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 36,
+      "offset": 12531,
+      "length": 129,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "PulseTest",
+      "comment": "",
+      "evidence": "Enables second pulse and sets all four APU registers before RTS. Static contract only.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 45283,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 37,
+      "offset": 12660,
+      "length": 216,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ScreenDirectory",
+      "comment": "",
+      "evidence": "27 eight-byte records per $B110 scaling. CHR/control, PPU destination, palette index, source word, two zero bytes. Each source expands to a full nametable.",
+      "views": []
+    },
+    {
+      "id": 38,
+      "offset": 12876,
+      "length": 300,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed PRG. Direct 6502 flow from interrupt vectors or $B70D NMI handlers via branches, calls and fallthrough. See pass1/cfg.py. Reachability not assumed.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 45628,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 39,
+      "offset": 13176,
+      "length": 22,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "PalettePointers",
+      "comment": "",
+      "evidence": "Eleven successive words indexed by $B69A, all point to consecutive 32-byte records.",
+      "views": []
+    },
+    {
+      "id": 40,
+      "offset": 13198,
+      "length": 352,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ScreenPalettes",
+      "comment": "",
+      "evidence": "Eleven NES palette blocks of 32 bytes each copied to $3F00 by $B6A4-$B6B9.",
+      "views": []
+    },
+    {
+      "id": 41,
+      "offset": 13550,
+      "length": 99,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed PRG. Direct 6502 flow from interrupt vectors or $B70D NMI handlers via branches, calls and fallthrough. See pass1/cfg.py. Reachability not assumed.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 46302,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 42,
+      "offset": 13649,
+      "length": 186,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ClearAttributes",
+      "comment": "",
+      "evidence": "Sets $23C0 and writes 32 zeros to PPUDATA before RTS. Static contract only.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 46401,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 43,
+      "offset": 13835,
+      "length": 4,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ChrSelectValues",
+      "comment": "",
+      "evidence": "Four CHR bank values read and written back by $B5F3 for conflict-safe CNROM selection.",
+      "views": []
+    },
+    {
+      "id": 44,
+      "offset": 13840,
+      "length": 7,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "RestoreBank",
+      "comment": "",
+      "evidence": "Loads saved value and calls adjacent bank exchange before RTS. Static contract only.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 46592,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 45,
+      "offset": 13847,
+      "length": 18,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "SaveAndSelectBank",
+      "comment": "",
+      "evidence": "Balanced PHA/PLA saves A across shadow swap then combines bits and writes $FFF1 before RTS. Static contract only.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 46599,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 46,
+      "offset": 13865,
+      "length": 20,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "SerialWrite0",
+      "comment": "",
+      "evidence": "Five sequential low-bit writes separated by shifts to a single mapper address then RTS. Parallel serial routines, no claim of CNROM suitability. Static contract only.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 46617,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 47,
+      "offset": 13885,
+      "length": 20,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "SerialWrite1",
+      "comment": "",
+      "evidence": "Five sequential low-bit writes separated by shifts to a single mapper address then RTS. Parallel serial routines, no claim of CNROM suitability. Static contract only.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 46637,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 48,
+      "offset": 13905,
+      "length": 20,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "SerialWrite2",
+      "comment": "",
+      "evidence": "Five sequential low-bit writes separated by shifts to a single mapper address then RTS. Parallel serial routines, no claim of CNROM suitability. Static contract only.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 46657,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 49,
+      "offset": 13925,
+      "length": 20,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "SerialWrite3",
+      "comment": "",
+      "evidence": "Five sequential low-bit writes separated by shifts to a single mapper address then RTS. Parallel serial routines, no claim of CNROM suitability. Static contract only.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 46677,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 50,
+      "offset": 13945,
+      "length": 22,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "SerialWrite4",
+      "comment": "",
+      "evidence": "Five sequential low-bit writes separated by shifts to a single mapper address then RTS. Parallel serial routines, no claim of CNROM suitability. Static contract only.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 46697,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 51,
+      "offset": 13967,
+      "length": 142,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "SerialWrite5",
+      "comment": "",
+      "evidence": "Five sequential low-bit writes separated by shifts to a single mapper address then RTS. Parallel serial routines, no claim of CNROM suitability. Static contract only.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 46719,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 52,
+      "offset": 14109,
+      "length": 4,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "NmiHandlers",
+      "comment": "",
+      "evidence": "Two little-endian targets copied to $030B/C by $B6F0 and dispatched by NMI. Both preserve registers and return from interrupt.",
+      "views": []
+    },
+    {
+      "id": 53,
+      "offset": 14113,
+      "length": 3,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "DispatchNmi",
+      "comment": "",
+      "evidence": "Fixed PRG. Direct 6502 flow from interrupt vectors or $B70D NMI handlers via branches, calls and fallthrough. See pass1/cfg.py. Reachability not assumed.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 46865,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 54,
+      "offset": 14116,
+      "length": 1,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ReturnIrq",
+      "comment": "",
+      "evidence": "Fixed PRG. Direct 6502 flow from interrupt vectors or $B70D NMI handlers via branches, calls and fallthrough. See pass1/cfg.py. Reachability not assumed.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 46868,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 55,
+      "offset": 14117,
+      "length": 191,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "GameNmi",
+      "comment": "",
+      "evidence": "Fixed PRG. Direct 6502 flow from interrupt vectors or $B70D NMI handlers via branches, calls and fallthrough. See pass1/cfg.py. Reachability not assumed.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 46869,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 56,
+      "offset": 14308,
+      "length": 1359,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "AlternateNmi",
+      "comment": "",
+      "evidence": "Fixed PRG. Direct 6502 flow from interrupt vectors or $B70D NMI handlers via branches, calls and fallthrough. See pass1/cfg.py. Reachability not assumed.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 47060,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 57,
+      "offset": 15667,
+      "length": 117,
+      "kind": "Text",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "NameEntryText",
+      "comment": "",
+      "evidence": "Prompt and keyboard rows copied at $BA6F-$BAE1, ending in Hall of Fame heading.",
+      "views": []
+    },
+    {
+      "id": 58,
+      "offset": 15784,
+      "length": 13,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "KeyboardPositions",
+      "comment": "",
+      "evidence": "Ten columns and three rows indexed by $BC91/$BCA9.",
+      "views": []
+    },
+    {
+      "id": 59,
+      "offset": 15797,
+      "length": 242,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed PRG. Direct 6502 flow from interrupt vectors or $B70D NMI handlers via branches, calls and fallthrough. See pass1/cfg.py. Reachability not assumed.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 48549,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 60,
+      "offset": 16039,
+      "length": 30,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "RankingFields",
+      "comment": "",
+      "evidence": "RAM field words indexed at $BE2C and paired parameters loaded by $BDB4/$BDBA/$BDD7.",
+      "views": []
+    },
+    {
+      "id": 61,
+      "offset": 16069,
+      "length": 1297,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed PRG. Direct 6502 flow from interrupt vectors or $B70D NMI handlers via branches, calls and fallthrough. See pass1/cfg.py. Reachability not assumed.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 48821,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 62,
+      "offset": 17366,
+      "length": 15,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "BoardOffsets",
+      "comment": "",
+      "evidence": "Column and row coordinates at $C0F0/$C104 plus screen and music bases at $BEF5/$BF06.",
+      "views": []
+    },
+    {
+      "id": 63,
+      "offset": 17381,
+      "length": 8,
+      "kind": "Text",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "RoundCaption",
+      "comment": "",
+      "evidence": "Eight characters copied at $BEB8-$BEC6.",
+      "views": []
+    },
+    {
+      "id": 64,
+      "offset": 17389,
+      "length": 3,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ChoiceThresholds",
+      "comment": "",
+      "evidence": "Three descending comparison thresholds for $C2E9 before PPU writer.",
+      "views": []
+    },
+    {
+      "id": 65,
+      "offset": 17392,
+      "length": 33,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "PrintHex",
+      "comment": "",
+      "evidence": "YX supplies PPU address. Both nibbles of A index adjacent hex alphabet for consecutive PPUDATA writes before RTS. Static contract only.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 50144,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 66,
+      "offset": 17425,
+      "length": 16,
+      "kind": "Text",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "HexDigits",
+      "comment": "",
+      "evidence": "Both nibble domains index exactly these sixteen glyphs at $C3EC/$C3F8.",
+      "views": []
+    },
+    {
+      "id": 67,
+      "offset": 17441,
+      "length": 982,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed PRG. Direct 6502 flow from interrupt vectors or $B70D NMI handlers via branches, calls and fallthrough. See pass1/cfg.py. Reachability not assumed.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 50193,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 68,
+      "offset": 18423,
+      "length": 119,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "BoardTables",
+      "comment": "",
+      "evidence": "Twenty-cell permutation at $C442, repeated tile rows and coordinate pairs at $C6C3/$C66D/$C69F, level offsets at $C48C/$C700.",
+      "views": []
+    },
+    {
+      "id": 69,
+      "offset": 18542,
+      "length": 652,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed PRG. Direct 6502 flow from interrupt vectors or $B70D NMI handlers via branches, calls and fallthrough. See pass1/cfg.py. Reachability not assumed.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 51294,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 70,
+      "offset": 19194,
+      "length": 26,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ScoreConstants",
+      "comment": "",
+      "evidence": "Descending decimal divisors subtracted by $CA64/$CA6B followed by score words indexed at $C980.",
+      "views": []
+    },
+    {
+      "id": 71,
+      "offset": 19220,
+      "length": 956,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed PRG. Direct 6502 flow from interrupt vectors or $B70D NMI handlers via branches, calls and fallthrough. See pass1/cfg.py. Reachability not assumed.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 51972,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 72,
+      "offset": 20176,
+      "length": 16,
+      "kind": "Text",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "OpponentNames",
+      "comment": "",
+      "evidence": "Two eight-character display strings ending at indexed offset table.",
+      "views": []
+    },
+    {
+      "id": 73,
+      "offset": 20192,
+      "length": 12,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "TileOffsets",
+      "comment": "",
+      "evidence": "Two sets of six values indexed at $CC36 and $CC3D.",
+      "views": []
+    },
+    {
+      "id": 74,
+      "offset": 20204,
+      "length": 68,
+      "kind": "Text",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "PauseMessage",
+      "comment": "",
+      "evidence": "High-bit tile text decodes as GAME PAUSED and continuation instructions. $BCF8 and $BD10 read portions.",
+      "views": []
+    },
+    {
+      "id": 75,
+      "offset": 20272,
+      "length": 16,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "BlankCard",
+      "comment": "",
+      "evidence": "16 zero tiles selected by entry zero at $CF30.",
+      "views": []
+    },
+    {
+      "id": 76,
+      "offset": 20288,
+      "length": 98,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "CardPointers",
+      "comment": "",
+      "evidence": "49 words including blank card. $CE6C doubles selector, next structure starts at hardcoded palette base.",
+      "views": []
+    },
+    {
+      "id": 77,
+      "offset": 20386,
+      "length": 196,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "CardPalettes",
+      "comment": "",
+      "evidence": "49 quartets indexed by four times card ID at $CE8E-$CEB5, bounded by first nonblank tile record.",
+      "views": []
+    },
+    {
+      "id": 78,
+      "offset": 20582,
+      "length": 768,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "CardTiles",
+      "comment": "",
+      "evidence": "48 consecutive sixteen-tile records addressed by pointers 1..48 and copied to $03CE by $CE7A-$CE8C.",
+      "views": []
+    },
+    {
+      "id": 79,
+      "offset": 21350,
+      "length": 452,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "Screen00",
+      "comment": "",
+      "evidence": "Directory entry 0, $B23C decoder. First byte marks runs of count and value, zero count ends. Exactly 1024 output bytes.",
+      "views": []
+    },
+    {
+      "id": 80,
+      "offset": 21802,
+      "length": 10976,
+      "kind": "Padding",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "PrgTail",
+      "comment": "",
+      "evidence": "Uniform FF after final compressed screen until interrupt vectors.",
+      "views": []
+    },
+    {
+      "id": 81,
+      "offset": 32778,
+      "length": 6,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "InterruptVectors",
+      "comment": "",
+      "evidence": "NES NMI, reset, IRQ little-endian words to $B711/$AEBC/$B714.",
+      "views": []
+    },
+    {
+      "id": 82,
+      "offset": 32784,
+      "length": 8192,
+      "kind": "Image",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "PatternBank0",
+      "comment": "",
+      "evidence": "CNROM bank selected through $B5F3. Planar 8x8 decode shows numbered cards, icons and glyphs including blank tiles.",
+      "views": []
+    },
+    {
+      "id": 83,
+      "offset": 40976,
+      "length": 8192,
+      "kind": "Image",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "PatternBank1",
+      "comment": "",
+      "evidence": "CNROM bank selected through $B5F3. Planar 8x8 decode shows numbered cards, icons and glyphs including blank tiles.",
+      "views": []
+    },
+    {
+      "id": 84,
+      "offset": 49168,
+      "length": 8192,
+      "kind": "Image",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "PatternBank2",
+      "comment": "",
+      "evidence": "CNROM bank selected through $B5F3. Planar 8x8 decode shows numbered cards, icons and glyphs including blank tiles.",
+      "views": []
+    },
+    {
+      "id": 85,
+      "offset": 57360,
+      "length": 8192,
+      "kind": "Image",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "PatternBank3",
+      "comment": "",
+      "evidence": "CNROM bank selected through $B5F3. Planar 8x8 decode shows numbered cards, icons and glyphs including blank tiles.",
+      "views": []
+    },
+    {
+      "id": 86,
+      "offset": 13839,
+      "length": 1,
+      "kind": "Data",
+      "provenance": "Manual",
+      "confidence": 0.0,
+      "label": null,
+      "comment": "",
+      "evidence": "User-authorized exception for the sole pass-001 gap at file $360F (PRG 1, CPU $B5FF). Generic data of unknown meaning. Isolated RTS versus literal unresolved. No structural or execution proof.",
+      "views": []
+    }
+  ],
+  "next_id": 87
+}
