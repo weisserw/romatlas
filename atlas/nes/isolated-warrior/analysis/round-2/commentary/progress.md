@@ -1,0 +1,5 @@
+# Round 2 commentary complete
+
+Pass-002. All 598 classified regions reviewed, all 11 unknown intervals explained. No classified ranges deferred. The 971 unit records cover 654 distinct names, including all 36,453 code bytes. The complete earlier [commentary](../analysis/round-1/commentary/) remains local. [Carry checks](carry.py) compare physical spans, kinds, views and evidence for 574 unchanged entries, match the image and decode, and relocate review records. The old and new generated listings differ only at four former binary spans. The script records a one-time migration, so preserve the edited source directly.
+
+The 24 additions cover four stacked dispatchers, handlers, six data blocks and detached firing, culling and page lookup tails. Refined descriptor fields, branch names, TryFire and short-record item selection in earlier code. See [uncertainties](uncertainties.md). [Fresh verification](round2-verification.json) rebuilt the original byte for byte. [Reading copy](reading-after.asm) refreshed. Editorial audit pending.

@@ -1,0 +1,3 @@
+# Pass-002 redirect
+
+R1 found no literal dispatch and noted two similar exit pairs. Test each rejected one-byte static return separately against anchored control examples. Inspect the sources of indirect PCs, split and adjusted addresses, manipulated returns and bank transitions, and compare the actual structural reason each accepted analogue is code. Seek a repeatable independent contract or non-code discriminator even without observed use. Stop where only adjacency, unconsumed values or arbitrary execution support a role. Recheck uncertainty and progression coverage for concrete alternatives. Disk 23G free, scratch 1.1M.

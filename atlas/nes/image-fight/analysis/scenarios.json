@@ -1,0 +1,114 @@
+[
+  {
+    "milestone": "Replay convention",
+    "route": "Cold emulator.start. Frame step max_operations 10000000 timeout_ms 30000 per segment, P1 full buttons as specified, unspecified buttons released, P2 released except menu chord. T means trace enabled Instruction capacity 0 with aggregate analysis.contexts. Clear trace at branch and reassert buttons. RAM addresses hex.",
+    "result": "exec-*.json rows contain file offset, CPU address, PRG slots, artificial flag. No aggregate drops on collected windows. Details intentionally dropped.",
+    "status": "visited",
+    "evidence": "d1.py, play1.py, boss1.py"
+  },
+  {
+    "milestone": "Title and built-in selector",
+    "route": "10 idle T, 288 idle, 2 idle T, P1 AB Start plus P2 AB 8 T, release both 28. Save menu at frame 336 [10,13,14,15].",
+    "result": "START STAGE 1, Select 3 idle 5 increments $0331. Other branches restore clean menu.",
+    "status": "visited",
+    "evidence": "exec-intro.json, frames1/menu.png"
+  },
+  {
+    "milestone": "Stage 1",
+    "route": "Restore menu. No edit. Start A 5, A 190, B 180, B right 6 T, B 85, B left 5 T Also separately restore menu, same edit, Start A 5 T, A 118, AB 5 T, left B 55, B up 5 T, B right 70, AB 5 T.",
+    "result": "PRG [0,13,14,15], sea and platform, movement/fire sampled.",
+    "status": "visited",
+    "evidence": "exec-more0.json, exec-0.json, frames1/more0.png"
+  },
+  {
+    "milestone": "Stage 2",
+    "route": "Restore menu. RAM $0331=1. Start A 5, A 190, B 180, B right 6 T, B 85, B left 5 T",
+    "result": "PRG [1,13,14,15], blue field and enemies, movement/fire sampled.",
+    "status": "visited",
+    "evidence": "exec-more1.json, frames1/more1.png"
+  },
+  {
+    "milestone": "Stage 3",
+    "route": "Restore menu. RAM $0331=2. Start A 5, A 190, B 180, B right 4 T",
+    "result": "PRG [2,13,14,15], blue structures, movement/fire sampled.",
+    "status": "visited",
+    "evidence": "exec-late2.json, frames1/normal2.png"
+  },
+  {
+    "milestone": "Stage 4",
+    "route": "Restore menu. RAM $0331=3. Start A 5, A 190, B 180, B right 6 T, B 85, B left 5 T",
+    "result": "PRG [3,13,14,15], orange walls, movement/fire sampled.",
+    "status": "visited",
+    "evidence": "exec-more3.json, frames1/more3.png"
+  },
+  {
+    "milestone": "Stage 5",
+    "route": "Restore menu. RAM $0331=4. Start A 5, A 190, B 180, B right 4 T Also separately restore menu, same edit, Start A 5 T, A 118, AB 5 T, left B 55, B up 5 T, B right 70, AB 5 T.",
+    "result": "PRG [4,13,14,15], green terrain, movement/fire sampled.",
+    "status": "visited",
+    "evidence": "exec-late4.json, exec-4.json, frames1/normal4.png"
+  },
+  {
+    "milestone": "Stage 6",
+    "route": "Restore menu. RAM $0331=5. Start A 5, A 190, B 180, B right 4 T Also separately restore menu, same edit, Start A 5 T, A 118, AB 5 T, left B 55, B up 5 T, B right 70, AB 5 T.",
+    "result": "PRG [5,13,14,15], incoming ship, movement/fire sampled.",
+    "status": "visited",
+    "evidence": "exec-late5.json, exec-5.json, frames1/normal5.png"
+  },
+  {
+    "milestone": "Stage 7",
+    "route": "Restore menu. RAM $0331=6. Start A 5, A 190, B 180, B right 6 T, B 85, B left 5 T",
+    "result": "PRG [6,13,14,15], asteroid objects, movement/fire sampled.",
+    "status": "visited",
+    "evidence": "exec-more6.json, frames1/more6.png"
+  },
+  {
+    "milestone": "Stage 8",
+    "route": "Restore menu. RAM $0331=7. Start A 5, A 180, B 155. Save late.",
+    "result": "PRG [7,13,14,15], hangar, movement/fire sampled.",
+    "status": "visited",
+    "evidence": "exec-final.json, frames1/late.png"
+  },
+  {
+    "milestone": "Stage 9",
+    "route": "Restore menu. RAM $0331=8. Start A 5, A 190, B 180, B right 4 T Also separately restore menu, same edit, Start A 5 T, A 118, AB 5 T, left B 55, B up 5 T, B right 70, AB 5 T.",
+    "result": "PRG [12,13,14,15], black field with active player and shots, movement/fire sampled.",
+    "status": "visited",
+    "evidence": "exec-late8.json, exec-8.json, frames1/normal8.png"
+  },
+  {
+    "milestone": "Early boss shortcut",
+    "route": "Menu, RAM $0331=7. Start A 5, A 162, B right 5 T. Save game7 frame 508 [7,13,14,15]. RAM $13=255 $87=1 $88=1 $47=179. B 8 T, B up 50, B left 6 T, B 80, B right 5 T.",
+    "result": "Stage still starting, hangar appears. No boss proof. Retry later after intro.",
+    "status": "attempted",
+    "evidence": "exec-boss7.json, frames1/boss7.png"
+  },
+  {
+    "milestone": "Final boss",
+    "route": "Restore late, frame 676 [7,13,14,15], $13=6 and $1B=205. RAM $13=255 $87=1 $88=1. B 7 T, B left 75, AB 4 T.",
+    "result": "Negative screen flag and shortened $A521 counters trigger $A54A then [4,13,14,15] $9580. Boss entrance.",
+    "status": "visited",
+    "evidence": "exec-final.json, frames1/final.png"
+  },
+  {
+    "milestone": "Ending entry",
+    "route": "Restore game7 at wait loop $F533, instruction boundary, set PC=$A3E8 only. Idle 12 T, A 180, B 5 T.",
+    "result": "Self-initializing bank 7 sequence $9A00 and small ship graphic. Artificial entry bypasses outer stack contract. Stop before return. No victory claim.",
+    "status": "visited",
+    "evidence": "exec-ending.json, frames1/ending.png"
+  },
+  {
+    "milestone": "Full credits and second loop",
+    "route": "Deferred after ending intro.",
+    "result": "Entry experiment does not preserve gameplay return stack. Later continuations need valid return context.",
+    "status": "deferred",
+    "evidence": "boss1.py"
+  },
+  {
+    "milestone": "First ending through second loop startup, follow-up to prior deferred entry",
+    "status": "visited",
+    "route": "Fresh menu, stage 7 via $0331=7, Start A 5, A 180, B 155, save late. $13=255 $87=$88=1. B 7, B left 75, AB 4. Save boss [4,13,14,15] frame 762. $6C=255 $80=0 $47=7 $27=$28=1. 14 times idle 112 plus idle 3 T. After repetitions 2 and 3 in phase 1 $03=239. Idle 180, A 160, B right 45 T. See end.py for budgets and snapshots.",
+    "result": "Artificial [7,13,14,15] phases 0..5, $7000=1 and $82=1, SPECIAL GAME START then stage 0 [0,13,14,15]. No full credits or second clear claim. First interrupted capture described in plan.",
+    "evidence": "redirect/r1-bank/results.md, redirect/r1-bank/contexts.json, redirect/r1-bank/continuation.log, redirect/r1-bank/floop.png, redirect/r1-bank/fnext.png"
+  }
+]

@@ -1,0 +1,163 @@
+{
+  "passNumber": 1,
+  "common": "play1.py / rpc1.py. NTSC frames, port 1, replace full buttons each step, max_operations 100000000 timeout_ms 300000. Power-on release 180 Start 200 release 40, save menu frame 420 bank 0. Restore and clear trace before each menu branch, reassert specified inputs. Patch = emulator.memory.write RAM $1D length 12 followed at $1E by A=1..Z=26 letters. Artificial from edit. AxROM slots 4b..4b+3. Trace Instruction capacity 0 during indicated samples only, intentional detail drops, zero aggregate loss, no budget stops. Clear before each boss sample. See per-route summaries.",
+  "probes": "Separate trace-only release 200 startup 290 roots, 0 aggregate drops. Menu Right+A 5 release 6 A 3 confirmed AB. Separate menu TXXMNZGRRBKW Start 65 release 45 paused. Initial normal coverage request limit 4000 rejected, replayed paginated.",
+  "milestones": [
+    {
+      "milestone": "normal",
+      "status": "visited",
+      "route": "menu, Start 4, release 70, A Right B 52+2 traced last two, Left A 40, Up B 22",
+      "result": "Area $00. Map to purple mountains",
+      "uniqueROMPCs": 300,
+      "newROMPCs": 300,
+      "evidence": [
+        "normal1.json",
+        "normal1.png",
+        "normal2.png"
+      ]
+    },
+    {
+      "milestone": "air",
+      "status": "visited",
+      "route": "menu, patch DDBMNWMBZZDJ, release 70, A Right B 52+2 traced last two, Left A 40, Up B 22",
+      "result": "Area $02. Cloud enemy",
+      "uniqueROMPCs": 1765,
+      "newROMPCs": 1612,
+      "evidence": [
+        "air1.json",
+        "air1.png",
+        "air2.png"
+      ]
+    },
+    {
+      "milestone": "tree",
+      "status": "visited",
+      "route": "menu, patch JJTRJZRZQMWN, release 70, A Right B 52+2 traced last two, Left A 40, Up B 22",
+      "result": "Area $0F. Green treetop",
+      "uniqueROMPCs": 2076,
+      "newROMPCs": 507,
+      "evidence": [
+        "tree1.json",
+        "tree1.png",
+        "tree2.png"
+      ]
+    },
+    {
+      "milestone": "water",
+      "status": "visited",
+      "route": "menu, patch XHJRHTWGRQZT, release 70, A Right B 52+2 traced last two, Left A 40, Up B 22",
+      "result": "Area $11. Crabs and score increase",
+      "uniqueROMPCs": 2112,
+      "newROMPCs": 401,
+      "evidence": [
+        "water1.json",
+        "water1.png",
+        "water2.png"
+      ]
+    },
+    {
+      "milestone": "fire",
+      "status": "visited",
+      "route": "menu, patch NRTRZBDTRQDL, release 70, A Right B 52+2 traced last two, Left A 40, Up B 22",
+      "result": "Area $13. Red slope, gem and enemy",
+      "uniqueROMPCs": 2271,
+      "newROMPCs": 316,
+      "evidence": [
+        "fire1.json",
+        "fire1.png",
+        "fire2.png"
+      ]
+    },
+    {
+      "milestone": "earth",
+      "status": "visited",
+      "route": "menu, patch RGJRNGMMNMQR, release 70, A Right B 52+2 traced last two, Left A 40, Up B 22",
+      "result": "Area $2A. Chest in purple cavern",
+      "uniqueROMPCs": 1932,
+      "newROMPCs": 168,
+      "evidence": [
+        "earth1.json",
+        "earth1.png",
+        "earth2.png"
+      ]
+    },
+    {
+      "milestone": "ice",
+      "status": "visited",
+      "route": "menu, patch QXZMQZLRRGGZ, release 70, A Right B 52+2 traced last two, Left A 40, Up B 22",
+      "result": "Area $3B. Ice climb and enemies",
+      "uniqueROMPCs": 2002,
+      "newROMPCs": 250,
+      "evidence": [
+        "ice1.json",
+        "ice1.png",
+        "ice2.png"
+      ]
+    },
+    {
+      "milestone": "final",
+      "status": "visited",
+      "route": "menu, patch BDTRBTTNNGNT, release 70, A Right B 52+2 traced last two, Left A 40, Up B 22",
+      "result": "Area $3B. Ice climb and enemies",
+      "uniqueROMPCs": 2039,
+      "newROMPCs": 0,
+      "evidence": [
+        "final1.json",
+        "final1.png",
+        "final2.png"
+      ]
+    },
+    {
+      "milestone": "four",
+      "status": "visited",
+      "route": "menu, patch TXXMNZGRRBKW, release 70, A Right B 52+2 traced last two, Left A 40, Up B 22",
+      "result": "Area $3B. Ice climb and enemies",
+      "uniqueROMPCs": 2039,
+      "newROMPCs": 0,
+      "evidence": [
+        "four1.json",
+        "four1.png",
+        "four2.png"
+      ]
+    },
+    {
+      "milestone": "boss",
+      "status": "visited",
+      "route": "menu, patch TXXMNZGRRBKW, release 3+67, write RAM $025F=02 $0213=80 $0226=01, Right B 28, save boss, A B 2 traced",
+      "result": "C6=1 and four $80 counters. JSON state sampled later at 790, coverage from frames 519-520.",
+      "uniqueROMPCs": 2079,
+      "newROMPCs": 351,
+      "evidence": [
+        "boss1.json",
+        "boss1.png"
+      ]
+    },
+    {
+      "milestone": "ending",
+      "status": "visited",
+      "route": "continue boss, $C8..CB=00 each, release 110+160+2 traced last two",
+      "result": "Boss defeat animation and 80000 score",
+      "uniqueROMPCs": 1857,
+      "newROMPCs": 289,
+      "evidence": [
+        "ending1.json",
+        "ending1.png"
+      ]
+    },
+    {
+      "milestone": "thanks",
+      "status": "visited",
+      "route": "continue ending, release 200+200+450+350+2 traced last two, release 550",
+      "result": "Face on mountaintop then WE THANK YOU KUROS and credits",
+      "uniqueROMPCs": 1393,
+      "newROMPCs": 170,
+      "evidence": [
+        "thanks1.json",
+        "postboss1.png",
+        "late1.png",
+        "late3.png",
+        "late4.png"
+      ]
+    }
+  ]
+}

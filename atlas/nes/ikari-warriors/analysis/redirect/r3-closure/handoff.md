@@ -1,0 +1,7 @@
+# Round 3 redirect closure
+
+After [commentary review](../../../commentary/editorial-audit.md), checked [pass-003](../../../maps/pass-003.json) against the input digest and size. State, current export and checkpoint share SHA256 fdd403a13af302c5db1769775ffd1f91d02aa778dd103a9ace3e71de667aa771. Sorting the 501 positive-length physical intervals by offset gives contiguous coverage from 0 through 131087 including the header. All 499 prior regions match [pass-002](../../../maps/pass-002.json) exactly.
+
+Only IDs 500 and 501 close the former gaps, solely by user authorization as unlabeled Manual Data with zero confidence. The [boundary scan](../r2-fixed/check.log) and [accepted review](../r2-fixed/handoff.md) still apply in fixed context [null,null,14,15]. The pair reader stops at $C8C7 before physical 0x1C8D8 (PRG 14, $C8C8). The branch returns at $ECA3 and the words start at $ECA5 around physical 0x1ECB4 (PRG 15, $ECA4). These bounds exclude those adjacent uses. Neither byte has evidence distinguishing spare data from a retained RTS. Independent structural support remains 131086 bytes.
+
+Reused [progression evidence](../../scenarios.json), including the edited ending display. No new reachability claim or gameplay run. The two notes add no new address producer, matching exit or data convention. No unresolved physical interval or actionable continuation. [Leads](../../leads.json) retain three verified IDs, zero added, updated or ready. No classification changes. Coordinator audit pending.

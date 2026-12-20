@@ -1,0 +1,5 @@
+# Pass-002 boundaries
+
+The three unresolved bytes are at physical file offsets $07889, $17889 and $1B889, CPU $B879 in PRG contexts [2,3,14,15], [10,11,14,15] and [12,13,14,15]. See [source](source/game.asm) lines 3270, 12610 and 16003 and [the return test](../analysis/redirect/r1/review.md). The preceding sound choices already exit through RequestSound. Reaction selection begins at $B87A. Both an orphan RTS and unrelated residue fit the isolated $60. Reconsider only if a distinct skipped action, selector or variant supplies evidence for the exit. No new structural lead arose here.
+
+JumpToPhaseEight has a matching stack and actor contract, with no established caller. Selection of StaffDirectoryCopy in pair 5 remains open. A selector beyond the nominal maneuver rows could read other bytes. The copied pair 4 projectile code addresses maneuver data and calls into BurstOffsets where gameplay has knockback code. No independent entry established. See [prior notes](../analysis/round-1/commentary/uncertainties.md) for the surviving ambiguity of actor identities, asset boundaries, score naming and stream usage.

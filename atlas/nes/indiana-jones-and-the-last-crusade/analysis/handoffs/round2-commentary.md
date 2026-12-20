@@ -1,0 +1,7 @@
+# Round 2 commentary handoff
+
+Current-source readability complete for pass-002. Covered 68,942 code and 193,203 non-code bytes including the header. The remaining 15 bytes in 13 ranges have local uncertainty notes. No classified ranges deferred. Preserved [round 1](../round-1/commentary/) intact and reused its unaffected physical reviews. [Review](../../commentary/review.json) contains 2,402 regions and 3,058 units. [Rebuild](../../commentary/verified-round2.json) byte-identical and [reading copy](../../commentary/reading-after.asm) refreshed. No map or toolkit changes. Editorial acceptance pending.
+
+[Listing](../../commentary/source/game.asm) lines 15295 and 18023 identify the superseded frame hook and motion pair. Line 47012 explains both delay alignments. The observed jump still enters at SplitDelayRange+25. Corrected the timing of branches targeting the next instruction at 44541 and 47132. Separated the tablet palette split at 9067 from cursor projection and identified the ship, castle and tank interrupt services at 20059, 23667 and 27549 plus command and slot paths.
+
+[Limitations](../../commentary/uncertainties.md) and [coverage](../coverage2.txt). No new structural lead from this review. Reuse the [contract evidence](../redirect/r1-contracts/review.md) with its line references interpreted against round 1. Reachability of dormant entries, the motion direction convention and several scene fields remain uncertain. No toolkit issues found.

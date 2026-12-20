@@ -1,0 +1,488 @@
+[
+  {
+    "milestone": "Protocol",
+    "route": "Boot [0,1,14,15]. Frame counts. S Start, T Select, a b buttons, u d l r directions. All other buttons released each token via buttons array. Neutral when digits alone. r1/lib.py and routes.py. Clear trace and reassert after restore.",
+    "patch": null,
+    "observed": "Frame chunks <=60, 3000000 CPU ticks and 20000 ms each. Zero detail capacity, no aggregate drops. Trace last 3 frames of each token unless specified. PC JSON rows [physical offset,CPU address,effective banks].",
+    "evidence": [],
+    "status": "visited",
+    "distinct_sampled_rom_pcs": ""
+  },
+  {
+    "milestone": "Startup",
+    "route": "Neutral continuous trace through cycle 2576135. First timeout in 60-frame call, then attempted 5+60 with neutral controls until second timeout. Replay with cycle budget.",
+    "patch": null,
+    "observed": "86 frames, bank 10 paired with 11 over fixed 14/15. Earlier 140-frame no-trace probe hit 2M tick budget.",
+    "evidence": [
+      "r1/title.png",
+      "r1/startup.json"
+    ],
+    "status": "visited",
+    "distinct_sampled_rom_pcs": 945
+  },
+  {
+    "milestone": "Title and attract mode",
+    "route": "Neutral through frame boundaries 140 145 255 259 339 345 575 579 669 909 915 1015 1325 1330 1335 1340 1345 1405 1435 1440 1450 1455 1465.",
+    "patch": null,
+    "observed": "Demo enters room and combat. Old .route files through held used singular button form and thus all neutral.",
+    "evidence": [
+      "r1/title.png",
+      "r1/prompt.png",
+      "r1/explore.png",
+      "r1/ordinary.json"
+    ],
+    "status": "visited",
+    "distinct_sampled_rom_pcs": 4897
+  },
+  {
+    "milestone": "Additional demo",
+    "route": "Restore frame 909. Neutral 310 (save cert at 1219), clear trace, neutral 20 55 12 70.",
+    "patch": null,
+    "observed": "Automatic duel intro. Other neutral probes from 669 +290 +120 and from 1376 +120 +55 added no new route.",
+    "evidence": [
+      "r1/cert.png",
+      "r1/press.png",
+      "r1/interface.json"
+    ],
+    "status": "visited",
+    "distinct_sampled_rom_pcs": 1237
+  },
+  {
+    "milestone": "Certificate menu and first level",
+    "route": "Restore cert [10,11,14,15]. a15 70 save real at 1304. S6 85 ul55 u20 b10 12 a12 8",
+    "patch": null,
+    "observed": "Certificate prompt, start in first room [12,13,14,15], then message.",
+    "evidence": [
+      "r1/real.png",
+      "r1/level1.png",
+      "r1/move.png",
+      "r1/natural.json"
+    ],
+    "status": "visited",
+    "distinct_sampled_rom_pcs": 2626
+  },
+  {
+    "milestone": "level2 certificate",
+    "route": "Restore real [10,11,14,15], patch, a8 90 ul35 b10 15",
+    "patch": {
+      "007F": [
+        14,
+        3,
+        1,
+        0,
+        15,
+        1,
+        0,
+        0,
+        0,
+        6,
+        15,
+        9,
+        0
+      ],
+      "0079": [
+        13
+      ]
+    },
+    "observed": "Ladder and door. $07C7=1, [12,13,14,15].",
+    "evidence": [
+      "r1/level2.png",
+      "r1/path2.json"
+    ],
+    "status": "visited",
+    "distinct_sampled_rom_pcs": 4071
+  },
+  {
+    "milestone": "level3 certificate",
+    "route": "Restore real [10,11,14,15], patch, a8 95 dr50 a8 10",
+    "patch": {
+      "007F": [
+        12,
+        12,
+        5,
+        14,
+        14,
+        2,
+        1,
+        0,
+        0,
+        0,
+        14,
+        1,
+        0
+      ],
+      "0079": [
+        13
+      ]
+    },
+    "observed": "Hit effect by hatches. $07C7=2, [12,13,14,15].",
+    "evidence": [
+      "r1/level3.png",
+      "r1/path3.json"
+    ],
+    "status": "visited",
+    "distinct_sampled_rom_pcs": 3446
+  },
+  {
+    "milestone": "level4 certificate",
+    "route": "Restore real [10,11,14,15], patch, a8 95 ur35 b10 10",
+    "patch": {
+      "007F": [
+        9,
+        12,
+        3,
+        15,
+        14,
+        3,
+        1,
+        0,
+        0,
+        1,
+        14,
+        6,
+        0
+      ],
+      "0079": [
+        13
+      ]
+    },
+    "observed": "Other figures and ladder. $07C7=3, [12,13,14,15].",
+    "evidence": [
+      "r1/level4.png",
+      "r1/path4.json"
+    ],
+    "status": "visited",
+    "distinct_sampled_rom_pcs": 4033
+  },
+  {
+    "milestone": "level5 certificate",
+    "route": "Restore real [10,11,14,15], patch, a8 80 u30 ar25",
+    "patch": {
+      "007F": [
+        7,
+        7,
+        7,
+        14,
+        8,
+        4,
+        3,
+        0,
+        0,
+        0,
+        12,
+        6,
+        0
+      ],
+      "0079": [
+        13
+      ]
+    },
+    "observed": "Dialogue with chief reference. $07C7=4, [12,13,14,15].",
+    "evidence": [
+      "r1/level5.png",
+      "r1/path5.json"
+    ],
+    "status": "visited",
+    "distinct_sampled_rom_pcs": 889
+  },
+  {
+    "milestone": "level6 certificate",
+    "route": "Restore real [10,11,14,15], patch, a8 90 dr45 a8 15",
+    "patch": {
+      "007F": [
+        5,
+        11,
+        11,
+        0,
+        13,
+        6,
+        7,
+        0,
+        0,
+        0,
+        10,
+        15,
+        0
+      ],
+      "0079": [
+        13
+      ]
+    },
+    "observed": "Red chamber with nearby enemy. $07C7=6, [12,13,14,15].",
+    "evidence": [
+      "r1/level6.png",
+      "r1/path6.json"
+    ],
+    "status": "visited",
+    "distinct_sampled_rom_pcs": 3312
+  },
+  {
+    "milestone": "level7 certificate",
+    "route": "Restore real [10,11,14,15], patch, a8 80 r45 b10 10",
+    "patch": {
+      "007F": [
+        13,
+        1,
+        3,
+        1,
+        15,
+        7,
+        7,
+        0,
+        0,
+        3,
+        8,
+        15,
+        0
+      ],
+      "0079": [
+        13
+      ]
+    },
+    "observed": "Final room, variant inventory/state. $07C7=7, [12,13,14,15].",
+    "evidence": [
+      "r1/level7.png",
+      "r1/path7.json"
+    ],
+    "status": "visited",
+    "distinct_sampled_rom_pcs": 3009
+  },
+  {
+    "milestone": "level8 certificate",
+    "route": "Restore real [10,11,14,15], patch, a8 85",
+    "patch": {
+      "007F": [
+        6,
+        15,
+        9,
+        15,
+        8,
+        7,
+        1,
+        0,
+        0,
+        3,
+        8,
+        15,
+        0
+      ],
+      "0079": [
+        13
+      ]
+    },
+    "observed": "Final room with chest and hatch. $07C7=7, [12,13,14,15].",
+    "evidence": [
+      "r1/level8.png",
+      "r1/path8.json"
+    ],
+    "status": "visited",
+    "distinct_sampled_rom_pcs": 2493
+  },
+  {
+    "milestone": "Final stage story",
+    "route": "Continue level8 r94 a10 12 a10 15",
+    "patch": null,
+    "observed": "Revival narrative. Includes level8 evidence.",
+    "evidence": [
+      "r1/chest.png",
+      "r1/late.json"
+    ],
+    "status": "visited",
+    "distinct_sampled_rom_pcs": 2819
+  },
+  {
+    "milestone": "Final stage dialogue",
+    "route": "Restore chest a20 30 a20 35 ur80",
+    "patch": null,
+    "observed": "Dialogue continues, no confirmed dragon encounter.",
+    "evidence": [
+      "r1/room8.png",
+      "r1/extra.json"
+    ],
+    "status": "visited",
+    "distinct_sampled_rom_pcs": 703
+  },
+  {
+    "milestone": "Red chamber movement",
+    "route": "Restore level6 d30 ar32 bl35 a25",
+    "patch": null,
+    "observed": "Movement near enemy. No confirmed active duel.",
+    "evidence": [
+      "r1/duel.png",
+      "r1/fight.json"
+    ],
+    "status": "visited",
+    "distinct_sampled_rom_pcs": 3557
+  },
+  {
+    "milestone": "Level change",
+    "route": "Restore level4 [12,13,14,15] patch, 95 a20 35",
+    "patch": {
+      "07C6": [
+        1
+      ]
+    },
+    "observed": "Next room, $07C7=4.",
+    "evidence": [
+      "r1/transition.png",
+      "r1/transition.json"
+    ],
+    "status": "visited",
+    "distinct_sampled_rom_pcs": 1060
+  },
+  {
+    "milestone": "Completion screen",
+    "route": "Restore level8 [12,13,14,15] patch, 100 a24 55",
+    "patch": {
+      "07C6": [
+        1
+      ]
+    },
+    "observed": "Congratulations and Adventure completed prompt. Skips encounter and story ending.",
+    "evidence": [
+      "r1/finish.png",
+      "r1/returngame.png",
+      "r1/end.json"
+    ],
+    "status": "visited",
+    "distinct_sampled_rom_pcs": 571
+  },
+  {
+    "milestone": "Dragon, epilogue, credits",
+    "route": "Final certificates and story interaction above",
+    "patch": null,
+    "observed": "Dialogue still running and final completion flag bypasses scripted task. Task continuation and spell timing need investigation. No credit roll confirmed.",
+    "evidence": [
+      "r1/room8.png",
+      "r1/returngame.png"
+    ],
+    "status": "attempted",
+    "distinct_sampled_rom_pcs": ""
+  },
+  {
+    "milestone": "Epilogue script",
+    "route": "Artificial. Restore level8 [12,13,14,15] 260 245 400 115 a15 20. R1 protocol, test.py reproduces level8 from boot. RAM addresses hex, values decimal.",
+    "patch": {
+      "061A": [
+        61,
+        144
+      ]
+    },
+    "observed": "Replace suspended wait return with $903D. Queue loop $9061 sampled. StoryFlags=1. Journey out of dungeon text reached, room zero retained.",
+    "evidence": [
+      "redirect/r1a/test.py",
+      "redirect/r1a/story.png",
+      "redirect/r1a/story.ram",
+      "redirect/r1a/story.json",
+      "redirect/r1a/message.png",
+      "redirect/r1a/message.ram",
+      "redirect/r1a/message.json",
+      "redirect/r1a/ending.png",
+      "redirect/r1a/ending.ram",
+      "redirect/r1a/ending.json",
+      "redirect/r1a/epilogue.png",
+      "redirect/r1a/epilogue.ram",
+      "redirect/r1a/epilogue.json"
+    ],
+    "status": "visited"
+  },
+  {
+    "milestone": "Final encounter logic",
+    "route": "Artificial. Restore level8 [12,13,14,15] 60 r20 a10 20. R1 protocol, test.py reproduces level8 from boot. RAM addresses hex, values decimal.",
+    "patch": {
+      "071C": [
+        7
+      ],
+      "061C": [
+        18,
+        144
+      ],
+      "06C4": [
+        242
+      ],
+      "07AC": [
+        2
+      ],
+      "0462": [
+        2
+      ]
+    },
+    "observed": "Skip intro to $9013, move player and room to 2 with phase 2. Sampled $B567 in bank 13. FinalKey $14. Background corrupted because room initialization skipped. No intact dragon scene established.",
+    "evidence": [
+      "redirect/r1a/test.py",
+      "redirect/r1a/boss.png",
+      "redirect/r1a/boss.ram",
+      "redirect/r1a/boss.json"
+    ],
+    "status": "visited"
+  },
+  {
+    "milestone": "Timed final response",
+    "route": "Artificial. Restore boss [10,11,14,15] 70 a55 40 then restore response [10,11,14,15] 140. R1 protocol, test.py reproduces level8 from boot. RAM addresses hex, values decimal.",
+    "patch": {
+      "045C": [
+        31
+      ],
+      "0465": [
+        60
+      ]
+    },
+    "observed": "Next playhead $26 with active timer. FinalKey $22 and FinalBranch 2, animation still active at last sample. $B586 sampled. Skips normal item removal, HeldItem initially zero. Artificial branch only.",
+    "evidence": [
+      "redirect/r1a/test.py",
+      "redirect/r1a/response.png",
+      "redirect/r1a/response.ram",
+      "redirect/r1a/response.json",
+      "redirect/r1a/dragon.png",
+      "redirect/r1a/dragon.ram",
+      "redirect/r1a/dragon.json"
+    ],
+    "status": "visited"
+  },
+  {
+    "milestone": "Demo credits",
+    "route": "Artificial. Restore level8 [12,13,14,15] 3 3 3 35 then a10 15. R1 protocol, test.py reproduces level8 from boot. RAM addresses hex, values decimal.",
+    "patch": {
+      "FC": [
+        9
+      ],
+      "07CA": [
+        1
+      ]
+    },
+    "observed": "Demo step 9 reload sampled $EB33 and $9B42 under display pair. Credits screen then certificate menu.",
+    "evidence": [
+      "redirect/r1a/test.py",
+      "redirect/r1a/credits.png",
+      "redirect/r1a/credits.ram",
+      "redirect/r1a/credits.json",
+      "redirect/r1a/leave.png",
+      "redirect/r1a/leave.ram"
+    ],
+    "status": "visited"
+  },
+  {
+    "milestone": "Alternate ending through completion",
+    "route": "Artificial. Restore level8 [12,13,14,15] 3 3 3 a125 10 a90 10 a90 10 a90 10. R1 protocol, test.py reproduces level8 from boot. RAM addresses hex, values decimal.",
+    "patch": {
+      "061A": [
+        173,
+        144
+      ],
+      "07C8": [
+        3
+      ]
+    },
+    "observed": "Resume at $90AE sampled $90B3 and $90B7. Ana text then congratulations, saved task return $90C1.",
+    "evidence": [
+      "redirect/r1a/test.py",
+      "redirect/r1a/variant.png",
+      "redirect/r1a/variant.ram",
+      "redirect/r1a/variant.json",
+      "redirect/r1a/pages.png",
+      "redirect/r1a/pages.ram",
+      "redirect/r1a/pages.json"
+    ],
+    "status": "visited"
+  }
+]

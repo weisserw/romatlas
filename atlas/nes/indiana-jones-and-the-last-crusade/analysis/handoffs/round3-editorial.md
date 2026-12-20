@@ -1,0 +1,3 @@
+# Final editorial handoff on pass-003
+
+[Editorial acceptance](../../commentary/editorial-audit.md) passed for the full current source. [Audit](../../commentary/audit.json) checked 2,435 regions and 3,095 reviewed units, rebuilt byte-identically and refreshed the [reading copy](../../commentary/reading-after.asm). The quest address and page tables and shared movie prediction prefix are documented. No classified backlog, new leads or toolkit issues. [Uncertainties](../../commentary/uncertainties.md) include the resource end, provisional sound roles and scripted input origin. Classification remains incomplete with [14 unknown bytes](../redirect/r3-seams/results.txt#L1) across 12 gaps. No map changes.

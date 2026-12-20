@@ -1,0 +1,3 @@
+# Redirect 2
+
+Input [pass-002](../../maps/pass-002.json) SHA-256 243e1c1c3e898e7d8b147813eeddfa52afbb24fcb1de706f5fdbebb0b046750c. [Review](../redirect/r2-frames/review.md), [ledger and verification](../redirect/r2-frames/check.log), [leads](../leads.json). 262157/262160 classified, no map change. R2-E1 ready for independent review at 1A0DB, one byte proposed, zero accepted here. Compare byte-identical retirement helpers with independently selected branch and null return controls. R1-E at 1A922 and F at 173E2 blocked by absent nested exit or saved-byte evidence. No other actionable continuation. Prior gameplay through end inscription retained, staff text unconfirmed. No toolkit issues.

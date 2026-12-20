@@ -1,0 +1,195 @@
+[
+  {
+    "milestone": "Title and area 1 combat",
+    "status": "visited",
+    "route": "Fresh reset. Frames 300 neutral, 3 Start, 280 neutral, 24 Start, 90 neutral (ready), 8 Start, 400 neutral (plane), 220 neutral (land), 230 neutral (early), t20 Up+B, t10 Up+A. No RAM changes. Reset [0,1,14,15], ready/plane/land/early [12,13,14,15].",
+    "result": "Single player selected, aircraft landed, combat on green jungle road. 2144 unique fetched instructions, aggregate_dropped 0, capacity zero discarded 2697720 details.",
+    "evidence": [
+      "p1/menu4.png",
+      "p1/plane.png",
+      "p1/early.png",
+      "p1/combat.png",
+      "p1/combat.coverage",
+      "p1/combat.contexts",
+      "p1/ready.snap",
+      "p1/plane.snap",
+      "p1/early.snap"
+    ],
+    "protocol": "For all routes see p1/lib.py and p1/play.py. 35000*n + 50000 operations, timeout 60000 ms per n frames, buttons replace prior state each step, empty means release. t traces with zero detail and cleared timeline at start. Steps without t untraced. Name after route id loads p1/name.snap, + suffix saves snapshot/frame, =hexAddress,hexBytes writes sequential internal RAM. Logs include state banks and drop counts. Startup diagnostic trace before reset timed out at frame 153 of 180 (first.png), reset and cleared, excluded."
+  },
+  {
+    "milestone": "Area selection",
+    "status": "visited",
+    "artificial": true,
+    "route": "python3 analysis/p1/play.py late plane =66,20 160 +select 80 +check",
+    "result": "AREA 1 menu after enabling code check.",
+    "uniqueOpcodes": 0,
+    "additionalOpcodes": 0,
+    "evidence": [
+      "p1/late.log",
+      "p1/late.coverage",
+      "p1/late.contexts",
+      "p1/lateselect.png",
+      "p1/latecheck.png"
+    ]
+  },
+  {
+    "milestone": "Area 2",
+    "status": "visited",
+    "artificial": true,
+    "route": "python3 analysis/p1/play.py area1 latecheck =6fc,01 8,start 260 t8,up,a t8,right,b +play",
+    "result": "Rocky jungle, player and projectiles.",
+    "uniqueOpcodes": 1692,
+    "additionalOpcodes": 163,
+    "evidence": [
+      "p1/area1.log",
+      "p1/area1.coverage",
+      "p1/area1.contexts",
+      "p1/area1play.png"
+    ]
+  },
+  {
+    "milestone": "Area 3",
+    "status": "visited",
+    "artificial": true,
+    "route": "python3 analysis/p1/play.py area2 latecheck =6fc,02 8,start 260 t8,up,a t8,right,b +play",
+    "result": "Grey field with barrels and blocks.",
+    "uniqueOpcodes": 1812,
+    "additionalOpcodes": 35,
+    "evidence": [
+      "p1/area2.log",
+      "p1/area2.coverage",
+      "p1/area2.contexts",
+      "p1/area2play.png"
+    ]
+  },
+  {
+    "milestone": "Area 4",
+    "status": "visited",
+    "artificial": true,
+    "route": "python3 analysis/p1/play.py fourth latecheck =6fc,03 t8,start 250 +entry t12,up,b t8,left,a +attack",
+    "result": "Pink striped map and active player.",
+    "uniqueOpcodes": 2251,
+    "additionalOpcodes": 216,
+    "evidence": [
+      "p1/fourth.log",
+      "p1/fourth.coverage",
+      "p1/fourth.contexts",
+      "p1/fourthentry.png",
+      "p1/fourthattack.png"
+    ]
+  },
+  {
+    "milestone": "Final fortress",
+    "status": "visited",
+    "artificial": true,
+    "route": "python3 analysis/p1/play.py boss fourthattack =72,4081 =9a,3201 t24,up,b 56,up,a t8,right,b +battle",
+    "result": "Fortress and twin emplacements appeared. No verified defeat or natural progression.",
+    "uniqueOpcodes": 2379,
+    "additionalOpcodes": 425,
+    "evidence": [
+      "p1/boss.log",
+      "p1/boss.coverage",
+      "p1/boss.contexts",
+      "p1/bossbattle.png"
+    ]
+  },
+  {
+    "milestone": "Bonus and completion trigger",
+    "status": "visited",
+    "artificial": true,
+    "route": "python3 analysis/p1/play.py ending fourthattack =fa,ff t16 100 +bonus =18,0100 t18 45 +end",
+    "result": "40000 bonus, area becomes 4, ending transfer starts.",
+    "uniqueOpcodes": 729,
+    "additionalOpcodes": 70,
+    "evidence": [
+      "p1/ending.log",
+      "p1/ending.coverage",
+      "p1/ending.contexts",
+      "p1/endingbonus.png",
+      "p1/endingend.png"
+    ]
+  },
+  {
+    "milestone": "Ending",
+    "status": "visited",
+    "artificial": true,
+    "route": "python3 analysis/p1/play.py epilogue endingend t12 132 +screen",
+    "result": "D40C transfer confirmed by all 11 PPU rows in endingRows.json. Captured frame black, visible presentation unresolved.",
+    "uniqueOpcodes": 644,
+    "additionalOpcodes": 50,
+    "evidence": [
+      "p1/epilogue.log",
+      "p1/epilogue.coverage",
+      "p1/epilogue.contexts",
+      "p1/epiloguescreen.png",
+      "p1/endingRows.json"
+    ]
+  },
+  {
+    "milestone": "Ending intermediate",
+    "status": "attempted",
+    "artificial": true,
+    "route": "python3 analysis/p1/play.py mid endingend 64 +scroll",
+    "result": "Black at intermediate capture.",
+    "uniqueOpcodes": 0,
+    "additionalOpcodes": 0,
+    "evidence": [
+      "p1/mid.log",
+      "p1/mid.coverage",
+      "p1/mid.contexts",
+      "p1/midscroll.png"
+    ]
+  },
+  {
+    "milestone": "Ending scroll",
+    "status": "attempted",
+    "artificial": true,
+    "route": "python3 analysis/p1/play.py scroll midscroll t10 27 +text",
+    "result": "Black again, no new system.",
+    "uniqueOpcodes": 437,
+    "additionalOpcodes": 0,
+    "evidence": [
+      "p1/scroll.log",
+      "p1/scroll.coverage",
+      "p1/scroll.contexts",
+      "p1/scrolltext.png"
+    ]
+  },
+  {
+    "milestone": "Area 1 vehicle boarding and movement",
+    "route": "early.snap, hex RAM 0502=40 0624=20 057A=68 05B4=6A 05D0=00 0678=C8. 28 neutral, 5 A, 72 neutral, t16 Up+B. Earlier timing variants in visit.py, late.py and drive.py. From p1 snapshots. Frame budgets and trace settings as p1/lib.py. Initial slots [12,13,14,15].",
+    "status": "visited",
+    "artificial": true,
+    "result": "Slot 4 linked, supply 200, F9D8 fetched, Y 106 to 96. Earlier A at frame 4 missed entry, short waits captured blinking.",
+    "evidence": [
+      "redirect/r1-tail/tank.py",
+      "redirect/r1-tail/tank.log",
+      "redirect/r1-tail/tank.contexts",
+      "redirect/r1-tail/tank.png",
+      "redirect/r1-tail/visit.py",
+      "redirect/r1-tail/visit.log",
+      "redirect/r1-tail/late.py",
+      "redirect/r1-tail/late.log",
+      "redirect/r1-tail/latevehicle.contexts",
+      "redirect/r1-tail/drive.py",
+      "redirect/r1-tail/drive.log",
+      "redirect/r1-tail/drive.contexts"
+    ]
+  },
+  {
+    "milestone": "Ending message visible under scroll edit",
+    "route": "epiloguescreen.snap, RAM 0040=00, t3 neutral. From p1 snapshots. Frame budgets and trace settings as p1/lib.py. Initial slots [12,13,14,15].",
+    "status": "visited",
+    "artificial": true,
+    "result": "Message visible after scroll change. No natural visibility claim.",
+    "evidence": [
+      "redirect/r1-tail/display.py",
+      "redirect/r1-tail/display.log",
+      "redirect/r1-tail/display.png",
+      "redirect/r1-tail/ending.py",
+      "redirect/r1-tail/ending.log",
+      "redirect/r1-tail/visit.log"
+    ]
+  }
+]

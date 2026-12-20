@@ -1,0 +1,364 @@
+{
+  "round": 1,
+  "runner": "python3 analysis/r1/play.py",
+  "syntax": "Separate invocations. N,button,... holds exactly listed buttons for N frames, bare N releases all. 30M CPU ticks/180 s max per segment. +name exports snapshot, -name imports, =hexRAM,hexByte patches. t/n trace on/off. Other names save RAM and frame. Every route begins from a clean server, restore then reassert input. Capacity zero, Frame detail intentionally dropped, aggregate coverage retained. Prior 130-frame startup trace exceeded 30s and discarded. Clean start snapshot at frame 93 produced by prefix of end2. End snapshot taken at 187. sXX patches descend from clean start. All edits made at [10,11,14,15]. Effective per-opcode contexts in trace files.",
+  "scenarios": [
+    {
+      "milestone": "title",
+      "route": "90 title +title",
+      "status": "visited",
+      "mode": "ordinary",
+      "result": "US title screen",
+      "mode_submode_area": [
+        "0x0",
+        "0x2",
+        "0x0"
+      ],
+      "evidence": [
+        "r1/title.png",
+        "r1/title.ram"
+      ]
+    },
+    {
+      "milestone": "game",
+      "route": "-title 5,start 65 after +after 5,start 110 game +game",
+      "status": "visited",
+      "mode": "ordinary",
+      "result": "Waterfall opener after Start",
+      "mode_submode_area": [
+        "0x2",
+        "0x3",
+        "0x1"
+      ],
+      "evidence": [
+        "r1/game.png",
+        "r1/game.ram"
+      ]
+    },
+    {
+      "milestone": "field",
+      "route": "-game t 6,right,b 4,right,a n 20,right,b t 5,right 4,right,b field +field",
+      "status": "visited",
+      "mode": "ordinary",
+      "result": "Jump above waterfall platform",
+      "mode_submode_area": [
+        "0x2",
+        "0x3",
+        "0x1"
+      ],
+      "evidence": [
+        "r1/field.png",
+        "r1/field.ram"
+      ],
+      "trace": "r1/+field.trace",
+      "new_opcode_sites_in_sorted_trace_order": 1910,
+      "frames_traced": 19,
+      "aggregate_drops": 0
+    },
+    {
+      "milestone": "e1034",
+      "route": "-end 580 e580 450 t 4 e1034 +late",
+      "status": "visited",
+      "mode": "RAM-assisted (end2 includes clean Start prefix)",
+      "result": "Reunion continues after palette cycle. Credit roll deferred pending script timing.",
+      "mode_submode_area": [
+        "0x2",
+        "0x3",
+        "0x21"
+      ],
+      "evidence": [
+        "r1/e1034.png",
+        "r1/e1034.ram"
+      ],
+      "trace": "r1/+late.trace",
+      "new_opcode_sites_in_sorted_trace_order": 253,
+      "frames_traced": 4,
+      "aggregate_drops": 0
+    },
+    {
+      "milestone": "advance",
+      "route": "-field 95,right 6,right,b 15,right t 6,right,b 5,right,a n 65,right t 7,right,down,b advance",
+      "status": "visited",
+      "mode": "ordinary",
+      "result": "Girl on bridge approached",
+      "mode_submode_area": [
+        "0x2",
+        "0x3",
+        "0x1"
+      ],
+      "evidence": [
+        "r1/advance.png",
+        "r1/advance.ram"
+      ],
+      "trace": "r1/advance.trace",
+      "new_opcode_sites_in_sorted_trace_order": 920,
+      "frames_traced": 18,
+      "aggregate_drops": 0
+    },
+    {
+      "milestone": "boss",
+      "route": "-s20 175,right t 6,right,b 6,right,a n 64,right t 4,b boss",
+      "status": "visited",
+      "mode": "RAM-assisted (end2 includes clean Start prefix)",
+      "result": "Cloud combat with large green opponent and shots. Life reduced.",
+      "mode_submode_area": [
+        "0x2",
+        "0x3",
+        "0x20"
+      ],
+      "evidence": [
+        "r1/boss.png",
+        "r1/boss.ram"
+      ],
+      "trace": "r1/boss.trace",
+      "new_opcode_sites_in_sorted_trace_order": 947,
+      "frames_traced": 16,
+      "aggregate_drops": 0
+    },
+    {
+      "milestone": "credits",
+      "route": "-end 350 t 5 credits",
+      "status": "visited",
+      "mode": "RAM-assisted (end2 includes clean Start prefix)",
+      "result": "Scripted walk, no credits visible in this window",
+      "mode_submode_area": [
+        "0x2",
+        "0x3",
+        "0x21"
+      ],
+      "evidence": [
+        "r1/credits.png",
+        "r1/credits.ram"
+      ],
+      "trace": "r1/credits.trace",
+      "new_opcode_sites_in_sorted_trace_order": 123,
+      "frames_traced": 5,
+      "aggregate_drops": 0
+    },
+    {
+      "milestone": "end2",
+      "route": "-title t 3,start start +start =c5,21 6 n 88 end +end t 6,right end2",
+      "status": "visited",
+      "mode": "RAM-assisted (end2 includes clean Start prefix)",
+      "result": "Pink tree reunion scene entry",
+      "mode_submode_area": [
+        "0x2",
+        "0x3",
+        "0x21"
+      ],
+      "evidence": [
+        "r1/end2.png",
+        "r1/end2.ram"
+      ],
+      "trace": "r1/end2.trace",
+      "new_opcode_sites_in_sorted_trace_order": 221,
+      "frames_traced": 15,
+      "aggregate_drops": 0
+    },
+    {
+      "milestone": "farther",
+      "route": "-field 200,right 200,right 5,start 100 natural +natural t 4,right,b 4,right,a n 65,right t 5,right,b farther",
+      "status": "visited",
+      "mode": "ordinary",
+      "result": "Mountain after initial sequence, moving airborne as screen fades",
+      "mode_submode_area": [
+        "0x3",
+        "0x0",
+        "0x2"
+      ],
+      "evidence": [
+        "r1/farther.png",
+        "r1/farther.ram"
+      ],
+      "trace": "r1/farther.trace",
+      "new_opcode_sites_in_sorted_trace_order": 19,
+      "frames_traced": 13,
+      "aggregate_drops": 0
+    },
+    {
+      "milestone": "m0b",
+      "route": "-s0b t 5,right,b 5,right,a n 65,right t 5,right,b m0b",
+      "status": "visited",
+      "mode": "RAM-assisted (end2 includes clean Start prefix)",
+      "result": "Ice cavern enemy encounter",
+      "mode_submode_area": [
+        "0x2",
+        "0x3",
+        "0xb"
+      ],
+      "evidence": [
+        "r1/m0b.png",
+        "r1/m0b.ram"
+      ],
+      "trace": "r1/m0b.trace",
+      "new_opcode_sites_in_sorted_trace_order": 341,
+      "frames_traced": 15,
+      "aggregate_drops": 0
+    },
+    {
+      "milestone": "m0c",
+      "route": "-start =c5,0c 100 s0c +s0c t 5,right,b 5,right,a n 25,right t 3,right,b m0c",
+      "status": "visited",
+      "mode": "RAM-assisted (end2 includes clean Start prefix)",
+      "result": "Lava below blue cavern",
+      "mode_submode_area": [
+        "0x2",
+        "0x3",
+        "0xc"
+      ],
+      "evidence": [
+        "r1/m0c.png",
+        "r1/m0c.ram"
+      ],
+      "trace": "r1/m0c.trace",
+      "new_opcode_sites_in_sorted_trace_order": 0,
+      "frames_traced": 13,
+      "aggregate_drops": 0
+    },
+    {
+      "milestone": "m10",
+      "route": "-start =c5,10 100 s10 +s10 t 5,right,b 5,right,a n 25,right t 3,right,b m10",
+      "status": "visited",
+      "mode": "RAM-assisted (end2 includes clean Start prefix)",
+      "result": "Forest and water",
+      "mode_submode_area": [
+        "0x2",
+        "0x3",
+        "0x10"
+      ],
+      "evidence": [
+        "r1/m10.png",
+        "r1/m10.ram"
+      ],
+      "trace": "r1/m10.trace",
+      "new_opcode_sites_in_sorted_trace_order": 26,
+      "frames_traced": 13,
+      "aggregate_drops": 0
+    },
+    {
+      "milestone": "m1c",
+      "route": "-start =c5,1c 100 s1c +s1c t 5,right,b 5,right,a n 25,right t 3,right,b m1c",
+      "status": "visited",
+      "mode": "RAM-assisted (end2 includes clean Start prefix)",
+      "result": "Castle passage and pit",
+      "mode_submode_area": [
+        "0x2",
+        "0x3",
+        "0x1c"
+      ],
+      "evidence": [
+        "r1/m1c.png",
+        "r1/m1c.ram"
+      ],
+      "trace": "r1/m1c.trace",
+      "new_opcode_sites_in_sorted_trace_order": 49,
+      "frames_traced": 13,
+      "aggregate_drops": 0
+    },
+    {
+      "milestone": "m1f",
+      "route": "-start =707,02 =c5,1f 138 s1f +s1f t 5,right,b 5,right,a n 26,right t 3,right,b m1f",
+      "status": "visited",
+      "mode": "RAM-assisted (end2 includes clean Start prefix)",
+      "result": "Fade, C5 advances to 20, cloud visit tested separately",
+      "mode_submode_area": [
+        "0x3",
+        "0x0",
+        "0x20"
+      ],
+      "evidence": [
+        "r1/m1f.png",
+        "r1/m1f.ram"
+      ],
+      "trace": "r1/m1f.trace",
+      "new_opcode_sites_in_sorted_trace_order": 117,
+      "frames_traced": 13,
+      "aggregate_drops": 0
+    },
+    {
+      "milestone": "m20",
+      "route": "-start =c5,20 100 s20 +s20 t 5,right,b 5,right,a n 25,right t 3,right,b m20",
+      "status": "visited",
+      "mode": "RAM-assisted (end2 includes clean Start prefix)",
+      "result": "Cloud riding",
+      "mode_submode_area": [
+        "0x2",
+        "0x3",
+        "0x20"
+      ],
+      "evidence": [
+        "r1/m20.png",
+        "r1/m20.ram"
+      ],
+      "trace": "r1/m20.trace",
+      "new_opcode_sites_in_sorted_trace_order": 22,
+      "frames_traced": 13,
+      "aggregate_drops": 0
+    },
+    {
+      "milestone": "m2b",
+      "route": "-start =c5,2b 100 s2b +s2b t 5,right,b 5,right,a n 25,right t 3,right,b m2b",
+      "status": "visited",
+      "mode": "RAM-assisted (end2 includes clean Start prefix)",
+      "result": "Special stage with training dummy",
+      "mode_submode_area": [
+        "0x2",
+        "0x3",
+        "0x2b"
+      ],
+      "evidence": [
+        "r1/m2b.png",
+        "r1/m2b.ram"
+      ],
+      "trace": "r1/m2b.trace",
+      "new_opcode_sites_in_sorted_trace_order": 8,
+      "frames_traced": 13,
+      "aggregate_drops": 0
+    },
+    {
+      "milestone": "interrupted extended stage batch",
+      "status": "attempted",
+      "route": "-start =707,02 =c5,0b 138 s0b +s0b then interrupted. m0b resumes there. Additional 1e,05,16 branches deferred as redundant after distinct later states.",
+      "evidence": [
+        "r1/s0b.png",
+        "r1/s0b.ram"
+      ]
+    },
+    {
+      "milestone": "Reunion conclusion",
+      "route": "-late then four 510 t 3 n intervals",
+      "result": "End inscription at frame 2760 and blackout with area $22 at frame 3273",
+      "status": "visited",
+      "mode": "RAM-assisted",
+      "evidence": [
+        "redirect/r1-contracts/late.py",
+        "redirect/r1-contracts/late.log",
+        "redirect/r1-contracts/late0.png",
+        "redirect/r1-contracts/late0.trace",
+        "redirect/r1-contracts/late1.png",
+        "redirect/r1-contracts/late1.trace",
+        "redirect/r1-contracts/late2.png",
+        "redirect/r1-contracts/late2.trace",
+        "redirect/r1-contracts/late3.png",
+        "redirect/r1-contracts/late3.trace"
+      ],
+      "aggregate_drops": 0
+    },
+    {
+      "milestone": "Credits shortcut",
+      "route": "-start =c5,22 then two 175 t 3 n intervals",
+      "result": "Area $22 raster split and changing title fragments. Credit text unconfirmed.",
+      "status": "attempted",
+      "mode": "RAM-assisted",
+      "evidence": [
+        "redirect/r1-contracts/staff.py",
+        "redirect/r1-contracts/staff.log",
+        "redirect/r1-contracts/staff0.png",
+        "redirect/r1-contracts/staff0.trace",
+        "redirect/r1-contracts/staff1.png",
+        "redirect/r1-contracts/staff1.trace"
+      ],
+      "aggregate_drops": 0
+    }
+  ]
+}

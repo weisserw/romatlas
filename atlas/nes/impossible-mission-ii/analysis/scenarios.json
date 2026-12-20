@@ -1,0 +1,75 @@
+[
+  {
+    "pass": "001",
+    "limits": "NTSC, P1 buttons array replaces all previous input, - means release all. Each pair is buttons frames, max_operations 90000000 timeout_ms 30000. Named saves session only. Restore includes trace.clear, explicit next input. Frame counts from emulator.start. Early standalone 180-frame traced test timed out and was discarded. Clean session first 977 frames effectively neutral (singular button test ignored). Trace capacity 0. Evidence links apply to all entries.",
+    "links": [
+      "investigation.md",
+      "play1.json",
+      "../generated/pass-001/game.asm",
+      "gameplay.md"
+    ],
+    "banks": "L = [0,1,2,3], H = [4,5,6,7]. Both used in normal play. Patches hex CPU addresses and values.",
+    "checklist": [
+      {
+        "milestone": "Title and elevator",
+        "status": "visited",
+        "route": "- 977, Start 5, - 100, - 160. Save tower H at 1242. Traced [0,5),[877,887),[977,992).",
+        "result": "Start ended title, tower HUD and agent appeared."
+      },
+      {
+        "milestone": "Hall and elevator",
+        "status": "visited",
+        "route": "tower R 115, R+A 70, R 85, - 100, R 190. Save room H at 1802. R 120, U 110, L 16, U 100, U 160, L 200. Trace first 5 R frames. Alternatives from tower D 80 R 180, or L 115 L 160 L 120.",
+        "result": "Initial R crossed halls. Alternatives remained in corridors. Aligning elevator then U scrolled to higher floor, L led to room load at 2508."
+      },
+      {
+        "milestone": "Robots",
+        "status": "visited",
+        "route": "From 2508 L+A 9 traced then L+A 130, save play H. R+A 80, release all. 77 steps of 100 operations each (5000 ticks and 1 s per step), save sync at frame 2727 PC 8202 stack F0 L.",
+        "result": "Multi-level platforms and moving robots, $76A3=07. play1.json captures traced interval only."
+      },
+      {
+        "milestone": "Late tower",
+        "status": "visited",
+        "route": "Rejected attempt from tower H write 3F=01 then 76A3=3E rejected, 4D=01 Start 4 - 145, bad stack. Revised from sync L set PC=827D A=3F then - 175 L+A 70 U 15.",
+        "result": "Real selector transition set $75C1=07 and $76A3=3F, yellow rolling machine and guards. Agent traversed room to X=98 Y=AF."
+      },
+      {
+        "milestone": "Control room",
+        "status": "visited",
+        "route": "From sync L PC=FADF A=00 - 220 drew computers but froze on RTS. Revised from sync write 01EF=F1 81, registers PC=FADF stack=EE, - 156, save final L. Write 24=80 00 30 and 3F=01, Select 7 - 170.",
+        "result": "Revised call reached $76A3=40 with three consoles and moving guards. Forced debug Select then froze, do not repeat."
+      },
+      {
+        "milestone": "Ending and name entry",
+        "status": "visited",
+        "route": "Restore final L, release, step 1 operation (1000 ticks 1 s), set PC=A999 A=00. - 200 - 205 U 10 A 10.",
+        "result": "Artificial success branch from final state displayed tower then bonuses, score 30400 and editable name with punctuation. No natural solution claimed."
+      },
+      {
+        "milestone": "Inventory and natural tower codes",
+        "status": "deferred",
+        "route": "B outside per guide",
+        "result": "No direct link to remaining ambiguous bytes, full manual solution outside easy gains."
+      }
+    ]
+  },
+  {
+    "pass_id": "r1",
+    "links": [
+      "redirect/r1/menu.py",
+      "redirect/r1/menu.txt",
+      "redirect/r1/retry.txt",
+      "redirect/r1/inv65.png",
+      "redirect/r1/inv30.png"
+    ],
+    "checklist": [
+      {
+        "milestone": "External inventory/tape screen",
+        "status": "visited",
+        "route": "PYTHONPATH=analysis python3 analysis/redirect/r1/menu.py. First 977-frame step timed out. Revised neutral 977 Start 5 neutral 260 (tower H snapshot) B 8 neutral 65 Right 10 A 10 neutral 30, split into <=50 frames each, 90M operations 30s per call. No edits or tracing.",
+        "result": "L at 1315 and 1365, visible numbered towers, tape and code UI, cursor shifted one icon right. No proof of item use or code solution."
+      }
+    ]
+  }
+]

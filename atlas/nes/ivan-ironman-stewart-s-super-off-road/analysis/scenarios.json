@@ -1,0 +1,248 @@
+[
+  {
+    "milestone": "Boot trace",
+    "recipe": "trace boot:1 boot2:2",
+    "result": "Power-on reset, bank 0 to 3.",
+    "status": "visited",
+    "evidence": [
+      "analysis/d1/boot.png",
+      "analysis/d1/boot2.png",
+      "analysis/d1/boot.cov",
+      "analysis/d1/boot2.cov"
+    ],
+    "protocol": "d1/play.py arguments per gameplay.md. AxROM windows 0..3. Patches and descendants artificial."
+  },
+  {
+    "milestone": "Title",
+    "recipe": "menu:200 :5:start one:60 :5:start two:60 :5:start three:60 t:110",
+    "result": "License holds through early Start presses, then truck title.",
+    "status": "visited",
+    "evidence": [
+      "analysis/d1/menu.png",
+      "analysis/d1/one.png",
+      "analysis/d1/two.png",
+      "analysis/d1/three.png",
+      "analysis/d1/t.png"
+    ],
+    "protocol": "d1/play.py arguments per gameplay.md. AxROM windows 0..3. Patches and descendants artificial."
+  },
+  {
+    "milestone": "Selection",
+    "recipe": "@t :4:start u:45 :4:start v:45 :4:a w:45",
+    "result": "One-player menu, Speed Shop name entry, A selected.",
+    "status": "visited",
+    "evidence": [
+      "analysis/d1/u.png",
+      "analysis/d1/v.png",
+      "analysis/d1/w.png"
+    ],
+    "protocol": "d1/play.py arguments per gameplay.md. AxROM windows 0..3. Patches and descendants artificial."
+  },
+  {
+    "milestone": "Menu trace",
+    "recipe": "@u trace pick:5:start newgame:5",
+    "result": "Screen transition through mapper services.",
+    "status": "visited",
+    "evidence": [
+      "analysis/d1/pick.png",
+      "analysis/d1/newgame.png",
+      "analysis/d1/pick.cov",
+      "analysis/d1/newgame.cov"
+    ],
+    "protocol": "d1/play.py arguments per gameplay.md. AxROM windows 0..3. Patches and descendants artificial."
+  },
+  {
+    "milestone": "Name",
+    "recipe": "@w :4:a :10 :4:a aa:24 :5:start ab:50",
+    "result": "AAAA after Start.",
+    "status": "visited",
+    "evidence": [
+      "analysis/d1/aa.png",
+      "analysis/d1/ab.png"
+    ],
+    "protocol": "d1/play.py arguments per gameplay.md. AxROM windows 0..3. Patches and descendants artificial."
+  },
+  {
+    "milestone": "Cursor test",
+    "recipe": "@ab :5:a ac:80 ad:90:a ae:5:up af:15 :5:a ag:55 :5:a ah:60",
+    "result": "No advance from extra letters.",
+    "status": "visited",
+    "evidence": [
+      "analysis/d1/ac.png",
+      "analysis/d1/ad.png",
+      "analysis/d1/ae.png",
+      "analysis/d1/af.png",
+      "analysis/d1/ag.png",
+      "analysis/d1/ah.png"
+    ],
+    "protocol": "d1/play.py arguments per gameplay.md. AxROM windows 0..3. Patches and descendants artificial."
+  },
+  {
+    "milestone": "Find Finish",
+    "recipe": "@ab :45:down down:4 :4:a entered:40 :4:start next:50",
+    "result": "Held Down insufficient.",
+    "status": "visited",
+    "evidence": [
+      "analysis/d1/down.png",
+      "analysis/d1/entered.png",
+      "analysis/d1/next.png"
+    ],
+    "protocol": "d1/play.py arguments per gameplay.md. AxROM windows 0..3. Patches and descendants artificial."
+  },
+  {
+    "milestone": "Accept name",
+    "recipe": "@down :3:down :5 :3:down :5 :3:down :5 :3:down :5 :3:down :5 :3:down :5 :3:down bottom:8 :4:a test:50",
+    "result": "Repeated edges reached Finish, keyboard closed.",
+    "status": "visited",
+    "evidence": [
+      "analysis/d1/bottom.png",
+      "analysis/d1/test.png"
+    ],
+    "protocol": "d1/play.py arguments per gameplay.md. AxROM windows 0..3. Patches and descendants artificial."
+  },
+  {
+    "milestone": "Country and qualifying",
+    "recipe": "@test start:80 go:130 drive:70:a r1:30 r2:90 r3:150:a r4:65:a:left:b",
+    "result": "Country flags to qualifying countdown to Fandango.",
+    "status": "visited",
+    "evidence": [
+      "analysis/d1/start.png",
+      "analysis/d1/go.png",
+      "analysis/d1/drive.png",
+      "analysis/d1/r1.png",
+      "analysis/d1/r2.png",
+      "analysis/d1/r3.png",
+      "analysis/d1/r4.png"
+    ],
+    "protocol": "d1/play.py arguments per gameplay.md. AxROM windows 0..3. Patches and descendants artificial."
+  },
+  {
+    "milestone": "Drive",
+    "recipe": "@r4 ready:200:a trace race:3:a:right:b",
+    "result": "Race clock, truck displacement and bank switches. Acceleration, steering and nitro inputs.",
+    "status": "visited",
+    "evidence": [
+      "analysis/d1/ready.png",
+      "analysis/d1/race.png",
+      "analysis/d1/race.cov"
+    ],
+    "protocol": "d1/play.py arguments per gameplay.md. AxROM windows 0..3. Patches and descendants artificial."
+  },
+  {
+    "milestone": "Timeout and transition",
+    "recipe": "@race !737=09090909 timeout:5 !73c=02 trace finish:6",
+    "result": "Time Out then new course index 0, next selector 2.",
+    "status": "visited",
+    "evidence": [
+      "analysis/d1/timeout.png",
+      "analysis/d1/finish.png",
+      "analysis/d1/finish.cov"
+    ],
+    "protocol": "d1/play.py arguments per gameplay.md. AxROM windows 0..3. Patches and descendants artificial."
+  },
+  {
+    "milestone": "Shop",
+    "recipe": "@finish result:140",
+    "result": "Upgrade menu after timeout.",
+    "status": "visited",
+    "evidence": [
+      "analysis/d1/result.png"
+    ],
+    "protocol": "d1/play.py arguments per gameplay.md. AxROM windows 0..3. Patches and descendants artificial."
+  },
+  {
+    "milestone": "Late race setup",
+    "recipe": "@drive !723=0b !7e0=1b !7af=2a late:50 late2:190:a late3:100:a:right:b",
+    "result": "Speed Shop. Holding buttons insufficient to exit.",
+    "status": "visited",
+    "evidence": [
+      "analysis/d1/late.png",
+      "analysis/d1/late2.png",
+      "analysis/d1/late3.png"
+    ],
+    "protocol": "d1/play.py arguments per gameplay.md. AxROM windows 0..3. Patches and descendants artificial."
+  },
+  {
+    "milestone": "Shop to race 43",
+    "recipe": "@late :4:right :4 :4:down :4 :4:down :4 :4:down cart:6 :4:a confirm:75 :5:down :5 :5:right shop:5 :4:a exitshop:80",
+    "result": "Next Race option followed by Race 43.",
+    "status": "visited",
+    "evidence": [
+      "analysis/d1/cart.png",
+      "analysis/d1/confirm.png",
+      "analysis/d1/shop.png",
+      "analysis/d1/exitshop.png"
+    ],
+    "protocol": "d1/play.py arguments per gameplay.md. AxROM windows 0..3. Patches and descendants artificial."
+  },
+  {
+    "milestone": "Later driving",
+    "recipe": "@exitshop l1:110 l2:190:a trace l3:3:a:b:left",
+    "result": "Hurricane Gulch race clock and movement.",
+    "status": "visited",
+    "evidence": [
+      "analysis/d1/l1.png",
+      "analysis/d1/l2.png",
+      "analysis/d1/l3.png",
+      "analysis/d1/l3.cov"
+    ],
+    "protocol": "d1/play.py arguments per gameplay.md. AxROM windows 0..3. Patches and descendants artificial."
+  },
+  {
+    "milestone": "Selector wrap",
+    "recipe": "@race !7e0=2a !7af=2a !737=09090909 wrapclock:5 !73c=02 wrap:110",
+    "result": "Shop with RAM $0723=0b, $07e0=1b.",
+    "status": "visited",
+    "evidence": [
+      "analysis/d1/wrapclock.png",
+      "analysis/d1/wrap.png"
+    ],
+    "protocol": "d1/play.py arguments per gameplay.md. AxROM windows 0..3. Patches and descendants artificial."
+  },
+  {
+    "milestone": "AI victory",
+    "recipe": "@race !386=05 !73c=02ff !7af=2a podium:155 :5:start lost:180",
+    "result": "Ivan first, AAAA second. Points screen.",
+    "status": "visited",
+    "evidence": [
+      "analysis/d1/podium.png",
+      "analysis/d1/lost.png"
+    ],
+    "protocol": "d1/play.py arguments per gameplay.md. AxROM windows 0..3. Patches and descendants artificial."
+  },
+  {
+    "milestone": "Race 99",
+    "recipe": "@race !7af=6363 !737=09090909 terminalClock:5 !73c=02 trace endTransit:5",
+    "result": "Final timeout exit $07AC=0.",
+    "status": "visited",
+    "evidence": [
+      "analysis/d1/terminalClock.png",
+      "analysis/d1/endTransit.png",
+      "analysis/d1/endTransit.cov"
+    ],
+    "protocol": "d1/play.py arguments per gameplay.md. AxROM windows 0..3. Patches and descendants artificial."
+  },
+  {
+    "milestone": "Terminal leaderboard",
+    "recipe": "@endTransit end:140",
+    "result": "The Ironman Club high scores, no separate credits observed.",
+    "status": "visited",
+    "evidence": [
+      "analysis/d1/end.png"
+    ],
+    "protocol": "d1/play.py arguments per gameplay.md. AxROM windows 0..3. Patches and descendants artificial."
+  },
+  {
+    "milestone": "Opponent pace and terrain response isolation",
+    "recipe": "See analysis/redirect/r1-operand/handoff.md for ready and l2 inputs, cycle budgets, RAM edits and restores",
+    "status": "visited",
+    "result": "Observed ordinary first-pose read into panel code and live threshold comparison. Controlled edits separately reversed the branches.",
+    "evidence": [
+      "analysis/redirect/r1-operand/ready89.json",
+      "analysis/redirect/r1-operand/sector.json",
+      "analysis/redirect/r1-operand/ready.json",
+      "analysis/redirect/r1-operand/color.json",
+      "analysis/redirect/r1-operand/isolate.txt"
+    ]
+  }
+]

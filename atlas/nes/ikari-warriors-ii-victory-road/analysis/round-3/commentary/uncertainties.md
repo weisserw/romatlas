@@ -1,0 +1,5 @@
+# Pass 003 interpretation notes
+
+At physical $3CF23 the jump duplicates the timeout exit in the same task, with the caller's continuation intact. No incoming edge established. See the [investigation](../analysis/investigation.md) and [earlier limitations](../analysis/round-2/commentary/uncertainties.md) for unchanged shop, sample and actor uncertainties.
+
+For redirect, compare independent examples of isolated $60 bytes at both code and data boundaries against [prior controls](../analysis/redirect/r2/review.md). The seven one-byte gaps in source/game.asm follow the score restore ($030AC), actor paths ($31F45, $32D96), title reset ($3C71B), blank row ($3CA03), palette records ($3CFF4) and cursor loop ($3E418). A convention that predicts which side of a boundary owns the byte could distinguish spare space from return code. At $31F45 a dispatch return would fit, but BCS skips zero bytes after a phase comparison. Call-result branches that skip release test different conditions and cannot establish that return.

@@ -1,0 +1,3 @@
+# Redirect 1
+
+Input pass-001 SHA-256 491f47b51b5977bedfe0b03f4fc22426190e692459031bbc44d22337b9fe9f5b. No map changes, 12 unknown bytes. [Review and recipes](../redirect/r1-contracts/review.md), [ledger](../redirect/r1-contracts/audit.log), [leads](../leads.json). Ready R1-A busy audio 1A013–15, B spacers 10065/1B36E, C possible actor RTS 13DEE/13EED, D possible retirement RTS 1B1E3/1B290. Nine proposed, zero accepted here. Review C/D independently against spare-byte alternatives. Blocked E 1A0DB/1A922 and F 173E2 need independent return-role or stack evidence. No remaining actionable redirect experiment. Assisted progression reached end inscription and area $22, credit text unconfirmed. No toolkit issues.

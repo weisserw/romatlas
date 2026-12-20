@@ -1,0 +1,8 @@
+# Final editorial review of pass-002
+
+The frozen map and state match the current inputs. [Inventory checks](../analysis/editorial/check.log) cover all source ranges, named structures and routines, including overlaps and code split by execution view. Retained valid prior review and revisited changed evidence and dependencies. [Round-two work](progress.md) documents the reclassification and manual checks. The [redirect findings](../analysis/redirect/r2/findings.md) use the prior name MarkClimbContact for MatchFloorContact.
+
+* Reviewed split contact addresses and their six indices, handler names, accepted tile constants, phase assumptions and edges. FloorContactTable is inside FixedLookups in physical PRG 15. The player probe installs upper PRG 13. The accepted entries there handle cooldown, delay and horizontal drift. Values 10 and 11 would select a fixed return path, but cannot pass this selector.
+* Checked all calls to SetNmiVector and SetIrqVector. Symbolic low and high bytes identify NmiWork, DispatchSceneIrq and RestoreInterruptRegisters. Reset uses the shared return for both vectors before normal handlers are installed.
+* Checked numeric suffixes, branch conditions, overlapping BIT entries, known RAM aliases, masks, row offsets and assumptions about actor allocation. Corrected the column decrement label that had treated the following opcode as a numeric argument. Retained meaningful immediate comparisons, counts and tile numbers. Reviewed uncertain carry and return tails separately from proved execution.
+* [Limitations](uncertainties.md) distinguish unresolved game behavior from classification. No pending editorial ranges. [Audit result](audit.json) records the inventory, source hashes and rebuild.

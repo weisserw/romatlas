@@ -1,0 +1,138 @@
+[
+ {
+  "id": "S1",
+  "milestone": "Legal screen, title, options",
+  "reachability": "natural",
+  "route": "python3 analysis/tools/play.py reset - n0 t14 w100 t3 w200 t3 w60 t2 S t3 w150 t4 w60 R t2 A t2 w40 R t2 R A t2 w40 R t2 A w30",
+  "result": "reached",
+  "coverage_tag": "n0"
+ },
+ {
+  "id": "S2",
+  "milestone": "Names, contestants, board",
+  "reachability": "natural",
+  "route": "python3 analysis/tools/play.py menu names n1 A w40 R R A w30 A w40 A w30 A w30 R A w30 D A w30 S w30; then names->n2: L L L A w100 A w30 R A w160; n2->n3: L A w20 A w40 R A w760",
+  "result": "reached",
+  "coverage_tag": "n1"
+ },
+ {
+  "id": "S3",
+  "milestone": "Clue and buzz (player 1)",
+  "reachability": "natural",
+  "route": "python3 analysis/tools/play.py n3 clue n1 R D L L A w10 D U w20 A w150 A w60 ... (buzz with any D-pad direction)",
+  "result": "reached",
+  "coverage_tag": "n1"
+ },
+ {
+  "id": "S4",
+  "milestone": "Correct typed answer (+$100)",
+  "reachability": "natural",
+  "route": "python3 analysis/tools/play.py clue right n1 w60 type:RIGHT w500",
+  "result": "reached; type:RIGHT only reads $0534, it writes nothing",
+  "coverage_tag": "n1"
+ },
+ {
+  "id": "S5",
+  "milestone": "Wrong answer (-$100), timeout, correct response shown",
+  "reachability": "natural",
+  "route": "python3 analysis/tools/play.py clue wrong n1 w60 'type:Q<ZX>' w500; then wrong w2 n1 w1400",
+  "result": "reached",
+  "coverage_tag": "n1"
+ },
+ {
+  "id": "S6",
+  "milestone": "Two-human setup screens",
+  "reachability": "natural",
+  "route": "python3 analysis/tools/play.py menu - n4 R A w40 A w40 R A w40 A w30 U D L A w40",
+  "result": "reached; setup only",
+  "coverage_tag": "n4"
+ },
+ {
+  "id": "S7",
+  "milestone": "Daily Double wager and win",
+  "reachability": "artificial",
+  "route": "python3 analysis/tools/play.py right dd a1 p9F=0B A w20 A w80 w60 R A w10 D R A; then dd->dd2: R R R A w120 type:RIGHT w400",
+  "result": "reached; $9F patched",
+  "coverage_tag": "a1"
+ },
+ {
+  "id": "S8",
+  "milestone": "Double Jeopardy",
+  "reachability": "artificial",
+  "route": "python3 analysis/tools/play.py right r2cpu a2 p5D6=00 x30 p5E1=01 A w20 A w180 A w1600",
+  "result": "reached, with the computer winning the clue; $05D6-$05F3 patched",
+  "coverage_tag": "a2"
+ },
+ {
+  "id": "S9",
+  "milestone": "Final Jeopardy rules, wager, get ready, clue",
+  "reachability": "artificial",
+  "route": "python3 analysis/tools/play.py r2cpu fin0 a3 p5D6=00 x30 p5DA=01 w1800; fin0->fin1: S w100 R A R R R R R A w1400; fin1->fin2: w2100",
+  "result": "reached; \"cannot take part\" screen also seen",
+  "coverage_tag": "a3"
+ },
+ {
+  "id": "S10",
+  "milestone": "Final answers, results, winner, reboot to title",
+  "reachability": "artificial",
+  "route": "python3 analysis/tools/play.py fin2 fin3 a3 type:RIGHT w1900; fin3->end: S w2600",
+  "result": "reached; terminal screen, no credits",
+  "coverage_tag": "a3"
+ },
+ {
+  "id": "S11",
+  "milestone": "Player 2 buzz from pad 2",
+  "reachability": "artificial",
+  "route": "python3 analysis/tools/play.py wrong - a4 p5B4=01 w60 A w200 T 2R t w100",
+  "result": "reached: $77=2 and the answer prompt handler $A380 ran",
+  "coverage_tag": "a4"
+ },
+ {
+  "id": "S12",
+  "milestone": "Three-human game, player 3 buzz (pad 1 A/B), correct answer",
+  "reachability": "natural",
+  "route": "python3 analysis/redirect/round-1/experiments.py setup3; then buzz3",
+  "result": "reached: A and B on pad 1 give player 3; +$100 and board control. Contestant 2 enters a name with pad 2. Snapshot three_humans",
+  "coverage_tag": "r1_p3buzz"
+ },
+ {
+  "id": "S13",
+  "milestone": "Daily Double with score below $5 (choose a board value)",
+  "reachability": "natural",
+  "route": "python3 analysis/redirect/round-1/experiments.py lowdd",
+  "result": "reached by choosing the Daily Double first with score 0; text $A9B6 shown; letters A-E select $100-$500; $200 chosen and used as the clue value",
+  "coverage_tag": "r1_lowdd"
+ },
+ {
+  "id": "S14",
+  "milestone": "Topic unpacking from banks 2 and 3",
+  "reachability": "natural",
+  "route": "python3 analysis/redirect/round-1/experiments.py unpack",
+  "result": "clue, response, phrase and names match the static decode",
+  "coverage_tag": "r1_unpack_natural"
+ },
+ {
+  "id": "S15",
+  "milestone": "All 21 topics of banks 2 and 3, one clue each",
+  "reachability": "artificial",
+  "route": "python3 analysis/redirect/round-1/experiments.py sweep; patches $06A0, $06A6, $03D4, $9F, $A0",
+  "result": "21 of 21 match",
+  "coverage_tag": null
+ },
+ {
+  "id": "S16",
+  "milestone": "Final Jeopardy with three contestants, all wagers, answers and winner",
+  "reachability": "artificial",
+  "route": "python3 analysis/redirect/round-1/experiments.py final3 (from final_rules3), then wait",
+  "result": "$A4/$A5 become $80/$80 after the last wager; $A4 is rewritten to 3 on the correct winner screen. Computer wagers: leader $580 of $2,300, other $1,100 of $2,200",
+  "coverage_tag": "r1_finalwager"
+ },
+ {
+  "id": "S17",
+  "milestone": "Score of -$10,000",
+  "reachability": "artificial",
+  "route": "python3 analysis/redirect/round-1/experiments.py neg; patches $1E-$20=FF 01 00, then a wrong $100 answer",
+  "result": "shown as -0: the ten-thousands digit is lost",
+  "coverage_tag": null
+ }
+]

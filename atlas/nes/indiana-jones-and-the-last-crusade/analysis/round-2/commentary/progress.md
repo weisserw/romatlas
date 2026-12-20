@@ -1,0 +1,5 @@
+# Round 2 current-source review
+
+Preserved [round 1](../analysis/round-1/commentary/) before fresh pass-002 preparation. Compared both baselines, physical spans, evidence, views and generated source. Reused valid prior work. Replaced four changed region reviews and revised dependent installers, motion record, split paths and additional scene entries. All 2,402 regions and 3,058 units have current summaries and source locations. Verified the complete physical partition, code unit coverage and labels, and scanned source and include definitions for embedded addresses. No deferred classified ranges. The editorial audit is pending.
+
+An initial link placed the motion label at its physical offset. Giving the pair its CPU origin fixed the discrepancy. [Final verification](verified-round2.json) was byte-identical and [reading copy](reading-after.asm) refreshed. See [handoff](../analysis/handoffs/round2-commentary.md) and [limitations](uncertainties.md). Preserve the actual reviewed source. The local scripts carry2.py and scene2.py target intermediate versions only.

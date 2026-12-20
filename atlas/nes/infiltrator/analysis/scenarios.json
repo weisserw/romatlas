@@ -1,0 +1,539 @@
+{
+  "version": 1,
+  "directory": "analysis/d1/",
+  "method": "All paths relative to d1. Start fresh emulator and import named parent .sav before each branch, reset means start. Replay via play.py in a disposable copy with fresh output names. Decimal frames, .button suffixes give complete port 1 buttons array, otherwise release all. + enables trace with Instruction and capacity 0 for segment, otherwise off. 31000 ticks/frame budget, timeout_ms 120000 per step. @hex=hex edits internal RAM before next step, ranges inclusive ascending, show captures a frame. JSON files have trace summary then accepted contexts. First probes probe.py and menu.py originally used ineffective button/pressed syntax throughout, reproduce released. Use buttons arrays now. See investigation.md.",
+  "scenarios": [
+    {
+      "milestone": "choose",
+      "restore": "reset",
+      "recipe": "+7 399 +6 30",
+      "observed": "Copyright then helicopter title. Trace collection interrupted after snapshot, excluded.",
+      "status": "visited",
+      "final_banks": [
+        0,
+        1,
+        14,
+        15
+      ],
+      "artificial": false,
+      "evidence": [
+        "choose.png",
+        "choose.sav"
+      ],
+      "instruction_addresses": null
+    },
+    {
+      "milestone": "menu",
+      "restore": "choose",
+      "recipe": "+12 20",
+      "observed": "Still title. Legacy single-button syntax had no effect. All older traces reproduced as released input.",
+      "status": "attempted",
+      "final_banks": [
+        0,
+        1,
+        14,
+        15
+      ],
+      "artificial": false,
+      "evidence": [
+        "menu.png",
+        "menu.sav",
+        "menu.json"
+      ],
+      "instruction_addresses": 192
+    },
+    {
+      "milestone": "wait",
+      "restore": "menu",
+      "recipe": "+22 15",
+      "observed": "No change before correcting button syntax.",
+      "status": "attempted",
+      "final_banks": [
+        0,
+        1,
+        14,
+        15
+      ],
+      "artificial": false,
+      "evidence": [
+        "wait.png",
+        "wait.sav",
+        "wait.json"
+      ],
+      "instruction_addresses": 192
+    },
+    {
+      "milestone": "select",
+      "restore": "menu",
+      "recipe": "330 +10 25",
+      "observed": "Title loop also on longer delay.",
+      "status": "attempted",
+      "final_banks": [
+        0,
+        1,
+        14,
+        15
+      ],
+      "artificial": false,
+      "evidence": [
+        "select.png",
+        "select.sav",
+        "select.json"
+      ],
+      "instruction_addresses": 192
+    },
+    {
+      "milestone": "real",
+      "restore": "menu",
+      "recipe": "+10.start 20",
+      "observed": "Starting menu with flight, base and password.",
+      "status": "visited",
+      "final_banks": [
+        0,
+        1,
+        14,
+        15
+      ],
+      "artificial": false,
+      "evidence": [
+        "real.png",
+        "real.sav",
+        "real.json"
+      ],
+      "instruction_addresses": 596
+    },
+    {
+      "milestone": "pass",
+      "restore": "real",
+      "recipe": "10.select 12 10.select 12 +12.start 16 +5.up 12.right 10.a",
+      "observed": "Back to menu, exact intermediate screen not captured.",
+      "status": "attempted",
+      "final_banks": [
+        0,
+        1,
+        14,
+        15
+      ],
+      "artificial": false,
+      "evidence": [
+        "pass.png",
+        "pass.sav",
+        "pass.json"
+      ],
+      "instruction_addresses": 532
+    },
+    {
+      "milestone": "password",
+      "restore": "real",
+      "recipe": "8.select 8 8.select 8 +12.start 10 show +4.up 10.right 8.a",
+      "observed": "AAAA password prompt in password6.png, returns to menu.",
+      "status": "visited",
+      "final_banks": [
+        0,
+        1,
+        14,
+        15
+      ],
+      "artificial": false,
+      "evidence": [
+        "password.png",
+        "password.sav",
+        "password.json"
+      ],
+      "instruction_addresses": 536
+    },
+    {
+      "milestone": "intro",
+      "restore": "real",
+      "recipe": "+11.start 16",
+      "observed": "Flight intro task at $8743 on first fade.",
+      "status": "visited",
+      "final_banks": [
+        0,
+        1,
+        14,
+        15
+      ],
+      "artificial": false,
+      "evidence": [
+        "intro.png",
+        "intro.sav",
+        "intro.json"
+      ],
+      "instruction_addresses": 494
+    },
+    {
+      "milestone": "unlock",
+      "restore": "menu",
+      "recipe": "@556=49 @ac=4 +10 12",
+      "observed": "Title task redirected to $8049 with all six choices displayed.",
+      "status": "visited",
+      "final_banks": [
+        0,
+        1,
+        14,
+        15
+      ],
+      "artificial": true,
+      "evidence": [
+        "unlock.png",
+        "unlock.sav",
+        "unlock.json"
+      ],
+      "instruction_addresses": 571
+    },
+    {
+      "milestone": "base",
+      "restore": "real",
+      "recipe": "10.select 12 +13.start 35.right +4.right 35.up +4.b 20.a",
+      "observed": "Ground near helicopter, papers action and movement.",
+      "status": "visited",
+      "final_banks": [
+        4,
+        5,
+        14,
+        15
+      ],
+      "artificial": false,
+      "evidence": [
+        "base.png",
+        "base.sav",
+        "base.json"
+      ],
+      "instruction_addresses": 1376
+    },
+    {
+      "milestone": "pack",
+      "restore": "base",
+      "recipe": "+6.start 13 +4.right 14.a +4.up 20.left",
+      "observed": "Walking away from helicopter.",
+      "status": "visited",
+      "final_banks": [
+        4,
+        5,
+        14,
+        15
+      ],
+      "artificial": false,
+      "evidence": [
+        "pack.png",
+        "pack.sav",
+        "pack.json"
+      ],
+      "instruction_addresses": 760
+    },
+    {
+      "milestone": "inventory",
+      "restore": "pack",
+      "recipe": "+6.select 12 show 14.down +6.a 16",
+      "observed": "Inventory including papers, spray, grenades, explosives.",
+      "status": "visited",
+      "final_banks": [
+        4,
+        5,
+        14,
+        15
+      ],
+      "artificial": false,
+      "evidence": [
+        "inventory.png",
+        "inventory.sav",
+        "inventory.json"
+      ],
+      "instruction_addresses": 745
+    },
+    {
+      "milestone": "middle",
+      "restore": "real",
+      "recipe": "@ab=3 @ac=4 +12.start 33.down +4.left.a 15.b",
+      "observed": "Second base, different landscape and eight-minute clock.",
+      "status": "visited",
+      "final_banks": [
+        6,
+        5,
+        14,
+        15
+      ],
+      "artificial": true,
+      "evidence": [
+        "middle.png",
+        "middle.sav",
+        "middle.json"
+      ],
+      "instruction_addresses": 959
+    },
+    {
+      "milestone": "final",
+      "restore": "unlock",
+      "recipe": "@ab=5 +13.start 30 +3.right.a 10.left.b",
+      "observed": "Third base, walls and barrels, ten-minute timer, papers.",
+      "status": "visited",
+      "final_banks": [
+        7,
+        5,
+        14,
+        15
+      ],
+      "artificial": true,
+      "evidence": [
+        "final.png",
+        "final.sav",
+        "final.json"
+      ],
+      "instruction_addresses": 1158
+    },
+    {
+      "milestone": "fly0",
+      "restore": "real",
+      "recipe": "@556=50 @576=f6 @5b6=1 @ab=0 +12 15.start +4.up.a 18.right.b",
+      "observed": "Flight task installed via $F650. Cockpit active, engine gauge 0230, selector 0.",
+      "status": "visited",
+      "final_banks": [
+        2,
+        3,
+        14,
+        15
+      ],
+      "artificial": true,
+      "evidence": [
+        "fly0.png",
+        "fly0.sav",
+        "fly0.json"
+      ],
+      "instruction_addresses": 1519
+    },
+    {
+      "milestone": "fly5",
+      "restore": "real",
+      "recipe": "@556=50 @576=f6 @5b6=1 @ab=5 +12 15.start +4.up.a 18.right.b",
+      "observed": "Flight task installed via $F650. Cockpit active, engine gauge 0230, selector 5.",
+      "status": "visited",
+      "final_banks": [
+        2,
+        3,
+        14,
+        15
+      ],
+      "artificial": true,
+      "evidence": [
+        "fly5.png",
+        "fly5.sav",
+        "fly5.json"
+      ],
+      "instruction_addresses": 1524
+    },
+    {
+      "milestone": "engine",
+      "restore": "fly0",
+      "recipe": "+6.start 20.up 14.right +4.a 15.left.b",
+      "observed": "Cockpit gauge 0620.",
+      "status": "visited",
+      "final_banks": [
+        2,
+        3,
+        14,
+        15
+      ],
+      "artificial": true,
+      "evidence": [
+        "engine.png",
+        "engine.sav",
+        "engine.json"
+      ],
+      "instruction_addresses": 1069
+    },
+    {
+      "milestone": "radios",
+      "restore": "engine",
+      "recipe": "+5.select 16 +4.right.a 15.down 12.b",
+      "observed": "Gauge 0970, no distinct radio screen.",
+      "status": "attempted",
+      "final_banks": [
+        2,
+        3,
+        14,
+        15
+      ],
+      "artificial": true,
+      "evidence": [
+        "radios.png",
+        "radios.sav",
+        "radios.json"
+      ],
+      "instruction_addresses": 963
+    },
+    {
+      "milestone": "land",
+      "restore": "fly5",
+      "recipe": "@556=38 @576=82 @596=80 @5b6=0 @ca=1 +5 8",
+      "observed": "Landing task increments selector to 6, other tasks interfere with display.",
+      "status": "attempted",
+      "final_banks": [
+        2,
+        3,
+        14,
+        15
+      ],
+      "artificial": true,
+      "evidence": [
+        "land.png",
+        "land.sav",
+        "land.json"
+      ],
+      "instruction_addresses": 1178
+    },
+    {
+      "milestone": "win",
+      "restore": "fly5",
+      "recipe": "@777..795=0 @5d7=d8 @5d8=f6 @556=38 @576=82 @596=80 @5b6=0 @ca=1 +6 10 show @5b6=1 +2 @5b6=1 +12 18",
+      "observed": "Incorrect task clear range. Overlay on landing in win40.png, not a clean ending test.",
+      "status": "attempted",
+      "final_banks": [
+        0,
+        1,
+        14,
+        15
+      ],
+      "artificial": true,
+      "evidence": [
+        "win.png",
+        "win.sav",
+        "win.json"
+      ],
+      "instruction_addresses": 1339
+    },
+    {
+      "milestone": "clean",
+      "restore": "fly5",
+      "recipe": "@577..595=0 @5d7=d8 @5d8=f6 @556=38 @576=82 @596=80 @5b6=0 @ca=1 +6 10 show @5b6=1 +2 @5b6=1 +12 18",
+      "observed": "Other tasks cleared. Successful landing in clean40.png, then OUR HERO portrait.",
+      "status": "visited",
+      "final_banks": [
+        0,
+        1,
+        14,
+        15
+      ],
+      "artificial": true,
+      "evidence": [
+        "clean.png",
+        "clean.sav",
+        "clean.json"
+      ],
+      "instruction_addresses": 498
+    },
+    {
+      "milestone": "ending",
+      "restore": "clean",
+      "recipe": "@5b6=1 +2 @5b6=1 +8 14.start",
+      "observed": "Post-victory villain taunt, selector reset to 0.",
+      "status": "visited",
+      "final_banks": [
+        0,
+        1,
+        14,
+        15
+      ],
+      "artificial": true,
+      "evidence": [
+        "ending.png",
+        "ending.sav",
+        "ending.json"
+      ],
+      "instruction_addresses": 495
+    },
+    {
+      "milestone": "Other encounters and completion by controls",
+      "status": "deferred",
+      "reason": "Three mission pairs, inventory, ending and password entry sampled. No standalone boss identified. Direct transitions bypass infiltration objectives. Remaining classification issue concerns physical layout, not progression.",
+      "evidence": [
+        "clean.png",
+        "ending.png"
+      ]
+    },
+    {
+      "milestone": "fly2",
+      "restore": "analysis/d1/real.sav",
+      "recipe": "@556=50 @576=f6 @5b6=01 @ab=02 12 15.start @c3=1a09 @b6=7800 @bf=04 5 4.b 15",
+      "method": "Workspace paths for restore. Replay via analysis/redirect/r1/flight.py NEWNAME RESTORE RECIPE in a disposable copy. @address=hex byte sequence ascending, trace all steps, d1 bounds. Evidence relative to d1.",
+      "observed": "Mission 2 cockpit through launch and action 4 to ADF radio, 00.0.",
+      "status": "visited",
+      "artificial": true,
+      "final_banks": [
+        2,
+        3,
+        14,
+        15
+      ],
+      "instruction_addresses": 1885,
+      "evidence": [
+        "../redirect/r1/fly2.json",
+        "../redirect/r1/fly2.png",
+        "../redirect/r1/fly2.sav"
+      ]
+    },
+    {
+      "milestone": "map2",
+      "restore": "analysis/redirect/r1/fly2.sav",
+      "recipe": "@711=38322e37 3.a 12 @bf=05 3.b 10",
+      "method": "Workspace paths for restore. Replay via analysis/redirect/r1/flight.py NEWNAME RESTORE RECIPE in a disposable copy. @address=hex byte sequence ascending, trace all steps, d1 bounds. Evidence relative to d1.",
+      "observed": "Exit with 82.7 set, $B5=1, action 5 tactical map displays 82.7.",
+      "status": "visited",
+      "artificial": true,
+      "final_banks": [
+        2,
+        3,
+        14,
+        15
+      ],
+      "instruction_addresses": 1519,
+      "evidence": [
+        "../redirect/r1/map2.json",
+        "../redirect/r1/map2.png",
+        "../redirect/r1/map2.sav"
+      ]
+    },
+    {
+      "milestone": "launch4",
+      "restore": "analysis/d1/real.sav",
+      "recipe": "@556=50 @576=f6 @5b6=01 @ab=04 10 14.start @c3=1a09 @b6=4001 5 8.up.a 8.right 6",
+      "method": "Workspace paths for restore. Replay via analysis/redirect/r1/flight.py NEWNAME RESTORE RECIPE in a disposable copy. @address=hex byte sequence ascending, trace all steps, d1 bounds. Evidence relative to d1.",
+      "observed": "Mission 4 launch, altitude 320, throttle 5, bank $8C, encounter scheduled in slot 9.",
+      "status": "visited",
+      "artificial": true,
+      "final_banks": [
+        2,
+        3,
+        14,
+        15
+      ],
+      "instruction_addresses": 1794,
+      "evidence": [
+        "../redirect/r1/launch4.json",
+        "../redirect/r1/launch4.png",
+        "../redirect/r1/launch4.sav"
+      ]
+    },
+    {
+      "milestone": "contact",
+      "restore": "analysis/redirect/r1/launch4.sav",
+      "recipe": "@ce=01 @5a0=01 5 3.b 12 6.left",
+      "method": "Workspace paths for restore. Replay via analysis/redirect/r1/flight.py NEWNAME RESTORE RECIPE in a disposable copy. @address=hex byte sequence ascending, trace all steps, d1 bounds. Evidence relative to d1.",
+      "observed": "Aircraft and shot visible. Contact flags $86, shots 23 after firing.",
+      "status": "visited",
+      "artificial": true,
+      "final_banks": [
+        2,
+        3,
+        14,
+        15
+      ],
+      "instruction_addresses": 1389,
+      "evidence": [
+        "../redirect/r1/contact.json",
+        "../redirect/r1/contact.png",
+        "../redirect/r1/contact.sav"
+      ]
+    }
+  ]
+}

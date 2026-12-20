@@ -1,0 +1,7 @@
+# Gameplay research
+
+The [US release record](https://www.mobygames.com/game/33666/isolated-warrior/releases/) dates the NES release to 1991. The 1990 screen date concerns copyright. The [instruction manual](https://www.thegameisafootarcade.com/wp-content/uploads/2017/02/Isolated-Warrior-Game-Manual.pdf#page=3) describes firing a bomb during a somersault and its spin on landing. This specific effect is manual-based.
+
+## Round 1 — Isolated Warrior
+
+Title and end-of-PRG ASCII confirm the name, English licensed 1990 VAP screen on NTSC. Revision unverified. [NES review](https://videogamecritic.com/neshi.htm?e=60148) suggests seven stages, vehicle sections, somersault and airborne bombs, passwords and continues. The title offers New Game and Password. Two Start pulses separated by releases skip the intro and start a game, see [scenarios](scenarios.json). The game merges controller ports at $F8F1 and records new edges at $62. $5F holds Right=$01 Left=$02 Up=$08 Start=$10 B=$40 A=$80. NES RPC uses a buttons array. A single button/pressed pair silently cleared input during initial exploratory runs. Corrected runs confirmed $5F=$82 for Left+A, $48 for Up+B, $10 for Start. Stage order 0,5,1,6,2,3,4 selects resources, including water and road scenes in stages 2 and 4. Seven visits and airborne effects are supported. Password values, continue rules, precise powerup effects and natural ending criteria remain untested. $E044 checks scene 7 or a conditional scene 6 shortcut after bonus. $E060 calls the ending and enables another loop.

@@ -1,0 +1,7 @@
+# Pass-002 editorial review
+
+The working map and state matched both frozen snapshots. Retained the round 2 reviews and checked the complete symbol and review inventories. All 405 distinct unit names correspond to assembly labels. Each top-level label has introductory prose. The only digits in the 990 labels and the symbol definitions distinguish interrupt vector tables by AxROM page. No raw numeric memory or direct branch targets remained.
+
+Inspected longer stretches between comments and checked the affected callers and consumers. The [name comparison](source/game.asm#L1453) now uses a common biased base with glyph offsets. [Pad selection](source/game.asm#L2037) explains the seat-two test. [Answer entry](source/game.asm#L3113) and [wager entry](source/game.asm#L5794) distinguish direction bits from the action latch and share named step and effect values. The two wager grids wrap at different coordinates. [Ranking](source/game.asm#L7298) distinguishes the zero-based screen slot from the one-based leader. Kept local arithmetic, timing and rendering literals where the immediate value is useful. Updated all review locations for the new definitions.
+
+[Redirect review](../analysis/redirect/r2/review.md) supports the current [boundary](source/game.asm#L2132). An extra return would consume a stack address before the setter. No independent stub convention or packing pattern establishes the byte's role. Retain the unknown and [semantic limits](uncertainties.md). Editorial review leaves physical classification unchanged.

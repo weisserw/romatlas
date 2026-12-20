@@ -1,0 +1,6 @@
+# pass-001, round 1
+NES-01 rejected a one-byte region and a contiguous pair. Assess whether supported linked fragments, independent roles or execution views can instead represent ADC at $BFFF. Read the validators, inspect each physical neighbor, repeat axis and actual bank selection, cross-check the active API. Stop if all valid Code paths require complete physically sequential operands and no independent role is supported. Check source gaps and gameplay checklist for actionable unrelated questions, especially omitted milestones and data consumers. Preserve map and source.
+
+Earlier fly5 used selector 5, a return leg per menu parity and NavigationData. Test outbound 2 and 4 from real.sav using the verified $F650 task. Radio attempt ended at gauge 970, before $0924. Advance launch to one iteration short ($091A), patch altitude to avoid early touchdown, select cockpit action 4, use B. Test mission frequency comparisons and return, then stop once handler works or transition contract runs out. Check the cursor stride across uneven engine sequence lengths.
+
+Launch4 initialized encounter slot 9 and $CE=27. Advance remaining seconds and slot countdown to 1 and fire B with selector 0. Test whether live contact arms, without forcing its flags.

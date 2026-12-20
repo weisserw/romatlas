@@ -1,0 +1,265 @@
+{
+  "version": 1,
+  "units": "Frames, complete button set per segment, omitted buttons released. Steps max 10000000 operations and 30000 ms per RPC. All files relative to analysis.",
+  "natural": "play.py and wave.py. samples.py records independent four-frame fetch aggregates for reset, title, menu, cave, whip, jump and move. Reasserts input after restore.",
+  "artificial": "Fresh cave.save, step 1 operation, [0,1,14,15], RAM $0120=4, PC=$BC43 stack=$FF X=1 A=hex room. 3+80 idle 4 select 62 idle 3 right B. later.py replaces last 3 with 45 right B 35 right A 4 left B. See scripts and .ctx for slot changes.",
+  "milestones": [
+    {
+      "milestone": "title",
+      "status": "visited",
+      "route": "160 idle",
+      "result": "title",
+      "evidence": [
+        "title.png",
+        "title.save",
+        "replay1.log"
+      ]
+    },
+    {
+      "milestone": "menu",
+      "status": "visited",
+      "route": "title + 5 start 75 idle",
+      "result": "hint and 4 lives",
+      "evidence": [
+        "menu.png",
+        "menu.save",
+        "replay1.log"
+      ]
+    },
+    {
+      "milestone": "first",
+      "status": "visited",
+      "route": "menu + 5 start 125 idle",
+      "result": "hint remains",
+      "evidence": [
+        "first.png",
+        "first.save",
+        "replay1.log"
+      ]
+    },
+    {
+      "milestone": "move",
+      "status": "visited",
+      "route": "first + 90 right a b",
+      "result": "still hint",
+      "evidence": [
+        "move.png",
+        "move.save",
+        "replay1.log"
+      ]
+    },
+    {
+      "milestone": "cave",
+      "status": "visited",
+      "route": "menu + 4 select 126 idle",
+      "result": "Wave 1 cave",
+      "evidence": [
+        "cave.png",
+        "cave.save",
+        "replay1.log"
+      ]
+    },
+    {
+      "milestone": "whip",
+      "status": "visited",
+      "route": "cave + 70 right b",
+      "result": "traversal",
+      "evidence": [
+        "whip.png",
+        "whip.save",
+        "replay1.log"
+      ]
+    },
+    {
+      "milestone": "jump",
+      "status": "visited",
+      "route": "whip + 45 right a",
+      "result": "new position and terrain",
+      "evidence": [
+        "jump.png",
+        "jump.save",
+        "replay1.log"
+      ]
+    },
+    {
+      "milestone": "m00",
+      "status": "visited",
+      "route": "route.py 00",
+      "result": "wave 9 skulls and lava",
+      "evidence": [
+        "m00.png",
+        "m00.ctx",
+        "replay1.log"
+      ]
+    },
+    {
+      "milestone": "m03",
+      "status": "visited",
+      "route": "route.py 03",
+      "result": "wave 11 dark cave",
+      "evidence": [
+        "m03.png",
+        "m03.ctx",
+        "replay1.log"
+      ]
+    },
+    {
+      "milestone": "m19",
+      "status": "visited",
+      "route": "route.py 19",
+      "result": "wave 6 lava and rail",
+      "evidence": [
+        "m19.png",
+        "m19.ctx",
+        "replay1.log"
+      ]
+    },
+    {
+      "milestone": "m22",
+      "status": "attempted",
+      "route": "route.py 22",
+      "result": "wave 12 flag, blue screen with player and timer only",
+      "evidence": [
+        "m22.png",
+        "m22.ctx",
+        "replay1.log"
+      ]
+    },
+    {
+      "milestone": "m15",
+      "status": "visited",
+      "route": "later.py 15",
+      "result": "wave 4 blue cave and lava",
+      "evidence": [
+        "m15.png",
+        "m15.ctx",
+        "replay1.log"
+      ]
+    },
+    {
+      "milestone": "m80",
+      "status": "visited",
+      "route": "later.py 80",
+      "result": "wave 9 flagged room, enemies and brickwork",
+      "evidence": [
+        "m80.png",
+        "m80.ctx",
+        "replay1.log"
+      ]
+    },
+    {
+      "milestone": "m01",
+      "status": "visited",
+      "route": "later.py 01",
+      "result": "wave 12 bridge, skulls and enemies",
+      "evidence": [
+        "m01.png",
+        "m01.ctx",
+        "replay1.log"
+      ]
+    },
+    {
+      "milestone": "m82",
+      "status": "visited",
+      "route": "later.py 82",
+      "result": "wave 12 flagged room, enemies and lava",
+      "evidence": [
+        "m82.png",
+        "m82.ctx",
+        "replay1.log"
+      ]
+    },
+    {
+      "milestone": "ending",
+      "status": "visited",
+      "route": "end.py builds 22 + 4 A then $98=16 $9f=2, 8+65 idle 145 start 4 idle",
+      "result": "YOU WIN tally via BD6B, lives converted to points. No natural completion claimed.",
+      "evidence": [
+        "win.png",
+        "win2.png",
+        "end.ctx",
+        "replay1.log"
+      ]
+    },
+    {
+      "milestone": "dedicated boss or subsequent credits",
+      "status": "deferred",
+      "route": "01,82,22 and ending above",
+      "result": "Late encounters and tally sampled. No separate boss identity or credits trigger established. Investigate bridge spawn index and room flags before repeating."
+    },
+    {
+      "milestone": "First transition test",
+      "status": "attempted",
+      "route": "PYTHONPATH=analysis python3 analysis/redirect/r1/test.py from workspace. Independent cave.save import. Hex patches. Last 4 frames per sample traced, capacity 0 aggregate only.",
+      "result": "X1 and $010E=FF reached paused room 22. Patching coordinates without leaving pause did not trigger tally. Later C0 and 106 writes were ineffective.",
+      "evidence": [
+        "redirect/r1/test.py",
+        "redirect/r1/results.log",
+        "redirect/r1/fall.ctx",
+        "redirect/r1/fall.png",
+        "redirect/r1/exit.ctx",
+        "redirect/r1/exit.png",
+        "redirect/r1/post.ctx",
+        "redirect/r1/post.png"
+      ]
+    },
+    {
+      "milestone": "Rope climb, victory and Continue screen",
+      "status": "visited",
+      "route": "PYTHONPATH=analysis python3 analysis/redirect/r1/bridge.py from workspace. Independent cave.save import. Hex patches. Last 4 frames per sample traced, capacity 0 aggregate only.",
+      "result": "X2 and column 3F then transition FF, Start after pause. Room 22 rope climb, player at 09/78, YOU WIN after 98=10 and 9F=02. Shortened tally via 120=0 C0=1 106=1 after FF room, GAME OVER and Continue Wave 9.",
+      "evidence": [
+        "redirect/r1/bridge.py",
+        "redirect/r1/bridge.log",
+        "redirect/r1/bactive.ctx",
+        "redirect/r1/bactive.png",
+        "redirect/r1/bcount.ctx",
+        "redirect/r1/bcount.png",
+        "redirect/r1/bpost.ctx",
+        "redirect/r1/bpost.png",
+        "redirect/r1/brestart.ctx",
+        "redirect/r1/brestart.png"
+      ]
+    },
+    {
+      "milestone": "Special bridge from stationary exit",
+      "status": "attempted",
+      "route": "PYTHONPATH=analysis python3 analysis/redirect/r1/boss.py from workspace. Independent cave.save import. Hex patches. Last 4 frames per sample traced, capacity 0 aggregate only.",
+      "result": "Room 21 spawn 1 remains on 3B/0E. No sampled A40A.",
+      "evidence": [
+        "redirect/r1/boss.py",
+        "redirect/r1/boss.log",
+        "redirect/r1/cfight.ctx",
+        "redirect/r1/cfight.png"
+      ]
+    },
+    {
+      "milestone": "Leave and reenter bridge exit",
+      "status": "attempted",
+      "route": "PYTHONPATH=analysis python3 analysis/redirect/r1/reenter.py from workspace. Independent cave.save import. Hex patches. Last 4 frames per sample traced, capacity 0 aggregate only.",
+      "result": "Left then right stayed on same cell. No sampled A40A.",
+      "evidence": [
+        "redirect/r1/reenter.py",
+        "redirect/r1/reenter.log",
+        "redirect/r1/dstrike.ctx",
+        "redirect/r1/dstrike.png"
+      ]
+    },
+    {
+      "milestone": "Linked bridge encounter",
+      "status": "visited",
+      "route": "PYTHONPATH=analysis python3 analysis/redirect/r1/trigger.py from workspace. Independent cave.save import. Hex patches. Last 4 frames per sample traced, capacity 0 aggregate only.",
+      "result": "Room 21 spawn 1, column-change patch 9E=3A at bank 3 B00E after matching tile 16. B162 and bank 13 A40A fetched, column advanced to 3F. Identity as a named boss unverified.",
+      "evidence": [
+        "redirect/r1/trigger.py",
+        "redirect/r1/trigger.log",
+        "redirect/r1/eenter.ctx",
+        "redirect/r1/eenter.png",
+        "redirect/r1/efight.ctx",
+        "redirect/r1/efight.png",
+        "redirect/r1/enext.ctx",
+        "redirect/r1/enext.png"
+      ]
+    }
+  ]
+}

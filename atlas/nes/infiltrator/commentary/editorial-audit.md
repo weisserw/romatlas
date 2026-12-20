@@ -1,0 +1,9 @@
+# Editorial acceptance of pass-002
+
+The [inventory](review.json) partitions 262,160 physical bytes across 1,188 reviewed entries. All 1,173 unit records lie within their entries. Each entry and unit has a summary and a source location pointing to a nonempty line. The [previous acceptance](../analysis/round-1/commentary/editorial-audit.md) still applies to 1,186 unchanged records and all units. The only assembly changes are the two boundary notes. The bank-specific task words, radio records and shared engine tail retain their prior explanations.
+
+I checked the guard comparison and its seven callers. In PRG [4/6/7,5,14,15], a subtraction without borrow branches to CheckIndoorDistances at $C001. After a borrow, the complement and cleared carry support reading $BFFF and $C000 together as ADC #$01. The vertical calculation repeats that sequence contiguously. OutsideGuardRange restores Y and returns zero only for absolute differences below 24 horizontally and 12 vertically. The callers use that result for proximity checks, including the approach loop that keeps its counter in Y.
+
+The [manual exception](../analysis/d2/report.md) counts file $C00F and $1C010 as generic Data of unknown meaning. The [two notes](source/game.asm#L10736) and [continuation](source/game.asm#L10769) distinguish the static interpretation from physical storage. Neither a fetch across the split nor independent data use has been established. [NES-01](../analysis/toolkit-issues.md) remains open. The totals are 18,940 Code bytes and 243,220 other bytes, including both fallback bytes.
+
+I checked labels and constants for embedded addresses, including suffixes. No address-derived names or stale unclassified notes remain. The [uncertainties](uncertainties.md) still apply. No editorial ranges are deferred. The [strict audit](audit.json) covers inventory and rebuild fidelity.

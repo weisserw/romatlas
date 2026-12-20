@@ -4,7 +4,7 @@ ROMAtlas aims to reverse engineer every Nintendo Entertainment System game relea
 
 Use your own iNES or NES 2.0 image. The 16-byte header can differ as long as the game data after it and the cartridge layout match.
 
-**259 games**
+**279 games**
 
 Each archive contains reverse-engineered metadata for generating a complete, annotated 6502 assembly listing. ROMAtlas verifies that the source rebuilds the original ROM byte for byte. Individual routines and data structures may still have open questions.
 
@@ -16,7 +16,7 @@ Each archive contains reverse-engineered metadata for generating a complete, ann
 
 Titles are sorted without leading articles.
 
-[0–9](#09) · [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#g) · [H](#h) · [I](#i) · [L](#l) · [M](#m) · [R](#r)
+[0–9](#09) · [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#g) · [H](#h) · [I](#i) · [J](#j) · [L](#l) · [M](#m) · [R](#r)
 
 ## 0–9
 
@@ -274,11 +274,34 @@ Titles are sorted without leading articles.
 - [Hoops](hoops/README.md)
 - [Hudson Hawk](hudson-hawk/README.md)
 - [Hudson's Adventure Island III](hudson-s-adventure-island-iii/README.md)
+- [The Hunt for Red October](hunt-for-red-october-the/README.md)
 - [Hydlide](hydlide/README.md)
 
 ## I
 
 - [Ice Hockey](ice-hockey/README.md)
+- [Ikari III: The Rescue](ikari-iii-the-rescue/README.md)
+- [Ikari Warriors](ikari-warriors/README.md)
+- [Ikari Warriors II: Victory Road](ikari-warriors-ii-victory-road/README.md)
+- [Image Fight](image-fight/README.md)
+- [The Immortal](immortal-the/README.md)
+- [Impossible Mission II](impossible-mission-ii/README.md)
+- [The Incredible Crash Dummies](incredible-crash-dummies-the/README.md)
+- [Indiana Jones and the Last Crusade](indiana-jones-and-the-last-crusade/README.md)
+- [Indiana Jones and the Temple of Doom](indiana-jones-and-the-temple-of-doom/README.md)
+- [Infiltrator](infiltrator/README.md)
+- [Iron Tank: The Invasion of Normandy](iron-tank-the-invasion-of-normandy/README.md)
+- [IronSword: Wizards & Warriors II](ironsword-wizards-warriors-ii/README.md)
+- [Isolated Warrior](isolated-warrior/README.md)
+- [Ivan "Ironman" Stewart's Super Off Road](ivan-ironman-stewart-s-super-off-road/README.md)
+
+## J
+
+- [Jack Nicklaus' Greatest 18 Holes of Major Championship Golf](jack-nicklaus-greatest-18-holes-of-major-championship-golf/README.md)
+- [Jackie Chan's Action Kung Fu](jackie-chan-s-action-kung-fu/README.md)
+- [James Bond Jr.](james-bond-jr/README.md)
+- [Jeopardy!](jeopardy/README.md)
+- [Jeopardy! 25th Anniversary Edition](jeopardy-25th-anniversary-edition/README.md)
 
 ## L
 

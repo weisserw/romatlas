@@ -1,0 +1,3 @@
+# Redirect 2 from pass-002
+
+Following [round 1](../r1/review.md) and accepted duplicate result routine, compare possible orphan instructions to **same-target** call sites and actual short data islands. R1 tested JMP followed by RTS and one overwritten-load sequence. Test if callers of SaveAndSwitch or QueueBlock have a recurring returned or skipped suffix, and if tiny constants after return/jump sites give an independent competing schema. Compare hole loads and stub-like fixed entries to see if local state effects support a narrower claim despite bypass. Stop where no target-specific convention, independent state or numeric contract distinguishes the bytes. No replay of origin searches or scenarios. Refresh the physical ledger directly.

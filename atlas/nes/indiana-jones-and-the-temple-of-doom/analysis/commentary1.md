@@ -1,0 +1,11 @@
+## Round 1 commentary handoff
+
+Input pass-001. All currently classified source reviewed for porting, including the 31 room layouts, actor dispatch, motion and collision, graphics uploads, audio and command tables. The [source](../commentary/source/game.asm), [inventory](../commentary/review.json), [verification](../commentary/verification.json), [reading copy](../commentary/reading-after.asm) and [progress](../commentary/progress.md) are current. Fresh verify was byte-identical. No classified backlog. Final audit pending. Structure unchanged with 32 unknown bytes in [counts1](counts1.md). No input lead IDs. No toolkit issues found in [the report](toolkit-issues.md).
+
+Redirect should inspect the [structural observations](../commentary/uncertainties.md) alongside [pass1](pass1.md). Physical offsets include the header.
+
+* Bank 5 at 00A384 and 00A4D8. Lines 13131 and 13329 show apparent ORA operands following JSR C6B7. That entry saves Y at $07 and falls through to the bank call. Test reclassifying both three-byte instructions as R7 records to bank 13 AD99 and 01ADA9–01ADAA as LDY $07 before ChooseTilePlanes. Check the two saved selectors and the direct AD9B path.
+* Bank 0 at 001EA9. InitializeRecord at line 1844 pushes the successor, then BE98. DispatchInitializer places the handler word atop that stack. Verify the return into PLA at BE99 supplying FollowObjectRecord, including the terminal-link skip.
+* ActorTables at line 25459. Five cleanup entries select fixed CD76 at 01CD86. Compare the zero update destination for type four at bank 3 BFB5, physical 007FC5. Distinguish a sentinel from executable BRK before generalizing. Inspect guard branches at 004780 and 00512D, 0061FF, 00A634, 01D860 with carry and sign preserved. See pass1 and in-source notes for all other gaps.
+
+The shape of the map and sectors is supported by loader arithmetic and 31 consistent dimensions. Object spans include unverified interior slots. Some equipment pairings and actor identities are tentative. After structural changes preserve the whole prior commentary and transfer by physical interval, including actual symbolic .word and .byte entries and the room subdivisions inside larger data regions.

@@ -1,0 +1,259 @@
+[
+  {
+    "milestone": "Power-on and title",
+    "route": "NTSC start [0,1,30,31]. For every segment in all recipes use analysis/r1.py step(n,b) with complete port 1 button set, releasing omitted buttons, empty = neutral. Frame count, max_operations 100000000 and timeout_ms 120000 per segment. * marks Instruction aggregate trace on, detail capacity zero. 120* neutral (boot), 130 neutral, 5 Start, 100 neutral, 5 Select, 75 neutral, 6 Start, 65 neutral, 6 Select, 90 neutral. Save choose at f602 [18,19,30,31].",
+    "result": "English Taito credits, title with Start prompt. No patches.",
+    "evidence": [
+      "traces/title.ppm",
+      "traces/dest.ppm",
+      "traces/choose.ppm",
+      "traces/boot.json"
+    ],
+    "status": "visited"
+  },
+  {
+    "milestone": "Cross of Coronado movie and ship encounter",
+    "route": "From choose continue 8* Start, 120 neutral, 6 Select, 100 neutral. Dump start and save choice at f836. Restore choice, clear trace. 12 Start, 170 neutral, 8 Select, 136 neutral, 8* Select, 124 neutral, 10 Select, 100 neutral, 8* A, 100 neutral, 8 Select, 105 neutral (play). 10* Select, 130 neutral, 14* Right+A, 10* Right+B (play2), 64 Right, 10* Right+B, 8* Right+A, 60 Right (play3).",
+    "result": "Movie destination prompt then scrolling ship, player met guard and health declined. 5671 distinct physical opcodes including boot. Last attack window added 420. See coverage1.txt for incremental union order.",
+    "evidence": [
+      "traces/start.json",
+      "traces/opt.ppm",
+      "traces/opt3.ppm",
+      "traces/opt5.ppm",
+      "traces/opt7.ppm",
+      "traces/combat.ppm",
+      "traces/play.json",
+      "traces/play2.json",
+      "traces/play3.json"
+    ],
+    "status": "visited"
+  },
+  {
+    "milestone": "Alternative title timing",
+    "route": "Reset, 700 neutral, 6* Start, 78 neutral, 6* Start, 78 neutral, 6* Select then interrupted during intended 78 neutral per natural.py. Separate untraced boot probe 180 neutral.",
+    "result": "Title remained visible before transition. No aggregate retained or used from interrupted alternative.",
+    "evidence": [
+      "traces/play.log",
+      "traces/play0.ppm",
+      "traces/play1.ppm",
+      "traces/look.ppm"
+    ],
+    "status": "attempted"
+  },
+  {
+    "milestone": "Ship",
+    "route": "Restore clean choose [18,19,30,31], trace.clear and trace off, step 2 operations max_operations 100 to boundary, emulator.memory.write CPU $14=1, emulator.registers.set PC=$D940 A=6 (decimal values). 4* neutral, 82 neutral, 8* Right+B, 6* Up+A, 36 Right.",
+    "result": "Crates, guard and player. Artificial only. See stages.py.",
+    "evidence": [
+      "traces/st1.ppm",
+      "traces/st1.json"
+    ],
+    "status": "visited",
+    "entry_banks": [
+      10,
+      11,
+      30,
+      31
+    ]
+  },
+  {
+    "milestone": "Venice",
+    "route": "Restore clean choose [18,19,30,31], trace.clear and trace off, step 2 operations max_operations 100 to boundary, emulator.memory.write CPU $14=2, emulator.registers.set PC=$D940 A=2 (decimal values). 4* neutral, 82 neutral, 8* Right+B, 6* Up+A, 36 Right.",
+    "result": "Carving puzzle with fire. Artificial only. See stages.py.",
+    "evidence": [
+      "traces/st2.ppm",
+      "traces/st2.json"
+    ],
+    "status": "visited",
+    "entry_banks": [
+      4,
+      5,
+      30,
+      31
+    ]
+  },
+  {
+    "milestone": "Castle",
+    "route": "Restore clean choose [18,19,30,31], trace.clear and trace off, step 2 operations max_operations 100 to boundary, emulator.memory.write CPU $14=3, emulator.registers.set PC=$D940 A=7 (decimal values). 4* neutral, 82 neutral, 8* Right+B, 6* Up+A, 36 Right.",
+    "result": "Two corridors with player and guard. Artificial only. See stages.py.",
+    "evidence": [
+      "traces/st3.ppm",
+      "traces/st3.json"
+    ],
+    "status": "visited",
+    "entry_banks": [
+      12,
+      13,
+      30,
+      31
+    ]
+  },
+  {
+    "milestone": "Tank fight",
+    "route": "Restore clean choose [18,19,30,31], trace.clear and trace off, step 2 operations max_operations 100 to boundary, emulator.memory.write CPU $14=4, emulator.registers.set PC=$D940 A=8 (decimal values). 4* neutral, 82 neutral, 8* Right+B, 6* Up+A, 36 Right.",
+    "result": "Soldier and player on moving tank. Artificial only. See stages.py.",
+    "evidence": [
+      "traces/st4.ppm",
+      "traces/st4.json"
+    ],
+    "status": "visited",
+    "entry_banks": [
+      14,
+      15,
+      30,
+      31
+    ]
+  },
+  {
+    "milestone": "Berlin road",
+    "route": "Restore clean choose [18,19,30,31], trace.clear and trace off, step 2 operations max_operations 100 to boundary, emulator.memory.write CPU $14=5, emulator.registers.set PC=$D940 A=1 (decimal values). 4* neutral, 82 neutral, 8* Right+B, 6* Up+A, 36 Right.",
+    "result": "Overhead motorcycle on road. Artificial only. See stages.py.",
+    "evidence": [
+      "traces/st5.ppm",
+      "traces/st5.json"
+    ],
+    "status": "visited",
+    "entry_banks": [
+      0,
+      1,
+      30,
+      31
+    ]
+  },
+  {
+    "milestone": "Lost Temple",
+    "route": "Restore clean choose [18,19,30,31], trace.clear and trace off, step 2 operations max_operations 100 to boundary, emulator.memory.write CPU $14=6, emulator.registers.set PC=$D940 A=3 (decimal values). 4* neutral, 82 neutral, 8* Right+B, 6* Up+A, 36 Right.",
+    "result": "Small figure in darkness, trial mechanics unclear. Artificial only. See stages.py.",
+    "evidence": [
+      "traces/st6.ppm",
+      "traces/st6.json"
+    ],
+    "status": "attempted",
+    "entry_banks": [
+      16,
+      17,
+      30,
+      31
+    ]
+  },
+  {
+    "milestone": "Grail choice",
+    "route": "Restore clean choose [18,19,30,31], trace.clear and trace off, step 2 operations max_operations 100 to boundary, emulator.memory.write CPU $14=7, emulator.registers.set PC=$D940 A=4 (decimal values). 4* neutral, 82 neutral, 8* Right+B, 6* Up+A, 36 Right.",
+    "result": "Six cups and highlight. Artificial only. See stages.py.",
+    "evidence": [
+      "traces/st7.ppm",
+      "traces/st7.json"
+    ],
+    "status": "visited",
+    "entry_banks": [
+      16,
+      17,
+      30,
+      31
+    ]
+  },
+  {
+    "milestone": "Sketch scene",
+    "route": "Restore clean choose [18,19,30,31], trace.clear and trace off, step 2 operations max_operations 100 to boundary, emulator.memory.write CPU $14=8, emulator.registers.set PC=$D940 A=5 (decimal values). 4* neutral, 82 neutral, 8* Right+B, 6* Up+A, 36 Right.",
+    "result": "Hands and Grail sketch message. Artificial only. See stages.py.",
+    "evidence": [
+      "traces/st8.ppm",
+      "traces/st8.json"
+    ],
+    "status": "visited",
+    "entry_banks": [
+      16,
+      17,
+      30,
+      31
+    ]
+  },
+  {
+    "milestone": "Ending",
+    "route": "Restore clean choose [18,19,30,31], trace.clear and trace off, step 2 operations max_operations 100 to boundary, emulator.memory.write CPU $14=9, emulator.registers.set PC=$D940 A=10 (decimal values). 4* neutral, 82 neutral, 8* Right+B, 6* Up+A, 36 Right.",
+    "result": "Riders and sunset sky. Artificial only. See stages.py.",
+    "evidence": [
+      "traces/st9.ppm",
+      "traces/st9.json"
+    ],
+    "status": "visited",
+    "entry_banks": [
+      18,
+      19,
+      30,
+      31
+    ]
+  },
+  {
+    "milestone": "Temple controls",
+    "route": "Restore clean choose [18,19,30,31], trace.clear and trace off, step 2 operations max_operations 100 to boundary, emulator.memory.write CPU $14=6, emulator.registers.set PC=$D940 A=3 (decimal values). 210 neutral, 8* Up, 10* A+Right, 44 neutral.",
+    "result": "Small figure then black. 116 additional physical opcodes. Need initialized quest flags and scene sequence for maze or leap.",
+    "evidence": [
+      "traces/trial.ppm",
+      "traces/trial2.ppm",
+      "traces/trial.json"
+    ],
+    "status": "attempted"
+  },
+  {
+    "milestone": "Ending continuation",
+    "route": "Restore clean choose [18,19,30,31], trace.clear and trace off, step 2 operations max_operations 100 to boundary, emulator.memory.write CPU $14=9, emulator.registers.set PC=$D940 A=10 (decimal values). 210 neutral, 7 A, 110 neutral, 8* Select, 85 neutral.",
+    "result": "Riders move off screen, stars remain. 64 additional opcodes. Separate credits roll unconfirmed.",
+    "evidence": [
+      "traces/sun.ppm",
+      "traces/sun2.ppm",
+      "traces/sun.json"
+    ],
+    "status": "visited"
+  },
+  {
+    "milestone": "Later natural progression",
+    "route": "Ordinary play after ship deferred.",
+    "result": "Would need repeated combat and destination choices. Artificial routes already exercised distinct systems. No separate boss or credits gate established.",
+    "evidence": [
+      "traces/combat.ppm",
+      "traces/st4.ppm",
+      "traces/sun2.ppm"
+    ],
+    "status": "deferred"
+  },
+  {
+    "milestone": "Temple clue grid",
+    "route": "Artificial. Replay power-on to clean choose, trace off. Restore choose [18,19,30,31], trace.clear, step 2 operations max_operations 100, emulator.memory.write CPU $14=6 and $17=1, registers.set PC=$D940 A=3. 115* neutral, 6* A, 79* neutral, 20* Up, 8* Right+A. Restore choose. Same segment budgets as power-on.",
+    "entry_banks": [
+      16,
+      17,
+      30,
+      31
+    ],
+    "result": "Letter grid and leap clue. Confirmation loop $87EE persisted during controls.",
+    "status": "visited",
+    "evidence": [
+      "analysis/redirect/r1-contracts/temple.py",
+      "analysis/redirect/r1-contracts/temple.log",
+      "traces/r1grid.json",
+      "traces/r1grid.ppm",
+      "traces/r1maze.ppm",
+      "traces/r1move.ppm"
+    ]
+  },
+  {
+    "milestone": "Temple grid timeout and movement",
+    "route": "Artificial. Replay power-on to clean choose, trace off. Restore choose [18,19,30,31], trace.clear, step 2 operations max_operations 100, emulator.memory.write CPU $14=6 and $17=1, registers.set PC=$D940 A=3. 115 neutral, enable trace, step 2 operations max_operations 100, write CPU $69\u20136A=B1 04 above maximum lookup timeout, 144* neutral, 14* Up, 10* Right+A, 18* neutral. Restore choose. Same segment budgets as power-on.",
+    "entry_banks": [
+      16,
+      17,
+      30,
+      31
+    ],
+    "result": "Left grid, small red figure against darkness, PCs $8383 to $83D7, then black. No verified leap.",
+    "status": "attempted",
+    "evidence": [
+      "analysis/redirect/r1-contracts/leap.py",
+      "analysis/redirect/r1-contracts/leap.log",
+      "traces/r1jump.json",
+      "traces/r1after.ppm",
+      "traces/r1jump.ppm"
+    ]
+  }
+]
