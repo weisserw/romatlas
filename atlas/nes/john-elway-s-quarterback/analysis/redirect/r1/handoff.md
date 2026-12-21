@@ -1,0 +1,22 @@
+# Round 1 redirect · pass-001
+
+[Plan](plan.md), [decoder](check.py), [full results](full-results), [map](../../../maps/pass-001.json). Fixed CPU $8000–FFFF physical banks [0,1,2,3], file = CPU − $7FF0, all ends exclusive below. Configured run.py analysis.decode with no emulator edits. No annotations made. 65,551 accepted, 32 proposed corrections inside current data. Natural execution of both entries unverified.
+
+<a id="T03"></a>
+## T03 · title state three
+
+[Title dispatch](../../../commentary/source/game.asm#L2584). Split $9893..98BB into four words, $989B..98B7 code, four colors. $969F initializes slot zero to state 1, $98C5 promotes to 2, and $98D8 advances to 3 on reaching X ≥ $F6. Timer reset there is followed by a further increment at $9909 before the overlay tail call, so it normally enters state three at one. $9878 doubles state for $9893, JSR $BAA3 tail jumps via $14 retaining actor X. Fourth word $989B. INC and load same $0500,X, BCS $98B1 at $38 clears $03C0,X and returns $98B6. Otherwise three shifts and mask 3 cover indices 0..3, $98B7,Y → $7C in the $76 palette buffer, RTS $98B0. Bytes 07 17 27 28 end at independent handler $98BB. No inline data in these 15 instructions. Zero state points to $BC2A.
+
+<a id="T04"></a>
+## T04 · adjacent alternate entry
+
+[Effect](../../../commentary/source/game.asm#L2569). $97B5 masks to even offsets 0..14 for paired loads at $9858/59, requiring sixteen bytes. $97C8 seeds phase 1. $97E8 preserves phase before optional increment. $97F9 compares that saved phase to 7 and diverts to clear before lookup. $9800 thus addresses $9867+1..6, six offsets 00 01 02 03 04 00. The base overlaps the last coordinate. Correct the source split. $986E..9872 immediately following decodes LDA #4, STA $37. Compare $9782 storing #$64 to that identical cursor immediately before JSR $9872. Both set an aligned, nonzero start for the overlay routine $FCE2 via $992C, which subtracts $37, loads it in Y and bails on zero, then writes OAM tuples. Four reserves one entry. The caller after $9786 clears from that same cursor via $82BD. Together the independent array end, exact setup idiom, consumer and fallthrough support an alternate prologue over more picture data. No direct pointer found. Do not assume its use in the ordinary title frame.
+
+<a id="S01"></a>
+## Complement and rejection review · S01
+
+Sole hole file [$726F,$7270), CPU $F25F, bank 3 between $F25C JMP $F1EC and $F260 LDA #$FF. [Renderer](../../../commentary/source/game.asm#L11018). A separate RTS or residual after a tail transfer are both plausible. Sorted loops return on capacity at $F14A/$F1E1 or clear and return $F162/$F1FC. Fixed paths have their own capacity RTS $F254/$F2B1 and tail jumps to those clear loops at $F25C/$F2B9. Reverse starts at $F260 by $F203, and ends directly beside the masks. Neither direction needs an extra return. All 13 other JMP then RTS sites have independent branch targets at RTS. This comparison supports the plausibility of a leftover return opcode, but provides no matching structural contract here. No $F25F or RTS precursor $F25E word in PRG. Four PHA matched by PLA at $815B..8187 and $97E8..97F8, TXS resets at startup/frame, no TSX or stack dispatch. Indexed OAM stores based below $0200 use adjusted Y for tuple fields. No evidence of crafted stack entry. This rules out the suggested ordinary alternate routes, without establishing non-code. No independent fill sequence, table read or alignment convention to distinguish residual data from a detached RTS. Forced PC or extra match play cannot resolve intent.
+
+## Other avenues
+
+Checked all 19 indirect JMP sites against frame, shared trampoline, player, audio and local indexed words including the four menu subtables. Of 19 table groups only the title had a nonzero destination outside mapped instruction starts. Two zero entries lack ROM targets. Inspected PRG data tails against neighbors and previous [audit](../../investigation.md), finding T04. Repeated records, streams, tile groups, vectors and FF spans gave no further comparable boundary conflict. Callerless helpers already have mapped contracts. Tune identification, tactical names and record semantics have no current conflicting control path. [Scenarios](../../scenarios.json) include later periods, scoring and terminal title return. No additional progression prerequisite identified. Revisit S01 only with new independent entry or placement evidence.

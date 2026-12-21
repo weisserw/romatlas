@@ -1,0 +1,182 @@
+[
+  {
+    "milestone": "NTSC base and clean pre snapshot",
+    "route": "Frames, port 1 full buttons each segment, all other buttons released. * denotes traced frames. Max operations 100000000 and timeout_ms 120000 per step. Idle 200 25* 80 10* 75 91 14*, Start 4*, idle 4* 32, Start 4, idle 18, Start 6, idle 52. Save pre at frame 675 [12,13,14,15].",
+    "observed": "Title to Spacely dialogue. Early single-button API attempts were empty masks. Rebuilt exact pre RAM after reset.",
+    "evidence": [
+      "d1/story.png",
+      "d1/s1.png",
+      "d1/pre.png",
+      "d1/pre.ram",
+      "d1/titleplay.json",
+      "d1/api.py",
+      "d1/play.py"
+    ],
+    "status": "visited"
+  },
+  {
+    "milestone": "Natural first level",
+    "route": "From pre clear trace, Start 3*, idle 3* 65, (Start 3 idle 28) x9, right 8*, right+A 5*, right 28, B+right 5*, Start 3*, idle 20, Start 4, right 25.",
+    "observed": "Dialogue, area 1, jump and movement, HUD toggled. No confirmed throw.",
+    "evidence": [
+      "d1/play.png",
+      "d1/pause.png",
+      "d1/resume.png",
+      "d1/action.json"
+    ],
+    "status": "visited"
+  },
+  {
+    "milestone": "State test",
+    "route": "Separate pre restores. Hex C1=01 00, D0=01 00 idle 6* 60. Then C1=02 00 D0=01 00 idle 50.",
+    "observed": "Remained in dialogue. Must also set C0.",
+    "evidence": [
+      "d1/trial.png",
+      "d1/trial2.png"
+    ],
+    "status": "attempted"
+  },
+  {
+    "milestone": "Gameplay patch contract",
+    "route": "From pre C0=01 01 00, D0=01 00, 304=00 (hex), idle 5* 52.",
+    "observed": "First room initialized. aroots is cumulative titleplay plus trial plus contract. Deduplicate contexts, includes edited runs.",
+    "evidence": [
+      "d1/area.png",
+      "d1/aroots.json"
+    ],
+    "status": "visited"
+  },
+  {
+    "milestone": "r13_6",
+    "route": "Artificial, pre restore + clear trace. Hex C0=01 01 00, 304=00, write decimal 13,6 to $D0,$D1. Idle 7* 77 right 13 right+A 5* right 16 B 3* idle 5.",
+    "observed": "rocky slope with HUD. See trace for bank tuples.",
+    "evidence": [
+      "d1/routes.py",
+      "d1/r13_6.png",
+      "d1/r13_6.json"
+    ],
+    "status": "visited"
+  },
+  {
+    "milestone": "r7_0",
+    "route": "Artificial, pre restore + clear trace. Hex C0=01 01 00, 304=00, write decimal 7,0 to $D0,$D1. Idle 7* 77 right 13 right+A 5* right 16 B 3* idle 5.",
+    "observed": "lava and rings with HUD. See trace for bank tuples.",
+    "evidence": [
+      "d1/routes.py",
+      "d1/r7_0.png",
+      "d1/r7_0.json"
+    ],
+    "status": "visited"
+  },
+  {
+    "milestone": "r9_0",
+    "route": "Artificial, pre restore + clear trace. Hex C0=01 01 00, 304=00, write decimal 9,0 to $D0,$D1. Idle 7* 77 right 13 right+A 5* right 16 B 3* idle 5.",
+    "observed": "uniformed enemy with HUD. See trace for bank tuples.",
+    "evidence": [
+      "d1/routes.py",
+      "d1/r9_0.png",
+      "d1/r9_0.json"
+    ],
+    "status": "visited"
+  },
+  {
+    "milestone": "r4_1",
+    "route": "Artificial, pre restore + clear trace. Hex C0=01 01 00, 304=00, write decimal 4,1 to $D0,$D1. Idle 7* 77 right 13 right+A 5* right 16 B 3* idle 5.",
+    "observed": "machinery and canine enemy with HUD. See trace for bank tuples.",
+    "evidence": [
+      "d1/routes.py",
+      "d1/r4_1.png",
+      "d1/r4_1.json"
+    ],
+    "status": "visited"
+  },
+  {
+    "milestone": "r12_0",
+    "route": "Artificial, pre restore + clear trace. Hex C0=01 01 00, 304=00, write decimal 12,0 to $D0,$D1. Idle 7* 77 right 13 right+A 5* right 16 B 3* idle 5.",
+    "observed": "office-like encounter with HUD. See trace for bank tuples.",
+    "evidence": [
+      "d1/routes.py",
+      "d1/r12_0.png",
+      "d1/r12_0.json"
+    ],
+    "status": "visited"
+  },
+  {
+    "milestone": "r3_0",
+    "route": "Artificial, pre restore + clear trace. Hex C0=01 01 00, 304=00, write decimal 3,0 to $D0,$D1. Idle 7* 77 right 13 right+A 5* right 16 B 3* idle 5.",
+    "observed": "suspended ape with HUD. See trace for bank tuples.",
+    "evidence": [
+      "d1/routes.py",
+      "d1/r3_0.png",
+      "d1/r3_0.json"
+    ],
+    "status": "visited"
+  },
+  {
+    "milestone": "r10_0",
+    "route": "Artificial, pre restore + clear trace. Hex C0=01 01 00, 304=00, write decimal 10,0 to $D0,$D1. Idle 7* 77 right 13 right+A 5* right 16 B 3* idle 5.",
+    "observed": "FINAL sign with HUD. See trace for bank tuples.",
+    "evidence": [
+      "d1/routes.py",
+      "d1/r10_0.png",
+      "d1/r10_0.json"
+    ],
+    "status": "visited"
+  },
+  {
+    "milestone": "r11_6",
+    "route": "Artificial, pre restore + clear trace. Hex C0=01 01 00, 304=00, write decimal 11,6 to $D0,$D1. Idle 7* 77 right 13 right+A 5* right 16 B 3* idle 5.",
+    "observed": "hovering boss with HUD. See trace for bank tuples.",
+    "evidence": [
+      "d1/routes.py",
+      "d1/r11_6.png",
+      "d1/r11_6.json"
+    ],
+    "status": "visited"
+  },
+  {
+    "milestone": "Boss encounter",
+    "route": "Same patch as r11_6 then idle 132 left+A 7* B 4* left 75.",
+    "observed": "Boss descends over arena. Victory untested.",
+    "evidence": [
+      "d1/boss.png",
+      "d1/boss.json"
+    ],
+    "status": "visited"
+  },
+  {
+    "milestone": "Closing scene",
+    "route": "Pre restore clear trace. C0=07 00 00, D0=0E 00, 304=00 (hex). Idle 5* 80 Start 5 idle 75 80 6* 80.",
+    "observed": "Dialogue and sky map. $0580 RAM matches $22510. No natural win implied.",
+    "evidence": [
+      "d1/end1.png",
+      "d1/end2.png",
+      "d1/end2.ram",
+      "d1/credits.json"
+    ],
+    "status": "visited"
+  },
+  {
+    "milestone": "Reset coverage",
+    "route": "After r11_6 clear trace reset idle 13*.",
+    "observed": "Reset vectors executed. Artificial flag retained. Idle 542 then Start sequence as base, verified full pre RAM equal.",
+    "evidence": [
+      "d1/startup.json",
+      "d1/pre.ram"
+    ],
+    "status": "visited"
+  },
+  {
+    "milestone": "Credits",
+    "route": "Pre restore clear trace. C0=0A 00 00, B5=04, D0=0E 00, 304=00 (hex). Idle 7* 75 Start 4 idle 60. Second restore same patch, idle 82 Start 4 idle 245 4* 172 350 240.",
+    "observed": "Upload $22010 confirmed in RAM, flying ship and PLANNER staff credits. roll supplemental only.",
+    "evidence": [
+      "d1/staff.json",
+      "d1/staff.ram",
+      "d1/staff.png",
+      "d1/roll.json",
+      "d1/staff6.png"
+    ],
+    "status": "visited"
+  }
+]

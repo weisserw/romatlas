@@ -1,0 +1,19 @@
+# Round 1 static redirect
+
+Input [pass-001b](../../../maps/pass-001b.json), map SHA256 c5fe29b17977aabbabcb0949f9ab274141a3d5c57b735081d6c0b845139129fb. [Source](../../../commentary/source/game.asm) at commentary handoff. Run `python3 analysis/redirect/r1-contracts/check.py` from workspace for [results](check.txt). Initial check assumed map order and stopped. Sorting by physical offset gives 454 contiguous regions [0,131088), empty complement. No map change or execution claim. No scratch output, 23 GiB free.
+
+## Dispatch and omitted prose
+
+The immediate-comment scan exposes scaffold breaks including the continuing unrolled upload, audio operations and NMI path. Earlier unit explanations span these breaks. No raw numeric direct transfers or matching generated label patterns. QueueVideo writes Y/X before setting pending, CallIndirect writes Y/X before JMP, and DecodeCommand loads a split address. RunHandlers saves Y across calls and steps by four to the second-field FF guard. The four fixed lists have 7/4/7/3 records. All resolve to mapped fixed code as in the [prior analysis](../../investigation.md), including shared A/B stroke handling. Five sound commands land in mapped selector-five code. No unexplained switch to another physical view.
+
+## Poses and graphics
+
+InitPlayers supplies far [6,7,14,15] and near [8,9,14,15] CPU slots. Ten poses agree with both fixed capability and transient arrays. ApplyControls uses bits 0 and 1 for depth and lateral motion, 2 for action, 5 to suppress changing the running pose and 6 for charging/release. No separate meaning assigned to bits 3/4. ResolvePose indexes four-byte pairs at physical $C24C and $10370. Following sequences to bit 7 and indexing low five bits reaches every four-byte frame record at physical [$C130,$C24C) and [$10250,$10370). For those records the occupied-cell counts fit PackTiles' 256 bytes and each selected 16-byte pattern stays in the chosen window.
+
+PickFollowThrough uses selector three at $80E6 plus 32 times HighShot, 16 times end, and pose. The action handler clears HighShot and can increment it, and ChargeForwardShot tests it before incrementing. For values zero and one, service resumes at index 12 and pose 5 at 4. For poses 3/4 the zero case resumes directly after bit 5. The one case enters a second sequence past the first wrap at near $805A/$8075 or far $80A4/$808E. All four terminate before another pose sequence. Thus a first wrap alone would underestimate the selected records. No global selector or original artwork partition inferred. Shared tiles and skipped cells do not identify original asset edges.
+
+## Sound and stopping review
+
+Selector five [10,11,14,15], physical [$158BD,$15AFF). Beyond the prior 27 channel checks, simulate ClaimVoice's five-byte header then ReadEffectStep and CheckEffectEnd. All noise headers start with zero timer high. Two-byte noise steps versus three-byte tonal steps explain the differing consumption. All tonal ends match the next start or padding. Noise leaves one byte except at $990F and $9935, which leave eleven each. Those two repeat the same record and have a zero low period at the first step. Continuing solely to the next address would contradict ReleaseVoice. Retain mixed data, without assuming every intervening byte plays or declaring any dead. No evidence of an alternative code entry. InvalidChannel remains conditional on unsupported input.
+
+No rejected structural interval survives the earlier split-pointer correction at $F08F. Further stroke terminology, AI intent, original music phrase boundaries and unused tile attribution have diminishing returns for code/data separation. [Scenarios](../../scenarios.json) already include both season results and a later playable court via edits. More routes would not resolve original resource partitions. No ready leads or interrupted frontier. Final readability decision remains with coordinator.

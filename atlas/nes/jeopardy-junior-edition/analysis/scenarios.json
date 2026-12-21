@@ -1,0 +1,225 @@
+[
+ {
+  "id": "title",
+  "milestone": "Credits and title",
+  "route": "power on; about 160 frames shows the credits, about 560 frames the title; START",
+  "observed": "title handler $8189; START begins a 152-frame exit",
+  "status": "visited",
+  "reachability": "natural",
+  "frames": [
+   "analysis/frames/01-title.png",
+   "analysis/frames/15-credits.png",
+   "analysis/frames/16-title.png"
+  ],
+  "note": "01-title.png is blank (captured while the screen was off); use 15 and 16"
+ },
+ {
+  "id": "setup",
+  "milestone": "Player count, skill, versus computer",
+  "route": "from title: A, A, A (1 player, level 1, YES)",
+  "observed": "handler $8808 phases $6E=0,1,2",
+  "status": "visited",
+  "reachability": "natural",
+  "frames": []
+ },
+ {
+  "id": "name",
+  "milestone": "Name entry and character choice",
+  "route": "D-pad moves the cursor; A on letters A, B, then END ($6A=$D8,$6C=$D0); YES once for a new character, then NO",
+  "observed": "name AB stored at $0587; two computer contestants (BERYL, TRICIA) set up by themselves",
+  "status": "visited",
+  "reachability": "natural",
+  "frames": []
+ },
+ {
+  "id": "board",
+  "milestone": "Jeopardy board",
+  "route": "wait for the dollar squares; D-pad picks a category, A, up/down picks the value, A",
+  "observed": "handler $9BBF, question set $13",
+  "status": "visited",
+  "reachability": "natural",
+  "frames": [
+   "analysis/frames/04-board-after.png"
+  ]
+ },
+ {
+  "id": "answer-wrong",
+  "milestone": "Wrong response",
+  "route": "buzz with a D-pad direction (player 1), type wrong letters, END",
+  "observed": "BAD LUCK box, score falls",
+  "status": "visited",
+  "reachability": "natural",
+  "frames": []
+ },
+ {
+  "id": "answer-right",
+  "milestone": "Right response",
+  "route": "play.type_answer reads the stored response from $0506 and types it with the D-pad",
+  "observed": "WELL DONE box, +$100",
+  "status": "visited",
+  "reachability": "natural inputs, response read from RAM",
+  "frames": [
+   "analysis/frames/02-answer-entry.png",
+   "analysis/frames/03-correct.png"
+  ]
+ },
+ {
+  "id": "computer-answers",
+  "milestone": "Computer contestant buzzes, answers and picks squares",
+  "route": "do nothing on the clue screen",
+  "observed": "computer scores and chooses",
+  "status": "visited",
+  "reachability": "natural",
+  "frames": []
+ },
+ {
+  "id": "daily-double",
+  "milestone": "Daily Double",
+  "route": "read square $9F ($15), choose it with ordinary input, wager 90",
+  "observed": "handler $AEDD with $A6=0; answered wrongly, -$90",
+  "status": "visited",
+  "reachability": "natural inputs, location read from RAM",
+  "frames": [
+   "analysis/frames/05-daily-double.png"
+  ]
+ },
+ {
+  "id": "double-jeopardy",
+  "milestone": "Standings and Double Jeopardy board",
+  "route": "after the Daily Double clue: $05A8..$05C5 = 0 except index 12 = 1, $9F/$A0 = $FF; answer that square",
+  "observed": "IN THE LEAD box, then DOUBLE JEOPARDY board with $200-$1000",
+  "status": "visited",
+  "reachability": "artificial (RAM patch)",
+  "frames": [
+   "analysis/frames/06-round1-standings.png",
+   "analysis/frames/07-double-jeopardy.png"
+  ]
+ },
+ {
+  "id": "final-jeopardy",
+  "milestone": "Final Jeopardy: intro, wagers, responses, reveal",
+  "route": "on a Double Jeopardy clue clear $05A8..$05C5; at the intro set scores $1E..$26 = 0,5,0,0,3,0,0,2,0; START (accepted about 2 s after the text appears)",
+  "observed": "wager, get ready, response and judgement screens for all three contestants",
+  "status": "visited",
+  "reachability": "artificial (RAM patch)",
+  "frames": [
+   "analysis/frames/08-final-intro.png",
+   "analysis/frames/09-final-wager.png",
+   "analysis/frames/10-final-response.png",
+   "analysis/frames/11-final-thanks.png",
+   "analysis/frames/12-final-judgement.png"
+  ]
+ },
+ {
+  "id": "ending",
+  "milestone": "Winner screen and return to credits",
+  "route": "continue from final-jeopardy",
+  "observed": "winner box at handler $A5C1 with $03C2=3, then $A66D, then the credits restart at handler $80BE",
+  "status": "visited",
+  "reachability": "artificial (RAM patch)",
+  "frames": [
+   "analysis/frames/13-winner.png"
+  ]
+ },
+ {
+  "id": "no-winnings",
+  "milestone": "Final Jeopardy with nothing to wager",
+  "route": "same as final-jeopardy but player 1 score 0",
+  "observed": "handler $B18B",
+  "status": "visited",
+  "reachability": "artificial (RAM patch)",
+  "frames": [
+   "analysis/frames/14-no-winnings.png"
+  ]
+ },
+ {
+  "id": "multiplayer",
+  "milestone": "2 and 3 human players",
+  "route": "see two-player and three-player",
+  "observed": "both completed in round 1 redirect",
+  "status": "visited",
+  "reachability": "natural inputs",
+  "frames": [],
+  "history": "disassembly phase: deferred, no new bytes expected"
+ },
+ {
+  "id": "two-player",
+  "milestone": "Two human players, setup to an answered clue by player 2",
+  "route": "title START; RIGHT once, A; A (level 1); A (computer fills in); names, player 2 on controller 2; player 2 buzzes with UP on controller 2 and types there",
+  "observed": "controller 1 does not move player 2's cursor in name entry or typing; player 2 wins $100 and chooses next; contestant 3 is the computer",
+  "status": "visited",
+  "reachability": "natural inputs; response text and square list read from RAM",
+  "frames": [
+   "analysis/frames/19-two-player-name-2.png",
+   "analysis/frames/20-two-player-answer-p2.png",
+   "analysis/frames/21-two-player-judged-p2.png",
+   "analysis/frames/22-two-player-p2-chooses.png"
+  ],
+  "evidence": [
+   "analysis/redirect/round-1/play_setup.py 2",
+   "analysis/redirect/round-1/play_two.py"
+  ]
+ },
+ {
+  "id": "three-player",
+  "milestone": "Three human players, setup to an answered clue by player 3",
+  "route": "RIGHT twice, A, A; no computer question; three names, player 3 on controller 1; player 3 buzzes with A",
+  "observed": "player 3 wins $100 and chooses next",
+  "status": "visited",
+  "reachability": "natural inputs; response text and square list read from RAM",
+  "frames": [
+   "analysis/frames/23-three-player-name-3.png",
+   "analysis/frames/24-three-player-answer-p3.png",
+   "analysis/frames/25-three-player-judged-p3.png"
+  ],
+  "evidence": [
+   "analysis/redirect/round-1/play_setup.py 3",
+   "analysis/redirect/round-1/play_three.py"
+  ]
+ },
+ {
+  "id": "natural-round-end",
+  "milestone": "All 30 squares played, standings and Double Jeopardy without patches",
+  "route": "three humans: player 3 answers the first clue; the rest of the board is chosen in order and times out",
+  "observed": "Daily Double at square 24 with no key pressed cost $5 (the minimum wager); standings show DD 95, then DOUBLE JEOPARDY with a new question set ($0A to $0D)",
+  "status": "visited",
+  "reachability": "natural inputs; response text and square list read from RAM",
+  "frames": [
+   "analysis/frames/27-natural-daily-double-p3.png",
+   "analysis/frames/28-natural-round1-standings.png",
+   "analysis/frames/29-natural-double-jeopardy.png"
+  ],
+  "evidence": [
+   "analysis/redirect/round-1/natural-round.log"
+  ]
+ },
+ {
+  "id": "computer-wager",
+  "milestone": "Computer Final Jeopardy wager from an odd score",
+  "route": "two-player clue: $03C2=1, $05A8-$05C5=0, scores $1E-$26 = 0,20,0,0,3,0,0,11,0, $8F/$90=$FF; at the human wagers $79=1",
+  "observed": "score $1100, not the leader: wager typed as $580 instead of $550",
+  "status": "visited",
+  "reachability": "artificial (RAM patch)",
+  "frames": [
+   "analysis/frames/30-patched-computer-wager.png"
+  ],
+  "evidence": [
+   "analysis/redirect/round-1/play_patched.py B",
+   "analysis/redirect/round-1/wagers_titles.py"
+  ]
+ },
+ {
+  "id": "computer-row",
+  "milestone": "Computer contestant chooses an amount on the board",
+  "route": "power on, 570 frames (make_title.py); round-1 play_setup.py 1 (snapshot b1, board idle, contestant 0 choosing); then RAM patches $83=1 (computer chooser), $97=0 (no column moves), $98=v (ComputerRowMoves), optionally BoardSquares $5A8+6*row=0; no buttons; up to 600 frames per case",
+  "observed": "v=0 and v=4: cursor goes one remaining amount down, then A (row 1; row 2 if row 1 is gone; row 2 if row 0 is gone; wraps to row 0 if it is the only one). v=1-3: first remaining amount. $98 becomes $FF only for v&3=0. Clue handler $9655 after 108-110 frames",
+  "status": "visited",
+  "reachability": "artificial (RAM-patched chooser and random value)",
+  "frames": [],
+  "evidence": [
+   "analysis/redirect/round-2/computer_row.py",
+   "analysis/redirect/round-2/computer_row.log"
+  ],
+  "note": "round 2 redirect, question 3; confirms the BoardFrame comment. Snapshots in scratch/ were removed"
+ }
+]

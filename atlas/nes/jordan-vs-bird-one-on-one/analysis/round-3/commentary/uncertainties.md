@@ -1,0 +1,10 @@
+# Pass-002 interpretation limits
+
+See [round 1 redirect](../analysis/redirect/r1/handoff.md) and [pass-002 findings](../analysis/investigation.md#round-2-disassembly-pass-002-incomplete). Physical offsets include the header.
+
+* FacingValues at $3995 matches the addresses of the two facing fields in order. No pointer consumer is established. The two skipped returns at $1313B and $1318F fit matching AI exit layouts. The known decisions bypass both, so execution is unproven.
+* Fixed bank 15, $1E64A–4B, CPU $E63A, game.asm line 20389. Both paths bypass the possible zero load. DrawSecondObject replaces flags and A before use. The corresponding first renderer lacks a similar pair. The word matches SecondStrideSaved but lacks a parallel field or independent reader.
+* Fixed bank 15, $1E908, CPU $E8F8, line 20601. The final pointed step lists stop at $E8DA. BlendOffsets starts at $E8AB and the shifted index reaches at most $E8EA. The trailing $60 could be a constant or a return. Look for a separate reader spanning the tail or an independent return path if new evidence appears. The [round 2 checks](../analysis/redirect/r2/handoff.md) identify a ten-byte facing copy followed by eleven travel values. Both end before this byte.
+
+* Outside the residuals, VariantColors starts 56 bytes before UploadBackdropPatterns despite a 64-byte copy. The palette read therefore includes code. ContestMessages ends with a zero that is also the MessageOffsets base. Keep these read aliases separate from physical ownership. Frame slots 3, 4 and 18 name PollControllers, an RTS helper. Its use via direct NMI dispatch is unclear.
+* Scratch roles overlap. WorkLo and WorkHi store both sums and pointers, and DivisorLo doubles as a selection limit. Stats follow player field sets via release, catch, steal and scoring writes. The steals and rebounds column names are inferred from grounded possession changes and airborne catches. Exact animation meanings, AI motives, obscure mode flags and audio parameter units remain provisional.

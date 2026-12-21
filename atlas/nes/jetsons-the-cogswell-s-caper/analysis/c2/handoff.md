@@ -1,0 +1,5 @@
+# Pass-002 source readability complete
+
+[Coverage](../../commentary/progress.md), [source](../../commentary/source/game.asm), [symbols](../../commentary/source/symbols.inc), [review](../../commentary/review.json), [reading copy](../../commentary/reading-after.asm), [verification](../../commentary/verification.json). All 28,532 instructions and 492 non-code classified regions reviewed. No deferred readability ranges. A fresh rebuild matched every input byte. Current state, map and frozen baselines match ffb011d5eba889b4cc566e95d480c5afd95ef95e56f4d18b75ff9de29dfd61ef. Previous edition preserved under [round-1](../round-1/commentary/).
+
+Classification still 393,227 of 393,232. See [redirect questions](../../commentary/uncertainties.md) for each unresolved $60 and the split callback comparison. No gameplay, lead consumption, map changes, audit, archive or new toolkit issues. NES-01 remains open. Runtime selection, some object names and mixed record meanings remain uncertain. Final editorial acceptance pending.

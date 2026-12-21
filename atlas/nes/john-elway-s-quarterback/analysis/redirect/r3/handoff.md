@@ -1,0 +1,5 @@
+# Redirect 3 · pass-003 closure
+
+[Checkpoint](../../../maps/pass-003.json) matches current. Sorted regions cover [0,65552) exactly. All 463 pass-002 regions match unchanged. [Disassembly](../../r3handoff.md) accepted one additional byte, bringing coverage to 65,552 bytes (16,660 code and 48,892 data). Unknown complement is empty. [Commentary](../../../commentary/progress.md) has no pending ranges or new questions. Redirect proposes zero bytes and returns no ready leads. Final editorial audit remains pending.
+
+S01 alone received user-authorized generic Data, Manual provenance and zero confidence in region 464. File [$726F,$7270) maps to $F25F in fixed CNROM PRG 3 with slots [0,1,2,3]. The [source](../../../commentary/source/game.asm#L11253) still jumps over $60 and starts reverse drawing at $F260. The [placement comparison](../r2/results) supplies no $60 fill convention. The [prior rejection review](../r2/handoff.md) applies unchanged. A detached RTS and a residual byte remain plausible, with meaning and reachability unresolved. The exception closes classification only. No experiments repeated or research reopened.

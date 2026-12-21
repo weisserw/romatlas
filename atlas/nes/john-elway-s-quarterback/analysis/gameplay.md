@@ -1,0 +1,7 @@
+# Gameplay research
+
+The 64 KiB payload has CRC32 CF322BB3, matching the US NES-JQ-USA entry for John Elway's Quarterback in the [NES Directory](https://nesdir.github.io/) and [cartridge listing](https://gamehacking.org/system/nes/all/51). [Arcade History](https://www.arcade-history.com/game/55247/john-elways-quarterback-model-nes-jq-usa) and [HonestGamers](https://www.honestgamers.com/3515/nes/john-elways-quarterback/game.html) support 1989 for the US NES release. The [manual's passing controls](https://www.thegameisafootarcade.com/wp-content/uploads/2017/02/John-Elways-Quarterback-Game-Manual.pdf#page=5) describe holding B to direct the cursor instead of moving the quarterback.
+
+## Pass 001
+
+Title capture [menu](../traces/menu.ppm) identifies John Elway’s Quarterback, Leland/Tradewest, Nintendo of America license. Tested as NTSC, exact revision unknown. The [NES manual](https://www.thegameisafootarcade.com/wp-content/uploads/2017/02/John-Elways-Quarterback-Game-Manual.pdf) suggests Start for blue, B for passing cursor and directional control during kicks. [Gameplay account](https://takeontheneslibrary.com/finished/152-john-elways-quarterback/) suggests receiving first and kicking after halftime. Local [routes](scenarios.json) confirm Start, team choice and opening return, play menu, field actions and aiming marker. The menu offers player two via Start, untested. A completed pass remains unverified. Quarter, scoring, halftime kickoff and end tests used debugger shortcuts. No password needed. No conclusion about other versions.

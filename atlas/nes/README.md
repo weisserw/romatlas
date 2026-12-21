@@ -4,7 +4,7 @@ ROMAtlas aims to reverse engineer every Nintendo Entertainment System game relea
 
 Use your own iNES or NES 2.0 image. The 16-byte header can differ as long as the game data after it and the cartridge layout match.
 
-**279 games**
+**285 games**
 
 Each archive contains reverse-engineered metadata for generating a complete, annotated 6502 assembly listing. ROMAtlas verifies that the source rebuilds the original ROM byte for byte. Individual routines and data structures may still have open questions.
 
@@ -302,6 +302,12 @@ Titles are sorted without leading articles.
 - [James Bond Jr.](james-bond-jr/README.md)
 - [Jeopardy!](jeopardy/README.md)
 - [Jeopardy! 25th Anniversary Edition](jeopardy-25th-anniversary-edition/README.md)
+- [Jeopardy! Junior Edition](jeopardy-junior-edition/README.md)
+- [The Jetsons: Cogswell's Caper!](jetsons-the-cogswell-s-caper/README.md)
+- [Jimmy Connors Tennis](jimmy-connor-s-tennis/README.md)
+- [Joe & Mac](joe-mac-caveman-ninja/README.md)
+- [John Elway's Quarterback](john-elway-s-quarterback/README.md)
+- [Jordan vs. Bird: One on One](jordan-vs-bird-one-on-one/README.md)
 
 ## L
 

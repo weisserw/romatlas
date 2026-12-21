@@ -1,0 +1,11 @@
+# Round two commentary for pass-002
+
+The previous map and state both changed from d99f6a04… to ffb011d5…. Preserved the complete [first edition](../analysis/round-1/commentary/) before fresh preparation. Matched the CPU view and operation of all 11,944 prior instructions at physical offsets against the current listing. Carried stable routine notes and contextual aliases, replaced superseded continuation and dispatch notes, and rechecked control targets and new table dependencies. The [round two editing aids](../analysis/c2/) are historical, tied to this checkpoint. Maintain source directly in future edits.
+
+Reviewed all 3,230 scaffold regions, including 2,733 code spans, 421 Data, 55 Image, 16 Text and five one-byte gaps. The 28,532 instructions have 2,364 code units including jump veneers. Named all known handler destinations. Expressed 208 new handler tables, two root arrays and three prior dispatch tables as symbolic words. Added contextual names for indexed values and callback bytes. See [placement records](source/game.asm#L19452), [device state words](source/game.asm#L25364) and [actor height correction](source/game.asm#L27604). The crossing instruction at physical $1200F remains intact. Investigated generic records using the indexed references and layouts in [R1](../analysis/redirect/r1/handoff.md). Kept ambiguous subformats together.
+
+An intermediate word-array link exposed the difference between relocatable data labels and CPU addresses. Explicit origins for the word lists fixed that error. The final [rebuild](verification.json) is byte-identical and the [reading copy](reading-after.asm) is current. Nothing deferred in classified-source readability. [Five unclassified bytes and unresolved meanings](uncertainties.md) remain. Final editorial audit pending.
+
+## Final editorial acceptance
+
+[Acceptance record](editorial-audit.md) supersedes the pending status above. Reviewed existing coverage with targeted corrections to label meanings, voice offsets, routine explanations, data notes and source links. All 3,230 regions and 4,476 unit records accepted, no deferred ranges. Fresh verification and the audit matched every byte. The reading copy is current. The [five gaps](uncertainties.md) remain unresolved.

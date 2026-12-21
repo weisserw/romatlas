@@ -1,0 +1,106 @@
+[
+  {
+    "pass_id": "pass-001",
+    "evidence": [
+      "r1/route",
+      "r1/finalcontexts.json",
+      "r1/finalcoverage.json",
+      "gameplay.md"
+    ],
+    "instructions": "Power on, no buttons to frame 180. First trace timed out at CPU cycle 615330 during frame 20 of 180 requested with 10M tick/20 s cap, then advanced 160 frames untraced. Replay by cycle count then frames. Route rows 1-based [action,end frame,effective slots,cumulative instruction keys]. Integers release all for N frames. String presses exactly those buttons 5 frames. Pair [buttons,frames] overrides duration. +name saves and -name restores in session. Object a,b writes RAM address and byte array in decimal. Reassert inputs each step. 50M ticks/100s per segment. Trace Instruction and ControlFlow, detail capacity 0 only on startup through timeout and rows 26,41,68,72,82. Aggregates preserved across distinct branches, no edge traversal across restores used."
+  },
+  {
+    "milestone": "Startup and menus",
+    "route": "r1/route 1-20",
+    "result": "Default player through name entry to Melbourne",
+    "status": "visited",
+    "evidence": [
+      "r1/route",
+      "gameplay.md"
+    ]
+  },
+  {
+    "milestone": "Serve and score",
+    "route": "r1/route 21-30",
+    "result": "CPU scored 15. RAM 0242=1",
+    "status": "visited",
+    "evidence": [
+      "r1/route",
+      "gameplay.md"
+    ]
+  },
+  {
+    "milestone": "Final event loss",
+    "route": "r1/route 31-42",
+    "result": "Artificial score and index. CPU won set 6-0, 03BE=1, 024E=1, prize summary and season loss",
+    "status": "visited",
+    "evidence": [
+      "r1/route",
+      "gameplay.md"
+    ]
+  },
+  {
+    "milestone": "Earlier money test",
+    "route": "r1/route 43-54",
+    "result": "Early patch, final screen not independently captured before restore. Superseded by summary edit",
+    "status": "attempted",
+    "evidence": [
+      "r1/route",
+      "gameplay.md"
+    ]
+  },
+  {
+    "milestone": "Practice",
+    "route": "r1/route 55-83",
+    "result": "Ball count then map then Down twice on drill menu. Ball machine and countdown, movement and shots",
+    "status": "visited",
+    "evidence": [
+      "r1/route",
+      "gameplay.md"
+    ]
+  },
+  {
+    "milestone": "Tour win",
+    "route": "r1/route 84-96",
+    "result": "Artificial summary edit led to CONGRATULATIONS and tour win. See r1/screen.png",
+    "status": "visited",
+    "evidence": [
+      "r1/route",
+      "gameplay.md"
+    ]
+  },
+  {
+    "milestone": "Other courts and multiplayer",
+    "route": "r1/route mode or players snapshots",
+    "result": "No discriminating target for isolated residual, final branch exercised via shortcut",
+    "status": "deferred",
+    "evidence": [
+      "r1/route",
+      "gameplay.md"
+    ],
+    "superseded_by": "pass-001b"
+  },
+  {
+    "milestone": "Boss",
+    "route": "r1/route none",
+    "result": "Sports tour, no such encounter indicated",
+    "status": "unavailable",
+    "evidence": [
+      "r1/route",
+      "gameplay.md"
+    ]
+  },
+  {
+    "pass_id": "pass-001b",
+    "milestone": "Two-player Play and final court",
+    "status": "visited",
+    "route": "r1/more/route after players snapshot at r1/route line 8. Same notation and bounds. Rows 1\u201316 ordinary two-player tour. 17 onward restore then repeat with RAM 537=15 before port 2 confirmation. Port 2 holds Start only on 15 and 30, A+Left on 34, B+Right on 36, released on other steps. Tracing cleared before row 34 and enabled only that row.",
+    "result": "Controller 2 accepted second name. Natural venue Melbourne. Artificial final event showed Wimbledon and entered playable match.",
+    "evidence": [
+      "r1/more/wimbledon.png",
+      "r1/more/screen.png",
+      "r1/more/finalcontexts.json",
+      "gameplay.md"
+    ]
+  }
+]
