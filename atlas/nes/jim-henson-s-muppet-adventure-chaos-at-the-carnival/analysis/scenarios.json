@@ -1,0 +1,427 @@
+[
+ {
+  "id": "S1-boot-intro",
+  "milestone": "Power-on, Hi Tech Expressions logo, credits, NEWS FLASH intro",
+  "status": "visited",
+  "route": "emulator.start; ~1650 frames no input (Start does not skip text); trace aggregates on for first 640 frames",
+  "result": "Boot/intro code observed in banks 0 and 14/15 (contexts [0,1,14,15]). Start at 'PRESS START' (frame ~2060) -> ride select.",
+  "evidence": [
+   "analysis/evidence/round-1/ctx.json",
+   "analysis/evidence/round-1/u1.png"
+  ],
+  "natural": true,
+  "history": [
+   "round-2 redirect r2-a: the round-1 note \"Start does not skip text\" is contradicted; holding Start ends the NEWS FLASH crawl after one character (R2R-news-start). The round-1 test probably used the ignored button/pressed input form (TK-005)."
+  ]
+ },
+ {
+  "id": "S2-ride-select",
+  "milestone": "Ride select menu (River Ride / Car Course / Space Ride / Amazing Maze)",
+  "status": "visited",
+  "route": "S1 then start held 4 frames, 60 frames; Down held 10 frames + 20 released moves cursor ($0019 = selection 0..3)",
+  "result": "RAM $0019 = selected ride (0 river,1 car,2 space,3 maze). Snapshot exported.",
+  "evidence": [
+   "analysis/evidence/round-1/snap_select.json",
+   "analysis/evidence/round-1/u1.png"
+  ],
+  "natural": true
+ },
+ {
+  "id": "S3-river",
+  "milestone": "River Ride (Kermit) stage",
+  "status": "visited",
+  "route": "S2, start; play left/right/down with $0031 power refills (artificial) ~7000 frames",
+  "result": "Bank context [12,13,14,15]. Progress stalled at a narrow channel after ~3000 frames (identical frames r3/r4); dead end not resolved.",
+  "evidence": [
+   "analysis/evidence/round-1/snap_stage0.json",
+   "analysis/evidence/round-1/r4.png"
+  ],
+  "natural": true,
+  "notes": "$0031 writes (power=6) are artificial edits; dead end bypassed in redirect by spawnGroup edit (R1-river-key)"
+ },
+ {
+  "id": "S4-car",
+  "milestone": "Crash Car Course (Animal)",
+  "status": "visited",
+  "route": "S2, Down x1, start; A + left/right ~350 frames traced",
+  "result": "Bank context [4,5,14,15]",
+  "evidence": [
+   "analysis/evidence/round-1/snap_stage1.json",
+   "analysis/evidence/round-1/stage1.png"
+  ],
+  "natural": true
+ },
+ {
+  "id": "S5-space",
+  "milestone": "Lost in Space (Gonzo)",
+  "status": "visited",
+  "route": "S2, Down x2, start; A/B/directions ~230 frames traced",
+  "result": "Bank context [8,9,14,15]",
+  "evidence": [
+   "analysis/evidence/round-1/snap_stage2.json",
+   "analysis/evidence/round-1/stage2.png"
+  ],
+  "natural": true
+ },
+ {
+  "id": "S6-maze",
+  "milestone": "Amazing Ice Cream Maze (Fozzie)",
+  "status": "visited",
+  "route": "S2, Down x3, start; directions/B ~250 frames traced",
+  "result": "Bank context [6,7,14,15]",
+  "evidence": [
+   "analysis/evidence/round-1/snap_stage3.json",
+   "analysis/evidence/round-1/stage3.png"
+  ],
+  "natural": true
+ },
+ {
+  "id": "S7-final-cave",
+  "milestone": "Grumpasaurus Cave final stage (Kermit)",
+  "status": "visited (artificial entry)",
+  "route": "S2 snapshot, wait 30 frames, emulator.memory.write $0019=[4] (source: Action Replay note in gameplay.md), start held 4 frames; play right/B/A ~250 frames traced",
+  "result": "Bank context [10,11,14,15]; platform stage displayed. Entry is artificial; natural entry needs four keys.",
+  "evidence": [
+   "analysis/evidence/round-1/snap_stage4.json",
+   "analysis/evidence/round-1/stage4.png"
+  ],
+  "natural": false
+ },
+ {
+  "id": "S8-read-harvest",
+  "milestone": "ROM data-read harvest",
+  "status": "visited",
+  "route": "power-on 30 frames; then for each ride 0..4 from S2 snapshot: start 4f, idle 50f, right+A 10f, trace kinds=[Read] space=rom capacity 100000 harvested per frame",
+  "result": "34332 ROM offsets read; runs >=4 bytes outside code used as Observed data evidence",
+  "evidence": [
+   "analysis/evidence/round-1/reads.json"
+  ],
+  "natural": true
+ },
+ {
+  "id": "M-bosses",
+  "milestone": "Space station boss, Grumpasaurus and Dr. Grump bosses",
+  "status": "visited (artificial)",
+  "route": "not attempted",
+  "result": "See R1-cave-push-boss-room, R1-cave-arena-final-boss, R1-space-last-screen-boss.",
+  "evidence": [],
+  "natural": null
+ },
+ {
+  "id": "M-ending",
+  "milestone": "Ending / Miss Piggy rescued screen",
+  "status": "visited (artificial)",
+  "route": "not attempted",
+  "result": "See R1-boss-defeat-ending: ending message and credits reached.",
+  "evidence": [],
+  "natural": null
+ },
+ {
+  "id": "M-keys",
+  "milestone": "Ride completion / key award / return to select",
+  "status": "visited (artificial)",
+  "route": "not attempted",
+  "result": "Car key (R1-car-goal-key) and river key (R1-river-key) awarded; maze key attempted (R1-maze-final-level); space clear not reached.",
+  "evidence": [],
+  "natural": null
+ },
+ {
+  "id": "R1-car-goal-key",
+  "milestone": "Car Course goal reached, key awarded, \"YOU FOUND THE KEY\" screen, return to ride select",
+  "status": "visited (artificial shortcut)",
+  "route": "S4 snapshot (snap_stage1.json); write $0211=$96 (spawnGroup) and $02DA=$96 (carCoursePage), keysCollected $1A=$0D; every 20 frames write heading objWorkC $02B1 low bits=2 (east) and power $31=5; hold A; group $97 spawns goal type 16 in slot 7; trace on from group $97 (exp_car2.py)",
+  "result": "Goal handler $90B9 ran (keys $0D->$0F, modeStep=5); key screen then ride select with 4 keys and a 5th entry 'DR. GRUMP'. Car goal code 37065..37124 observed (27 opcodes).",
+  "evidence": [
+   "analysis/redirect/r1-a/evidence/cov_cargoal.json",
+   "analysis/redirect/r1-a/evidence/car_b.png",
+   "analysis/redirect/r1-a/evidence/keys4_cursor.png",
+   "analysis/redirect/r1-a/evidence/log_car2.json",
+   "analysis/redirect/r1-a/evidence/select_4keys.json"
+  ],
+  "natural": false,
+  "notes": "Input via emulator.input {buttons:[...]} (the documented button/pressed form is ignored, TK-005). Tools: analysis/redirect/r1-a/tools/"
+ },
+ {
+  "id": "R1-four-key-select-cave",
+  "milestone": "Ride select with all four keys, natural menu entry into the final cave",
+  "status": "visited (keys set artificially)",
+  "route": "select_4keys.json (ride select after car key with $1A=$0F); Down x4 (8 frames held, 20 released each), Start 4 frames",
+  "result": "Cursor reaches index 4 'DR. GRUMP'; cave stage starts through the menu (context [10,11,14,15]).",
+  "evidence": [
+   "analysis/redirect/r1-a/evidence/keys4_cursor.png",
+   "analysis/redirect/r1-a/evidence/keys4_cave.png",
+   "analysis/redirect/r1-a/evidence/exp_car2.log"
+  ],
+  "natural": false,
+  "notes": "Input via emulator.input {buttons:[...]} (the documented button/pressed form is ignored, TK-005). Tools: analysis/redirect/r1-a/tools/"
+ },
+ {
+  "id": "R1-cave-push-boss-room",
+  "milestone": "Grumpasaurus (push boss, type 2) room 26",
+  "status": "visited (artificial)",
+  "route": "S7 snapshot; write $0211=25; on each room change clear slots 2-7 ($0223..$0228, $0233..$0238 = 0); hold right, B every third 20-frame step; power/rides refilled ($31=6, $32/$33=9/0) (exp_walk.py 25 walk25 400 26 250)",
+  "result": "Room 26 loads and spawns type 2 in slot 2 (states 2->4). Player fell (state 6) in the platform gaps; the boss was not fought to completion.",
+  "evidence": [
+   "analysis/redirect/r1-a/evidence/walk25.png"
+  ],
+  "natural": false,
+  "notes": "Input via emulator.input {buttons:[...]} (the documented button/pressed form is ignored, TK-005). Tools: analysis/redirect/r1-a/tools/"
+ },
+ {
+  "id": "R1-cave-arena-final-boss",
+  "milestone": "Boss arena (room $1D -> $1E) with Dr. Grump (type 17), ending flyer (16), boss shot (18), player shot (19)",
+  "status": "visited (artificial)",
+  "route": "S7 snapshot; write $0211=28; hold right; clear slots 2-7 on room change; room 29 = CAVE_ARENA_GROUP triggers Cave_EnterBossArena (spawnGroup -> 30). Snapshot arena_clean.json",
+  "result": "Arena entered; types 17/16/18/19 spawned; boss patrols and fires.",
+  "evidence": [
+   "analysis/redirect/r1-a/evidence/arena_clean.json",
+   "analysis/redirect/r1-a/evidence/c1.png"
+  ],
+  "natural": false,
+  "notes": "Input via emulator.input {buttons:[...]} (the documented button/pressed form is ignored, TK-005). Tools: analysis/redirect/r1-a/tools/"
+ },
+ {
+  "id": "R1-boss-defeat-ending",
+  "milestone": "Dr. Grump defeated, ending walk, ending message, credits",
+  "status": "visited (artificial hit)",
+  "route": "arena_clean.json; write caveBossHits $02EB=1; 720 frames of A/B/Up/Down inputs did not land a shot; then write objWorkA+2 $0253=1 (the flag Cave_PlayerShotFlight sets on a hit) -> boss state 3 (boss_defeated.json). Trace on; ~1200 frames until player state 14 and timer $0242=0 (ending.json); press A 6 frames -> stageIndex=6, menu ending path",
+  "result": "Boss retreat, player ending states 12-14 ($8E0E-$8E88, observed), flyer descends; 'OH THANK YOU! ... BUT IT SURE TOOK YOU LONG ENOUGH!' screen, then development-team credits (menu modeStep 9).",
+  "evidence": [
+   "analysis/redirect/r1-a/evidence/boss_defeated.json",
+   "analysis/redirect/r1-a/evidence/ending.json",
+   "analysis/redirect/r1-a/evidence/cov_ending.json",
+   "analysis/redirect/r1-a/evidence/cov_ending2.json",
+   "analysis/redirect/r1-a/evidence/ending_screen.png",
+   "analysis/redirect/r1-a/evidence/ending_screen2.png",
+   "analysis/redirect/r1-a/evidence/log_ending4.json",
+   "analysis/redirect/r1-a/evidence/fight_check.log"
+  ],
+  "natural": false,
+  "notes": "Input via emulator.input {buttons:[...]} (the documented button/pressed form is ignored, TK-005). Tools: analysis/redirect/r1-a/tools/"
+ },
+ {
+  "id": "R1-space-last-screen-boss",
+  "milestone": "Space Ride last screen ($1E) with the station boss (type 16)",
+  "status": "visited (artificial)",
+  "route": "S5 snapshot (snap_stage2.json); write $0211=29, $02E0=10 (kill counter gating type 16); hold A, alternate B every 10 frames; trace on from screen 30 for 600 frames (exp_space2.py)",
+  "result": "Screen 30 spawns types 14,15,16,9; boss type 16 runs states 5->1->4->8; space clear (modeStep 5) not reached in 600 frames. 151 opcodes observed in proposed SPACE code items.",
+  "evidence": [
+   "analysis/redirect/r1-a/evidence/space_boss.png",
+   "analysis/redirect/r1-a/evidence/cov_space2.json",
+   "analysis/redirect/r1-a/evidence/space_screen30.json",
+   "analysis/redirect/r1-a/evidence/log_space2.json"
+  ],
+  "natural": false,
+  "notes": "Input via emulator.input {buttons:[...]} (the documented button/pressed form is ignored, TK-005). Tools: analysis/redirect/r1-a/tools/"
+ },
+ {
+  "id": "R1-river-key",
+  "milestone": "River Ride key collected (resolves L006 dead end by shortcut)",
+  "status": "visited (artificial)",
+  "route": "S3 snapshot (snap_stage0.json); write $0211=30; random down/left/right 10-frame inputs (seed 7) with power/rides refill; group 31 spawns key type 9 (exp_mr.py river)",
+  "result": "Key collected at step 57 (keys bit 0, modeStep 5), stage exit to menu.",
+  "evidence": [
+   "analysis/redirect/r1-a/evidence/river_key.png",
+   "analysis/redirect/r1-a/evidence/river_attempt.json",
+   "analysis/redirect/r1-a/evidence/log_river.json"
+  ],
+  "natural": false,
+  "notes": "Input via emulator.input {buttons:[...]} (the documented button/pressed form is ignored, TK-005). Tools: analysis/redirect/r1-a/tools/"
+ },
+ {
+  "id": "R1-maze-final-level",
+  "milestone": "Amazing Maze final level item / maze key",
+  "status": "attempted",
+  "route": "S6 snapshot; write $0211=$1E, mazeItemIndex $02E5=2; 3000 frames random 30-frame direction holds (exp_mr.py maze)",
+  "result": "No item collected: spawnGroup edit does not reload the level layout and random walking did not reach an item. Next step: also write the player position onto an item cell (Maze_ItemTemplates / level record item cells) or enter the final level through the level-link transition.",
+  "evidence": [
+   "analysis/redirect/r1-a/evidence/log_maze.json"
+  ],
+  "natural": false,
+  "notes": "Input via emulator.input {buttons:[...]} (the documented button/pressed form is ignored, TK-005). Tools: analysis/redirect/r1-a/tools/",
+  "history": [
+   "round-2 redirect r2-a: superseded by R2R-maze-final-key (missing fact found: the controller transition Maze_CtrlWaitClear does spawnGroup++ and redraws when mazeLevelClear is set)"
+  ]
+ },
+ {
+  "id": "R2-river",
+  "milestone": "River Ride play",
+  "status": "visited",
+  "route": "emulator.start; emulator.snapshot.import analysis/evidence/round-1/snap_stage0.json; release buttons; trace enabled capacity 0; 600 frames cycling held-button sets every 15 frames: [['right', 'a'], ['right', 'b'], ['right'], ['up', 'a'], ['left', 'b'], ['down', 'a'], ['a'], [], ['right', 'up'], ['left', 'down', 'b']]; then release. Tool analysis/disasm-r2/tools/exp_play.py. No RAM edits in this run.",
+  "result": "start {'mode': 13, 'step': 1, 'stage': 0, 'keys': 0, 'grp': 0} end {'mode': 13, 'step': 1, 'stage': 0, 'keys': 0, 'grp': 2}; 1421 executed opcode offsets; 0 executed opcodes outside decoded Code instruction starts of pass-002 (covcheck).",
+  "evidence": [
+   "analysis/disasm-r2/evidence/cov_r2-river.json",
+   "analysis/disasm-r2/evidence/r2-river_end.png",
+   "analysis/disasm-r2/evidence/play-log.json",
+   "analysis/disasm-r2/evidence/covcheck-pass-002.json"
+  ],
+  "natural": true,
+  "round": "2-disassembly"
+ },
+ {
+  "id": "R2-car",
+  "milestone": "Car Course play",
+  "status": "visited",
+  "route": "emulator.start; emulator.snapshot.import analysis/evidence/round-1/snap_stage1.json; release buttons; trace enabled capacity 0; 600 frames cycling held-button sets every 15 frames: [['right', 'a'], ['right', 'b'], ['right'], ['up', 'a'], ['left', 'b'], ['down', 'a'], ['a'], [], ['right', 'up'], ['left', 'down', 'b']]; then release. Tool analysis/disasm-r2/tools/exp_play.py. No RAM edits in this run.",
+  "result": "start {'mode': 5, 'step': 1, 'stage': 1, 'keys': 0, 'grp': 0} end {'mode': 5, 'step': 1, 'stage': 1, 'keys': 0, 'grp': 0}; 1138 executed opcode offsets; 0 executed opcodes outside decoded Code instruction starts of pass-002 (covcheck).",
+  "evidence": [
+   "analysis/disasm-r2/evidence/cov_r2-car.json",
+   "analysis/disasm-r2/evidence/r2-car_end.png",
+   "analysis/disasm-r2/evidence/play-log.json",
+   "analysis/disasm-r2/evidence/covcheck-pass-002.json"
+  ],
+  "natural": true,
+  "round": "2-disassembly"
+ },
+ {
+  "id": "R2-space",
+  "milestone": "Space Ride play",
+  "status": "visited",
+  "route": "emulator.start; emulator.snapshot.import analysis/evidence/round-1/snap_stage2.json; release buttons; trace enabled capacity 0; 600 frames cycling held-button sets every 15 frames: [['right', 'a'], ['right', 'b'], ['right'], ['up', 'a'], ['left', 'b'], ['down', 'a'], ['a'], [], ['right', 'up'], ['left', 'down', 'b']]; then release. Tool analysis/disasm-r2/tools/exp_play.py. No RAM edits in this run.",
+  "result": "start {'mode': 9, 'step': 1, 'stage': 2, 'keys': 0, 'grp': 1} end {'mode': 9, 'step': 1, 'stage': 2, 'keys': 0, 'grp': 1}; 1556 executed opcode offsets; 0 executed opcodes outside decoded Code instruction starts of pass-002 (covcheck).",
+  "evidence": [
+   "analysis/disasm-r2/evidence/cov_r2-space.json",
+   "analysis/disasm-r2/evidence/r2-space_end.png",
+   "analysis/disasm-r2/evidence/play-log.json",
+   "analysis/disasm-r2/evidence/covcheck-pass-002.json"
+  ],
+  "natural": true,
+  "round": "2-disassembly"
+ },
+ {
+  "id": "R2-maze",
+  "milestone": "Ice Cream Maze play",
+  "status": "visited",
+  "route": "emulator.start; emulator.snapshot.import analysis/evidence/round-1/snap_stage3.json; release buttons; trace enabled capacity 0; 600 frames cycling held-button sets every 15 frames: [['right', 'a'], ['right', 'b'], ['right'], ['up', 'a'], ['left', 'b'], ['down', 'a'], ['a'], [], ['right', 'up'], ['left', 'down', 'b']]; then release. Tool analysis/disasm-r2/tools/exp_play.py. No RAM edits in this run.",
+  "result": "start {'mode': 7, 'step': 1, 'stage': 3, 'keys': 0, 'grp': 0} end {'mode': 7, 'step': 1, 'stage': 3, 'keys': 0, 'grp': 0}; 1066 executed opcode offsets; 0 executed opcodes outside decoded Code instruction starts of pass-002 (covcheck).",
+  "evidence": [
+   "analysis/disasm-r2/evidence/cov_r2-maze.json",
+   "analysis/disasm-r2/evidence/r2-maze_end.png",
+   "analysis/disasm-r2/evidence/play-log.json",
+   "analysis/disasm-r2/evidence/covcheck-pass-002.json"
+  ],
+  "natural": true,
+  "round": "2-disassembly"
+ },
+ {
+  "id": "R2-cave",
+  "milestone": "Cave play (artificial entry snapshot S7)",
+  "status": "visited",
+  "route": "emulator.start; emulator.snapshot.import analysis/evidence/round-1/snap_stage4.json; release buttons; trace enabled capacity 0; 600 frames cycling held-button sets every 15 frames: [['right', 'a'], ['right', 'b'], ['right'], ['up', 'a'], ['left', 'b'], ['down', 'a'], ['a'], [], ['right', 'up'], ['left', 'down', 'b']]; then release. Tool analysis/disasm-r2/tools/exp_play.py. No RAM edits in this run.",
+  "result": "start {'mode': 11, 'step': 1, 'stage': 4, 'keys': 0, 'grp': 0} end {'mode': 11, 'step': 1, 'stage': 4, 'keys': 0, 'grp': 0}; 1324 executed opcode offsets; 0 executed opcodes outside decoded Code instruction starts of pass-002 (covcheck).",
+  "evidence": [
+   "analysis/disasm-r2/evidence/cov_r2-cave.json",
+   "analysis/disasm-r2/evidence/r2-cave_end.png",
+   "analysis/disasm-r2/evidence/play-log.json",
+   "analysis/disasm-r2/evidence/covcheck-pass-002.json"
+  ],
+  "natural": true,
+  "round": "2-disassembly"
+ },
+ {
+  "id": "R2-space-screen30",
+  "milestone": "Space Ride last screen -> stage clear, key award",
+  "status": "visited",
+  "route": "emulator.start; emulator.snapshot.import analysis/redirect/r1-a/evidence/space_screen30.json; release buttons; trace enabled capacity 0; 600 frames cycling held-button sets every 12 frames: [['right', 'a'], ['right', 'b'], ['right'], ['up', 'a'], ['left', 'b'], ['down', 'a'], ['a'], [], ['right', 'up'], ['left', 'down', 'b']]; then release. Tool analysis/disasm-r2/tools/exp_play.py. No RAM edits in this run.",
+  "result": "start {'mode': 9, 'step': 1, 'stage': 2, 'keys': 0, 'grp': 30} end {'mode': 19, 'step': 12, 'stage': 2, 'keys': 4, 'grp': 0}; 1741 executed opcode offsets; 0 executed opcodes outside decoded Code instruction starts of pass-002 (covcheck). Space stage cleared: keys 0->4, mode 19, 'YOU FOUND THE KEY FOR THIS RIDE' screen. Snapshot origin is artificial (R1-space-last-screen-boss edits $0211=29,$02E0=10), so this is not natural reachability.",
+  "evidence": [
+   "analysis/disasm-r2/evidence/cov_r2-space-screen30.json",
+   "analysis/disasm-r2/evidence/r2-space-screen30_end.png",
+   "analysis/disasm-r2/evidence/play-log.json",
+   "analysis/disasm-r2/evidence/covcheck-pass-002.json"
+  ],
+  "natural": false,
+  "round": "2-disassembly"
+ },
+ {
+  "id": "R2-select-4keys",
+  "milestone": "Four-key ride select menu",
+  "status": "visited",
+  "route": "emulator.start; emulator.snapshot.import analysis/redirect/r1-a/evidence/select_4keys.json; release buttons; trace enabled capacity 0; 300 frames cycling held-button sets every 20 frames: [['right', 'a'], ['right', 'b'], ['right'], ['up', 'a'], ['left', 'b'], ['down', 'a'], ['a'], [], ['right', 'up'], ['left', 'down', 'b']]; then release. Tool analysis/disasm-r2/tools/exp_play.py. No RAM edits in this run.",
+  "result": "start {'mode': 19, 'step': 2, 'stage': 0, 'keys': 15, 'grp': 0} end {'mode': 19, 'step': 2, 'stage': 1, 'keys': 15, 'grp': 0}; 577 executed opcode offsets; 0 executed opcodes outside decoded Code instruction starts of pass-002 (covcheck).",
+  "evidence": [
+   "analysis/disasm-r2/evidence/cov_r2-select-4keys.json",
+   "analysis/disasm-r2/evidence/r2-select-4keys_end.png",
+   "analysis/disasm-r2/evidence/play-log.json",
+   "analysis/disasm-r2/evidence/covcheck-pass-002.json"
+  ],
+  "natural": false,
+  "round": "2-disassembly"
+ },
+ {
+  "id": "R2-maze-final-key",
+  "milestone": "Amazing Maze final level / maze key",
+  "status": "visited (artificial) - see R2R-maze-final-key",
+  "route": "not retried in round 2",
+  "result": "Deferred: r1-a attempt failed ($0211=$1E/$02E5=2 did not reload level); missing fact = final-level item cell coordinates or level-link transition contract. All maze bytes are classified; no classification prospect. Redirect may investigate (lead L016).",
+  "evidence": [
+   "analysis/redirect/r1-a/evidence/log_maze.json"
+  ],
+  "natural": false,
+  "round": "2-disassembly",
+  "history": [
+   "round-2 redirect r2-a: visited via the level-link transition contract (R2R-maze-final-key)"
+  ]
+ },
+ {
+  "id": "R2R-maze-final-key",
+  "milestone": "Amazing Maze final level ($1E), final item, maze key, key screen",
+  "status": "visited (artificial)",
+  "route": "emulator.start; import analysis/evidence/round-1/snap_stage3.json; release buttons; 2 frames; write spawnGroup $0211=$1D and mazeLevelClear $02DA=1 (bank context [6,7,14,15]); the slot-8 controller runs its own transition (Maze_CtrlWaitClear: spawnGroup++ -> $1E, redraw) in ~160 frames. Then for each of the 3 items: when an item (type 3) is in state 2, write its objXPos/objYPos onto the player ($0390/$03F0) each frame until the item leaves state 2 (the game's own contact check marks it). No buttons. Tool analysis/redirect/r2-a/tools/exp_maze_final.py",
+  "result": "Level 30 drawn (types 1,2,5,11,3,4,6 + controller 10); items at (x,y)=(28,56),(8,24),(108,24); third item -> Maze_FinishStage: modeStep 5 (victory), keysCollected 0->8, then gameMode 19 (key screen) at +240 frames. Final-item template path $914F (53599..53608) executed. 1958 executed opcodes, 0 outside Code instruction starts; 26 Static code regions executed.",
+  "evidence": [
+   "analysis/redirect/r2-a/evidence/exp_maze_final.json",
+   "analysis/redirect/r2-a/evidence/cov_maze_final.json",
+   "analysis/redirect/r2-a/evidence/maze_level30.json",
+   "analysis/redirect/r2-a/evidence/maze_level30.png",
+   "analysis/redirect/r2-a/evidence/maze_final_item.png",
+   "analysis/redirect/r2-a/evidence/covstatic.json"
+  ],
+  "natural": false,
+  "round": "2-redirect"
+ },
+ {
+  "id": "R2R-news-start",
+  "milestone": "Power-on intro / NEWS FLASH crawl skipped with Start",
+  "status": "visited",
+  "route": "emulator.start; three 2000-frame runs, no RAM edits: (a) no input, (b) Start held from frame 0, (c) Start pressed 30/released 30 frames. Traced variant: Start held 560 frames (40-frame steps). Tools analysis/redirect/r2-a/tools/exp_news.py, exp_news_cov.py",
+  "result": "(a) modeStep 8 (Menu_InitNewsFlash) at frame 914; (b) step 8 at 461 and step 9 at 468 (crawl ended after its first character), ride select (gameMode 13) at 518; (c) step 8 at 503 -> 9 at 508. Start ends the crawl and also shortens earlier intro steps. Traced run: 0 contradictions; Menu_TypeNewsFlash region 1056..1214 executed.",
+  "evidence": [
+   "analysis/redirect/r2-a/evidence/exp_news.json",
+   "analysis/redirect/r2-a/evidence/cov_news_start.json",
+   "analysis/redirect/r2-a/evidence/news_start_held_f560.png"
+  ],
+  "natural": true,
+  "round": "2-redirect"
+ },
+ {
+  "id": "R2R-space-charger-hover",
+  "milestone": "Space Ride chargers (type 9) hover/charge cycle",
+  "status": "visited (artificial)",
+  "route": "import analysis/redirect/r1-a/evidence/space_screen30.json (artificial origin); write spaceChargerKills $02E0=0 so chargers init; 700 frames, inputs cycle every 20 frames [[right,a],[up,a],[a],[down,a],[left,a],[a]]; per-frame poll of $0221-$0260 (slots 1-13). Tool analysis/redirect/r2-a/tools/exp_space_poll.py (tag s30k0). Control runs: snap_stage2 1500 frames (no chargers seen) and space_screen30 without edit (kills=10, chargers do not init).",
+  "result": "Two chargers (slots 5,6) enter state 2 with objTimer=0 while $0258=$78; they stay in state 2 for exactly 256 frames (f370->626, f379->635) before charging (state 3). Confirms the wrong-X timer store of Space_ChargerStateInit (static reading in bank08.asm).",
+  "evidence": [
+   "analysis/redirect/r2-a/evidence/exp_space_poll_s30k0.json",
+   "analysis/redirect/r2-a/evidence/exp_space_poll_s30.json",
+   "analysis/redirect/r2-a/evidence/exp_space_poll_s2.json"
+  ],
+  "natural": false,
+  "round": "2-redirect"
+ },
+ {
+  "id": "R2R-cave-push-boss-fall",
+  "milestone": "Grumpasaurus (push boss) struck -> slides off the ledge",
+  "status": "visited (artificial)",
+  "route": "import analysis/evidence/round-1/snap_stage4.json; write $0211=25, clear slots 2-7 ($0223..$0228,$0233..$0238) on room change, refill power $31=6 and rides $32/$33=9/0 every 20 frames; hold right (B every third 20-frame step) until room 26 has type 2 in slot 2 (state>=2) [r1-a exp_walk recipe]; snapshot cave_pushboss_room.json; then force objState+2 $0233=8 (CAVE_PB_STRUCK, the value Cave_CheckPlayerStrikesBoss stores) once; trace aggregate on. Tool analysis/redirect/r2-a/tools/exp_pushboss.py",
+  "result": "Boss at objXPos 221 (near the ledge): struck -> stunned slide -> falling -> state 11 (gone) within 10 frames; cavePushDelay $02D9 0->$FF (first decrement). Cave_PushBoss* code 86744..87009 (Static) executed; 0 contradictions. The strike itself was forced; a natural strike was not produced.",
+  "evidence": [
+   "analysis/redirect/r2-a/evidence/exp_pushboss.json",
+   "analysis/redirect/r2-a/evidence/cov_pushboss.json",
+   "analysis/redirect/r2-a/evidence/cave_pushboss_room.json",
+   "analysis/redirect/r2-a/evidence/pushboss_room.png",
+   "analysis/redirect/r2-a/evidence/pushboss_end.png"
+  ],
+  "natural": false,
+  "round": "2-redirect"
+ }
+]

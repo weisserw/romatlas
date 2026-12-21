@@ -1,0 +1,913 @@
+{
+  "pass_id": "pass-001",
+  "units": "Port 1. Each space-separated token sets the complete buttons array, number of frames first, colon then optional held chord. No chord releases all. Star enables tracing for that token only. Other intervals untraced. Each frame step max_operations 100000000 timeout_ms 60000. Operation steps use stated counts. All edit values hex except counts. Restore base before branching and clear traces. Capacity 0, contextual aggregates kept in d1/name.json as [summary, [physical offset, CPU PC, effective 8KiB banks, hits] rows]. Patched lineage starts at clear, clear80, stageN and castle. Gains in listed order, rejected end1/end2 omitted.",
+  "scenarios": [
+    {
+      "milestone": "boot",
+      "status": "visited",
+      "from_state": "reset",
+      "route": "110*",
+      "observed_result": "Kemco logo. Independently captured title at t290.ppm with 290 idle frames.",
+      "edits": "none after base",
+      "prg_contexts": [
+        "[0, 1, 14, 15]",
+        "[0, 13, 14, 15]",
+        "[0, 9, 14, 15]",
+        "[12, 1, 14, 15]",
+        "[12, 13, 14, 15]",
+        "[12, 9, 14, 15]",
+        "[8, 1, 14, 15]",
+        "[8, 13, 14, 15]",
+        "[8, 9, 14, 15]"
+      ],
+      "unique_fetches": 941,
+      "new_instruction_bytes": 1996,
+      "evidence": [
+        "d1/boot.json",
+        "d1/title.ppm"
+      ]
+    },
+    {
+      "milestone": "play",
+      "status": "visited",
+      "from_state": "boot",
+      "route": "763 5:start* 94 4*",
+      "observed_result": "Rainy opening dialogue after Start. Idle to 873 includes ineffective singular button attempts, which leave buttons empty.",
+      "edits": "none after base",
+      "prg_contexts": [
+        "[0, 1, 14, 15]",
+        "[0, 9, 14, 15]",
+        "[6, 7, 14, 15]",
+        "[6, 9, 14, 15]",
+        "[8, 1, 14, 15]",
+        "[8, 7, 14, 15]",
+        "[8, 9, 14, 15]"
+      ],
+      "unique_fetches": 750,
+      "new_instruction_bytes": 908,
+      "evidence": [
+        "d1/play.json",
+        "d1/play.ppm"
+      ]
+    },
+    {
+      "milestone": "play2",
+      "status": "visited",
+      "from_state": "play",
+      "route": "5:start 120 5:right*",
+      "observed_result": "Opening skipped, first landscape and HUD.",
+      "edits": "none after base",
+      "prg_contexts": [
+        "[0, 1, 14, 15]",
+        "[0, 9, 14, 15]",
+        "[8, 1, 14, 15]",
+        "[8, 9, 14, 15]"
+      ],
+      "unique_fetches": 742,
+      "new_instruction_bytes": 806,
+      "evidence": [
+        "d1/play2.json",
+        "d1/play2.ppm"
+      ]
+    },
+    {
+      "milestone": "play3",
+      "status": "visited",
+      "from_state": "play2",
+      "route": "5:start 130 5:right*",
+      "observed_result": "Forest level, three hearts and two spare kids. Clean branch point at 1246.",
+      "edits": "none after base",
+      "prg_contexts": [
+        "[0, 1, 14, 15]",
+        "[0, 13, 14, 15]",
+        "[10, 11, 14, 15]",
+        "[10, 13, 14, 15]",
+        "[10, 3, 14, 15]",
+        "[12, 1, 14, 15]",
+        "[12, 11, 14, 15]",
+        "[12, 13, 14, 15]",
+        "[12, 3, 14, 15]",
+        "[12, 5, 14, 15]",
+        "[12, 9, 14, 15]",
+        "[2, 11, 14, 15]",
+        "[2, 13, 14, 15]",
+        "[2, 3, 14, 15]",
+        "[4, 11, 14, 15]",
+        "[4, 13, 14, 15]",
+        "[4, 5, 14, 15]",
+        "[8, 13, 14, 15]",
+        "[8, 9, 14, 15]"
+      ],
+      "unique_fetches": 2622,
+      "new_instruction_bytes": 4023,
+      "evidence": [
+        "d1/play3.json",
+        "d1/play3.ppm"
+      ],
+      "snapshot": "d1/play3.snap"
+    },
+    {
+      "milestone": "play4",
+      "status": "visited",
+      "from_state": "play3",
+      "route": "5:start 100 5:right*",
+      "observed_result": "Pause overlay.",
+      "edits": "none after base",
+      "prg_contexts": [
+        "[0, 1, 14, 15]",
+        "[0, 13, 14, 15]",
+        "[10, 11, 14, 15]",
+        "[10, 13, 14, 15]",
+        "[10, 3, 14, 15]",
+        "[12, 1, 14, 15]",
+        "[12, 11, 14, 15]",
+        "[12, 13, 14, 15]",
+        "[12, 3, 14, 15]",
+        "[12, 5, 14, 15]",
+        "[2, 11, 14, 15]",
+        "[2, 13, 14, 15]",
+        "[2, 3, 14, 15]",
+        "[4, 11, 14, 15]",
+        "[4, 13, 14, 15]",
+        "[4, 5, 14, 15]",
+        "[4, 9, 14, 15]",
+        "[8, 5, 14, 15]",
+        "[8, 9, 14, 15]"
+      ],
+      "unique_fetches": 1253,
+      "new_instruction_bytes": 325,
+      "evidence": [
+        "d1/play4.json",
+        "d1/play4.ppm"
+      ],
+      "snapshot": "d1/play4.snap"
+    },
+    {
+      "milestone": "balloon",
+      "status": "attempted",
+      "from_state": "play4",
+      "route": "12:right+b* 15:right+a+b 12:right* 50:right",
+      "observed_result": "Still paused, no action coverage claimed.",
+      "edits": "none after base",
+      "prg_contexts": [
+        "[0, 1, 14, 15]",
+        "[0, 13, 14, 15]",
+        "[10, 11, 14, 15]",
+        "[10, 13, 14, 15]",
+        "[10, 3, 14, 15]",
+        "[12, 1, 14, 15]",
+        "[12, 11, 14, 15]",
+        "[12, 13, 14, 15]",
+        "[12, 3, 14, 15]",
+        "[12, 5, 14, 15]",
+        "[2, 11, 14, 15]",
+        "[2, 13, 14, 15]",
+        "[2, 3, 14, 15]",
+        "[4, 11, 14, 15]",
+        "[4, 13, 14, 15]",
+        "[4, 5, 14, 15]",
+        "[4, 9, 14, 15]",
+        "[8, 5, 14, 15]",
+        "[8, 9, 14, 15]"
+      ],
+      "unique_fetches": 1420,
+      "new_instruction_bytes": 83,
+      "evidence": [
+        "d1/balloon.json",
+        "d1/balloon.ppm"
+      ]
+    },
+    {
+      "milestone": "next",
+      "status": "attempted",
+      "from_state": "balloon",
+      "route": "12:right+a+b 26:right 8:up+b 5:up* 54:right",
+      "observed_result": "Pause persists. Restored play3 to test movement instead.",
+      "edits": "none after base",
+      "prg_contexts": [
+        "[0, 1, 14, 15]",
+        "[0, 13, 14, 15]",
+        "[10, 11, 14, 15]",
+        "[10, 13, 14, 15]",
+        "[10, 3, 14, 15]",
+        "[12, 1, 14, 15]",
+        "[12, 11, 14, 15]",
+        "[12, 13, 14, 15]",
+        "[12, 3, 14, 15]",
+        "[12, 5, 14, 15]",
+        "[2, 11, 14, 15]",
+        "[2, 13, 14, 15]",
+        "[2, 3, 14, 15]",
+        "[4, 11, 14, 15]",
+        "[4, 13, 14, 15]",
+        "[4, 5, 14, 15]",
+        "[4, 9, 14, 15]",
+        "[8, 5, 14, 15]",
+        "[8, 9, 14, 15]"
+      ],
+      "unique_fetches": 1186,
+      "new_instruction_bytes": 64,
+      "evidence": [
+        "d1/next.json",
+        "d1/next.ppm"
+      ]
+    },
+    {
+      "milestone": "move",
+      "status": "visited",
+      "from_state": "play3",
+      "route": "18:right+b 5:right+a+b* 6:right+a* 70:right",
+      "observed_result": "Running past fruit, approaching monkey with balloon visible.",
+      "edits": "none after base",
+      "prg_contexts": [
+        "[0, 1, 14, 15]",
+        "[0, 13, 14, 15]",
+        "[10, 11, 14, 15]",
+        "[10, 13, 14, 15]",
+        "[10, 3, 14, 15]",
+        "[10, 9, 14, 15]",
+        "[12, 1, 14, 15]",
+        "[12, 11, 14, 15]",
+        "[12, 13, 14, 15]",
+        "[12, 3, 14, 15]",
+        "[12, 5, 14, 15]",
+        "[12, 9, 14, 15]",
+        "[2, 11, 14, 15]",
+        "[2, 13, 14, 15]",
+        "[2, 3, 14, 15]",
+        "[4, 11, 14, 15]",
+        "[4, 13, 14, 15]",
+        "[4, 5, 14, 15]",
+        "[4, 9, 14, 15]",
+        "[8, 11, 14, 15]",
+        "[8, 13, 14, 15]",
+        "[8, 5, 14, 15]",
+        "[8, 9, 14, 15]"
+      ],
+      "unique_fetches": 3613,
+      "new_instruction_bytes": 2102,
+      "evidence": [
+        "d1/move.json",
+        "d1/move.ppm"
+      ]
+    },
+    {
+      "milestone": "more",
+      "status": "visited",
+      "from_state": "move",
+      "route": "15:right+b 12:right* 68:right+a",
+      "observed_result": "Next terrain and enemy interaction, health falls to two.",
+      "edits": "none after base",
+      "prg_contexts": [
+        "[0, 1, 14, 15]",
+        "[0, 13, 14, 15]",
+        "[10, 11, 14, 15]",
+        "[10, 13, 14, 15]",
+        "[10, 3, 14, 15]",
+        "[10, 9, 14, 15]",
+        "[12, 1, 14, 15]",
+        "[12, 11, 14, 15]",
+        "[12, 13, 14, 15]",
+        "[12, 3, 14, 15]",
+        "[12, 5, 14, 15]",
+        "[12, 9, 14, 15]",
+        "[2, 11, 14, 15]",
+        "[2, 13, 14, 15]",
+        "[2, 3, 14, 15]",
+        "[4, 11, 14, 15]",
+        "[4, 13, 14, 15]",
+        "[4, 5, 14, 15]",
+        "[4, 9, 14, 15]",
+        "[8, 11, 14, 15]",
+        "[8, 13, 14, 15]",
+        "[8, 5, 14, 15]",
+        "[8, 9, 14, 15]"
+      ],
+      "unique_fetches": 3995,
+      "new_instruction_bytes": 2079,
+      "evidence": [
+        "d1/more.json",
+        "d1/more.ppm"
+      ]
+    },
+    {
+      "milestone": "clear",
+      "status": "attempted",
+      "from_state": "play3",
+      "route": "3* 150 3*",
+      "observed_result": "Bit 0 does not clear stage 0. $E63B maps it to bit 7.",
+      "edits": "$C8=01",
+      "prg_contexts": [
+        "[0, 1, 14, 15]",
+        "[0, 13, 14, 15]",
+        "[10, 11, 14, 15]",
+        "[10, 13, 14, 15]",
+        "[10, 3, 14, 15]",
+        "[10, 9, 14, 15]",
+        "[12, 1, 14, 15]",
+        "[12, 11, 14, 15]",
+        "[12, 13, 14, 15]",
+        "[12, 3, 14, 15]",
+        "[12, 5, 14, 15]",
+        "[12, 9, 14, 15]",
+        "[2, 11, 14, 15]",
+        "[2, 13, 14, 15]",
+        "[2, 3, 14, 15]",
+        "[4, 11, 14, 15]",
+        "[4, 13, 14, 15]",
+        "[4, 5, 14, 15]",
+        "[8, 11, 14, 15]",
+        "[8, 13, 14, 15]",
+        "[8, 9, 14, 15]"
+      ],
+      "unique_fetches": 2572,
+      "new_instruction_bytes": 29,
+      "evidence": [
+        "d1/clear.json",
+        "d1/clear.ppm"
+      ]
+    },
+    {
+      "milestone": "clear80",
+      "status": "visited",
+      "from_state": "play3",
+      "route": "4* 140 3*",
+      "observed_result": "Stage completion animation via $E4BE and pair 2 $B894.",
+      "edits": "$C8=80",
+      "prg_contexts": [
+        "[10, 11, 14, 15]",
+        "[10, 13, 14, 15]",
+        "[12, 13, 14, 15]",
+        "[12, 3, 14, 15]",
+        "[12, 5, 14, 15]",
+        "[12, 9, 14, 15]",
+        "[2, 13, 14, 15]",
+        "[2, 3, 14, 15]",
+        "[4, 11, 14, 15]",
+        "[4, 13, 14, 15]",
+        "[4, 5, 14, 15]",
+        "[4, 9, 14, 15]",
+        "[8, 13, 14, 15]",
+        "[8, 5, 14, 15]",
+        "[8, 9, 14, 15]"
+      ],
+      "unique_fetches": 2096,
+      "new_instruction_bytes": 302,
+      "evidence": [
+        "d1/clear80.json",
+        "d1/clear80.ppm"
+      ]
+    },
+    {
+      "milestone": "map",
+      "status": "visited",
+      "from_state": "clear80",
+      "route": "4:start 135 4*",
+      "observed_result": "Transition waiting through $B93B.",
+      "edits": "none after base",
+      "prg_contexts": [
+        "[4, 5, 14, 15]",
+        "[4, 9, 14, 15]",
+        "[8, 5, 14, 15]",
+        "[8, 9, 14, 15]"
+      ],
+      "unique_fetches": 321,
+      "new_instruction_bytes": 8,
+      "evidence": [
+        "d1/map.json",
+        "d1/map.ppm"
+      ]
+    },
+    {
+      "milestone": "map2",
+      "status": "visited",
+      "from_state": "map",
+      "route": "5:a 260 3*",
+      "observed_result": "Mirror cutscene after first area, before actual area menu.",
+      "edits": "none after base",
+      "prg_contexts": [
+        "[8, 9, 14, 15]"
+      ],
+      "unique_fetches": 462,
+      "new_instruction_bytes": 0,
+      "evidence": [
+        "d1/map2.json",
+        "d1/map2.ppm"
+      ]
+    },
+    {
+      "milestone": "stage6",
+      "status": "visited",
+      "from_state": "play3",
+      "route": "2* 112 25:right+b 5:right+a* 65:right",
+      "observed_result": "Castle under a star field. Gameplay HUD and movement, $06FE equals twice stage ID. See stage.log and stage25.log.",
+      "edits": "Buttons empty. $06FF=06, $C8=9F. Step 1 operation then PC=$E335 S=$FC in [12,13,14,15].",
+      "prg_contexts": [
+        "[12, 13, 14, 15]",
+        "[12, 3, 14, 15]",
+        "[12, 9, 14, 15]",
+        "[2, 13, 14, 15]",
+        "[2, 3, 14, 15]",
+        "[2, 9, 14, 15]",
+        "[8, 13, 14, 15]",
+        "[8, 3, 14, 15]",
+        "[8, 9, 14, 15]"
+      ],
+      "unique_fetches": 1218,
+      "new_instruction_bytes": 998,
+      "evidence": [
+        "d1/stage6.json",
+        "d1/stage6.ppm"
+      ]
+    },
+    {
+      "milestone": "stage3",
+      "status": "visited",
+      "from_state": "play3",
+      "route": "2* 112 25:right+b 5:right+a* 65:right",
+      "observed_result": "Vine forest. Gameplay HUD and movement, $06FE equals twice stage ID. See stage.log and stage25.log.",
+      "edits": "Buttons empty. $06FF=03, $C8=80. Step 1 operation then PC=$E335 S=$FC in [12,13,14,15].",
+      "prg_contexts": [
+        "[0, 1, 14, 15]",
+        "[0, 13, 14, 15]",
+        "[0, 9, 14, 15]",
+        "[12, 13, 14, 15]",
+        "[12, 3, 14, 15]",
+        "[12, 9, 14, 15]",
+        "[2, 13, 14, 15]",
+        "[2, 3, 14, 15]",
+        "[8, 1, 14, 15]",
+        "[8, 13, 14, 15]",
+        "[8, 9, 14, 15]"
+      ],
+      "unique_fetches": 1131,
+      "new_instruction_bytes": 11,
+      "evidence": [
+        "d1/stage3.json",
+        "d1/stage3.ppm"
+      ]
+    },
+    {
+      "milestone": "stage1",
+      "status": "visited",
+      "from_state": "play3",
+      "route": "2* 112 25:right+b 5:right+a* 65:right",
+      "observed_result": "Flower and trees. Gameplay HUD and movement, $06FE equals twice stage ID. See stage.log and stage25.log.",
+      "edits": "Buttons empty. $06FF=01, $C8=80. Step 1 operation then PC=$E335 S=$FC in [12,13,14,15].",
+      "prg_contexts": [
+        "[0, 1, 14, 15]",
+        "[0, 13, 14, 15]",
+        "[0, 9, 14, 15]",
+        "[12, 13, 14, 15]",
+        "[12, 3, 14, 15]",
+        "[12, 9, 14, 15]",
+        "[2, 13, 14, 15]",
+        "[2, 3, 14, 15]",
+        "[8, 1, 14, 15]",
+        "[8, 13, 14, 15]",
+        "[8, 9, 14, 15]"
+      ],
+      "unique_fetches": 1328,
+      "new_instruction_bytes": 0,
+      "evidence": [
+        "d1/stage1.json",
+        "d1/stage1.ppm"
+      ]
+    },
+    {
+      "milestone": "stage4",
+      "status": "visited",
+      "from_state": "play3",
+      "route": "2* 112 25:right+b 5:right+a* 65:right",
+      "observed_result": "Pink landscape with blade hazards. Gameplay HUD and movement, $06FE equals twice stage ID. See stage.log and stage25.log.",
+      "edits": "Buttons empty. $06FF=04, $C8=80. Step 1 operation then PC=$E335 S=$FC in [12,13,14,15].",
+      "prg_contexts": [
+        "[12, 13, 14, 15]",
+        "[12, 3, 14, 15]",
+        "[12, 9, 14, 15]",
+        "[2, 13, 14, 15]",
+        "[2, 3, 14, 15]",
+        "[2, 9, 14, 15]",
+        "[8, 13, 14, 15]",
+        "[8, 3, 14, 15]",
+        "[8, 9, 14, 15]"
+      ],
+      "unique_fetches": 1217,
+      "new_instruction_bytes": 14,
+      "evidence": [
+        "d1/stage4.json",
+        "d1/stage4.ppm"
+      ]
+    },
+    {
+      "milestone": "stage2",
+      "status": "visited",
+      "from_state": "play3",
+      "route": "2* 112 25:right+b 5:right+a* 65:right",
+      "observed_result": "Snowy mountains. Gameplay HUD and movement, $06FE equals twice stage ID. See stage.log and stage25.log.",
+      "edits": "Buttons empty. $06FF=02, $C8=80. Step 1 operation then PC=$E335 S=$FC in [12,13,14,15].",
+      "prg_contexts": [
+        "[0, 1, 14, 15]",
+        "[0, 13, 14, 15]",
+        "[0, 9, 14, 15]",
+        "[12, 13, 14, 15]",
+        "[12, 3, 14, 15]",
+        "[12, 9, 14, 15]",
+        "[2, 13, 14, 15]",
+        "[2, 3, 14, 15]",
+        "[8, 1, 14, 15]",
+        "[8, 13, 14, 15]",
+        "[8, 9, 14, 15]"
+      ],
+      "unique_fetches": 1328,
+      "new_instruction_bytes": 0,
+      "evidence": [
+        "d1/stage2.json",
+        "d1/stage2.ppm"
+      ]
+    },
+    {
+      "milestone": "stage5",
+      "status": "visited",
+      "from_state": "play3",
+      "route": "2* 112 25:right+b 5:right+a* 65:right",
+      "observed_result": "Cake platforms with flying enemy. Gameplay HUD and movement, $06FE equals twice stage ID. See stage.log and stage25.log.",
+      "edits": "Buttons empty. $06FF=05, $C8=80. Step 1 operation then PC=$E335 S=$FC in [12,13,14,15].",
+      "prg_contexts": [
+        "[12, 13, 14, 15]",
+        "[12, 3, 14, 15]",
+        "[12, 9, 14, 15]",
+        "[2, 13, 14, 15]",
+        "[2, 3, 14, 15]",
+        "[2, 9, 14, 15]",
+        "[8, 13, 14, 15]",
+        "[8, 3, 14, 15]",
+        "[8, 9, 14, 15]"
+      ],
+      "unique_fetches": 1342,
+      "new_instruction_bytes": 0,
+      "evidence": [
+        "d1/stage5.json",
+        "d1/stage5.ppm"
+      ]
+    },
+    {
+      "milestone": "castle",
+      "status": "visited",
+      "from_state": "play3",
+      "route": "134 10:right+a+b 3:right* 36:right",
+      "observed_result": "Castle approach at frame 1429, stage 6.",
+      "edits": "Buttons empty. $06FF=06, $C8=9F. Step 1 operation then PC=$E335 S=$FC in [12,13,14,15].",
+      "prg_contexts": [
+        "[2, 3, 14, 15]",
+        "[2, 9, 14, 15]",
+        "[8, 3, 14, 15]",
+        "[8, 9, 14, 15]"
+      ],
+      "unique_fetches": 775,
+      "new_instruction_bytes": 0,
+      "evidence": [
+        "d1/castle.json",
+        "d1/castle.ppm"
+      ],
+      "snapshot": "d1/castle.snap"
+    },
+    {
+      "milestone": "end1",
+      "status": "attempted",
+      "from_state": "castle",
+      "route": "4* 345 3*",
+      "observed_result": "Premature transition from inside NMI. $F0=08. Excluded from map evidence.",
+      "edits": "Keep right. Step 14 operations then PC=$E5F3 S=$FC.",
+      "prg_contexts": [
+        "[12, 13, 14, 15]",
+        "[12, 5, 14, 15]",
+        "[4, 13, 14, 15]",
+        "[4, 5, 14, 15]",
+        "[4, 9, 14, 15]",
+        "[8, 5, 14, 15]",
+        "[8, 9, 14, 15]"
+      ],
+      "unique_fetches": 1403,
+      "new_instruction_bytes": 0,
+      "evidence": [
+        "d1/end1.json",
+        "d1/end1.ppm"
+      ]
+    },
+    {
+      "milestone": "end2",
+      "status": "attempted",
+      "from_state": "end1",
+      "route": "6:start 380 3*",
+      "observed_result": "Stalled, only two fetch sites. Restored castle. Excluded.",
+      "edits": "none after base",
+      "prg_contexts": [
+        "[4, 5, 14, 15]"
+      ],
+      "unique_fetches": 2,
+      "new_instruction_bytes": 0,
+      "evidence": [
+        "d1/end2.json",
+        "d1/end2.ppm"
+      ]
+    },
+    {
+      "milestone": "finish",
+      "status": "visited",
+      "from_state": "castle",
+      "route": "3* 380 3*",
+      "observed_result": "Stage clear sequence using existing $0458=00.",
+      "edits": "Buttons empty. Step 8000 operations to PC=$A6A2, [4,5,14,15], $0D=FF. Set PC=$E5F3 S=$FC.",
+      "prg_contexts": [
+        "[12, 13, 14, 15]",
+        "[12, 5, 14, 15]",
+        "[4, 13, 14, 15]",
+        "[4, 5, 14, 15]",
+        "[4, 9, 14, 15]",
+        "[8, 5, 14, 15]",
+        "[8, 9, 14, 15]"
+      ],
+      "unique_fetches": 1760,
+      "new_instruction_bytes": 96,
+      "evidence": [
+        "d1/finish.json",
+        "d1/finish.ppm"
+      ]
+    },
+    {
+      "milestone": "finish2",
+      "status": "visited",
+      "from_state": "finish",
+      "route": "4:a 300 3*",
+      "observed_result": "Ending narration after Night Mayor collapses, curtain scene.",
+      "edits": "none after base",
+      "prg_contexts": [
+        "[6, 7, 14, 15]",
+        "[6, 9, 14, 15]",
+        "[8, 7, 14, 15]",
+        "[8, 9, 14, 15]"
+      ],
+      "unique_fetches": 540,
+      "new_instruction_bytes": 32,
+      "evidence": [
+        "d1/finish2.json",
+        "d1/finish2.ppm"
+      ]
+    },
+    {
+      "milestone": "credits",
+      "status": "visited",
+      "from_state": "finish2",
+      "route": "30:start 120:a 4* 200:b 4*",
+      "observed_result": "More ending text, still before staff list.",
+      "edits": "none after base",
+      "prg_contexts": [
+        "[6, 7, 14, 15]",
+        "[6, 9, 14, 15]",
+        "[8, 7, 14, 15]",
+        "[8, 9, 14, 15]"
+      ],
+      "unique_fetches": 725,
+      "new_instruction_bytes": 0,
+      "evidence": [
+        "d1/credits.json",
+        "d1/credits.ppm"
+      ],
+      "snapshot": "d1/credits.snap"
+    },
+    {
+      "milestone": "staff",
+      "status": "visited",
+      "from_state": "credits",
+      "route": "3* 186 4*",
+      "observed_result": "PROJECT KID KLOWN visible in staff roll. Stack includes staff routine return addresses.",
+      "edits": "Buttons empty. Step 1 operation, PC=$AD70 S=$F6 in [6,7,14,15] to call $B81A before reset.",
+      "prg_contexts": [
+        "[6, 7, 14, 15]",
+        "[6, 9, 14, 15]",
+        "[8, 7, 14, 15]",
+        "[8, 9, 14, 15]"
+      ],
+      "unique_fetches": 521,
+      "new_instruction_bytes": 6,
+      "evidence": [
+        "d1/staff.json",
+        "d1/staff.ppm"
+      ]
+    },
+    {
+      "milestone": "boss",
+      "status": "attempted",
+      "from_state": "castle",
+      "route": "4* 120 10:right+b 4:right+a* 54:right",
+      "observed_result": "Alternative defeat case reaches $C798 transition, black frame.",
+      "edits": "Buttons empty. Step 8000 operations to PC=$A6A2, [4,5,14,15], $0D=FF. $0458=3F, PC=$E5F3 S=$FC.",
+      "prg_contexts": [
+        "[0, 1, 14, 15]",
+        "[0, 5, 14, 15]",
+        "[0, 9, 14, 15]",
+        "[12, 13, 14, 15]",
+        "[12, 5, 14, 15]",
+        "[12, 9, 14, 15]",
+        "[4, 1, 14, 15]",
+        "[4, 13, 14, 15]",
+        "[4, 5, 14, 15]",
+        "[4, 9, 14, 15]",
+        "[8, 1, 14, 15]",
+        "[8, 13, 14, 15]",
+        "[8, 5, 14, 15]",
+        "[8, 9, 14, 15]"
+      ],
+      "unique_fetches": 2332,
+      "new_instruction_bytes": 355,
+      "evidence": [
+        "d1/boss.json",
+        "d1/boss.ppm"
+      ]
+    },
+    {
+      "milestone": "boss2",
+      "status": "attempted",
+      "from_state": "boss",
+      "route": "25:right 3:b* 80",
+      "observed_result": "Still waiting in transition. Jump omitted a real return context. No boss identification.",
+      "edits": "none after base",
+      "prg_contexts": [
+        "[4, 5, 14, 15]",
+        "[4, 9, 14, 15]",
+        "[8, 5, 14, 15]",
+        "[8, 9, 14, 15]"
+      ],
+      "unique_fetches": 386,
+      "new_instruction_bytes": 7,
+      "evidence": [
+        "d1/boss2.json",
+        "d1/boss2.ppm"
+      ]
+    },
+    {
+      "milestone": "arena",
+      "status": "visited",
+      "from_state": "castle",
+      "route": "4* 180 12:right+b 4:right+a* 80:right",
+      "observed_result": "Forest arena with bouncing ball. $7CAD=00 before entry, $7CA8 and $7CAE turn FF, stage resets to zero. Synthetic return resumes at $E4BB, so later state is artificial.",
+      "edits": "Buttons empty. Step 8000 operations to PC=$A6A2, [4,5,14,15], $0D=FF. PC=$BA5E S=$FA. Write $01FB=BA, $01FC=E4 to resume through $E4BB.",
+      "prg_contexts": [
+        "[0, 1, 14, 15]",
+        "[0, 13, 14, 15]",
+        "[10, 11, 14, 15]",
+        "[10, 13, 14, 15]",
+        "[10, 3, 14, 15]",
+        "[10, 9, 14, 15]",
+        "[12, 1, 14, 15]",
+        "[12, 11, 14, 15]",
+        "[12, 13, 14, 15]",
+        "[12, 3, 14, 15]",
+        "[12, 5, 14, 15]",
+        "[12, 9, 14, 15]",
+        "[2, 11, 14, 15]",
+        "[2, 13, 14, 15]",
+        "[2, 3, 14, 15]",
+        "[4, 11, 14, 15]",
+        "[4, 13, 14, 15]",
+        "[4, 5, 14, 15]",
+        "[4, 9, 14, 15]",
+        "[8, 11, 14, 15]",
+        "[8, 13, 14, 15]",
+        "[8, 5, 14, 15]",
+        "[8, 9, 14, 15]"
+      ],
+      "unique_fetches": 4188,
+      "new_instruction_bytes": 816,
+      "evidence": [
+        "d1/arena.json",
+        "d1/arena.ppm"
+      ],
+      "snapshot": "d1/arena.snap"
+    },
+    {
+      "milestone": "fight",
+      "status": "visited",
+      "from_state": "arena",
+      "route": "20:right+b 8:right+a* 35:right 16:up+b 4:up* 45",
+      "observed_result": "Bouncing ball airborne, player at right edge after running and throwing.",
+      "edits": "none after base",
+      "prg_contexts": [
+        "[0, 1, 14, 15]",
+        "[0, 13, 14, 15]",
+        "[10, 11, 14, 15]",
+        "[10, 13, 14, 15]",
+        "[10, 3, 14, 15]",
+        "[10, 9, 14, 15]",
+        "[12, 1, 14, 15]",
+        "[12, 11, 14, 15]",
+        "[12, 13, 14, 15]",
+        "[12, 3, 14, 15]",
+        "[12, 5, 14, 15]",
+        "[12, 9, 14, 15]",
+        "[2, 11, 14, 15]",
+        "[2, 13, 14, 15]",
+        "[2, 3, 14, 15]",
+        "[4, 11, 14, 15]",
+        "[4, 13, 14, 15]",
+        "[4, 5, 14, 15]",
+        "[4, 9, 14, 15]",
+        "[8, 11, 14, 15]",
+        "[8, 13, 14, 15]",
+        "[8, 5, 14, 15]",
+        "[8, 9, 14, 15]"
+      ],
+      "unique_fetches": 4287,
+      "new_instruction_bytes": 643,
+      "evidence": [
+        "d1/fight.json",
+        "d1/fight.ppm"
+      ]
+    },
+    {
+      "milestone": "Unvisited branches",
+      "status": "deferred",
+      "route": "Possible bonus entry $EDA8 with A=0 after setting $0117, and normal menu through $E330 with negative $C8.",
+      "observed_result": "All seven stage settings, one boss arena, story completion and staff roll sampled. Bonus, menu choices and full final fight unresolved. No direct link to residuals identified.",
+      "evidence": [
+        "investigation.md"
+      ]
+    },
+    {
+      "milestone": "Bonus board",
+      "status": "visited",
+      "from_state": "play3",
+      "route": "2* 165 4:right* 9:b* 5* 39 3*",
+      "edits": "Clear buttons, C8=80, 0117=03, one operation [12,13,14,15], S=FC PC=E4D7",
+      "observed_result": "Artificial entry via completion call. Board loaded but B early, attempts still 3.",
+      "evidence": [
+        "redirect/r1a/test_routes.py",
+        "redirect/r1a/results",
+        "redirect/r1a/bonus.ppm",
+        "redirect/r1a/bonus.json",
+        "redirect/r1a/allchecks"
+      ]
+    },
+    {
+      "milestone": "Bonus shot",
+      "status": "visited",
+      "from_state": "play3",
+      "route": "2* 245 4:right* 14:b* 5* 39 3*",
+      "edits": "Clear buttons, C8=80, 0117=03, one operation [12,13,14,15], S=FC PC=E4D7",
+      "observed_result": "Artificial. Charge and release $8733/$8757 pair 3. $80 03 to 02, $84 02 to 03, $85 0F to 07. Projectile visible.",
+      "evidence": [
+        "redirect/r1a/shoot.py",
+        "redirect/r1a/shotlog",
+        "redirect/r1a/shot.ppm",
+        "redirect/r1a/shot.json",
+        "redirect/r1a/allchecks"
+      ]
+    },
+    {
+      "milestone": "Map confirmation",
+      "status": "visited",
+      "from_state": "play3",
+      "route": "2* 245 3* 4:a* 170 4:right+b*",
+      "edits": "Clear buttons, C8=80, one operation [12,13,14,15], S=FC PC=E330",
+      "observed_result": "Artificial. menuearly.ppm shows map. Pair 3 $9156 and stage 01 after A. Transition in progress.",
+      "evidence": [
+        "redirect/r1a/test_routes.py",
+        "redirect/r1a/results",
+        "redirect/r1a/menu.ppm",
+        "redirect/r1a/menu.json",
+        "redirect/r1a/allchecks"
+      ]
+    },
+    {
+      "milestone": "Final arena prelude",
+      "status": "attempted",
+      "from_state": "castle",
+      "route": "4* 415 12:right+b 4:right+a* 65:right 6:up+b*",
+      "edits": "Clear buttons, 8000 operations to A6A2 [4,5,14,15], 0428=90 01FB=BA 01FC=E4 S=FA PC=C798",
+      "observed_result": "Artificial. Black during prelude wait. Separate $7CAD write in arena.py rejected before execution, see plan.md.",
+      "evidence": [
+        "redirect/r1a/final.py",
+        "redirect/r1a/finalog",
+        "redirect/r1a/finalarena.ppm",
+        "redirect/r1a/finalarena.json",
+        "redirect/r1a/allchecks"
+      ]
+    },
+    {
+      "milestone": "Final encounter with prelude skipped",
+      "status": "visited",
+      "from_state": "castle",
+      "route": "4* 135 12:right+b 4:right+a* 65:right 6:up+b*",
+      "edits": "Clear buttons, 8000 operations to A6A2 [4,5,14,15], 0428=90 01FB=BA 01FC=E4 S=FA PC=C7B9",
+      "observed_result": "Artificial. Resumed after transition call. Entry and gameplay $E4BB and $9A55 fetched. Actor class $38 in slot zero, active arena and player movement with attack input. Graphics incomplete after skipping setup. No claim of full fight or observed individual inline calls.",
+      "evidence": [
+        "redirect/r1a/skip.py",
+        "redirect/r1a/skiplog",
+        "redirect/r1a/inline3.ppm",
+        "redirect/r1a/inline3.json",
+        "redirect/r1a/allchecks"
+      ]
+    }
+  ]
+}

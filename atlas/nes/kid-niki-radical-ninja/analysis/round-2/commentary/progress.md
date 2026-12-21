@@ -1,0 +1,7 @@
+# Round 2 commentary · pass 002
+
+Current-source readability complete. [Inventory](review.json) covers all 1,837 regions and 2,549 units, with 62,831 code bytes and 199,326 other classified bytes. No deferred classified ranges. Three unknown bytes have [individual notes](uncertainties.md). [Final editorial review](editorial-audit.md) and [audit](audit.json) passed after reconciling source locations, task handlers and sprite structures. Classification remains incomplete.
+
+Both current map and state changed from the [preserved round 1 baseline](../analysis/round-1/commentary/progress.md). Matched every prior instruction against the new physical layout and mnemonic, retained valid names and prose, and revisited split boundaries, references and inherited helpers. The source covers 92 new dispatch slices, 90 bank descriptors, [spawn lists](source/game.asm#L30562), [task selection](source/game.asm#L34181), [nested scan exits](source/game.asm#L41081), the [corrected motion tail](source/game.asm#L27341) and [scene return](source/game.asm#L11579). Shared RAM aliases describe the local role. The [R1 handoff](../analysis/redirect/r1/handoff.md) documents the supporting checks.
+
+[Verification](verification.json) rebuilt byte-identically against input/game.nes. Source SHA-256 e330c817a9eedf9565fd646e51ea1c8bf98a5565db0c66299736a232426d0e47. Refreshed [reading copy](reading-after.asm) afterward. [Assembly](source/game.asm) is authoritative. Local editor2 scripts record the pass and would overwrite subsequent manual work if rerun.

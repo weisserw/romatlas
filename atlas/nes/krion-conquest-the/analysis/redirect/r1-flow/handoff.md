@@ -1,0 +1,4 @@
+
+### Round 1 redirect handoff
+
+Input and output pass-001 unchanged. 21,765 code and 173,042 data bytes classified, 67,353 unknown. [Ledger](redirect/r1-flow/ledger.json) and [research](redirect/r1-flow/research.md) cover [ready leads](leads.json) R1-bounds, R1-flow and R1-assets. Review [proposals](redirect/r1-flow/candidates.json) together. Static only, zero accepted here. Remove PRG8 [72350,72353) false code before reviewing six bounds bytes. 25,647 new code and 41,703 new data bytes proposed plus the three retyped. If all accepted, R1-tails leaves [46658,46659) and [73742,73744) ambiguous. No decisive target or table contract for those fragments. Existing [scenarios](scenarios.json) cover major stages, boss and ending with artificial shortcuts. No new runtime edits. [Toolkit report](toolkit-issues.md) — no toolkit issues found. Next independent disassembly review, verification and full commentary.

@@ -1,0 +1,5 @@
+# Pass 005 interpretation limits
+
+[Five remaining single bytes](../analysis/d5/unknown.tsv) have local source notes. The two script jumps at $48B9C and $5E119 and transfer tails at $782AE and $782BD leave possible independent returns. At $78DF7 a native return after the script loop and detached script material remain possible. See [comparison and alternate-entry checks](../analysis/d5/handoff.md). No new discriminator emerged from the commentary. The adjacent column transfers explain the repetition of the wrappers but cannot distinguish a retained exit from a separator.
+
+The new data at $316A9 and $7F8F7 matches displaced instruction fragments. The byte at $80009 precedes the vectors. Their original purpose remains uncertain. The scene digits have no visible upper clamp on tens in IncrementSceneCounter. The first ten pairs fit decimal display, with no assumption of wrap at 100. See [prior limits](../analysis/round-5/commentary/uncertainties.md) for the script and bank dependencies. Its three earlier questions about those new data ranges are superseded by pass 005.

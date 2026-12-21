@@ -1,0 +1,8 @@
+# Round 3 questions
+
+[Prior investigation](../analysis/round-3/commentary/uncertainties.md) and [boundary checks](../analysis/d3/handoff.md) use physical file offsets including the header. Names below refer to [local assembly](source/game.asm).
+
+* The earlier gap at $68B80 belongs to SelectSpecialArea starting at $68B7F. Check callers separately. The fifteen far choices end before this code. PrepareTimedEffect at $47361 and TickChoiceEffect at $47364 are distinct callback starts after 22 local choices. Inspect unresolved command sequences near $298AF, $2A497, $2E534 and $2F069 with the native argument lengths and stop at corroborated entries. The overlap at $58D82 does not prove a fifth destination.
+* The command at $5D5A5 writes eight to transitionRequest. Check selection of the preceding script during the last encounter. Artificial credits establish the downstream handling separately.
+* For InstallDirectionCallback, DispatchVerticalSign, GuardSlotResponse and DispatchByPhase, follow producers before bounding the split address planes near $46860, $4BA27, $56420 and $572B0. InvokeAnimationTarget near $4575C needs the specific list pointer as well as its index. Script and callback names in the two switchable windows assume a compatible mapping and do not identify an observed caller.
+* Scene and particle scratch overlap other roles. Verify lifetimes in each scene before treating aliases as permanent structures. Neighboring bytes around frame and audio records retain the narrower data claims from earlier rounds. The remaining [unknown intervals](../analysis/d3/unknown.tsv) have no implied instruction or record boundaries.

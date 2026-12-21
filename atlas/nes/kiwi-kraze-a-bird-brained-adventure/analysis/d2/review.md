@@ -1,0 +1,18 @@
+# Disassembly 2
+
+Reused [redirect observations](../redirect/r1/review.md), [source](../../commentary/source/game.asm), [routes](../scenarios.json), [map and preset checks](../redirect/r1/tables.txt) and pass-001. [Application and independent tests](apply.py) load frozen pass-001 for deterministic replay. All new claims Static, high confidence in structure only. No new fetches. No rerun indicated unless conflicting evidence emerges.
+
+* R1-BURST verified. At fixed $CC96 the three bytes bridge the partner tail JMP and single-capacity entry exactly. The $CCA5 join discards old X, uses $32 and does not need carry or the slot stashed on allocation success. For a pending record with positive count and one member to account for this preserves the return stack with both zero and nonzero outcomes. The partner tail itself returns, so no entry inferred from it.
+* R1-COLUMN verified. Both BCC targets equal the corresponding JMP targets. Compare the two advance blocks through the live right return, identical except target operands. Left path has a redundant RTS before $EA45 independently called by scroll logic. Neither normal loop needs to reach $EA44.
+* R1-SCORE verified as generic data. BPL at $FC8F uses -9 to reach $FC88. F7 60 twice, exactly one branch, then 620 FF. The only raw FC92 word is at file 18B1D inside sprite storage. Standalone return at FC93 would split the doubled suffix without independent evidence.
+* R1-DEMO verified. DemoAddressHi selection, low reset, odd-frame advance, buffered read to DemoPad and later ASL of that byte support four 1024-byte recordings. Checked each page diversity and all following 28672 FF. No intended fill or writable CHR claim.
+* R1-CLOCK verified. Followed $AFAA loads and $A000 countdown, independently located MapWidth source. $ADFB uses every field and all 32 destination IDs fit. Reused preset 7 and 29 results for edited restore, distinct from bank 12 temporary loads.
+* R1-MAPS verified. Reproduced tables.txt exactly. Checked all 28 widths, row bounds, adjacent origins and three low-diversity extensions against prior intervals. $FAA3 uses byte stride. Checked all four quarter-square planes against page selectors and arithmetic. Verified all six packed commands including zero skip and $8C03 low alias. Pre-logo mixed data remains generic.
+
+## Residual tests
+
+R1-RET remains blocked. New exact suffix test over PRG bytes, searching 12 down to 3 preceding bytes. At 1DE81 the longest match is six bytes from 1D61C followed by BD. At 1DEFA six bytes from 1D2C1 and 1DA85 are followed by A5 and 09. At 18F4C no repeated three-byte JMP. The matches support shared tails ending before the disputed returns. They fail to distinguish redundant code from intervening bytes. Stacked DE71 and DEEA select the next byte. Revisit if an independent entry or inclusive template surfaces.
+
+R1-NOISE remains blocked. Both sequences BEQ +7, STA absolute, LDA absolute, 2C, LDA absolute have identical branch geometry at 14A7A and 14C10. No other 2C AD in PRG provides a working model. Strong evidence for an attempted skip, but decoding the alternate path still leaves 07 and diverges, and overlapping ordinary loads cannot be retained as full instructions in a second view. See [NES-001](../toolkit-issues.md). A nonzero hold injection cannot decide the structural representation.
+
+Reused ordinary movement and combat, five world groups, ship, boss and ending edits and bonus preset trials. No new gameplay trigger for these five bytes from the stream model or dispatch tables. No reason to repeat earlier input trials or force isolated returns. Handoff for independent commentary and redirect review.

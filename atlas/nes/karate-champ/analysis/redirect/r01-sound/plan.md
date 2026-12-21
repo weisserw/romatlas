@@ -1,0 +1,2 @@
+# Pass-001, redirect 1
+Prior [barriers](../../investigation.md) are missing direct references. Compare JMP slots and RAM writes, then parser stack and cursor contracts, candidate separators and alignment. Check split pointers and RTS variants. A self-contained ABI or data layout discriminating stub vs literal or zero vs instruction could support a Static proposal. Stop where only lack of callers or forced PC changes remain. Review independent commentary gaps against the exact complement, including possible indirect flow.

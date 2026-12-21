@@ -1,0 +1,9 @@
+# Round 1 commentary
+
+Pass-001 supplied 32,554 code bytes, 229,600 classified non-code bytes and six unresolved bytes. All 796 scaffold entries were reviewed. The 1,369 unit fragments track 1,068 named entries and structures, including the five unresolved intervals. Fragments retain the owning routine name across evidence boundaries. No classified source range is deferred.
+
+The buildable [source](source/game.asm) covers all eight PRG pairs, the header and sixteen CHR banks. The initializers, frame loop, camera, map expansion, projectile and platform contracts, boss states, menu, cinema, title, sequencer, samples and image boundaries have local notes. Handler words use actual entry labels. RAM aliases distinguish the menu, cinema and object workspaces. View constants retain the CPU address of data in each selected bank. Record fields, command selectors, mapper registers, pads and branch targets are named. Uncertain table contents and gameplay interpretations are described by mechanism.
+
+Review compared the phase-one evidence, instruction paths and indexed reads with table consumers. The pickup conversions were corrected against the contact handler, scene transfer helpers against their call sites and several branch labels against the flags actually tested. [Uncertainties](uncertainties.md) records limits and questions. Keep the source tree as the maintained copy. Analysis scripts outline.py, editnotes.py, touchnotes.py and polishnotes.py plus guides and branchguide document this one-time edit sequence. They assume their original input states and should not be reapplied to later source.
+
+The first full edit, corrections and final review all passed byte-identical rebuilds. The final [verification](verification.json) records the source and ROM hashes. The [reading copy](reading-after.asm) was refreshed afterwards. Editorial acceptance remains pending. No map changes or new classification claims.

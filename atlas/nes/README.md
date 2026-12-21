@@ -4,7 +4,7 @@ ROMAtlas aims to reverse engineer every Nintendo Entertainment System game relea
 
 Use your own iNES or NES 2.0 image. The 16-byte header can differ as long as the game data after it and the cartridge layout match.
 
-**285 games**
+**304 games**
 
 Each archive contains reverse-engineered metadata for generating a complete, annotated 6502 assembly listing. ROMAtlas verifies that the source rebuilds the original ROM byte for byte. Individual routines and data structures may still have open questions.
 
@@ -16,7 +16,7 @@ Each archive contains reverse-engineered metadata for generating a complete, ann
 
 Titles are sorted without leading articles.
 
-[0–9](#09) · [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#g) · [H](#h) · [I](#i) · [J](#j) · [L](#l) · [M](#m) · [R](#r)
+[0–9](#09) · [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#g) · [H](#h) · [I](#i) · [J](#j) · [K](#k) · [L](#l) · [M](#m) · [R](#r)
 
 ## 0–9
 
@@ -308,6 +308,27 @@ Titles are sorted without leading articles.
 - [Joe & Mac](joe-mac-caveman-ninja/README.md)
 - [John Elway's Quarterback](john-elway-s-quarterback/README.md)
 - [Jordan vs. Bird: One on One](jordan-vs-bird-one-on-one/README.md)
+- [Journey to Silius](journey-to-silius/README.md)
+- [Joust](joust/README.md)
+
+## K
+
+- [Kabuki: Quantum Fighter](kabuki-quantum-fighter/README.md)
+- [Karate Champ](karate-champ/README.md)
+- [The Karate Kid](karate-kid-the/README.md)
+- [Karnov](karnov/README.md)
+- [Kick Master](kick-master/README.md)
+- [Kickle Cubicle](kickle-cubicle/README.md)
+- [Kid Klown in Night Mayor World](kid-klown/README.md)
+- [Kid Kool and the Quest for the Seven Wonder Herbs](kid-kool-and-the-quest-for-the-7-wonder-herbs/README.md)
+- [Kid Niki: Radical Ninja](kid-niki-radical-ninja/README.md)
+- [King's Knight](king-s-knight/README.md)
+- [Kings of the Beach](kings-of-the-beach/README.md)
+- [Kirby's Adventure](kirby-s-adventure/README.md)
+- [Kiwi Kraze: A Bird-Brained Adventure!](kiwi-kraze-a-bird-brained-adventure/README.md)
+- [KlashBall](klash-ball/README.md)
+- [Knight Rider](knight-rider/README.md)
+- [The Krion Conquest](krion-conquest-the/README.md)
 
 ## L
 
@@ -340,6 +361,7 @@ Titles are sorted without leading articles.
 - [Metal Mech: Man & Machine](metal-mech-man-machine/README.md)
 - [Metal Storm](metal-storm/README.md)
 - [Michael Andretti's World GP](michael-andretti-s-world-grand-prix/README.md)
+- [Muppet Adventure: Chaos at the Carnival](jim-henson-s-muppet-adventure-chaos-at-the-carnival/README.md)
 
 ## R
 

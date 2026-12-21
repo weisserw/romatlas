@@ -1,0 +1,7 @@
+# Round 1 redirect
+
+Unchanged pass-001, [commentary input](round-1-commentary.md). All 131,088 bytes classified (44,469 code and 86,619 non-code). Empty residual in every bank and header. Zero proposed or newly accepted bytes. [Leads](../leads.json) has no incoming, added, updated or ready IDs. No disassembly cycle indicated. Coordinator editorial and verification gates remain.
+
+[Review](../redirect/r1-closure/review.md) checks direct and indirect targets, bank assumptions, packed graphics, nine audio headers and credits. 35 direct pattern calls use immediate selectors 0–3 or 5–12. Conditional selector 30 would copy across code, without supporting reclassification. Three counted loops could exit into the following audio header. Uninterrupted playback and exhaustive command reachability remain unproven. No conflicting structural target. Uncertain game terminology, packed subformats and original trailer purpose offer no supported change. [Toolkit report](../toolkit-issues.md) — no toolkit issues found.
+
+[Scenarios](../scenarios.json) include ordinary court play and League selection. Extended the artificial victory shortcut through the rating sequence. [Frame 7041](../redirect/r1-closure/credits.png) shows rotating programmer credits, [sample](../redirect/r1-closure/sample.json) confirms credit code in banks 4/5. No natural season, entire roll or two-player completion claimed. Further permutations have diminishing structural value. 23G free, prior scratch 196K.

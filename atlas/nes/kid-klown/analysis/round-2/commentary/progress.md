@@ -1,0 +1,7 @@
+# Round 2 commentary on pass-002
+
+Both frozen inputs changed. Preserved [round 1](../analysis/round-1/commentary/progress.md) in full before preparing this baseline. [Carry checks](../analysis/c2carry.py) compared the generated assembly, physical ranges, entry identities, views and evidence. Reviewed both changed records and their consumers in [source](source/game.asm). Updated all locations. All 1,432 entries and 2,090 units cover [0,262160) in physical order with no deferred readability ranges. Scope includes 22,727 instruction starts, header, PRG data and 16 CHR groups. Three bytes still unknown. See [limits](uncertainties.md).
+
+The jump at file 105058 now names its reversal destination. PlaceBalloonLeftOfPlayer uses the slot comparison rather than a shared scratch name. ShowNextFinishPose loops over Y and the final hold uses an immediate. Added detail to longer helpers across the listing, including [horizontal margins](source/game.asm#L21113) and [row conversion](source/game.asm#L26065).
+
+[Fresh verification](verification.json) passed byte-identically with SHA-256 eb4eeef5ae2e97951ef49a50666b03d673253f865f913a85ae10043face33347. [Reading copy](reading-after.asm) refreshed. Map and state match their new baselines. Disk free 23 GiB. [Final editorial review](editorial-audit.md) clarified the balloon speed test and early return. The [audit](audit.json) passed with a fresh byte-identical rebuild and refreshed reading copy. No deferred ranges.

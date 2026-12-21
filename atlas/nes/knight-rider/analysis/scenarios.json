@@ -1,0 +1,228 @@
+[
+  {
+    "session": "pass1",
+    "engine": "run.py serve, emulator.start, step unit frame max_operations 100000000 timeout_ms 60000, emulator.input port 1 buttons array replaces full state. Each number without buttons means released. T marks trace enabled (capacity zero, kinds BankSwitch), otherwise off. P writes one hex RAM byte via emulator.memory.write. Named saves and loads are in-session only. Aggregate addresses in pass1/*.json.",
+    "sequence": [
+      "T114 then 595",
+      "save title",
+      "P0676=80",
+      "T11",
+      "240",
+      "T14",
+      "104",
+      "start 5",
+      "10",
+      "T start 5",
+      "T6",
+      "95",
+      "save mission",
+      "start 5",
+      "70",
+      "a 200",
+      "save select",
+      "P0677=0d",
+      "up 3",
+      "start 5",
+      "90",
+      "step operation 1 max_operations 5000 timeout_ms 5000",
+      "save shop",
+      "a 8",
+      "start 5",
+      "60",
+      "start 5",
+      "30",
+      "save upgrade",
+      "a 5",
+      "10",
+      "a 5",
+      "T start 5",
+      "T7",
+      "b 75",
+      "save road",
+      "a up 130",
+      "T a b up right 6",
+      "T start 3",
+      "T up left a b select 4",
+      "T start 4",
+      "a b up 70"
+    ],
+    "notes": "Initial traced request for 160 timed out at frame 114 cycle 3414802. For exact resume step to cycle 3414802. Early single button/pressed fields were ignored and are represented as released. Title frame 709, upgrade frame 1680. After title patch treat all as artificial. Scene 4 road and laser.",
+    "branches": [
+      [
+        "load upgrade",
+        "P0498=0e",
+        "a 5",
+        "10",
+        "a 5",
+        "start 5",
+        "198",
+        "save late",
+        "a up 65",
+        "save late2",
+        "P04a3=01",
+        "T a up 8",
+        "a up 320",
+        "save traffic",
+        "P0485=00",
+        "a 25",
+        "P0516=fc",
+        "T a up 16",
+        "a up 100",
+        "save boss",
+        "T a b 6"
+      ],
+      [
+        "load traffic",
+        "P04a0=60",
+        "P04a3=00",
+        "P04a4=00",
+        "T12",
+        "240",
+        "dump all.json"
+      ],
+      [
+        "trace.clear",
+        "reset",
+        "T select 17",
+        "180",
+        "dump end.json"
+      ]
+    ],
+    "results": "Scene 18 road, traffic then truck encounter. Alternate flag attempt showed out of gas, not success. Reset Select scene 19 ending confirmed, server retained artificial provenance."
+  },
+  {
+    "session": "natural from emulator.start, default trace config except enabled toggled for T, trace.clear before start",
+    "sequence": [
+      "944",
+      "start 5",
+      "10",
+      "T start 6",
+      "330",
+      "start 4",
+      "202",
+      "a 5",
+      "10",
+      "a 5",
+      "T start 6",
+      "a up 193",
+      "10",
+      "a 5",
+      "10",
+      "a 5",
+      "T start 8",
+      "50"
+    ],
+    "result": "scene 4 at frame 1808, road dashboard, no RAM edits"
+  },
+  {
+    "session": "redirect r1 Drive, pass1/r.py from fresh start, trace off except T as in pass1. routes.txt logs after initial 944 give frames and buttons, emulator.state and hex RAM 518,657,647,498,4a0,648,645. P writes hex CPU RAM. Drive snapshot before edits. T aggregate analysis.contexts 1591 keys, aggregate dropped 0, detail dropped 24.",
+    "sequence": [
+      "944",
+      "save title",
+      "select 5",
+      "10",
+      "start 6",
+      "330",
+      "start 5",
+      "202",
+      "a 5",
+      "10",
+      "a 5",
+      "start 6",
+      "a up 193",
+      "10",
+      "a 5",
+      "10",
+      "a 5",
+      "start 8",
+      "a up 100",
+      "save drive",
+      "P0485=00",
+      "a up 26",
+      "P0516=fc",
+      "T a up 12",
+      "330",
+      "380",
+      "460",
+      "start 6",
+      "145",
+      "185",
+      "260"
+    ],
+    "result": "Drive mode 80, scene 4 road. Artificial from frame 1859, stage clear 20 by 1897, seconds left 1 at 3067, briefing stage index 1 by 3403."
+  },
+  {
+    "checklist": [
+      {
+        "milestone": "Mission title, briefing, upgrades, first road",
+        "route": "session 1 (zero-based)",
+        "result": "Scene 4 frame 1808 without edits",
+        "status": "visited",
+        "evidence": [
+          "pass1/natural.json",
+          "progress.md"
+        ]
+      },
+      {
+        "milestone": "Weapon and pause shortcut",
+        "route": "session 0 sequence",
+        "result": "Laser, no immediate boss",
+        "status": "visited",
+        "evidence": [
+          "pass1/all.json",
+          "gameplay.md"
+        ]
+      },
+      {
+        "milestone": "Final course and boss",
+        "route": "session 0 branch 0",
+        "result": "Scene 18, traffic then truck with A+B",
+        "status": "visited",
+        "evidence": [
+          "pass1/all.json",
+          "progress.md"
+        ]
+      },
+      {
+        "milestone": "Mission success shortcut",
+        "route": "session 0 branch 1",
+        "result": "Out of gas failure",
+        "status": "attempted",
+        "evidence": [
+          "pass1/all.json",
+          "progress.md"
+        ]
+      },
+      {
+        "milestone": "Ending",
+        "route": "session 0 branch 2",
+        "result": "Scene 19 congratulations via reset Select",
+        "status": "visited",
+        "evidence": [
+          "pass1/end.json",
+          "gameplay.md"
+        ]
+      },
+      {
+        "milestone": "Drive and stage completion",
+        "route": "session 2",
+        "result": "Stage 0 to 1 via Drive bonus",
+        "status": "visited",
+        "evidence": [
+          "redirect/r1/routes.txt",
+          "redirect/r1/drive.json"
+        ]
+      },
+      {
+        "milestone": "Remaining course permutations and full ending via campaign",
+        "route": "shared StartRoad and AdvanceStage",
+        "result": "Representative first and final road, arrival and ending already covered. No distinct boundary question for further permutations.",
+        "status": "deferred",
+        "evidence": [
+          "redirect/r1/handoff.md",
+          "../commentary/source/game.asm"
+        ]
+      }
+    ]
+  }
+]

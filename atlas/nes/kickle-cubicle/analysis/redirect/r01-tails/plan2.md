@@ -1,0 +1,1 @@
+Prior direct skip to 93AB missed FB request and 81 reply. Reuse p1/ending.py and cinema recipes as anchors. Continue bank 7 dialogue with timed face presses for up to 4500 frames, testing scene transitions FE/FD/FC/FB/81/scroll and Special invitation. Inspect PC and reply before deciding whether dependent state still missing. Stop on persistent waits or successful transition.

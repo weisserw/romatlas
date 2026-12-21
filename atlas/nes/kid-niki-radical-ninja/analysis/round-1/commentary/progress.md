@@ -1,0 +1,7 @@
+# Round 1 commentary · pass 001
+
+Current-source review complete. [Source](source/game.asm) and [reading copy](reading-after.asm) cover 37,825 code bytes and 174,985 other classified bytes. [Inventory](review.json) retains 1,207 regions, including 170 explained gaps totaling 49,350 bytes, and 1,281 units. No remaining classified intervals deferred. The baseline has no prior commentary to carry. Editorial audit remains pending.
+
+Reviewed the fixed window, scene and stage copies, spawn and actor routines, all reset aliases, data formats and remaining boundaries. [Bank calls](source/game.asm#L1846), [stream expansion](source/game.asm#L2971), [staggered patch paths](source/game.asm#L15080), [endpoint joins](source/game.asm#L19220), [spawn records](source/game.asm#L24841) and [240-pixel vertical pages](source/game.asm#L25565) illustrate the scope. Shared branch destinations use common outcomes, including separate round-five restart and timed patch paths. Operand names describe recurring use. Phase-specific meanings of shared fields and game identities remain tentative.
+
+[Final verification](verification.json) rebuilt byte-identically against input/game.nes. Source SHA-256 74b092f046fa03596cf49694edcda44d25a3640de4d36d1e7d04fb0aa11f7953. Reading copy refreshed after verification. [Open questions](uncertainties.md) remain for redirect. Assembly is authoritative. The local analysis/editor helpers describe first-pass editing against the frozen baseline and must not be rerun over later edits.

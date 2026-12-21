@@ -1,0 +1,23 @@
+# R1-tails rejection review, pass-002
+
+[Plan](plan.md), [current state](../../state.json), [exact complement and comparison](ledger.json) from [check.py](check.py), [ROM](../../../input/game.nes). File intervals include the header. Map matches [pass-002](../../../maps/pass-002.json) by region. The prior [flow](../r1-flow/research.md) and [edges](../r1-flow/edges.json) do not supply either entry. This limits known routes only. The alternate-slot and exit checks below address possible independent structure.
+
+## PRG5
+
+[46658,46659), $9632 in [5,11,14,15] for this scene. [ReverseBouncerScene](../../../commentary/source/game.asm#L4952) completes 16 slots then JMP $96BD. [DrawBouncers](../../../commentary/source/game.asm#L5066) saves three fields and [restores](../../../commentary/source/game.asm#L5142) them before RTS, so the return goes through the caller's stack. No PC is pushed by JMP. The following [BounceVertical](../../../commentary/source/game.asm#L4985) is called at $9633. Thus this $60 cannot complete the jump path.
+
+Strongest code hypothesis is a redundant return retained after converting JSR to JMP. Three [same-target](../../../commentary/source/game.asm#L4451) [JSR](../../../commentary/source/game.asm#L4540) [exits](../../../commentary/source/game.asm#L4607) use RTS, including another 16-slot loop. But their RTS occupies a required continuation. Two [tail](../../../commentary/source/game.asm#L4920) [jumps](../../../commentary/source/game.asm#L5351) lack this trailer. No common exit template requires a separate return here. An orphan parameter or alignment remnant also fits the exact one-byte gap, with no repeated data pattern or independent boundary convention supporting generic data.
+
+[PRG6](../../../commentary/source/game.asm#L6685) can map 5 at A000 for definitions, adding $20 to the high byte. No $B632 word. Sole $B631 hit at 95607 belongs to bank 11 [PatchWords](../../../commentary/source/game.asm#L14120), read directly as an address, not stacked. In bank 11 $B631 holds 02 then two triples ending at next word target $B638. Bank 11 and 5 cannot share that slot. No biased return evidence here.
+
+## PRG8
+
+[73742,73743), $BFFE in [?,8,14,15]. [BeginStation](../../../commentary/source/game.asm#L31432) invokes [ClearFinalState](../../../commentary/source/game.asm#L31843) clearing $A0..CF including $BF ([roles](../../../commentary/source/roles.inc)), selects 8 via register 7 and [restores](../../../commentary/source/game.asm#L31525) the upper slot for the effect. [Picker and completion](../../../commentary/source/game.asm#L9311) double $BF and wrap at 12 on both skip and completion. From this initialization the paired reads end at $BFFD. The bytes at $BFE6 are 20 A8 50 80 50 B0 88 A0 20 A8 60 A8 twice. $60 FF would neither repeat the first pair nor match its coordinate domain for X. No sentinel comparison. Other [burst](../../../commentary/source/game.asm#L10261) [producers](../../../commentary/source/game.asm#L11021) use actor coordinates directly. No independent spare row convention follows. This excludes extending that repeated structure on these premises, not a separate leftover coordinate.
+
+The four $9FFE occurrences in PRG11 are FE 9F 40 12 in [transition scripts](../../../commentary/source/game.asm#L13772), FE introducing two positions then a tile. No $9FFD. Neither candidate has direct or biased words in the C000 slot, and [mode](../../../commentary/source/game.asm#L27565) and [writer](../../../commentary/source/game.asm#L31988) give no reason to invert PRG here.
+
+[Bank tails](ledger.json) show 4,5,7,10,12,14 have $60 before trailing FF runs, each preceded by executable instructions (e.g. bank 5 JSR $BD34). This supports considering a return but those exits have fallthrough, absent after the station table. Bank 13 also ends in a single FF but after $04. Only the FF itself repeats across banks 1–14. The prior [single FF decision](../../progress.md) combined that pattern with a crossing unofficial opcode. Neither applies to a complete one-byte RTS. A standalone return and residual data both remain credible. No generic data or code claim survives independently.
+
+## Handoff
+
+No ready lead, zero proposed or accepted here. Current commentary covers all classified regions. The [21 visited scenarios](../../scenarios.json) include final, fight, clear, ending and duel. No unvisited milestone or discriminating state edit identified. Setting PC would just consume the stack. Forcing index twelve would manufacture an out-of-domain read. Further work needs a distinct entry producer or a parallel layout distinguishing stray bytes from returns. No concrete next test remains. Incomplete pending coordinator review.

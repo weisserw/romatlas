@@ -1,0 +1,9 @@
+# Pass 002 editorial review
+
+The [frozen baseline](baseline.json) and frozen state match the active map and state byte for byte. Retained prior review across all 1,837 regions. Walked instruction lengths and incbin spans against physical offsets through 262160, checked each of the 2,210 inherited unit labels against its starting offset, and refreshed all source locations. Added explicit records for 334 code regions that continue earlier routines across scaffold boundaries, plus five units for the contact counter, patch, draw path and two sprite groups. Continuation records reuse the enclosing explanation and may have no separate entry symbol.
+
+* [Task selection](source/game.asm#L34638) uses three eight-byte rows. Stage 2 selects task 5 early and 4 late, an exception to the even/odd shorthand in [R2](../analysis/redirect/r2/handoff.md). Both share [one handler](source/game.asm#L34380). Distinguished tasks from actor states, named alternating anchor moves and contact exits, and corrected the shared facing order and task 9's cumulative input count. Replaced doubled join labels across the listing with their local effects.
+* [Task 7](source/game.asm#L34449) stages a pointer and dimensions. The horizontal transfer fits 24 bytes. The vertical loop includes zero, so mapping and transfer mode matter before inferring actual reads. [Kind 30](source/game.asm#L36641) selects four parts at physical 183956. The five bytes before them resemble a single part with no established consumer.
+* The [three unknown bytes](uncertainties.md) retain explicit notes. The terminal review leaves classification incomplete. No new entry assumptions or map changes. Other generic groups retain prior bounded inspection and uncertainty notes.
+
+[Audit result](audit.json) records the inventory checks and fresh rebuild. The assembly and its reading copy remain local.

@@ -1,0 +1,4789 @@
+{
+  "version": 1,
+  "image_size": 32784,
+  "regions": [
+    {
+      "id": "region-1",
+      "offset": 0,
+      "length": 16,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "iNES signature and CNROM metadata with one PRG and two CHR units",
+        "label": "CartridgeHeader"
+      },
+      "status": "reviewed",
+      "summary": "One mirrored 16 KiB PRG and two switchable 8 KiB CHR banks on horizontal-mirroring CNROM. The header is outside CPU space.",
+      "source": [
+        "game.asm:357"
+      ],
+      "units": [
+        {
+          "name": "CartridgeHeader",
+          "offset": 0,
+          "length": 16,
+          "status": "reviewed",
+          "summary": "One mirrored 16 KiB PRG and two switchable 8 KiB CHR banks on horizontal-mirroring CNROM. The header is outside CPU space.",
+          "source": [
+            "game.asm:357"
+          ],
+          "bank_context": "header"
+        }
+      ]
+    },
+    {
+      "id": "region-2",
+      "offset": 16,
+      "length": 292,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 49152,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                0,
+                1
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "Fixed PRG control flow from reset or NMI via $000E handlers DF68 FEEF CEF6. Direct branch, call and fallthrough paths, checked against indexed data boundaries",
+        "label": "StartMatch"
+      },
+      "status": "reviewed",
+      "summary": "Clear leftover state and prepare the arena. A short NMI path handles delays until the players and HUD are ready.",
+      "source": [
+        "game.asm:365"
+      ],
+      "units": [
+        {
+          "name": "StartMatch",
+          "offset": 16,
+          "length": 110,
+          "status": "reviewed",
+          "summary": "Clear leftover state and prepare the arena. A short NMI path handles delays until the players and HUD are ready.",
+          "source": [
+            "game.asm:365"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        },
+        {
+          "name": "UseLightFlap",
+          "offset": 126,
+          "length": 182,
+          "status": "reviewed",
+          "summary": "The menu low bit selects both lift and the alternate wave timing columns.",
+          "source": [
+            "game.asm:418"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        }
+      ]
+    },
+    {
+      "id": "region-3",
+      "offset": 308,
+      "length": 133,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 49444,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                0,
+                1
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "Fixed PRG control flow from reset or NMI via $000E handlers DF68 FEEF CEF6. Direct branch, call and fallthrough paths, checked against indexed data boundaries",
+        "label": "InitWave"
+      },
+      "status": "reviewed",
+      "summary": "Clear seven actor slots and choose the first delay from the looping difficulty index.",
+      "source": [
+        "game.asm:513"
+      ],
+      "units": [
+        {
+          "name": "InitWave",
+          "offset": 308,
+          "length": 133,
+          "status": "reviewed",
+          "summary": "Clear seven actor slots and choose the first delay from the looping difficulty index.",
+          "source": [
+            "game.asm:513"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        }
+      ]
+    },
+    {
+      "id": "region-4",
+      "offset": 441,
+      "length": 143,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 49577,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                0,
+                1
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "Fixed PRG control flow from reset or NMI via $000E handlers DF68 FEEF CEF6. Direct branch, call and fallthrough paths, checked against indexed data boundaries",
+        "label": "PlayFrame"
+      },
+      "status": "reviewed",
+      "summary": "Run one actor update per frame. Award a spare when the most significant packed pair advances to a new even value.",
+      "source": [
+        "game.asm:580"
+      ],
+      "units": [
+        {
+          "name": "PlayFrame",
+          "offset": 441,
+          "length": 52,
+          "status": "reviewed",
+          "summary": "Run one actor update per frame. Award a spare when the most significant packed pair advances to a new even value.",
+          "source": [
+            "game.asm:580"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        },
+        {
+          "name": "WaitForDepartures",
+          "offset": 493,
+          "length": 23,
+          "status": "reviewed",
+          "summary": "Keep updating while any departure flag remains set.",
+          "source": [
+            "game.asm:610"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        },
+        {
+          "name": "DrainSpecialActors",
+          "offset": 516,
+          "length": 68,
+          "status": "reviewed",
+          "summary": "Special actors must reach the seam before their slots can be freed.",
+          "source": [
+            "game.asm:626"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        }
+      ]
+    },
+    {
+      "id": "region-5",
+      "offset": 584,
+      "length": 192,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 49720,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                0,
+                1
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "Fixed PRG control flow from reset or NMI via $000E handlers DF68 FEEF CEF6. Direct branch, call and fallthrough paths, checked against indexed data boundaries",
+        "label": "NextWave"
+      },
+      "status": "reviewed",
+      "summary": "Repeat the last five difficulty entries while continuing the decimal wave count.",
+      "source": [
+        "game.asm:666"
+      ],
+      "units": [
+        {
+          "name": "NextWave",
+          "offset": 584,
+          "length": 29,
+          "status": "reviewed",
+          "summary": "Repeat the last five difficulty entries while continuing the decimal wave count.",
+          "source": [
+            "game.asm:666"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        },
+        {
+          "name": "CheckElimination",
+          "offset": 613,
+          "length": 47,
+          "status": "reviewed",
+          "summary": "Decide whether to end the match or show a single elimination. State two marks a notice already shown.",
+          "source": [
+            "game.asm:686"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        },
+        {
+          "name": "ShowElimination",
+          "offset": 660,
+          "length": 116,
+          "status": "reviewed",
+          "summary": "Stop gameplay and sound while the surviving player waits. The final tile identifies the eliminated player.",
+          "source": [
+            "game.asm:715"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        }
+      ]
+    },
+    {
+      "id": "region-6",
+      "offset": 776,
+      "length": 137,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 49912,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                0,
+                1
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "Fixed PRG control flow from reset or NMI via $000E handlers DF68 FEEF CEF6. Direct branch, call and fallthrough paths, checked against indexed data boundaries",
+        "label": "GameOver"
+      },
+      "status": "reviewed",
+      "summary": "Quiet both players and display the end message before comparing scores.",
+      "source": [
+        "game.asm:775"
+      ],
+      "units": [
+        {
+          "name": "GameOver",
+          "offset": 776,
+          "length": 79,
+          "status": "reviewed",
+          "summary": "Quiet both players and display the end message before comparing scores.",
+          "source": [
+            "game.asm:775"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        },
+        {
+          "name": "CompareRecord",
+          "offset": 855,
+          "length": 58,
+          "status": "reviewed",
+          "summary": "Compare three packed score bytes from low to high. Carry survives across the loads and selects the larger record per menu choice.",
+          "source": [
+            "game.asm:814"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        }
+      ]
+    },
+    {
+      "id": "region-7",
+      "offset": 913,
+      "length": 16,
+      "kind": "Text",
+      "phase1": {
+        "views": [],
+        "evidence": "C326 and C2AE copy tile letters to PPU, game over and player messages",
+        "label": "GameOverTiles"
+      },
+      "status": "reviewed",
+      "summary": "Nine game-over tiles followed by the player suffix. The elimination path appends the player number at runtime.",
+      "source": [
+        "game.asm:851"
+      ],
+      "units": [
+        {
+          "name": "GameOverTiles",
+          "offset": 913,
+          "length": 16,
+          "status": "reviewed",
+          "summary": "Nine game-over tiles followed by the player suffix. The elimination path appends the player number at runtime.",
+          "source": [
+            "game.asm:851"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        }
+      ]
+    },
+    {
+      "id": "region-8",
+      "offset": 929,
+      "length": 293,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 50065,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                0,
+                1
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "Fixed PRG control flow from reset or NMI via $000E handlers DF68 FEEF CEF6. Direct branch, call and fallthrough paths, checked against indexed data boundaries",
+        "label": "ShowWave"
+      },
+      "status": "reviewed",
+      "summary": "Apply stage changes before posting the number. A population of zero announces an egg wave.",
+      "source": [
+        "game.asm:860"
+      ],
+      "units": [
+        {
+          "name": "ShowWave",
+          "offset": 929,
+          "length": 171,
+          "status": "reviewed",
+          "summary": "Apply stage changes before posting the number. A population of zero announces an egg wave.",
+          "source": [
+            "game.asm:860"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        },
+        {
+          "name": "CheckRosterTier",
+          "offset": 1100,
+          "length": 25,
+          "status": "reviewed",
+          "summary": "Each return to index fifteen advances the roster until the final tier.",
+          "source": [
+            "game.asm:943"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        },
+        {
+          "name": "CopyRoster",
+          "offset": 1125,
+          "length": 23,
+          "status": "reviewed",
+          "summary": "Eight reads at a seven-byte stride include a trailing byte beyond the seven active slots.",
+          "source": [
+            "game.asm:960"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        },
+        {
+          "name": "SeedEgg",
+          "offset": 1148,
+          "length": 74,
+          "status": "reviewed",
+          "summary": "Place all seven eggs from parallel coordinate arrays and give each its own random phase.",
+          "source": [
+            "game.asm:975"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        }
+      ]
+    },
+    {
+      "id": "region-9",
+      "offset": 1222,
+      "length": 10,
+      "kind": "Text",
+      "phase1": {
+        "views": [],
+        "evidence": "C3B3 and C3E9 share suffix of ten tile IDs for wave and eggs wave",
+        "label": "WaveTitleTiles"
+      },
+      "status": "reviewed",
+      "summary": "Ten egg-wave tiles. The ordinary label starts five tiles in.",
+      "source": [
+        "game.asm:1013"
+      ],
+      "units": [
+        {
+          "name": "WaveTitleTiles",
+          "offset": 1222,
+          "length": 10,
+          "status": "reviewed",
+          "summary": "Ten egg-wave tiles. The ordinary label starts five tiles in.",
+          "source": [
+            "game.asm:1013"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        }
+      ]
+    },
+    {
+      "id": "region-10",
+      "offset": 1232,
+      "length": 20,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "C3D1 and C463 index 20 waves, zero selects seven eggs",
+        "label": "WavePopulation"
+      },
+      "status": "reviewed",
+      "summary": "Twenty wave quotas. Zero selects seven eggs already in play instead of a normal entrance sequence.",
+      "source": [
+        "game.asm:1024"
+      ],
+      "units": [
+        {
+          "name": "WavePopulation",
+          "offset": 1232,
+          "length": 20,
+          "status": "reviewed",
+          "summary": "Twenty wave quotas. Zero selects seven eggs already in play instead of a normal entrance sequence.",
+          "source": [
+            "game.asm:1024"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        }
+      ]
+    },
+    {
+      "id": "region-11",
+      "offset": 1252,
+      "length": 90,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "C4AC loads second 20-entry array, then constants for motion and enemy groups copied at C455 with C526 offsets spaced seven apart",
+        "label": "WaveParameters"
+      },
+      "status": "reviewed",
+      "summary": "Twenty limits on simultaneous special threats, followed by packed award bytes and seven-slot rosters indexed by difficulty tier.",
+      "source": [
+        "game.asm:1034"
+      ],
+      "units": [
+        {
+          "name": "WaveParameters",
+          "offset": 1252,
+          "length": 90,
+          "status": "reviewed",
+          "summary": "Twenty limits on simultaneous special threats, followed by packed award bytes and seven-slot rosters indexed by difficulty tier.",
+          "source": [
+            "game.asm:1034"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        }
+      ]
+    },
+    {
+      "id": "region-12",
+      "offset": 1342,
+      "length": 34,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "Wave-indexed C5A2 layout changes followed by seven pairs of coordinates at C490 and C496",
+        "label": "PlatformAndEggSettings"
+      },
+      "status": "reviewed",
+      "summary": "Twenty platform commands. Zero preserves the stage, one through three remove ledges and four restores them. Seven egg positions follow in Y then X order.",
+      "source": [
+        "game.asm:1055"
+      ],
+      "units": [
+        {
+          "name": "PlatformAndEggSettings",
+          "offset": 1342,
+          "length": 34,
+          "status": "reviewed",
+          "summary": "Twenty platform commands. Zero preserves the stage, one through three remove ledges and four restores them. Seven egg positions follow in Y then X order.",
+          "source": [
+            "game.asm:1055"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        }
+      ]
+    },
+    {
+      "id": "region-13",
+      "offset": 1376,
+      "length": 80,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "Four arrays of 20 decreasing delays indexed at C189 C18F CA51 CA57 and in enemy update",
+        "label": "WaveTimers"
+      },
+      "status": "reviewed",
+      "summary": "Four twenty-wave delay columns for special threats. The mode bit picks a column within each initial and repeat pair.",
+      "source": [
+        "game.asm:1069"
+      ],
+      "units": [
+        {
+          "name": "WaveTimers",
+          "offset": 1376,
+          "length": 80,
+          "status": "reviewed",
+          "summary": "Four twenty-wave delay columns for special threats. The mode bit picks a column within each initial and repeat pair.",
+          "source": [
+            "game.asm:1069"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        }
+      ]
+    },
+    {
+      "id": "region-14",
+      "offset": 1456,
+      "length": 458,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 50592,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                0,
+                1
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "Fixed PRG control flow from reset or NMI via $000E handlers DF68 FEEF CEF6. Direct branch, call and fallthrough paths, checked against indexed data boundaries",
+        "label": "ChangePlatforms"
+      },
+      "status": "reviewed",
+      "summary": "Dispatch the stage adjustment. High commands rebuild the platform strips from RAM with rendering off.",
+      "source": [
+        "game.asm:1088"
+      ],
+      "units": [
+        {
+          "name": "ChangePlatforms",
+          "offset": 1456,
+          "length": 60,
+          "status": "reviewed",
+          "summary": "Dispatch the stage adjustment. High commands rebuild the platform strips from RAM with rendering off.",
+          "source": [
+            "game.asm:1088"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        },
+        {
+          "name": "DarkenErasers",
+          "offset": 1516,
+          "length": 352,
+          "status": "reviewed",
+          "summary": "Move the two marker sprites a pixel per frame and blank one tile at each end every eight frames.",
+          "source": [
+            "game.asm:1121"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        },
+        {
+          "name": "FinishErasure",
+          "offset": 1868,
+          "length": 46,
+          "status": "reviewed",
+          "summary": "Hide the markers and restore their palette entry from the arena colors.",
+          "source": [
+            "game.asm:1280"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        }
+      ]
+    },
+    {
+      "id": "region-15",
+      "offset": 1914,
+      "length": 30,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "Paired runs of PPU low addresses consumed from C63F C6AE C717",
+        "label": "LedgeEraseOffsets"
+      },
+      "status": "reviewed",
+      "summary": "Pairs of low PPU address runs, five, six and four entries per side. The last pair uses the next nametable page.",
+      "source": [
+        "game.asm:1305"
+      ],
+      "units": [
+        {
+          "name": "LedgeEraseOffsets",
+          "offset": 1914,
+          "length": 30,
+          "status": "reviewed",
+          "summary": "Pairs of low PPU address runs, five, six and four entries per side. The last pair uses the next nametable page.",
+          "source": [
+            "game.asm:1305"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        }
+      ]
+    },
+    {
+      "id": "region-16",
+      "offset": 1944,
+      "length": 565,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 51080,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                0,
+                1
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "Fixed PRG control flow from reset or NMI via $000E handlers DF68 FEEF CEF6. Direct branch, call and fallthrough paths, checked against indexed data boundaries",
+        "label": "OpenLava"
+      },
+      "status": "reviewed",
+      "summary": "Advance the two edge animations once each as waves progress. Each stage raises the markers through eight tile changes.",
+      "source": [
+        "game.asm:1324"
+      ],
+      "units": [
+        {
+          "name": "OpenLava",
+          "offset": 1944,
+          "length": 410,
+          "status": "reviewed",
+          "summary": "Advance the two edge animations once each as waves progress. Each stage raises the markers through eight tile changes.",
+          "source": [
+            "game.asm:1324"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        },
+        {
+          "name": "RemoveBridgePair",
+          "offset": 2354,
+          "length": 155,
+          "status": "reviewed",
+          "summary": "Shrink the floor's collision span as the bridge disappears. Each pair of tiles accounts for eight pixels at either end.",
+          "source": [
+            "game.asm:1512"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        }
+      ]
+    },
+    {
+      "id": "region-17",
+      "offset": 2509,
+      "length": 10,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "C930 and C940 select opposing five-tile runs at $23xx",
+        "label": "BridgeEraseOffsets"
+      },
+      "status": "reviewed",
+      "summary": "Low bytes for five paired holes in the bridge. The left and right runs advance in opposite directions.",
+      "source": [
+        "game.asm:1593"
+      ],
+      "units": [
+        {
+          "name": "BridgeEraseOffsets",
+          "offset": 2509,
+          "length": 10,
+          "status": "reviewed",
+          "summary": "Low bytes for five paired holes in the bridge. The left and right runs advance in opposite directions.",
+          "source": [
+            "game.asm:1593"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        }
+      ]
+    },
+    {
+      "id": "region-18",
+      "offset": 2519,
+      "length": 1327,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 51655,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                0,
+                1
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "Fixed PRG control flow from reset or NMI via $000E handlers DF68 FEEF CEF6. Direct branch, call and fallthrough paths, checked against indexed data boundaries",
+        "label": null
+      },
+      "status": "reviewed",
+      "summary": "Run the same motion and drawing path for each enabled player.",
+      "source": [
+        "game.asm:1603"
+      ],
+      "units": [
+        {
+          "name": "UpdatePlayers",
+          "offset": 2519,
+          "length": 16,
+          "status": "reviewed",
+          "summary": "Run the same motion and drawing path for each enabled player.",
+          "source": [
+            "game.asm:1603"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        },
+        {
+          "name": "StepPlayer",
+          "offset": 2535,
+          "length": 75,
+          "status": "reviewed",
+          "summary": "Outside the floor ends, sink by a quarter pixel until the death sequence takes over.",
+          "source": [
+            "game.asm:1618"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        },
+        {
+          "name": "PrepareRespawn",
+          "offset": 2610,
+          "length": 99,
+          "status": "reviewed",
+          "summary": "Clear special threats and reload their delay while a spare is available.",
+          "source": [
+            "game.asm:1663"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        },
+        {
+          "name": "RevivePlayer",
+          "offset": 2709,
+          "length": 45,
+          "status": "reviewed",
+          "summary": "Choose a spawn pad different from the other player's. Pad zero depends on a removable ledge.",
+          "source": [
+            "game.asm:1719"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        },
+        {
+          "name": "SelectPlayerMotion",
+          "offset": 2754,
+          "length": 36,
+          "status": "reviewed",
+          "summary": "Route live players to movement, animate dying players and park finished ones below the screen.",
+          "source": [
+            "game.asm:1747"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        },
+        {
+          "name": "CheckEmergence",
+          "offset": 2790,
+          "length": 67,
+          "status": "reviewed",
+          "summary": "Use the remaining time to lower the starting Y offset and select the number of visible sprite parts.",
+          "source": [
+            "game.asm:1770"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        },
+        {
+          "name": "TickProtection",
+          "offset": 2857,
+          "length": 22,
+          "status": "reviewed",
+          "summary": "Input cancels temporary protection early.",
+          "source": [
+            "game.asm:1809"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        },
+        {
+          "name": "FindSupport",
+          "offset": 2879,
+          "length": 108,
+          "status": "reviewed",
+          "summary": "Check the variable floor and seven platforms. A player within three pixels above a top snaps to it.",
+          "source": [
+            "game.asm:1825"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        },
+        {
+          "name": "CheckSteering",
+          "offset": 2987,
+          "length": 66,
+          "status": "reviewed",
+          "summary": "Air steering depends on the stroke phase. The speed index runs from zero through twice its neutral value.",
+          "source": [
+            "game.asm:1890"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        },
+        {
+          "name": "IntegratePlayer",
+          "offset": 3053,
+          "length": 59,
+          "status": "reviewed",
+          "summary": "Add split fixed-point steps, carrying fractions into pixel coordinates. Gravity increases downward velocity by 1/32 pixel per update.",
+          "source": [
+            "game.asm:1933"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        },
+        {
+          "name": "AdvanceStroke",
+          "offset": 3112,
+          "length": 79,
+          "status": "reviewed",
+          "summary": "A stroke lasts through phase three. Releasing the button rearms it.",
+          "source": [
+            "game.asm:1966"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        },
+        {
+          "name": "CheckRepeatFlap",
+          "offset": 3191,
+          "length": 47,
+          "status": "reviewed",
+          "summary": "Holding B also rearms a stroke every ten ticks.",
+          "source": [
+            "game.asm:2012"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        },
+        {
+          "name": "ApplySkid",
+          "offset": 3238,
+          "length": 48,
+          "status": "reviewed",
+          "summary": "A turn on the ground brakes toward neutral before normal acceleration resumes.",
+          "source": [
+            "game.asm:2041"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        },
+        {
+          "name": "FindUnderside",
+          "offset": 3286,
+          "length": 72,
+          "status": "reviewed",
+          "summary": "The underside test reflects upward velocity at half speed.",
+          "source": [
+            "game.asm:2072"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        },
+        {
+          "name": "FindTopImpact",
+          "offset": 3358,
+          "length": 71,
+          "status": "reviewed",
+          "summary": "Probe twelve pixels above Y for a descending hit. This bounce preserves speed.",
+          "source": [
+            "game.asm:2115"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        },
+        {
+          "name": "FindRightEdge",
+          "offset": 3429,
+          "length": 262,
+          "status": "reviewed",
+          "summary": "Check narrow side bands only for motion into the platform. Mirroring the speed index reverses direction.",
+          "source": [
+            "game.asm:2159"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        },
+        {
+          "name": "TestPlayerClash",
+          "offset": 3691,
+          "length": 68,
+          "status": "reviewed",
+          "summary": "Only fully emerged, vulnerable riders can meet. Use signed byte differences to allow contact across the horizontal seam.",
+          "source": [
+            "game.asm:2310"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        },
+        {
+          "name": "TestHorizontalGap",
+          "offset": 3759,
+          "length": 87,
+          "status": "reviewed",
+          "summary": "The lower rider loses. At matching heights, turn an approaching rider away.",
+          "source": [
+            "game.asm:2350"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        }
+      ]
+    },
+    {
+      "id": "region-19",
+      "offset": 3846,
+      "length": 75,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 52982,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                0,
+                1
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "C102 installs CEF6 for indirect NMI. Controller strobe and reads rejoin FEEF",
+        "label": "PollPads"
+      },
+      "status": "reviewed",
+      "summary": "Gameplay NMI reads both serial pads. Combine A and B for flapping, retain B for repeat and latch Start from pad one.",
+      "source": [
+        "game.asm:2406"
+      ],
+      "units": [
+        {
+          "name": "PollPads",
+          "offset": 3846,
+          "length": 54,
+          "status": "reviewed",
+          "summary": "Gameplay NMI reads both serial pads. Combine A and B for flapping, retain B for repeat and latch Start from pad one.",
+          "source": [
+            "game.asm:2406"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        },
+        {
+          "name": "FindHorizontal",
+          "offset": 3900,
+          "length": 21,
+          "status": "reviewed",
+          "summary": "Left has priority. The loop exits with minus one for no direction, which stays negative after the XOR.",
+          "source": [
+            "game.asm:2436"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        }
+      ]
+    },
+    {
+      "id": "region-20",
+      "offset": 3921,
+      "length": 172,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "Indexed comparisons at CB4C through CDD9 against platform limits, spawn values at CAE3 and signed motion steps at CBE2 CBE9",
+        "label": "ArenaGeometry"
+      },
+      "status": "reviewed",
+      "summary": "Four pad positions and three emergence counts precede ledge bounds. Seven fixed tops plus the floor share a height column. Split signed steps convert the speed index to 8.8 movement.",
+      "source": [
+        "game.asm:2457"
+      ],
+      "units": [
+        {
+          "name": "ArenaGeometry",
+          "offset": 3921,
+          "length": 40,
+          "status": "reviewed",
+          "summary": "Four pad positions and three emergence counts precede ledge bounds. Seven fixed tops plus the floor share a height column. Split signed steps convert the speed index to 8.8 movement.",
+          "source": [
+            "game.asm:2457"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        },
+        {
+          "name": "SpeedWhole",
+          "offset": 3961,
+          "length": 132,
+          "status": "reviewed",
+          "summary": "One speed step per sixteenth of a pixel, from minus two through plus two. The extra zero at the end of each column lies beyond the normal maximum index.",
+          "source": [
+            "game.asm:2476"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        }
+      ]
+    },
+    {
+      "id": "region-21",
+      "offset": 4093,
+      "length": 20,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 53229,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                0,
+                1
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "Fixed PRG control flow from reset or NMI via $000E handlers DF68 FEEF CEF6. Direct branch, call and fallthrough paths, checked against indexed data boundaries",
+        "label": null
+      },
+      "status": "reviewed",
+      "summary": "Fill the tile staging area with spaces. The final two page sweeps overlap.",
+      "source": [
+        "game.asm:2494"
+      ],
+      "units": [
+        {
+          "name": "BlankArena",
+          "offset": 4093,
+          "length": 2,
+          "status": "reviewed",
+          "summary": "Fill the tile staging area with spaces. The final two page sweeps overlap.",
+          "source": [
+            "game.asm:2494"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        },
+        {
+          "name": "FillTileBuffer",
+          "offset": 4095,
+          "length": 18,
+          "status": "reviewed",
+          "summary": "Use the tile value in A for the whole staging area.",
+          "source": [
+            "game.asm:2498"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        }
+      ]
+    },
+    {
+      "id": "region-22",
+      "offset": 4113,
+      "length": 206,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 53249,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                0,
+                1
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "Fixed PRG control flow from reset or NMI via $000E handlers DF68 FEEF CEF6. Direct branch, call and fallthrough paths, checked against indexed data boundaries",
+        "label": "BuildArena"
+      },
+      "status": "reviewed",
+      "summary": "Start with a full-width floor and copy the lower tiles, attributes and palette. Patch the HUD for two players.",
+      "source": [
+        "game.asm:2515"
+      ],
+      "units": [
+        {
+          "name": "BuildArena",
+          "offset": 4113,
+          "length": 58,
+          "status": "reviewed",
+          "summary": "Start with a full-width floor and copy the lower tiles, attributes and palette. Patch the HUD for two players.",
+          "source": [
+            "game.asm:2515"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        },
+        {
+          "name": "PaintHud",
+          "offset": 4171,
+          "length": 131,
+          "status": "reviewed",
+          "summary": "Update packed scores and single-tile spare counts with rendering suspended.",
+          "source": [
+            "game.asm:2549"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        },
+        {
+          "name": "PaintDigitPair",
+          "offset": 4302,
+          "length": 17,
+          "status": "reviewed",
+          "summary": "Send the upper digit first so the two tiles read left to right.",
+          "source": [
+            "game.asm:2609"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        }
+      ]
+    },
+    {
+      "id": "region-23",
+      "offset": 4319,
+      "length": 32,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "D00B copies 32 palette indices into $700",
+        "label": "ArenaPalette"
+      },
+      "status": "reviewed",
+      "summary": "Sixteen background colors then sixteen sprite colors. Erasing ledges temporarily replaces one sprite color.",
+      "source": [
+        "game.asm:2627"
+      ],
+      "units": [
+        {
+          "name": "ArenaPalette",
+          "offset": 4319,
+          "length": 32,
+          "status": "reviewed",
+          "summary": "Sixteen background colors then sixteen sprite colors. Erasing ledges temporarily replaces one sprite color.",
+          "source": [
+            "game.asm:2627"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        }
+      ]
+    },
+    {
+      "id": "region-24",
+      "offset": 4351,
+      "length": 64,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "D016 copies 64 bytes to $6C0 for nametable attributes",
+        "label": "ArenaAttributes"
+      },
+      "status": "reviewed",
+      "summary": "Eight rows of eight attribute bytes. Each two-bit field colors a two-by-two tile quadrant.",
+      "source": [
+        "game.asm:2637"
+      ],
+      "units": [
+        {
+          "name": "ArenaAttributes",
+          "offset": 4351,
+          "length": 64,
+          "status": "reviewed",
+          "summary": "Eight rows of eight attribute bytes. Each two-bit field colors a two-by-two tile quadrant.",
+          "source": [
+            "game.asm:2637"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        }
+      ]
+    },
+    {
+      "id": "region-25",
+      "offset": 4415,
+      "length": 192,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "D021 copies 192 tiles to $600",
+        "label": "ArenaTiles"
+      },
+      "status": "reviewed",
+      "summary": "Six rows of thirty-two tiles staged immediately before the attributes. The two-player HUD patches two cells.",
+      "source": [
+        "game.asm:2649"
+      ],
+      "units": [
+        {
+          "name": "ArenaTiles",
+          "offset": 4415,
+          "length": 192,
+          "status": "reviewed",
+          "summary": "Six rows of thirty-two tiles staged immediately before the attributes. The two-player HUD patches two cells.",
+          "source": [
+            "game.asm:2649"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        }
+      ]
+    },
+    {
+      "id": "region-26",
+      "offset": 4607,
+      "length": 12,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "FEC3 copies three OAM records",
+        "label": "OverlaySprites"
+      },
+      "status": "reviewed",
+      "summary": "Three permanent overlay sprites in Y, tile, flags, X order. Pause preserves just these records.",
+      "source": [
+        "game.asm:2669"
+      ],
+      "units": [
+        {
+          "name": "OverlaySprites",
+          "offset": 4607,
+          "length": 12,
+          "status": "reviewed",
+          "summary": "Three permanent overlay sprites in Y, tile, flags, X order. Pause preserves just these records.",
+          "source": [
+            "game.asm:2669"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        }
+      ]
+    },
+    {
+      "id": "region-27",
+      "offset": 4619,
+      "length": 51,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 53755,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                0,
+                1
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "Fixed PRG control flow from reset or NMI via $000E handlers DF68 FEEF CEF6. Direct branch, call and fallthrough paths, checked against indexed data boundaries",
+        "label": "PatchPlatforms"
+      },
+      "status": "reviewed",
+      "summary": "Enable four removable surfaces and apply seven tile strips. Adjacent indices delimit each source run.",
+      "source": [
+        "game.asm:2678"
+      ],
+      "units": [
+        {
+          "name": "PatchPlatforms",
+          "offset": 4619,
+          "length": 51,
+          "status": "reviewed",
+          "summary": "Enable four removable surfaces and apply seven tile strips. Adjacent indices delimit each source run.",
+          "source": [
+            "game.asm:2678"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        }
+      ]
+    },
+    {
+      "id": "region-28",
+      "offset": 4670,
+      "length": 84,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "D209 through D21D consume seven split destinations, offsets and tile strips",
+        "label": "ArenaPatches"
+      },
+      "status": "reviewed",
+      "summary": "Seven destination high and low bytes point into the tile buffer. Eight offsets bound seven variable-length patches in the following payload.",
+      "source": [
+        "game.asm:2713"
+      ],
+      "units": [
+        {
+          "name": "ArenaPatches",
+          "offset": 4670,
+          "length": 84,
+          "status": "reviewed",
+          "summary": "Seven destination high and low bytes point into the tile buffer. Eight offsets bound seven variable-length patches in the following payload.",
+          "source": [
+            "game.asm:2713"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        }
+      ]
+    },
+    {
+      "id": "region-29",
+      "offset": 4754,
+      "length": 281,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 53890,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                0,
+                1
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "Fixed PRG control flow from reset or NMI via $000E handlers DF68 FEEF CEF6. Direct branch, call and fallthrough paths, checked against indexed data boundaries",
+        "label": null
+      },
+      "status": "reviewed",
+      "summary": "Choose death, skid, stride or wing pose. Walking phase comes from position within an eight-pixel tile.",
+      "source": [
+        "game.asm:2731"
+      ],
+      "units": [
+        {
+          "name": "DrawPlayer",
+          "offset": 4754,
+          "length": 75,
+          "status": "reviewed",
+          "summary": "Choose death, skid, stride or wing pose. Walking phase comes from position within an eight-pixel tile.",
+          "source": [
+            "game.asm:2731"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        },
+        {
+          "name": "ComposePlayer",
+          "offset": 4829,
+          "length": 52,
+          "status": "reviewed",
+          "summary": "A supplies the part count and Y the pose. Each rider has six OAM slots, with a separate tile range for the second live rider.",
+          "source": [
+            "game.asm:2780"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        },
+        {
+          "name": "PlacePlayerPart",
+          "offset": 4881,
+          "length": 107,
+          "status": "reviewed",
+          "summary": "Protection cycles palette bits and emergence suppresses the usual facing attribute.",
+          "source": [
+            "game.asm:2814"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        },
+        {
+          "name": "CheckFootstep",
+          "offset": 4988,
+          "length": 47,
+          "status": "reviewed",
+          "summary": "Gate the step sound on entering a particular walking phase.",
+          "source": [
+            "game.asm:2878"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        }
+      ]
+    },
+    {
+      "id": "region-30",
+      "offset": 5035,
+      "length": 47,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "D2CA and D2CF select counts and offsets used with coordinate deltas at D304 D338 D341",
+        "label": "SpriteLayout"
+      },
+      "status": "reviewed",
+      "summary": "Eleven pose sizes, six Y offsets, six X offsets and pose tile bases. Actor defeat reuses the last poses. Mirrored X offsets end the block.",
+      "source": [
+        "game.asm:2912"
+      ],
+      "units": [
+        {
+          "name": "SpriteLayout",
+          "offset": 5035,
+          "length": 47,
+          "status": "reviewed",
+          "summary": "Eleven pose sizes, six Y offsets, six X offsets and pose tile bases. Actor defeat reuses the last poses. Mirrored X offsets end the block.",
+          "source": [
+            "game.asm:2912"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        }
+      ]
+    },
+    {
+      "id": "region-31",
+      "offset": 5082,
+      "length": 28,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 54218,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                0,
+                1
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "Fixed PRG control flow from reset or NMI via $000E handlers DF68 FEEF CEF6. Direct branch, call and fallthrough paths, checked against indexed data boundaries",
+        "label": "WaitFrame"
+      },
+      "status": "reviewed",
+      "summary": "Wait for one change of the NMI tick.",
+      "source": [
+        "game.asm:2928"
+      ],
+      "units": [
+        {
+          "name": "WaitFrame",
+          "offset": 5082,
+          "length": 2,
+          "status": "reviewed",
+          "summary": "Wait for one change of the NMI tick.",
+          "source": [
+            "game.asm:2928"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        },
+        {
+          "name": "WaitFrames",
+          "offset": 5084,
+          "length": 14,
+          "status": "reviewed",
+          "summary": "Consume Y distinct ticks, remembering the last one seen.",
+          "source": [
+            "game.asm:2932"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        },
+        {
+          "name": "WaitSeconds",
+          "offset": 5098,
+          "length": 12,
+          "status": "reviewed",
+          "summary": "Use groups of sixty frames for the long presentation delays.",
+          "source": [
+            "game.asm:2944"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        }
+      ]
+    },
+    {
+      "id": "region-32",
+      "offset": 5110,
+      "length": 339,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 54246,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                0,
+                1
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "Fixed PRG control flow from reset or NMI via $000E handlers DF68 FEEF CEF6. Direct branch, call and fallthrough paths, checked against indexed data boundaries",
+        "label": "UploadScreen"
+      },
+      "status": "reviewed",
+      "summary": "Send the staged palette and full nametable with rendering off. The indirect pointer advances through four RAM pages.",
+      "source": [
+        "game.asm:2959"
+      ],
+      "units": [
+        {
+          "name": "UploadScreen",
+          "offset": 5110,
+          "length": 63,
+          "status": "reviewed",
+          "summary": "Send the staged palette and full nametable with rendering off. The indirect pointer advances through four RAM pages.",
+          "source": [
+            "game.asm:2959"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        },
+        {
+          "name": "ResumeScreen",
+          "offset": 5173,
+          "length": 27,
+          "status": "reviewed",
+          "summary": "Wait for blanking before restoring scroll and the saved rendering mask.",
+          "source": [
+            "game.asm:2993"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        },
+        {
+          "name": "AdvanceRandom",
+          "offset": 5200,
+          "length": 27,
+          "status": "reviewed",
+          "summary": "Shift the two-byte state four times. Inverted feedback enters the low byte used for pad and actor choices.",
+          "source": [
+            "game.asm:3008"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        },
+        {
+          "name": "AddPoints",
+          "offset": 5227,
+          "length": 43,
+          "status": "reviewed",
+          "summary": "Add three packed decimal bytes to player Y, preserving both index registers. The low pair goes first.",
+          "source": [
+            "game.asm:3030"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        },
+        {
+          "name": "AddPackedPair",
+          "offset": 5270,
+          "length": 59,
+          "status": "reviewed",
+          "summary": "Process the low nibble before the high one so decimal carry propagates through the pair.",
+          "source": [
+            "game.asm:3060"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        },
+        {
+          "name": "AddDigit",
+          "offset": 5329,
+          "length": 19,
+          "status": "reviewed",
+          "summary": "Subtract ten on overflow and leave the carry in RAM for the next digit.",
+          "source": [
+            "game.asm:3100"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        },
+        {
+          "name": "UpdateBubble",
+          "offset": 5348,
+          "length": 101,
+          "status": "reviewed",
+          "summary": "Animate a rising sprite above a random lava position. The current lava level decides where the burst begins.",
+          "source": [
+            "game.asm:3116"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        }
+      ]
+    },
+    {
+      "id": "region-33",
+      "offset": 5449,
+      "length": 15,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "Indexed reads at D4FA D509 D518 select changing offsets thresholds and tile IDs",
+        "label": "AnimationSettings"
+      },
+      "status": "reviewed",
+      "summary": "Eight possible bubble X positions, three burst thresholds by lava stage and four animation tiles.",
+      "source": [
+        "game.asm:3176"
+      ],
+      "units": [
+        {
+          "name": "AnimationSettings",
+          "offset": 5449,
+          "length": 15,
+          "status": "reviewed",
+          "summary": "Eight possible bubble X positions, three burst thresholds by lava stage and four animation tiles.",
+          "source": [
+            "game.asm:3176"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        }
+      ]
+    },
+    {
+      "id": "region-34",
+      "offset": 5464,
+      "length": 239,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 54600,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                0,
+                1
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "Fixed PRG control flow from reset or NMI via $000E handlers DF68 FEEF CEF6. Direct branch, call and fallthrough paths, checked against indexed data boundaries",
+        "label": null
+      },
+      "status": "reviewed",
+      "summary": "The second lava rise enables a reaching hazard. Lock onto the first eligible rider or actor near a screen edge.",
+      "source": [
+        "game.asm:3189"
+      ],
+      "units": [
+        {
+          "name": "UpdateGrabber",
+          "offset": 5464,
+          "length": 95,
+          "status": "reviewed",
+          "summary": "The second lava rise enables a reaching hazard. Lock onto the first eligible rider or actor near a screen edge.",
+          "source": [
+            "game.asm:3189"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        },
+        {
+          "name": "DrawReach",
+          "offset": 5559,
+          "length": 62,
+          "status": "reviewed",
+          "summary": "Assemble four consecutive tiles around the tracked X coordinate.",
+          "source": [
+            "game.asm:3246"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        },
+        {
+          "name": "PullTarget",
+          "offset": 5621,
+          "length": 82,
+          "status": "reviewed",
+          "summary": "Force horizontal speed to neutral and increase downward velocity while the target remains in range.",
+          "source": [
+            "game.asm:3279"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        }
+      ]
+    },
+    {
+      "id": "region-35",
+      "offset": 5703,
+      "length": 3,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "D654 selects even tile indices for $2E9 and $2ED",
+        "label": "AnimatedTiles"
+      },
+      "status": "reviewed",
+      "summary": "Three tile pairs for the idle edge hazard. Each entry names the top tile with its partner immediately following in pattern memory.",
+      "source": [
+        "game.asm:3326"
+      ],
+      "units": [
+        {
+          "name": "AnimatedTiles",
+          "offset": 5703,
+          "length": 3,
+          "status": "reviewed",
+          "summary": "Three tile pairs for the idle edge hazard. Each entry names the top tile with its partner immediately following in pattern memory.",
+          "source": [
+            "game.asm:3326"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        }
+      ]
+    },
+    {
+      "id": "region-36",
+      "offset": 5706,
+      "length": 193,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 54842,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                0,
+                1
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "Fixed PRG control flow from reset or NMI via $000E handlers DF68 FEEF CEF6. Direct branch, call and fallthrough paths, checked against indexed data boundaries",
+        "label": null
+      },
+      "status": "reviewed",
+      "summary": "Cycle the two edge sprites in sync, changing frames every ten ticks.",
+      "source": [
+        "game.asm:3334"
+      ],
+      "units": [
+        {
+          "name": "AnimateIdleHazard",
+          "offset": 5706,
+          "length": 89,
+          "status": "reviewed",
+          "summary": "Cycle the two edge sprites in sync, changing frames every ten ticks.",
+          "source": [
+            "game.asm:3334"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        },
+        {
+          "name": "CanGrab",
+          "offset": 5795,
+          "length": 82,
+          "status": "reviewed",
+          "summary": "Return one for an eligible target. Slots zero and one are players, so actor fields use bases biased by two.",
+          "source": [
+            "game.asm:3378"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        },
+        {
+          "name": "ClearPlaySprites",
+          "offset": 5877,
+          "length": 11,
+          "status": "reviewed",
+          "summary": "Preserve the first three overlay records.",
+          "source": [
+            "game.asm:3428"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        },
+        {
+          "name": "ClearAllSprites",
+          "offset": 5888,
+          "length": 11,
+          "status": "reviewed",
+          "summary": "Fill the entire DMA page with offscreen values.",
+          "source": [
+            "game.asm:3438"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        }
+      ]
+    },
+    {
+      "id": "region-37",
+      "offset": 5899,
+      "length": 1567,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 55035,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                0,
+                1
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "Fixed PRG control flow from reset or NMI via $000E handlers DF68 FEEF CEF6. Direct branch, call and fallthrough paths, checked against indexed data boundaries",
+        "label": "EnterTitle"
+      },
+      "status": "reviewed",
+      "summary": "Install menu input and reset the presentation state. The lesson drives the first player with synthetic controls.",
+      "source": [
+        "game.asm:3453"
+      ],
+      "units": [
+        {
+          "name": "EnterTitle",
+          "offset": 5899,
+          "length": 42,
+          "status": "reviewed",
+          "summary": "Install menu input and reset the presentation state. The lesson drives the first player with synthetic controls.",
+          "source": [
+            "game.asm:3453"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        },
+        {
+          "name": "CyclePresentation",
+          "offset": 5941,
+          "length": 27,
+          "status": "reviewed",
+          "summary": "Request music once per three passes through the sequence.",
+          "source": [
+            "game.asm:3476"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        },
+        {
+          "name": "ShowChoices",
+          "offset": 5968,
+          "length": 39,
+          "status": "reviewed",
+          "summary": "Select actions abandon the preceding stack and restart here with the plain title.",
+          "source": [
+            "game.asm:3495"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        },
+        {
+          "name": "ShowCredits",
+          "offset": 6007,
+          "length": 69,
+          "status": "reviewed",
+          "summary": "Patch the title before switching to the alternate pattern bank. Let the tune finish before showing the next card.",
+          "source": [
+            "game.asm:3516"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        },
+        {
+          "name": "RunLesson",
+          "offset": 6076,
+          "length": 112,
+          "status": "reviewed",
+          "summary": "Switch back from the intro DMA page and prepare a single rider above an arena with removable surfaces disabled.",
+          "source": [
+            "game.asm:3550"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        },
+        {
+          "name": "TeachFlapping",
+          "offset": 6188,
+          "length": 104,
+          "status": "reviewed",
+          "summary": "Alternate text changes with short presses. NMI advances the real player motion between scripted inputs.",
+          "source": [
+            "game.asm:3606"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        },
+        {
+          "name": "TeachJoust",
+          "offset": 6292,
+          "length": 173,
+          "status": "reviewed",
+          "summary": "Move an opponent left in small steps and change its wings independently of the player.",
+          "source": [
+            "game.asm:3658"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        },
+        {
+          "name": "TeachEgg",
+          "offset": 6465,
+          "length": 172,
+          "status": "reviewed",
+          "summary": "Transfer the opponent's position to an egg and show a scripted bounce with horizontal drift.",
+          "source": [
+            "game.asm:3737"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        },
+        {
+          "name": "TeachCollection",
+          "offset": 6637,
+          "length": 82,
+          "status": "reviewed",
+          "summary": "Send the player right, then wait for the rider to cross the pickup strip.",
+          "source": [
+            "game.asm:3816"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        },
+        {
+          "name": "CycleAward",
+          "offset": 6719,
+          "length": 86,
+          "status": "reviewed",
+          "summary": "Show successive reward images in the same slot, hiding the previous image between examples.",
+          "source": [
+            "game.asm:3858"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        },
+        {
+          "name": "PresentOpponents",
+          "offset": 6805,
+          "length": 99,
+          "status": "reviewed",
+          "summary": "Introduce three actor types at staggered intervals while moving them across the screen.",
+          "source": [
+            "game.asm:3898"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        },
+        {
+          "name": "TeachFormation",
+          "offset": 6904,
+          "length": 210,
+          "status": "reviewed",
+          "summary": "Give all three opponents the same fractional climb. Trigger a death and pad emergence at scripted times.",
+          "source": [
+            "game.asm:3949"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        },
+        {
+          "name": "MarchFormation",
+          "offset": 7114,
+          "length": 144,
+          "status": "reviewed",
+          "summary": "Stagger the removal of the three slots before the step counter wraps.",
+          "source": [
+            "game.asm:4050"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        },
+        {
+          "name": "TeachSpecialThreat",
+          "offset": 7258,
+          "length": 163,
+          "status": "reviewed",
+          "summary": "Keep the threat level with the rider between flaps, then continue its flight after the rider falls.",
+          "source": [
+            "game.asm:4122"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        },
+        {
+          "name": "InitLessonOpponent",
+          "offset": 7421,
+          "length": 45,
+          "status": "reviewed",
+          "summary": "Use the slot as the type so the demonstration can show three variants side by side.",
+          "source": [
+            "game.asm:4201"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        }
+      ]
+    },
+    {
+      "id": "region-38",
+      "offset": 7466,
+      "length": 64,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 56602,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                0,
+                1
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "Fixed PRG control flow from reset or NMI via $000E handlers DF68 FEEF CEF6. Direct branch, call and fallthrough paths, checked against indexed data boundaries",
+        "label": "DrawLesson"
+      },
+      "status": "reviewed",
+      "summary": "X chooses both a PPU destination and a source pointer. Pause movement until the high-bit terminator ends the write.",
+      "source": [
+        "game.asm:4227"
+      ],
+      "units": [
+        {
+          "name": "DrawLesson",
+          "offset": 7466,
+          "length": 41,
+          "status": "reviewed",
+          "summary": "X chooses both a PPU destination and a source pointer. Pause movement until the high-bit terminator ends the write.",
+          "source": [
+            "game.asm:4227"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        },
+        {
+          "name": "FinishText",
+          "offset": 7507,
+          "length": 23,
+          "status": "reviewed",
+          "summary": "Reset scroll after direct PPU writes and allow motion again.",
+          "source": [
+            "game.asm:4248"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        }
+      ]
+    },
+    {
+      "id": "region-39",
+      "offset": 7530,
+      "length": 96,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "DD21 through DD32 combine four columns of 24 PPU addresses and text pointers",
+        "label": "TutorialLineIndex"
+      },
+      "status": "reviewed",
+      "summary": "Four columns of twenty-four entries. Write PPU high then low, then read the string pointer low then high.",
+      "source": [
+        "game.asm:4266"
+      ],
+      "units": [
+        {
+          "name": "TutorialLineIndex",
+          "offset": 7530,
+          "length": 96,
+          "status": "reviewed",
+          "summary": "Four columns of twenty-four entries. Write PPU high then low, then read the string pointer low then high.",
+          "source": [
+            "game.asm:4266"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        }
+      ]
+    },
+    {
+      "id": "region-40",
+      "offset": 7626,
+      "length": 322,
+      "kind": "Text",
+      "phase1": {
+        "views": [],
+        "evidence": "DD39 writes tile strings until high bit set, repeated FF terminators and space tile $24",
+        "label": "TutorialLines"
+      },
+      "status": "reviewed",
+      "summary": "Tile strings terminated by a set high bit. Repeated spaces clear earlier captions.",
+      "source": [
+        "game.asm:4285"
+      ],
+      "units": [
+        {
+          "name": "TutorialLines",
+          "offset": 7626,
+          "length": 322,
+          "status": "reviewed",
+          "summary": "Tile strings terminated by a set high bit. Repeated spaces clear earlier captions.",
+          "source": [
+            "game.asm:4285"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        }
+      ]
+    },
+    {
+      "id": "region-41",
+      "offset": 7948,
+      "length": 90,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 57084,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                0,
+                1
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "Fixed PRG control flow from reset or NMI via $000E handlers DF68 FEEF CEF6. Direct branch, call and fallthrough paths, checked against indexed data boundaries",
+        "label": "DrawMenu"
+      },
+      "status": "reviewed",
+      "summary": "Paint the active marker and the selected mode's six record digits.",
+      "source": [
+        "game.asm:4313"
+      ],
+      "units": [
+        {
+          "name": "DrawMenu",
+          "offset": 7948,
+          "length": 67,
+          "status": "reviewed",
+          "summary": "Paint the active marker and the selected mode's six record digits.",
+          "source": [
+            "game.asm:4313"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        },
+        {
+          "name": "DrawRecordPair",
+          "offset": 8015,
+          "length": 23,
+          "status": "reviewed",
+          "summary": "Translate each decimal nibble to a title-bank digit tile.",
+          "source": [
+            "game.asm:4346"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        }
+      ]
+    },
+    {
+      "id": "region-42",
+      "offset": 8038,
+      "length": 18,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "DF00 DF06 upload split PPU addresses followed by DF45 DF4F digit graphics",
+        "label": "MenuCoordinates"
+      },
+      "status": "reviewed",
+      "summary": "Four split PPU destinations for menu markers, then ten title digit tiles.",
+      "source": [
+        "game.asm:4367"
+      ],
+      "units": [
+        {
+          "name": "MenuCoordinates",
+          "offset": 8038,
+          "length": 18,
+          "status": "reviewed",
+          "summary": "Four split PPU destinations for menu markers, then ten title digit tiles.",
+          "source": [
+            "game.asm:4367"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        }
+      ]
+    },
+    {
+      "id": "region-43",
+      "offset": 8056,
+      "length": 102,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 57192,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                0,
+                1
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "D6FB installs DF68 for indirect NMI. Pad reads dispatch to title or C000",
+        "label": "TitleInput"
+      },
+      "status": "reviewed",
+      "summary": "Menu NMI handles Select on an edge. Changing screens discards the interrupt stack and resumes in foreground code.",
+      "source": [
+        "game.asm:4380"
+      ],
+      "units": [
+        {
+          "name": "TitleInput",
+          "offset": 8056,
+          "length": 82,
+          "status": "reviewed",
+          "summary": "Menu NMI handles Select on an edge. Changing screens discards the interrupt stack and resumes in foreground code.",
+          "source": [
+            "game.asm:4380"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        },
+        {
+          "name": "LaunchMatch",
+          "offset": 8138,
+          "length": 20,
+          "status": "reviewed",
+          "summary": "Disable further NMIs before transferring to match setup.",
+          "source": [
+            "game.asm:4422"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        }
+      ]
+    },
+    {
+      "id": "region-44",
+      "offset": 8158,
+      "length": 41,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 57294,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                0,
+                1
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "Fixed PRG control flow from reset or NMI via $000E handlers DF68 FEEF CEF6. Direct branch, call and fallthrough paths, checked against indexed data boundaries",
+        "label": "LoadTitle"
+      },
+      "status": "reviewed",
+      "summary": "Stage all four nametable pages. The color copy extends into the first sixteen tile bytes.",
+      "source": [
+        "game.asm:4440"
+      ],
+      "units": [
+        {
+          "name": "LoadTitle",
+          "offset": 8158,
+          "length": 41,
+          "status": "reviewed",
+          "summary": "Stage all four nametable pages. The color copy extends into the first sixteen tile bytes.",
+          "source": [
+            "game.asm:4440"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        }
+      ]
+    },
+    {
+      "id": "region-45",
+      "offset": 8199,
+      "length": 16,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "DFED copies 32 colors, last half overlaps first 16 title tiles",
+        "label": "TitlePalette"
+      },
+      "status": "reviewed",
+      "summary": "The first half of a thirty-two-byte upload. The remaining colors come from the beginning of the nametable.",
+      "source": [
+        "game.asm:4467"
+      ],
+      "units": [
+        {
+          "name": "TitlePalette",
+          "offset": 8199,
+          "length": 16,
+          "status": "reviewed",
+          "summary": "The first half of a thirty-two-byte upload. The remaining colors come from the beginning of the nametable.",
+          "source": [
+            "game.asm:4467"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        }
+      ]
+    },
+    {
+      "id": "region-46",
+      "offset": 8215,
+      "length": 1024,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "DFD0 through DFE2 copy four pages including repeating attribute patterns",
+        "label": "TitleNametable"
+      },
+      "status": "reviewed",
+      "summary": "Thirty rows of thirty-two title tiles and sixty-four attribute bytes. The first sixteen bytes double as sprite palette data.",
+      "source": [
+        "game.asm:4476"
+      ],
+      "units": [
+        {
+          "name": "TitleNametable",
+          "offset": 8215,
+          "length": 1024,
+          "status": "reviewed",
+          "summary": "Thirty rows of thirty-two title tiles and sixty-four attribute bytes. The first sixteen bytes double as sprite palette data.",
+          "source": [
+            "game.asm:4476"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        }
+      ]
+    },
+    {
+      "id": "region-47",
+      "offset": 9239,
+      "length": 35,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 58375,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                0,
+                1
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "Fixed PRG control flow from reset or NMI via $000E handlers DF68 FEEF CEF6. Direct branch, call and fallthrough paths, checked against indexed data boundaries",
+        "label": "LoadIntroStrips"
+      },
+      "status": "reviewed",
+      "summary": "Replace four rows and blank a fifth, keeping the rest of the title intact.",
+      "source": [
+        "game.asm:4547"
+      ],
+      "units": [
+        {
+          "name": "LoadIntroStrips",
+          "offset": 9239,
+          "length": 35,
+          "status": "reviewed",
+          "summary": "Replace four rows and blank a fifth, keeping the rest of the title intact.",
+          "source": [
+            "game.asm:4547"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        }
+      ]
+    },
+    {
+      "id": "region-48",
+      "offset": 9274,
+      "length": 112,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "E409 through E41B copy four 28-tile runs",
+        "label": "IntroStrips"
+      },
+      "status": "reviewed",
+      "summary": "Four runs of twenty-eight tile replacements. The code generates a fifth blank run.",
+      "source": [
+        "game.asm:4570"
+      ],
+      "units": [
+        {
+          "name": "IntroStrips",
+          "offset": 9274,
+          "length": 112,
+          "status": "reviewed",
+          "summary": "Four runs of twenty-eight tile replacements. The code generates a fifth blank run.",
+          "source": [
+            "game.asm:4570"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        }
+      ]
+    },
+    {
+      "id": "region-49",
+      "offset": 9386,
+      "length": 98,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 58522,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                0,
+                1
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "Fixed PRG control flow from reset or NMI via $000E handlers DF68 FEEF CEF6. Direct branch, call and fallthrough paths, checked against indexed data boundaries",
+        "label": "LoadIntro"
+      },
+      "status": "reviewed",
+      "summary": "Build the next card on a blank background. After upload, reuse the first staging page for sprites.",
+      "source": [
+        "game.asm:4589"
+      ],
+      "units": [
+        {
+          "name": "LoadIntro",
+          "offset": 9386,
+          "length": 98,
+          "status": "reviewed",
+          "summary": "Build the next card on a blank background. After upload, reuse the first staging page for sprites.",
+          "source": [
+            "game.asm:4589"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        }
+      ]
+    },
+    {
+      "id": "region-50",
+      "offset": 9484,
+      "length": 32,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "E4C3 copies 32 colors",
+        "label": "IntroPalette"
+      },
+      "status": "reviewed",
+      "summary": "Full background and sprite palette for the second intro card.",
+      "source": [
+        "game.asm:4644"
+      ],
+      "units": [
+        {
+          "name": "IntroPalette",
+          "offset": 9484,
+          "length": 32,
+          "status": "reviewed",
+          "summary": "Full background and sprite palette for the second intro card.",
+          "source": [
+            "game.asm:4644"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        }
+      ]
+    },
+    {
+      "id": "region-51",
+      "offset": 9516,
+      "length": 21,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "E4CE through E4DA copy three seven-byte strips",
+        "label": "IntroTileStrips"
+      },
+      "status": "reviewed",
+      "summary": "Three seven-tile overlays applied after the card background.",
+      "source": [
+        "game.asm:4653"
+      ],
+      "units": [
+        {
+          "name": "IntroTileStrips",
+          "offset": 9516,
+          "length": 21,
+          "status": "reviewed",
+          "summary": "Three seven-tile overlays applied after the card background.",
+          "source": [
+            "game.asm:4653"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        }
+      ]
+    },
+    {
+      "id": "region-52",
+      "offset": 9537,
+      "length": 640,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "E4A1 through E4B6 copy two pages plus two 64-byte regions",
+        "label": "IntroBackdrop"
+      },
+      "status": "reviewed",
+      "summary": "Two complete tile pages, sixty-four further tiles and sixty-four attribute bytes. The rest of the screen keeps its blank fill.",
+      "source": [
+        "game.asm:4666"
+      ],
+      "units": [
+        {
+          "name": "IntroBackdrop",
+          "offset": 9537,
+          "length": 640,
+          "status": "reviewed",
+          "summary": "Two complete tile pages, sixty-four further tiles and sixty-four attribute bytes. The rest of the screen keeps its blank fill.",
+          "source": [
+            "game.asm:4666"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        }
+      ]
+    },
+    {
+      "id": "region-53",
+      "offset": 10177,
+      "length": 120,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "E4E8 copies 120 bytes to OAM staging page followed by hidden sprites",
+        "label": "IntroSprites"
+      },
+      "status": "reviewed",
+      "summary": "Thirty four-byte OAM records staged on the intro DMA page after the background has been uploaded.",
+      "source": [
+        "game.asm:4717"
+      ],
+      "units": [
+        {
+          "name": "IntroSprites",
+          "offset": 10177,
+          "length": 120,
+          "status": "reviewed",
+          "summary": "Thirty four-byte OAM records staged on the intro DMA page after the background has been uploaded.",
+          "source": [
+            "game.asm:4717"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        }
+      ]
+    },
+    {
+      "id": "region-54",
+      "offset": 10297,
+      "length": 6,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "Five ascending coordinate thresholds at E82A used at E859 E87B with adjacent boundary byte after sprite records",
+        "label": "HeightParameters"
+      },
+      "status": "reviewed",
+      "summary": "The initial zero borders the sprite records. Neither their copy loop nor the five threshold comparisons includes it. Its purpose is unclear.",
+      "source": [
+        "game.asm:4733"
+      ],
+      "units": [
+        {
+          "name": "HeightParameters",
+          "offset": 10297,
+          "length": 1,
+          "status": "reviewed",
+          "summary": "The initial zero borders the sprite records. Neither their copy loop nor the five threshold comparisons includes it. Its purpose is unclear.",
+          "source": [
+            "game.asm:4733"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        },
+        {
+          "name": "HeightLimits",
+          "offset": 10298,
+          "length": 5,
+          "status": "reviewed",
+          "summary": "Vertical cutoffs compared in increasing order. An actor below all five has no band.",
+          "source": [
+            "game.asm:4738"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        }
+      ]
+    },
+    {
+      "id": "region-55",
+      "offset": 10303,
+      "length": 57,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 59439,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                0,
+                1
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "Fixed PRG control flow from reset or NMI via $000E handlers DF68 FEEF CEF6. Direct branch, call and fallthrough paths, checked against indexed data boundaries",
+        "label": "CountHeightBands"
+      },
+      "status": "reviewed",
+      "summary": "Count riders and actors in five vertical bands. Hidden positions beyond the last threshold contribute nothing.",
+      "source": [
+        "game.asm:4747"
+      ],
+      "units": [
+        {
+          "name": "CountHeightBands",
+          "offset": 10303,
+          "length": 40,
+          "status": "reviewed",
+          "summary": "Count riders and actors in five vertical bands. Hidden positions beyond the last threshold contribute nothing.",
+          "source": [
+            "game.asm:4747"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        },
+        {
+          "name": "CountHeight",
+          "offset": 10343,
+          "length": 17,
+          "status": "reviewed",
+          "summary": "Credit the first threshold strictly above A.",
+          "source": [
+            "game.asm:4774"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        }
+      ]
+    },
+    {
+      "id": "region-56",
+      "offset": 10360,
+      "length": 12,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "E95F through E96E select four triplets of actor parameters",
+        "label": "EnemySetup"
+      },
+      "status": "reviewed",
+      "summary": "Four columns of three type limits. Horizontal indices come first, then whole and fractional parts of the ascent bound.",
+      "source": [
+        "game.asm:4794"
+      ],
+      "units": [
+        {
+          "name": "EnemySetup",
+          "offset": 10360,
+          "length": 12,
+          "status": "reviewed",
+          "summary": "Four columns of three type limits. Horizontal indices come first, then whole and fractional parts of the ascent bound.",
+          "source": [
+            "game.asm:4794"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        }
+      ]
+    },
+    {
+      "id": "region-57",
+      "offset": 10372,
+      "length": 25,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 59508,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                0,
+                1
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "Fixed PRG control flow from reset or NMI via $000E handlers DF68 FEEF CEF6. Direct branch, call and fallthrough paths, checked against indexed data boundaries",
+        "label": "AssignHeightBands"
+      },
+      "status": "reviewed",
+      "summary": "Cache a band index per actor, using minus one outside the counted area.",
+      "source": [
+        "game.asm:4808"
+      ],
+      "units": [
+        {
+          "name": "AssignHeightBands",
+          "offset": 10372,
+          "length": 25,
+          "status": "reviewed",
+          "summary": "Cache a band index per actor, using minus one outside the counted area.",
+          "source": [
+            "game.asm:4808"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        }
+      ]
+    },
+    {
+      "id": "region-58",
+      "offset": 10397,
+      "length": 2920,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 59533,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                0,
+                1
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "Fixed PRG control flow from reset or NMI via $000E handlers DF68 FEEF CEF6. Direct branch, call and fallthrough paths, checked against indexed data boundaries",
+        "label": "UpdateActors"
+      },
+      "status": "reviewed",
+      "summary": "Recount vertical congestion before moving any actor. Active special threats occasionally request another sound.",
+      "source": [
+        "game.asm:4832"
+      ],
+      "units": [
+        {
+          "name": "UpdateActors",
+          "offset": 10397,
+          "length": 39,
+          "status": "reviewed",
+          "summary": "Recount vertical congestion before moving any actor. Active special threats occasionally request another sound.",
+          "source": [
+            "game.asm:4832"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        },
+        {
+          "name": "TickThreatClock",
+          "offset": 10436,
+          "length": 16,
+          "status": "reviewed",
+          "summary": "The subcounter borrows through minus one. A whole delay of $FF opens the spawn test.",
+          "source": [
+            "game.asm:4855"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        },
+        {
+          "name": "CheckThreatQuota",
+          "offset": 10452,
+          "length": 129,
+          "status": "reviewed",
+          "summary": "Both the wave limit and resolved opponent count must exceed the current special count.",
+          "source": [
+            "game.asm:4867"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        },
+        {
+          "name": "StepActor",
+          "offset": 10581,
+          "length": 46,
+          "status": "reviewed",
+          "summary": "Install speed bounds for this slot. Special threats bypass the normal type tables.",
+          "source": [
+            "game.asm:4939"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        },
+        {
+          "name": "ChooseWingBeat",
+          "offset": 10627,
+          "length": 51,
+          "status": "reviewed",
+          "summary": "Mode zero beats twice in a five-tick cycle, mode one checks for a falling actor every sixth tick and higher modes coast.",
+          "source": [
+            "game.asm:4964"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        },
+        {
+          "name": "CheckReunion",
+          "offset": 10678,
+          "length": 64,
+          "status": "reviewed",
+          "summary": "During hatch state five, steer vertically relative to the egg position and resume normal motion on horizontal alignment.",
+          "source": [
+            "game.asm:4996"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        },
+        {
+          "name": "VaryFlight",
+          "offset": 10742,
+          "length": 48,
+          "status": "reviewed",
+          "summary": "Occasionally replace the flight mode. Near the lava, favor sustained upward strokes.",
+          "source": [
+            "game.asm:5031"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        },
+        {
+          "name": "RollPursuit",
+          "offset": 10790,
+          "length": 94,
+          "status": "reviewed",
+          "summary": "A nonzero random token starts a limited pursuit. Its low bit chooses the rider in a two-player match.",
+          "source": [
+            "game.asm:5060"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        },
+        {
+          "name": "AvoidCrowding",
+          "offset": 10884,
+          "length": 46,
+          "status": "reviewed",
+          "summary": "A band holding four or more bodies encourages movement into a less occupied neighbor, trying below first.",
+          "source": [
+            "game.asm:5115"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        },
+        {
+          "name": "CheckActorLava",
+          "offset": 10930,
+          "length": 80,
+          "status": "reviewed",
+          "summary": "Only a regular loss advances the wave quota. The grabber uses actor indices offset by two.",
+          "source": [
+            "game.asm:5144"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        },
+        {
+          "name": "CheckActorEntry",
+          "offset": 11010,
+          "length": 76,
+          "status": "reviewed",
+          "summary": "The shared delay counts slot visits. The number already introduced doubles as the next eligible slot.",
+          "source": [
+            "game.asm:5188"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        },
+        {
+          "name": "RaiseActor",
+          "offset": 11086,
+          "length": 82,
+          "status": "reviewed",
+          "summary": "Use the remaining emergence distance to choose both the height and visible part count.",
+          "source": [
+            "game.asm:5228"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        },
+        {
+          "name": "FindActorSupport",
+          "offset": 11168,
+          "length": 104,
+          "status": "reviewed",
+          "summary": "Test the variable floor before fixed ledge spans. Snap the feet to a top within three pixels.",
+          "source": [
+            "game.asm:5274"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        },
+        {
+          "name": "ApplyActorGravity",
+          "offset": 11272,
+          "length": 64,
+          "status": "reviewed",
+          "summary": "Add six fractional units per tick and limit downward speed to three pixels.",
+          "source": [
+            "game.asm:5331"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        },
+        {
+          "name": "LiftActor",
+          "offset": 11336,
+          "length": 76,
+          "status": "reviewed",
+          "summary": "Type controls the impulse, while the preloaded two-byte limit bounds ascent.",
+          "source": [
+            "game.asm:5362"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        },
+        {
+          "name": "SteerActor",
+          "offset": 11412,
+          "length": 87,
+          "status": "reviewed",
+          "summary": "On reaching a speed limit, clear the steering request so the actor can coast.",
+          "source": [
+            "game.asm:5397"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        },
+        {
+          "name": "MoveActorHorizontally",
+          "offset": 11499,
+          "length": 56,
+          "status": "reviewed",
+          "summary": "Use the same split step table as the riders. Reflect upward motion at the ceiling.",
+          "source": [
+            "game.asm:5441"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        },
+        {
+          "name": "FindActorUnderside",
+          "offset": 11555,
+          "length": 81,
+          "status": "reviewed",
+          "summary": "Reflect at half speed when rising into a ledge.",
+          "source": [
+            "game.asm:5466"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        },
+        {
+          "name": "FindActorTop",
+          "offset": 11636,
+          "length": 78,
+          "status": "reviewed",
+          "summary": "Use the upper probe to detect a descending crossing and reverse vertical speed.",
+          "source": [
+            "game.asm:5508"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        },
+        {
+          "name": "FindActorRightEdge",
+          "offset": 11714,
+          "length": 175,
+          "status": "reviewed",
+          "summary": "Ignore open edges at the screen seam. Only reverse motion directed into the wall.",
+          "source": [
+            "game.asm:5552"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        },
+        {
+          "name": "CheckActorFloor",
+          "offset": 11889,
+          "length": 57,
+          "status": "reviewed",
+          "summary": "The changing floor span determines where a descending actor bounces.",
+          "source": [
+            "game.asm:5645"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        },
+        {
+          "name": "CheckWideFloorSides",
+          "offset": 11946,
+          "length": 116,
+          "status": "reviewed",
+          "summary": "Two successive tests use slightly different side bands. Each tests the current direction before reflecting.",
+          "source": [
+            "game.asm:5675"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        },
+        {
+          "name": "CheckBodyContacts",
+          "offset": 12062,
+          "length": 10,
+          "status": "reviewed",
+          "summary": "With no active egg, compare this body to the other slots and then to eligible riders.",
+          "source": [
+            "game.asm:5738"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        },
+        {
+          "name": "TestPeer",
+          "offset": 12072,
+          "length": 101,
+          "status": "reviewed",
+          "summary": "Skip the same slot and score displays. Turn away only when moving toward the other body.",
+          "source": [
+            "game.asm:5747"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        },
+        {
+          "name": "TestRiderContact",
+          "offset": 12173,
+          "length": 73,
+          "status": "reviewed",
+          "summary": "Ignore emerging, protected and dying players. Signed horizontal separation wraps at the screen edge.",
+          "source": [
+            "game.asm:5805"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        },
+        {
+          "name": "DecideJoust",
+          "offset": 12246,
+          "length": 76,
+          "status": "reviewed",
+          "summary": "The higher rider wins against an ordinary opponent. A special threat instead requires exact height equality.",
+          "source": [
+            "game.asm:5846"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        },
+        {
+          "name": "AwardJoust",
+          "offset": 12322,
+          "length": 70,
+          "status": "reviewed",
+          "summary": "Keep the defeated actor's horizontal speed for its egg. Score by type before handing off to the defeat animation.",
+          "source": [
+            "game.asm:5886"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        },
+        {
+          "name": "KillRider",
+          "offset": 12392,
+          "length": 21,
+          "status": "reviewed",
+          "summary": "Clear both pickup streaks when the player falls.",
+          "source": [
+            "game.asm:5920"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        },
+        {
+          "name": "ResolveLevelHit",
+          "offset": 12413,
+          "length": 136,
+          "status": "reviewed",
+          "summary": "A level strike on a special threat pays a fixed thousand points. Ordinary foes rebound instead.",
+          "source": [
+            "game.asm:5933"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        },
+        {
+          "name": "UpdateEgg",
+          "offset": 12549,
+          "length": 83,
+          "status": "reviewed",
+          "summary": "Two counter bytes time the hatch. A mature egg advances its opponent type up to the third variant.",
+          "source": [
+            "game.asm:6005"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        },
+        {
+          "name": "MoveEgg",
+          "offset": 12632,
+          "length": 75,
+          "status": "reviewed",
+          "summary": "Apply existing velocity before narrowing the horizontal speed range. This path also runs with inactive egg fields.",
+          "source": [
+            "game.asm:6050"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        },
+        {
+          "name": "TestEggLanding",
+          "offset": 12707,
+          "length": 230,
+          "status": "reviewed",
+          "summary": "A downward impact sets the landed flag and halves rebound speed. Away from the seam, drift slows toward neutral.",
+          "source": [
+            "game.asm:6086"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        },
+        {
+          "name": "ApplyEggGravity",
+          "offset": 12937,
+          "length": 33,
+          "status": "reviewed",
+          "summary": "Add four fractional units and cap descent at two pixels per update.",
+          "source": [
+            "game.asm:6197"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        },
+        {
+          "name": "FindEggRightEdge",
+          "offset": 12970,
+          "length": 151,
+          "status": "reviewed",
+          "summary": "The two walls reflect around slightly different centers, using $3F from the right and $41 from the left.",
+          "source": [
+            "game.asm:6215"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        },
+        {
+          "name": "CheckEggPickup",
+          "offset": 13121,
+          "length": 72,
+          "status": "reviewed",
+          "summary": "Only intermediate egg states can be claimed. Grounded players have a taller pickup window.",
+          "source": [
+            "game.asm:6296"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        },
+        {
+          "name": "AdvancePickupStreak",
+          "offset": 13193,
+          "length": 40,
+          "status": "reviewed",
+          "summary": "Cap the normal streak at four and retain its value for the score sprite.",
+          "source": [
+            "game.asm:6336"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        },
+        {
+          "name": "CheckMidairBonus",
+          "offset": 13233,
+          "length": 84,
+          "status": "reviewed",
+          "summary": "An egg caught before landing also earns a second award from a separate two-step streak.",
+          "source": [
+            "game.asm:6360"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        }
+      ]
+    },
+    {
+      "id": "region-59",
+      "offset": 13317,
+      "length": 16,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "EB46 EC3F and F392 F397 use compact indices for adjustments and paired values",
+        "label": "ActorMotionValues"
+      },
+      "status": "reviewed",
+      "summary": "Three visible part counts for emergence, two five-entry packed award columns and three lift impulses indexed by opponent type.",
+      "source": [
+        "game.asm:6412"
+      ],
+      "units": [
+        {
+          "name": "ActorMotionValues",
+          "offset": 13317,
+          "length": 16,
+          "status": "reviewed",
+          "summary": "Three visible part counts for emergence, two five-entry packed award columns and three lift impulses indexed by opponent type.",
+          "source": [
+            "game.asm:6412"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        }
+      ]
+    },
+    {
+      "id": "region-60",
+      "offset": 13333,
+      "length": 721,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 62469,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                0,
+                1
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "Fixed PRG control flow from reset or NMI via $000E handlers DF68 FEEF CEF6. Direct branch, call and fallthrough paths, checked against indexed data boundaries",
+        "label": null
+      },
+      "status": "reviewed",
+      "summary": "Derive facing from speed except at rest. A special threat uses both the body and egg sprite slots.",
+      "source": [
+        "game.asm:6427"
+      ],
+      "units": [
+        {
+          "name": "DrawActor",
+          "offset": 13333,
+          "length": 33,
+          "status": "reviewed",
+          "summary": "Derive facing from speed except at rest. A special threat uses both the body and egg sprite slots.",
+          "source": [
+            "game.asm:6427"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        },
+        {
+          "name": "DrawVisibleParts",
+          "offset": 13366,
+          "length": 36,
+          "status": "reviewed",
+          "summary": "The emergence path supplies a reduced count. A pickup display replaces the body at the last egg position.",
+          "source": [
+            "game.asm:6448"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        },
+        {
+          "name": "PrepareAward",
+          "offset": 13402,
+          "length": 106,
+          "status": "reviewed",
+          "summary": "Choose two pairs of tiles from the normal and airborne streak counters. Retire the display after sixty draws.",
+          "source": [
+            "game.asm:6467"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        },
+        {
+          "name": "AnimateDefeat",
+          "offset": 13508,
+          "length": 135,
+          "status": "reviewed",
+          "summary": "Restart egg timing and advance the defeat pose every second draw.",
+          "source": [
+            "game.asm:6514"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        },
+        {
+          "name": "ComposeActorBody",
+          "offset": 13643,
+          "length": 90,
+          "status": "reviewed",
+          "summary": "The slot index times sixteen gives the byte offset of its four body sprites.",
+          "source": [
+            "game.asm:6584"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        },
+        {
+          "name": "AdvanceHatch",
+          "offset": 13733,
+          "length": 98,
+          "status": "reviewed",
+          "summary": "Hatch poses last eight draws each. At state five a new body enters from the opposite screen half.",
+          "source": [
+            "game.asm:6642"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        },
+        {
+          "name": "CheckLowerParts",
+          "offset": 13831,
+          "length": 125,
+          "status": "reviewed",
+          "summary": "Grounded bodies reuse the egg pair. Airborne bodies without eggs hide those sprites.",
+          "source": [
+            "game.asm:6690"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        },
+        {
+          "name": "WriteLowerPart",
+          "offset": 13956,
+          "length": 98,
+          "status": "reviewed",
+          "summary": "Stack the hatch pair vertically. The rider's walking pair instead uses horizontal offsets.",
+          "source": [
+            "game.asm:6758"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        }
+      ]
+    },
+    {
+      "id": "region-61",
+      "offset": 14054,
+      "length": 34,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "F457 F45C F506 F536 F638 F63D F70F read indexed tile and layout values",
+        "label": "ActorSpriteParts"
+      },
+      "status": "reviewed",
+      "summary": "Type palettes and stride tiles precede the lower-body layouts. The award pairs index two tile columns with one attribute per part.",
+      "source": [
+        "game.asm:6825"
+      ],
+      "units": [
+        {
+          "name": "ActorSpriteParts",
+          "offset": 14054,
+          "length": 34,
+          "status": "reviewed",
+          "summary": "Type palettes and stride tiles precede the lower-body layouts. The award pairs index two tile columns with one attribute per part.",
+          "source": [
+            "game.asm:6825"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        }
+      ]
+    },
+    {
+      "id": "region-62",
+      "offset": 14088,
+      "length": 309,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 63224,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                0,
+                1
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "Fixed PRG control flow from reset or NMI via $000E handlers DF68 FEEF CEF6. Direct branch, call and fallthrough paths, checked against indexed data boundaries",
+        "label": null
+      },
+      "status": "reviewed",
+      "summary": "Use four consecutive scratch bytes as tiles for the two stacked reward pairs.",
+      "source": [
+        "game.asm:6845"
+      ],
+      "units": [
+        {
+          "name": "DrawAward",
+          "offset": 14088,
+          "length": 50,
+          "status": "reviewed",
+          "summary": "Use four consecutive scratch bytes as tiles for the two stacked reward pairs.",
+          "source": [
+            "game.asm:6845"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        },
+        {
+          "name": "DrawThreat",
+          "offset": 14138,
+          "length": 76,
+          "status": "reviewed",
+          "summary": "A defeated threat holds its final pose before releasing the slot and reducing the active count.",
+          "source": [
+            "game.asm:6880"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        },
+        {
+          "name": "TickThreatPose",
+          "offset": 14214,
+          "length": 54,
+          "status": "reviewed",
+          "summary": "Cycle four poses, ten draws apiece.",
+          "source": [
+            "game.asm:6917"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        },
+        {
+          "name": "WriteThreatBody",
+          "offset": 14268,
+          "length": 66,
+          "status": "reviewed",
+          "summary": "Put the first four sprites in the normal body area.",
+          "source": [
+            "game.asm:6947"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        },
+        {
+          "name": "WriteThreatTail",
+          "offset": 14334,
+          "length": 63,
+          "status": "reviewed",
+          "summary": "Continue the layout at part four using the slot's two lower sprites.",
+          "source": [
+            "game.asm:6990"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        }
+      ]
+    },
+    {
+      "id": "region-63",
+      "offset": 14397,
+      "length": 22,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "F72E F7AF F7D0 F7D9 use tile bases and six-part X and Y deltas",
+        "label": "SpriteOffsets"
+      },
+      "status": "reviewed",
+      "summary": "Four threat pose bases followed by six offsets each for Y and the two horizontal orientations.",
+      "source": [
+        "game.asm:7035"
+      ],
+      "units": [
+        {
+          "name": "SpriteOffsets",
+          "offset": 14397,
+          "length": 22,
+          "status": "reviewed",
+          "summary": "Four threat pose bases followed by six offsets each for Y and the two horizontal orientations.",
+          "source": [
+            "game.asm:7035"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        }
+      ]
+    },
+    {
+      "id": "region-64",
+      "offset": 14419,
+      "length": 189,
+      "kind": "Padding",
+      "phase1": {
+        "views": [],
+        "evidence": "Uniform FF from end of sprite arrays to page boundary before the sound tables",
+        "label": "AudioAlignment"
+      },
+      "status": "reviewed",
+      "summary": "Uniform fill to the next page before the audio tables.",
+      "source": [
+        "game.asm:7049"
+      ],
+      "units": [
+        {
+          "name": "AudioAlignment",
+          "offset": 14419,
+          "length": 189,
+          "status": "reviewed",
+          "summary": "Uniform fill to the next page before the audio tables.",
+          "source": [
+            "game.asm:7049"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        }
+      ]
+    },
+    {
+      "id": "region-65",
+      "offset": 14608,
+      "length": 120,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "F9B5 F9BD select low and high APU timer bytes from decreasing pitch periods",
+        "label": "NotePeriods"
+      },
+      "status": "reviewed",
+      "summary": "Sixty high and low timer pairs, addressed by byte offset. A zero low byte leaves the channel timer alone.",
+      "source": [
+        "game.asm:7058"
+      ],
+      "units": [
+        {
+          "name": "NotePeriods",
+          "offset": 14608,
+          "length": 120,
+          "status": "reviewed",
+          "summary": "Sixty high and low timer pairs, addressed by byte offset. A zero low byte leaves the channel timer alone.",
+          "source": [
+            "game.asm:7058"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        }
+      ]
+    },
+    {
+      "id": "region-66",
+      "offset": 14728,
+      "length": 17,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "F9DD indexes ticks using duration nibble and tune base",
+        "label": "NoteLengths"
+      },
+      "status": "reviewed",
+      "summary": "Frame counts selected by tune base plus duration nibble.",
+      "source": [
+        "game.asm:7073"
+      ],
+      "units": [
+        {
+          "name": "NoteLengths",
+          "offset": 14728,
+          "length": 17,
+          "status": "reviewed",
+          "summary": "Frame counts selected by tune base plus duration nibble.",
+          "source": [
+            "game.asm:7073"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        }
+      ]
+    },
+    {
+      "id": "region-67",
+      "offset": 14745,
+      "length": 20,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 63881,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                0,
+                1
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "Fixed PRG control flow from reset or NMI via $000E handlers DF68 FEEF CEF6. Direct branch, call and fallthrough paths, checked against indexed data boundaries",
+        "label": "UpdateSound"
+      },
+      "status": "reviewed",
+      "summary": "Service effect and music requests once per NMI. Clear the request masks after dispatch, keeping active state separately.",
+      "source": [
+        "game.asm:7083"
+      ],
+      "units": [
+        {
+          "name": "UpdateSound",
+          "offset": 14745,
+          "length": 20,
+          "status": "reviewed",
+          "summary": "Service effect and music requests once per NMI. Clear the request masks after dispatch, keeping active state separately.",
+          "source": [
+            "game.asm:7083"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        }
+      ]
+    },
+    {
+      "id": "region-68",
+      "offset": 14765,
+      "length": 9,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 63901,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                0,
+                1
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "Optional LDY #$7F sets sweep before paired pulse writes and RTS. Twin at F9A6, caller unresolved",
+        "label": "DefaultPulseOne"
+      },
+      "status": "reviewed",
+      "summary": "Alternate entry for the default sweep. No direct caller identified.",
+      "source": [
+        "game.asm:7099"
+      ],
+      "units": [
+        {
+          "name": "DefaultPulseOne",
+          "offset": 14765,
+          "length": 2,
+          "status": "reviewed",
+          "summary": "Alternate entry for the default sweep. No direct caller identified.",
+          "source": [
+            "game.asm:7099"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        },
+        {
+          "name": "ProgramPulseOne",
+          "offset": 14767,
+          "length": 7,
+          "status": "reviewed",
+          "summary": "Set envelope from X and sweep from Y without disturbing the note in A.",
+          "source": [
+            "game.asm:7103"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        }
+      ]
+    },
+    {
+      "id": "region-69",
+      "offset": 14774,
+      "length": 32,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 63910,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                0,
+                1
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "Optional sweep default as at F99D before $4004/5 writes and RTS, caller unresolved",
+        "label": "DefaultPulseTwo"
+      },
+      "status": "reviewed",
+      "summary": "Alternate entry for the default sweep. Its caller is unknown.",
+      "source": [
+        "game.asm:7113"
+      ],
+      "units": [
+        {
+          "name": "DefaultPulseTwo",
+          "offset": 14774,
+          "length": 2,
+          "status": "reviewed",
+          "summary": "Alternate entry for the default sweep. Its caller is unknown.",
+          "source": [
+            "game.asm:7113"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        },
+        {
+          "name": "ProgramPulseTwo",
+          "offset": 14776,
+          "length": 7,
+          "status": "reviewed",
+          "summary": "Set the second envelope and sweep from X and Y.",
+          "source": [
+            "game.asm:7117"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        },
+        {
+          "name": "StartPulseOneNote",
+          "offset": 14783,
+          "length": 3,
+          "status": "reviewed",
+          "summary": "Apply timbre before setting the period.",
+          "source": [
+            "game.asm:7123"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        },
+        {
+          "name": "PulseOnePeriod",
+          "offset": 14786,
+          "length": 2,
+          "status": "reviewed",
+          "summary": "Use the first pulse timer with the existing timbre.",
+          "source": [
+            "game.asm:7127"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        },
+        {
+          "name": "WriteNote",
+          "offset": 14788,
+          "length": 18,
+          "status": "reviewed",
+          "summary": "A indexes a high-byte then low-byte pair. A zero low byte skips the timer write. X selects the channel register block.",
+          "source": [
+            "game.asm:7132"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        }
+      ]
+    },
+    {
+      "id": "region-70",
+      "offset": 14806,
+      "length": 27,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 63942,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                0,
+                1
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "Mirror of F9AF calling pulse setter then falling through to X=4 and shared timer writer, caller unresolved",
+        "label": "StartPulseTwoNote"
+      },
+      "status": "reviewed",
+      "summary": "Parallel setup for the second pulse. Only the shorter timer entry has an established caller.",
+      "source": [
+        "game.asm:7149"
+      ],
+      "units": [
+        {
+          "name": "StartPulseTwoNote",
+          "offset": 14806,
+          "length": 3,
+          "status": "reviewed",
+          "summary": "Parallel setup for the second pulse. Only the shorter timer entry has an established caller.",
+          "source": [
+            "game.asm:7149"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        },
+        {
+          "name": "PulseTwoPeriod",
+          "offset": 14809,
+          "length": 4,
+          "status": "reviewed",
+          "summary": "Select the second pulse register block.",
+          "source": [
+            "game.asm:7153"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        },
+        {
+          "name": "TrianglePeriod",
+          "offset": 14813,
+          "length": 4,
+          "status": "reviewed",
+          "summary": "Use the triangle timer for this note.",
+          "source": [
+            "game.asm:7158"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        },
+        {
+          "name": "SilencePulseOne",
+          "offset": 14817,
+          "length": 6,
+          "status": "reviewed",
+          "summary": "Mute the first pulse with constant volume zero.",
+          "source": [
+            "game.asm:7163"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        },
+        {
+          "name": "DecodeDuration",
+          "offset": 14823,
+          "length": 10,
+          "status": "reviewed",
+          "summary": "Add the low nibble to the tune's length base to obtain a tick count.",
+          "source": [
+            "game.asm:7169"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        }
+      ]
+    },
+    {
+      "id": "region-71",
+      "offset": 14833,
+      "length": 8,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "FA07 uses Y countdown 8 to 1 with base one before data, FA18 programs $4001",
+        "label": "PulseSweepOne"
+      },
+      "status": "reviewed",
+      "summary": "The first tick decrements nine to eight and reads the last sweep byte. Later ticks cycle from seven to one using the same base one byte before the table.",
+      "source": [
+        "game.asm:7183"
+      ],
+      "units": [
+        {
+          "name": "PulseSweepOne",
+          "offset": 14833,
+          "length": 8,
+          "status": "reviewed",
+          "summary": "The first tick decrements nine to eight and reads the last sweep byte. Later ticks cycle from seven to one using the same base one byte before the table.",
+          "source": [
+            "game.asm:7183"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        }
+      ]
+    },
+    {
+      "id": "region-72",
+      "offset": 14841,
+      "length": 262,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 63977,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                0,
+                1
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "Fixed PRG control flow from reset or NMI via $000E handlers DF68 FEEF CEF6. Direct branch, call and fallthrough paths, checked against indexed data boundaries",
+        "label": null
+      },
+      "status": "reviewed",
+      "summary": "Run a long sweep with repeating pitch resets and a fading tail.",
+      "source": [
+        "game.asm:7191"
+      ],
+      "units": [
+        {
+          "name": "StartWaveSound",
+          "offset": 14841,
+          "length": 56,
+          "status": "reviewed",
+          "summary": "Run a long sweep with repeating pitch resets and a fading tail.",
+          "source": [
+            "game.asm:7191"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        },
+        {
+          "name": "StartSkidSound",
+          "offset": 14897,
+          "length": 31,
+          "status": "reviewed",
+          "summary": "Play a four-tick skid sound.",
+          "source": [
+            "game.asm:7225"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        },
+        {
+          "name": "DispatchPulseOne",
+          "offset": 14928,
+          "length": 46,
+          "status": "reviewed",
+          "summary": "Music takes precedence. Scan active and requested effect bits in alternating order so an active bit can continue without another request.",
+          "source": [
+            "game.asm:7246"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        },
+        {
+          "name": "StartBounceSound",
+          "offset": 14974,
+          "length": 28,
+          "status": "reviewed",
+          "summary": "Play the impact tone for twelve ticks.",
+          "source": [
+            "game.asm:7275"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        },
+        {
+          "name": "StartAirBonusSound",
+          "offset": 15002,
+          "length": 32,
+          "status": "reviewed",
+          "summary": "Change the sweep partway through the second pickup award.",
+          "source": [
+            "game.asm:7293"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        },
+        {
+          "name": "StartThreatSound",
+          "offset": 15034,
+          "length": 69,
+          "status": "reviewed",
+          "summary": "Increase the period in the final phase. Two rotates collect overflow from scaling the pitch by four.",
+          "source": [
+            "game.asm:7314"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        }
+      ]
+    },
+    {
+      "id": "region-73",
+      "offset": 15103,
+      "length": 20,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "FB17 and FB3E select short repeating sound parameters",
+        "label": "EffectSteps"
+      },
+      "status": "reviewed",
+      "summary": "Noise rates read at half speed. The last rate also serves as the base of the envelope lookup, which uses indices one through eight.",
+      "source": [
+        "game.asm:7361"
+      ],
+      "units": [
+        {
+          "name": "EffectSteps",
+          "offset": 15103,
+          "length": 20,
+          "status": "reviewed",
+          "summary": "Noise rates read at half speed. The last rate also serves as the base of the envelope lookup, which uses indices one through eight.",
+          "source": [
+            "game.asm:7361"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        }
+      ]
+    },
+    {
+      "id": "region-74",
+      "offset": 15123,
+      "length": 244,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 64259,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                0,
+                1
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "Fixed PRG control flow from reset or NMI via $000E handlers DF68 FEEF CEF6. Direct branch, call and fallthrough paths, checked against indexed data boundaries",
+        "label": null
+      },
+      "status": "reviewed",
+      "summary": "Run a descending table index at half the timer rate for the defeat burst.",
+      "source": [
+        "game.asm:7371"
+      ],
+      "units": [
+        {
+          "name": "StartDefeatNoise",
+          "offset": 15123,
+          "length": 33,
+          "status": "reviewed",
+          "summary": "Run a descending table index at half the timer rate for the defeat burst.",
+          "source": [
+            "game.asm:7371"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        },
+        {
+          "name": "StartFlapNoise",
+          "offset": 15156,
+          "length": 39,
+          "status": "reviewed",
+          "summary": "Combine a mid-stroke rate change with a table-driven envelope.",
+          "source": [
+            "game.asm:7390"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        },
+        {
+          "name": "StartStepNoise",
+          "offset": 15195,
+          "length": 36,
+          "status": "reviewed",
+          "summary": "Use the saved difference to alternate the rate on successive footsteps.",
+          "source": [
+            "game.asm:7412"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        },
+        {
+          "name": "DispatchPulseAndNoise",
+          "offset": 15231,
+          "length": 67,
+          "status": "reviewed",
+          "summary": "Route player events to the shared second pulse and noise state. The low request bit cuts the effect short.",
+          "source": [
+            "game.asm:7437"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        },
+        {
+          "name": "StartEmergenceTone",
+          "offset": 15298,
+          "length": 55,
+          "status": "reviewed",
+          "summary": "Decrease the two-byte period by three per tick, alternating volume on its low bit.",
+          "source": [
+            "game.asm:7480"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        },
+        {
+          "name": "StopSharedEffect",
+          "offset": 15353,
+          "length": 14,
+          "status": "reviewed",
+          "summary": "Clear the active mask and mute both outputs. The nonzero volume control byte guarantees the branch around the sweep data.",
+          "source": [
+            "game.asm:7513"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        }
+      ]
+    },
+    {
+      "id": "region-75",
+      "offset": 15367,
+      "length": 6,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "FBF5 always branches after nonzero LDA. FC1B uses Y 6 to 1 from FBF6 for sweep values and also reads the FBFD opcode at Y=7",
+        "label": "PulseSweepTwo"
+      },
+      "status": "reviewed",
+      "summary": "Six sweep controls. A reset count of seven reaches the opcode immediately after this table.",
+      "source": [
+        "game.asm:7527"
+      ],
+      "units": [
+        {
+          "name": "PulseSweepTwo",
+          "offset": 15367,
+          "length": 6,
+          "status": "reviewed",
+          "summary": "Six sweep controls. A reset count of seven reaches the opcode immediately after this table.",
+          "source": [
+            "game.asm:7527"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        }
+      ]
+    },
+    {
+      "id": "region-76",
+      "offset": 15373,
+      "length": 117,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 64509,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                0,
+                1
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "FB8C branches here to initialize pulse effect. First opcode also read as sweep byte at FC1B",
+        "label": null
+      },
+      "status": "reviewed",
+      "summary": "The first opcode also supplies the seventh sweep value. Repeat the pitch change as the phase wraps.",
+      "source": [
+        "game.asm:7536"
+      ],
+      "units": [
+        {
+          "name": "StartPickupTone",
+          "offset": 15373,
+          "length": 56,
+          "status": "reviewed",
+          "summary": "The first opcode also supplies the seventh sweep value. Repeat the pitch change as the phase wraps.",
+          "source": [
+            "game.asm:7536"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        },
+        {
+          "name": "StartClashSound",
+          "offset": 15429,
+          "length": 61,
+          "status": "reviewed",
+          "summary": "Repeat a falling pitch by restarting its period every sixteen ticks.",
+          "source": [
+            "game.asm:7569"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        }
+      ]
+    },
+    {
+      "id": "region-77",
+      "offset": 15490,
+      "length": 216,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 64626,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                0,
+                1
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "Fixed PRG control flow from reset or NMI via $000E handlers DF68 FEEF CEF6. Direct branch, call and fallthrough paths, checked against indexed data boundaries",
+        "label": "MusicTick"
+      },
+      "status": "reviewed",
+      "summary": "A new tune preempts the old stream. Otherwise each enabled channel advances on its own countdown.",
+      "source": [
+        "game.asm:7611"
+      ],
+      "units": [
+        {
+          "name": "MusicTick",
+          "offset": 15490,
+          "length": 17,
+          "status": "reviewed",
+          "summary": "A new tune preempts the old stream. Otherwise each enabled channel advances on its own countdown.",
+          "source": [
+            "game.asm:7611"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        },
+        {
+          "name": "ReadTuneHeader",
+          "offset": 15507,
+          "length": 51,
+          "status": "reviewed",
+          "summary": "An offset selects a five-byte descriptor. Pulse two starts at zero while optional channels use nonzero offsets.",
+          "source": [
+            "game.asm:7627"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        },
+        {
+          "name": "AdvancePulseOne",
+          "offset": 15558,
+          "length": 43,
+          "status": "reviewed",
+          "summary": "High-bit bytes change duration before a note. Following notes inherit that duration.",
+          "source": [
+            "game.asm:7653"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        },
+        {
+          "name": "AdvancePulseTwo",
+          "offset": 15601,
+          "length": 58,
+          "status": "reviewed",
+          "summary": "The main channel's zero ends the entire tune and clears active effects.",
+          "source": [
+            "game.asm:7678"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        },
+        {
+          "name": "AdvanceTriangle",
+          "offset": 15659,
+          "length": 47,
+          "status": "reviewed",
+          "summary": "Scale the linear counter from the duration, limiting its value for long notes.",
+          "source": [
+            "game.asm:7712"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        }
+      ]
+    },
+    {
+      "id": "region-78",
+      "offset": 15706,
+      "length": 262,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "FC85 selects descriptors and FC89 through FC9D load offsets and pointers. Repeating note and duration bytes terminate before reset",
+        "label": "MusicStreams"
+      },
+      "status": "reviewed",
+      "summary": "Three descriptor offsets then five-byte headers. Each stores a length base, little-endian stream pointer and relative triangle and first pulse positions. Pulse two ends the tune with zero.",
+      "source": [
+        "game.asm:7748"
+      ],
+      "units": [
+        {
+          "name": "MusicStreams",
+          "offset": 15706,
+          "length": 3,
+          "status": "reviewed",
+          "summary": "Three descriptor offsets then five-byte headers. Each stores a length base, little-endian stream pointer and relative triangle and first pulse positions. Pulse two ends the tune with zero.",
+          "source": [
+            "game.asm:7748"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        },
+        {
+          "name": "PauseDescriptor",
+          "offset": 15709,
+          "length": 5,
+          "status": "reviewed",
+          "summary": "The pause request selects the short pulse-only stream. Its two optional channel offsets are zero.",
+          "source": [
+            "game.asm:7753"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        },
+        {
+          "name": "MatchDescriptor",
+          "offset": 15714,
+          "length": 5,
+          "status": "reviewed",
+          "summary": "The match request points to a zero terminator, stopping playback on the first pulse-two tick.",
+          "source": [
+            "game.asm:7760"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        },
+        {
+          "name": "TitleDescriptor",
+          "offset": 15719,
+          "length": 5,
+          "status": "reviewed",
+          "summary": "The title tune uses all three channels. The last two fields locate the triangle and first pulse within the same stream.",
+          "source": [
+            "game.asm:7767"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        },
+        {
+          "name": "TitleNotes",
+          "offset": 15724,
+          "length": 232,
+          "status": "reviewed",
+          "summary": "A high bit sets a new duration, followed by a period index. Subsequent indices without a duration reuse the previous length.",
+          "source": [
+            "game.asm:7774"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        },
+        {
+          "name": "PauseNotes",
+          "offset": 15956,
+          "length": 11,
+          "status": "reviewed",
+          "summary": "A short alternating phrase for entering and leaving pause.",
+          "source": [
+            "game.asm:7792"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        },
+        {
+          "name": "MatchStop",
+          "offset": 15967,
+          "length": 1,
+          "status": "reviewed",
+          "summary": "A zero ends the main stream immediately.",
+          "source": [
+            "game.asm:7796"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        }
+      ]
+    },
+    {
+      "id": "region-79",
+      "offset": 15968,
+      "length": 89,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 65104,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                0,
+                1
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "Fixed PRG control flow from reset or NMI via $000E handlers DF68 FEEF CEF6. Direct branch, call and fallthrough paths, checked against indexed data boundaries",
+        "label": "Reset"
+      },
+      "status": "reviewed",
+      "summary": "Disable rendering and establish a stack before testing the warm-start marker. Only matching RAM keeps the mode records.",
+      "source": [
+        "game.asm:7805"
+      ],
+      "units": [
+        {
+          "name": "Reset",
+          "offset": 15968,
+          "length": 89,
+          "status": "reviewed",
+          "summary": "Disable rendering and establish a stack before testing the warm-start marker. Only matching RAM keeps the mode records.",
+          "source": [
+            "game.asm:7805"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        }
+      ]
+    },
+    {
+      "id": "region-80",
+      "offset": 16057,
+      "length": 9,
+      "kind": "Text",
+      "phase1": {
+        "views": [],
+        "evidence": "FE87 compares nine ASCII bytes and FE9D restores them on cold boot",
+        "label": "WarmStartSignature"
+      },
+      "status": "reviewed",
+      "summary": "Nine marker bytes compared at reset. A mismatch clears the four mode records.",
+      "source": [
+        "game.asm:7861"
+      ],
+      "units": [
+        {
+          "name": "WarmStartSignature",
+          "offset": 16057,
+          "length": 9,
+          "status": "reviewed",
+          "summary": "Nine marker bytes compared at reset. A mismatch clears the four mode records.",
+          "source": [
+            "game.asm:7861"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        }
+      ]
+    },
+    {
+      "id": "region-81",
+      "offset": 16066,
+      "length": 61,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 65202,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                0,
+                1
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "Fixed PRG control flow from reset or NMI via $000E handlers DF68 FEEF CEF6. Direct branch, call and fallthrough paths, checked against indexed data boundaries",
+        "label": "Nmi"
+      },
+      "status": "reviewed",
+      "summary": "Save all three registers before DMA and input dispatch. The pause state can bypass normal frame processing.",
+      "source": [
+        "game.asm:7870"
+      ],
+      "units": [
+        {
+          "name": "Nmi",
+          "offset": 16066,
+          "length": 61,
+          "status": "reviewed",
+          "summary": "Save all three registers before DMA and input dispatch. The pause state can bypass normal frame processing.",
+          "source": [
+            "game.asm:7870"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        }
+      ]
+    },
+    {
+      "id": "region-82",
+      "offset": 16127,
+      "length": 208,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 65263,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                0,
+                1
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "Fixed PRG control flow from reset or NMI via $000E handlers DF68 FEEF CEF6. Direct branch, call and fallthrough paths, checked against indexed data boundaries",
+        "label": "FinishNmi"
+      },
+      "status": "reviewed",
+      "summary": "Update the edge hazard before rider motion. Menu input can skip both calls.",
+      "source": [
+        "game.asm:7913"
+      ],
+      "units": [
+        {
+          "name": "FinishNmi",
+          "offset": 16127,
+          "length": 17,
+          "status": "reviewed",
+          "summary": "Update the edge hazard before rider motion. Menu input can skip both calls.",
+          "source": [
+            "game.asm:7913"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        },
+        {
+          "name": "HandlePause",
+          "offset": 16144,
+          "length": 109,
+          "status": "reviewed",
+          "summary": "Hold the foreground tick during both transition tones and the pause itself. Sound still advances on every interrupt.",
+          "source": [
+            "game.asm:7930"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        },
+        {
+          "name": "PaintPauseOverlay",
+          "offset": 16253,
+          "length": 57,
+          "status": "reviewed",
+          "summary": "Write only the overlay directly to OAM, hiding all play sprites until DMA resumes.",
+          "source": [
+            "game.asm:7991"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        },
+        {
+          "name": "ReadStart",
+          "offset": 16310,
+          "length": 25,
+          "status": "reviewed",
+          "summary": "Strobe the first controller and return the fourth serial sample.",
+          "source": [
+            "game.asm:8020"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        }
+      ]
+    },
+    {
+      "id": "region-83",
+      "offset": 16335,
+      "length": 2,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "C049 D77E read then write matching bytes with low bits 0 and 1 to select CNROM graphics",
+        "label": "ChrBankLatchValues"
+      },
+      "status": "reviewed",
+      "summary": "Matching read and write values avoid losing bits to CNROM bus conflict. Bit zero chooses the pattern bank.",
+      "source": [
+        "game.asm:8038"
+      ],
+      "units": [
+        {
+          "name": "ChrBankLatchValues",
+          "offset": 16335,
+          "length": 2,
+          "status": "reviewed",
+          "summary": "Matching read and write values avoid losing bits to CNROM bus conflict. Bit zero chooses the pattern bank.",
+          "source": [
+            "game.asm:8038"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        }
+      ]
+    },
+    {
+      "id": "region-84",
+      "offset": 16337,
+      "length": 1,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 65473,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                0,
+                1
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "IRQ vector points directly to dedicated RTI",
+        "label": "Irq"
+      },
+      "status": "reviewed",
+      "summary": "Return immediately from an IRQ.",
+      "source": [
+        "game.asm:8048"
+      ],
+      "units": [
+        {
+          "name": "Irq",
+          "offset": 16337,
+          "length": 1,
+          "status": "reviewed",
+          "summary": "Return immediately from an IRQ.",
+          "source": [
+            "game.asm:8048"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        }
+      ]
+    },
+    {
+      "id": "region-85",
+      "offset": 16338,
+      "length": 56,
+      "kind": "Padding",
+      "phase1": {
+        "views": [],
+        "evidence": "Uniform FF after IRQ return up to hardware vectors",
+        "label": "VectorFill"
+      },
+      "status": "reviewed",
+      "summary": "Uniform fill after the IRQ return and before the vector table.",
+      "source": [
+        "game.asm:8056"
+      ],
+      "units": [
+        {
+          "name": "VectorFill",
+          "offset": 16338,
+          "length": 56,
+          "status": "reviewed",
+          "summary": "Uniform fill after the IRQ return and before the vector table.",
+          "source": [
+            "game.asm:8056"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        }
+      ]
+    },
+    {
+      "id": "region-86",
+      "offset": 16394,
+      "length": 6,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "Little-endian NMI RESET IRQ resolve to FEB2 FE50 FFC1",
+        "label": "InterruptVectors"
+      },
+      "status": "reviewed",
+      "summary": "Hardware entry addresses in NMI, reset and IRQ order. Each points into the upper CPU mirror.",
+      "source": [
+        "game.asm:8065"
+      ],
+      "units": [
+        {
+          "name": "InterruptVectors",
+          "offset": 16394,
+          "length": 6,
+          "status": "reviewed",
+          "summary": "Hardware entry addresses in NMI, reset and IRQ order. Each points into the upper CPU mirror.",
+          "source": [
+            "game.asm:8065"
+          ],
+          "bank_context": "fixed PRG [0,1,0,1]"
+        }
+      ]
+    },
+    {
+      "id": "region-87",
+      "offset": 16400,
+      "length": 8192,
+      "kind": "Image",
+      "phase1": {
+        "views": [],
+        "evidence": "CNROM 8 KiB PPU tile bank selected through FFBF, aligned 16-byte planar patterns in declared CHR space",
+        "label": "ArenaPatterns"
+      },
+      "status": "reviewed",
+      "summary": "CNROM selection zero. Two pattern tables of 256 tiles each, with eight rows per bit plane. Used by the arena and tutorial.",
+      "source": [
+        "game.asm:8073"
+      ],
+      "units": [
+        {
+          "name": "ArenaPatterns",
+          "offset": 16400,
+          "length": 8192,
+          "status": "reviewed",
+          "summary": "CNROM selection zero. Two pattern tables of 256 tiles each, with eight rows per bit plane. Used by the arena and tutorial.",
+          "source": [
+            "game.asm:8073"
+          ],
+          "bank_context": "CHR bank 0"
+        }
+      ]
+    },
+    {
+      "id": "region-88",
+      "offset": 24592,
+      "length": 8192,
+      "kind": "Image",
+      "phase1": {
+        "views": [],
+        "evidence": "CNROM 8 KiB PPU tile bank selected through FFC0, aligned 16-byte planar patterns in declared CHR space",
+        "label": "TitlePatterns"
+      },
+      "status": "reviewed",
+      "summary": "CNROM selection one. Title and intro patterns use the same sixteen-byte planar layout and replace both pattern tables together.",
+      "source": [
+        "game.asm:8080"
+      ],
+      "units": [
+        {
+          "name": "TitlePatterns",
+          "offset": 24592,
+          "length": 8192,
+          "status": "reviewed",
+          "summary": "CNROM selection one. Title and intro patterns use the same sixteen-byte planar layout and replace both pattern tables together.",
+          "source": [
+            "game.asm:8080"
+          ],
+          "bank_context": "CHR bank 1"
+        }
+      ]
+    }
+  ],
+  "editorial_audit": {
+    "status": "reviewed",
+    "notes": "Checked full physical unit coverage and source labels, branch and RAM operands, names and suffixes. Reviewed the NMI and wave loop, audio boundaries, data units and outstanding uncertainty notes against redirect findings. Corrected the first sweep countdown in source and inventory. See editorial-audit.md."
+  }
+}

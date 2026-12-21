@@ -1,0 +1,8 @@
+# Round 2 unresolved meanings
+
+The [Round 1 notes](../analysis/round-2/commentary/uncertainties.md) refer to the archived source. Current references below are in [game.asm](source/game.asm). The [pass handoff](../analysis/d2/handoff.md) gives the structural bounds.
+
+* FindExit now has both 328 byte planes and 515 records. Neither the one byte separator nor the forty bytes before the first record belong to those claims. Tileset selection and both secondary lookup planes are resolved. Per-area progress effects and some secondary flags remain uncertain.
+* CallTemporaryBank at file $7D229 advances the cursor and restores the lower window. SetObjectBank at $7D621 retains the new bank on the slot. For the $26 and $28 script paths, compare writes to $630E,X, lower window changes and $1E/$1F on return. An address alone cannot distinguish banked native entries. The gap beginning $68B80 needs independent native flow evidence. At $58D82 four targets align, while a possible fifth pointer overlaps the first command in an established run.
+* RunCredits at $7E55D uses the demo index for seven scenes. ReplayDemoPad at $30293 describes the pad pairs. Watch the writer of $056A before the transition dispatcher in a normal final encounter. The artificial route supports the reader and scenes only.
+* The 88 effect headers and 58 music entries delimit selections, not every event or sample. Compare banked event cursors and DMC starts and lengths before subdividing the remaining audio payload. Lower frame directories cover only the supported groups. Unknown frame neighbors and generic pattern blocks carry separate boundary notes.

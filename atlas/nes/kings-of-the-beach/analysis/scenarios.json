@@ -1,0 +1,28 @@
+[
+{
+ "pass":"pass-001","game":"Kings of the Beach","prg_banks":[0,1,2,3],
+ "protocol":"Use analysis/r1.py step. Port 1 tokens buttons:frames, - neutral replaces previous buttons, + simultaneous. Max operations 30000000 and 60000 ms per step. S saves session-local snapshot, R loads and immediately reasserts neutral. W writes RAM address and bytes hex. T clears trace, enables capacity 0 aggregates only around next token then disables and saves named coverage JSON using analysis.coverage pages of 500. Rebuild snapshots by replay.",
+ "routes":{
+ "startup":"-:120 S:clean start:3 -:60 -:95 start:3 -:50 -:160 start:2 -:12 start:2 -:140 S:reg",
+ "registration":"R:reg a:2 -:20",
+ "tournament":"R:reg right+down:64 a:2 -:85 S:tour",
+ "password":"R:tour right:2 -:12 a:2 -:10 S:pass W:0610=e8eae3d9daebdee1 start:2 -:65 -:140 start:2 -:65 S:court T:setup a:2 -:75 S:serve a+b:20 right:30 a:20 T:play -:2 S:play",
+ "ending":"R:play W:ce=02 W:0481=01 W:0495=00 -:4 S:win start:2 -:8 -:52 T:end -:8 -:150 -:275 S:champ",
+ "practice":"R:reg up:80 a:2 -:90 -:120 T:set a:2 right+b:45",
+ "fresh":"R:tour a:2 -:200 start:2 -:120 a:45 b:16 T:bump right:2 a+b:75 -:15 b:30 a:20 right+b:30 -:60 S:nat",
+ "advance":"R:nat W:0481=01 W:0495=00 W:ce=02 -:6 start:2 -:90 -:150 start:2 -:150 start:2 -:135 right+b:30"
+ },
+ "progression":[
+ ["startup and registration","startup, registration","visited","bios then court selector, A at center changed $19 to 3","frames1/select.ppm"],
+ ["Set drill","practice","visited","$29=2, active practice ball and movement","frames1/drill2.ppm set.json"],
+ ["New tournament","tournament, fresh","visited","$29=5, San Diego vs Calvin and Wilfred, jump serve","frames1/new.ppm frames1/ball2.ppm bump.json"],
+ ["Tournament stage win","advance artificial","visited","SIDEOUT screen, Chicago vs Arnie and Gunter then movement","frames1/pass2.ppm frames1/area2.ppm frames1/serve2.ppm"],
+ ["Stages 3 and 4","password","deferred","same dispatcher and opponents table, later stage visited directly","investigation.md"],
+ ["Final stage","password artificial","visited","Continue buffer accepted, $CD=4, Australia vs Regie and Buzz, court and serve controls","frames1/vs.ppm frames1/serve.ppm setup.json play.json"],
+ ["Trophies and congratulations","ending artificial","visited","force third win flag, statistics then $18=7 and $19=1..4, cups, confetti and congratulations","frames1/judge.ppm frames1/end.ppm frames1/champ.ppm end.json"],
+ ["Boss","tournament","unavailable","sports ladder, no distinct boss contract identified","gameplay.md"],
+ ["Other drills and standalone match","practice","deferred","representative practice and full tournament mechanics reached, no outstanding structural range","investigation.md"]
+ ],
+ "trace":"All aggregate_dropped 0. Detail dropped by design setup 96808 play 177157 end 643063 set 177742 bump 177148. Early trial analysis/play.py 185 neutral traced frames timed out at 60 s and was discarded. Startup screen separately checked at 120 neutral. Five short windows used instead."
+}
+]

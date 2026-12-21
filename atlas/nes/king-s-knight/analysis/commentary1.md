@@ -1,0 +1,5 @@
+## Round 1 commentary handoff
+
+Full pass-001b inventory reviewed. [Progress](../commentary/progress.md), [uncertainties](../commentary/uncertainties.md), [reading copy](../commentary/reading-after.asm), [byte-identical verification](../commentary/verification.json). No pending ranges or proposed structural changes. Editorial audit reserved.
+
+[DecodeRow](../commentary/source/game.asm#L7382) and [map streams](../commentary/source/game.asm#L8606) establish the mask and XOR encoding. Bounded walk in edit1.py matches all ten ends, including the last at CPU $FF5B exclusive. Rows excluding terminators are 150 per solo stage, 240 for the party and 45 per tunnel variant. Fixed banks [0,1,2,3]. Three bytes before the ending lack a consumer, the coordinate-only helper lacks a known caller and the second shot uses an unusual index. None changes the physical partition. Review the existing evidence if redirect revisits these points. Editing scripts capture the first pass only and would overwrite later manual work if rerun.
