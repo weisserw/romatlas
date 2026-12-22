@@ -1,0 +1,7 @@
+# Round 1 commentary handoff
+
+Input pass-001. All current classified spans have source explanations and review coverage. The [progress record](../../commentary/progress.md) gives the inventory and [verification](../../commentary/verification.json). The [assembly](../../commentary/source/game.asm) and [symbols](../../commentary/source/roles.inc) are the maintained copies. The analysis/r1 scripts and working dictionaries document this initial pass only. They use frozen first-round addresses and should never be replayed over maintained work.
+
+Redirect should read [R1-objects](../leads.json) first. Compare DispatchSpawn at game.asm line 27222 with UpdateActors at 23172 and ReadStageDescriptor at 26170. The descriptor high pairs refine position, while the low nibble chooses a spawn handler. The live kind instead selects an independent update handler. Inspect each fourth directory byte separately. The fixed code reads only three. Preserve Y as the spawn index and X as the live slot when tracing these paths.
+
+Other productive checks include the wrapper family starting at line 20079, the RAM palette helper copied by InstallRuntime at 25745, split music and effect streams at 1799 and 3415, title step words at 13228, and the variable entry hide sequence at 23075. Compare indexed bases against the [unknown complement](gaps.json) before inferring precise extents. No classification changes, route reruns or final acceptance in this phase.

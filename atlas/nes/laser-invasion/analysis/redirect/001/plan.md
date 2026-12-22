@@ -1,0 +1,1 @@
+pass-001b redirect open. Check C1-3 against local instruction boundaries, actual mapper semantics, counted loops, stack and pattern evidence. Test remaining islands for parallel copy/edit idioms and neighboring roles. Stop each when bounds and role resolved or competitors remain unsupported by further methods.

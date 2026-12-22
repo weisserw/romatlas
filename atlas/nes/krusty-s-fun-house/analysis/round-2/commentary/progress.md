@@ -1,0 +1,7 @@
+# Round 2 commentary · pass-002
+
+Current-source readability complete. Map and state differed from pass 001. Preserved the entire [prior commentary](../analysis/round-1/commentary/) before preparing the new verified baseline. Matched prior classified regions by physical range, evidence and view, checked instruction boundaries and refreshed unit locations. Carried prior reviews and integrated 16,074 new code bytes and 23,570 new data bytes. The working scripts are local editing aids. The maintained output is [source/game.asm](source/game.asm).
+
+Reviewed all 1,377 entries and 949 units, covering 34,121 code bytes, 359,106 data bytes and five explained unknown bytes. No classified ranges deferred. Replaced provisional call aliases and address-derived animation names. Explained split scene vectors, saved player tasks, packed variant and marker handling, room placement, pulse effect initialization, direct DAC playback and the partial leading and trailing cells of the unrolled column writer. Kept overlay entry points at BIT operands. Checked unit locations, code coverage, symbol definitions and remaining numeric addresses.
+
+[Open questions](uncertainties.md) include five one-byte gaps and uncertain actor, sequence and room field meanings. Classification remains incomplete. Editorial audit pending. The integration build and [final rebuild](verification.json) both matched all 393,232 bytes. Refreshed [reading copy](reading-after.asm).

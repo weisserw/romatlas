@@ -4,7 +4,7 @@ ROMAtlas aims to reverse engineer every Nintendo Entertainment System game relea
 
 Use your own iNES or NES 2.0 image. The 16-byte header can differ as long as the game data after it and the cartridge layout match.
 
-**304 games**
+**318 games**
 
 Each archive contains reverse-engineered metadata for generating a complete, annotated 6502 assembly listing. ROMAtlas verifies that the source rebuilds the original ROM byte for byte. Individual routines and data structures may still have open questions.
 
@@ -176,6 +176,7 @@ Titles are sorted without leading articles.
 - [Dig Dug II: Trouble in Paradise](dig-dug-ii-trouble-in-paradise/README.md)
 - [Digger T. Rock: Legend of the Lost City](digger-the-legend-of-the-lost-city/README.md)
 - [Dirty Harry: The War Against Drugs](dirty-harry-the-war-against-drugs/README.md)
+- [Disney's The Jungle Book](jungle-book-the/README.md)
 - [Donkey Kong 3](donkey-kong-3/README.md)
 - [Donkey Kong Classics](donkey-kong-classics/README.md)
 - [Donkey Kong Jr. Math](donkey-kong-jr-math/README.md)
@@ -235,6 +236,7 @@ Titles are sorted without leading articles.
 - [Gemfire](gemfire/README.md)
 - [Genghis Khan](genghis-khan/README.md)
 - [George Foreman's KO Boxing](george-foreman-s-ko-boxing/README.md)
+- [Ghost Lion](legend-of-the-ghost-lion/README.md)
 - [Ghostbusters](ghostbusters/README.md)
 - [Ghostbusters II](ghostbusters-ii/README.md)
 - [Ghosts ’n Goblins](ghosts-n-goblins/README.md)
@@ -310,6 +312,7 @@ Titles are sorted without leading articles.
 - [Jordan vs. Bird: One on One](jordan-vs-bird-one-on-one/README.md)
 - [Journey to Silius](journey-to-silius/README.md)
 - [Joust](joust/README.md)
+- [Jurassic Park](jurassic-park/README.md)
 
 ## K
 
@@ -329,9 +332,20 @@ Titles are sorted without leading articles.
 - [KlashBall](klash-ball/README.md)
 - [Knight Rider](knight-rider/README.md)
 - [The Krion Conquest](krion-conquest-the/README.md)
+- [Krusty's Fun House](krusty-s-fun-house/README.md)
+- [Kung Fu](kung-fu/README.md)
+- [Kung-Fu Heroes](kung-fu-heroes/README.md)
 
 ## L
 
+- [L'Empereur](l-empereur/README.md)
+- [Laser Invasion](laser-invasion/README.md)
+- [Last Action Hero](last-action-hero/README.md)
+- [The Last Ninja](last-ninja-the/README.md)
+- [The Last Starfighter](last-starfighter-the/README.md)
+- [Lee Trevino's Fighting Golf](lee-trevino-s-fighting-golf/README.md)
+- [The Legend of Kage](legend-of-kage-the/README.md)
+- [Legendary Wings](legendary-wings/README.md)
 - [Lode Runner](lode-runner/README.md)
 - [The Lone Ranger](lone-ranger-the/README.md)
 - [Loopz](loopz/README.md)

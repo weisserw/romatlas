@@ -1,0 +1,72 @@
+[
+  {
+    "milestone": "R1 replay convention",
+    "route": "Power on. Fixed PRG [0,1,2,3]. Each segment is frame count and full replacement buttons array on port 1 (empty releases), emulator.step unit frame max_operations 50000000 timeout_ms 120000. Clear traces before snapshot load, reassert buttons. Trace only marked segments, enabled capacity 0 kinds Instruction. All patches emulator.memory.write space ram single bytes, numbers decimal. Snapshots session local, recreate from prefixes.",
+    "status": "visited",
+    "result": "All cited completed segments reached frame counts.",
+    "evidence": "investigation.md"
+  },
+  {
+    "milestone": "Attract",
+    "route": "No buttons 625 frames. Singular button tests from 120,185,355 ineffective. Startup tracing trial hit timeout after 92 traced frames from 120 and discarded. Restored untraced.",
+    "status": "visited",
+    "result": "Mode 6 demo. Use buttons arrays.",
+    "evidence": "r1frames/game.ppm and toolkit-issues.md"
+  },
+  {
+    "milestone": "1-1",
+    "route": "185 [] then 5 [start], save ok at 190. 275 [up,b], save lvl1. 100 [left,a]. Restore lvl1, 210 [up,b], trace 4 [left,a], disable, 65 [down,b].",
+    "status": "visited",
+    "result": "Stage intro then mode 12, active enemies, 1458 distinct fetched offsets in four frames, aggregate drops 0, 38404 intentional detail drops.",
+    "evidence": "r1frames/one.ppm r1frames/normal.ppm natural.json natural2.json"
+  },
+  {
+    "milestone": "4-4 artificial",
+    "route": "Restore ok. RAM 205=15. 435 [up,b] 82 [right,a].",
+    "status": "visited",
+    "result": "Mode 12 stage index 15, distinct room, player moving among enemies.",
+    "evidence": "r1frames/mid2.ppm"
+  },
+  {
+    "milestone": "8-4 artificial",
+    "route": "Restore ok. RAM 205=31. 360 [up,a], save last at 550. Trace 3 [right,b], disable, 155 [right,b] 55 [up,a].",
+    "status": "visited",
+    "result": "Stage index 31. 446 distinct offsets during transition, zero aggregate drops, 29202 intentional detail drops. Active mode 12 with enemies then large green figure and life counter change.",
+    "evidence": "fight.json r1frames/hit.ppm r1frames/kick.ppm"
+  },
+  {
+    "milestone": "Ending artificial",
+    "route": "Restore last. RAM 30=17. Trace 2 [] then disable 110 [].",
+    "status": "visited",
+    "result": "255 distinct offsets including ABA2 and ABB8. Stage index 32 mode 18 and THANK YOU screen.",
+    "evidence": "end.json r1frames/end.ppm"
+  },
+  {
+    "milestone": "Bonus, warps, continuation, additional bosses and credits",
+    "route": "No verified trigger beyond above",
+    "status": "deferred",
+    "result": "No residual classification lead. No separate credits sequence established.",
+    "evidence": "gameplay.md"
+  },
+  {
+    "milestone": "Bonus and return, artificial",
+    "route": "R1 convention. Restore ok. 435 [up,b], 70 [left,a]. Save field. RAM 1777=69 1240=1 49=1 109=0. Trace 4 [], 215 [up,b] untraced, trace 4 [right,a]. Save bonus. RAM 88=0 48=2. Trace 4 [left,b], 170 [] untraced, trace 6 [right,a], 240 [up,b] untraced. Restore bonus.",
+    "status": "visited",
+    "result": "Mode 24 then 28 kind 4 with 28 seconds. Forced timeout/tally led to 29 then 11 then active 12 stage 0 with 2000 score.",
+    "evidence": "redirect/r1/return.py return.log visit0.ppm back.ppm begin0.json active0.json finish.json award.json"
+  },
+  {
+    "milestone": "Warp and return, artificial",
+    "route": "Restore ok. RAM 205=1. Repeat field and entry recipe through right,a trace. Save warp. RAM 1777=69 2034=134 (already set). Trace 10 [], 120 [] then 330 [right,a] untraced, trace 4 [up,b]. Restore warp.",
+    "status": "visited",
+    "result": "From index 1, mode 24 then WARP 33. Exit cell 134 applied +3 before redundant patch. Returned to active 12 index 4 with enemies.",
+    "evidence": "redirect/r1/return.py return.log visit1.ppm jump.ppm begin1.json active1.json warp.json afterwarp.json"
+  },
+  {
+    "milestone": "R1 redirect remaining progression",
+    "route": "Prior 8-4 and ending scenarios plus static ending mode 18 timeout to 19.",
+    "status": "deferred",
+    "result": "No separate credits route identified. Unassisted door, continuation, additional encounters and alternate warp choices would mostly repeat transitions already represented. No natural side-room entry claimed.",
+    "evidence": "redirect/r1/findings.md"
+  }
+]

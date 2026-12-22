@@ -1,0 +1,85 @@
+[
+  {
+    "milestone": "Protocol and trace conventions",
+    "status": "visited",
+    "route": "Round 1, MMC1. P1 tokens are buttons:frames/tracedSuffix, - means release all. Replace whole button set via emulator.input buttons array before every token. Bare number releases all. Default traced suffix 0, capacity 0, emulator.step frame max_operations 30000000 timeout_ms 120000 per segment. op means single operation max_operations 100 timeout_ms 1000. Patches hexadecimal. Slots shown as decimal lower pair, always followed by 14,15. Restore branch snapshot then reassert input. Snapshots local same-build. Use trace.clear before replay, compare contextual roots only, never edges across trace gaps.",
+    "result": "Aggregate drops 0, detail discarded 33562893, 377 traced frames including partial startup. 10548 contextual roots. Natural vs artificial separated by address context. Gains below are cumulative trace.summary unique_instructions, which counts artificial and natural separately.",
+    "evidence": "traces/round1.json"
+  },
+  {
+    "milestone": "Title, files, new game and story",
+    "status": "visited",
+    "route": "Fresh startup slots 0,1. 64/64 then 180 5/2 35/3 180/2 5/3 36/2 30/2 90/2. First call originally requested 180 with 10M ticks / 30s timeout, stopped mid-frame at cycle 1909166, then continued for 180 complete frame boundaries also with 10M / 30s. Reproduce by cycle step or 64 frames then advance to frame 244. Initial input probes through frame 625 sent singular button fields, effectively neutral. Then start:4/4 38/3 a:5/3 66/3 (start+a:6 14/1)x10 (a:8 8)x20 3/3 op",
+    "result": "F284 title, F667 FILE 1 NEW, F738 parents, F938 text, F1261 bridge scene. 1868 starts. Auxiliary continuation (a:7 7)x36 3/3 still story F1768, 1885 starts.",
+    "evidence": "traces/intro.json"
+  },
+  {
+    "milestone": "Natural cave and menus",
+    "status": "visited",
+    "route": "intro snapshot 8,9. (a:6 12)x100 up:60/4. Save natural F3121. b:8/2 22/2 up:24/4 right:37/3 a:5/3 34/3 down:22/4 up:24/4 157/2 down:46/4 a:5/3 25/3 up:64/3 20/2 a:5/3 35/3 a:5/3 66/3 (b:8/1 16 b:8/1 18 left:34/2 down:112/3 160/2) a:5/3 30/2 b:8/2 20/1 left:32/2 down:122/3 115/2 down:21/4 110/2 up:42/3 a:5/3 45/2",
+    "result": "Unedited F3121 cave 27, command menu, Hope 1 Courage 15 Dream 20. Walked to 2C,02, Speak found nobody. B alone did not clear message. Returned to door at 2A,07, remained inside. Last branch run after artificial experiments, 5390 to 6761 cumulative, final 12 starts.",
+    "evidence": "traces/natural.json"
+  },
+  {
+    "milestone": "Skip story, field controls",
+    "status": "visited",
+    "route": "intro 8,9. $054C=00, PC=F763 SP=FA to complete bank call whose stacked returns are ED26 ED15. 8/8 50/3 right:45/3 right:78/4 up:27/3 a:5/3 24/3 op. Save field. Then a:5/3 30/4 b:10 20/1",
+    "result": "F1498 cave 27 at 2A,02 with command window. Speak response. 3843 then 3908.",
+    "evidence": "traces/field.json"
+  },
+  {
+    "milestone": "Overworld and town",
+    "status": "visited",
+    "route": "W(m,x,y) restores field 12,13. $0500=m x y, $0422=01 03, $04A0=10 63 63 63 63, $01FD=15 ED, $0F=FF, $0553=01, PC=ED34 SP=FC (JSR D9B3 then field dispatch). W(00,44,21) 4/4 136/1 left:70/4 down:80/3 b:8/3 30/2 left:112/4 down:90/4 66/3 up:80/2 a:5/3 25/2",
+    "result": "Displayed water bridge and castle, command menu, oversized 25443 stats from 16-bit fields. Down triggered real exit to map 02 then up to 05,15 town with NPC and menu. 4494.",
+    "evidence": "traces/field.json"
+  },
+  {
+    "milestone": "Remote dungeon",
+    "status": "visited",
+    "route": "W(3E,11,1E) plus $0550=00. 145/2 up:94/4 right:48/2 80/4 a:5/3 30/3 a:5/3 48/3",
+    "result": "3E moved to 13,1A. Dark play area with avatar, Speak response. No specific dungeon name or ordinal confirmed. 4813.",
+    "evidence": "traces/field.json"
+  },
+  {
+    "milestone": "White Lion and defeat",
+    "status": "visited",
+    "route": "field 12,13. $0511=01 00 00, $0550=00, $04A0=10 63 00 63 00, PC=C3EF SP=F8 encounter setup. 6/6 108/4 a:5/3 45/4 save lion. $0432=01 00 then (a:6/1 18)x16 3/3",
+    "result": "W. LION 05DC HP, then zero Courage and MARIA LOST ALL despite reduced boss HP. Stopped before unwinding synthetic call. 5054 then 5173.",
+    "evidence": "traces/lion.json"
+  },
+  {
+    "milestone": "Victory and ending",
+    "status": "visited",
+    "route": "lion 8,9. a:6/1 18 op save prekill 12,13. $0432=01 00 $059E=02 PC=9F81 Y=00 (damage against first slot). 3/3 (a:6 20/1)x16 (a:6 24)x15 5/5",
+    "result": "HP FFFF took dedicated ID 1 defeat path to epilogue, elder portrait and dialogue. 5269. Later restore epilogue and (a:6 18)x55 untraced for woman and girl speaking about pendant at F3880. Full credits unconfirmed.",
+    "evidence": "traces/epilogue.json"
+  },
+  {
+    "milestone": "Terminal illustration shortcut",
+    "status": "attempted",
+    "route": "prekill 12,13 PC=A057 JSR DE14 before A05A loop. 5/5 84/3 start:15/2 285/4 370/3. Restore finale then 2.",
+    "result": "Animated image, colors and tiles incomplete with missing epilogue setup. 5390. Use epilogue route for full composition.",
+    "evidence": "traces/finale.json"
+  },
+  {
+    "milestone": "Complete epilogue through final loop",
+    "status": "visited",
+    "route": "Import epilogue F2560 slots 6,7,14,15. (a:6 18)x180 4/4",
+    "result": "F6880 A05C slots 12,13,14,15. 2722 hits on physical 106602 HoldFinale in next four frames. No separate credits confirmed.",
+    "evidence": [
+      "analysis/redirect/r1/route.py",
+      "analysis/redirect/r1/play.log"
+    ]
+  },
+  {
+    "milestone": "Dragon and Hydra battles",
+    "status": "visited",
+    "route": "Import field separately slots 12,13,14,15. $0511=04 or 05 followed by 00 00. $0550=00 $04A0=10 63 00 63 00. PC=C3EF SP=F8. 4/4 110 a:5 45 (a:6 18)x6",
+    "result": "Artificial setup enters gameplay bank at physical 103698. F1662 slots 8,9,14,15 enemy HP 01C2 or 0190 matches records. Names inferred via 13998+8*(id-1). Distinct framebuffer hashes after attacks, stop before return.",
+    "evidence": [
+      "analysis/redirect/r1/route.py",
+      "analysis/redirect/r1/play.log"
+    ]
+  }
+]

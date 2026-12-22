@@ -1,0 +1,334 @@
+[
+  {
+    "id": "natural1",
+    "context": {
+      "prg_banks": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    "step": {
+      "unit": "frame",
+      "max_operations": 90000000,
+      "timeout_ms": 60000
+    },
+    "format": "Each segment sets port 1 buttons to the full list after count, empty releases all. T prefix means trace enabled capacity 0 aggregate only. Other segments untraced. CPU RAM addresses hex and values decimal. Snapshots session local. Clear traces after each restore. See routes1.py.",
+    "inputs": [
+      "T100",
+      "484",
+      "5 start",
+      "5",
+      "5 start",
+      "110",
+      "120",
+      "T4 left up a",
+      "44 left b",
+      "38 left a",
+      "315",
+      "save forest",
+      "T5 left up b",
+      "42 left a",
+      "50 left up b",
+      "50 left",
+      "T3 a"
+    ],
+    "note": "First 584 frames effective neutral. Initial singular button parameters had no effect. Use buttons array.",
+    "status": "visited",
+    "milestone": "Title, intro and forest",
+    "result": "Start then movement and attacks reached forest play.",
+    "evidence": [
+      "analysis/gameplay.md",
+      "analysis/natural1.json"
+    ]
+  },
+  {
+    "id": "branch{stage}_{boss}",
+    "load": "forest",
+    "patch": {
+      "2c": "stage",
+      "32": "boss",
+      "d1": 255
+    },
+    "pairs": [
+      [
+        0,
+        0
+      ],
+      [
+        64,
+        0
+      ],
+      [
+        128,
+        0
+      ],
+      [
+        192,
+        0
+      ],
+      [
+        193,
+        0
+      ],
+      [
+        194,
+        1
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        130,
+        0
+      ]
+    ],
+    "inputs": [
+      "T1",
+      "85",
+      "T2 up left a",
+      "33 left b",
+      "19 up a"
+    ],
+    "note": "save castle after branch130_0",
+    "status": "visited",
+    "milestone": "Water, wall and interior by artificial stage transitions",
+    "result": "Distinct backgrounds and movement, artificial transition branches.",
+    "evidence": [
+      "analysis/gameplay.md",
+      "analysis/branch{stage}_{boss}.json"
+    ]
+  },
+  {
+    "id": "ending1",
+    "continue": "branch194_1",
+    "inputs": [
+      "268",
+      "T3",
+      "save ending"
+    ],
+    "status": "visited",
+    "milestone": "Ending wait",
+    "result": "Artificial stage completion reached the $8211 wait.",
+    "evidence": [
+      "analysis/gameplay.md",
+      "analysis/ending1.json"
+    ]
+  },
+  {
+    "id": "story1",
+    "continue": "ending1",
+    "patch": {
+      "54": 240
+    },
+    "inputs": [
+      "T3",
+      "22"
+    ],
+    "status": "attempted",
+    "milestone": "Final story shortcut",
+    "result": "Short probe after player Y edit, see longer epilogue1 for confirmation.",
+    "evidence": [
+      "analysis/gameplay.md",
+      "analysis/story1.json"
+    ]
+  },
+  {
+    "id": "rescue1",
+    "continue": "branch2_1",
+    "inputs": [
+      "save exit",
+      "write 54=240",
+      "T2",
+      "55",
+      "T2"
+    ],
+    "status": "attempted",
+    "milestone": "Rescue shortcut",
+    "result": "Injected stage and encounter bypassed normal rescue. See r1-door for sword route.",
+    "evidence": [
+      "analysis/gameplay.md",
+      "analysis/rescue1.json"
+    ]
+  },
+  {
+    "id": "boss1",
+    "continue": "branch130_0",
+    "patch": {
+      "d3": 224
+    },
+    "inputs": [
+      "T3",
+      "58 left a",
+      "42 up b",
+      "T2 left a"
+    ],
+    "status": "attempted",
+    "milestone": "Boss transition via timer",
+    "result": "Timer alone missed mode gate.",
+    "evidence": [
+      "analysis/gameplay.md",
+      "analysis/boss1.json"
+    ]
+  },
+  {
+    "id": "fight1",
+    "load": "castle",
+    "patch": {
+      "2c": 2,
+      "d3": 224
+    },
+    "inputs": [
+      "T3",
+      "60 left a",
+      "40 up b",
+      "T3 left a"
+    ],
+    "status": "attempted",
+    "milestone": "Boss transition via stage and timer",
+    "result": "Low stage plus timer missed mode gate.",
+    "evidence": [
+      "analysis/gameplay.md",
+      "analysis/fight1.json"
+    ]
+  },
+  {
+    "id": "bossmode1",
+    "load": "castle",
+    "patch": {
+      "c2": 3,
+      "d3": 224
+    },
+    "inputs": [
+      "T3",
+      "80"
+    ],
+    "status": "attempted",
+    "milestone": "Boss transition via unsigned mode",
+    "result": "Mode 3 missed sign gate.",
+    "evidence": [
+      "analysis/gameplay.md",
+      "analysis/bossmode1.json"
+    ]
+  },
+  {
+    "id": "duel1",
+    "load": "castle",
+    "patch": {
+      "c2": 131,
+      "d3": 224
+    },
+    "inputs": [
+      "T3",
+      "80",
+      "save preboss",
+      "write 2e=12",
+      "T4",
+      "72 left up b",
+      "60 left a",
+      "T3 b"
+    ],
+    "status": "visited",
+    "milestone": "Artificial boss mode",
+    "result": "Mode $83 plus room timer triggered approach. Page override led to encounter $80 and target 6 to 5.",
+    "evidence": [
+      "analysis/gameplay.md",
+      "analysis/duel1.json"
+    ]
+  },
+  {
+    "id": "epilogue1",
+    "load": "exit",
+    "patch": {
+      "54": 240
+    },
+    "inputs": [
+      "50",
+      "T8",
+      "150",
+      "T2"
+    ],
+    "status": "visited",
+    "milestone": "Epilogue",
+    "result": "Artificial branch, $8248 sampled, success and rescue messages visible.",
+    "evidence": [
+      "analysis/gameplay.md",
+      "analysis/epilogue1.json"
+    ]
+  },
+  {
+    "id": "r1-door",
+    "milestone": "Castle rescue with sword input after artificial positioning",
+    "status": "visited",
+    "recipe": "analysis/redirect/r1/extend.py",
+    "context": {
+      "prg_banks": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    "result": "Companion at $f8,$af. A gave $55=$81 and $c2=$83. Neutral input progressed through room cue to encounter=7, camera page $0e. Another 256 neutral frames reached page $0c, encounter $80, target 6, quota 1, then 3 B frames produced attack $86. No post-door edits.",
+    "evidence": [
+      "analysis/redirect/r1/short.log",
+      "analysis/redirect/r1/notes.md",
+      "analysis/redirect/r1/extend.log"
+    ],
+    "step": {
+      "unit": "frame",
+      "max_operations": 90000000,
+      "timeout_ms": 60000
+    },
+    "format": "Each segment sets port 1 buttons to the full list after count, empty releases all. T prefix means trace enabled capacity 0 aggregate only. Other segments untraced. CPU RAM addresses hex and values decimal. Snapshots session local. Clear traces after each restore. See redirect/r1/extend.py.",
+    "inputs": [
+      "584",
+      "5 start",
+      "5",
+      "5 start",
+      "110",
+      "120",
+      "4 left up a",
+      "44 left b",
+      "38 left a",
+      "315"
+    ],
+    "forest_snapshot_patch": {
+      "2c": 130,
+      "32": 0,
+      "d1": 255
+    },
+    "castle_inputs": [
+      "1",
+      "85",
+      "2 up left a",
+      "33 left b",
+      "19 up a",
+      "60"
+    ],
+    "castle_snapshot_restore_patch": {
+      "30": 0,
+      "2e": 0,
+      "56": 248,
+      "52": 64,
+      "53": 232,
+      "54": 175,
+      "51": 0,
+      "55": 0
+    },
+    "door_inputs": [
+      "T1",
+      "T2 a",
+      "T5",
+      "60",
+      "140",
+      "250",
+      "400",
+      "400",
+      "256",
+      "T3 b"
+    ]
+  }
+]

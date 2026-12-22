@@ -831,6 +831,43 @@ class Tests(unittest.TestCase):
         self.assertNotEqual(result.returncode, 0)
         self.assertIn('must not overlap', result.stderr)
 
+    def test_one_game_skips_started_and_existing_then_stops(self):
+        roms = self.base / 'queue'
+        roms.mkdir()
+        paths = {}
+        for name in ['a-own', 'b-other', 'c-busy', 'd-existing', 'e-target', 'f-next']:
+            paths[name] = roms / f'{name}.gb'
+            paths[name].write_bytes(name.encode())
+        state, other = self.base / 'one-state', self.base / 'other-state'
+        own = state / batch.digest(paths['a-own'])
+        own.mkdir(parents=True)
+        (own / 'research.json').write_text('{}')
+        (other / batch.digest(paths['b-other']) / 'workspace').mkdir(parents=True)
+        # A record without research or a workspace (failed login) stays eligible.
+        target = state / batch.digest(paths['e-target'])
+        target.mkdir()
+        (target / 'job.json').write_text('{}')
+        command = ['batch', str(roms), '--state', str(state), '--archives', str(self.base / 'one-archives'),
+                   '--one-game', '--avoid-state', str(other)]
+        for failure in [None, RuntimeError('failed')]:
+            seen = []
+
+            def process(args, rom, jobs):
+                seen.append(rom.stem)
+                if rom.stem == 'c-busy':
+                    raise batch.ClaimBusy('busy')
+                if rom.stem == 'e-target' and failure:
+                    raise failure
+                return 'skipped_existing' if rom.stem == 'd-existing' else 'archived'
+
+            with self.subTest(failure=failure), patch.object(sys, 'argv', command), patch.object(batch, 'process', process):
+                if failure:
+                    with self.assertRaises(SystemExit):
+                        batch.main()
+                else:
+                    batch.main()
+                self.assertEqual(seen, ['c-busy', 'd-existing', 'e-target'])
+
     def test_source_evidence_required(self):
         path = self.directory / 'research.json'
         batch.save(path, {'status': 'found', 'summary': 'Trust me', 'sources': []})

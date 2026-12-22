@@ -1,0 +1,243 @@
+[
+  {
+    "round": 1,
+    "milestone": "Startup",
+    "status": "visited",
+    "recipe": "Power on, release 180 frames, Start 5, release 90. Trace all.",
+    "result": "Copyright then logo entrance. 24308054 detail events discarded, zero aggregate drops.",
+    "captures": [
+      "r1/title.ppm",
+      "r1/intro.ppm"
+    ],
+    "evidence_file_starts_and_increment_within_row": [
+      [
+        "r1/probe.json.gz",
+        1389,
+        1389
+      ]
+    ],
+    "protocol": "R1 play.py. emulator.step frame, max_operations 100000000 timeout_ms 120000. RAM edits only after clean restore. Entry snapshots [0,1,14,15], $6000 RAM0, no high RAM slots. Boot [15,15,15,15]. Exact intra-run fetch views in compressed contexts. Trace capacity 0, no aggregate drops, summary counts in r1/*.log. Menu untraced. missions/late/extra/flight/natural/boss sample last 2 frames per segment, action/deep last 1. Snapshot inputs replaced after restore."
+  },
+  {
+    "round": 1,
+    "milestone": "Controller-only title, briefing, equipment, launch and flight",
+    "status": "visited",
+    "recipe": "Power on. Counts in frames. Each segment replaces all port 1 buttons, - releases. 295-, (4 Start 30-) x3 to menu.snap. 48-, 8 Start, 65 A+Right, 6 Start, 100 A+B+Up to s0.snap. (6 Start 64 A+B+Left)x4 to xs0.snap. (5 A 16-)x3, 4-,38 A+Left,25 B+Right,50 A+B+Up to fly.snap. (6 A 22-)x3,70 A,75 B+Left,60 A+Up to dfly.snap. Twice through A, A+Right, A+B, A+Left, Up+A, Down+B, A each 82. flight.snap after first cycle.",
+    "result": "Title to mission, missile and equipment, launch, airborne enemy. Natural second cycle trace saved before duplicate snapshot path refusal. natural.py corrected for future replay.",
+    "captures": [
+      "r1/m1.ppm",
+      "r1/v0.ppm",
+      "r1/s03.ppm",
+      "r1/cfly.ppm",
+      "r1/efly.ppm",
+      "r1/f2.ppm",
+      "r1/n3.ppm",
+      "r1/n6.ppm"
+    ],
+    "evidence_file_starts_and_increment_within_row": [
+      [
+        "r1/stage0.json.gz",
+        1188,
+        1188
+      ],
+      [
+        "r1/extras0.json.gz",
+        1491,
+        424
+      ],
+      [
+        "r1/fly.json.gz",
+        1188,
+        292
+      ],
+      [
+        "r1/deepfly.json.gz",
+        1117,
+        114
+      ],
+      [
+        "r1/flight.json.gz",
+        1601,
+        380
+      ],
+      [
+        "r1/natural.json.gz",
+        2499,
+        1092
+      ]
+    ],
+    "protocol": "R1 play.py. emulator.step frame, max_operations 100000000 timeout_ms 120000. RAM edits only after clean restore. Entry snapshots [0,1,14,15], $6000 RAM0, no high RAM slots. Boot [15,15,15,15]. Exact intra-run fetch views in compressed contexts. Trace capacity 0, no aggregate drops, summary counts in r1/*.log. Menu untraced. missions/late/extra/flight/natural/boss sample last 2 frames per segment, action/deep last 1. Snapshot inputs replaced after restore."
+  },
+  {
+    "round": 1,
+    "milestone": "Later briefings and final score",
+    "status": "visited",
+    "recipe": "Restore menu.snap before each, write $1A=2,3,5 separately then repeat menu→s0 above. missions.py",
+    "result": "Different briefings at 2,3. 5 shows congratulations and final score. Partial selector 4 run cut at frame 516 with no claim.",
+    "captures": [
+      "r1/v2.ppm",
+      "r1/v3.ppm",
+      "r1/v5.ppm"
+    ],
+    "evidence_file_starts_and_increment_within_row": [
+      [
+        "r1/stage2.json.gz",
+        1187,
+        1187
+      ],
+      [
+        "r1/stage3.json.gz",
+        1199,
+        41
+      ],
+      [
+        "r1/stage5.json.gz",
+        1458,
+        407
+      ]
+    ],
+    "protocol": "R1 play.py. emulator.step frame, max_operations 100000000 timeout_ms 120000. RAM edits only after clean restore. Entry snapshots [0,1,14,15], $6000 RAM0, no high RAM slots. Boot [15,15,15,15]. Exact intra-run fetch views in compressed contexts. Trace capacity 0, no aggregate drops, summary counts in r1/*.log. Menu untraced. missions/late/extra/flight/natural/boss sample last 2 frames per segment, action/deep last 1. Snapshot inputs replaced after restore."
+  },
+  {
+    "round": 1,
+    "milestone": "Equipment and ending transition",
+    "status": "visited",
+    "recipe": "From s0.snap, $18,$19=4,0 then $4D=0 or 2, or $18,$19=7,0 and $4D=6. $D9=0. 12-,35 A+Right,6 Start,75 A+B+Up. Continue 0 and 6 via (6 Start,64 A+B+Left)x4. late.py extra.py",
+    "result": "Equipment on 0 and 2. Mode 7 sea, explosion and helicopter. Partial equipment trial 5 cut at frame 669.",
+    "captures": [
+      "r1/p0.ppm",
+      "r1/p2.ppm",
+      "r1/l6.ppm",
+      "r1/l63.ppm"
+    ],
+    "evidence_file_starts_and_increment_within_row": [
+      [
+        "r1/late0.json.gz",
+        1326,
+        1326
+      ],
+      [
+        "r1/late2.json.gz",
+        1326,
+        0
+      ],
+      [
+        "r1/late6.json.gz",
+        800,
+        173
+      ],
+      [
+        "r1/extral0.json.gz",
+        1089,
+        78
+      ],
+      [
+        "r1/extral6.json.gz",
+        1016,
+        71
+      ]
+    ],
+    "protocol": "R1 play.py. emulator.step frame, max_operations 100000000 timeout_ms 120000. RAM edits only after clean restore. Entry snapshots [0,1,14,15], $6000 RAM0, no high RAM slots. Boot [15,15,15,15]. Exact intra-run fetch views in compressed contexts. Trace capacity 0, no aggregate drops, summary counts in r1/*.log. Menu untraced. missions/late/extra/flight/natural/boss sample last 2 frames per segment, action/deep last 1. Snapshot inputs replaced after restore."
+  },
+  {
+    "round": 1,
+    "milestone": "Maze, gallery and fortress",
+    "status": "visited",
+    "recipe": "Each from xs0.snap. $18,$19=6,0. ($4D,$066B)=(0,$80),(0,$81),(5,0). $8A=$34=0. 4-,38 A+Left,25 B+Right,50 A+B+Up,70 A,75 B+Left,60 A+Up. action.py deep.py",
+    "result": "gun file is maze, maze file is gallery. Corridor movement, gallery approach and targets. last shows fortress HUD, artificial 5 is not proof of a sixth stage.",
+    "captures": [
+      "r1/cgun.ppm",
+      "r1/egun.ppm",
+      "r1/emaze.ppm",
+      "r1/elast.ppm"
+    ],
+    "evidence_file_starts_and_increment_within_row": [
+      [
+        "r1/gun.json.gz",
+        1162,
+        1162
+      ],
+      [
+        "r1/deepgun.json.gz",
+        1269,
+        257
+      ],
+      [
+        "r1/maze.json.gz",
+        855,
+        168
+      ],
+      [
+        "r1/deepmaze.json.gz",
+        1340,
+        288
+      ],
+      [
+        "r1/last.json.gz",
+        1311,
+        247
+      ],
+      [
+        "r1/deeplast.json.gz",
+        1633,
+        748
+      ]
+    ],
+    "protocol": "R1 play.py. emulator.step frame, max_operations 100000000 timeout_ms 120000. RAM edits only after clean restore. Entry snapshots [0,1,14,15], $6000 RAM0, no high RAM slots. Boot [15,15,15,15]. Exact intra-run fetch views in compressed contexts. Trace capacity 0, no aggregate drops, summary counts in r1/*.log. Menu untraced. missions/late/extra/flight/natural/boss sample last 2 frames per segment, action/deep last 1. Snapshot inputs replaced after restore."
+  },
+  {
+    "round": 1,
+    "milestone": "Boss approach",
+    "status": "visited",
+    "recipe": "Each from flight.snap. $34=3,$3C=3,$4D=0 or 4,$8A=0. 41 each A,A+Left,A+B+Right,A+Up. boss.py",
+    "result": "Attack warning, fortress and enemy at 4. Triggered encounter, defeat untested.",
+    "captures": [
+      "r1/boss03.ppm",
+      "r1/boss43.ppm"
+    ],
+    "evidence_file_starts_and_increment_within_row": [
+      [
+        "r1/boss0.json.gz",
+        1455,
+        1455
+      ],
+      [
+        "r1/boss4.json.gz",
+        1501,
+        477
+      ]
+    ],
+    "protocol": "R1 play.py. emulator.step frame, max_operations 100000000 timeout_ms 120000. RAM edits only after clean restore. Entry snapshots [0,1,14,15], $6000 RAM0, no high RAM slots. Boot [15,15,15,15]. Exact intra-run fetch views in compressed contexts. Trace capacity 0, no aggregate drops, summary counts in r1/*.log. Menu untraced. missions/late/extra/flight/natural/boss sample last 2 frames per segment, action/deep last 1. Snapshot inputs replaced after restore."
+  },
+  {
+    "round": 1,
+    "milestone": "Credits",
+    "status": "deferred",
+    "recipe": "No separate credits selector established.",
+    "result": "Ending and terminal score above. Investigate $9DBB in [10,5] before claiming credits.",
+    "captures": [],
+    "evidence_file_starts_and_increment_within_row": [],
+    "protocol": "R1 play.py. emulator.step frame, max_operations 100000000 timeout_ms 120000. RAM edits only after clean restore. Entry snapshots [0,1,14,15], $6000 RAM0, no high RAM slots. Boot [15,15,15,15]. Exact intra-run fetch views in compressed contexts. Trace capacity 0, no aggregate drops, summary counts in r1/*.log. Menu untraced. missions/late/extra/flight/natural/boss sample last 2 frames per segment, action/deep last 1. Snapshot inputs replaced after restore."
+  },
+  {
+    "round": 1,
+    "milestone": "Credits and hidden finale controls",
+    "status": "visited",
+    "recipe": "Restore r1/l6.snap, $d9=14, 4 released, 17 x ($6d3=0 $606=ac $61c=0 then 2 A Up Left), $bf=2 then 3 A Up Left, 10 Select A. redirect/001/credits.py",
+    "result": "Artificial step 16 staff names then 17 then 18. See redirect/001/handoff.md and credits.log for trace and budgets.",
+    "captures": [
+      "redirect/001/roll3.ppm",
+      "redirect/001/bonus.ppm"
+    ]
+  },
+  {
+    "round": 2,
+    "milestone": "Auxiliary input area probe",
+    "status": "visited",
+    "recipe": "Artificial, restore dmaze.snap and apply analysis/redirect/002/probe.py with B for three frames. dgun and dlast comparison trials.",
+    "result": "Page 3 $B2E2 fetched at physical $72F2 in [13,3,14,15]. AreaDelayA 8 to 7. No natural use inferred.",
+    "captures": [
+      "redirect/002/probe.log"
+    ]
+  }
+]

@@ -1042,10 +1042,20 @@ def cleanup_archived_workspace(args, directory, identity, destination):
     shutil.rmtree(workspace)
 
 
+def started_in(states, identity):
+    """The first state directory holding durable work on this ROM. A job.json alone
+    (for example after a login failure) is not work; research or a workspace is."""
+    for state in states:
+        directory = state / identity
+        if (directory / 'workspace').exists() or (directory / 'research.json').exists():
+            return state
+    return None
+
+
 def process(args, rom, jobs):
     identity = digest(rom)
     with claim(args, identity):
-        process_claimed(args, rom, jobs, identity)
+        return process_claimed(args, rom, jobs, identity)
 
 
 def process_claimed(args, rom, jobs, identity):
@@ -1061,7 +1071,7 @@ def process_claimed(args, rom, jobs, identity):
         if record['status'] in {'archived', 'archived_existing'} and (directory / 'workspace').exists():
             cleanup_archived_workspace(args, directory, identity, record['archive']['archive'])
         log(f"{rom.name}: {record['status']}")
-        return
+        return record['status']
     if record.get('sha256') != identity:
         raise ValueError('batch record ROM identity mismatch')
     shared = existing_archive(args, identity)
@@ -1075,7 +1085,7 @@ def process_claimed(args, rom, jobs, identity):
         save(state_path, record)
         cleanup_archived_workspace(args, directory, identity, shared)
         log(f'{rom.name}: already archived at {shared}; skipped')
-        return
+        return record['status']
     save(state_path, record)
     try:
         if not (directory / 'research.json').exists():
@@ -1085,7 +1095,7 @@ def process_claimed(args, rom, jobs, identity):
         if research['status'] == 'found':
             record['status'] = 'skipped_existing'
             save(state_path, record)
-            return
+            return record['status']
         if research['status'] == 'uncertain':
             raise RuntimeError('research uncertain; review research.json before retrying')
         workspace = directory / 'workspace'
@@ -1123,6 +1133,7 @@ def process_claimed(args, rom, jobs, identity):
         if args.cleanup:
             shutil.rmtree(workspace)
         log(f"{rom.name}: archived to {result.get('archive', destination)}")
+        return record['status']
     except Exception as error:
         record.update(error=str(error))
         save(state_path, record)
@@ -1155,6 +1166,10 @@ def main():
     parser.add_argument('--timeout', type=float, default=86400, help='seconds per goal (default: 24 hours)')
     parser.add_argument('--cleanup', action='store_true', help='delete batch-owned workspace after successful archive validation')
     parser.add_argument('--full-access', action='store_true', help='disable agent sandbox; use only in an externally isolated environment')
+    parser.add_argument('--one-game', action='store_true',
+                        help='process one not-yet-started game, then exit whether it succeeds or fails')
+    parser.add_argument('--avoid-state', type=Path, action='append', default=[], metavar='DIR',
+                        help="with --one-game: also skip games started in another runner's state directory (repeatable)")
     parser.add_argument('--dry-run', action='store_true', help='list queue without starting agents or creating directories')
     args = parser.parse_args()
     args.roms = args.roms.resolve(strict=True)
@@ -1171,6 +1186,11 @@ def main():
         parser.error('timeout and token budget must be positive')
     if args.max_continuations < 0:
         parser.error('max-continuations must be nonnegative')
+    if args.avoid_state and not args.one_game:
+        parser.error('avoid-state requires one-game')
+    args.avoid_state = [path.resolve() for path in args.avoid_state]
+    if any(not path.is_dir() for path in args.avoid_state):
+        parser.error('avoid-state must be an existing state directory')
     if not args.roms.is_dir():
         parser.error('roms must be a directory')
     paths = [args.roms, args.state, args.archives]
@@ -1200,9 +1220,12 @@ def main():
         maintain_logs(args, args.state)
         failures = deferred = 0
         for rom in roms:
+            if args.one_game and started_in([args.state, *args.avoid_state], digest(rom)):
+                continue
             log(f'Processing {rom}')
+            outcome = None
             try:
-                process(args, rom, args.state)
+                outcome = process(args, rom, args.state)
             except ClaimBusy as busy:
                 deferred += 1
                 log(f'{rom.name}: {busy}')
@@ -1211,6 +1234,14 @@ def main():
                 log(f'{rom.name}: {error}; retained for retry', file=sys.stderr)
             finally:
                 maintain_logs(args, args.state)
+            # Existing archives/public disassemblies and claimed ROMs do not use up the
+            # one game; a failure does, so a broken login cannot run through the queue.
+            if args.one_game and (outcome == 'archived' or failures):
+                log(f'One-game run finished with {rom.name}; exiting.')
+                break
+        else:
+            if args.one_game:
+                log('One-game run found no unstarted game to disassemble.')
         if deferred:
             log(f'{deferred} ROM(s) deferred to another runner; rerun later to pick up any left unarchived.')
         if failures:

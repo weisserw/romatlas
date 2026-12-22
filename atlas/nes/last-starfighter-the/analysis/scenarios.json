@@ -1,0 +1,411 @@
+[
+  {
+    "milestone": "Title and menu",
+    "status": "visited",
+    "base": "power-on",
+    "recipe": "90 neutral, Start 4, neutral 60 to d1/menu.sav. Boot coverage frames 1–6 then 91–94 cumulative. Every subsequent route imports its base .sav, clears trace and sets port 1 buttons to the entire listed set each step, empty releases all. Trace final three frames each step, cumulative per branch, capacity zero. All step calls bounded by 100M ticks and 120s, no budget stops or aggregate drops. Context fixed PRG [0,1,2,3]. Hex RAM patches before first step mark whole branch artificial, including descendants. Evidence JSON holds trace.summary and accepted ROM opcode addresses converted to CPU via +$7FF0. Adjacent .ram and .sav files are RAM and same-build snapshots.",
+    "evidence": [
+      "d1/boot.json",
+      "d1/menuInput.json",
+      "d1/screens/a.png",
+      "d1/screens/b.png"
+    ],
+    "observed": "Mindscape title then number of players selection"
+  },
+  {
+    "milestone": "Player one flight, combat and loss",
+    "status": "visited",
+    "base": "menu",
+    "ramHex": {},
+    "observed": "Player 1 with five ships, Level 1 enemies and ship terrain, score 100 then four lives.",
+    "script": "d1/play.py",
+    "steps": [
+      {
+        "frames": 4,
+        "buttons": [
+          "start"
+        ],
+        "coverage": "d1/chosen.json",
+        "snapshot": "d1/chosen.sav",
+        "frame": null,
+        "newOpcodesInBranch": 1089
+      },
+      {
+        "frames": 42,
+        "buttons": [],
+        "coverage": "d1/intro.json",
+        "snapshot": "d1/intro.sav",
+        "frame": "d1/screens/intro.png",
+        "newOpcodesInBranch": 0
+      },
+      {
+        "frames": 84,
+        "buttons": [],
+        "coverage": "d1/initial.json",
+        "snapshot": "d1/initial.sav",
+        "frame": "d1/screens/initial.png",
+        "newOpcodesInBranch": 61
+      },
+      {
+        "frames": 90,
+        "buttons": [
+          "right",
+          "a"
+        ],
+        "coverage": "d1/flight.json",
+        "snapshot": "d1/flight.sav",
+        "frame": "d1/screens/flight.png",
+        "newOpcodesInBranch": 175
+      },
+      {
+        "frames": 180,
+        "buttons": [
+          "up",
+          "b"
+        ],
+        "coverage": "d1/reverse.json",
+        "snapshot": "d1/reverse.sav",
+        "frame": "d1/screens/reverse.png",
+        "newOpcodesInBranch": 546
+      },
+      {
+        "frames": 240,
+        "buttons": [
+          "down",
+          "a"
+        ],
+        "coverage": "d1/down.json",
+        "snapshot": "d1/down.sav",
+        "frame": "d1/screens/down.png",
+        "newOpcodesInBranch": 235
+      },
+      {
+        "frames": 350,
+        "buttons": [
+          "right",
+          "b"
+        ],
+        "coverage": "d1/late.json",
+        "snapshot": "d1/late.sav",
+        "frame": "d1/screens/late.png",
+        "newOpcodesInBranch": 0
+      }
+    ]
+  },
+  {
+    "milestone": "Two players",
+    "status": "visited",
+    "base": "menu",
+    "ramHex": {},
+    "observed": "$7A set to 1 and first player intro. Alternation untested.",
+    "script": "d1/wrap.py",
+    "steps": [
+      {
+        "frames": 5,
+        "buttons": [
+          "select"
+        ],
+        "coverage": "d1/two.json",
+        "snapshot": "d1/two.sav",
+        "frame": "d1/screens/two.png",
+        "newOpcodesInBranch": 322
+      },
+      {
+        "frames": 12,
+        "buttons": [],
+        "coverage": "d1/delay.json",
+        "snapshot": "d1/delay.sav",
+        "frame": null,
+        "newOpcodesInBranch": 0
+      },
+      {
+        "frames": 5,
+        "buttons": [
+          "start"
+        ],
+        "coverage": "d1/twoStart.json",
+        "snapshot": "d1/twoStart.sav",
+        "frame": "d1/screens/twoStart.png",
+        "newOpcodesInBranch": 289
+      }
+    ]
+  },
+  {
+    "milestone": "Attract",
+    "status": "visited",
+    "base": "menu",
+    "ramHex": {},
+    "observed": "DEMO, index 2 with blue ship and enemies.",
+    "script": "d1/demo.py",
+    "steps": [
+      {
+        "frames": 270,
+        "buttons": [],
+        "coverage": "d1/attract.json",
+        "snapshot": "d1/attract.sav",
+        "frame": "d1/screens/attract.png",
+        "newOpcodesInBranch": 528
+      },
+      {
+        "frames": 255,
+        "buttons": [],
+        "coverage": "d1/demo.json",
+        "snapshot": "d1/demo.sav",
+        "frame": "d1/screens/demo.png",
+        "newOpcodesInBranch": 832
+      }
+    ]
+  },
+  {
+    "milestone": "Level 8",
+    "status": "visited",
+    "base": "initial",
+    "ramHex": {
+      "006F": "07",
+      "006E": "00"
+    },
+    "observed": "Level number confirmed on HUD, enemy formation and player movement. $8C49 initializes $6E again.",
+    "script": "d1/patch.py",
+    "steps": [
+      {
+        "frames": 95,
+        "buttons": [
+          "right",
+          "b"
+        ],
+        "coverage": "d1/mid.json",
+        "snapshot": "d1/mid.sav",
+        "frame": "d1/screens/mid.png",
+        "newOpcodesInBranch": 450
+      },
+      {
+        "frames": 88,
+        "buttons": [
+          "down",
+          "a"
+        ],
+        "coverage": "d1/midfire.json",
+        "snapshot": "d1/midfire.sav",
+        "frame": "d1/screens/midfire.png",
+        "newOpcodesInBranch": 453
+      }
+    ]
+  },
+  {
+    "milestone": "Level 15",
+    "status": "visited",
+    "base": "initial",
+    "ramHex": {
+      "006F": "0E",
+      "006E": "00"
+    },
+    "observed": "Level number confirmed on HUD, enemy formation and player movement. $8C49 initializes $6E again.",
+    "script": "d1/patch.py",
+    "steps": [
+      {
+        "frames": 95,
+        "buttons": [
+          "right",
+          "b"
+        ],
+        "coverage": "d1/last.json",
+        "snapshot": "d1/last.sav",
+        "frame": "d1/screens/last.png",
+        "newOpcodesInBranch": 450
+      },
+      {
+        "frames": 88,
+        "buttons": [
+          "down",
+          "a"
+        ],
+        "coverage": "d1/lastfire.json",
+        "snapshot": "d1/lastfire.sav",
+        "frame": "d1/screens/lastfire.png",
+        "newOpcodesInBranch": 453
+      }
+    ]
+  },
+  {
+    "milestone": "Landing, bonus and scoring",
+    "status": "visited",
+    "base": "lastfire",
+    "ramHex": {
+      "0591": "79",
+      "05B1": "96"
+    },
+    "observed": "Redirected active player task 20 to $9679 landing continuation. Red bonus board then DESTRUCT SEQUENCE PRIMED and 1000 points. Bypasses collision and manual landing.",
+    "script": "d1/end.py",
+    "steps": [
+      {
+        "frames": 5,
+        "buttons": [],
+        "coverage": "d1/land.json",
+        "snapshot": "d1/land.sav",
+        "frame": null,
+        "newOpcodesInBranch": 821
+      },
+      {
+        "frames": 50,
+        "buttons": [],
+        "coverage": "d1/prime.json",
+        "snapshot": "d1/prime.sav",
+        "frame": "d1/screens/prime.png",
+        "newOpcodesInBranch": 51
+      },
+      {
+        "frames": 70,
+        "buttons": [
+          "a"
+        ],
+        "coverage": "d1/count.json",
+        "snapshot": "d1/count.sav",
+        "frame": "d1/screens/count.png",
+        "newOpcodesInBranch": 69
+      },
+      {
+        "frames": 120,
+        "buttons": [
+          "right",
+          "b"
+        ],
+        "coverage": "d1/escape.json",
+        "snapshot": "d1/escape.sav",
+        "frame": "d1/screens/escape.png",
+        "newOpcodesInBranch": 428
+      },
+      {
+        "frames": 230,
+        "buttons": [],
+        "coverage": "d1/end.json",
+        "snapshot": "d1/end.sav",
+        "frame": "d1/screens/end.png",
+        "newOpcodesInBranch": 5
+      }
+    ]
+  },
+  {
+    "milestone": "Final escape and loop",
+    "status": "visited",
+    "base": "end",
+    "ramHex": {
+      "006C": "08",
+      "06C2": "11"
+    },
+    "observed": "Nonzero countdown and score condition at $8FBD. Escape, player intro at index zero and Level 1 HUD with retained 1000. $9063 wraps, no credits on this path.",
+    "script": "d1/wrap.py",
+    "steps": [
+      {
+        "frames": 5,
+        "buttons": [
+          "a"
+        ],
+        "coverage": "d1/bonus.json",
+        "snapshot": "d1/bonus.sav",
+        "frame": null,
+        "newOpcodesInBranch": 917
+      },
+      {
+        "frames": 95,
+        "buttons": [],
+        "coverage": "d1/exit.json",
+        "snapshot": "d1/exit.sav",
+        "frame": "d1/screens/exit.png",
+        "newOpcodesInBranch": 424
+      },
+      {
+        "frames": 125,
+        "buttons": [
+          "select"
+        ],
+        "coverage": "d1/wrap.json",
+        "snapshot": "d1/wrap.sav",
+        "frame": "d1/screens/wrap.png",
+        "newOpcodesInBranch": 78
+      },
+      {
+        "frames": 220,
+        "buttons": [
+          "right",
+          "b"
+        ],
+        "coverage": "d1/return.json",
+        "snapshot": "d1/return.sav",
+        "frame": "d1/screens/return.png",
+        "newOpcodesInBranch": 422
+      }
+    ]
+  },
+  {
+    "milestone": "Game Over and Hall of Fame",
+    "status": "visited",
+    "base": "flight",
+    "ramHex": {
+      "0070": "01",
+      "0591": "17",
+      "05B1": "96"
+    },
+    "observed": "Slot 20 death task $9617 with one life. Player slot cleared then Game Over and ranking table.",
+    "script": "d1/end.py",
+    "steps": [
+      {
+        "frames": 6,
+        "buttons": [],
+        "coverage": "d1/death.json",
+        "snapshot": "d1/death.sav",
+        "frame": null,
+        "newOpcodesInBranch": 421
+      },
+      {
+        "frames": 130,
+        "buttons": [],
+        "coverage": "d1/over.json",
+        "snapshot": "d1/over.sav",
+        "frame": "d1/screens/over.png",
+        "newOpcodesInBranch": 170
+      },
+      {
+        "frames": 205,
+        "buttons": [],
+        "coverage": "d1/hall.json",
+        "snapshot": "d1/hall.sav",
+        "frame": "d1/screens/hall.png",
+        "newOpcodesInBranch": 101
+      }
+    ]
+  },
+  {
+    "milestone": "Standalone boss or credits",
+    "status": "unavailable",
+    "reason": "15 command ships are the progression targets. Final exit wraps via $9063, no separate boss or credits transition identified. No claim about hidden routes.",
+    "evidence": [
+      "d1/list",
+      "d1/screens/return.png"
+    ]
+  },
+  {
+    "milestone": "Artificial approach discrimination",
+    "status": "visited",
+    "base": "d1/reverse.sav",
+    "recipe": "Fixed slots [0,1,2,3]. Restore before each delay. Hex RAM 81=C4 6E=00 or 0A 8C=20 8D=00 8E=00. Before each frame 4B1=4B 4F1=00. Neutral one frame then Left one frame. 100M operations and 120s per call.",
+    "observed": "Zero delay arms and fetches $9796 and $9679. Delay ten fetches $9799 and keeps $958A task. No natural reach inferred.",
+    "evidence": [
+      "redirect/r1-boundaries/live.py",
+      "redirect/r1-boundaries/live.txt",
+      "redirect/r1-boundaries/investigation.md"
+    ]
+  },
+  {
+    "milestone": "Approach arming and controlled landing versus delay",
+    "status": "visited",
+    "base": "reverse",
+    "artificial": true,
+    "recipe": "Fixed PRG [0,1,2,3]. Restore d1/reverse.sav before each delay (00, 0A). Hex RAM edits 0081=C4, 006E=delay, 008C=20, 008D=00, 008E=00. Before both frames set 04B1=4B, 04F1=00. Clear trace and enable aggregates each frame. Port 1 neutral one frame then Left one frame, 100M operations and 120s per step. Restore reverse afterward.",
+    "observed": "Delay zero armed and entered $9679 through $9794–96. Delay ten stayed unarmed and branched to $9799. Probe override bypasses terrain sensing. Only selected fetches retained, excluded from pass-001 coverage totals.",
+    "evidence": [
+      "redirect/r1-boundaries/live.py",
+      "redirect/r1-boundaries/live.txt",
+      "redirect/r1-boundaries/investigation.md"
+    ]
+  }
+]

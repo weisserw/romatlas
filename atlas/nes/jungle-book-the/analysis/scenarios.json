@@ -1,0 +1,226 @@
+[
+  {
+    "milestone": "Title",
+    "route": "Cold boot NTSC 500 neutral frames to fast, MMC3 [4,11,14,15]. All recipes count frames. Each new chord replaces all held buttons and neutral means release. Steps <=5 frames (initial skip.py boot <=30), max 1M operations and 30s each. Run game.py helpers from workspace. Copy saved fast or go9 from evidence to scratch before load. Restore clears traces. Scripts specify exact sampling windows with True, zero detail capacity. All .json trace roots give file offset, CPU address, effective PRG slots.",
+    "result": "1994 title. Full continuous trace timed out, reset sampled separately 10 frames.",
+    "evidence": [
+      "analysis/r1/skip.py",
+      "analysis/r1/normal.py",
+      "analysis/r1/reset.json",
+      "analysis/r1/evidence/fast.png",
+      "analysis/r1/evidence/fast.snap"
+    ],
+    "status": "visited"
+  },
+  {
+    "milestone": "Options",
+    "route": "From fast, neutral 280, select 5, neutral 205, down 5, neutral 5, right 5, neutral 4, A 3. See more.py and normal.py for early taps and final.py for shorter delay.",
+    "result": "Early selects at 500 without visible menu. Longer delay opens options including sound test, still scrolling.",
+    "evidence": [
+      "analysis/r1/extra.py",
+      "analysis/r1/opts.json",
+      "analysis/r1/more.json",
+      "analysis/r1/evidence/full.png"
+    ],
+    "status": "visited"
+  },
+  {
+    "milestone": "Jungle by Day and pause",
+    "route": "fast, Start 5, neutral 205 gives normal. play.py init then action.py init then more.py from goinit. Alternate earlier story attempt in normal.py.",
+    "result": "Story, level 1, movement, jump, projectiles, paused HUD and resumed play.",
+    "evidence": [
+      "analysis/r1/normal.py",
+      "analysis/r1/play.py",
+      "analysis/r1/action.py",
+      "analysis/r1/more.py",
+      "analysis/r1/begin.json",
+      "analysis/r1/normal.json",
+      "analysis/r1/actinit.json",
+      "analysis/r1/goinit.json",
+      "analysis/r1/battle.json",
+      "analysis/r1/evidence/goinitc.png",
+      "analysis/r1/evidence/showpause.png"
+    ],
+    "status": "visited"
+  },
+  {
+    "milestone": "Rejected stage source",
+    "route": "skip.py patches $035B=9 from fast before Start 5 then neutral 305.",
+    "result": "Story remains level 1. $F124 copies $035D over selection. Do not retry unchanged.",
+    "evidence": [
+      "analysis/r1/skip.py"
+    ],
+    "status": "attempted"
+  },
+  {
+    "milestone": "Wastelands",
+    "route": "Load clean fast, patch $035D=9 decimal. stage.py 9 then play.py 9 and action.py 9. Repeated Start during presentation then movement, jumps and attacks.",
+    "result": "Level 10, slopes, gems and damage. Artificial route, gameplay samples end [0,1,14,15].",
+    "evidence": [
+      "analysis/r1/stage.py",
+      "analysis/r1/play.py",
+      "analysis/r1/action.py",
+      "analysis/r1/act9.json",
+      "analysis/r1/lv9.json",
+      "analysis/r1/go9.json",
+      "analysis/r1/evidence/go9e.png"
+    ],
+    "status": "visited"
+  },
+  {
+    "milestone": "Dawn Patrol",
+    "route": "Load clean fast, patch $035D=2 decimal. stage.py 2 then quick.py 2. Repeated Start during presentation then movement, jumps and attacks.",
+    "result": "Elephant herd and timed play. Artificial route, gameplay samples end [0,1,14,15].",
+    "evidence": [
+      "analysis/r1/stage.py",
+      "analysis/r1/quick.py",
+      "analysis/r1/lv2.json",
+      "analysis/r1/go2.json",
+      "analysis/r1/evidence/go2cc.png"
+    ],
+    "status": "visited"
+  },
+  {
+    "milestone": "Baloo and River",
+    "route": "Load clean fast, patch $035D=4 decimal. stage.py 4 then quick.py 4. Repeated Start during presentation then movement, jumps and attacks.",
+    "result": "Riding Baloo with flying objects. Artificial route, gameplay samples end [0,1,14,15].",
+    "evidence": [
+      "analysis/r1/stage.py",
+      "analysis/r1/quick.py",
+      "analysis/r1/lv4.json",
+      "analysis/r1/go4.json",
+      "analysis/r1/evidence/go4cc.png"
+    ],
+    "status": "visited"
+  },
+  {
+    "milestone": "Falling Ruins",
+    "route": "Load clean fast, patch $035D=7 decimal. stage.py 7 then quick.py 7. Repeated Start during presentation then movement, jumps and attacks.",
+    "result": "Scrolling temple blocks and snake. Artificial route, gameplay samples end [0,1,14,15].",
+    "evidence": [
+      "analysis/r1/stage.py",
+      "analysis/r1/quick.py",
+      "analysis/r1/lv7.json",
+      "analysis/r1/go7.json",
+      "analysis/r1/evidence/go7cc.png"
+    ],
+    "status": "visited"
+  },
+  {
+    "milestone": "Bonus 1",
+    "route": "Load clean fast, patch $035D=13 decimal. stage.py 13 then quick.py 13. Repeated Start during presentation then movement, jumps and attacks.",
+    "result": "Short timer, grey cavern, collectibles. Artificial route, gameplay samples end [0,1,14,15].",
+    "evidence": [
+      "analysis/r1/stage.py",
+      "analysis/r1/quick.py",
+      "analysis/r1/lv13.json",
+      "analysis/r1/go13.json",
+      "analysis/r1/evidence/go13cc.png"
+    ],
+    "status": "visited"
+  },
+  {
+    "milestone": "Final boss",
+    "route": "Load go9 frame 1104, patch $0336=0 and $0317=$40 then alternate right+A and right+B per bossplay.py.",
+    "result": "Gem count clear but falls and restarts with four lives. Defense flag insufficient against pits. Need boss spawn coordinates and camera synchronization.",
+    "evidence": [
+      "analysis/r1/evidence/go9.snap",
+      "analysis/r1/bossplay.py",
+      "analysis/r1/bossplay.json",
+      "analysis/r1/evidence/tiger4.png"
+    ],
+    "status": "attempted"
+  },
+  {
+    "milestone": "Intermission",
+    "route": "Load go9. Set $01..03 to 82 00 00 hex per $96A6 in bank 2. Seven 52-frame cycles with Start at intervals per end.py.",
+    "result": "Level 10 complete, next stage copy wraps to zero and $035D becomes 12. Subsequent intermission loops.",
+    "evidence": [
+      "analysis/r1/end.py",
+      "analysis/r1/end.json",
+      "analysis/r1/evidence/end2.png"
+    ],
+    "status": "visited"
+  },
+  {
+    "milestone": "Failed finale entries",
+    "route": "stage.py 10 from fast, or final.py first block from end.",
+    "result": "Stage selector alone shows wrong story. Late edit from looping intermission with wrong mode entered binary data, CPU froze. Excluded boss.json in full.",
+    "evidence": [
+      "analysis/r1/stage.py",
+      "analysis/r1/lv10.json",
+      "analysis/r1/final.py",
+      "analysis/r1/boss.json",
+      "analysis/r1/evidence/final"
+    ],
+    "status": "attempted"
+  },
+  {
+    "milestone": "Final score and epilogue",
+    "route": "Load go9, set $01..03 = 82 0D 00 hex and clear $0590 and $035C. ending.py 560 neutral frames then extra.py 574 neutral.",
+    "result": "Intermission dispatch advances to state $11, stage $0A, FINAL SCORE with damaged background, level 11 then jungle tips. No claim of intact narrative or credits.",
+    "evidence": [
+      "analysis/r1/ending.py",
+      "analysis/r1/ending.json",
+      "analysis/r1/extra.py",
+      "analysis/r1/extra.json",
+      "analysis/r1/evidence/last5.png",
+      "analysis/r1/evidence/ep0.png",
+      "analysis/r1/evidence/ep2.png",
+      "analysis/r1/evidence/ep5.png"
+    ],
+    "status": "visited"
+  },
+  {
+    "milestone": "Remaining levels, bonus variants and full credits",
+    "route": "Deferred. Stage setup and opening play sampled across representative distinct systems.",
+    "result": "Single variants gave diminishing coverage. Further credits attempt should establish intermission object prerequisites before skipping.",
+    "evidence": [
+      "analysis/r1/evidence/ending",
+      "analysis/r1/validation.log"
+    ],
+    "status": "deferred"
+  },
+  {
+    "milestone": "Shere Khan artificial encounter",
+    "route": "Use saved artificial act9.snap from stage.py 9 then play.py 9. Restore before each attempt and clear traces. Start 2 frames. Patch RAM hex B0=DF,336=00,317=40,370=72,372=DF,376=13. Neutral 42 frames then 5AE=80,5C9=F5. Five cycles right 12 then right+B 2. Last two frames of each 14 sampled. Same game.py bounds as title. See probe.py.",
+    "result": "Entry alone missed camera. Adding camera alone left X=242 before fall. Final probe showed tiger and changed $0552 to $80. ED2F fetched [7,8,14,15]. No defeat or natural reachability claim.",
+    "status": "visited",
+    "evidence": [
+      "analysis/redirect/r1/act9.snap",
+      "analysis/redirect/r1/tiger.py",
+      "analysis/redirect/r1/test2.log",
+      "analysis/redirect/r1/probe.py",
+      "analysis/redirect/r1/probe.log",
+      "analysis/redirect/r1/combat.json",
+      "analysis/redirect/r1/rdy7.png"
+    ]
+  },
+  {
+    "milestone": "Artificial tiger exit 1",
+    "route": "As R1 act9 synchronized tiger recipe using analysis/redirect/r1/act9.snap in scratch. At frame 980 restore fight snapshot. RAM $0554=00. Neutral 18 cycles of 50 frames, first two sampled. R1 game.py step budgets. Zero aggregate drops for saved samples.",
+    "result": "EDCF fetched, then level setup and return to stage 9. Capture path collision on initial run, replayed with separate name.",
+    "status": "attempted",
+    "evidence": [
+      "analysis/r2/finale.py",
+      "analysis/r2/test.log",
+      "analysis/r2/finale.json",
+      "analysis/r2/r2finish0.png"
+    ]
+  },
+  {
+    "milestone": "Artificial tiger exit 2",
+    "route": "As R1 act9 synchronized tiger recipe using analysis/redirect/r1/act9.snap in scratch. Stop fight approach at frame 938 after two right/right+B cycles. Restore fight and set RAM $0552=FF. Neutral 74-frame cycles, first two sampled on cycles 0,3,8,14. Long probe interrupted after 14 completed cycles. Short replay 2 sampled and 4 more neutral. R1 game.py step budgets. Zero aggregate drops for saved samples.",
+    "result": "Short replay fetched EF4B in [7,8,14,15], kind cleared. Longer run showed LEVEL 10 GET READY and stage restarted. No intact victory.",
+    "status": "attempted",
+    "evidence": [
+      "analysis/r2/win.py",
+      "analysis/r2/win.log",
+      "analysis/r2/exit.py",
+      "analysis/r2/exit.log",
+      "analysis/r2/win.json",
+      "analysis/r2/r2win0.png",
+      "analysis/r2/r2win2.png"
+    ]
+  }
+]

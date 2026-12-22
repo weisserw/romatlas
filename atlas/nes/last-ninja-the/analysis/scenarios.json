@@ -1,0 +1,144 @@
+{
+  "conventions": "All durations frames, port 1 unless marked. S Start, D down, U up, R right, - neutral, each chunk replaces buttons. * trace enabled, detail capacity zero Instruction. Default cap 20M operations, timeout 120s. trace.clear before snapshot replays. RAM hex addresses and decimal values. Fresh session replay from reset. Context JSON records physical offsets, actual PRG slots, hits and artificial flag. See pass1/probe.py.",
+  "routes": [
+    {
+      "milestone": "Reset diagnostic",
+      "route": "start [0,1,14,15], neutral trace requested 90 frames max_operations 5000000 timeout_ms 10000",
+      "result": "Timeout after 34 full frames at cpu_cycles 1017281. Retained opcode aggregates only. Reset before gameplay.",
+      "evidence": [
+        "pass1/startup_timeout.json"
+      ],
+      "status": "attempted"
+    },
+    {
+      "milestone": "Credits, title, menu",
+      "route": "reset then -180 S4* -180 S6* -240 S6* -130 = menu",
+      "result": "Title then new/continue/music [14,10,11,15].",
+      "evidence": [
+        "pass1/natural.json"
+      ],
+      "status": "visited"
+    },
+    {
+      "milestone": "Central Park",
+      "route": "menu S7* -75 = new [14,11,11,15], S4* -165 = park [14,0,11,15]. UR8* UR25 A6* B5* Select+B4* -3 S5*",
+      "result": "Park and sprite movement/attack poses. No verified weapon acquisition.",
+      "evidence": [
+        "pass1/natural.json",
+        "pass1/park.png"
+      ],
+      "status": "visited"
+    },
+    {
+      "milestone": "Stage loading",
+      "route": "restore new S6 -15 -22*",
+      "result": "Initialization fetches, same stage.",
+      "evidence": [
+        "pass1/loading.json"
+      ],
+      "status": "visited"
+    },
+    {
+      "milestone": "Continue",
+      "route": "restore menu D4* -6 S7* -45 U6* A4* then -4* S5* -65",
+      "result": "Ninja code entry with zeros then Central Park. Filename invalid is a hypothesis, no invalid-code message confirmed.",
+      "evidence": [
+        "pass1/password.json",
+        "pass1/menu.png",
+        "pass1/invalid.json"
+      ],
+      "status": "visited"
+    },
+    {
+      "milestone": "Controller test",
+      "route": "restore park write $307=0, Select5* -70",
+      "result": "No stage advance via pad one, $7C=0. Discarded aggregate. $05 is pad two.",
+      "evidence": [
+        "pass1/flow.py"
+      ],
+      "status": "attempted"
+    },
+    {
+      "milestone": "Stage clear",
+      "route": "restore park write $307=0, pad TWO Select4* with neutral pad one then release both -75 = transition [14,11,11,15]",
+      "result": "Artificial Central Park complete and The Street intro, $7C=1.",
+      "evidence": [
+        "pass1/advance.json",
+        "pass1/street.png"
+      ],
+      "status": "visited"
+    },
+    {
+      "milestone": "Final encounter",
+      "route": "restore transition write $7C=5, S5* -75 Right+B5* Up+A4* = level5",
+      "result": "Artificial Final encounter, $BD=1, end slots [14,3,11,15]. Movement and attack input samples.",
+      "evidence": [
+        "pass1/stage5.json",
+        "pass1/l5.png"
+      ],
+      "status": "visited"
+    },
+    {
+      "milestone": "Sewer ladder",
+      "route": "restore transition write $7C=2, S5* -75 Right+B5* Up+A4* = level2",
+      "result": "Artificial Sewer ladder, $BD=14, end slots [14,0,11,15]. Movement and attack input samples.",
+      "evidence": [
+        "pass1/stage2.json",
+        "pass1/l2.png"
+      ],
+      "status": "visited"
+    },
+    {
+      "milestone": "Rooftops",
+      "route": "restore transition write $7C=4, S5* -75 Right+B5* Up+A4* = level4",
+      "result": "Artificial Rooftops, $BD=11, end slots [14,10,11,15]. Movement and attack input samples.",
+      "evidence": [
+        "pass1/stage4.json",
+        "pass1/l4.png"
+      ],
+      "status": "visited"
+    },
+    {
+      "milestone": "Street",
+      "route": "restore transition write $7C=1, S5* -75 Right+B5* Up+A4* = level1",
+      "result": "Artificial Street, $BD=15, end slots [14,0,11,15]. Movement and attack input samples.",
+      "evidence": [
+        "pass1/stage1.json",
+        "pass1/l1.png"
+      ],
+      "status": "visited"
+    },
+    {
+      "milestone": "Interior encounter",
+      "route": "restore transition write $7C=3, S5* -75 Right+B5* Up+A4* = level3",
+      "result": "Artificial Interior encounter, $BD=18, end slots [14,0,10,15]. Movement and attack input samples.",
+      "evidence": [
+        "pass1/stage3.json",
+        "pass1/l3.png"
+      ],
+      "status": "visited"
+    },
+    {
+      "milestone": "Ending",
+      "route": "continue level5 release pad one and hold pad TWO Select6* then release both -145 -4* -244 S13* -70",
+      "result": "Artificial $101=14 after skip. Congratulations then Kunitoki text [14,14,11,15].",
+      "evidence": [
+        "pass1/end.json",
+        "pass1/finale.json",
+        "pass1/pages.json",
+        "pass1/end.png",
+        "pass1/page.png"
+      ],
+      "status": "visited"
+    },
+    {
+      "milestone": "Late ending pages and ordinary boss solution",
+      "route": "See $E2A0 loop, $9644 Start advances",
+      "result": "First two pages and loop established. Further repetitions offer little discrimination for remaining password-bank bytes. Natural progression not established.",
+      "evidence": [
+        "pass1/pages.json"
+      ],
+      "status": "deferred"
+    }
+  ]
+}

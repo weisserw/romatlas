@@ -1,0 +1,5 @@
+## Round 1 commentary → redirect
+
+Pass-001 → [verified local commentary](verify.json), [reading copy](../../commentary/reading-after.asm), [review](../../commentary/review.json). All 689 entries across 65,552 bytes reviewed. No remaining readability ranges or lead IDs consumed or produced. No map edits, no toolkit issues found. Editorial audit pending.
+
+RunTasks and YieldTask explain the stack continuations. CheckApproach documents the landing gates. LoadWave and RenderFormation connect the six members to reserved sprite slots. The two pose masks account for the complete $98BF array. The $C118 extra stage pointer selects a greeting built in CPU RAM. [Questions](../../commentary/uncertainties.md) and [graphics results](graphics.txt) give concrete redirect checks, including exact dimensions and a skipped explosion pose. Natural landing, finer object and audio semantics, and the isolated HUD-like bytes remain uncertain. Keep forced and natural evidence separate. Do not replay the round-specific editing scripts over later work.

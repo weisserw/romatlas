@@ -1,0 +1,233 @@
+[
+ {
+  "milestone": "Boot, logos, title, menu",
+  "route": "tools/make_snaps.py; scenarios boot, title, roar, menu",
+  "result": "reached title state 6 and used menu options",
+  "evidence": "traces/round1/menu.png",
+  "kind": "natural inputs",
+  "status": "visited"
+ },
+ {
+  "milestone": "Attract demo",
+  "route": "scenario demo: idle at menu",
+  "result": "$07D6 set, recorded input plays level 1",
+  "evidence": "traces/round1/demo.png",
+  "kind": "natural inputs",
+  "status": "visited"
+ },
+ {
+  "milestone": "All 22 game steps",
+  "route": "tools/make_snaps.py: level-skip code, then pause+Select",
+  "result": "each step 0-21 was loaded and shown, then the hi-score table; the steps were skipped, not played",
+  "evidence": "scratch/snaps/seqNN.snap (same-build only)",
+  "kind": "built-in cheat, no RAM edits",
+  "status": "visited (loaded only)"
+ },
+ {
+  "milestone": "Areas 0-3, 5-10, 12-25 (24 areas)",
+  "route": "scenarios areaNN: snapshot, health/lives pokes, lock flag $07AB+n=1, $0775=exit+1",
+  "result": "each loaded, with about 96 frames of move/fire/jump traced; no objective played in this scenario",
+  "evidence": "traces/round1/areaNN_b.png",
+  "kind": "RAM edits except mission-start loads",
+  "status": "visited (short)"
+ },
+ {
+  "milestone": "Triceratops stampede, both (area 4)",
+  "route": "scenarios stampede, stampede2",
+  "result": "short play with health pokes; the wins are separate entries",
+  "evidence": "traces/round1/stampede_b.png",
+  "kind": "health pokes",
+  "status": "visited (short)"
+ },
+ {
+  "milestone": "T. rex encounter, both (area 11)",
+  "route": "scenarios trex, trex2",
+  "result": "short play with health pokes; the wins are separate entries",
+  "evidence": "traces/round1/trex_b.png",
+  "kind": "health pokes",
+  "status": "visited (short)"
+ },
+ {
+  "milestone": "Death and continue",
+  "route": "scenario death: health 1, lives 0",
+  "result": "continue countdown shown after a forced death; accepting the continue was not tested",
+  "evidence": "traces/round1/continue.png",
+  "kind": "RAM edits",
+  "status": "visited (partly)"
+ },
+ {
+  "milestone": "Computer terminal",
+  "route": "scenarios term: $0775=$11",
+  "result": "main menu shown; gate control is a separate entry, the help pages were not all shown",
+  "evidence": "traces/round1/term_seq11.png",
+  "kind": "RAM edits",
+  "status": "visited (partly)"
+ },
+ {
+  "milestone": "Radio message, credits area 25, final hi-scores",
+  "route": "steps 14, 21, 22; scenarios radio, area25, ending",
+  "result": "all displayed by skipping to them; the ending was not reached by continuous play",
+  "evidence": "traces/round1/end.png",
+  "kind": "built-in cheat",
+  "status": "visited (loaded only)"
+ },
+ {
+  "milestone": "Hi-score name entry",
+  "route": "scenario hientry: $0572-$0576=9",
+  "result": "entry screen shown with a written score, cursor used; storing a name was not checked",
+  "evidence": "traces/round1/hientry2.png",
+  "kind": "RAM edits",
+  "status": "visited"
+ },
+ {
+  "milestone": "Weapon classes; two-player card; entity types 1-80",
+  "route": "scenarios weapons, twop, entities",
+  "result": "weapon classes selected and player card shown; entity handlers ran because their types were written to RAM, so this says nothing about natural use",
+  "evidence": "traces/round1/weapons.png",
+  "kind": "RAM edits",
+  "status": "visited (artificial)"
+ },
+ {
+  "milestone": "Mission completed by real objectives; terminal gate control with correct card",
+  "route": "not tried",
+  "result": "needs long play or card value $038D matched to table $A55D",
+  "evidence": "analysis/leads.json D1-006",
+  "kind": "-",
+  "status": "superseded by redirect r1-a1 entries below"
+ },
+ {
+  "milestone": "Mission 0 played from a cold menu start",
+  "route": "m0.py",
+  "result": "10 of 12 area 0 eggs, then out of lives at frame 5224; mission failed",
+  "evidence": "analysis/redirect/r1-a1/run/m0.log, m0_nat.json",
+  "kind": "natural inputs, no RAM edits",
+  "status": "attempted, failed",
+  "attempt": "redirect r1-a1"
+ },
+ {
+  "milestone": "Mission 0 completed by its objectives",
+  "route": "m0g.py: eggs in areas 0, 12, 13 give cards 0-2; area 13 terminal opens the main gate; walk out of area 0",
+  "result": "step 1 -> 2; objectives, cards, gate flag $0324 and exit all set by the game",
+  "evidence": "analysis/redirect/r1-a1/run/m0g.log, m0g2.log, m0_god_out.png; inputs from m0_god_a12.snap.gz on in m0_god.json (inputs before that snapshot were not kept)",
+  "kind": "health $04E8 held at 255; no other RAM edits",
+  "status": "visited (health held)",
+  "attempt": "redirect r1-a1"
+ },
+ {
+  "milestone": "Terminal gate control with the correct card",
+  "route": "same run: area 13 terminal, menu box 2, card 2",
+  "result": "page 7, \"THE JURASSIC PARK MAIN GATE IS OPEN.\", $0324 0 -> 1",
+  "evidence": "analysis/redirect/r1-a1/run/m0_god_term_gate.png; ../cov_gate.json",
+  "kind": "health held at 255",
+  "status": "visited (health held)",
+  "attempt": "redirect r1-a1"
+ },
+ {
+  "milestone": "Stampede 0 won",
+  "route": "stages.py stampede from seq02",
+  "result": "step 2 -> 3 with 55 health and 2 spare lives, 4447 frames; open-loop replay agrees",
+  "evidence": "analysis/redirect/r1-a1/run/st1_nat.json, rep_st.log, seq02.snap.gz",
+  "kind": "no RAM edits; stage reached with the built-in level skip",
+  "status": "visited",
+  "attempt": "redirect r1-a1"
+ },
+ {
+  "milestone": "T. rex fight 0 won",
+  "route": "stages.py trex from seq05",
+  "result": "31 hits, step 5 -> 6, health 255, no life lost, 956 frames; open-loop replay agrees",
+  "evidence": "analysis/redirect/r1-a1/run/trex_nat.json, rep_trex.log, seq05.snap.gz",
+  "kind": "no RAM edits; stage reached with the built-in level skip",
+  "status": "visited",
+  "attempt": "redirect r1-a1"
+ },
+ {
+  "milestone": "Stegosaur and Dimetrodon in area 7 (Draw6x4)",
+  "route": "t7.py: cross row triggers #25 and #26",
+  "result": "both created by the map triggers; 525 of 551 Draw6x4 opcodes fetched",
+  "evidence": "analysis/redirect/r1-a1/run/t7.log, stegosaur.png, dimetrodon.png",
+  "kind": "health held at 255; step reached with the level skip",
+  "status": "visited (health held)",
+  "attempt": "redirect r1-a1"
+ },
+ {
+  "milestone": "Mission 2: wall switches and lab consoles played to the end of the step",
+  "route": "m2.py: four switches in area 15, then the eight area 8 consoles in the shuffled order",
+  "result": "switches turned on by touch; terminal page 9 seven times, page 10 for the last console; step 7 -> 8",
+  "evidence": "analysis/redirect/r1-a1/run/m2_a.log (switches), m2.log, m2.json, m2_console_last.png; inputs from m2_lab.snap.gz",
+  "kind": "step reached with the level skip; health held at 255; areas 15 and 8 entered by writing $07AB and $0775",
+  "status": "visited (health held, area entries written)",
+  "attempt": "redirect r1-a1"
+ },
+ {
+  "milestone": "Bomb goes off in the player's own area",
+  "route": "bombend.py 14 14 b from m3_ready.snap",
+  "result": "health 255 -> 0, lives stay 2, mission 3 restarts at step 9 in area 3 with health 0; the first hit then costs a life (2 -> 1). An invulnerable player keeps his health (be_a)",
+  "evidence": "analysis/redirect/r2-a1/run/be_b.log, be_b.json, rep_be_b.log, be_b_restart.png, be_a.log",
+  "kind": "no RAM edits in the run; its start snapshot was played with health held at 255",
+  "status": "visited",
+  "attempt": "redirect r2-a1"
+ },
+ {
+  "milestone": "Mission 3 completed by its objectives",
+  "route": "m3.py, then m3b.py and m3b.py resume from step 9: eggs of area 3, three bombs from area 24, eggs of areas 16-18, one bomb planted in each",
+  "result": "three explosions, step 9 -> 10",
+  "evidence": "analysis/redirect/r2-a1/run/m3.log, m3b.log, m3b2.log, m3b_end.png",
+  "kind": "health held at 255; no other RAM edits; step reached with the level skip",
+  "status": "visited (health held)",
+  "attempt": "redirect r2-a1"
+ },
+ {
+  "milestone": "Mission 1: raft trip and dock",
+  "route": "raft.py from step 4",
+  "result": "raft steered through areas 6 and 5, landing ends the step, 4 -> 5",
+  "evidence": "analysis/redirect/r2-a1/run/raft.json, raft_end.png",
+  "kind": "areas 14 and 6 entered by writing $07AB and $0775, health held; the raft trip itself used inputs only",
+  "status": "visited (area entries written)",
+  "attempt": "redirect r2-a1"
+ },
+ {
+  "milestone": "Ends of missions 4, 9 and 5",
+  "route": "ends.py 11 13 16",
+  "result": "way out of area 1 with flag 0 (step 11 -> 12); third door of area 2 with flag 2 (13 -> 14); second door of area 23 with flag 6 (16 -> 17). Area 2's door refuses without the flag",
+  "evidence": "analysis/redirect/r2-a1/run/end_step11.json, end_step13.json, end_step16.json",
+  "kind": "access flags written instead of collecting the eggs; health held",
+  "status": "visited (flags written)",
+  "attempt": "redirect r2-a1"
+ },
+ {
+  "milestone": "Mission 10: walk to the helipad exit",
+  "route": "ends.py 19",
+  "result": "step 19 -> 20",
+  "evidence": "analysis/redirect/r2-a1/run/end_step19.json",
+  "kind": "health held; step reached with the level skip",
+  "status": "visited (health held)",
+  "attempt": "redirect r2-a1"
+ },
+ {
+  "milestone": "Second stampede won",
+  "route": "stages.py stampede from seq12",
+  "result": "step 12 -> 13 with 55 health, one life lost, 2688 frames; open-loop replay agrees",
+  "evidence": "analysis/redirect/r2-a1/run/st2_nat.json, st2.log, rep_st2.log",
+  "kind": "no RAM edits; stage reached with the level skip",
+  "status": "visited",
+  "attempt": "redirect r2-a1"
+ },
+ {
+  "milestone": "Second T. rex fight won",
+  "route": "stages.py trex from seq18",
+  "result": "T. rex health 60 -> 0, step 18 -> 19, health 255, no life lost, 1388 frames; open-loop replay agrees",
+  "evidence": "analysis/redirect/r2-a1/run/trex2_nat.json, trex2.log, rep_trex2.log",
+  "kind": "no RAM edits; stage reached with the level skip",
+  "status": "visited",
+  "attempt": "redirect r2-a1"
+ },
+ {
+  "milestone": "Whole game in one run without cheat or RAM edits",
+  "route": "-",
+  "result": "every step has been ended at least once, but not in one run; mission 0 without held health failed",
+  "evidence": "-",
+  "kind": "-",
+  "status": "deferred: long play, no open question depends on it",
+  "attempt": "redirect r2-a1"
+ }
+]

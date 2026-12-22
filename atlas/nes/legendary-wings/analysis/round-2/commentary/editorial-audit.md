@@ -1,0 +1,7 @@
+# Pass-002 editorial acceptance
+
+Reused the completed [region and unit reviews](review.json). Checked the current assembly and include for address-derived names, numeric memory operands, switchable table aliases and long blocks with few explanations. All 749 distinct unit names resolve to labels. Numeric suffixes identify twelve sequential 4 KiB pattern groups and five stage variants. PRG pair selectors address two adjacent physical 8 KiB banks. The [service stubs](source/game.asm#L18147) force selector 3 on return.
+
+The [animated tile producer](source/game.asm#L11610) publishes one tile at a time to [NMI](source/game.asm#L11943). Its PPU low byte occupies the [bulk upload](source/game.asm#L12322) selector slot. Split the aliases for both destinations and checked [side transfer records](source/game.asm#L14711) against the loader. Named the panel run fields, angle quantization scratch and ending script cursor. Clarified contact carry, scroll acceleration, boss turns, turret delays, equal-distance targeting, barrier bounds and [credits timing](source/game.asm#L18057). Updated affected summaries in place and preserved source line locations.
+
+No outstanding classified-source edits. [Remaining uncertainties](uncertainties.md) include selector reachability and the reason for the type-two accent read across a code boundary. The [redirect review](../analysis/redirect/r2-choice/review.md) found no discriminating entry or consumer for file $182CF. That byte remains unknown. Editorial acceptance leaves structural classification incomplete.

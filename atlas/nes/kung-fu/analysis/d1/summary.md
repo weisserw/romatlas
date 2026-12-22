@@ -1,0 +1,21 @@
+
+## Round 1 D1 disassembly, incomplete
+ROM classification: 100.00% (40974 / 40976 bytes classified; 2 bytes unknown).
+
+| Physical segment | Code | Data incl. Image | Classified | Unknown |
+|---|---:|---:|---:|---:|
+| Header |0|16|16|0|
+| PRG 0 |3479|4713|8192|0|
+| PRG 1 |6368|1822|8190|2|
+| PRG 2 |6526|1666|8192|0|
+| PRG 3 |1062|7130|8192|0|
+| CHR |0|8192|8192|0|
+| Total |17435|23539|40974|2|
+
+59 regions with Static evidence throughout. Code annotations use shared graph rationale, detailed source commentary pending. No incoming leads. Fixed NROM [0,1,2,3], offset = CPU minus $7FF0 for PRG. [Discovery roots](d1/batch.py) and [direct traversal](d1/static1.py) use reset $8258 (SEI, CLD, PPU wait) and NMI $82D6 (DMA, timers and RTI). IRQ $FFF0 overlaps sound data, excluded. First vector sweep 886 candidates. $83D6 active/setup dispatch via $8000 and $800E/$801C lists expands to 5421. $8AE5 clear states, $A844 pose, $A93B floor-specific and $ADE7 actor updates expand to 8007. $AE9E object and $D325 boss actions complete [8351 hypotheses](d1/candidates.json), seven indirect diagnostics, no budget exhaustion. Indexed consumers, adjacent table boundaries, handler-specific RAM access and returns into matching update loops support static entries independently of runtime selection. Candidate listing checked for conflicting targets, gaps and anomalous opcodes. $F87D LDX #8 makes BNE mandatory. Exclude spurious $F881/$F883/$F886, paired noise parameters before independently branched $F887. Add $D59F-D5A8 alternate random timer setup after RTS. Exact masked four-value lookup, all nonzero and BNE to shared $D5BA timer write, echoing adjacent selector. No live caller established. [Annotation record](d1/map1.py) details consumer and pattern checks including DMC, PPU and object records. Generic groups make no claim about unproven internal layouts.
+
+[Scenarios](scenarios.json) and [local evidence](d1/) document ordinary menu/combat, all floors via shortcuts, final boss, ending and game over. 1783 normal and 2087 edited distinct sampled instruction starts, union 2344 (4840 instruction bytes) in recorded windows, all consistent with static map. Aggregate drops zero, individual events intentionally discarded at capacity zero. Initial 100-frame continuous trace exceeded 30 s and was discarded. Two-frame windows sufficed. Session-local snapshots, replay recipes preserved. Further similar play unlikely to resolve remaining pair.
+
+Only gap file $3A44-$3A45 inclusive (PRG 1, CPU $BA34-$BA35). Both EA. Two parallel comparison arms end in JMP $BA36 before DEX/BPL at $BA36. Adjacent $BA15 is an executed-path NOP structurally. Skipped pair may be patch padding or separate executable no-ops. No direct edge to pair in static traversal. Redirect should compare local EA placement and alternate references to distinguish these possibilities. Classification of a skipped spacer may be supportable without assigning a specific original purpose.
+
+[Baseline](baseline-verification.json), [first checkpoint](pass-001-verification.json) and [current pass-001b](pass-001b-verification.json) verified byte-identical. Corrected $FA36 label from pulse to DMC sequencing after checking $FB22. map.validate and exported map validation passed, [current source](../generated/pass-001b/), [map](../maps/current.json), [state](state.json). No blockers, [no toolkit issues found](toolkit-issues.md).

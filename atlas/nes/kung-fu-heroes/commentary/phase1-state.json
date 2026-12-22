@@ -1,0 +1,1857 @@
+{
+  "format": "romatlas-nes-map",
+  "version": 1,
+  "image_sha256": "58b49cf83a18bc563ed50b06339d17a6f6768dd555860d6f4f68a2b7a71af9a6",
+  "image_size": 65552,
+  "regions": [
+    {
+      "id": 1,
+      "offset": 0,
+      "length": 16,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "CartridgeHeader",
+      "comment": "",
+      "evidence": "iNES signature, 32 KiB PRG and 32 KiB CHR, CNROM flags",
+      "views": []
+    },
+    {
+      "id": 2,
+      "offset": 16,
+      "length": 2,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "FFFF pair before first dispatch word",
+      "views": []
+    },
+    {
+      "id": 3,
+      "offset": 18,
+      "length": 166,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ObjectDispatchOffsets",
+      "comment": "",
+      "evidence": "B349 doubles object type and loads LE bases. Null slots interspersed through first list boundary.",
+      "views": []
+    },
+    {
+      "id": 4,
+      "offset": 184,
+      "length": 308,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ObjectStateHandlers",
+      "comment": "",
+      "evidence": "B358 indexes lists by doubled low nibble then jumps through $02. Entries resolve to object handlers or null up to first animation list.",
+      "views": []
+    },
+    {
+      "id": 5,
+      "offset": 492,
+      "length": 448,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "AnimationDirectory",
+      "comment": "",
+      "evidence": "C7F0/C817/C831 LE addresses and FF-delimited index sequences.",
+      "views": []
+    },
+    {
+      "id": 6,
+      "offset": 940,
+      "length": 248,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "PositionAndOrderData",
+      "comment": "",
+      "evidence": "D2C0 paired coordinates, permutations at 83BC, small index arrays through 8444 referenced by C851.",
+      "views": []
+    },
+    {
+      "id": 7,
+      "offset": 1188,
+      "length": 669,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "PaletteAndObjectData",
+      "comment": "",
+      "evidence": "DF70 reads groups of four, repeated palette indices then CEE4/B231/CABE numeric lookup data.",
+      "views": []
+    },
+    {
+      "id": 8,
+      "offset": 1857,
+      "length": 263,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ScreenData",
+      "comment": "",
+      "evidence": "E747 reads paired pointers into block with PPU addresses, counts and tile runs.",
+      "views": []
+    },
+    {
+      "id": 9,
+      "offset": 2120,
+      "length": 544,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "StageDisplayData",
+      "comment": "",
+      "evidence": "A9AA selects by stage modulo 32. C5AA/C65F and C68B index adjacent repeated display fields.",
+      "views": []
+    },
+    {
+      "id": 10,
+      "offset": 2664,
+      "length": 644,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "AudioTables",
+      "comment": "",
+      "evidence": "E8F8 command lookup, E959/E9C7/EA29 song and effect references, period words at 8BA8.",
+      "views": []
+    },
+    {
+      "id": 11,
+      "offset": 3308,
+      "length": 3020,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "MotionAndFrameData",
+      "comment": "",
+      "evidence": "D05E and D12F indexed constants, B746 and BE3B access runs of similar values with recurring markers. Repeated grid patterns toward end.",
+      "views": []
+    },
+    {
+      "id": 12,
+      "offset": 6328,
+      "length": 3078,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "AnimationLists",
+      "comment": "",
+      "evidence": "Targets of 81DC pointer family. Repeated small offsets, LE pointers and paired tile/attribute records before FF seam.",
+      "views": []
+    },
+    {
+      "id": 13,
+      "offset": 9406,
+      "length": 2,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Pair of FF bytes after tile records",
+      "views": []
+    },
+    {
+      "id": 14,
+      "offset": 9408,
+      "length": 143,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed CNROM control flow from vectors, inline selectors via E72E or B349 object state dispatch. Direct branches, calls and shared tails checked against instruction boundaries. See R1 ledger.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 42160,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "offset": 9551,
+      "length": 2,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "FF pair between return and next routine",
+      "views": []
+    },
+    {
+      "id": 16,
+      "offset": 9553,
+      "length": 148,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed CNROM control flow from vectors, inline selectors via E72E or B349 object state dispatch. Direct branches, calls and shared tails checked against instruction boundaries. See R1 ledger.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 42305,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "offset": 9701,
+      "length": 259,
+      "kind": "Padding",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Uniform FF gap between RTS and reset vector target",
+      "views": []
+    },
+    {
+      "id": 18,
+      "offset": 9960,
+      "length": 36,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "Reset",
+      "comment": "",
+      "evidence": "Fixed CNROM control flow from vectors, inline selectors via E72E or B349 object state dispatch. Direct branches, calls and shared tails checked against instruction boundaries. See R1 ledger.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 42712,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "offset": 9996,
+      "length": 4,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ChrSelectBytes",
+      "comment": "",
+      "evidence": "BFD6/BFED/C001 read and echo FC FD FE to ROM addresses for CNROM selection. FF completes consecutive run.",
+      "views": []
+    },
+    {
+      "id": 20,
+      "offset": 10000,
+      "length": 2,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Alternate reset sequence disables PPU, initializes stack and polls vblank into A715.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 42752,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "offset": 10002,
+      "length": 64,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed CNROM control flow from vectors, inline selectors via E72E or B349 object state dispatch. Direct branches, calls and shared tails checked against instruction boundaries. See R1 ledger.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 42754,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "offset": 10066,
+      "length": 107,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "Nmi",
+      "comment": "",
+      "evidence": "Fixed CNROM control flow from vectors, inline selectors via E72E or B349 object state dispatch. Direct branches, calls and shared tails checked against instruction boundaries. See R1 ledger.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 42818,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "offset": 10173,
+      "length": 5,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "DispatchMode",
+      "comment": "",
+      "evidence": "Fixed CNROM control flow from vectors, inline selectors via E72E or B349 object state dispatch. Direct branches, calls and shared tails checked against instruction boundaries. See R1 ledger.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 42925,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "offset": 10178,
+      "length": 72,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ModeHandlers",
+      "comment": "",
+      "evidence": "NMI indexes via $1E and E72E. 36 LE slots including holes before title handler.",
+      "views": []
+    },
+    {
+      "id": 25,
+      "offset": 10250,
+      "length": 1770,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed CNROM control flow from vectors, inline selectors via E72E or B349 object state dispatch. Direct branches, calls and shared tails checked against instruction boundaries. See R1 ledger.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 43002,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 26,
+      "offset": 12020,
+      "length": 12,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "RamAddressList",
+      "comment": "",
+      "evidence": "AECE indexes consecutive LE addresses in pages 04 and 05.",
+      "views": []
+    },
+    {
+      "id": 27,
+      "offset": 12032,
+      "length": 520,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed CNROM control flow from vectors, inline selectors via E72E or B349 object state dispatch. Direct branches, calls and shared tails checked against instruction boundaries. See R1 ledger.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 44784,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 28,
+      "offset": 12552,
+      "length": 16,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "VariantIndices",
+      "comment": "",
+      "evidence": "B0CE indexed lookup, 16 small values bounded by routines.",
+      "views": []
+    },
+    {
+      "id": 29,
+      "offset": 12568,
+      "length": 577,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed CNROM control flow from vectors, inline selectors via E72E or B349 object state dispatch. Direct branches, calls and shared tails checked against instruction boundaries. See R1 ledger.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 45320,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 30,
+      "offset": 13145,
+      "length": 340,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "DispatchObject",
+      "comment": "",
+      "evidence": "Fixed CNROM control flow from vectors, inline selectors via E72E or B349 object state dispatch. Direct branches, calls and shared tails checked against instruction boundaries. See R1 ledger.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 45897,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 31,
+      "offset": 13485,
+      "length": 3,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Object tail to D10B also called from B491 with same slot.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 46237,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 32,
+      "offset": 13488,
+      "length": 558,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed CNROM control flow from vectors, inline selectors via E72E or B349 object state dispatch. Direct branches, calls and shared tails checked against instruction boundaries. See R1 ledger.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 46240,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 33,
+      "offset": 14046,
+      "length": 3,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Slot handler tail to CB14 follows established X slot convention repeated at B5E5 and B64C.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 46798,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 34,
+      "offset": 14049,
+      "length": 287,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed CNROM control flow from vectors, inline selectors via E72E or B349 object state dispatch. Direct branches, calls and shared tails checked against instruction boundaries. See R1 ledger.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 46801,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 35,
+      "offset": 14336,
+      "length": 3,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Slot handler tail to CB14 follows established X slot convention repeated at B5E5 and B64C.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 47088,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 36,
+      "offset": 14339,
+      "length": 288,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed CNROM control flow from vectors, inline selectors via E72E or B349 object state dispatch. Direct branches, calls and shared tails checked against instruction boundaries. See R1 ledger.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 47091,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 37,
+      "offset": 14627,
+      "length": 3,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Slot handler tail to CB14 follows established X slot convention repeated at B5E5 and B64C.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 47379,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 38,
+      "offset": 14630,
+      "length": 662,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed CNROM control flow from vectors, inline selectors via E72E or B349 object state dispatch. Direct branches, calls and shared tails checked against instruction boundaries. See R1 ledger.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 47382,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 39,
+      "offset": 15292,
+      "length": 36,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ActionHandlers",
+      "comment": "",
+      "evidence": "$12 upper bound before E72E and 18 LE targets.",
+      "views": []
+    },
+    {
+      "id": 40,
+      "offset": 15328,
+      "length": 1039,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed CNROM control flow from vectors, inline selectors via E72E or B349 object state dispatch. Direct branches, calls and shared tails checked against instruction boundaries. See R1 ledger.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 48080,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 41,
+      "offset": 16367,
+      "length": 5,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Repeated 01 80 CA 10 F4 fragment skipped by each mapper stub. Relative loop points inside prior address operand. Residual bytes, no coherent standalone loop.",
+      "views": []
+    },
+    {
+      "id": 42,
+      "offset": 16372,
+      "length": 18,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed CNROM control flow from vectors, inline selectors via E72E or B349 object state dispatch. Direct branches, calls and shared tails checked against instruction boundaries. See R1 ledger.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 49124,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 43,
+      "offset": 16390,
+      "length": 5,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Repeated 01 80 CA 10 F4 fragment skipped by each mapper stub. Relative loop points inside prior address operand. Residual bytes, no coherent standalone loop.",
+      "views": []
+    },
+    {
+      "id": 44,
+      "offset": 16395,
+      "length": 6,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed CNROM control flow from vectors, inline selectors via E72E or B349 object state dispatch. Direct branches, calls and shared tails checked against instruction boundaries. See R1 ledger.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 49147,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 45,
+      "offset": 16401,
+      "length": 9,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed CNROM control flow from vectors, inline selectors via E72E or B349 object state dispatch. Direct branches, calls and shared tails checked against instruction boundaries. See R1 ledger.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 49153,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 46,
+      "offset": 16410,
+      "length": 5,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Repeated 01 80 CA 10 F4 fragment skipped by each mapper stub. Relative loop points inside prior address operand. Residual bytes, no coherent standalone loop.",
+      "views": []
+    },
+    {
+      "id": 47,
+      "offset": 16415,
+      "length": 14,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed CNROM control flow from vectors, inline selectors via E72E or B349 object state dispatch. Direct branches, calls and shared tails checked against instruction boundaries. See R1 ledger.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 49167,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 48,
+      "offset": 16429,
+      "length": 18,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Small values in repeated runs between exhaustive branches and STY at C02F.",
+      "views": []
+    },
+    {
+      "id": 49,
+      "offset": 16447,
+      "length": 15,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed CNROM control flow from vectors, inline selectors via E72E or B349 object state dispatch. Direct branches, calls and shared tails checked against instruction boundaries. See R1 ledger.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 49199,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 50,
+      "offset": 16462,
+      "length": 52,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "TypeHandlers",
+      "comment": "",
+      "evidence": "C037 limits normalized type to 26 LE targets via E72E.",
+      "views": []
+    },
+    {
+      "id": 51,
+      "offset": 16514,
+      "length": 312,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed CNROM control flow from vectors, inline selectors via E72E or B349 object state dispatch. Direct branches, calls and shared tails checked against instruction boundaries. See R1 ledger.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 49266,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 52,
+      "offset": 16826,
+      "length": 12,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ScreenRows",
+      "comment": "",
+      "evidence": "C196 reads repeated PPU commands spaced by $20 in destination.",
+      "views": []
+    },
+    {
+      "id": 53,
+      "offset": 16838,
+      "length": 29,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed CNROM control flow from vectors, inline selectors via E72E or B349 object state dispatch. Direct branches, calls and shared tails checked against instruction boundaries. See R1 ledger.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 49590,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 54,
+      "offset": 16867,
+      "length": 21,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "TileRows",
+      "comment": "",
+      "evidence": "C1C3 reads three PPU address/count records with four tile bytes each.",
+      "views": []
+    },
+    {
+      "id": 55,
+      "offset": 16888,
+      "length": 1902,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed CNROM control flow from vectors, inline selectors via E72E or B349 object state dispatch. Direct branches, calls and shared tails checked against instruction boundaries. See R1 ledger.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 49640,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 56,
+      "offset": 18790,
+      "length": 156,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "SpriteOffsets",
+      "comment": "",
+      "evidence": "C8E6/C8EB biased indexes into small count/offset pairs, C8FF reads signed displacement patterns.",
+      "views": []
+    },
+    {
+      "id": 57,
+      "offset": 18946,
+      "length": 1513,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed CNROM control flow from vectors, inline selectors via E72E or B349 object state dispatch. Direct branches, calls and shared tails checked against instruction boundaries. See R1 ledger.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 51698,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 58,
+      "offset": 20459,
+      "length": 1,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Single 06 after unconditional trampoline. ED76 reproduces LDA $2B CMP #6 and returns to CFDC. Consistent with leftover immediate operand, no separate instruction fits.",
+      "views": []
+    },
+    {
+      "id": 59,
+      "offset": 20460,
+      "length": 1482,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed CNROM control flow from vectors, inline selectors via E72E or B349 object state dispatch. Direct branches, calls and shared tails checked against instruction boundaries. See R1 ledger.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 53212,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 60,
+      "offset": 21942,
+      "length": 8,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "TimingValues",
+      "comment": "",
+      "evidence": "D59C masks to eight entries. Complementary branches at D5A2/A4 exclude fallthrough.",
+      "views": []
+    },
+    {
+      "id": 61,
+      "offset": 21950,
+      "length": 109,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed CNROM control flow from vectors, inline selectors via E72E or B349 object state dispatch. Direct branches, calls and shared tails checked against instruction boundaries. See R1 ledger.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 54702,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 62,
+      "offset": 22059,
+      "length": 3,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Slot handler tail to CB14 follows established X slot convention repeated at B5E5 and B64C.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 54811,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 63,
+      "offset": 22062,
+      "length": 929,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed CNROM control flow from vectors, inline selectors via E72E or B349 object state dispatch. Direct branches, calls and shared tails checked against instruction boundaries. See R1 ledger.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 54814,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 64,
+      "offset": 22991,
+      "length": 2,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Object path checks D3D0 result and saves X across slot swap, rejoins D9B7.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 55743,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 65,
+      "offset": 22993,
+      "length": 739,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed CNROM control flow from vectors, inline selectors via E72E or B349 object state dispatch. Direct branches, calls and shared tails checked against instruction boundaries. See R1 ledger.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 55745,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 66,
+      "offset": 23732,
+      "length": 1,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Isolated E1 after JMP A57D. A587 repeats DC95 load and jump to D9E1. Consistent with remnant of that target. E1 requires consuming independent DCA5 entry.",
+      "views": []
+    },
+    {
+      "id": 67,
+      "offset": 23733,
+      "length": 860,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed CNROM control flow from vectors, inline selectors via E72E or B349 object state dispatch. Direct branches, calls and shared tails checked against instruction boundaries. See R1 ledger.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 56485,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 68,
+      "offset": 24593,
+      "length": 242,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed CNROM control flow from vectors, inline selectors via E72E or B349 object state dispatch. Direct branches, calls and shared tails checked against instruction boundaries. See R1 ledger.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 57345,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 69,
+      "offset": 24835,
+      "length": 6,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "MessageTiles",
+      "comment": "",
+      "evidence": "E0A7 copies six tile indices in reverse order.",
+      "views": []
+    },
+    {
+      "id": 70,
+      "offset": 24841,
+      "length": 72,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed CNROM control flow from vectors, inline selectors via E72E or B349 object state dispatch. Direct branches, calls and shared tails checked against instruction boundaries. See R1 ledger.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 57593,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 71,
+      "offset": 24913,
+      "length": 12,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "SingleTileUpdates",
+      "comment": "",
+      "evidence": "E11A references three one-byte PPU writes.",
+      "views": []
+    },
+    {
+      "id": 72,
+      "offset": 24925,
+      "length": 402,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed CNROM control flow from vectors, inline selectors via E72E or B349 object state dispatch. Direct branches, calls and shared tails checked against instruction boundaries. See R1 ledger.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 57677,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 73,
+      "offset": 25327,
+      "length": 3,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Collision helper mirrors E2EE tests with branches to shared stack unwind and return.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 58079,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 74,
+      "offset": 25330,
+      "length": 384,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed CNROM control flow from vectors, inline selectors via E72E or B349 object state dispatch. Direct branches, calls and shared tails checked against instruction boundaries. See R1 ledger.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 58082,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 75,
+      "offset": 25714,
+      "length": 2,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Compare path rejoins E46B or discards caller for AAA1, matching preceding stack convention.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 58466,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 76,
+      "offset": 25716,
+      "length": 630,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed CNROM control flow from vectors, inline selectors via E72E or B349 object state dispatch. Direct branches, calls and shared tails checked against instruction boundaries. See R1 ledger.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 58468,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 77,
+      "offset": 26346,
+      "length": 84,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ReadControllers",
+      "comment": "",
+      "evidence": "Fixed CNROM control flow from vectors, inline selectors via E72E or B349 object state dispatch. Direct branches, calls and shared tails checked against instruction boundaries. See R1 ledger.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 59098,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 78,
+      "offset": 26430,
+      "length": 361,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "DispatchInline",
+      "comment": "",
+      "evidence": "Fixed CNROM control flow from vectors, inline selectors via E72E or B349 object state dispatch. Direct branches, calls and shared tails checked against instruction boundaries. See R1 ledger.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 59182,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 79,
+      "offset": 26791,
+      "length": 14,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "DrawingHandlers",
+      "comment": "",
+      "evidence": "E888 reads selectors 0 through 6 before E894 dispatch via E72E.",
+      "views": []
+    },
+    {
+      "id": 80,
+      "offset": 26805,
+      "length": 15,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "DrawingSequences",
+      "comment": "",
+      "evidence": "Three FF terminated lists indexed by E888.",
+      "views": []
+    },
+    {
+      "id": 81,
+      "offset": 26820,
+      "length": 28,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed CNROM control flow from vectors, inline selectors via E72E or B349 object state dispatch. Direct branches, calls and shared tails checked against instruction boundaries. See R1 ledger.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 59572,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 82,
+      "offset": 26848,
+      "length": 27,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "UpdateSequences",
+      "comment": "",
+      "evidence": "E8C2 reads zero-delimited small indices.",
+      "views": []
+    },
+    {
+      "id": 83,
+      "offset": 26875,
+      "length": 749,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed CNROM control flow from vectors, inline selectors via E72E or B349 object state dispatch. Direct branches, calls and shared tails checked against instruction boundaries. See R1 ledger.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 59627,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 84,
+      "offset": 27624,
+      "length": 16,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "AudioHandlers",
+      "comment": "",
+      "evidence": "EBD5 dispatches high three bits through eight LE pointers.",
+      "views": []
+    },
+    {
+      "id": 85,
+      "offset": 27640,
+      "length": 406,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed CNROM control flow from vectors, inline selectors via E72E or B349 object state dispatch. Direct branches, calls and shared tails checked against instruction boundaries. See R1 ledger.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 60392,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 86,
+      "offset": 28046,
+      "length": 2,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "FF pair after RTS",
+      "views": []
+    },
+    {
+      "id": 87,
+      "offset": 28048,
+      "length": 1408,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "MusicStreams",
+      "comment": "",
+      "evidence": "LE references from 8B28 family into repeated note patterns and control fields.",
+      "views": []
+    },
+    {
+      "id": 88,
+      "offset": 29456,
+      "length": 2304,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "DeltaSamples",
+      "comment": "",
+      "evidence": "E989/E98F program $4012 and $4013 from FC00 records. Start values CC D8 E7 EA select packed sample runs spaced by length fields.",
+      "views": []
+    },
+    {
+      "id": 89,
+      "offset": 31760,
+      "length": 56,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "SampleCommands",
+      "comment": "",
+      "evidence": "8A98 points to seven-byte DMC settings with duplicate rate variants.",
+      "views": []
+    },
+    {
+      "id": 90,
+      "offset": 31816,
+      "length": 916,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "SoundStreams",
+      "comment": "",
+      "evidence": "8AB8 onward points to repeated parameter pairs and note sequences.",
+      "views": []
+    },
+    {
+      "id": 91,
+      "offset": 32732,
+      "length": 20,
+      "kind": "Padding",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Uniform FF between stream end and title",
+      "views": []
+    },
+    {
+      "id": 92,
+      "offset": 32752,
+      "length": 16,
+      "kind": "Text",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "GameTitle",
+      "comment": "",
+      "evidence": "Space padded ASCII matching title screen.",
+      "views": []
+    },
+    {
+      "id": 93,
+      "offset": 32768,
+      "length": 10,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed trailer field between 16 character name and hardware vectors, mixed non-instruction bytes.",
+      "views": []
+    },
+    {
+      "id": 94,
+      "offset": 32778,
+      "length": 6,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "InterruptVectors",
+      "comment": "",
+      "evidence": "NMI A742, reset and IRQ A6D8 in fixed PRG.",
+      "views": []
+    },
+    {
+      "id": 95,
+      "offset": 32784,
+      "length": 8192,
+      "kind": "Image",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "PatternBank0",
+      "comment": "",
+      "evidence": "CNROM 8 KiB PPU tile planes, repeated paired masks and common tiles across banks.",
+      "views": []
+    },
+    {
+      "id": 96,
+      "offset": 40976,
+      "length": 8192,
+      "kind": "Image",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "PatternBank1",
+      "comment": "",
+      "evidence": "CNROM tile planes sharing long tile runs with bank 0 and distinct later patterns.",
+      "views": []
+    },
+    {
+      "id": 97,
+      "offset": 49168,
+      "length": 8192,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ChrResources",
+      "comment": "",
+      "evidence": "CNROM bank 2 contains repeated offset pairs, palette rows, PPU records and shared tile planes. Internal divisions unresolved.",
+      "views": []
+    },
+    {
+      "id": 98,
+      "offset": 57360,
+      "length": 8192,
+      "kind": "Padding",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Whole CHR bank uniformly FF",
+      "views": []
+    }
+  ],
+  "next_id": 99
+}

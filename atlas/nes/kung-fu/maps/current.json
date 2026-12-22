@@ -1,0 +1,1023 @@
+{
+  "format": "romatlas-nes-map",
+  "version": 1,
+  "image_sha256": "ba57badd19db565481c5d9d7f86bfa0a919725a9661144d69925f501c9a0f4a1",
+  "image_size": 40976,
+  "regions": [
+    {
+      "id": 1,
+      "offset": 0,
+      "length": 16,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "InesHeader",
+      "comment": "",
+      "evidence": "NES magic, 2 PRG and 1 CHR units, mapper 0. Sizes match physical image.",
+      "views": []
+    },
+    {
+      "id": 2,
+      "offset": 32784,
+      "length": 8192,
+      "kind": "Image",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "PatternTables",
+      "comment": "",
+      "evidence": "Fixed NROM CHR backing. Two 4 KiB pattern tables of planar 8x8 tiles.",
+      "views": []
+    },
+    {
+      "id": 3,
+      "offset": 16,
+      "length": 14,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ActiveHandlers",
+      "comment": "",
+      "evidence": "$83A1 indexes seven word handlers by $51, then JMP ($00).",
+      "views": []
+    },
+    {
+      "id": 4,
+      "offset": 30,
+      "length": 14,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "SetupLists",
+      "comment": "",
+      "evidence": "$83BC selects initialization sequence address by mode.",
+      "views": []
+    },
+    {
+      "id": 5,
+      "offset": 44,
+      "length": 58,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "SetupHandlers",
+      "comment": "",
+      "evidence": "$83C7 reads successive handler words by $4F from the selected list. Shared RTS and $8718 termination pattern.",
+      "views": []
+    },
+    {
+      "id": 6,
+      "offset": 102,
+      "length": 158,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ScreenCommands",
+      "comment": "",
+      "evidence": "$82EE uses paired low and high arrays 79 apart for PPU lists at $DB3E.",
+      "views": []
+    },
+    {
+      "id": 7,
+      "offset": 260,
+      "length": 4,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "MenuRows",
+      "comment": "",
+      "evidence": "$845B selects cursor Y for four menu options.",
+      "views": []
+    },
+    {
+      "id": 8,
+      "offset": 264,
+      "length": 10,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "FloorUpdates",
+      "comment": "",
+      "evidence": "Five word targets loaded by $8610 into $5A for $A93B.",
+      "views": []
+    },
+    {
+      "id": 9,
+      "offset": 274,
+      "length": 60,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "FloorParameters",
+      "comment": "",
+      "evidence": "Indexed constants for object positions and scroll initialization at $857C-$860D and intro movement at $8772. Small signed deltas and repeated groups.",
+      "views": []
+    },
+    {
+      "id": 10,
+      "offset": 334,
+      "length": 20,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ClearHandlers",
+      "comment": "",
+      "evidence": "$8AD6 dispatch by doubled $60, including final-floor alternative starting at index six.",
+      "views": []
+    },
+    {
+      "id": 11,
+      "offset": 354,
+      "length": 50,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "StatusTemplates",
+      "comment": "",
+      "evidence": "OAM and PPU records indexed from $8152, $8156 and $8163. $8888 copies last 33 bytes into command buffer.",
+      "views": []
+    },
+    {
+      "id": 12,
+      "offset": 404,
+      "length": 106,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "DemoButtons",
+      "comment": "",
+      "evidence": "$8DF9 indexes button masks by $03CD in parallel with duration bytes.",
+      "views": []
+    },
+    {
+      "id": 13,
+      "offset": 510,
+      "length": 106,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "DemoDurations",
+      "comment": "",
+      "evidence": "Initial $84DB and reload $8DF1 feed $0539, zero terminates. Parallel 106 byte lanes before reset.",
+      "views": []
+    },
+    {
+      "id": 14,
+      "offset": 1067,
+      "length": 12,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "MenuSprites",
+      "comment": "",
+      "evidence": "$844E copies twelve bytes to page two as three OAM entries.",
+      "views": []
+    },
+    {
+      "id": 15,
+      "offset": 3226,
+      "length": 55,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "EndingSprites",
+      "comment": "",
+      "evidence": "$8CF1 copies four bytes, $8D05 copies twenty, $8D2B indexes five offsets, $8D3C and $8D4C read two 13-byte lanes.",
+      "views": []
+    },
+    {
+      "id": 16,
+      "offset": 4162,
+      "length": 2775,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ScreenStreams",
+      "comment": "",
+      "evidence": "Recurring destination, count, tile runs and zero terminators match $DAEA PPU writer via $8056/$80A5. Includes status and text tiles.",
+      "views": []
+    },
+    {
+      "id": 17,
+      "offset": 6937,
+      "length": 88,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "PoseParameters",
+      "comment": "",
+      "evidence": "Nested pointers and animation selectors consumed at $A90D-$A92E, followed by mask bytes used by BIT.",
+      "views": []
+    },
+    {
+      "id": 18,
+      "offset": 7025,
+      "length": 10,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ActionHandlers",
+      "comment": "",
+      "evidence": "$A839 fetches words by masked pose. Duplicate paired targets before small constants.",
+      "views": []
+    },
+    {
+      "id": 19,
+      "offset": 7035,
+      "length": 67,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "MovementConstants",
+      "comment": "",
+      "evidence": "Small signed steps, thresholds and masks at indexed bases including $9B6E and $9B7D used by $A7A0-$A805.",
+      "views": []
+    },
+    {
+      "id": 20,
+      "offset": 7102,
+      "length": 36,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ActorHandlers",
+      "comment": "",
+      "evidence": "$ACF5 doubles actor type for word dispatch at $ADDA, then $ADE5 restores floor in Y.",
+      "views": []
+    },
+    {
+      "id": 21,
+      "offset": 7138,
+      "length": 1424,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ActorGraphics",
+      "comment": "",
+      "evidence": "$B31A indexes word lists. Repeated small counts and tile groups, then indexed placement constants including $A14F.",
+      "views": []
+    },
+    {
+      "id": 22,
+      "offset": 8562,
+      "length": 14,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ObjectHandlers",
+      "comment": "",
+      "evidence": "$AE8E doubles $0444,X to fetch handler address, preserving object slot X.",
+      "views": []
+    },
+    {
+      "id": 23,
+      "offset": 8576,
+      "length": 786,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ObjectParameters",
+      "comment": "",
+      "evidence": "Repeating signed deltas, small indices and grouped graphics bytes with dense indexed references from $A170 through $A47C including progress marker at $BAF3.",
+      "views": []
+    },
+    {
+      "id": 24,
+      "offset": 14045,
+      "length": 71,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "SpriteOffsets",
+      "comment": "",
+      "evidence": "Thresholds at $B6CD and two blocks of eight four-byte OAM-like records indexed from $B6D4 by $B75E-$B775.",
+      "views": []
+    },
+    {
+      "id": 25,
+      "offset": 15231,
+      "length": 597,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "EncounterParameters",
+      "comment": "",
+      "evidence": "FF prefix and repeated indexed thresholds, masks, offsets and small groups. $BDC4 uses $BB80 and $BB8C for difficulty.",
+      "views": []
+    },
+    {
+      "id": 26,
+      "offset": 19949,
+      "length": 236,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "BossParameters",
+      "comment": "",
+      "evidence": "FF prefix then small repeated rows used at $D09F, $D5A4 and $D5B7 for decision and timer values.",
+      "views": []
+    },
+    {
+      "id": 27,
+      "offset": 20185,
+      "length": 16,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "BossHandlers",
+      "comment": "",
+      "evidence": "$D316 doubles $7B to index eight word entries with shared action routines.",
+      "views": []
+    },
+    {
+      "id": 28,
+      "offset": 20201,
+      "length": 199,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "BossMotion",
+      "comment": "",
+      "evidence": "Repeated timing and movement values with indexed consumers at $D44F and $D5D0, including addresses and small grouped offsets.",
+      "views": []
+    },
+    {
+      "id": 29,
+      "offset": 21398,
+      "length": 4,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "MotionOffsets",
+      "comment": "",
+      "evidence": "$D3B4 adds one of four successive multiples of twelve.",
+      "views": []
+    },
+    {
+      "id": 30,
+      "offset": 23287,
+      "length": 3,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Three FF bytes between RTS at $DAE6 and PPU command continuation at $DAEA, matching other constant runs.",
+      "views": []
+    },
+    {
+      "id": 31,
+      "offset": 23384,
+      "length": 184,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "PaletteCommands",
+      "comment": "",
+      "evidence": "Five four-color groups selected at $8546 and repeated $3Fxx PPU palette commands, including $DBDC template copied by $8536.",
+      "views": []
+    },
+    {
+      "id": 32,
+      "offset": 23568,
+      "length": 7217,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "SampleBank",
+      "comment": "",
+      "evidence": "Dense bit patterns, repeated 55/AA alternation and saturated runs. $FB25-$FB2E programs DMC from $FFE3 and $FFED onward, spanning this envelope from $DC00 through $F830. Individual extents and intervening gaps unspecified.",
+      "views": []
+    },
+    {
+      "id": 33,
+      "offset": 30865,
+      "length": 6,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "NoisePeriods",
+      "comment": "",
+      "evidence": "Paired increasing values following always-taken BNE at $F87F. $F8C5 reads $F878+Y for Y=11..14 to noise register before $F887 entry.",
+      "views": []
+    },
+    {
+      "id": 34,
+      "offset": 31121,
+      "length": 56,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "NoiseEnvelopes",
+      "comment": "",
+      "evidence": "Repeated small pitch/level values. $F9C1 and $F9C4 use one-based counter from twelve, subsequent pairs indexed similarly.",
+      "views": []
+    },
+    {
+      "id": 35,
+      "offset": 31302,
+      "length": 84,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "DmcSequences",
+      "comment": "",
+      "evidence": "Four groups of three seven-byte lanes. $FB0B sets eight before predecrement, $FAAF-$FAE9 read duration, rate and sample index for $FB22.",
+      "views": []
+    },
+    {
+      "id": 36,
+      "offset": 31993,
+      "length": 535,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "MusicData",
+      "comment": "",
+      "evidence": "$FCE9 indexed header fields, rhythmic control and pitch patterns interspersed with terminators and FF tail preceding frequency lookup.",
+      "views": []
+    },
+    {
+      "id": 37,
+      "offset": 32528,
+      "length": 250,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "SoundParameters",
+      "comment": "",
+      "evidence": "$F85B/$F863 period pairs, length lookup at $FCE5, control envelopes and DMC start and length parameters at $FB25/$FB2B with FF suffix.",
+      "views": []
+    },
+    {
+      "id": 38,
+      "offset": 32778,
+      "length": 6,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "CpuVectors",
+      "comment": "",
+      "evidence": "Hardware NMI and reset to $82D6 and $8258. IRQ word points into sound data, no ISR inferred.",
+      "views": []
+    },
+    {
+      "id": 39,
+      "offset": 616,
+      "length": 126,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed NROM. Direct branches, calls and fallthrough from reset, NMI and dispatch contracts in analysis/d1/batch.py. See D1 ledger for indirect roots and barriers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 33368,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 40,
+      "offset": 742,
+      "length": 188,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed NROM. Direct branches, calls and fallthrough from reset, NMI and dispatch contracts in analysis/d1/batch.py. See D1 ledger for indirect roots and barriers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 33494,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 41,
+      "offset": 930,
+      "length": 137,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed NROM. Direct branches, calls and fallthrough from reset, NMI and dispatch contracts in analysis/d1/batch.py. See D1 ledger for indirect roots and barriers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 33682,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 42,
+      "offset": 1079,
+      "length": 1711,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed NROM. Direct branches, calls and fallthrough from reset, NMI and dispatch contracts in analysis/d1/batch.py. See D1 ledger for indirect roots and barriers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 33831,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 43,
+      "offset": 2790,
+      "length": 436,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed NROM. Direct branches, calls and fallthrough from reset, NMI and dispatch contracts in analysis/d1/batch.py. See D1 ledger for indirect roots and barriers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 35542,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 44,
+      "offset": 3281,
+      "length": 881,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed NROM. Direct branches, calls and fallthrough from reset, NMI and dispatch contracts in analysis/d1/batch.py. See D1 ledger for indirect roots and barriers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 36033,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 45,
+      "offset": 9362,
+      "length": 4683,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed NROM. Direct branches, calls and fallthrough from reset, NMI and dispatch contracts in analysis/d1/batch.py. See D1 ledger for indirect roots and barriers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 42114,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 46,
+      "offset": 14116,
+      "length": 800,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed NROM. Direct branches, calls and fallthrough from reset, NMI and dispatch contracts in analysis/d1/batch.py. See D1 ledger for indirect roots and barriers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 46868,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 47,
+      "offset": 14918,
+      "length": 313,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed NROM. Direct branches, calls and fallthrough from reset, NMI and dispatch contracts in analysis/d1/batch.py. See D1 ledger for indirect roots and barriers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 47670,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 48,
+      "offset": 15828,
+      "length": 571,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed NROM. Direct branches, calls and fallthrough from reset, NMI and dispatch contracts in analysis/d1/batch.py. See D1 ledger for indirect roots and barriers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 48580,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 49,
+      "offset": 16399,
+      "length": 3,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed NROM. Direct branches, calls and fallthrough from reset, NMI and dispatch contracts in analysis/d1/batch.py. See D1 ledger for indirect roots and barriers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 49151,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 50,
+      "offset": 16402,
+      "length": 3547,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed NROM. Direct branches, calls and fallthrough from reset, NMI and dispatch contracts in analysis/d1/batch.py. See D1 ledger for indirect roots and barriers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 49154,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 51,
+      "offset": 20400,
+      "length": 998,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed NROM. Direct branches, calls and fallthrough from reset, NMI and dispatch contracts in analysis/d1/batch.py. See D1 ledger for indirect roots and barriers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 53152,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 52,
+      "offset": 21402,
+      "length": 533,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed NROM. Direct branches, calls and fallthrough from reset, NMI and dispatch contracts in analysis/d1/batch.py. See D1 ledger for indirect roots and barriers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 54154,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 53,
+      "offset": 21935,
+      "length": 10,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Alternate timer selector. Same $1A AND 3 as $D5A9, fetches four nonzero $CDF6 values and branches to shared $D5BA timer entry also used at $D442. Caller unresolved.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 54687,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 54,
+      "offset": 21945,
+      "length": 1342,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed NROM. Direct branches, calls and fallthrough from reset, NMI and dispatch contracts in analysis/d1/batch.py. See D1 ledger for indirect roots and barriers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 54697,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 55,
+      "offset": 23290,
+      "length": 94,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed NROM. Direct branches, calls and fallthrough from reset, NMI and dispatch contracts in analysis/d1/batch.py. See D1 ledger for indirect roots and barriers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 56042,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 56,
+      "offset": 30785,
+      "length": 80,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed NROM. Direct branches, calls and fallthrough from reset, NMI and dispatch contracts in analysis/d1/batch.py. See D1 ledger for indirect roots and barriers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 63537,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 57,
+      "offset": 30871,
+      "length": 250,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed NROM. Direct branches, calls and fallthrough from reset, NMI and dispatch contracts in analysis/d1/batch.py. See D1 ledger for indirect roots and barriers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 63623,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 58,
+      "offset": 31177,
+      "length": 125,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed NROM. Direct branches, calls and fallthrough from reset, NMI and dispatch contracts in analysis/d1/batch.py. See D1 ledger for indirect roots and barriers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 63929,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 59,
+      "offset": 31386,
+      "length": 607,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed NROM. Direct branches, calls and fallthrough from reset, NMI and dispatch contracts in analysis/d1/batch.py. See D1 ledger for indirect roots and barriers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 64138,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 60,
+      "offset": 14916,
+      "length": 2,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "SkippedPair",
+      "comment": "",
+      "evidence": "Fixed NROM [0,1,2,3]. Both side comparison arms store $04EA,X and jump at $BA22 and $BA31 to DEX at $BA36. The bypassed EA pair fills the exact gap. No supported entry or timing path.",
+      "views": []
+    }
+  ],
+  "next_id": 61
+}

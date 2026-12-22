@@ -1,0 +1,102 @@
+[
+  {
+    "milestone": "Sony logo, title, normal Start and scene skip",
+    "status": "visited",
+    "route": "Frame counts. All segments reassert full port 1 buttons array, unspecified = neutral. * means tracing off, else Instruction capacity 0, max_operations 100000000 per call. Boot 24, 300*, 20, 120* to menu.snap. Neutral 12 to press.snap then 62* to hold.snap. Start 10, neutral 48* to delay.snap, Start 16, right+b 20 to dash.snap. Earlier ineffective button/pressed calls gave neutral (NES-001). Secondary neutral branches press.snap +80 +45 and hold.snap +12 +60* +26 repeat logo. Initial 200 traced frames timed out at 60s, discarded. Logs record endpoints and aggregate gains.",
+    "result": "Title, villain card and stage 0 initialization, C bank 1",
+    "evidence": [
+      "traces/route1.log",
+      "traces/branch1.log",
+      "traces/natural1.log",
+      "traces/game1.log",
+      "traces/go.ppm"
+    ]
+  },
+  {
+    "milestone": "Street and first opponents",
+    "status": "visited",
+    "route": "dash.snap right+a 65*, right+b 15, right+a 12, right 70*, right+b 16 to kick.snap then right 48*, right+b 15, down+a 10",
+    "result": "Jump and enemy engagement near police car",
+    "evidence": [
+      "traces/more1.log",
+      "traces/battle1.log",
+      "traces/kickq.ppm"
+    ]
+  },
+  {
+    "milestone": "Ending and rooftop introduction",
+    "status": "visited",
+    "route": "Artificial. Restore press.snap [14,8,0,15] separately. RAM $66=11 or 10 decimal, PC $E199 stack $FF, neutral 8, 47*, 14, 15. E199 calls scene loader with stage index, stack reset as at top-level loop. No normal completion claim.",
+    "result": "Victory text and rooftop challenge respectively. Selector 2 attempt interrupted, superseded by gameplay branch.",
+    "evidence": [
+      "traces/patch1.log",
+      "traces/screen11.ppm",
+      "traces/screen10.ppm"
+    ]
+  },
+  {
+    "milestone": "Castle, building, traffic, helicopter, night street, theater and rooftop",
+    "status": "visited",
+    "route": "Artificial. Restore delay.snap [14,8,0,15] per selector. RAM $66=2,4,5,7,8,9,10 decimal respectively, $46=0 $2F=$80 PC=$E19C stack=$FF (post-scene return with normal loop initialization). Right 85*, right+b 10 to levelN.snap then right+a 6 except 9. From fight10.snap right 48*, right+b 15 down+a 10. First fully traced initialization interrupted, replaced by shorter windows.",
+    "result": "Distinct scenes, effective C banks 2,3,4,5,6,7,9 respectively. Inspect traces/levelN.ppm and corresponding .ram and .roots for actual state and fetches. Helicopter encounter and traffic visible, final fight outcome unresolved.",
+    "evidence": [
+      "traces/retry1.log",
+      "traces/last1.log",
+      "traces/battle1.log",
+      "traces/level7.ppm",
+      "traces/fight10q.ppm"
+    ]
+  },
+  {
+    "milestone": "Remaining selectors 1,3,6 and boss finishes",
+    "status": "deferred",
+    "route": "Reuse post-scene shortcut or inspect stage-specific object setup before position patches",
+    "result": "Representative stage banks covered. Deeper boss events require identifying position triggers and actor state. Repeated early movement offers little extra evidence.",
+    "evidence": [
+      "analysis/investigation.md"
+    ]
+  },
+  {
+    "milestone": "Selectors 1, 3 and 6",
+    "status": "visited",
+    "route": "Artificial from delay.snap per selector, prior E19C stage recipe. Right 85 untraced, right+b 10 then right+a 6. See play.py.",
+    "result": "Banks 1/2/5. Fenced fight, castle drawbridge and industrial climbing area. New roots from combat windows.",
+    "evidence": [
+      "analysis/redirect/r001/play.log",
+      "analysis/redirect/r001/play.py",
+      "analysis/redirect/r001/results.txt",
+      "traces/r001fight{1,3,6}.ppm"
+    ]
+  },
+  {
+    "milestone": "Final event callbacks in stages 0,2,3,4,5,6,8,9,10",
+    "status": "visited",
+    "route": "Artificial per late.py and castle.py snapshot tuples. Write $59/5A little endian cursor and $2B/2C grid. Right+B 7 frames then left+A 7 with aggregate instruction tracing. C banks 1,2,2,3,4,5,6,7,9, stable 14,8,15.",
+    "result": "Every target fetched and cursor reached terminator. Visible opponents including rooftop, traffic, castle and street. Background can remain stale after edits. No outcome or natural progress inferred. Stage 1 has empty list and 7 only F736. More repeated cursor edits offer little structural gain.",
+    "evidence": [
+      "analysis/redirect/r001/late.py",
+      "analysis/redirect/r001/castle.py",
+      "analysis/redirect/r001/late.log",
+      "analysis/redirect/r001/castle.log",
+      "analysis/redirect/r001/results.txt",
+      "traces/r001late*.roots",
+      "traces/r001late*.ppm"
+    ]
+  },
+  {
+    "milestone": "Victory and loss to shared credits",
+    "status": "visited",
+    "route": "Artificial from press.snap separately [14,8,0,15]. $66 decimal 11 or 12, PC $E199 stack $FF. Neutral 10, neutral 43 untraced, Start 14, neutral 16 untraced. Frame calls 100000000 max operations timeout 180000 ms, instruction aggregate capacity zero.",
+    "result": "Cursor $648 decimal 20 to 21 or 22 to 23. C bank 10 then 0. Victory or villain message then matching staff credits. No natural completion inferred.",
+    "evidence": [
+      "analysis/redirect/r002/ending.py",
+      "analysis/redirect/r002/ending.log",
+      "analysis/redirect/r002/11.roots",
+      "analysis/redirect/r002/12.roots",
+      "analysis/redirect/r002/frame11-10.ppm",
+      "analysis/redirect/r002/frame12-10.ppm",
+      "analysis/redirect/r002/frame11-16.ppm",
+      "analysis/redirect/r002/frame12-16.ppm"
+    ]
+  }
+]

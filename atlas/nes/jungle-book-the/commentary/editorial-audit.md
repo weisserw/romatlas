@@ -1,0 +1,5 @@
+# Final editorial review of pass-003
+
+Compared both frozen maps and generated assembly with the [prior review](../analysis/round-3/commentary/editorial-audit.md). The sole added region leaves instruction boundaries, execution views, labels, operands and assets intact. The [inventory comparison](../analysis/r3/reconcile.py) checks contiguous coverage, each carried unit and its parent region, and all 825 names against source definitions. Moved 1,112 region and unit references from blank lines to the following explanations. The operand scan found no raw hexadecimal memory addresses. The wrapped stage correction at ChooseIntermissionExit remains consistent with the zero test and stage selection.
+
+[Source lines 38968–38995](source/game.asm#L38968) retain separate interrupt suppression and matching controller reads. The first RTS ends the suppression path. The updated note explains the Manual classification of the next byte and why its role remains open. No execution view or speculative symbol was added. See [uncertainties](uncertainties.md).

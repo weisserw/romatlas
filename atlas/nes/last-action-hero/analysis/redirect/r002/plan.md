@@ -1,0 +1,5 @@
+# Pass 002 reassessment
+
+No new classification planned here. Compare the r001-review one-byte RTS claims separately. Direct and word references and fallthrough previously failed (r001/notes.md, handoff002.md, check2.py). Test distinct indirect jump producers including split vectors, stack offsets and overlap entries from pass-002. Compare structural predictions across the three guided arms, edge builder calls, other tail jumps, JSR/RTS and isolated residue. A replicated exact template predicting a specific epilogue or demonstrated entry contract could separate RTS from slack. Stop where resemblance depends on unproven source edits or speculative vectors. Review scenario coverage for a missing practical shortcut.
+
+action11.ram shows scene cursor 20. E304+20 has chain bit set, and the timeout alternative at index 22 also has it. Extend earlier victory probe and exercise loss sequence via same scene contract with selector 12. Test for cursor 21/23 and distinct images. Stop after shared final screen or failed supported path.

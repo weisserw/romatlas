@@ -43,6 +43,23 @@ requires broader access, use `--full-access` only inside an externally isolated
 machine/container: it gives agents unrestricted local execution. The queue does
 not provision isolation. Toolkit changes are prohibited by the agent prompts.
 
+## Running a single game
+
+`--one-game` disassembles one new game and exits, for example to try a new model:
+
+```sh
+python3 scripts/batch-disassemble.py /srv/roms --agent claude --model MODEL \
+  --state /srv/romatlas-batch-claude --avoid-state /srv/romatlas-batch-codex \
+  --cleanup --one-game
+```
+
+It takes the first ROM with no saved research or workspace in `--state` or in any
+`--avoid-state` directory (repeatable; read only). ROMs claimed by another runner,
+already archived, or found to have a public disassembly are passed over. The run
+ends after the first game that is archived or fails; a failure exits with status 1.
+Because started games are skipped, repeating the command selects a different game.
+Resume an interrupted one by running the normal queue without `--one-game`.
+
 ## Claude Code backend
 
 `--agent claude` replaces only the agent transport. Research, workspace preparation,

@@ -1,0 +1,9 @@
+# Round 3 redirect closure at pass-003
+
+[Disassembly](handoff003.md) and [commentary](commentary003.md) accepted. The [checkpoint](../maps/pass-003.json) matches current.json and its [verification hash](pass-003-verification.json). Contiguous physical coverage spans [0,262160), including the header. All 949 pass-002 regions remain unchanged. Of 262,160 classified bytes, 262,158 have structural evidence. Only [[63259,1],[124323,1]] received user-authorized Manual Data at confidence zero. No unknown intervals remain. Redirect proposed and accepted zero further bytes.
+
+The [terminal review](terminal-review.md), [redirect 002](redirect002.md) and [test results](redirect/r002/test.txt) still apply. At 7:$D70B and 15:$E593 each $60 follows a jump whose target already handles return. Nine comparison sites have separate entry evidence. The tested address producers identified neither byte, leaving other computed entries possible. Neither an independent epilogue pattern nor a data boundary distinguishes RTS from residue. [r001-review](leads.json) remains blocked on interpretation pending an independent entry, established template or discriminating data use. Nine other groups verified, none ready.
+
+[Prior scenarios](scenarios.json) include ordinary opening play and assisted progression across all eleven playable selectors, combat and late callbacks. Later visits cover the previously deferred selectors. [Assisted victory and loss](redirect/r002/ending.log) reached shared credits with matching final frame hashes. Natural completion remains unproven. No new experiments or research cycle.
+
+The [audit](../commentary/audit.json) passed for 951 ranges and 1,257 units. The [byte-identical verification](../commentary/verification.json) hashes match the ROM and current commentary source. Closure complete under the exception.

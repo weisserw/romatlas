@@ -1,0 +1,122 @@
+[
+  {
+    "milestone": "Boot",
+    "status": "visited",
+    "route": "Fresh start. Traced neutral 90 requested, stopped on timeout after frame 29 at 879323 CPU cycles. For deterministic prefix replay use cycle stepping to that point. Then reset, clear trace and use neutral 90.",
+    "evidence": "d1/boot.gz, d1/intro.png",
+    "result": "867 distinct ROM instruction starts, no coverage inferred past stop."
+  },
+  {
+    "milestone": "Preliminary neutral intro and artificial skip",
+    "status": "visited",
+    "route": "After neutral 90, lines 1\u201311 in d1/route.jsonl all neutral regardless of intended buttons (NES-001). Snapshot origin at frame 1450. In RAM write $561=61 85, $5B5=14 86 and $06=3E 80, 70 requested, stopped frozen. Restore origin, then lines 12\u201316, still neutral with only $561=7F 85 and $5B5=14 86. Line 17 after reset tests corrected buttons with artificial flag still set.",
+    "result": "First patch skipped argument cleanup and froze, do not reuse. Second returned through saved VM callers into setup, menu confirmed. PRG [16,20,30,31], $6000 RAM5 before edits.",
+    "evidence": "d1/title.png, d1/route.jsonl"
+  },
+  {
+    "milestone": "Replay convention",
+    "status": "visited",
+    "route": "Fresh emulator.start at line 18. Ordered commands below from d1/route.jsonl. Button with optional frame suffix (default 3) sets port 1 buttons array, number alone releases all for that many frames. Each frame step has max_operations 100000000, timeout_ms 30000. + saves named session snapshot, - restores and clears traces, @ records d1/<tag>.png, ! stores analysis.contexts as d1/<tag>.gz. =address,hexbytes uses emulator.memory.write RAM in hex. Trace capacity 0 Instruction, enable only lines 24,32,37 for full lines. All trace detail intentionally dropped. Aggregate drops zero on these windows. No register edits. Bank and CPU end states in log.",
+    "evidence": "d1/play.py, d1/rpc.py and d1/route.jsonl"
+  },
+  {
+    "milestone": "Startup and campaign menu",
+    "result": "Title, then four scenarios plus load.",
+    "route": [
+      "150 start20 90 @n1 start20 90 @n2 start20 75 @n3 +n3",
+      "start20 90 @n4 start20 90 @n5",
+      "start80 60 @n6 start60 80 @n7 +n7"
+    ],
+    "evidence": "d1/route.jsonl lines 18-20 and tagged PNGs",
+    "status": "visited"
+  },
+  {
+    "milestone": "Late scenarios",
+    "result": "Third and fourth selected. Play game and view wars on fourth.",
+    "route": [
+      "down 7 down 7 down 9 @last +last a 22 @options",
+      "55 @third -last down6 16 @fourth +fourth a 70 @opt4",
+      "a5 32 @opt5 down5 18 a5 32 @opt6 left6 40 @opt7"
+    ],
+    "evidence": "d1/route.jsonl lines 21-23 and tagged PNGs",
+    "status": "visited"
+  },
+  {
+    "milestone": "Glorious Empire",
+    "result": "March 1806 map, Austrian and Danish AI. accept.gz adds 1096 physical PCs.",
+    "route": [
+      "left4 2 !accept",
+      "95 @begin 100 @begin2 +beg",
+      "100 @war 110 @war2 a4 60 @war3 +war"
+    ],
+    "evidence": "d1/route.jsonl lines 24-26 and tagged PNGs",
+    "status": "visited"
+  },
+  {
+    "milestone": "Government commands",
+    "result": "Swedish trade event, Foreign submenu and Army expenditure and POW choices.",
+    "route": [
+      "100 @strategy 120 @strategy2 a 65 @strategy3 +strat",
+      "a 40 @turn1 a 70 @turn2 100 @turn3",
+      "+foreign b 20 @back down 15 @army a 25 @army2",
+      "+base down5 14 @army3 a 36 @army4"
+    ],
+    "evidence": "d1/route.jsonl lines 27-30 and tagged PNGs",
+    "status": "visited"
+  },
+  {
+    "milestone": "Treasury and resource view",
+    "result": "B toggles data. turn.gz adds 120 physical PCs.",
+    "route": [
+      "-base",
+      "b 3 !turn",
+      "40 @city a 38 @city2 +city"
+    ],
+    "evidence": "d1/route.jsonl lines 31-33 and tagged PNGs",
+    "status": "visited"
+  },
+  {
+    "milestone": "Rest and transition",
+    "result": "Rest confirmed by left, England and Spain plotting. Restore n3.",
+    "route": [
+      "-base right 15 right 16 @rest a 35 @rest2 left 55 @rest3",
+      "120 @rest4 90 @rest5 -n3"
+    ],
+    "evidence": "d1/route.jsonl lines 34-35 and tagged PNGs",
+    "status": "visited"
+  },
+  {
+    "milestone": "Artificial ending sequence",
+    "result": "Override saved returns at $05C4 and $05B5 with $865A and $8614 in PRG [16,20,30,31] RAM5. Alternate branch enters $9122, city silhouette and daylight sequence, later VM PC $8887. late.gz adds one artificial-only PC. Credits not established.",
+    "route": [
+      "=5c4,5a86 =5b5,1486 100 @end1 120 @end2",
+      "3 !late",
+      "90 @end3 a 90 @end4",
+      "start 120 @end5 a 130 @end6",
+      "150 @end7 150 @end8",
+      "150 @end9 150 @end10",
+      "180 @end11 160 @end12",
+      "125 @end13 a 120 @end14",
+      "145 @end15 145 @end16"
+    ],
+    "evidence": "d1/route.jsonl lines 36-44 and tagged PNGs",
+    "status": "visited"
+  },
+  {
+    "milestone": "Dedicated battle and full credits",
+    "status": "deferred",
+    "result": "Army and war observation menus reached. No direct battle command from government Army menu. Continued campaign simulation and long scene waits offer diminished structural gain. No verified credits selector."
+  },
+  {
+    "milestone": "Boss and bonus stages",
+    "status": "unavailable",
+    "result": "No such separate progression identified in this strategy game."
+  },
+  {
+    "milestone": "Final copyright screen",
+    "status": "visited",
+    "route": "From fresh n3 as D1 line 18, [16,20,30,31], RAM5, $05C4=48 91 $05B5=14 86. Two fresh runs neutral 110 and 245 frames then A 3 neutral 3, restore n3 each. Same D1 budgets. No register edits.",
+    "result": "Artificial shortcut to final routine via VM return. First sample still fading, second KOEI copyright with cursor $914F before and after input. Full credits and dedicated battle remain unresolved.",
+    "evidence": "redirect/r1/results.md, test.py, terminal.py, corresponding logs, route.jsonl, final.gz, terminal.gz, last.png, terminal.png"
+  }
+]

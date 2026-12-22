@@ -1,0 +1,468 @@
+[
+  {
+    "milestone": "Title and active floor one",
+    "status": "visited",
+    "from_snapshot": "reset",
+    "route": [
+      {
+        "frames": 69,
+        "buttons": [],
+        "capture": "title"
+      },
+      {
+        "frames": 3,
+        "buttons": [
+          "start"
+        ],
+        "capture": "begin"
+      },
+      {
+        "frames": 47,
+        "buttons": [],
+        "capture": "game"
+      },
+      {
+        "frames": 157,
+        "buttons": [
+          "left"
+        ],
+        "capture": "moving"
+      },
+      {
+        "frames": 47,
+        "buttons": [
+          "left",
+          "b"
+        ],
+        "capture": "kick"
+      },
+      {
+        "frames": 92,
+        "buttons": [
+          "left"
+        ],
+        "capture": "walk"
+      },
+      {
+        "frames": 67,
+        "buttons": [
+          "left",
+          "a"
+        ],
+        "capture": "fight"
+      },
+      {
+        "frames": 42,
+        "buttons": [
+          "left"
+        ],
+        "capture": "action"
+      },
+      {
+        "frames": 67,
+        "buttons": [
+          "left",
+          "b"
+        ],
+        "capture": "combat"
+      },
+      {
+        "frames": 18,
+        "buttons": [
+          "left",
+          "up",
+          "a"
+        ],
+        "capture": "leap"
+      },
+      {
+        "frames": 77,
+        "buttons": [
+          "left"
+        ],
+        "capture": "press"
+      },
+      {
+        "frames": 10,
+        "buttons": [
+          "left",
+          "a"
+        ],
+        "capture": "punch"
+      }
+    ],
+    "result": "Intro continues through action. Combat shows opponents, leap shows airborne player and press/punch reach close contact.",
+    "artificial": false,
+    "evidence": [
+      "d1/title.json",
+      "d1/title.png",
+      "d1/begin.json",
+      "d1/begin.png",
+      "d1/game.json",
+      "d1/game.png",
+      "d1/moving.json",
+      "d1/moving.png",
+      "d1/kick.json",
+      "d1/kick.png",
+      "d1/walk.json",
+      "d1/walk.png",
+      "d1/fight.json",
+      "d1/fight.png",
+      "d1/action.json",
+      "d1/action.png",
+      "d1/combat.json",
+      "d1/combat.png",
+      "d1/leap.json",
+      "d1/leap.png",
+      "d1/press.json",
+      "d1/press.png",
+      "d1/punch.json",
+      "d1/punch.png"
+    ],
+    "unique_pc": 1779,
+    "additional_pc": 1779,
+    "protocol": "Applies throughout D1. Fresh reset or restore at end of named segment, then reassert listed buttons (empty releases all). Hex edits via emulator.memory.write space ram. Fixed [0,1,2,3]. emulator.step frame max_operations 25000000 timeout_ms 30000 per call. Each segment runs N-2 untraced then 2 with trace.clear and Instruction capacity 0. Title first 2 frames also traced separately. JSON captures physical PCs for final two frames alongside PNG. Names denote replay boundaries, session snapshots only. See d1/probe.py."
+  },
+  {
+    "milestone": "Game B",
+    "status": "visited",
+    "from_snapshot": "title",
+    "route": [
+      {
+        "frames": 4,
+        "buttons": [
+          "select"
+        ],
+        "capture": "select"
+      },
+      {
+        "frames": 7,
+        "buttons": [],
+        "capture": "release"
+      },
+      {
+        "frames": 5,
+        "buttons": [
+          "start"
+        ],
+        "capture": "expert"
+      }
+    ],
+    "result": "Cursor moved, $54 and $53 both 1 on start.",
+    "artificial": false,
+    "evidence": [
+      "d1/select.json",
+      "d1/select.png",
+      "d1/release.json",
+      "d1/release.png",
+      "d1/expert.json",
+      "d1/expert.png"
+    ],
+    "unique_pc": 210,
+    "additional_pc": 2
+  },
+  {
+    "milestone": "Pause input",
+    "status": "attempted",
+    "from_snapshot": "punch",
+    "route": [
+      {
+        "frames": 5,
+        "buttons": [
+          "start"
+        ],
+        "capture": "pause"
+      }
+    ],
+    "result": "Encounter remains displayed. Pause duration unverified.",
+    "artificial": false,
+    "evidence": [
+      "d1/pause.json",
+      "d1/pause.png"
+    ],
+    "unique_pc": 1020,
+    "additional_pc": 2
+  },
+  {
+    "milestone": "Game over",
+    "status": "visited",
+    "from_snapshot": "punch",
+    "route": [
+      "$5C=01",
+      "$0388=01",
+      "$86=00",
+      "$36=00",
+      {
+        "frames": 12,
+        "buttons": [],
+        "capture": "over"
+      }
+    ],
+    "result": "1-PLAYER GAME OVER banner and mode 4 after last-life logic.",
+    "artificial": true,
+    "evidence": [
+      "d1/over.json",
+      "d1/over.png"
+    ],
+    "unique_pc": 618,
+    "additional_pc": 20
+  },
+  {
+    "milestone": "Replay start",
+    "status": "visited",
+    "from_snapshot": "title",
+    "route": [
+      {
+        "frames": 3,
+        "buttons": [
+          "start"
+        ],
+        "capture": "mode"
+      }
+    ],
+    "result": "Same setup as begin.",
+    "artificial": false,
+    "evidence": [
+      "d1/mode.json",
+      "d1/mode.png"
+    ],
+    "unique_pc": 240,
+    "additional_pc": 0
+  },
+  {
+    "milestone": "Floor 2",
+    "status": "visited",
+    "from_snapshot": "mode",
+    "route": [
+      "$58=01",
+      {
+        "frames": 43,
+        "buttons": [],
+        "capture": "intro2"
+      },
+      "$37=00",
+      "$3A=00",
+      "$12=01",
+      {
+        "frames": 41,
+        "buttons": [
+          "right",
+          "b"
+        ],
+        "capture": "play2"
+      }
+    ],
+    "result": "Floor intro then active mode $51=2. Falling object",
+    "artificial": true,
+    "evidence": [
+      "d1/intro2.json",
+      "d1/intro2.png",
+      "d1/play2.json",
+      "d1/play2.png"
+    ],
+    "unique_pc": 1542,
+    "additional_pc": 205
+  },
+  {
+    "milestone": "Floor 3",
+    "status": "visited",
+    "from_snapshot": "mode",
+    "route": [
+      "$58=02",
+      {
+        "frames": 43,
+        "buttons": [],
+        "capture": "intro3"
+      },
+      "$37=00",
+      "$3A=00",
+      "$12=01",
+      {
+        "frames": 41,
+        "buttons": [
+          "left",
+          "a"
+        ],
+        "capture": "play3"
+      }
+    ],
+    "result": "Floor intro then active mode $51=2. Small opponent",
+    "artificial": true,
+    "evidence": [
+      "d1/intro3.json",
+      "d1/intro3.png",
+      "d1/play3.json",
+      "d1/play3.png"
+    ],
+    "unique_pc": 1481,
+    "additional_pc": 52
+  },
+  {
+    "milestone": "Floor 4",
+    "status": "visited",
+    "from_snapshot": "mode",
+    "route": [
+      "$58=03",
+      {
+        "frames": 43,
+        "buttons": [],
+        "capture": "intro4"
+      },
+      "$37=00",
+      "$3A=00",
+      "$12=01",
+      {
+        "frames": 41,
+        "buttons": [
+          "right",
+          "b"
+        ],
+        "capture": "play4"
+      }
+    ],
+    "result": "Floor intro then active mode $51=2. Right-facing encounter area",
+    "artificial": true,
+    "evidence": [
+      "d1/intro4.json",
+      "d1/intro4.png",
+      "d1/play4.json",
+      "d1/play4.png"
+    ],
+    "unique_pc": 1365,
+    "additional_pc": 55
+  },
+  {
+    "milestone": "Floor 5",
+    "status": "visited",
+    "from_snapshot": "mode",
+    "route": [
+      "$58=04",
+      {
+        "frames": 57,
+        "buttons": [],
+        "capture": "last"
+      },
+      "$37=00",
+      "$3A=00",
+      "$12=01",
+      {
+        "frames": 10,
+        "buttons": [
+          "left"
+        ],
+        "capture": "five"
+      }
+    ],
+    "result": "Floor intro then active mode $51=2. Final floor",
+    "artificial": true,
+    "evidence": [
+      "d1/last.json",
+      "d1/last.png",
+      "d1/five.json",
+      "d1/five.png"
+    ],
+    "unique_pc": 1290,
+    "additional_pc": 58
+  },
+  {
+    "milestone": "Approach",
+    "status": "attempted",
+    "from_snapshot": "five",
+    "route": [
+      "$65=01",
+      "$12=90",
+      {
+        "frames": 26,
+        "buttons": [
+          "left"
+        ],
+        "capture": "boss"
+      },
+      {
+        "frames": 14,
+        "buttons": [
+          "left",
+          "b"
+        ],
+        "capture": "bossHit"
+      }
+    ],
+    "result": "Boss still offscreen, $7E=2. Closer scroll position tested next.",
+    "artificial": true,
+    "evidence": [
+      "d1/boss.json",
+      "d1/boss.png",
+      "d1/bossHit.json",
+      "d1/bossHit.png"
+    ],
+    "unique_pc": 1422,
+    "additional_pc": 34
+  },
+  {
+    "milestone": "Final boss",
+    "status": "visited",
+    "from_snapshot": "five",
+    "route": [
+      "$65=00",
+      "$12=60",
+      {
+        "frames": 34,
+        "buttons": [
+          "left"
+        ],
+        "capture": "master"
+      },
+      {
+        "frames": 18,
+        "buttons": [
+          "down",
+          "b"
+        ],
+        "capture": "strike"
+      }
+    ],
+    "result": "Boss on screen, $7E=1. Crouched attack, no defeat claimed.",
+    "artificial": true,
+    "evidence": [
+      "d1/master.json",
+      "d1/master.png",
+      "d1/strike.json",
+      "d1/strike.png"
+    ],
+    "unique_pc": 1584,
+    "additional_pc": 92
+  },
+  {
+    "milestone": "Ending",
+    "status": "visited",
+    "from_snapshot": "master",
+    "route": [
+      "$51=03",
+      "$60=09",
+      "$38=00",
+      "$39=00",
+      {
+        "frames": 21,
+        "buttons": [],
+        "capture": "finish"
+      },
+      {
+        "frames": 37,
+        "buttons": [
+          "a"
+        ],
+        "capture": "rescue"
+      }
+    ],
+    "result": "Final clear handler advances to mode 6. Congratulations and hearts. No claim of normal win or full loop.",
+    "artificial": true,
+    "evidence": [
+      "d1/finish.json",
+      "d1/finish.png",
+      "d1/rescue.json",
+      "d1/rescue.png"
+    ],
+    "unique_pc": 388,
+    "additional_pc": 45
+  }
+]
