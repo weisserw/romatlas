@@ -1,0 +1,308 @@
+[
+ {
+  "id": "N1",
+  "milestone": "Boot, copyright/title, map screen, stage 1-1 start",
+  "kind": "natural",
+  "recipe": "ROMATLAS_SOCK=<fresh> tools/rpc.py daemon; tools/natural.py 90: emulator.start, idle 200 frames, then Start 4 frames/idle 56 repeated 4 times; no debugger edits",
+  "result": "Title -> level map with stage text -> gameplay",
+  "status": "visited",
+  "evidence": [
+   "analysis/evidence/frames/title.png",
+   "analysis/evidence/natural.log"
+  ]
+ },
+ {
+  "id": "N2",
+  "milestone": "Stage 1-1 early fighting",
+  "kind": "natural",
+  "recipe": "continuation of N1: 90 mixed walk/attack/jump steps, about 2300 frames",
+  "result": "Reached camera 264, script index 11, scroll locked by an enemy wave; score 5000; not finished naturally",
+  "status": "visited",
+  "evidence": [
+   "analysis/evidence/frames/natural-stage1-1.png",
+   "analysis/evidence/natural.log"
+  ]
+ },
+ {
+  "id": "S0",
+  "milestone": "Stage 1-1 park start to stage-clear, including the final scroll-locked waves",
+  "kind": "artificial (RAM-patched)",
+  "recipe": "tools/bot.py -r s0stall 0 8 (s0stall = stage-1-1 state left by an earlier full-walk bot run at camera 3388, script 97); walked fully (no camera jump). Per step $05C0/$41/$42=$40, $3F/$40=$20; on stall $053F-$0542=0, $05FC=0, player X +40",
+  "result": "Last script entry ran and game advanced; 1185 frames. Enemies that stalled progress were removed by patch; bosses were not fought to a natural finish",
+  "status": "visited",
+  "evidence": [
+   "analysis/evidence/frames/stage1-1-end-boss-area.png",
+   "analysis/evidence/tour.log"
+  ]
+ },
+ {
+  "id": "S1",
+  "milestone": "Stage 1-2 camp start to stage-clear, including the final scroll-locked waves",
+  "kind": "artificial (RAM-patched)",
+  "recipe": "tools/bot.py -r s0stall 0 8 (s0stall = stage-1-1 state left by an earlier full-walk bot run at camera 3388, script 97); entered via the game's own stage-clear transition; camera/player/script advanced by +1536 px at camera about 240 and +1024 px at about 2000. Per step $05C0/$41/$42=$40, $3F/$40=$20; on stall $053F-$0542=0, $05FC=0, player X +40",
+  "result": "Last script entry ran and game advanced; 2832 frames. Enemies that stalled progress were removed by patch; bosses were not fought to a natural finish",
+  "status": "visited",
+  "evidence": [
+   "analysis/evidence/frames/stage-idx1-start.png",
+   "analysis/evidence/frames/stage-idx1-late.png",
+   "analysis/evidence/tour.log"
+  ]
+ },
+ {
+  "id": "S2",
+  "milestone": "Stage 1-3 exhibition start to stage-clear, including the final scroll-locked waves",
+  "kind": "artificial (RAM-patched)",
+  "recipe": "tools/bot.py -r s0stall 0 8 (s0stall = stage-1-1 state left by an earlier full-walk bot run at camera 3388, script 97); entered via the game's own stage-clear transition; camera/player/script advanced by +1536 px at camera about 240 and +1024 px at about 2000. Per step $05C0/$41/$42=$40, $3F/$40=$20; on stall $053F-$0542=0, $05FC=0, player X +40",
+  "result": "Last script entry ran and game advanced; 2878 frames. Enemies that stalled progress were removed by patch; bosses were not fought to a natural finish",
+  "status": "visited",
+  "evidence": [
+   "analysis/evidence/frames/stage-idx2-start.png",
+   "analysis/evidence/frames/stage-idx2-late.png",
+   "analysis/evidence/tour.log"
+  ]
+ },
+ {
+  "id": "S3",
+  "milestone": "Stage 2-1 mall start to stage-clear, including the final scroll-locked waves",
+  "kind": "artificial (RAM-patched)",
+  "recipe": "tools/bot.py -r s0stall 0 8 (s0stall = stage-1-1 state left by an earlier full-walk bot run at camera 3388, script 97); entered via the game's own stage-clear transition; camera/player/script advanced by +1536 px at camera about 240 and +1024 px at about 2000. Per step $05C0/$41/$42=$40, $3F/$40=$20; on stall $053F-$0542=0, $05FC=0, player X +40",
+  "result": "Last script entry ran and game advanced; 2000 frames. Enemies that stalled progress were removed by patch; bosses were not fought to a natural finish",
+  "status": "visited",
+  "evidence": [
+   "analysis/evidence/frames/stage-idx3-start.png",
+   "analysis/evidence/tour.log"
+  ]
+ },
+ {
+  "id": "S4",
+  "milestone": "Stage 2-2 gardens start to stage-clear, including the final scroll-locked waves",
+  "kind": "artificial (RAM-patched)",
+  "recipe": "tools/bot.py -r s0stall 0 8 (s0stall = stage-1-1 state left by an earlier full-walk bot run at camera 3388, script 97); entered via the game's own stage-clear transition; camera/player/script advanced by +1536 px at camera about 240 and +1024 px at about 2000. Per step $05C0/$41/$42=$40, $3F/$40=$20; on stall $053F-$0542=0, $05FC=0, player X +40",
+  "result": "Last script entry ran and game advanced; 2958 frames. Enemies that stalled progress were removed by patch; bosses were not fought to a natural finish",
+  "status": "visited",
+  "evidence": [
+   "analysis/evidence/frames/stage-idx4-start.png",
+   "analysis/evidence/frames/stage-idx4-late.png",
+   "analysis/evidence/tour.log"
+  ]
+ },
+ {
+  "id": "S5",
+  "milestone": "Stage 2-3 docks start to stage-clear, including the final scroll-locked waves",
+  "kind": "artificial (RAM-patched)",
+  "recipe": "tools/bot.py -r s0stall 0 8 (s0stall = stage-1-1 state left by an earlier full-walk bot run at camera 3388, script 97); entered via the game's own stage-clear transition; camera/player/script advanced by +1536 px at camera about 240 and +1024 px at about 2000. Per step $05C0/$41/$42=$40, $3F/$40=$20; on stall $053F-$0542=0, $05FC=0, player X +40",
+  "result": "Last script entry ran and game advanced; 2736 frames. Enemies that stalled progress were removed by patch; bosses were not fought to a natural finish",
+  "status": "visited",
+  "evidence": [
+   "analysis/evidence/frames/stage-idx5-start.png",
+   "analysis/evidence/frames/stage-idx5-late.png",
+   "analysis/evidence/tour.log"
+  ]
+ },
+ {
+  "id": "S6",
+  "milestone": "Stage 3-1 downtown start to stage-clear, including the final scroll-locked waves",
+  "kind": "artificial (RAM-patched)",
+  "recipe": "tools/bot.py -r s0stall 0 8 (s0stall = stage-1-1 state left by an earlier full-walk bot run at camera 3388, script 97); entered via the game's own stage-clear transition; camera/player/script advanced by +1536 px at camera about 240 and +1024 px at about 2000. Per step $05C0/$41/$42=$40, $3F/$40=$20; on stall $053F-$0542=0, $05FC=0, player X +40",
+  "result": "Last script entry ran and game advanced; 2859 frames. Enemies that stalled progress were removed by patch; bosses were not fought to a natural finish",
+  "status": "visited",
+  "evidence": [
+   "analysis/evidence/frames/stage-idx6-start.png",
+   "analysis/evidence/frames/stage-idx6-late.png",
+   "analysis/evidence/tour.log"
+  ]
+ },
+ {
+  "id": "S7",
+  "milestone": "Stage 3-2 suburbs start to stage-clear, including the final scroll-locked waves",
+  "kind": "artificial (RAM-patched)",
+  "recipe": "tools/bot.py -r s0stall 0 8 (s0stall = stage-1-1 state left by an earlier full-walk bot run at camera 3388, script 97); entered via the game's own stage-clear transition; camera/player/script advanced by +1536 px at camera about 240 and +1024 px at about 2000. Per step $05C0/$41/$42=$40, $3F/$40=$20; on stall $053F-$0542=0, $05FC=0, player X +40",
+  "result": "Last script entry ran and game advanced; 2565 frames. Enemies that stalled progress were removed by patch; bosses were not fought to a natural finish",
+  "status": "visited",
+  "evidence": [
+   "analysis/evidence/frames/stage-idx7-start.png",
+   "analysis/evidence/frames/stage-idx7-late.png",
+   "analysis/evidence/tour.log"
+  ]
+ },
+ {
+  "id": "S8",
+  "milestone": "Stage 3-3 freeway start to stage-clear, including the final scroll-locked waves",
+  "kind": "artificial (RAM-patched)",
+  "recipe": "tools/bot.py -r s0stall 0 8 (s0stall = stage-1-1 state left by an earlier full-walk bot run at camera 3388, script 97); entered via the game's own stage-clear transition; camera/player/script advanced by +1536 px at camera about 240 and +1024 px at about 2000. Per step $05C0/$41/$42=$40, $3F/$40=$20; on stall $053F-$0542=0, $05FC=0, player X +40",
+  "result": "Last script entry ran and game advanced; 3258 frames. Enemies that stalled progress were removed by patch; bosses were not fought to a natural finish",
+  "status": "visited",
+  "evidence": [
+   "analysis/evidence/frames/stage-idx8-start.png",
+   "analysis/evidence/frames/stage-idx8-late.png",
+   "analysis/evidence/tour.log"
+  ]
+ },
+ {
+  "id": "S8b",
+  "milestone": "Stage 3-3 full walk without camera jumps",
+  "kind": "artificial (RAM-patched)",
+  "recipe": "earlier bot.py version from title snapshot with $05F1=8, health/ammo refresh, enemy clears",
+  "result": "Stage cleared after about 10700 frames",
+  "status": "visited",
+  "evidence": [
+   "analysis/evidence/bot-stage8-full-walk.log"
+  ]
+ },
+ {
+  "id": "T1",
+  "milestone": "Stage and level transitions (map screens)",
+  "kind": "artificial (RAM-patched)",
+  "recipe": "part of the tour",
+  "result": "Maps for levels 1, 2 and 3 shown",
+  "status": "visited",
+  "evidence": [
+   "analysis/evidence/frames/map-level1.png",
+   "analysis/evidence/frames/map-level2.png",
+   "analysis/evidence/frames/map-level3.png"
+  ]
+ },
+ {
+  "id": "E1",
+  "milestone": "Ending newspaper, credits, return to title",
+  "kind": "artificial (RAM-patched)",
+  "recipe": "snapshot end8 (after S8): Start 4 frames, idle 120, repeated",
+  "result": "LA NEWS page -> staff credits -> title; hi score kept",
+  "status": "visited",
+  "evidence": [
+   "analysis/evidence/frames/ending-newspaper.png",
+   "analysis/evidence/frames/credits.png",
+   "analysis/evidence/frames/title-after-credits.png",
+   "analysis/evidence/ends.log"
+  ]
+ },
+ {
+  "id": "G1",
+  "milestone": "Both partners down, game over, continue / end",
+  "kind": "artificial (RAM-patched)",
+  "recipe": "tools/extras.py then tools/extras2.py: health $05C0,$41,$42=1 in stage 1-1, take normal enemy hits; Start on record screen; then Start on CONTINUE, or Select then Start on END",
+  "result": "CONTINUE returned to the map with full health (stage 1-1; $C675 leaves $05F1 unchanged); END returned to the title",
+  "status": "visited",
+  "evidence": [
+   "analysis/evidence/frames/gameover.png",
+   "analysis/evidence/frames/continue.png",
+   "analysis/evidence/frames/continue-end.png",
+   "analysis/evidence/extras2.log"
+  ]
+ },
+ {
+  "id": "M1",
+  "milestone": "Partner swap at left edge, pause",
+  "kind": "artificial (RAM-patched)",
+  "recipe": "tools/extras.py: hold Left at camera 0; Start",
+  "result": "$43 changed 0->1; pause flag $2D=1. Inputs unpatched up to this point but in the session marked artificial",
+  "status": "visited",
+  "evidence": [
+   "analysis/evidence/frames/pause.png",
+   "analysis/evidence/extras.log"
+  ]
+ },
+ {
+  "id": "M2",
+  "milestone": "Pickups and carried weapons",
+  "kind": "artificial (RAM-patched)",
+  "recipe": "object slot 5 written at the player (fields as in $F1CF), types 4-9",
+  "result": "Riggs: type 5 -> $3D=3, type 7 +16 ammo, type 8 +16 health, type 9 consumed. Murtaugh: type 6 -> $3D=4. Type 4 not collected by either; types 7-9 not collected by Murtaugh at the left edge, position not retried",
+  "status": "visited",
+  "evidence": [
+   "analysis/evidence/frames/carry-knife-riggs.png",
+   "analysis/evidence/frames/carry-crate-murtaugh.png",
+   "analysis/evidence/extras.log",
+   "analysis/evidence/extras2.log"
+  ]
+ },
+ {
+  "id": "U1",
+  "milestone": "Pickup type 4 / carried mode 2 collection",
+  "kind": "not reached",
+  "recipe": "Script records only spawn types 5 and 6",
+  "result": "No natural source of type 4 found",
+  "status": "superseded by A4 (redirect round 1); was: deferred: semantics question for redirect, no bytes depend on it",
+  "evidence": []
+ },
+ {
+  "id": "U2",
+  "milestone": "Natural completion of any stage",
+  "kind": "not reached",
+  "recipe": "would need long manual play",
+  "result": "Not attempted beyond N2",
+  "status": "superseded by N3 (redirect round 1); was: deferred: artificial tour covers all stages",
+  "evidence": []
+ },
+ {
+  "id": "N3",
+  "milestone": "Stage 1-1 cleared, boss included, on to stage 1-2",
+  "kind": "natural input; RAM read for steering, snapshots reloaded, no memory writes",
+  "recipe": "tools/natural_bot.py from snapshot title; see natural-bot.log",
+  "result": "Cleared at frame 12746 of the surviving path; map 1-2 and stage 1-2 start reached",
+  "status": "visited",
+  "evidence": [
+   "analysis/redirect/round-01/natural-bot.log",
+   "analysis/redirect/round-01/frames/natural-map-1-2.png",
+   "analysis/redirect/round-01/frames/natural-stage-1-2.png"
+  ]
+ },
+ {
+  "id": "A1",
+  "milestone": "Used continue, then ending",
+  "kind": "artificial (RAM-patched)",
+  "recipe": "tools/redirect_exp.py a",
+  "result": "Start on the ending returns to the title instead of the credits",
+  "status": "visited",
+  "evidence": [
+   "analysis/redirect/round-01/exp-a.log"
+  ]
+ },
+ {
+  "id": "A2",
+  "milestone": "Bombs, stage 1-3",
+  "kind": "artificial (RAM-patched)",
+  "recipe": "tools/redirect_exp.py b",
+  "result": "32 health lost only on picture $A7; score given both times",
+  "status": "visited",
+  "evidence": [
+   "analysis/redirect/round-01/exp-b.log"
+  ]
+ },
+ {
+  "id": "A3",
+  "milestone": "Hostage scene, stage 1-3",
+  "kind": "artificial (RAM-patched)",
+  "recipe": "tools/redirect_exp.py b2",
+  "result": "Killing the hostage zeroes the score",
+  "status": "visited",
+  "evidence": [
+   "analysis/redirect/round-01/exp-b2.log"
+  ]
+ },
+ {
+  "id": "A4",
+  "milestone": "Enemy grenade picked up, stage 1-2",
+  "kind": "artificial entry, then controller input only",
+  "recipe": "tools/redirect_exp.py g5",
+  "result": "WeaponMode 2",
+  "status": "visited",
+  "evidence": [
+   "analysis/redirect/round-01/exp-g5.log"
+  ]
+ },
+ {
+  "id": "A5",
+  "milestone": "Rare script handlers and actors",
+  "kind": "artificial (RAM-patched)",
+  "recipe": "tools/redirect_exp.py g ; gap",
+  "result": "All nine handlers fetched; 263 further instructions",
+  "status": "visited",
+  "evidence": [
+   "analysis/redirect/round-01/exp-g.log",
+   "analysis/redirect/round-01/exp-gap1.log",
+   "analysis/redirect/round-01/exp-gap2.log",
+   "analysis/redirect/round-01/coverage-added.json"
+  ]
+ }
+]

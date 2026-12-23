@@ -4,7 +4,7 @@ ROMAtlas aims to reverse engineer every Nintendo Entertainment System game relea
 
 Use your own iNES or NES 2.0 image. The 16-byte header can differ as long as the game data after it and the cartridge layout match.
 
-**318 games**
+**322 games**
 
 Each archive contains reverse-engineered metadata for generating a complete, annotated 6502 assembly listing. ROMAtlas verifies that the source rebuilds the original ROM byte for byte. Individual routines and data structures may still have open questions.
 
@@ -326,6 +326,7 @@ Titles are sorted without leading articles.
 - [Kid Kool and the Quest for the Seven Wonder Herbs](kid-kool-and-the-quest-for-the-7-wonder-herbs/README.md)
 - [Kid Niki: Radical Ninja](kid-niki-radical-ninja/README.md)
 - [King's Knight](king-s-knight/README.md)
+- [King's Quest V: Absence Makes the Heart Go Yonder!](king-s-quest-v/README.md)
 - [Kings of the Beach](kings-of-the-beach/README.md)
 - [Kirby's Adventure](kirby-s-adventure/README.md)
 - [Kiwi Kraze: A Bird-Brained Adventure!](kiwi-kraze-a-bird-brained-adventure/README.md)
@@ -346,6 +347,9 @@ Titles are sorted without leading articles.
 - [Lee Trevino's Fighting Golf](lee-trevino-s-fighting-golf/README.md)
 - [The Legend of Kage](legend-of-kage-the/README.md)
 - [Legendary Wings](legendary-wings/README.md)
+- [Lemmings](lemmings/README.md)
+- [Lethal Weapon](lethal-weapon/README.md)
+- [Life Force](life-force/README.md)
 - [Lode Runner](lode-runner/README.md)
 - [The Lone Ranger](lone-ranger-the/README.md)
 - [Loopz](loopz/README.md)

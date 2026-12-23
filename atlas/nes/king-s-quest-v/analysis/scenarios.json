@@ -1,0 +1,189 @@
+[
+ {
+  "milestone": "boot-logos-title",
+  "state": "natural",
+  "route": "power on, wait",
+  "result": "copyright, Konami, Sierra logos and title",
+  "status": "visited",
+  "evidence": ""
+ },
+ {
+  "milestone": "prologue",
+  "state": "natural",
+  "route": "title question NO",
+  "result": "castle stolen, Cedric dialogue",
+  "status": "visited",
+  "evidence": ""
+ },
+ {
+  "milestone": "start-outside-crispin",
+  "state": "natural",
+  "route": "title question YES",
+  "result": "Graham outside Crispin house (g0.snap)",
+  "status": "visited",
+  "evidence": "analysis/evidence/inventory.png"
+ },
+ {
+  "milestone": "early-screens",
+  "state": "natural",
+  "route": "walk from g0",
+  "result": "snake path, mill, gnome house, town approach",
+  "status": "visited",
+  "evidence": ""
+ },
+ {
+  "milestone": "inventory-and-item",
+  "state": "natural",
+  "route": "g0: select:8:30 a:8:150; then b, b, select, right, a",
+  "result": "inventory, then wand text",
+  "status": "visited",
+  "evidence": "analysis/evidence/inventory.png"
+ },
+ {
+  "milestone": "menu-save-password",
+  "state": "natural",
+  "route": "g0: select:8:60 right:16:40 left:9:40 a:8:150 left:30:20 a:8:200",
+  "result": "15-character password; FILE shows two slots",
+  "status": "visited",
+  "evidence": "analysis/evidence/menu-save-password.png"
+ },
+ {
+  "milestone": "menu-restore",
+  "state": "natural",
+  "route": "g0: select:8:60 right:16:40 left:9:40 a:8:150 a:8:150",
+  "result": "password entry keyboard; nothing entered",
+  "status": "visited",
+  "evidence": "analysis/evidence/menu-restore-password.png"
+ },
+ {
+  "milestone": "pause",
+  "state": "natural",
+  "route": "start",
+  "result": "GAME PAUSED",
+  "status": "visited",
+  "evidence": ""
+ },
+ {
+  "milestone": "all-89-rooms",
+  "state": "artificial",
+  "route": "gate.py then goto.sh ROOMHEX; $86=1 when arrival edge is not walkable",
+  "result": "all room records displayed, including desert, town, forest, mountains, sea, island, castle",
+  "status": "visited",
+  "evidence": ""
+ },
+ {
+  "milestone": "machine-room",
+  "state": "artificial entry, natural walk",
+  "route": "laboratory 107A5, walk to machine",
+  "result": "room 10E12 loads and its script runs",
+  "status": "visited",
+  "evidence": ""
+ },
+ {
+  "milestone": "death-dialog",
+  "state": "artificial",
+  "route": "$763F=FF",
+  "result": "RESTORE / RESTART",
+  "status": "visited",
+  "evidence": ""
+ },
+ {
+  "milestone": "duel",
+  "state": "edited room entry and event flags, then controller input only",
+  "route": "bash analysis/tools/goto.sh 107a5 duel d1 p7622=f0 p7633=80 p763d=04 p763f=20 p70b2=01 w100; python3 analysis/redirect/r1-a1/duel.py 4e 4f duel",
+  "result": "All four spells cast in order (tiger, rabbit, mongoose, rain cloud); progress $763E 30, 38, 3C, 3E; Mordack defeated",
+  "status": "visited",
+  "evidence": "analysis/evidence/duel-complete.png",
+  "earlier": [
+   {
+    "state": "artificial",
+    "route": "script_jump.py gate fight 10a29 107a5; script_play.py 10a29 40 duel",
+    "result": "tiger form appears, then script waits for missing setup",
+    "status": "attempted; duel not completed",
+    "evidence": "analysis/evidence/duel-tiger-form.png"
+   }
+  ]
+ },
+ {
+  "milestone": "ending",
+  "state": "edited room entry and event flags, then controller input only",
+  "route": "duel route, then python3 analysis/redirect/r1-a1/ending.py (A for dialogs, no edits, no skipped waits)",
+  "result": "Cassima, Crispin, family, Cedric, return home, THE END. The earlier prologue dialogue came from event bit $7633.0 being clear; the wand pickup normally sets it",
+  "status": "visited",
+  "evidence": "analysis/evidence/ending-unbroken.png",
+  "earlier": [
+   {
+    "state": "artificial",
+    "route": "script_jump.py gate fight 10b5b 107a5; script_play.py 10ba8 300 end; script_play.py 10da4 90 fin",
+    "result": "Cassima, Crispin, family restored, Cedric, return home. Two animation waits skipped. Castle room then runs prologue dialogue, cause not established",
+    "status": "visited artificially",
+    "evidence": "analysis/evidence/ending-lab-1.png, ending-lab-2.png, ending-finale-castle.png"
+   }
+  ]
+ },
+ {
+  "milestone": "credits",
+  "state": "edited room entry and event flags, then controller input only",
+  "route": "ending.py stops pressing A at sample 122; A on the final window opens RESTORE",
+  "result": "Credits scroll along the bottom under THE END and repeat; score 020 of 260 because of the edited entry",
+  "status": "visited",
+  "evidence": "analysis/evidence/ending-credits.png",
+  "earlier": [
+   {
+    "state": "-",
+    "route": "after ending",
+    "result": "none seen",
+    "status": "not reached",
+    "evidence": ""
+   }
+  ]
+ },
+ {
+  "milestone": "boot-music",
+  "state": "natural",
+  "route": "power on, frames 1890-2290 traced",
+  "result": "Song $13 plays with the logos; sound driver executed",
+  "status": "visited",
+  "evidence": "analysis/redirect/r1-a1/coverage.json"
+ },
+ {
+  "milestone": "score-by-playthrough",
+  "state": "-",
+  "route": "complete natural playthrough",
+  "result": "not attempted: a full adventure by hand input adds no known structural answer",
+  "status": "deferred",
+  "evidence": ""
+ },
+ {
+  "milestone": "song-19-loop",
+  "state": "artificial",
+  "route": "python3 analysis/tools/song19.py (boot to frame 1950, edit $609D-$609F and $60B3)",
+  "result": "Song $19 returns to pattern 0 after pattern 7; pattern 8 is not loaded",
+  "status": "visited",
+  "evidence": "analysis/tools/song19.py"
+ },
+ {
+  "milestone": "look-and-travel-icons",
+  "state": "natural",
+  "route": "g0: select:8:40, six (look) or seven (travel) left:9:40, a:8:60 up:30:20 a:8:150",
+  "result": "\"Nestled among the trees...\" and \"The door to Crispin's house is now locked.\"",
+  "status": "visited",
+  "evidence": "analysis/redirect/r2-a1/coverage.json"
+ },
+ {
+  "milestone": "misaligned-message-check",
+  "state": "artificial",
+  "route": "python3 analysis/redirect/r2-a1/s11_message.py (message operand replaced at bytecode $1A80)",
+  "result": "$6669 and $6678 are complete messages; $665B runs on with \"de.\"",
+  "status": "visited",
+  "evidence": "analysis/evidence/message-overlap-665b.png"
+ },
+ {
+  "milestone": "round-3-unedited-replays",
+  "state": "natural",
+  "route": "check_r3.py with TAG set. look/travel: g0 select:8:40, six/seven left:9:40, a:8:60 up:30:20 a:8:150. walk: g0 right:60:10 down:40:10 left:60:10 up:40:10 start:8:20 start:8:20. inv: g0 select:8:30 a:8:150 b:8:40 b:8:40 select:8:40 right:16:40 a:8:120. boot: - w500",
+  "result": "27 regions became fully observed; 92 instructions new to the saved coverage",
+  "status": "visited",
+  "evidence": "analysis/disassembly/r3/changes.json"
+ }
+]

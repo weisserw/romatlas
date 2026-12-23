@@ -1,0 +1,183 @@
+[
+ {
+  "milestone": "Title, attract demos 1-3",
+  "route": "power-on, no input, 9000 frames",
+  "result": "title then demos of stages 1, 2, 3 from recorded inputs at 7:F892",
+  "evidence": [
+   "analysis/evidence/aux-sheet-ending-gameover.png",
+   "analysis/evidence/toolkit-scenarios.json"
+  ],
+  "status": "visited",
+  "reach": "natural"
+ },
+ {
+  "milestone": "New 1-player game",
+  "route": "at $18=1 wait 20 frames, buttons=[start] 6 frames, wait $18=5",
+  "result": "stage 1 begins",
+  "evidence": [
+   "analysis/evidence/toolkit-scenarios.json"
+  ],
+  "status": "visited",
+  "reach": "natural"
+ },
+ {
+  "milestone": "30-lives code",
+  "route": "title: up up down down left right left right b a, start (4 on/6 off frames)",
+  "result": "HUD 29 lives, $07EF=1",
+  "evidence": [
+   "analysis/evidence/aux-sheet-ending-gameover.png"
+  ],
+  "status": "visited",
+  "reach": "natural inputs, auxiliary emulator"
+ },
+ {
+  "milestone": "Stage 1 and boss",
+  "route": "mode 5, $2C=0, $30=0; each frame $84/$85=80h, $34/$35=9; every 200 frames $78/$79=1..6; seeded random inputs (analysis/tools/play.py sweep, seeds 11-16 one player, 20-25 two players)",
+  "result": "stage end reached ($4E set at $44=22); boss not captured on the sheet",
+  "evidence": [
+   "analysis/evidence/aux-sheet-stages.png",
+   "analysis/evidence/toolkit-scenarios.json"
+  ],
+  "status": "visited",
+  "reach": "artificial state"
+ },
+ {
+  "milestone": "Stage 2 and boss",
+  "route": "mode 5, $2C=0, $30=1; each frame $84/$85=80h, $34/$35=9; every 200 frames $78/$79=1..6; seeded random inputs (analysis/tools/play.py sweep, seeds 11-16 one player, 20-25 two players)",
+  "result": "mechanical ship with rotating arms",
+  "evidence": [
+   "analysis/evidence/aux-sheet-stages.png",
+   "analysis/evidence/toolkit-scenarios.json"
+  ],
+  "status": "visited",
+  "reach": "artificial state"
+ },
+ {
+  "milestone": "Stage 3 and boss",
+  "route": "mode 5, $2C=0, $30=2; each frame $84/$85=80h, $34/$35=9; every 200 frames $78/$79=1..6; seeded random inputs (analysis/tools/play.py sweep, seeds 11-16 one player, 20-25 two players)",
+  "result": "dragon",
+  "evidence": [
+   "analysis/evidence/aux-sheet-stages.png",
+   "analysis/evidence/toolkit-scenarios.json"
+  ],
+  "status": "visited",
+  "reach": "artificial state"
+ },
+ {
+  "milestone": "Stage 4 and boss",
+  "route": "mode 5, $2C=0, $30=3; each frame $84/$85=80h, $34/$35=9; every 200 frames $78/$79=1..6; seeded random inputs (analysis/tools/play.py sweep, seeds 11-16 one player, 20-25 two players)",
+  "result": "skull",
+  "evidence": [
+   "analysis/evidence/aux-sheet-stages.png",
+   "analysis/evidence/toolkit-scenarios.json"
+  ],
+  "status": "visited",
+  "reach": "artificial state"
+ },
+ {
+  "milestone": "Stage 5 and boss",
+  "route": "mode 5, $2C=0, $30=4; each frame $84/$85=80h, $34/$35=9; every 200 frames $78/$79=1..6; seeded random inputs (analysis/tools/play.py sweep, seeds 11-16 one player, 20-25 two players)",
+  "result": "pharaoh head",
+  "evidence": [
+   "analysis/evidence/aux-sheet-stages.png",
+   "analysis/evidence/toolkit-scenarios.json"
+  ],
+  "status": "visited",
+  "reach": "artificial state"
+ },
+ {
+  "milestone": "Stage 6 and boss",
+  "route": "mode 5, $2C=0, $30=5; each frame $84/$85=80h, $34/$35=9; every 200 frames $78/$79=1..6; seeded random inputs (analysis/tools/play.py sweep, seeds 11-16 one player, 20-25 two players)",
+  "result": "Zelos, then escape corridor",
+  "evidence": [
+   "analysis/evidence/aux-sheet-stages.png",
+   "analysis/evidence/toolkit-scenarios.json"
+  ],
+  "status": "visited",
+  "reach": "artificial state"
+ },
+ {
+  "milestone": "Zelos defeated -> ending",
+  "route": "stage 6 state, 400 frames, then $07DF=3, $4E=1",
+  "result": "$2C 4->7->8, ending scene and KONAMI screen, then loop to stage 1 with $31=1",
+  "evidence": [
+   "analysis/evidence/aux-sheet-ending-gameover.png",
+   "analysis/evidence/toolkit-scenarios.json"
+  ],
+  "status": "visited",
+  "reach": "artificial state"
+ },
+ {
+  "milestone": "Zelos not defeated",
+  "route": "stage 6 end with $07DF<3",
+  "result": "returned to stage 4 ($30=3)",
+  "evidence": [
+   "analysis/evidence/aux-coverage.pkl"
+  ],
+  "status": "visited",
+  "reach": "artificial state"
+ },
+ {
+  "milestone": "Deaths, game over, continue, pause, 2 players",
+  "route": "no invulnerability, lives patched to 0-2, start presses, all six stages",
+  "result": "per-player GAME OVER text, later resumed play",
+  "evidence": [
+   "analysis/evidence/aux-sheet-ending-gameover.png"
+  ],
+  "status": "visited",
+  "reach": "artificial state"
+ },
+ {
+  "milestone": "Stage 1 boss",
+  "route": "R1-A2 boss1.py 11 0: stage 1 sweep, seed 11, to frame 15683",
+  "result": "brain with arms fought and destroyed, stage 2 loads",
+  "evidence": [
+   "analysis/redirect/R1-A2-play-tests/stage1-boss.png",
+   "analysis/redirect/R1-A2-play-tests/README.md"
+  ],
+  "status": "visited",
+  "reach": "artificial state, auxiliary emulator"
+ },
+ {
+  "milestone": "Loops 2 and 3, all stages",
+  "route": "R1-A2 loops.py: mode 5, $2C=0, $30=n and $31=1 or 2; loop 3 with two players",
+  "result": "every stage played to its last map page. Loop 2: stages 1-4 cleared; loop 3: stages 1 and 3 cleared. The other sweeps were still on the last page, in the boss area, at the 20000-frame limit",
+  "evidence": [
+   "analysis/redirect/R1-A2-play-tests/loops.txt",
+   "analysis/redirect/R1-A2-play-tests/loops.png"
+  ],
+  "status": "visited",
+  "reach": "artificial state, auxiliary emulator"
+ },
+ {
+  "milestone": "Endings of loops 1, 2 and 3",
+  "route": "R1-A2 loops.py: stage 6, 400 frames, $07DF=3, $4E=1, with $31=0, 1, 2",
+  "result": "same star field and KONAMI logo each time, then stage 1; $31 rises to 2 and stays there. No staff credits appeared in the sampled frames",
+  "evidence": [
+   "analysis/redirect/R1-A2-play-tests/loops.txt",
+   "analysis/redirect/R1-A2-play-tests/loops.png"
+  ],
+  "status": "visited",
+  "reach": "artificial state, auxiliary emulator"
+ },
+ {
+  "milestone": "Stage 5 hidden capsules",
+  "route": "R1-A2 stage5.py 0 11: ship held level with each type $51 object, fire",
+  "result": "shot spots turn into capsules",
+  "evidence": [
+   "analysis/redirect/R1-A2-play-tests/README.md"
+  ],
+  "status": "visited",
+  "reach": "artificial state, auxiliary emulator"
+ },
+ {
+  "milestone": "Two-player firepower rank",
+  "route": "R2-A2 rank.py: two-player game, stage 1, 400 frames, then $86/$87 set to all combinations of 0-2 for 12 frames each",
+  "result": "$32 is 1 whenever player 1 has a missile, else 0; player 2's missile never counts",
+  "evidence": [
+   "analysis/redirect/R2-A2-two-player-rank/rank.txt"
+  ],
+  "status": "visited",
+  "reach": "artificial state, auxiliary emulator"
+ }
+]
