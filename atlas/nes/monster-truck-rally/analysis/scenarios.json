@@ -1,0 +1,526 @@
+{
+  "legend": "CNROM [0,1,2,3], boot=emulator.start, parent=restore snapshot. Decimal frame counts, dot-separated full port 1 held set, omitted buttons released. + instruction aggregate sampled, @hex RAM address:hex bytes. See d1/play.py for budgets. Initial race/events trace aggregates discarded before pagination correction. Gains per list order, no repeated sites.",
+  "routes": [
+    {
+      "milestone": "menu",
+      "parent": "boot",
+      "status": "visited",
+      "result": "Title Monster Truck Rally",
+      "recipe": "150",
+      "added_rom_fetch_sites_in_list_order": null,
+      "evidence": [
+        "analysis/d1/menu.json",
+        "analysis/d1/menu.ppm"
+      ]
+    },
+    {
+      "milestone": "select",
+      "parent": "menu",
+      "status": "visited",
+      "result": "Monster Menu",
+      "recipe": "4.start,80",
+      "added_rom_fetch_sites_in_list_order": null,
+      "evidence": [
+        "analysis/d1/select.json",
+        "analysis/d1/select.ppm"
+      ]
+    },
+    {
+      "milestone": "race",
+      "parent": "select",
+      "status": "visited",
+      "result": "Combo Course ready",
+      "recipe": "+5.a,65",
+      "added_rom_fetch_sites_in_list_order": null,
+      "evidence": [
+        "analysis/d1/race.json",
+        "analysis/d1/race.ppm",
+        "analysis/d1/race.ram"
+      ]
+    },
+    {
+      "milestone": "drive",
+      "parent": "race",
+      "status": "visited",
+      "result": "Ready delay still visible",
+      "recipe": "+4.a,145.a,+3.a",
+      "added_rom_fetch_sites_in_list_order": 146,
+      "evidence": [
+        "analysis/d1/drive.json",
+        "analysis/d1/drive.ppm",
+        "analysis/d1/drive.ram",
+        "analysis/d1/drive.run"
+      ]
+    },
+    {
+      "milestone": "sprint",
+      "parent": "drive",
+      "status": "visited",
+      "result": "Combo starting line",
+      "recipe": "130.a,+3.a.right",
+      "added_rom_fetch_sites_in_list_order": 1547,
+      "evidence": [
+        "analysis/d1/sprint.json",
+        "analysis/d1/sprint.ppm",
+        "analysis/d1/sprint.ram",
+        "analysis/d1/sprint.run"
+      ]
+    },
+    {
+      "milestone": "run",
+      "parent": "sprint",
+      "status": "visited",
+      "result": "Driving, both trucks moved beyond start and gear indicators changed",
+      "recipe": "105.a,+3.a,5,85.a,+3.a.left",
+      "added_rom_fetch_sites_in_list_order": 500,
+      "evidence": [
+        "analysis/d1/run.json",
+        "analysis/d1/run.ppm",
+        "analysis/d1/run.ram",
+        "analysis/d1/run.run"
+      ]
+    },
+    {
+      "milestone": "events",
+      "parent": "select",
+      "status": "visited",
+      "result": "Events cursor, short A not accepted",
+      "recipe": "4.down,8,+3.a,25",
+      "added_rom_fetch_sites_in_list_order": null,
+      "evidence": [
+        "analysis/d1/events.json",
+        "analysis/d1/events.ppm",
+        "analysis/d1/events.ram"
+      ]
+    },
+    {
+      "milestone": "choices",
+      "parent": "events",
+      "status": "visited",
+      "result": "Eleven choices, Combo highlighted",
+      "recipe": "+6.a,50",
+      "added_rom_fetch_sites_in_list_order": 484,
+      "evidence": [
+        "analysis/d1/choices.json",
+        "analysis/d1/choices.ppm",
+        "analysis/d1/choices.ram",
+        "analysis/d1/choices.run"
+      ]
+    },
+    {
+      "milestone": "picked",
+      "parent": "choices",
+      "status": "visited",
+      "result": "Rally selected ($AD=10), returned to menu",
+      "recipe": "5.down,18,+6.a,53",
+      "added_rom_fetch_sites_in_list_order": 25,
+      "evidence": [
+        "analysis/d1/picked.json",
+        "analysis/d1/picked.ppm",
+        "analysis/d1/picked.ram",
+        "analysis/d1/picked.run"
+      ]
+    },
+    {
+      "milestone": "go",
+      "parent": "picked",
+      "status": "visited",
+      "result": "Hill Climb announced",
+      "recipe": "5.up,18,+6.a,30",
+      "added_rom_fetch_sites_in_list_order": 251,
+      "evidence": [
+        "analysis/d1/go.json",
+        "analysis/d1/go.ppm",
+        "analysis/d1/go.ram",
+        "analysis/d1/go.run"
+      ]
+    },
+    {
+      "milestone": "hill",
+      "parent": "go",
+      "status": "visited",
+      "result": "Hill Climb on track with two trucks",
+      "recipe": "145.a,145.a,+3.a,64.a,+3.a.right",
+      "added_rom_fetch_sites_in_list_order": 7,
+      "evidence": [
+        "analysis/d1/hill.json",
+        "analysis/d1/hill.ppm",
+        "analysis/d1/hill.ram",
+        "analysis/d1/hill.run"
+      ]
+    },
+    {
+      "milestone": "builder",
+      "parent": "select",
+      "status": "attempted",
+      "result": "Down taps reached Computer Players instead of Track Builder",
+      "recipe": "4.down,13,4.down,13,4.down,13,4.down,13,4.down,13,4.down,13,4.down,13,4.down,16,+6.a,49",
+      "added_rom_fetch_sites_in_list_order": 27,
+      "evidence": [
+        "analysis/d1/builder.json",
+        "analysis/d1/builder.ppm",
+        "analysis/d1/builder.ram",
+        "analysis/d1/builder.run"
+      ]
+    },
+    {
+      "milestone": "edit",
+      "parent": "builder",
+      "status": "visited",
+      "result": "Returned to main menu at Computer Players",
+      "recipe": "+5.a.right,24.right,+3.b,20",
+      "added_rom_fetch_sites_in_list_order": 15,
+      "evidence": [
+        "analysis/d1/edit.json",
+        "analysis/d1/edit.ppm",
+        "analysis/d1/edit.ram",
+        "analysis/d1/edit.run"
+      ]
+    },
+    {
+      "milestone": "track",
+      "parent": "edit",
+      "status": "visited",
+      "result": "Track Builder Straight editing grid",
+      "recipe": "6.down,23,6.down,23,6.down,23,+5.a,37",
+      "added_rom_fetch_sites_in_list_order": 153,
+      "evidence": [
+        "analysis/d1/track.json",
+        "analysis/d1/track.ppm",
+        "analysis/d1/track.ram",
+        "analysis/d1/track.run"
+      ]
+    },
+    {
+      "milestone": "place",
+      "parent": "track",
+      "status": "attempted",
+      "result": "Grid visible, no clear placement confirmed",
+      "recipe": "+4.right.a,24.right,+4.b",
+      "added_rom_fetch_sites_in_list_order": 388,
+      "evidence": [
+        "analysis/d1/place.json",
+        "analysis/d1/place.ppm",
+        "analysis/d1/place.ram",
+        "analysis/d1/place.run"
+      ]
+    },
+    {
+      "milestone": "tug",
+      "parent": "select",
+      "status": "visited",
+      "result": "Tug-O-War two trucks coupled on opposing sides, A and turn",
+      "recipe": "@ad:04,+5.a,291.a,+3.a,95.a,+3.a.right",
+      "added_rom_fetch_sites_in_list_order": 173,
+      "evidence": [
+        "analysis/d1/tug.json",
+        "analysis/d1/tug.ppm",
+        "analysis/d1/tug.ram",
+        "analysis/d1/tug.run"
+      ]
+    },
+    {
+      "milestone": "finish",
+      "parent": "run",
+      "status": "visited",
+      "result": "Both laps marked complete, finish flag $034D=2",
+      "recipe": "@3e4:0101,+5,60,+3",
+      "added_rom_fetch_sites_in_list_order": 148,
+      "evidence": [
+        "analysis/d1/finish.json",
+        "analysis/d1/finish.ppm",
+        "analysis/d1/finish.ram",
+        "analysis/d1/finish.run"
+      ]
+    },
+    {
+      "milestone": "score",
+      "parent": "finish",
+      "status": "attempted",
+      "result": "Still waiting on sound in race",
+      "recipe": "100,+3.start",
+      "added_rom_fetch_sites_in_list_order": 0,
+      "evidence": [
+        "analysis/d1/score.json",
+        "analysis/d1/score.ppm",
+        "analysis/d1/score.ram",
+        "analysis/d1/score.run"
+      ]
+    },
+    {
+      "milestone": "results",
+      "parent": "score",
+      "status": "visited",
+      "result": "Combo Race Results with trophies and total scores",
+      "recipe": "@7dd:00,@7bf:00,@7c3:00,@7c7:00,@7cb:00,+6,48,+2",
+      "added_rom_fetch_sites_in_list_order": 482,
+      "evidence": [
+        "analysis/d1/results.json",
+        "analysis/d1/results.ppm",
+        "analysis/d1/results.ram",
+        "analysis/d1/results.run"
+      ]
+    },
+    {
+      "milestone": "finale",
+      "parent": "run",
+      "status": "visited",
+      "result": "Final Combo heat treated as rally event, finish triggered",
+      "recipe": "@ad:0a,@3e4:0101,+4,16",
+      "added_rom_fetch_sites_in_list_order": 0,
+      "evidence": [
+        "analysis/d1/finale.json",
+        "analysis/d1/finale.ppm",
+        "analysis/d1/finale.ram",
+        "analysis/d1/finale.run"
+      ]
+    },
+    {
+      "milestone": "end",
+      "parent": "finale",
+      "status": "visited",
+      "result": "Race Results, $792 advanced to 10 and $7FE zero",
+      "recipe": "@7dd:00,@7bf:00,@7c3:00,@7c7:00,@7cb:00,+10,40",
+      "added_rom_fetch_sites_in_list_order": 70,
+      "evidence": [
+        "analysis/d1/end.json",
+        "analysis/d1/end.ppm",
+        "analysis/d1/end.ram",
+        "analysis/d1/end.run"
+      ]
+    },
+    {
+      "milestone": "back",
+      "parent": "end",
+      "status": "attempted",
+      "result": "A left results displayed",
+      "recipe": "+5.a,50",
+      "added_rom_fetch_sites_in_list_order": 5,
+      "evidence": [
+        "analysis/d1/back.json",
+        "analysis/d1/back.ppm",
+        "analysis/d1/back.ram",
+        "analysis/d1/back.run"
+      ]
+    },
+    {
+      "milestone": "return",
+      "parent": "end",
+      "status": "visited",
+      "result": "Select returned to Monster Menu, no credits",
+      "recipe": "+6.select,40",
+      "added_rom_fetch_sites_in_list_order": 5,
+      "evidence": [
+        "analysis/d1/return.json",
+        "analysis/d1/return.ppm",
+        "analysis/d1/return.ram",
+        "analysis/d1/return.run"
+      ]
+    },
+    {
+      "milestone": "next",
+      "parent": "hill",
+      "status": "attempted",
+      "result": "Hill finish shortcut left a black screen",
+      "recipe": "@3e4:0101,+4,16,@7dd:00,@7bf:00,@7c3:00,@7c7:00,@7cb:00,+10,40,+5.a,44",
+      "added_rom_fetch_sites_in_list_order": 0,
+      "evidence": [
+        "analysis/d1/next.json",
+        "analysis/d1/next.ppm",
+        "analysis/d1/next.ram",
+        "analysis/d1/next.run"
+      ]
+    },
+    {
+      "milestone": "drag",
+      "parent": "next",
+      "status": "attempted",
+      "result": "Transition still black, no Drag Race confirmed",
+      "recipe": "65,+3.a",
+      "added_rom_fetch_sites_in_list_order": 0,
+      "evidence": [
+        "analysis/d1/drag.json",
+        "analysis/d1/drag.ppm",
+        "analysis/d1/drag.ram",
+        "analysis/d1/drag.run"
+      ]
+    },
+    {
+      "milestone": "late",
+      "parent": "drag",
+      "status": "attempted",
+      "result": "Same division loop near $C0D6, likely zero elapsed time, avoid this early patch",
+      "recipe": "95,+4.a",
+      "added_rom_fetch_sites_in_list_order": 0,
+      "evidence": [
+        "analysis/d1/late.json",
+        "analysis/d1/late.ppm",
+        "analysis/d1/late.ram",
+        "analysis/d1/late.run"
+      ]
+    },
+    {
+      "milestone": "bosses",
+      "parent": "boot",
+      "status": "unavailable",
+      "result": "Menu and progression code expose racing events only",
+      "recipe": "",
+      "added_rom_fetch_sites_in_list_order": null,
+      "evidence": []
+    },
+    {
+      "milestone": "advance",
+      "parent": "hill",
+      "status": "visited",
+      "result": "Hill Climb results 08.53/17.07, Event=1 and continuation enabled",
+      "recipe": "@76e:0102,@3e4:0101,+4,16,@7dd:00,@7bf:00,@7c3:00,@7c7:00,@7cb:00,+10,45,+2",
+      "added_rom_fetch_sites_in_list_order": 3,
+      "evidence": [
+        "analysis/redirect/r1-contract/advance.run",
+        "analysis/redirect/r1-contract/advance.ram",
+        "analysis/redirect/r1-contract/advance.ppm",
+        "analysis/redirect/r1-contract/advance.json"
+      ]
+    },
+    {
+      "milestone": "continue",
+      "parent": "advance",
+      "status": "attempted",
+      "result": "Select held then released, remained on results",
+      "recipe": "+6.select,45,+3",
+      "added_rom_fetch_sites_in_list_order": 3,
+      "evidence": [
+        "analysis/redirect/r1-contract/continue.run",
+        "analysis/redirect/r1-contract/continue.ram",
+        "analysis/redirect/r1-contract/continue.ppm",
+        "analysis/redirect/r1-contract/continue.json"
+      ]
+    },
+    {
+      "milestone": "dragIntro",
+      "parent": "continue",
+      "status": "visited",
+      "result": "A started Drag Race heat 1",
+      "recipe": "+6.a,60,+3",
+      "added_rom_fetch_sites_in_list_order": 1,
+      "evidence": [
+        "analysis/redirect/r1-contract/dragIntro.run",
+        "analysis/redirect/r1-contract/dragIntro.ram",
+        "analysis/redirect/r1-contract/dragIntro.ppm",
+        "analysis/redirect/r1-contract/dragIntro.json"
+      ]
+    },
+    {
+      "milestone": "dragPlay",
+      "parent": "dragIntro",
+      "status": "visited",
+      "result": "Trucks and speed $26 on Drag track",
+      "recipe": "290.a,+3.a,100.a,+3.a.right",
+      "added_rom_fetch_sites_in_list_order": 24,
+      "evidence": [
+        "analysis/redirect/r1-contract/dragPlay.run",
+        "analysis/redirect/r1-contract/dragPlay.ram",
+        "analysis/redirect/r1-contract/dragPlay.ppm",
+        "analysis/redirect/r1-contract/dragPlay.json"
+      ]
+    },
+    {
+      "milestone": "start05",
+      "parent": "select",
+      "status": "visited",
+      "result": "Sled Pull single-player heat",
+      "recipe": "@ad:05,+5.a,60,+3",
+      "added_rom_fetch_sites_in_list_order": 26,
+      "evidence": [
+        "analysis/redirect/r1-contract/start05.run",
+        "analysis/redirect/r1-contract/start05.ram",
+        "analysis/redirect/r1-contract/start05.ppm",
+        "analysis/redirect/r1-contract/start05.json"
+      ]
+    },
+    {
+      "milestone": "test05",
+      "parent": "start05",
+      "status": "visited",
+      "result": "Sled attachment, load $003F, speed $26",
+      "recipe": "240.a,+4.a,90.a,+4.a.right,55.a,+3.a.left",
+      "added_rom_fetch_sites_in_list_order": 311,
+      "evidence": [
+        "analysis/redirect/r1-contract/test05.run",
+        "analysis/redirect/r1-contract/test05.ram",
+        "analysis/redirect/r1-contract/test05.ppm",
+        "analysis/redirect/r1-contract/test05.json"
+      ]
+    },
+    {
+      "milestone": "start07",
+      "parent": "select",
+      "status": "visited",
+      "result": "Donuts heat",
+      "recipe": "@ad:07,+5.a,60,+3",
+      "added_rom_fetch_sites_in_list_order": 0,
+      "evidence": [
+        "analysis/redirect/r1-contract/start07.run",
+        "analysis/redirect/r1-contract/start07.ram",
+        "analysis/redirect/r1-contract/start07.ppm",
+        "analysis/redirect/r1-contract/start07.json"
+      ]
+    },
+    {
+      "milestone": "test07",
+      "parent": "start07",
+      "status": "visited",
+      "result": "Donuts trucks moving, special sector handler",
+      "recipe": "240.a,+4.a,90.a,+4.a.right,55.a,+3.a.left",
+      "added_rom_fetch_sites_in_list_order": 122,
+      "evidence": [
+        "analysis/redirect/r1-contract/test07.run",
+        "analysis/redirect/r1-contract/test07.ram",
+        "analysis/redirect/r1-contract/test07.ppm",
+        "analysis/redirect/r1-contract/test07.json"
+      ]
+    },
+    {
+      "milestone": "bridge",
+      "parent": "select",
+      "status": "visited",
+      "result": "Draw Bridge heat",
+      "recipe": "@ad:06,+5.a,60,+3",
+      "added_rom_fetch_sites_in_list_order": 0,
+      "evidence": [
+        "analysis/redirect/r1-contract/bridge.run",
+        "analysis/redirect/r1-contract/bridge.ram",
+        "analysis/redirect/r1-contract/bridge.ppm",
+        "analysis/redirect/r1-contract/bridge.json"
+      ]
+    },
+    {
+      "milestone": "cross",
+      "parent": "bridge",
+      "status": "visited",
+      "result": "Driving toward bridge, computer truck entered cell 2",
+      "recipe": "296.a,+4.a,84.a,+4.a.right,80.a,+4.a",
+      "added_rom_fetch_sites_in_list_order": 14,
+      "evidence": [
+        "analysis/redirect/r1-contract/cross.run",
+        "analysis/redirect/r1-contract/cross.ram",
+        "analysis/redirect/r1-contract/cross.ppm",
+        "analysis/redirect/r1-contract/cross.json"
+      ]
+    },
+    {
+      "milestone": "opposite",
+      "parent": "cross",
+      "status": "visited",
+      "result": "Teleport to opposite ramp, truck off camera, cell 5 piece $30, common calculation and RTS at $F826",
+      "recipe": "@300:02,@304:01,@373:78,@377:7e,+5",
+      "added_rom_fetch_sites_in_list_order": 87,
+      "evidence": [
+        "analysis/redirect/r1-contract/opposite.run",
+        "analysis/redirect/r1-contract/opposite.ram",
+        "analysis/redirect/r1-contract/opposite.ppm",
+        "analysis/redirect/r1-contract/opposite.json"
+      ]
+    }
+  ]
+}

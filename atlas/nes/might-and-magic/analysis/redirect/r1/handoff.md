@@ -1,0 +1,4 @@
+
+## Round 1 redirect handoff
+
+pass-001b, full R1 commentary, no prior leads. [Attempt](redirect/r1/findings.md) and [exact complement](redirect/r1/ledger.json), 351 intervals in 363 split rows, 3,015 unknown. No map changes or accepted gain. [Combined leads](leads.json) r1-reset, audio, encounter, event, mixed, indexed, glyph, service and bridge ready for review (3,005 unknown bytes proposed). r1-hold blocked (10 bytes in nine intervals). Artificial signature-bypass [trace](redirect/r1/boot2.json) additionally contradicts 55 prior data bytes at even $3FF12..3FF7E, requiring independent replacement review. Confirmed all candidate direct branch, JMP and JSR targets reached known or proposed instruction starts with ledger slots. [Scenarios](scenarios.json) reviewed. [NES-01](toolkit-issues.md) one nonblocking missing feature, no bugs found. No editorial or completion claim.

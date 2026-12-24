@@ -1,0 +1,991 @@
+{
+  "format": "romatlas-nes-map",
+  "version": 1,
+  "image_sha256": "dcc8291ca56dd96af06440acab7309e40014b87900dac47fffbc2106116e648e",
+  "image_size": 24592,
+  "regions": [
+    {
+      "id": 1,
+      "offset": 0,
+      "length": 16,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.95,
+      "label": "CartridgeHeader",
+      "comment": "",
+      "evidence": "iNES magic and declared sizes, one PRG unit and one CHR unit, vertical mirroring.",
+      "views": []
+    },
+    {
+      "id": 2,
+      "offset": 16,
+      "length": 8,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.95,
+      "label": "CommandHandlers",
+      "comment": "",
+      "evidence": "Four little endian entries selected by the command high nibble at EED9 through BFFE plus twice the selector. EF15 transfers with a synthetic return address.",
+      "views": []
+    },
+    {
+      "id": 3,
+      "offset": 24,
+      "length": 20,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.95,
+      "label": "HudFieldDescriptors",
+      "comment": "",
+      "evidence": "Five four-byte rows addressed by EF9E after EF8D shifts five mask bits.",
+      "views": []
+    },
+    {
+      "id": 4,
+      "offset": 44,
+      "length": 384,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.95,
+      "label": null,
+      "comment": "",
+      "evidence": "Small repeated control bytes, coordinates, masks and display records before C19C, including bit flags at C04A and multiple indexed reads. No instruction flow into these patterns. Individual lengths unresolved.",
+      "views": []
+    },
+    {
+      "id": 5,
+      "offset": 428,
+      "length": 102,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.95,
+      "label": "ScoreAwards",
+      "comment": "",
+      "evidence": "D4E5 pairs indexed award values and command bits from C19C and C1B5. Group includes repeated tile-like values and display blanks after the awards.",
+      "views": []
+    },
+    {
+      "id": 6,
+      "offset": 530,
+      "length": 53,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.95,
+      "label": "GameOverPanel",
+      "comment": "",
+      "evidence": "D317 supplies this packed dimension and tile block to F018. Embedded GAME OVER amid repeated blank tiles, followed by descending repeats and steps before demo timing.",
+      "views": []
+    },
+    {
+      "id": 7,
+      "offset": 583,
+      "length": 29,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.95,
+      "label": "DemoDurations",
+      "comment": "",
+      "evidence": "CD53 reads frame delays alongside C254 with the same index.",
+      "views": []
+    },
+    {
+      "id": 8,
+      "offset": 612,
+      "length": 29,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.95,
+      "label": "DemoButtons",
+      "comment": "",
+      "evidence": "CD5F sends these repeated controller masks to CD76.",
+      "views": []
+    },
+    {
+      "id": 9,
+      "offset": 641,
+      "length": 6,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.95,
+      "label": "PlayerCaption",
+      "comment": "",
+      "evidence": "C776 copies six PLAYER tiles to RAM.",
+      "views": []
+    },
+    {
+      "id": 10,
+      "offset": 647,
+      "length": 4,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.95,
+      "label": "MenuCursorY",
+      "comment": "",
+      "evidence": "Four positions selected by masked menu index at C93B.",
+      "views": []
+    },
+    {
+      "id": 11,
+      "offset": 651,
+      "length": 26,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.95,
+      "label": "PanelEdits",
+      "comment": "",
+      "evidence": "CAB1 indexes the counted string of repeated PPU column fill commands.",
+      "views": []
+    },
+    {
+      "id": 12,
+      "offset": 677,
+      "length": 4,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.95,
+      "label": "PlayerFieldPointers",
+      "comment": "",
+      "evidence": "CF90 and CFAB choose two RAM field destinations by doubled player number.",
+      "views": []
+    },
+    {
+      "id": 13,
+      "offset": 681,
+      "length": 64,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.95,
+      "label": "FieldTileRecords",
+      "comment": "",
+      "evidence": "DE77 selects these 1 by 1 tile records for F018.",
+      "views": []
+    },
+    {
+      "id": 14,
+      "offset": 745,
+      "length": 64,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.95,
+      "label": "FieldTilePointers",
+      "comment": "",
+      "evidence": "Thirty-two consecutive addresses span C299 through C2D7 in steps of two. DE66 adds sixteen for lower rows.",
+      "views": []
+    },
+    {
+      "id": 15,
+      "offset": 809,
+      "length": 78,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.95,
+      "label": "TileBlocks",
+      "comment": "",
+      "evidence": "Packed dimensions followed by matching rectangular tile counts, indexed through C367 at E575.",
+      "views": []
+    },
+    {
+      "id": 16,
+      "offset": 887,
+      "length": 12,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.95,
+      "label": "TileBlockPointers",
+      "comment": "",
+      "evidence": "Six pointers coincide with the six packed block starts.",
+      "views": []
+    },
+    {
+      "id": 17,
+      "offset": 899,
+      "length": 178,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.95,
+      "label": null,
+      "comment": "",
+      "evidence": "Four groups of four paired values addressed by C383 pointers, followed by thresholds and digit pairs indexed at D02C, D2C6 and CB16, coordinate steps at DE95, tile strings and palette-like runs. Subrecord boundaries partly unresolved.",
+      "views": []
+    },
+    {
+      "id": 18,
+      "offset": 1077,
+      "length": 288,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.95,
+      "label": "RoundPalettes",
+      "comment": "",
+      "evidence": "Eight 36-byte commands for PPU 3F00, each with 32 colors and terminator. CF63 copies a selected command.",
+      "views": []
+    },
+    {
+      "id": 19,
+      "offset": 1365,
+      "length": 16,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.95,
+      "label": "RoundPalettePointers",
+      "comment": "",
+      "evidence": "Eight little endian starts selected by the low three bits at CF65.",
+      "views": []
+    },
+    {
+      "id": 20,
+      "offset": 1381,
+      "length": 128,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.95,
+      "label": "WavePositions",
+      "comment": "",
+      "evidence": "Sixteen sets of eight sprite X positions loaded via D55C to OAM shadow.",
+      "views": []
+    },
+    {
+      "id": 21,
+      "offset": 1509,
+      "length": 128,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.95,
+      "label": "WaveFlags",
+      "comment": "",
+      "evidence": "CF3D selects eight bytes into 90..97. D52F tests state bits.",
+      "views": []
+    },
+    {
+      "id": 22,
+      "offset": 1637,
+      "length": 128,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.95,
+      "label": "WaveParameters",
+      "comment": "",
+      "evidence": "CF47 selects eight parallel bytes into A0..A7.",
+      "views": []
+    },
+    {
+      "id": 23,
+      "offset": 1765,
+      "length": 32,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.95,
+      "label": "WavePositionPointers",
+      "comment": "",
+      "evidence": "D556 doubles a four-bit index to select one of sixteen eight-byte rows.",
+      "views": []
+    },
+    {
+      "id": 24,
+      "offset": 1797,
+      "length": 32,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.95,
+      "label": "WaveFlagPointers",
+      "comment": "",
+      "evidence": "CF39 doubles the wave index into sixteen pointers starting at C5D5 contents.",
+      "views": []
+    },
+    {
+      "id": 25,
+      "offset": 1829,
+      "length": 32,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.95,
+      "label": "WaveParameterPointers",
+      "comment": "",
+      "evidence": "CF47 selects the matching row starting in C655..C6CD, ending immediately before reset.",
+      "views": []
+    },
+    {
+      "id": 26,
+      "offset": 1861,
+      "length": 188,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.95,
+      "label": "Reset",
+      "comment": "",
+      "evidence": "Reset vector, stack initialization, vblank wait and RAM clear lead to NMI enable and foreground loop.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 50997,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 27,
+      "offset": 2049,
+      "length": 2398,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.95,
+      "label": "Nmi",
+      "comment": "",
+      "evidence": "NMI vector services rendering, sound and controller then dispatches on 60 before RTI. Direct flow covers title and gameplay.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 51185,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 28,
+      "offset": 4447,
+      "length": 11,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.95,
+      "label": "FixedTileVariant",
+      "comment": "",
+      "evidence": "Sets 0F and 0A as adjacent D142 and D15A paths do and jumps to the identical D19C tile sink. Entry unresolved.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 53583,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 29,
+      "offset": 4458,
+      "length": 3751,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.95,
+      "label": "ChooseFieldTile",
+      "comment": "",
+      "evidence": "D13E branch rejoins at D19C. Downstream movement, collision, PPU and queue routines connected by direct calls and branches.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 53594,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 30,
+      "offset": 8209,
+      "length": 4438,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.95,
+      "label": null,
+      "comment": "",
+      "evidence": "Continued direct vector graph in fixed high bank.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 57345,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 31,
+      "offset": 12647,
+      "length": 4,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.95,
+      "label": "SubtractScore",
+      "comment": "",
+      "evidence": "Command 2 selects X=FF and always branches to F15D, choosing opposite sign from F15B.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 61783,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 32,
+      "offset": 12651,
+      "length": 244,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.95,
+      "label": "AddScore",
+      "comment": "",
+      "evidence": "Command 1 and direct CF13 call. Signed packed decimal arithmetic shares F21E and F240.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 61787,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 33,
+      "offset": 12895,
+      "length": 119,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.95,
+      "label": "CompareScores",
+      "comment": "",
+      "evidence": "Command 3 compares indexed packed digits via F21E and conditionally updates 20..23, with carry-directed exits to F2B9.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 62031,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 34,
+      "offset": 13014,
+      "length": 243,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.95,
+      "label": "FieldScreen",
+      "comment": "",
+      "evidence": "CA9E passes this command stream to F143. Repeat and literal counts consume through the zero at F3B8.",
+      "views": []
+    },
+    {
+      "id": 35,
+      "offset": 13257,
+      "length": 253,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.95,
+      "label": "InitialField",
+      "comment": "",
+      "evidence": "Sparse packed field copied by CF9C. The FE-byte copy also reads the first byte of the next stream.",
+      "views": []
+    },
+    {
+      "id": 36,
+      "offset": 13510,
+      "length": 394,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.95,
+      "label": "TitleScreen",
+      "comment": "",
+      "evidence": "C89F selects this F143 stream ending at F63F by command counts.",
+      "views": []
+    },
+    {
+      "id": 37,
+      "offset": 13904,
+      "length": 391,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.95,
+      "label": "ModeScreen",
+      "comment": "",
+      "evidence": "C8A8 selects this F143 stream ending at F7C6.",
+      "views": []
+    },
+    {
+      "id": 38,
+      "offset": 14295,
+      "length": 24,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.95,
+      "label": "TitlePalette",
+      "comment": "",
+      "evidence": "C877 selects a 20-color PPU command terminated at F7DE.",
+      "views": []
+    },
+    {
+      "id": 39,
+      "offset": 14319,
+      "length": 5,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.95,
+      "label": null,
+      "comment": "",
+      "evidence": "Repeat command pattern for 2B81 and a zero terminator, no separate use assumed.",
+      "views": []
+    },
+    {
+      "id": 40,
+      "offset": 14324,
+      "length": 284,
+      "kind": "Padding",
+      "provenance": "Static",
+      "confidence": 0.95,
+      "label": "DisplayAudioGap",
+      "comment": "",
+      "evidence": "Uniform FF after terminated screen records up to the F900 pitch table.",
+      "views": []
+    },
+    {
+      "id": 41,
+      "offset": 14608,
+      "length": 74,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.95,
+      "label": "NotePeriods",
+      "comment": "",
+      "evidence": "F9D4 writes low then high timer bytes from consecutive pairs to APU channels.",
+      "views": []
+    },
+    {
+      "id": 42,
+      "offset": 14682,
+      "length": 23,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.95,
+      "label": "NoteLengths",
+      "comment": "",
+      "evidence": "FA16 reads a shifted three-bit note field plus a sequence offset.",
+      "views": []
+    },
+    {
+      "id": 43,
+      "offset": 14705,
+      "length": 36,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.95,
+      "label": "PulseEnvelopes",
+      "comment": "",
+      "evidence": "Two descending zero-terminated runs at F961 and F973 read at FD8F and FDE4.",
+      "views": []
+    },
+    {
+      "id": 44,
+      "offset": 14741,
+      "length": 18,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.95,
+      "label": "ResetSound",
+      "comment": "",
+      "evidence": "EndSession calls this at $D3BA. Descending X loops clear $F0..FF and $0680..06FF before RTS at $F996.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 63877,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 45,
+      "offset": 14759,
+      "length": 9,
+      "kind": "Padding",
+      "provenance": "Static",
+      "confidence": 0.95,
+      "label": "SoundGap",
+      "comment": "",
+      "evidence": "Nine FF bytes between return and sound tick entry.",
+      "views": []
+    },
+    {
+      "id": 46,
+      "offset": 14768,
+      "length": 46,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.95,
+      "label": "TickSound",
+      "comment": "",
+      "evidence": "NMI calls this frame sequencer, with directly connected APU helpers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 63904,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 47,
+      "offset": 14814,
+      "length": 3,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.95,
+      "label": "SetupPulseOne",
+      "comment": "",
+      "evidence": "JSR F9BE programs sweep and volume then falls into F9D1 to set timer, parallel to F9E5 for pulse two. Caller unresolved.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 63950,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 48,
+      "offset": 14817,
+      "length": 43,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.95,
+      "label": "SetPulsePeriod",
+      "comment": "",
+      "evidence": "FDB3 and shared channel offsets drive indexed timer lookup.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 63953,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 49,
+      "offset": 14860,
+      "length": 2,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.95,
+      "label": "DecayByThirtyTwo",
+      "comment": "",
+      "evidence": "TYA and one LSR fall through into four more shifts at $F9FE. The shared subtraction returns Y minus floor(Y/32). No caller established for this prefix.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 63996,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 50,
+      "offset": 14862,
+      "length": 28,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.95,
+      "label": "DecayBySixteen",
+      "comment": "",
+      "evidence": "Direct entry with A=Y from TYA at $FB6B and JSR at $FB6C returns Y minus floor(Y/16) after four shifts and subtraction via $01. $FB6F stores to $F6. Separate $FA09..19 extracts a three-bit duration index, adds $068D and reads $F94A,Y.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 63998,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 51,
+      "offset": 14890,
+      "length": 5,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.95,
+      "label": "PulseLevels",
+      "comment": "",
+      "evidence": "FAA5 indexes rising register levels immediately after RTS. Last value follows the pattern without assuming selection.",
+      "views": []
+    },
+    {
+      "id": 52,
+      "offset": 14895,
+      "length": 285,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.95,
+      "label": "BeginSweep",
+      "comment": "",
+      "evidence": "FAB9 jumps here. Connected sweep and noise paths include FB33 skipping the alternate immediate zero load at FB35. Only nonzero value flows to FB3A from FB31, forcing branch to FB07.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 64031,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 53,
+      "offset": 15180,
+      "length": 5,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.95,
+      "label": "NoisePeriods",
+      "comment": "",
+      "evidence": "FB01 uses FB3B plus timer shifted twice, sharing the preceding branch displacement for index zero. Remaining indices one through five feed 400E.",
+      "views": []
+    },
+    {
+      "id": 54,
+      "offset": 15185,
+      "length": 10,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.95,
+      "label": "EffectNotes",
+      "comment": "",
+      "evidence": "FBCB and FBD0 select three descending pairs, FB9C and FBA1 another two pairs, using doubled nonzero counters.",
+      "views": []
+    },
+    {
+      "id": 55,
+      "offset": 15195,
+      "length": 383,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.95,
+      "label": "BeginPulseEffect",
+      "comment": "",
+      "evidence": "FBEF jump and adjacent effect paths update pulse two.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 64331,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 56,
+      "offset": 15578,
+      "length": 17,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.95,
+      "label": "EffectEnvelope",
+      "comment": "",
+      "evidence": "FC8E indexes by decremented 34-tick counter divided by two, producing 17 levels.",
+      "views": []
+    },
+    {
+      "id": 57,
+      "offset": 15595,
+      "length": 390,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.95,
+      "label": "SequenceAudio",
+      "comment": "",
+      "evidence": "FAE6 jumps here. Connected command paths update note pointers, durations and volume.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 64731,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 58,
+      "offset": 15985,
+      "length": 24,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.95,
+      "label": "MusicDirectory",
+      "comment": "",
+      "evidence": "FD4F uses offsets 4,9,14,19 to select five-byte sequence headers with base, pointer and channel offsets.",
+      "views": []
+    },
+    {
+      "id": 59,
+      "offset": 16009,
+      "length": 283,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.95,
+      "label": "MusicStreams",
+      "comment": "",
+      "evidence": "Header cursors and timed indirect reads through $F7 and $F9 constrain uninterrupted playback. Inclusive spans are $FE79..85, $FF72..7A, immediate stop $FF7B and three voices $FE86..FEC6, $FEC7..FF4A, $FF4B..71. $FF7B also starts loop offsets into $FF7F..8E. No selector established for the similar pair $FF8F..90. Loops use indices 1 and 2 at duration base $FF91.",
+      "views": []
+    },
+    {
+      "id": 60,
+      "offset": 16292,
+      "length": 102,
+      "kind": "Padding",
+      "provenance": "Static",
+      "confidence": 0.95,
+      "label": "VectorGap",
+      "comment": "",
+      "evidence": "Uniform FF after short duration values until the vector words. IRQ vector points within this run, no supported IRQ body.",
+      "views": []
+    },
+    {
+      "id": 61,
+      "offset": 16394,
+      "length": 6,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.95,
+      "label": "CpuVectors",
+      "comment": "",
+      "evidence": "NMI C7F1, reset C735 and IRQ FFF0 from fixed high window.",
+      "views": []
+    },
+    {
+      "id": 62,
+      "offset": 16400,
+      "length": 8192,
+      "kind": "Image",
+      "provenance": "Static",
+      "confidence": 0.95,
+      "label": "PatternTiles",
+      "comment": "",
+      "evidence": "iNES fixed CHR ROM maps two 4 KiB pattern tables for PPU tiles. Visible sprite and nametable use, no claim all tiles displayed.",
+      "views": []
+    }
+  ],
+  "next_id": 63
+}

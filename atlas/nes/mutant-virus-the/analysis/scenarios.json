@@ -1,0 +1,637 @@
+{
+  "round": 1,
+  "legend": "Numbers are frame counts. * enables tracing. After colon hold listed buttons (u d l r directions, a b, start select), otherwise release all. Reassert via buttons array every segment. Save named snapshots after each route in session. See r1/play.py for max_operations=(frames+1)*30000 and timeout_ms=60000, initial boot 8/300000 and 172/6000000 with 30000 ms. Clear trace between evidence files. All RAM edits after restore, hex. Menu clean [8,9,14,15]. Other contexts in each trace. PC gains in list order.",
+  "scenarios": [
+    {
+      "milestone": "boot",
+      "restore": "reset",
+      "frames": "8* 172",
+      "patch_hex": "",
+      "result": "ASW splash at frame 180. Save menu at 432 after 250 2* more. See r1/title.ppm and r1/menu.ppm. Last two frames accumulated into start.",
+      "status": "visited",
+      "evidence": [
+        "analysis/r1/boot.json"
+      ],
+      "sampled_PCs": 363,
+      "additional_PCs_in_list_order": 363,
+      "trace_frames": 8,
+      "contexts": [
+        "{\"prg_banks\":[0,1,14,15]}",
+        "{\"prg_banks\":[12,13,14,15]}",
+        "{\"prg_banks\":[8,9,14,15]}"
+      ]
+    },
+    {
+      "milestone": "start",
+      "restore": "menu",
+      "frames": "8* 95 3*",
+      "patch_hex": "",
+      "result": "Still title. Singular button input ignored here and until retry, see NES-001.",
+      "status": "attempted",
+      "evidence": [
+        "analysis/r1/start.json",
+        "analysis/r1/start.ppm",
+        "analysis/r1/start.ram"
+      ],
+      "sampled_PCs": 172,
+      "additional_PCs_in_list_order": 51,
+      "trace_frames": 13,
+      "contexts": [
+        "{\"prg_banks\":[0,1,14,15]}",
+        "{\"prg_banks\":[8,9,14,15]}"
+      ]
+    },
+    {
+      "milestone": "select",
+      "restore": "start",
+      "frames": "420 2* 5* 70 3*",
+      "patch_hex": "",
+      "result": "Animated title. Intermediate title2 saved before final three steps.",
+      "status": "visited",
+      "evidence": [
+        "analysis/r1/select.json",
+        "analysis/r1/select.ppm",
+        "analysis/r1/select.ram"
+      ],
+      "sampled_PCs": 472,
+      "additional_PCs_in_list_order": 334,
+      "trace_frames": 10,
+      "contexts": [
+        "{\"prg_banks\":[0,1,14,15]}",
+        "{\"prg_banks\":[2,3,14,15]}",
+        "{\"prg_banks\":[8,9,14,15]}"
+      ]
+    },
+    {
+      "milestone": "late",
+      "restore": "select",
+      "frames": "(30 50)x6 3*",
+      "patch_hex": "",
+      "result": "Virus spreads over logo.",
+      "status": "visited",
+      "evidence": [
+        "analysis/r1/late.json",
+        "analysis/r1/late.ppm",
+        "analysis/r1/late.ram"
+      ],
+      "sampled_PCs": 469,
+      "additional_PCs_in_list_order": 0,
+      "trace_frames": 3,
+      "contexts": [
+        "{\"prg_banks\":[0,1,14,15]}",
+        "{\"prg_banks\":[2,3,14,15]}",
+        "{\"prg_banks\":[8,9,14,15]}"
+      ]
+    },
+    {
+      "milestone": "natural",
+      "restore": "menu",
+      "frames": "20* 6* 50 4*",
+      "patch_hex": "",
+      "result": "Idle title control. Prior isolated write $39=04 discarded before any stepping.",
+      "status": "visited",
+      "evidence": [
+        "analysis/r1/natural.json",
+        "analysis/r1/natural.ppm",
+        "analysis/r1/natural.ram"
+      ],
+      "sampled_PCs": 140,
+      "additional_PCs_in_list_order": 0,
+      "trace_frames": 30,
+      "contexts": [
+        "{\"prg_banks\":[0,1,14,15]}",
+        "{\"prg_banks\":[8,9,14,15]}"
+      ]
+    },
+    {
+      "milestone": "level5",
+      "restore": "menu",
+      "frames": "7* 30 4*",
+      "patch_hex": "3c=06",
+      "result": "No stage entry. Start ignored.",
+      "status": "attempted",
+      "evidence": [
+        "analysis/r1/level5.json",
+        "analysis/r1/level5.ppm",
+        "analysis/r1/level5.ram"
+      ],
+      "sampled_PCs": 140,
+      "additional_PCs_in_list_order": 0,
+      "trace_frames": 11,
+      "contexts": [
+        "{\"prg_banks\":[12,13,14,15]}",
+        "{\"prg_banks\":[8,9,14,15]}"
+      ]
+    },
+    {
+      "milestone": "port",
+      "restore": "level5",
+      "frames": "2*",
+      "patch_hex": "inherited",
+      "result": "Ignored singular Start on port 1.",
+      "status": "attempted",
+      "evidence": [
+        "analysis/r1/port.json"
+      ],
+      "sampled_PCs": 140,
+      "additional_PCs_in_list_order": 0,
+      "trace_frames": 2,
+      "contexts": [
+        "{\"prg_banks\":[12,13,14,15]}",
+        "{\"prg_banks\":[8,9,14,15]}"
+      ]
+    },
+    {
+      "milestone": "buttons",
+      "restore": "port",
+      "frames": "2* 1*",
+      "patch_hex": "inherited",
+      "result": "Singular multi-button and Start still idle.",
+      "status": "attempted",
+      "evidence": [
+        "analysis/r1/buttons.json"
+      ],
+      "sampled_PCs": 138,
+      "additional_PCs_in_list_order": 0,
+      "trace_frames": 3,
+      "contexts": [
+        "{\"prg_banks\":[12,13,14,15]}",
+        "{\"prg_banks\":[8,9,14,15]}"
+      ]
+    },
+    {
+      "milestone": "retry",
+      "restore": "menu",
+      "frames": "2* 4*",
+      "patch_hex": "",
+      "result": "Singular Start failed again. Switch to buttons array.",
+      "status": "attempted",
+      "evidence": [
+        "analysis/r1/retry.json"
+      ],
+      "sampled_PCs": 140,
+      "additional_PCs_in_list_order": 0,
+      "trace_frames": 6,
+      "contexts": [
+        "{\"prg_banks\":[0,1,14,15]}",
+        "{\"prg_banks\":[8,9,14,15]}"
+      ]
+    },
+    {
+      "milestone": "go",
+      "restore": "menu",
+      "frames": "8*:start 36 3*:abu",
+      "patch_hex": "",
+      "result": "Title advances to intro transition.",
+      "status": "visited",
+      "evidence": [
+        "analysis/r1/go.json",
+        "analysis/r1/go.ppm",
+        "analysis/r1/go.ram"
+      ],
+      "sampled_PCs": 567,
+      "additional_PCs_in_list_order": 407,
+      "trace_frames": 11,
+      "contexts": [
+        "{\"prg_banks\":[0,1,14,15]}",
+        "{\"prg_banks\":[8,9,14,15]}"
+      ]
+    },
+    {
+      "milestone": "skip",
+      "restore": "go",
+      "frames": "2 9*:start+abu 25 4*:abr",
+      "patch_hex": "",
+      "result": "Character cutscene, combo did not skip.",
+      "status": "visited",
+      "evidence": [
+        "analysis/r1/skip.json",
+        "analysis/r1/skip.ppm",
+        "analysis/r1/skip.ram"
+      ],
+      "sampled_PCs": 431,
+      "additional_PCs_in_list_order": 254,
+      "trace_frames": 13,
+      "contexts": [
+        "{\"prg_banks\":[0,1,0,1]}",
+        "{\"prg_banks\":[0,1,14,15]}",
+        "{\"prg_banks\":[0,1,4,5]}",
+        "{\"prg_banks\":[8,9,14,15]}"
+      ]
+    },
+    {
+      "milestone": "game",
+      "restore": "skip",
+      "frames": "(8 5*:start 32)x3 3*:abr",
+      "patch_hex": "",
+      "result": "Intro script advanced through fade.",
+      "status": "visited",
+      "evidence": [
+        "analysis/r1/game.json",
+        "analysis/r1/game.ppm",
+        "analysis/r1/game.ram"
+      ],
+      "sampled_PCs": 579,
+      "additional_PCs_in_list_order": 87,
+      "trace_frames": 18,
+      "contexts": [
+        "{\"prg_banks\":[0,1,0,1]}",
+        "{\"prg_banks\":[0,1,14,15]}",
+        "{\"prg_banks\":[0,1,4,5]}",
+        "{\"prg_banks\":[8,9,14,15]}"
+      ]
+    },
+    {
+      "milestone": "next",
+      "restore": "game",
+      "frames": "130 3*:start 40 3*",
+      "patch_hex": "",
+      "result": "Level one live, purple outbreak.",
+      "status": "visited",
+      "evidence": [
+        "analysis/r1/next.json",
+        "analysis/r1/next.ppm",
+        "analysis/r1/next.ram"
+      ],
+      "sampled_PCs": 919,
+      "additional_PCs_in_list_order": 755,
+      "trace_frames": 6,
+      "contexts": [
+        "{\"prg_banks\":[12,13,14,15]}",
+        "{\"prg_banks\":[2,3,14,15]}"
+      ]
+    },
+    {
+      "milestone": "shoot",
+      "restore": "next",
+      "frames": "6*:rab 35:uba 3*:select 4* 20:b 4*:start",
+      "patch_hex": "",
+      "result": "Projectile and changed weapon indicator.",
+      "status": "visited",
+      "evidence": [
+        "analysis/r1/shoot.json",
+        "analysis/r1/shoot.ppm",
+        "analysis/r1/shoot.ram"
+      ],
+      "sampled_PCs": 1689,
+      "additional_PCs_in_list_order": 845,
+      "trace_frames": 17,
+      "contexts": [
+        "{\"prg_banks\":[12,13,14,15]}",
+        "{\"prg_banks\":[2,3,14,15]}"
+      ]
+    },
+    {
+      "milestone": "motion",
+      "restore": "shoot",
+      "frames": "2 3*:start 26:lab 5*:a 25:ub 4*:select",
+      "patch_hex": "",
+      "result": "Pause, message ticker.",
+      "status": "visited",
+      "evidence": [
+        "analysis/r1/motion.json",
+        "analysis/r1/motion.ppm",
+        "analysis/r1/motion.ram"
+      ],
+      "sampled_PCs": 563,
+      "additional_PCs_in_list_order": 171,
+      "trace_frames": 12,
+      "contexts": [
+        "{\"prg_banks\":[12,13,14,15]}",
+        "{\"prg_banks\":[2,3,14,15]}"
+      ]
+    },
+    {
+      "milestone": "attack",
+      "restore": "motion",
+      "frames": "4*:start 45:abr 5*:bd 55:abl 6*:ab",
+      "patch_hex": "",
+      "result": "Resumed, moved and fired.",
+      "status": "visited",
+      "evidence": [
+        "analysis/r1/attack.json",
+        "analysis/r1/attack.ppm",
+        "analysis/r1/attack.ram"
+      ],
+      "sampled_PCs": 1648,
+      "additional_PCs_in_list_order": 89,
+      "trace_frames": 15,
+      "contexts": [
+        "{\"prg_banks\":[12,13,14,15]}",
+        "{\"prg_banks\":[2,3,14,15]}"
+      ]
+    },
+    {
+      "milestone": "s5",
+      "restore": "menu",
+      "frames": "5*:start 10 4* 4*:start 60 4*:abu",
+      "patch_hex": "3c=06",
+      "result": "Intro and $3e=05 only.",
+      "status": "attempted",
+      "evidence": [
+        "analysis/r1/s5.json",
+        "analysis/r1/s5.ppm",
+        "analysis/r1/s5.ram"
+      ],
+      "sampled_PCs": 733,
+      "additional_PCs_in_list_order": 60,
+      "trace_frames": 17,
+      "contexts": [
+        "{\"prg_banks\":[0,1,14,15]}",
+        "{\"prg_banks\":[12,13,14,15]}",
+        "{\"prg_banks\":[8,9,14,15]}"
+      ]
+    },
+    {
+      "milestone": "direct1",
+      "restore": "menu",
+      "frames": "5* 8 3*:abu",
+      "patch_hex": "0a=1c f3,0f=50 e6,39=04,3e=01",
+      "result": "Partial scene with corrupt tiles. Replaced by area tests.",
+      "status": "attempted",
+      "evidence": [
+        "analysis/r1/direct1.json",
+        "analysis/r1/direct1.ppm",
+        "analysis/r1/direct1.ram"
+      ],
+      "sampled_PCs": 1221,
+      "additional_PCs_in_list_order": 379,
+      "trace_frames": 8,
+      "contexts": [
+        "{\"prg_banks\":[0,1,14,15]}",
+        "{\"prg_banks\":[12,13,14,15]}",
+        "{\"prg_banks\":[2,3,14,15]}",
+        "{\"prg_banks\":[8,9,14,15]}"
+      ]
+    },
+    {
+      "milestone": "direct5",
+      "restore": "menu",
+      "frames": "5* 8 3*:abu",
+      "patch_hex": "0a=1c f3,0f=50 e6,39=04,3e=05",
+      "result": "Partial scene with corrupt tiles. Replaced by area tests.",
+      "status": "attempted",
+      "evidence": [
+        "analysis/r1/direct5.json",
+        "analysis/r1/direct5.ppm",
+        "analysis/r1/direct5.ram"
+      ],
+      "sampled_PCs": 1276,
+      "additional_PCs_in_list_order": 63,
+      "trace_frames": 8,
+      "contexts": [
+        "{\"prg_banks\":[0,1,14,15]}",
+        "{\"prg_banks\":[10,11,14,15]}",
+        "{\"prg_banks\":[12,13,14,15]}",
+        "{\"prg_banks\":[2,3,14,15]}",
+        "{\"prg_banks\":[8,9,14,15]}"
+      ]
+    },
+    {
+      "milestone": "direct6",
+      "restore": "menu",
+      "frames": "5* 8 3*:abu",
+      "patch_hex": "0a=1c f3,0f=50 e6,39=04,3e=06",
+      "result": "Partial scene with corrupt tiles. Replaced by area tests.",
+      "status": "attempted",
+      "evidence": [
+        "analysis/r1/direct6.json",
+        "analysis/r1/direct6.ppm",
+        "analysis/r1/direct6.ram"
+      ],
+      "sampled_PCs": 527,
+      "additional_PCs_in_list_order": 322,
+      "trace_frames": 8,
+      "contexts": [
+        "{\"prg_banks\":[0,1,14,15]}",
+        "{\"prg_banks\":[12,13,14,15]}",
+        "{\"prg_banks\":[8,9,14,15]}"
+      ]
+    },
+    {
+      "milestone": "fight5",
+      "restore": "direct5",
+      "frames": "60:uba 4*:lab 30:rb 3*:select",
+      "patch_hex": "inherited",
+      "result": "Player HUD present, rendering corrupt.",
+      "status": "attempted",
+      "evidence": [
+        "analysis/r1/fight5.json",
+        "analysis/r1/fight5.ppm",
+        "analysis/r1/fight5.ram"
+      ],
+      "sampled_PCs": 1344,
+      "additional_PCs_in_list_order": 257,
+      "trace_frames": 7,
+      "contexts": [
+        "{\"prg_banks\":[10,11,14,15]}",
+        "{\"prg_banks\":[12,13,14,15]}",
+        "{\"prg_banks\":[2,3,14,15]}"
+      ]
+    },
+    {
+      "milestone": "area1",
+      "restore": "menu",
+      "frames": "4* 29:abu 3*:lab 15:b 3*:start",
+      "patch_hex": "01=06,0a=34 f3,0f=50 e6,39=04,3e=01",
+      "result": "green chamber",
+      "status": "visited",
+      "evidence": [
+        "analysis/r1/area1.json",
+        "analysis/r1/area1.ppm",
+        "analysis/r1/area1.ram"
+      ],
+      "sampled_PCs": 1219,
+      "additional_PCs_in_list_order": 10,
+      "trace_frames": 10,
+      "contexts": [
+        "{\"prg_banks\":[0,1,14,15]}",
+        "{\"prg_banks\":[12,13,14,15]}",
+        "{\"prg_banks\":[2,3,14,15]}",
+        "{\"prg_banks\":[8,9,14,15]}"
+      ]
+    },
+    {
+      "milestone": "area2",
+      "restore": "menu",
+      "frames": "4* 29:abu 3*:lab 15:b 3*:start",
+      "patch_hex": "01=06,0a=34 f3,0f=50 e6,39=04,3e=02",
+      "result": "pink chamber",
+      "status": "visited",
+      "evidence": [
+        "analysis/r1/area2.json",
+        "analysis/r1/area2.ppm",
+        "analysis/r1/area2.ram"
+      ],
+      "sampled_PCs": 1147,
+      "additional_PCs_in_list_order": 10,
+      "trace_frames": 10,
+      "contexts": [
+        "{\"prg_banks\":[0,1,14,15]}",
+        "{\"prg_banks\":[12,13,14,15]}",
+        "{\"prg_banks\":[2,3,14,15]}",
+        "{\"prg_banks\":[4,5,14,15]}",
+        "{\"prg_banks\":[8,9,14,15]}"
+      ]
+    },
+    {
+      "milestone": "area3",
+      "restore": "menu",
+      "frames": "4* 29:abu 3*:lab 15:b 3*:start",
+      "patch_hex": "01=06,0a=34 f3,0f=50 e6,39=04,3e=03",
+      "result": "green ramps",
+      "status": "visited",
+      "evidence": [
+        "analysis/r1/area3.json",
+        "analysis/r1/area3.ppm",
+        "analysis/r1/area3.ram"
+      ],
+      "sampled_PCs": 1211,
+      "additional_PCs_in_list_order": 11,
+      "trace_frames": 10,
+      "contexts": [
+        "{\"prg_banks\":[0,1,14,15]}",
+        "{\"prg_banks\":[12,13,14,15]}",
+        "{\"prg_banks\":[2,3,14,15]}",
+        "{\"prg_banks\":[6,7,14,15]}",
+        "{\"prg_banks\":[8,9,14,15]}"
+      ]
+    },
+    {
+      "milestone": "area4",
+      "restore": "menu",
+      "frames": "4* 29:abu 3*:lab 15:b 3*:start",
+      "patch_hex": "01=06,0a=34 f3,0f=50 e6,39=04,3e=04",
+      "result": "blue walkways",
+      "status": "visited",
+      "evidence": [
+        "analysis/r1/area4.json",
+        "analysis/r1/area4.ppm",
+        "analysis/r1/area4.ram"
+      ],
+      "sampled_PCs": 1211,
+      "additional_PCs_in_list_order": 10,
+      "trace_frames": 10,
+      "contexts": [
+        "{\"prg_banks\":[0,1,14,15]}",
+        "{\"prg_banks\":[12,13,14,15]}",
+        "{\"prg_banks\":[2,3,14,15]}",
+        "{\"prg_banks\":[8,9,14,15]}"
+      ]
+    },
+    {
+      "milestone": "area5",
+      "restore": "menu",
+      "frames": "4* 29:abu 3*:lab 15:b 3*:start",
+      "patch_hex": "01=06,0a=34 f3,0f=50 e6,39=04,3e=05",
+      "result": "orange maze",
+      "status": "visited",
+      "evidence": [
+        "analysis/r1/area5.json",
+        "analysis/r1/area5.ppm",
+        "analysis/r1/area5.ram"
+      ],
+      "sampled_PCs": 1210,
+      "additional_PCs_in_list_order": 6,
+      "trace_frames": 10,
+      "contexts": [
+        "{\"prg_banks\":[0,1,14,15]}",
+        "{\"prg_banks\":[10,11,14,15]}",
+        "{\"prg_banks\":[12,13,14,15]}",
+        "{\"prg_banks\":[2,3,14,15]}",
+        "{\"prg_banks\":[8,9,14,15]}"
+      ]
+    },
+    {
+      "milestone": "area6",
+      "restore": "menu",
+      "frames": "4* 29:abu 3*:lab 15:b 3*:start",
+      "patch_hex": "01=06,0a=34 f3,0f=50 e6,39=04,3e=06",
+      "result": "winning score, credits",
+      "status": "visited",
+      "evidence": [
+        "analysis/r1/area6.json",
+        "analysis/r1/area6.ppm",
+        "analysis/r1/area6.ram"
+      ],
+      "sampled_PCs": 527,
+      "additional_PCs_in_list_order": 0,
+      "trace_frames": 10,
+      "contexts": [
+        "{\"prg_banks\":[0,1,14,15]}",
+        "{\"prg_banks\":[12,13,14,15]}",
+        "{\"prg_banks\":[8,9,14,15]}"
+      ]
+    },
+    {
+      "milestone": "winner",
+      "restore": "area6",
+      "frames": "8 6*:start 25 2*:a",
+      "patch_hex": "inherited",
+      "result": "Credits still visible.",
+      "status": "visited",
+      "evidence": [
+        "analysis/r1/winner.json",
+        "analysis/r1/winner.ppm",
+        "analysis/r1/winner.ram"
+      ],
+      "sampled_PCs": 138,
+      "additional_PCs_in_list_order": 0,
+      "trace_frames": 8,
+      "contexts": [
+        "{\"prg_banks\":[12,13,14,15]}",
+        "{\"prg_banks\":[8,9,14,15]}"
+      ]
+    },
+    {
+      "milestone": "loss",
+      "restore": "menu",
+      "frames": "30 2*",
+      "patch_hex": "01=06,0a=34 f3,0f=e6 ef,3c=01",
+      "result": "Final score and continue prompt",
+      "status": "visited",
+      "evidence": [
+        "analysis/r1/loss.json",
+        "analysis/r1/loss.ppm",
+        "analysis/r1/loss.ram"
+      ],
+      "sampled_PCs": 191,
+      "additional_PCs_in_list_order": 14,
+      "trace_frames": 2,
+      "contexts": [
+        "{\"prg_banks\":[2,3,14,15]}",
+        "{\"prg_banks\":[8,9,14,15]}"
+      ]
+    },
+    {
+      "milestone": "over",
+      "restore": "menu",
+      "frames": "5* 30 3*:start",
+      "patch_hex": "01=06,0a=34 f3,0f=e6 ef,3c=01",
+      "result": "Start re-enters intro script",
+      "status": "visited",
+      "evidence": [
+        "analysis/r1/over.json",
+        "analysis/r1/over.ppm",
+        "analysis/r1/over.ram"
+      ],
+      "sampled_PCs": 745,
+      "additional_PCs_in_list_order": 59,
+      "trace_frames": 8,
+      "contexts": [
+        "{\"prg_banks\":[0,1,14,15]}",
+        "{\"prg_banks\":[12,13,14,15]}",
+        "{\"prg_banks\":[2,3,14,15]}",
+        "{\"prg_banks\":[8,9,14,15]}"
+      ]
+    },
+    {
+      "milestone": "separate boss",
+      "status": "deferred",
+      "result": "No independent boss encounter or entry contract identified in outbreak gameplay. Reopen with distinct state evidence.",
+      "evidence": [
+        "analysis/gameplay.md"
+      ]
+    }
+  ]
+}

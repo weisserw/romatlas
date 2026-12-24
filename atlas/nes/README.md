@@ -4,7 +4,7 @@ ROMAtlas aims to reverse engineer every Nintendo Entertainment System game relea
 
 Use your own iNES or NES 2.0 image. The 16-byte header can differ as long as the game data after it and the cartridge layout match.
 
-**322 games**
+**340 games**
 
 Each archive contains reverse-engineered metadata for generating a complete, annotated 6502 assembly listing. ROMAtlas verifies that the source rebuilds the original ROM byte for byte. Individual routines and data structures may still have open questions.
 
@@ -16,7 +16,7 @@ Each archive contains reverse-engineered metadata for generating a complete, ann
 
 Titles are sorted without leading articles.
 
-[0–9](#09) · [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#g) · [H](#h) · [I](#i) · [J](#j) · [K](#k) · [L](#l) · [M](#m) · [R](#r)
+[0–9](#09) · [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#g) · [H](#h) · [I](#i) · [J](#j) · [K](#k) · [L](#l) · [M](#m) · [N](#n) · [R](#r)
 
 ## 0–9
 
@@ -350,6 +350,10 @@ Titles are sorted without leading articles.
 - [Lemmings](lemmings/README.md)
 - [Lethal Weapon](lethal-weapon/README.md)
 - [Life Force](life-force/README.md)
+- [Little League Baseball: Championship Series](little-league-baseball-championship-series/README.md)
+- [Little Nemo: The Dream Master](little-nemo-the-dream-master/README.md)
+- [Little Ninja Brothers](little-ninja-brothers/README.md)
+- [Little Samson](little-samson/README.md)
 - [Lode Runner](lode-runner/README.md)
 - [The Lone Ranger](lone-ranger-the/README.md)
 - [Loopz](loopz/README.md)
@@ -358,6 +362,7 @@ Titles are sorted without leading articles.
 
 ## M
 
+- [M.C. Kids](m-c-kids/README.md)
 - [M.U.L.E.](m-u-l-e/README.md)
 - [M.U.S.C.L.E.: Tag Team Match](m-u-s-c-l-e/README.md)
 - [Mad Max](mad-max/README.md)
@@ -379,7 +384,23 @@ Titles are sorted without leading articles.
 - [Metal Mech: Man & Machine](metal-mech-man-machine/README.md)
 - [Metal Storm](metal-storm/README.md)
 - [Michael Andretti's World GP](michael-andretti-s-world-grand-prix/README.md)
+- [Mickey Mousecapade](mickey-mousecapade/README.md)
+- [Mickey's Adventure in Numberland](mickey-s-adventures-in-numberland/README.md)
+- [Mickey's Safari in Letterland](mickey-s-safari-in-letterland/README.md)
+- [Might & Magic: Secret of the Inner Sanctum](might-and-magic/README.md)
+- [Millipede](millipede/README.md)
+- [The Miracle Piano Teaching System](miracle-piano-teaching-system-the/README.md)
+- [Mission: Impossible](mission-impossible/README.md)
+- [Monopoly](monopoly/README.md)
+- [Monster Truck Rally](monster-truck-rally/README.md)
+- [Motor City Patrol](motor-city-patrol/README.md)
 - [Muppet Adventure: Chaos at the Carnival](jim-henson-s-muppet-adventure-chaos-at-the-carnival/README.md)
+- [The Mutant Virus: Crisis in a Computer World!](mutant-virus-the/README.md)
+- [Mystery Quest](mystery-quest/README.md)
+
+## N
+
+- [NARC](narc/README.md)
 
 ## R
 

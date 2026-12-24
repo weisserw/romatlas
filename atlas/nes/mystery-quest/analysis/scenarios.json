@@ -1,0 +1,96 @@
+[
+  {
+    "id": "R1-menu",
+    "milestone": "Title and New Game",
+    "status": "visited",
+    "route": "Cold start. Frames are decimal on port 1. Each input replaces the entire held set. 125 neutral, 6 Start, 100 neutral. Save field at frame 231.",
+    "result": "Title menu then score and 1-A street.",
+    "evidence": [
+      "t.ppm",
+      "s.ppm",
+      "r1/field.save",
+      "patch1.py"
+    ]
+  },
+  {
+    "id": "R1-field",
+    "milestone": "Movement and enemy contact",
+    "status": "visited",
+    "route": "Cold start 12 neutral traced, 113 neutral, 6 Start traced, 100 neutral, 10 Right+B traced, 145 Right+B, 14 Right+A+B traced, 130 Right+B, 8 Right traced, 140 neutral. Prerun alternate from field held Right+B 160.",
+    "result": "Bridge, encounter and displaced hero. 3326 distinct natural opcode starts across five aggregate windows. Fixed PRG slots 0,1,2,3 throughout.",
+    "evidence": [
+      "play1.py",
+      "r1/play.log",
+      "r1/*_*.json",
+      "bridge.ppm",
+      "after.ppm",
+      "r.ppm"
+    ]
+  },
+  {
+    "id": "R1-areas",
+    "milestone": "2-A, castle interiors",
+    "status": "visited",
+    "artificial": true,
+    "route": "For each hex i in 01,02,05 independently restore field, explicitly release, patch RAM 0414=i 00 00, 03ED=00, 0061=00 FF FA. Neutral 100 then Right+A+B 82.",
+    "result": "Green 2-A and blue and pink castle rooms. Movement, collision and scrolling. Tests checkpoint initialization through $8AF9.",
+    "evidence": [
+      "patch1.py",
+      "r1/patch.log",
+      "area1.ppm",
+      "area2.ppm",
+      "area5.ppm",
+      "move1.ppm",
+      "move2.ppm",
+      "move5.ppm"
+    ]
+  },
+  {
+    "id": "R1-late",
+    "milestone": "Late castle and encounter shortcut",
+    "status": "attempted",
+    "artificial": true,
+    "route": "Restore field as above with i=09, neutral 100. Patch hex RAM 0301=68,0302=60,030F=80,0310=90,032B=B0,032C=A8 for castle handlers through $C1FB and $C1DA. B 20 then Right+B+A 65.",
+    "result": "Violet castle visited with scroll and pillar interaction. No clear boss sprite. Slot creation alone lacks verified trigger and substate, defer boss-specific claims.",
+    "evidence": [
+      "late1.py",
+      "r1/late.log",
+      "castle4.ppm",
+      "boss.ppm",
+      "boss2.ppm"
+    ]
+  },
+  {
+    "id": "R1-end",
+    "milestone": "Fourth-loop ending and Start transition",
+    "status": "visited",
+    "artificial": true,
+    "route": "Restore field, release, hex RAM 0065=00 005E=04 010E=03. Neutral 110+180, Start 8, neutral 75. Alternate from same restored field and edits, neutral 361, Start 8, neutral 95.",
+    "result": "Gradual congratulation and full POWERFUL WIZARD text, phase 5. Start changes $5E to 3 with text retained. No separate credits established.",
+    "evidence": [
+      "end.ppm",
+      "end2.ppm",
+      "end3.ppm",
+      "finale.ppm",
+      "return.ppm",
+      "patch1.py",
+      "late1.py",
+      "r1/late.log"
+    ]
+  },
+  {
+    "id": "R1-linked",
+    "milestone": "Castle linked boss encounter and shots",
+    "status": "visited",
+    "artificial": true,
+    "route": "Import field.save, save named field, restore, release. Hex RAM 0414=09 00 00, 03ED=00, 0061=00 FF FA. 100 neutral, then 001B=52 00. Port 1 replacement sets Right+B+A 38, Right+B 40, Right+B+A 50, B 30. Step caps 100000000 operations and 30000 ms, fixed slots [0,1,2,3].",
+    "result": "Command 66 allocated linked 60\u201363 actors and emitted 68 projectiles. Winged figure visible. Artificial origin skips placement distance, natural progression and defeat untested.",
+    "evidence": [
+      "redirect/r1-column/review.md",
+      "redirect/r1-column/castle.py",
+      "redirect/r1-column/castle.log",
+      "redirect/r1-column/1.json",
+      "redirect/r1-column/linked.png"
+    ]
+  }
+]

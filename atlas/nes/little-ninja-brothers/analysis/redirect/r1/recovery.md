@@ -1,0 +1,9 @@
+First route.py soundcheck succeeded, meeting saved RAM only before repeated PPM path failed (file exists), events/end4/end5 not run. Retry only unfinished branches with unique scratch output, meeting2 vs meeting RAM equality test, staged snapshots, inspect roots and display. Limit endings to two 28-press batches and event screen to three A/Start pairs, stop on non-advancing scene.
+
+Choice.ram $81=6 and $0480=0, $0481=7. The title has already latched the default and is blinking. Down/Start at choice yielded RPG setup. The terminal branch MenuOnMenuCountdownFZero_CheckCountdownEZero reads $0480 directly on expiry, so restore choice, patch the field to 1 and exercise mode 3. Stop after representative actions or invalid transition. Look for selector $23 via $A5xx and a matching RAM image at $0400. Trace the short transition and final inputs.
+
+retry.py process exited 143 before leaving the RPG path (events incomplete, ending continuation not run). Abandon events on that disproved branch. For ENDING, navigation untraced, trace only final 10 frames of each long interval and save frames. Test whether continued A moves beyond the landscape. Keep the two 756-frame bounds.
+
+Fieldplay resulted in Popping added repeatedly. MenuCase6CheckNonnegative decrements selected row and accepts Start on row 6 with nonzero event count. Replay to Fieldstep with one event, advance five rows from Popping by fresh Down presses then A to confirm. Exercise activity with directional/action inputs, stop after one event sample or invalid screen.
+
+event.py exited 143 before any post-selection capture. Use fewer snapshots, one grouped navigation from choice after verifying the title latch, trace only actions after input. If that fails stop this branch because actual field menu and other combat visits already discriminate the major dispatch paths. No unknown interval needs a Field Meeting minigame trace.

@@ -1,0 +1,3 @@
+# R2 · pass-002 1d5320d9 C2 3f49d1ea
+
+D2 resolved both prior holes. Check whether any changed source reference, physical classification, dispatch or captured fetch contradicts acceptance. Compare the internal ledger and C2 direct transfers across all sections, including unnamed regions, with the D2 boundaries. Inspect exceptional targets and indirect transfers against bank and consumer contracts. Reopen a lead on concrete competing use or lost coverage. Stop if the updated source and prior evidence agree and residual questions only concern semantics or natural use. No repeated execution of prior experiments.

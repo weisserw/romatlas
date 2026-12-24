@@ -1,0 +1,68 @@
+[
+ {
+  "milestone": "Replay conventions",
+  "status": "visited",
+  "recipe": "Fresh emulator.start. n alone = neutral n frames. button/n = button 4 then neutral n, port 1, reassert after load. Each step max_operations 100000000 timeout_ms 90000, frame unit. RAM patches hex. Only trace windows listed enabled, capacity 0 Instruction details dropped deliberately. All summary and effective context pages in named JSON files. No aggregate drops. Snapshots session-local."
+ },
+ {
+  "milestone": "Reset sample",
+  "status": "visited",
+  "recipe": "Independent start, 15 neutral traced frames",
+  "result": "954 unique opcodes including RAM if present",
+  "evidence": "reset1.json"
+ },
+ {
+  "milestone": "Title, New Game, Sorpigal",
+  "status": "visited",
+  "recipe": "200 start/80 start/200 start/140 start/120 right/12 a/72 a/24 start/100 a/32 start/100 = gate. Then a/20 traced, 94 neutral, 4*a/48, a/16 start/52 2*a/40 7*a/13 a/80 up/18 left/18 2*a/60 4*a/44 114 up/40 = north frame 2335",
+  "result": "Named 000000, walked from (8,5) to (8,6), 9D..A1=00 01 08 06 68. Banks [22,29,30,31], stack 01FA..FF=09 A3 C8 A0 E4 C0. $A309 return from input wait inside A304.",
+  "evidence": "gateAstral.json, investigation.md"
+ },
+ {
+  "milestone": "Natural movement",
+  "status": "visited",
+  "recipe": "north clear trace then traced up/10 then 64 neutral",
+  "result": "(8,7), 2301 unique instruction addresses",
+  "evidence": "walk1.json"
+ },
+ {
+  "milestone": "Astral",
+  "status": "visited",
+  "recipe": "north patch 9D=36 then right/66 alone failed, request cleared. Restore north. Patch 01FA=44 (return A345 RTS instead of input decode) and 9D=36. 89 neutral then up/90 = astral. Trace up/12 then 64 neutral.",
+  "result": "Artificial. First neutral still waiting. Up accepted, $9E=36, $6200 prefix all zero, ASTRAL blue environment. 1864 unique addresses cumulative gate and Astral.",
+  "evidence": "gateAstral.json"
+ },
+ {
+  "milestone": "Soul Maze and alien challenge",
+  "status": "visited",
+  "recipe": "Warp(m,x,y) = restore north, 01FA=44, 9D..A1=m 01 x y (16*y+x), up/140. Warp(37,7,7) up/65 = soul. up/42 walks to (7,9). Restore soul [22,29,30,31], 01FA=85 A1 returns into map dispatch A186 with caller A0C9 intact. Trace a/10 then 104 neutral, a/50.",
+  "result": "Artificial. SOUL MAZE, plane prefix 050804500510051411154214. Alien dialogue bank 10. Cumulative 2517 unique addresses. Answer branch not completed.",
+  "evidence": "soulTrace.json, investigation.md"
+ },
+ {
+  "milestone": "Inner Sanctum endgame",
+  "status": "visited",
+  "recipe": "Warp(36,6,7) up/50, Warp(36,6,6) up/70, Warp(36,5,7) right/36 up/75 each blocked by wall. Restore astral 104 neutral. 01FA=85 A1, 9F..A1=06 07 76 a/120 a/66 opened menu. Restore astral 104 neutral [22,29,30,31], 01FA=85 A1, 9F..A5=06 07 76 03 02 01 00 compensates A225 inversion. a/100 11*a/72 6*a/64.",
+  "result": "Artificial. Metallic room, Inner Sanctum welcome, celebration, panel opens, returned to map 01 (8,5). No separate credits observed.",
+  "evidence": "investigation.md, bank 10 $84BD"
+ },
+ {
+  "milestone": "Combat",
+  "status": "visited",
+  "recipe": "Restore north 01FA=44 9D=40 up/135 clear trace traced a/10 then 114 neutral 6*a/55 10*a/48",
+  "result": "Artificial surprise encounter, Poltergeist, player attack bank 17, field menu. 842 unique addresses during sample.",
+  "evidence": "battle1.json"
+ },
+ {
+  "milestone": "Other bosses and credits",
+  "status": "deferred",
+  "reason": "Late challenge and terminal reward/return exercised. No independent credits or unique boss transition contract identified. Further forced random encounters unlikely to isolate them."
+ },
+ {
+  "milestone": "Invalid-save backup failure and restart",
+  "status": "visited",
+  "recipe": "Artificial, see redirect/r1/boot2.py. Fresh boot neutral 5 frames, PC A658, banks [22,29,30,31], neutral 12+12. Saved before edits then restored.",
+  "result": "Even BRKs FF00 through FF6E and FF70 reset fetched. Prior frame 6 attempt stalled during NMI-disabled erase. No natural use implied.",
+  "evidence": "redirect/r1/findings.md, redirect/r1/boot2.json"
+ }
+]

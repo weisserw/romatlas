@@ -1,0 +1,193 @@
+[
+  {
+    "milestone": "Route protocol",
+    "status": "visited",
+    "route": "analysis/play1.py. All durations are frames. Buttons replace the full port 1 set on each step. Neutral indicated by N. Restore then explicitly release. Each step has max_operations=30000*frames+5000 and timeout_ms=120000. Snapshots in traces/NAME.snapshot. Clear trace between samples, capacity zero.",
+    "observed": "No aggregate drops or step budget interruptions. Detail deliberately discarded. JSON rows contain storage, physical offset, CPU PC, effective PRG slots, hit count. Only rom rows count. Trace windows listed inline. Snapshots are local, same build.",
+    "artificial": false,
+    "evidence": []
+  },
+  {
+    "milestone": "Title, one player, story and first house",
+    "status": "visited",
+    "route": "Power on, 180N [boot1], 2 Start 180N, 5 Start 75N, 4 Start 120N, 3 Start 90N, 4 Start 100N, 4 Start 100N, 3 Start 90N, 260 Left 3 Start 80N, 4 Start 160 Left, 4 Start 75N, 5 Start 80N, 5 Start 75N, 6*(4 A+Start 32N). Snapshot route1 at 1927.",
+    "observed": "Publisher presentation, title, player choice, book and clubhouse conversation. Reset slots [0,1,14,15].",
+    "artificial": false,
+    "evidence": [
+      "traces/pass1-k.png",
+      "traces/pass1-n.png",
+      "traces/pass1-o.png",
+      "traces/boot1.json"
+    ]
+  },
+  {
+    "milestone": "House dialogue and natural world map",
+    "status": "visited",
+    "route": "route1 then 4 Right+B [club1] and 105 Right+B, 16*(4 A+Start 32N), 116N. Snapshot mapgame1 at 2728. 70 Right, 4 A, 105N.",
+    "observed": "Four-card prompt, exit to world map. Right alone from house did not move.",
+    "artificial": false,
+    "evidence": [
+      "traces/pass1-natural.png",
+      "traces/pass1-world.png",
+      "traces/club1.json"
+    ]
+  },
+  {
+    "milestone": "Natural Garden, jump, pause and abort",
+    "status": "visited",
+    "route": "From 2907 use 65 Right 35 Down 45 Right, 4 A 95N. Save garden1.snapshot at 3151. 5 Right+B+A [play1], 70 Right+B, 18 Down+B 5N, 4 Start [pause1], 30N, 4 Select 95N.",
+    "observed": "Node 1, scene 39. Scrolling and jump, pause at bank 12 $89BE, restart with reduced lives. Pickup not confirmed.",
+    "artificial": false,
+    "evidence": [
+      "traces/pass1-node2.png",
+      "traces/pass1-stage.png",
+      "traces/pass1-action.png",
+      "traces/pass1-pause.png",
+      "traces/pass1-abort.png",
+      "traces/play1.json",
+      "traces/pause1.json"
+    ]
+  },
+  {
+    "milestone": "House return branch",
+    "status": "visited",
+    "route": "From route1 take the same 109 Right+B then 23*(4 A+Start 32N). Save base1 at 2864. 6 Right+B+A [garden1], 65 Right+B 115 Right 4 A 90N. Alternative from base1, 135 Left+B.",
+    "observed": "Both branches returned to house dialogue. Historical trace garden1.json is the clubhouse, distinct from garden1.snapshot.",
+    "artificial": false,
+    "evidence": [
+      "traces/pass1-q.png",
+      "traces/garden1.json"
+    ]
+  },
+  {
+    "milestone": "Artificial map shortcut",
+    "status": "visited",
+    "route": "Restore base1 at [10,0,14,15], write $06DF=1, 100N. Save hub1 at 2964. All scene trials begin with hub1 [10,0,14,15], scene flags installed by the game.",
+    "observed": "World map from forced loop exit.",
+    "artificial": true,
+    "evidence": [
+      "traces/pass1-map.png"
+    ]
+  },
+  {
+    "milestone": "Frozen Caverns",
+    "status": "visited",
+    "route": "hub1 write $06DE=14 decimal and $06DF=1. 93N, 4 Right+B+A [ice1], 28 Right+B.",
+    "observed": "Blue ice slopes. $077A=51 decimal. Frame-end slots [10,0,14,15].",
+    "artificial": true,
+    "evidence": [
+      "traces/pass1-ice1.png",
+      "traces/ice1.json"
+    ]
+  },
+  {
+    "milestone": "Moose Bridge",
+    "status": "visited",
+    "route": "hub1 write $06DE=21 decimal and $06DF=1. 93N, 4 Right+B+A [later1], 28 Right+B.",
+    "observed": "Bridge and hillside. $077A=22 decimal. Frame-end slots [10,0,14,15].",
+    "artificial": true,
+    "evidence": [
+      "traces/pass1-later1.png",
+      "traces/later1.json"
+    ]
+  },
+  {
+    "milestone": "Captain’s Ship",
+    "status": "visited",
+    "route": "hub1 write $06DE=34 decimal and $06DF=1. 93N, 4 Right+B+A [late1], 28 Right+B.",
+    "observed": "Deck and floating blocks. $077A=53 decimal. Frame-end slots [10,0,14,15].",
+    "artificial": true,
+    "evidence": [
+      "traces/pass1-late1.png",
+      "traces/late1.json"
+    ]
+  },
+  {
+    "milestone": "Moon Monsters",
+    "status": "visited",
+    "route": "hub1 write $06DE=38 decimal and $06DF=1. 93N, 4 Right+B+A [space1], 28 Right+B.",
+    "observed": "Lunar jump and nearby object. $077A=43 decimal. Frame-end slots [10,0,14,15].",
+    "artificial": true,
+    "evidence": [
+      "traces/pass1-space1.png",
+      "traces/space1.json"
+    ]
+  },
+  {
+    "milestone": "Phony Finishes",
+    "status": "visited",
+    "route": "hub1 write $06DE=44 decimal and $06DF=1. 93N, 4 Right+B+A [puzzle1], 28 Right+B.",
+    "observed": "Character lifting block. $077A=59 decimal. Frame-end slots [10,0,14,15].",
+    "artificial": true,
+    "evidence": [
+      "traces/pass1-puzzle1.png",
+      "traces/puzzle1.json"
+    ]
+  },
+  {
+    "milestone": "Magic Cave",
+    "status": "visited",
+    "route": "hub1 write $06DE=52 decimal and $06DF=1. 96N to local late at frame 3060 [10,0,14,15]. 5 Right+A+B [cave1] and 56 Right+B. Alternative from late, 110 Right+A+B 56 Right+B 5 A [boss1].",
+    "observed": "Scene 57, lava and overhead rail, fall after running.",
+    "artificial": true,
+    "evidence": [
+      "traces/pass1-cave.png",
+      "traces/pass1-cave2.png",
+      "traces/pass1-boss.png",
+      "traces/cave1.json",
+      "traces/boss1.json"
+    ]
+  },
+  {
+    "milestone": "Cave traversal and final encounter",
+    "status": "attempted",
+    "route": "Restore late per trial. 18 Right+B 30 Right+A+B then either 38 Right+B 35 Right+B+A or repeat edits [$0440=2,$0460=192,$0490=0,$04B0=0] before 26 Right+B x8 or 10 Right+B x28 then 6 A+B [finish1]. Another trial $0450=5,$0470=96,$0440=2 then 35 Right+B 100 Right+B 6 A+B [alt1]. Final trial for j=1..24 write $0450=floor(j/4), $0470=64*(j mod 4), $0440=2, $0460=0 then 8 Right+B each. End 4 A+B [rail1].",
+    "observed": "Jump and single position shortcuts stalled or fell. Stepped position crossed the lava and spawned object $4B near a block and vertical barrier. Boss activation or defeat unconfirmed. Need movement or encounter trigger contract.",
+    "artificial": true,
+    "evidence": [
+      "traces/pass1-jump.png",
+      "traces/pass1-rail18.png",
+      "traces/pass1-rail24.png",
+      "traces/finish1.json",
+      "traces/alt1.json",
+      "traces/rail1.json"
+    ]
+  },
+  {
+    "milestone": "Ending scene",
+    "status": "visited",
+    "route": "Restore late. $06DB=1 and $06DF=1, 97N. 5 Right+A [end1], 50N.",
+    "observed": "Scene 75, yellow sun and character motion.",
+    "artificial": true,
+    "evidence": [
+      "traces/pass1-end.png",
+      "traces/pass1-end2.png",
+      "traces/end1.json"
+    ]
+  },
+  {
+    "milestone": "Terminal scroll",
+    "status": "visited",
+    "route": "Continue from ending frame 3212. $06DF=1, 90N 4 A+Start [credits1] and 160N.",
+    "observed": "Scene 91, blue scrolling credits. GAME DESIGN visible at frame 3466.",
+    "artificial": true,
+    "evidence": [
+      "traces/pass1-cr.png",
+      "traces/pass1-roll.png",
+      "traces/credits1.json"
+    ]
+  },
+  {
+    "milestone": "Magic Cave final encounter and first wave",
+    "status": "visited",
+    "artificial": true,
+    "route": "From hub1 frame 2964, save hub. Set $06DE=52 decimal and $06DF=1. 14N to frame 2978 [10,1,14,15], save beforeSpawn. Set $041C=69 decimal, $041D=8. Clear trace, 82N to frame 3060 [10,0,14,15]. Save encounter. 5 Right+B+A, 26 Left+A. Alternative from encounter, release, clear trace, $051F=10 decimal and $052F=0, 3 Right+B, 55 Right+A, 10 B, 14N, 24 B. Same budgets as route protocol.",
+    "observed": "Scene 57 slot 15 type $59, bank 11 $8827 and $8878 under [11,3,14,15], phase 1 with slot 14 type $0F. Edited alternative reached phases 11 and 12, TypeParam 2, timer zero. No $8D22..$8D4E pickup execution in bank 12. Victory unverified. Both samples zero aggregate loss. Detailed events discarded by configuration.",
+    "evidence": [
+      "analysis/redirect/r01-returns/phase.py",
+      "analysis/redirect/r01-returns/phase.txt",
+      "analysis/redirect/r01-returns/results.txt",
+      "traces/hub1.snapshot"
+    ]
+  }
+]

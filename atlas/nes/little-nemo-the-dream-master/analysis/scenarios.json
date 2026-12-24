@@ -1,0 +1,299 @@
+[
+ {
+  "id": "S01",
+  "milestone": "Boot, intro, title",
+  "recipe": "Power on, no input 1200 frames, Start 4 frames, release",
+  "observed": "1905 New York intro, bed scene, title screen; title controller code runs",
+  "status": "visited",
+  "artificial_state": false,
+  "evidence": "analysis/captures/boot-intro.png"
+ },
+ {
+  "id": "S02",
+  "milestone": "Dream Select and natural entry to stages 0-7",
+  "recipe": "Title: Up,Select,Left,Right,A,A,B (3 frames on/3 off), then A n times (3/4), Start",
+  "observed": "Each of stages 0-7 reached playable state with stage/area as selected",
+  "status": "visited",
+  "artificial_state": false,
+  "evidence": "analysis/captures/dreamselect.png"
+ },
+ {
+  "id": "S03",
+  "milestone": "Attract demo",
+  "recipe": "Title, no input about 1000 frames",
+  "observed": "$A8=$88, script pointer advances from $B98E; recorded input feeds and rides the frog",
+  "status": "visited",
+  "artificial_state": false,
+  "evidence": "tools/natural.py demo"
+ },
+ {
+  "id": "S04",
+  "milestone": "Object types of stages 0-6",
+  "recipe": "tools/objtour.py, tools/dense.py spawn: warp beside one instance of each placed type",
+  "observed": "Spawn/update handlers executed; type lists in run output",
+  "status": "visited",
+  "artificial_state": true,
+  "evidence": "analysis/captures/objtour-stage1.png"
+ },
+ {
+  "id": "S10",
+  "milestone": "Clear stage 0 Mushroom Forest",
+  "recipe": "tools/progress.py 0: warp beside lock object type $58, $8C=9, walk right",
+  "observed": "Locks remaining $8D reaches 0, clear task runs, next stage loads by itself",
+  "status": "visited",
+  "artificial_state": true,
+  "evidence": "tools/progress.py"
+ },
+ {
+  "id": "S11",
+  "milestone": "Clear stage 1 Flower Garden",
+  "recipe": "tools/progress.py 1: warp beside lock object type $58, $8C=9, walk right",
+  "observed": "Locks remaining $8D reaches 0, clear task runs, next stage loads by itself",
+  "status": "visited",
+  "artificial_state": true,
+  "evidence": "tools/progress.py"
+ },
+ {
+  "id": "S12",
+  "milestone": "Clear stage 2 House of Toys",
+  "recipe": "tools/progress.py 2: warp beside lock object type $58, $8C=9, walk right",
+  "observed": "Locks remaining $8D reaches 0, clear task runs, next stage loads by itself",
+  "status": "visited",
+  "artificial_state": true,
+  "evidence": "tools/progress.py"
+ },
+ {
+  "id": "S13",
+  "milestone": "Clear stage 3 Night Sea",
+  "recipe": "tools/progress.py 3: warp beside lock object type $58, $8C=9, walk right",
+  "observed": "Locks remaining $8D reaches 0, clear task runs, next stage loads by itself",
+  "status": "visited",
+  "artificial_state": true,
+  "evidence": "tools/progress.py"
+ },
+ {
+  "id": "S14",
+  "milestone": "Clear stage 4 Nemo's House",
+  "recipe": "tools/progress.py 4: close the start-position dialogue with A, warp to the right side of the lock, $8C=9, walk left",
+  "observed": "Locks remaining $8D reaches 0; stage 5 loads by itself",
+  "status": "visited",
+  "artificial_state": true,
+  "evidence": "analysis/captures/art-clear-stage4.png"
+ },
+ {
+  "id": "S15",
+  "milestone": "Clear stage 5 Cloud Ruins",
+  "recipe": "tools/progress.py 5: camera segment $8A=6 and bounds $69-$6C=0,12,7,7 before the warp, $8C=9, walk right",
+  "observed": "Locks remaining $8D reaches 0; stage 6 loads by itself. Without the segment patch the player falls out and dies",
+  "status": "visited",
+  "artificial_state": true,
+  "evidence": "analysis/captures/art-clear-stage5.png"
+ },
+ {
+  "id": "S16",
+  "milestone": "Clear stage 6 and Camille briefing",
+  "recipe": "tools/progress.py 6",
+  "observed": "Locks opened; briefing cutscene with Camille shown",
+  "status": "visited",
+  "artificial_state": true,
+  "evidence": "analysis/captures/art-clear-stage6.png"
+ },
+ {
+  "id": "S17",
+  "milestone": "Boss 1, penguin (types $3E/$3F)",
+  "recipe": "tools/boss.py analysis/snapshots/st7.json 7 3e: warp, life 6, $0630=$50, boss life 1, B attack",
+  "observed": "$95 set by a real weapon hit; stage 8 loads by itself",
+  "status": "visited",
+  "artificial_state": true,
+  "evidence": "analysis/captures/art-boss-stage7.png"
+ },
+ {
+  "id": "S18",
+  "milestone": "Boss 2 (type $42)",
+  "recipe": "tools/boss.py analysis/snapshots/st8.json 8 42, same recipe",
+  "observed": "$95 set; stage 9 loads by itself",
+  "status": "visited",
+  "artificial_state": true,
+  "evidence": "analysis/captures/art-boss-stage8.png"
+ },
+ {
+  "id": "S19",
+  "milestone": "Final boss (types $44-$46)",
+  "recipe": "tools/boss.py analysis/snapshots/st9.json 9 44, same recipe",
+  "observed": "$95 set; ending starts by itself",
+  "status": "visited",
+  "artificial_state": true,
+  "evidence": "analysis/captures/art-boss-stage9.png"
+ },
+ {
+  "id": "S20",
+  "milestone": "Ending and staff roll",
+  "recipe": "Continue S19 with no input for about 12000 frames. Redirect rerun: tools st9 snapshot, task 2 set to Task_BossDefeated by poking $0008-$000B = 08 00 AE CB and $95=$88, no input for 16500 frames",
+  "observed": "Morpheus and Camille dialogue, airship, waking scene, all 14 staff roll pages, last page PRESENTED BY CAPCOM. Then a hidden sprite title 'The End' fades in and every task ends. The picture did not change in 1500 idle frames or after Start, A and B: the game does not return to the title by itself, only a reset leaves this screen (r1 redirect).",
+  "status": "visited",
+  "artificial_state": true,
+  "evidence": "analysis/redirect/r1/s20-ending.png; analysis/redirect/r1/s20.log"
+ },
+ {
+  "id": "S21",
+  "milestone": "Animal forms 1-8",
+  "recipe": "tools/dense.py forms: poke $0490/$0590, clear area, 12 button sets each",
+  "observed": "Form code of forms 1-8 executed. Redirect: forms 2, 7 and 8 also walked, jumped and stood on the ground; forms 2 and 7 clung to, climbed and leapt from walls. The form was poked while standing; feeding and mounting the animal was not reproduced there",
+  "status": "visited",
+  "artificial_state": true,
+  "evidence": "tools/dense.py; analysis/redirect/r1/t_forms.log; analysis/redirect/r1/t_climb.log"
+ },
+ {
+  "id": "S22",
+  "milestone": "Pause, game over, continue",
+  "recipe": "tools/gameover.py: Start to pause/unpause; $8E=0, $04F0=4; Start; Select; Start",
+  "observed": "Death, GAME OVER, title with CONTINUE entry, menu toggle, stage 1 restart",
+  "status": "visited",
+  "artificial_state": true,
+  "evidence": "analysis/captures/art-gameover.png"
+ },
+ {
+  "id": "S23",
+  "milestone": "Controller-only stage 1 play",
+  "recipe": "tools/natural.py play",
+  "observed": "Player stayed at x=135 at the first character; run stopped and not analysed further. The attract demo covers recorded natural play instead",
+  "status": "attempted",
+  "artificial_state": false,
+  "evidence": ""
+ },
+ {
+  "id": "S24",
+  "milestone": "Manta ray attack choice and group count",
+  "recipe": "analysis/redirect/r1/t_manta.py: st8 snapshot, warp to boss $42, 9 flights watched; then 120 poked generator states from one ChooseAttack entry",
+  "observed": "Three dives in the fight, all consistent with record 5; 120 of 120 poked states took record 5; 19 of 120 kept the chosen start X. groupCount+2 rose to 20 with 1-3 live objects",
+  "status": "visited",
+  "artificial_state": true,
+  "evidence": "analysis/redirect/r1/t_manta.log"
+ },
+ {
+  "id": "S25",
+  "milestone": "Bat below the player",
+  "recipe": "analysis/redirect/r1/t_misc.py bat: st0, bat at $830,$260, player held 40 px to its left",
+  "observed": "Player 64 px above: bat flew down 69 px. Player 40/80 px below: down 43/86 px",
+  "status": "visited",
+  "artificial_state": true,
+  "evidence": "analysis/redirect/r1/t_bat.log"
+ },
+ {
+  "id": "S26",
+  "milestone": "King orb facing",
+  "recipe": "analysis/redirect/r1/t_misc.py orb: st9, warp to boss $44, player moved between four corners",
+  "observed": "Aim right+down: facing 0 in 5 of 5; right+up: facing $40 in 4 of 4",
+  "status": "visited",
+  "artificial_state": true,
+  "evidence": "analysis/redirect/r1/t_orb.log"
+ },
+ {
+  "id": "S27",
+  "milestone": "Mushroom Forest waterfall colours",
+  "recipe": "analysis/redirect/r1/t_misc.py forest: st0, warp to x $9C0",
+  "observed": "Palette entries 5-7 step every 4 frames; they colour a full-height waterfall",
+  "status": "visited",
+  "artificial_state": true,
+  "evidence": "analysis/redirect/r1/forest.png"
+ },
+ {
+  "id": "S28",
+  "milestone": "First character message",
+  "recipe": "analysis/redirect/r1/t_misc.py bar: st0, hold Right",
+  "observed": "Status bar is covered from the bottom up, then the portraits are uncovered from the top down; nothing slides",
+  "status": "visited",
+  "artificial_state": false,
+  "evidence": "analysis/redirect/r1/bar.png"
+ },
+ {
+  "id": "S29",
+  "milestone": "Animated tile banks",
+  "recipe": "analysis/redirect/r1/t_misc.py chr_: st3 idle; st2 warped to x $280",
+  "observed": "chrBank0 takes $0C,$10,$12 (st3, no edits); chrBank1 takes $16,$18,$1A (st2, warped)",
+  "status": "visited",
+  "artificial_state": true,
+  "evidence": "analysis/redirect/r1/t_chr_.log"
+ },
+ {
+  "id": "S30",
+  "milestone": "Penguin rain table window 3",
+  "recipe": "analysis/redirect/r1/t_climb.py rain: st7, boss throws the load; window number poked at $BAAB",
+  "observed": "Window 3 puts one piece at camera X + $BD, the byte after the table",
+  "status": "visited",
+  "artificial_state": true,
+  "evidence": "analysis/redirect/r1/t_climb.log"
+ },
+ {
+  "id": "S31",
+  "milestone": "Object handlers not executed in round 1",
+  "recipe": "analysis/redirect/r1/t_cov.py, t_cov2.py, t_cov3.py: warp beside the object, slots and group counts cleared, one frame in three traced",
+  "observed": "Tree monster, egg rabbit, puffer fish, flying fish, vulture, eye dropper, cymbal monkey, balloon bomber, snake and all three bosses with their shots; 1957 more opcodes seen, none outside classified code",
+  "status": "visited",
+  "artificial_state": true,
+  "evidence": "analysis/redirect/r1/t_cov3.log"
+ },
+ {
+  "id": "S32",
+  "milestone": "Prologue from power-on",
+  "recipe": "analysis/redirect/r2/t3.py prologue; t7.py fade: no input",
+  "observed": "Captions, bedroom and city flight with split mode 6; volume fade-in command sent between frames 420 and 430",
+  "status": "visited",
+  "artificial_state": false,
+  "evidence": "analysis/redirect/r2/t3.log"
+ },
+ {
+  "id": "S33",
+  "milestone": "Toy train, screens 10 to 30",
+  "recipe": "analysis/redirect/r2/t3.py train: st2, camera and player moved ahead of each camera step",
+  "observed": "Split mode 2, descent, bounces and smoke; riders move with the train. The later jumps skipped camera steps, so steps 8-13 were not reached",
+  "status": "visited",
+  "artificial_state": true,
+  "evidence": "analysis/redirect/r2/train.png"
+ },
+ {
+  "id": "S34",
+  "milestone": "Beam charge and shot",
+  "recipe": "analysis/redirect/r2/t3.py charge: st7, sceptre set, B held about 100 frames then released",
+  "observed": "BEAM meter fills, the beam leaves and the meter is cleared",
+  "status": "visited",
+  "artificial_state": true,
+  "evidence": "analysis/redirect/r2/charge.png"
+ },
+ {
+  "id": "S35",
+  "milestone": "Enemy shot intervals",
+  "recipe": "analysis/redirect/r2/t2.py egg vulture dropper; t6.py puffer (fish placed by hand)",
+  "observed": "80, 56, 93 and 160 frames between shots",
+  "status": "visited",
+  "artificial_state": true,
+  "evidence": "analysis/redirect/r2/t2.log"
+ },
+ {
+  "id": "S36",
+  "milestone": "Actors on slopes, digging, slanted ceilings",
+  "recipe": "analysis/redirect/r2/t4.py slopes; t6.py dig; t7.py ceil: actors placed by hand",
+  "observed": "Slope code of crab, lizard, egg, eyeball and walking enemy; mole breaks a block; candy stops in slanted ceilings",
+  "status": "visited",
+  "artificial_state": true,
+  "evidence": "analysis/redirect/r2/t4.log"
+ },
+ {
+  "id": "S37",
+  "milestone": "Unused sounds $0B, $13, $1D, $1E",
+  "recipe": "analysis/redirect/r2/t2.py song; t5.py: number written to the sound queue on the title screen",
+  "observed": "$0B plays as a looping tune; the effects last 18, 51 and 53 frames",
+  "status": "visited",
+  "artificial_state": true,
+  "evidence": "analysis/redirect/r2/t5.log"
+ },
+ {
+  "id": "S38",
+  "milestone": "Stage 8 area exit and first briefing scene",
+  "recipe": "analysis/redirect/r2/t3.py exitr briefing: player moved to the exit; stage 6 cleared with keys set",
+  "observed": "Area 1 leads to area 2 (the manta ray); the first briefing scene starts",
+  "status": "visited",
+  "artificial_state": true,
+  "evidence": "analysis/redirect/r2/t3.log"
+ }
+]

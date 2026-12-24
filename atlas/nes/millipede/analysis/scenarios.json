@@ -1,0 +1,77 @@
+[
+  {
+    "milestone": "Reproduction settings",
+    "status": "visited",
+    "route": "Fresh start per script. Port 1 held buttons replace all previous buttons, empty means release. Units frames, max_operations 40000000 and timeout_ms 30000 per step. NROM [0,1,0,1]. Trace Instruction aggregates only at starred steps. Use a new capture path on replay. All numbers decimal except $ addresses.",
+    "result": "120 traced frames timed out on initial probe. Short samples below succeeded without aggregate drops. Early singular button argument probe did not apply inputs. Both scripts below use buttons arrays.",
+    "evidence": [
+      "rpc1.py",
+      "route1.py",
+      "alt1.py"
+    ]
+  },
+  {
+    "milestone": "Title, menu, Game A, fire and evade",
+    "status": "visited",
+    "route": "90 empty, 3 Start, 15 empty, 3 Start, 180 A, 120 A Left, 2 A Right*, 45 A Right. Snapshot action at 458.",
+    "result": "Active field with millipede, obstacles and shot. 294 distinct starts in natural sample. $71 became 1 during action.",
+    "evidence": [
+      "route1.log",
+      "frames1/a1-launch.ppm.png"
+    ]
+  },
+  {
+    "milestone": "A wave advancement and terminal",
+    "status": "visited",
+    "route": "Restore action separately before each RAM patch. Set $65,$E9,$EA,$EB=0, $A8=31, $6D and $039E both 8 then separately both 15. Third branch only $66=0. Each 2 Left A*,70 Left A,1 Up A*.",
+    "result": "$6C reached 9 and 0 respectively. First branch entered life-loss transition with $66 down to 3. Terminal branch displayed GAME OVER. 1475 cumulative starts including A natural sample, 88748 instruction detail drops by design.",
+    "evidence": [
+      "route1.py",
+      "route1.log",
+      "frames1/a1-end.ppm.png"
+    ]
+  },
+  {
+    "milestone": "Game B",
+    "status": "visited",
+    "route": "90 empty, 3 Start, 15 empty, 2 Select, 5 empty, 3 Start*,135 Right A,1 Left A*. Save hard at 254.",
+    "result": "$61=1, $039E=10, $60=2, $71=0 and 1680 natural starts sampled cumulatively.",
+    "evidence": [
+      "alt1.log",
+      "alt1.py"
+    ]
+  },
+  {
+    "milestone": "B special pattern and loop",
+    "status": "visited",
+    "route": "Restore hard and clear trace separately. $65,$E9,$EA,$EB=0, $A8=31, $6D and $039E both k for k=8 and k=15. Each 2 Left A*,90 Up A,2 Down A*,100 Right A,1 A*.",
+    "result": "$6D reached 9 and 16, $6C=9 and 0. Different formations with movement and score changes. HUD round 02 both. Traced 2197 and 2015 unique starts, 48672 and 44595 detail drops by design. Artificial only.",
+    "evidence": [
+      "alt1.log",
+      "wave8.json",
+      "wave15.json",
+      "frames1/b1-battle8.ppm.png",
+      "frames1/b1-battle15.ppm.png"
+    ]
+  },
+  {
+    "milestone": "Separate final boss or credits",
+    "status": "unavailable",
+    "route": "Review CEF2, CF37 and D2FE with wrap and terminal tests.",
+    "result": "Cyclic pattern selection and Game Over. No separate finale route found.",
+    "evidence": [
+      "gameplay.md",
+      "investigation.md"
+    ]
+  },
+  {
+    "milestone": "Two-player A setup and active play capacity samples",
+    "status": "visited",
+    "route": "Same frame bounds and NROM context. Fresh 90 empty, 3 Start, 15 empty, 2 Select, 5 empty, 2 Select, 5 empty, 3 Start traced, 135 Right A, 3 Left A traced. Instruction detail at physical 0x3086 only, capacity 500 per sample.",
+    "result": "Menu 2, lives 4 each, phase 1 then 2. F076 A maxima 48 and 14 decimal over 48 and 42 checks. No drop or overflow. No turn switch claimed.",
+    "evidence": [
+      "redirect/r1-a/video.py",
+      "redirect/r1-a/video.log"
+    ]
+  }
+]

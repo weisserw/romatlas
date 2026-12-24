@@ -1,0 +1,386 @@
+{
+ "version": 1,
+ "note": "visited = seen on screen or in state RAM. Routes use the helpers in analysis/tools/playd.py; scripts written for the daemon expect snapshots saved earlier in the same daemon session, so replay o1..o5, b6..b8 in order.",
+ "scenarios": [
+  {
+   "id": "S-01",
+   "milestone": "Title and attract sequence",
+   "state_origin": "natural (controller input only)",
+   "route": "Power on, no input",
+   "result": "States 0/1, demo at-bat",
+   "status": "visited",
+   "evidence": [
+    "analysis/captures/r1-s1.png",
+    "analysis/tools/routes/o1.py"
+   ]
+  },
+  {
+   "id": "S-02",
+   "milestone": "Mode menu, world map, exhibition COM vs COM game",
+   "state_origin": "natural (controller input only)",
+   "route": "Start at title, then A selections (o1.py, o2.py)",
+   "result": "Bat grab, lineup, at-bat, fielding, home-run cheer, 2 runs scored; snapshot traces/game1.snap",
+   "status": "visited",
+   "evidence": [
+    "analysis/captures/r1-w1.png",
+    "analysis/tools/routes/o2.py"
+   ]
+  },
+  {
+   "id": "S-03",
+   "milestone": "Half-inning change / scoreboard, mid game",
+   "state_origin": "artificial (RAM patch)",
+   "route": "Load traces/game1.snap (itself reached by input only: exhibition, WATCH THE GAME, New York vs Mexico). $048A=[2,1,3], $04D0=0, $047B=9",
+   "result": "Mid-game scoreboard, play resumes at index 3",
+   "status": "visited",
+   "evidence": [
+    "analysis/captures/r1-h1.png",
+    "analysis/tools/routes/o3.py"
+   ]
+  },
+  {
+   "id": "S-04",
+   "milestone": "Sixth-inning final and 18-inning tie",
+   "state_origin": "artificial (RAM patch)",
+   "route": "Load traces/game1.snap (itself reached by input only: exhibition, WATCH THE GAME, New York vs Mexico). $048A=[11,5,2] or [35,4,4], $04D0=0, $047B=9",
+   "result": "Final / tie scoreboards, then return to title",
+   "status": "visited",
+   "evidence": [
+    "analysis/captures/r1-h1.png",
+    "analysis/tools/routes/o3.py"
+   ]
+  },
+  {
+   "id": "S-05",
+   "milestone": "Human batting, pitching, fielding, TIME menu, substitutions",
+   "state_origin": "artificial (RAM patch)",
+   "route": "Load traces/game1.snap (itself reached by input only: exhibition, WATCH THE GAME, New York vs Mexico). $04EB=[0,0]; same pads on both ports (b6.py; b8.py seeds t=4-15)",
+   "result": "TIME call, player change, pitches, swings, throws. Control is patched, inputs are real",
+   "status": "visited",
+   "evidence": [
+    "analysis/captures/r1-hum.png",
+    "analysis/captures/r1-hum2.png",
+    "analysis/tools/routes/b6.py",
+    "analysis/tools/routes/b8.py"
+   ]
+  },
+  {
+   "id": "S-06",
+   "milestone": "Patched counts, outs and runners",
+   "state_origin": "artificial (RAM patch)",
+   "route": "Load traces/game1.snap (itself reached by input only: exhibition, WATCH THE GAME, New York vs Mexico). $0487=[2,3],$0489=2; or $0488=3,$055E=[1,2,3]",
+   "result": "Play continued; no specific walk/strikeout outcome isolated",
+   "status": "attempted",
+   "evidence": [
+    "analysis/captures/r1-lst.png",
+    "analysis/tools/routes/b7.py"
+   ]
+  },
+  {
+   "id": "S-07",
+   "milestone": "Power analysis",
+   "state_origin": "natural (controller input only)",
+   "route": "From traces/menu.snap: down, down, A, right, A (o5.py)",
+   "result": "Team ratings diamond (Spain)",
+   "status": "visited",
+   "evidence": [
+    "analysis/captures/r1-endf.png",
+    "analysis/tools/routes/o5.py"
+   ]
+  },
+  {
+   "id": "S-08",
+   "milestone": "Password entry screen",
+   "state_origin": "natural (controller input only)",
+   "route": "menu.snap: A, A, then characters (o5.py)",
+   "result": "Characters entered. No valid password submitted",
+   "status": "visited",
+   "evidence": [
+    "analysis/captures/r1-endf.png",
+    "analysis/tools/routes/o5.py"
+   ]
+  },
+  {
+   "id": "S-09",
+   "milestone": "New series, first round, speed mode games, bracket",
+   "state_origin": "natural (controller input only)",
+   "route": "menu.snap: A, down, down, A, A ... (o4.py, o5.py, b7.py)",
+   "result": "Password shown, matchup, speed-mode games finish ($0746 0->1->2), TAI 4 MEX 0, bracket scrolls",
+   "status": "visited",
+   "evidence": [
+    "analysis/captures/r1-lst.png",
+    "analysis/captures/r1-men.png",
+    "analysis/tools/routes/b7.py"
+   ]
+  },
+  {
+   "id": "S-10",
+   "milestone": "Finals matchup",
+   "state_origin": "artificial (RAM patch)",
+   "route": "New-series screen, $0746=14, $047C=7, $047B=19 (o4.py)",
+   "result": "FINALS screen; showed Japan vs Japan because no schedule was initialised, so not a valid natural pairing",
+   "status": "visited",
+   "evidence": [
+    "analysis/captures/r1-fin.png",
+    "traces/finalgame.snap",
+    "analysis/tools/routes/o4.py"
+   ]
+  },
+  {
+   "id": "S-11",
+   "milestone": "Defeat scene",
+   "state_origin": "artificial (RAM patch)",
+   "route": "Load traces/game1.snap (itself reached by input only: exhibition, WATCH THE GAME, New York vs Mexico). $047B=26",
+   "result": "\"YOU TRIED HARD, BUT LOST\" then password screen",
+   "status": "visited",
+   "evidence": [
+    "analysis/captures/r1-end26.png",
+    "analysis/tools/routes/o3.py"
+   ]
+  },
+  {
+   "id": "S-12",
+   "milestone": "Championship victory ending",
+   "state_origin": "artificial (RAM patch)",
+   "route": "$0746=15, $047B=26 (o5.py)",
+   "result": "Flag, trophy, parade, closing text, return to title",
+   "status": "visited",
+   "evidence": [
+    "analysis/captures/r1-endf.png",
+    "analysis/tools/routes/o5.py"
+   ]
+  },
+  {
+   "id": "S-13",
+   "milestone": "Main state 28/29 scene (scene row 5)",
+   "state_origin": "artificial (RAM patch)",
+   "route": "$047B=28 from game1.snap, menu.snap and finalgame.snap",
+   "result": "Still artificial only. 29 is written by SpeedGame_Run as a passing marker, never dispatched; no writer of 28. Garbling is a mismatch of layout and shipped graphics (CHR and metatile sweep).",
+   "status": "attempted",
+   "evidence": [
+    "analysis/captures/r1-end28.png",
+    "analysis/captures/r1-r28.png",
+    "analysis/tools/routes/r28.py",
+    "analysis/captures/r1-a-state28-chr-sweep.png",
+    "analysis/captures/r1-a-state28-sprites.png",
+    "analysis/redirect/r1-a/layout_fit.py"
+   ],
+   "history": [
+    {
+     "state_origin": "artificial (RAM patch)",
+     "route": "$047B=28 from game1.snap, menu.snap and finalgame.snap",
+     "result": "Handler runs, graphics are garbled identically from all three contexts. No immediate-value writer of state 28 located; purpose and natural use unknown",
+     "status": "attempted",
+     "evidence": [
+      "analysis/captures/r1-end28.png",
+      "analysis/captures/r1-r28.png",
+      "analysis/tools/routes/r28.py"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "S-14",
+   "milestone": "Natural human-played full game and tournament win",
+   "state_origin": "natural (controller input only)",
+   "route": "r1-a g6.py (two-pad exhibition game) and tour.py (series, all games SPEED MODE)",
+   "result": "Two-player game New York 0 California 1, 6 innings, 115 pitches, scoreboard, title. Tournament of 15 simulated games won by Canada with flag, trophy and pledge pictures. Not done: a championship played by hand",
+   "status": "visited",
+   "evidence": [
+    "analysis/captures/r1-a-full-game.png",
+    "analysis/captures/r1-a-tournament-win.png",
+    "analysis/redirect/r1-a/out/g6.out",
+    "analysis/redirect/r1-a/g6.py",
+    "analysis/redirect/r1-a/tour.py"
+   ],
+   "history": [
+    {
+     "state_origin": "natural (controller input only)",
+     "route": "-",
+     "result": "Not played: long and unlikely to add structure; terminal scenes reached by patches instead",
+     "status": "deferred",
+     "evidence": []
+    }
+   ]
+  },
+  {
+   "id": "S-15",
+   "milestone": "Bunt, steal, squeeze, pinch hitter/runner, field-shift display",
+   "state_origin": "natural (controller input only)",
+   "route": "traces/r1a-2p-first-atbat.snap, m2.py then m3.py/m4.py in the same daemon session; r2-b qm.py for squeeze (from traces/r2b-2p-runner-on-third.snap) and shift display",
+   "result": "All visited. Squeeze: run scored, batter safe. Shift panel opened, entered, changed; infield and outfield positions move accordingly",
+   "status": "visited",
+   "evidence": [
+    "analysis/captures/r1-a-bunt.png",
+    "analysis/captures/r1-a-steal.png",
+    "analysis/captures/r1-a-bunt-single-steals.png",
+    "analysis/captures/r1-a-pinch-hitter.png",
+    "analysis/captures/r1-a-pinch-runner.png",
+    "analysis/redirect/r1-a/out/m2.out",
+    "analysis/redirect/r1-a/out/m4.out",
+    "analysis/captures/r2-b-shift-squeeze.png",
+    "analysis/redirect/r2-b/out/qm.out"
+   ],
+   "history": [
+    {
+     "state_origin": "artificial (RAM patch)",
+     "route": "Inputs for bunt/steal/shift were issued in b6.py/b8.py",
+     "result": "Outcomes not individually confirmed",
+     "status": "attempted",
+     "evidence": [
+      "analysis/tools/routes/b8.py"
+     ]
+    },
+    {
+     "state_origin": "natural (controller input only)",
+     "route": "traces/r1a-2p-first-atbat.snap, m2.py then m3.py/m4.py in the same daemon session",
+     "result": "Bunt single, steals of second and third, pinch hitter, pinch runner all completed. Squeeze and shift display not isolated",
+     "status": "visited",
+     "evidence": [
+      "analysis/captures/r1-a-bunt.png",
+      "analysis/captures/r1-a-steal.png",
+      "analysis/captures/r1-a-bunt-single-steals.png",
+      "analysis/captures/r1-a-pinch-hitter.png",
+      "analysis/captures/r1-a-pinch-runner.png",
+      "analysis/redirect/r1-a/out/m2.out",
+      "analysis/redirect/r1-a/out/m4.out"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "S-16",
+   "milestone": "Submit a valid password; 10-run and 100-run called game",
+   "state_origin": "natural, except the 100-run ending: artificial (Score $048B := [99,0])",
+   "route": "pw1.py-pw4.py; g10.py, g11.py; r2-b qh.py",
+   "result": "Valid password accepted, wrong one rejected. Ten-run ending for both sides. 100-run ending: GameOver at 100 in the top of the first, scoreboard shows 00, title",
+   "status": "visited",
+   "evidence": [
+    "analysis/captures/r1-a-password.png",
+    "analysis/captures/r1-a-ten-run-visitors.png",
+    "analysis/captures/r1-a-ten-run-home.png",
+    "analysis/redirect/r1-a/out/g10.out",
+    "analysis/redirect/r1-a/out/g11.out",
+    "analysis/captures/r2-b-100-runs.png",
+    "analysis/redirect/r2-b/out/qh.out"
+   ],
+   "history": [
+    {
+     "state_origin": "natural (controller input only)",
+     "route": "-",
+     "result": "Not tried. 1:$A8A2-$A966 decode path is Static only",
+     "status": "deferred",
+     "evidence": []
+    },
+    {
+     "state_origin": "natural (controller input only)",
+     "route": "pw1.py-pw4.py; g10.py, g11.py",
+     "result": "Valid password accepted, wrong one rejected. Ten-run ending for visitors (after bottom 1) and home (at once). 100-run ending not tried",
+     "status": "visited",
+     "evidence": [
+      "analysis/captures/r1-a-password.png",
+      "analysis/captures/r1-a-ten-run-visitors.png",
+      "analysis/captures/r1-a-ten-run-home.png",
+      "analysis/redirect/r1-a/out/g10.out",
+      "analysis/redirect/r1-a/out/g11.out"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "S-17",
+   "milestone": "Lead-off hit batter tries to steal: play never ends",
+   "state_origin": "natural (controller input only)",
+   "route": "m1.py line 2; control pokes $05A5=208 (artificial)",
+   "result": "Runner frozen, play open after 900 frames; control ended in 396",
+   "status": "visited",
+   "evidence": [
+    "analysis/redirect/r1-a/out/m1.out"
+   ]
+  },
+  {
+   "id": "S-18",
+   "milestone": "Pitcher with clutch rating 0 loses half his speed at two strikes",
+   "state_origin": "artificial (RAM patch)",
+   "route": "clutch.py: $0535=0, $0487=1, $34=0..11 on r1a-2p-first-atbat.snap",
+   "result": "4 of 12 trials: PressureBias $FF00, 2.76 lines per frame against 5.6",
+   "status": "visited",
+   "evidence": [
+    "analysis/redirect/r1-a/out/clutch.out"
+   ]
+  },
+  {
+   "id": "S-19",
+   "milestone": "Two-player team map: both players press B in one frame of the confirmation",
+   "state_origin": "natural (controller input only)",
+   "route": "r2-b qa.py, qa2.py from menu.snap",
+   "result": "MapStep $FF, wild jump to $C280 every frame, picture destroyed, soft lock until reset",
+   "status": "visited",
+   "evidence": [
+    "analysis/captures/r2-b-map-softlock.png",
+    "analysis/redirect/r2-b/out/qa.out",
+    "analysis/redirect/r2-b/out/qa2.out"
+   ]
+  },
+  {
+   "id": "S-20",
+   "milestone": "Pitcher changed for a bench player and brought back",
+   "state_origin": "natural (controller input only)",
+   "route": "r2-b qb.py, qb2.py",
+   "result": "Old pitcher's energy saved to roster slot 0; he returns fully rested",
+   "status": "visited",
+   "evidence": [
+    "analysis/redirect/r2-b/out/qb.out",
+    "analysis/redirect/r2-b/out/qb2.out"
+   ]
+  },
+  {
+   "id": "S-21",
+   "milestone": "Demo game with the same team on both sides",
+   "state_origin": "natural (controller input only)",
+   "route": "r2-b qe.py: power on, Start in the first demo",
+   "result": "Canada v Canada",
+   "status": "visited",
+   "evidence": [
+    "analysis/captures/r2-b-demo-same-team.png",
+    "analysis/redirect/r2-b/out/qe.out"
+   ]
+  },
+  {
+   "id": "S-22",
+   "milestone": "Series matchup with only the second side left to a person",
+   "state_origin": "natural (controller input only)",
+   "route": "r2-b qf.py: all sixteen teams entered, pad 1 switches side 1 to COM",
+   "result": "Sides exchanged, label 1 drawn 16 pixels right and lower",
+   "status": "visited",
+   "evidence": [
+    "analysis/captures/r2-b-label-shift.png",
+    "analysis/redirect/r2-b/out/qf.out"
+   ]
+  },
+  {
+   "id": "S-23",
+   "milestone": "Walks and strikeouts in SPEED MODE",
+   "state_origin": "natural (controller input only)",
+   "route": "r2-b qg.py, qg2.py, qg3.py from the S-22 matchup",
+   "result": "Walked batter vanishes; runners gain a base at a strikeout; runner on second sent home by a walk",
+   "status": "visited",
+   "evidence": [
+    "analysis/redirect/r2-b/out/qg.out",
+    "analysis/redirect/r2-b/out/qg2.out",
+    "analysis/redirect/r2-b/out/qg3.out"
+   ]
+  },
+  {
+   "id": "S-24",
+   "milestone": "Computer pitchout with a runner on third",
+   "state_origin": "runner natural, computer defence artificial ($04EC := $80)",
+   "route": "r2-b qd.py",
+   "result": "Two rolls for one pitch; pitchout thrown on the second",
+   "status": "visited",
+   "evidence": [
+    "analysis/redirect/r2-b/out/qd.out"
+   ]
+  }
+ ]
+}

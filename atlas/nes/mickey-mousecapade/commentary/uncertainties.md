@@ -1,0 +1,12 @@
+# Commentary uncertainties
+
+## Round 2 — pass-002
+
+[UnresolvedAudioByte](source/game.asm#L12723) is now Manual generic Data solely by user authorization for file [28760,28761). The earlier review below still describes the limits of the evidence. No new finding establishes use as data or code.
+
+## Round 1 — pass-001
+
+* R1-AUDIO remains unclassified after redirect. File [$7058,$7059), fixed PRG bank 3, CPU $F048. [DecayBothPulses](source/game.asm#L12710) consumes no stack word for its tail JMP. DecayPulse returns to the original caller. [ServiceMusic](source/game.asm#L12732) starts immediately after the isolated $60. No incoming entry identified. It could be an independent return or a nonexecuted remnant. Elsewhere [EnterEffect](source/game.asm#L12223) doubles as a return stub with an explicit table entry. In this driver the RTS bytes immediately after JMPs at $EDD8, $EE3C, $EEC9 and $EF2F all have independent incoming branches.
+* [Event reader](source/game.asm#L8592) selects six lists by route and advances five bytes per record. The lists beginning $B166 and $B186 have first records 03 48 F0 00 03 and 03 48 F0 02 03. The apparent $F048 pairs at $B167 and $B187 are a low distance byte and Y. This excludes those two as ordinary pointer evidence. [Command dispatch](source/game.asm#L12861) tests $EF through $FF even though only $F8 through $FF have clear return slots. Reading all 17 possible words from $F144 gives no $F047 return value. This does not establish actual use of overflow slots. The [redirect review](../analysis/redirect/r1-audio/review.md) found no supported stack entry or indexed data use. The exact boundaries fit both a redundant return and a non-code remnant.
+* The [music directory](source/game.asm#L13261) includes RAM pointers for tracks 6, 8 and 10. [LoadScenePages](source/game.asm#L10877) starts at $1C00, $1F00 and $1E00 respectively in CHR 1. Selector two continues into PPU nametable space on its second page. Only the directory and transfer behavior are asserted. No RAM execution inference. The final $FF run can include terminators.
+* Roles for individual object types, exact artwork or cue identities, four small bytes between stage settings, and unused space within the CHR data bank remain uncertain. Names describe indexing, state, timing and observed effects. The full script and tune repertoires have not been exercised. The header, table layouts and planar storage are documented without inferring original source divisions.

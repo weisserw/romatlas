@@ -1,0 +1,178 @@
+[
+ {
+  "id": "boot-title",
+  "milestone": "Boot, title, attract intro",
+  "recipe": "emulator.start; run 280 frames; Start (buttons list, 4 frames on / 8 off)",
+  "result": "Title logo, mountain, king and castle cutscenes; Start aborts attract to the menu",
+  "status": "visited",
+  "evidence": [
+   "analysis/tools/drv.py boot()"
+  ]
+ },
+ {
+  "id": "menu-new-game",
+  "milestone": "START -> EASY/NORMAL -> stage select",
+  "recipe": "from attract snapshot: Start, 120 frames, Start, 360 frames, Start, then wait",
+  "result": "Menu stage $24, stage select stage $25; snapshot m1",
+  "status": "visited",
+  "evidence": [
+   "analysis/captures/tour_13.png"
+  ]
+ },
+ {
+  "id": "intro-stages",
+  "milestone": "Four character intro stages $00-$03",
+  "recipe": "tour.py 0 1 2 3; analysis/tools/drv.py goto(): from the $E6FD wait loop set $3F=stage, $50=char, $A3/$90 ($4F when stage>3), $91=9, $40=($10 if boss room), $11F/$92/$A7=0, then PC=$E1CE, S=$FF (loop entry of the game's own retry path). ARTIFICIAL state.",
+  "result": "All four load and play with their own character",
+  "status": "visited",
+  "evidence": [
+   "analysis/observed.json scenarios stage-00..03"
+  ]
+ },
+ {
+  "id": "main-stages",
+  "milestone": "Main stages $04-$15",
+  "recipe": "tour.py 4..15 (one character each, 34 random 14-frame input chunks after 150 frames, health refilled each chunk, trace 1 frame in 16)",
+  "result": "All 18 load, scroll and spawn enemies; full traversal to each exit was not attempted",
+  "status": "visited",
+  "evidence": [
+   "analysis/captures/tour_13.png",
+   "analysis/captures/tour_22.png"
+  ]
+ },
+ {
+  "id": "boss-rooms",
+  "milestone": "Boss rooms $16-$22",
+  "recipe": "boss.py 16..22: goto, 330 frames, 120 frames of attacks, then every third 40-frame chunk set $0510,X bit 0 and $0550,X=0 on slots 4-15 with HP>=4 (flag normally set at 20:$844E)",
+  "result": "All 13 rooms shown with bosses acting. Artificial defeat led to second forms in $16, $17, $1B; password/map/next stage after $1D, $1F, $20; $22 boss removed. $18, $19, $1A, $1C, $1E, $21 did not complete their defeat sequence under this shortcut ARTIFICIAL entry and defeat.",
+  "status": "visited",
+  "evidence": [
+   "analysis/captures/boss_19.png",
+   "analysis/captures/boss_1d.png",
+   "analysis/captures/boss_21.png",
+   "analysis/captures/boss_22.png"
+  ]
+ },
+ {
+  "id": "password-screen",
+  "milestone": "Password display after a boss",
+  "recipe": "reached from boss $1D/$1F above",
+  "result": "Shows 7XGN / PASSWORD / PRESS START, matching ROM table entry 2 (normal) ARTIFICIAL entry and defeat.",
+  "status": "visited",
+  "evidence": [
+   "analysis/captures/boss_21.png"
+  ]
+ },
+ {
+  "id": "normal-ending",
+  "milestone": "Normal ending",
+  "recipe": "ending.py normal: snapshot in stage $15, PC=$E26C (JSR $D953), S=$FF, $9C=$80, 56x180 frames",
+  "result": "Stages $2D,$30,$26,$2A,$31,$23,$32 played. ARTIFICIAL entry.",
+  "status": "visited",
+  "evidence": [
+   "analysis/captures/ending_normal.png"
+  ]
+ },
+ {
+  "id": "easy-ending",
+  "milestone": "Easy ending",
+  "recipe": "ending.py easy: snapshot in stage $1A, PC=$E33B (JSR $D7A4), S=$FF, $9C=0, 56x180 frames",
+  "result": "Stages $27,$2A,$33,$27,$1C,$23,$32 played, then back to attract/title. ARTIFICIAL entry.",
+  "status": "visited",
+  "evidence": [
+   "analysis/captures/ending_easy.png"
+  ]
+ },
+ {
+  "id": "password-entry",
+  "milestone": "Password entry, controller input only",
+  "recipe": "password.py (menu -> PASSWORD, enter code, confirm)",
+  "result": "7XGN -> stage $07, &&&& -> stage $12, N0QB -> stage $1C; character switch menu opened with Start",
+  "status": "visited",
+  "evidence": [
+   "analysis/captures/passwords.png",
+   "analysis/tools/password.py"
+  ]
+ },
+ {
+  "id": "sound-test",
+  "milestone": "MUSIC ROOM sound test",
+  "recipe": "password.py NB50",
+  "result": "Sound test opened; ids up to $3F shown",
+  "status": "visited",
+  "evidence": [
+   "analysis/captures/passwords.png"
+  ]
+ },
+ {
+  "id": "natural-traversal",
+  "milestone": "Play any stage from start to exit, and defeat any boss, with controller input only",
+  "recipe": "not attempted",
+  "result": "Not done; not needed for classification. Superseded in redirect round 1 by natural-stage-clear and natural-boss.",
+  "status": "superseded",
+  "evidence": []
+ },
+ {
+  "id": "boss-defeats-real-hits",
+  "milestone": "Defeat sequences of bosses $18, $19, $1A, $1C, $1E, $21, and $16 again",
+  "recipe": "r1a/boss2.py 1A 1E 1C 18 21 (and 19): boss room by goto() (ARTIFICIAL), $9C=$80. Every 8 frames: player health $97-$9A refilled, post-hit blink kept on ($54 bit 0, $6F=$30). 48 frames after a boss health value first equals BossHealth $9B, set ObjHealth $0550,X to 1. The pad bot then fires and the game's own shot collision (20:$83F5) kills it.",
+  "result": "All six complete: every form dies, spirit flight, defeat animation, fanfare, password screen $2B, map $27, next stage. No shot had to be moved. Why the old shortcut failed: it set the destroyed flag on all slots at fixed times, also while the health bar was still filling.",
+  "status": "visited",
+  "evidence": [
+   "analysis/redirect/r1a/boss.log",
+   "analysis/redirect/r1a/boss_18.png",
+   "analysis/redirect/r1a/boss_19.png",
+   "analysis/redirect/r1a/boss_1A.png",
+   "analysis/redirect/r1a/boss_1C.png",
+   "analysis/redirect/r1a/boss_1E.png",
+   "analysis/redirect/r1a/boss_21.png"
+  ]
+ },
+ {
+  "id": "ko-shortcut",
+  "milestone": "Route with MapNode $11 after the stage $16 boss",
+  "recipe": "boss2.py 16:3:89 and 16:0:89: same as above, MapNode $A2 set to $89 as on natural entry, K.O. or Samson as the player",
+  "result": "K.O.: MapNode $11, map, stage $0C. Samson: MapNode $89, stage $10, MapNode moves to $0A. ARTIFICIAL entry.",
+  "status": "visited",
+  "evidence": [
+   "analysis/redirect/r1a/boss.log",
+   "analysis/redirect/r1a/boss_16_3_89.png",
+   "analysis/redirect/r1a/boss_16_0_89.png"
+  ]
+ },
+ {
+  "id": "last-stage-spawner",
+  "milestone": "Falling objects ($35) of the last stage",
+  "recipe": "tests.py spawner: goto() stage $15 with Kikira (ARTIFICIAL), then scroll right with the pad",
+  "result": "Spawner 11 starts at screen $0B and drops five objects $35",
+  "status": "visited",
+  "evidence": [
+   "analysis/redirect/r1a/spawner11.png",
+   "analysis/redirect/r1a/tests.txt"
+  ]
+ },
+ {
+  "id": "natural-stage-clear",
+  "milestone": "Play a stage from start to exit, controller input only",
+  "recipe": "natural.py 2: from the character select (snapshot m1) choose Gamm, opening stage $01. Inputs found by snapshot search, saved in natural_2.json, then replayed from m1 without the search.",
+  "result": "Exit reached; field scene $26, then back to the character select with $A3 = $04. No RAM or register written.",
+  "status": "visited",
+  "evidence": [
+   "analysis/redirect/r1a/natural_2.json",
+   "analysis/redirect/r1a/natural_2.png",
+   "analysis/redirect/r1a/natural.py"
+  ]
+ },
+ {
+  "id": "natural-boss",
+  "milestone": "Beat a boss, controller input only",
+  "recipe": "natural_boss.py 40N6: from the attract intro open PASSWORD, enter 40N6 (Easy, boss room $1A), fight with Samson, then Gamm (one potion), then Samson. Inputs found by snapshot search (several resumed runs), saved in natural_boss_40N6.json, then replayed from the attract snapshot without the search.",
+  "result": "Both forms of the last Easy boss defeated after about 7,500 frames; the Easy ending follows by itself: stages $27, $2A, $33, $27, $1C. No RAM or register written.",
+  "status": "visited",
+  "evidence": [
+   "analysis/redirect/r1a/natural_boss_40N6.json",
+   "analysis/redirect/r1a/natural_boss_40N6.png",
+   "analysis/redirect/r1a/natural_boss.py"
+  ]
+ }
+]

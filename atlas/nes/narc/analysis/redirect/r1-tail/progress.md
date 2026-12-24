@@ -1,0 +1,6 @@
+Pass-001 commentary complete. Initial frontier. Prior direct traversal left four isolated $60 and $B93F pair. Compare independently entered JMP/RTS siblings and stack/context contracts, search indexed bases before the pair (including biased indices), alternate branch entries and frame constants. A matching constrained consumer or independent supported tail pattern would justify review. Stop if only signatures survive. Review progression gaps against actual stage and ending code.
+
+test.log captured. No indexed bases or direct predecessors. All 8 comparable JMP/RTS siblings have explicit branches. No similar full hide tail. Test v14 continuation by setting $07D7=2 and $07D9=8 to induce the actual countdown expiry (source 13293ff), checking for $06FB and $06EF updates, then test late counter directly if blocked. Extend t16 to inspect subsequent screens. Stop after bounded transition windows.
+
+hit.json shows no $06FB increase. Rechecking lines 12778 and 13076 shows the missing SceneState+19 gate. Test with +19 set as well as +15/+17, expecting OAM capture then GroupLimit progression. counter.json already showed $6EF=1, so no further forced counter testing.
+Complete. See handoff.md for complement, primary rejection review and progression results. Zero ready leads.

@@ -1,0 +1,6 @@
+# Round 1 redirect • pass-001
+
+Claim to test is code vs data for [0x7058,0x7059), fixed PRG 3 CPU $F048 [0,1,2,3]. [Prior disassembly](../../investigation.md) and [commentary](../../../commentary/uncertainties.md) found no ordinary predecessor and explained two apparent pointers. Test alternate stack construction and index domains including odd effect offsets, independent bounded indexed data windows, and compare control-flow templates and isolated returns against the whole mapped PRG. A repeated supported exit idiom, concrete call contract or coherent read can support classification. Stop if only hypothetical edit history, unsupported selectors or injecting PC would supply the missing distinction. Review progression checklist separately.
+
+### Resume
+The saved direct/indirect target scan leaves open whether split stack writes feed RTS. Trace each mapped PHA until consumed along direct paths, assuming balanced returning JSRs, and check stack resets, unpaired pops and page-one stores. A return consuming stacked data outside the four known dispatchers warrants checking its producers. Stop at matched saves or known dispatch. Audit the seven candidate indexed operands against the actual initializers. Use the saved terminal samples without replay.

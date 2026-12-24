@@ -1,0 +1,10 @@
+# Commentary uncertainties
+
+Carry forward relevant phase-1 ambiguities as their regions are reviewed.
+
+## Round 1 • pass-001
+
+* The thirteen unknown spans have individual notes in game.asm and review.json. Boundaries and alternate fragment hypotheses are in ../analysis/progress.md. No evidence of execution is inferred from a label.
+* FetchResource, LoadRamRoutine, ReadPayloadPage and CopyChrToRam provide a bounded check for the next investigation. For the CHR spans $367CF..$36890 and $368A2..$36A71 recover the directory bytes copied to CPU $0200 by the $E6E9 entry, with the actual incoming resource selector and PPU cursor. Inspect the directory triplet for each candidate. The first field shifts left and bit 7 selects the RAM path. The following two fields supply the source. One byte is fetched to $0003. For $16 the header means one page starting at $0600, with a final jump through $0002. Compare only the indicated transfer length and watch for overlap with later records before assigning an origin. $F5BD normalizes source addresses in 2 KiB spans. Confirm actual MMC3 slots at each transfer and RAM call, especially for low-window utility calls. A plausible header alone does not prove a live selection or instruction boundaries.
+* Pair 4 LookupPhaseGroup at CPU $92A9 indexes physical $092C3..$092CB as a possible eight-byte run, also currently decoded as fall-through. Its third byte is zero so a blanket unconditional branch inference would be unsafe. Bound $81 on entry and check whether the zero case is possible. The next routine has independent callers at physical $09280 and $094FD. Preserve classification pending that check.
+* Pair 10 conflicting literal control targets are retained. Compare with the pair 12 object handlers only with an independent window contract. RAM names describe common operations and can change role in overlays. Lettered fields sharing an access pattern do not imply a semantic ordering. Slot roles, isolated parameter arrays, command meanings, compressed strings and exact tile consumers remain provisional. Lookup notes use the pass-001 boundary inspection plus the access site, local writes and range of values.
