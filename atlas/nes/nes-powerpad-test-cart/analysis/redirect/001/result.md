@@ -1,0 +1,21 @@
+# Redirect 001 handoff
+
+Pass-001, SHA256 4392b68e3bfde3177ebbd717f48e4c12010ce00b70396b552e76ca3746a0f2da. NROM [0,1,0,1]. [Plan](plan.md), [source](../../../commentary/source/game.asm), [store](../../state.json). Run `python3 analysis/redirect/001/check.py` from workspace. All physical intervals inclusive in hex.
+
+## Complement and independent checks
+
+57 contiguous entries. Unknown [] over 0000–600F. Header 0000–000F data 16. PRG 0010–200F and 2010–400F each code 1257, data 754, padding 6181. CHR 4010–600F image 8192. No added proposals, accepted changes or rejected structural leads. Source review from both vector sets through direct branch and call chains, register constants and raw inclusions found no missing handler, indirect jump, opaque dispatch or unresolved generated gap. Lower copy uses C000–DFFF with local relative branches and upper absolute calls. Physical equality checked, no lower execution inferred. Both FF spans per bank uniform. CHR halves identical and each exactly 256 tiles of 16 bytes. At F000 all nine directory words select records whose count skips end exactly at terminating high-byte zero and the next boundary. Sizes in slot order 59,41,153,115,115,94,23,23,51. No Y wrap. Palette jump and 32-iteration load bracket E121–E140.
+
+## Boundary challenge
+
+[Static discovery gaps](../../pass1.lst) compared with source StartHardware through InitializeDisplay. 20D5–20D8 (E0C5–C8), duplicate 00D5–00D8, weakest case. StartHardware returns before LDX #80. Independent InitializeDisplay entry resets Y and X. LDX supplies TXS directly and RTS immediately pulls low/high at 0181/82, requiring destination minus one there. A JSR from SP 82 could supply them but no such site established. Coherent stack operation at hardware initialization boundary favors self-contained code over four literal bytes or a shorter TXS fragment. No indexed data consumer crosses it. No explicit page-one initialization or indirect jump in source. Valid decoding alone insufficient and duplicate is no independent caller.
+
+2215–2228 and 2233–223C mirror adjacent mask and control writes with complementary masks and exact returns. 2255–227F has a frame byte transfer, absolute JSR to E257 past RTS and bounded digit writes. Subtract 2000 for duplicate ranges. Neither PRG contains literal words for upper entries E0C5/E205/E20F/E223/E245. E257 words occur at 0264 and 2264, both upper-target calls. No branch into those gaps from vector traversal. Static contract holds independently of reachability. A fabricated stack or PC would only replay the instructions, so no forced execution.
+
+## Input and output
+
+SeekSignature tests low nibble F of D4. CheckIdle counts 100 consecutive clear D3 and upper-nibble D4 samples without revalidating the signature. TestLoop checks all eight D4 bits for zero. E4FA saves Buttons to Scratch without restoring it. ROL on PreviousButtons uses bit 7 to skip the first live shift, then bit 6 can suppress B. PollPorts copies the altered Buttons to PreviousButtons before sampling. Thus history can be shifted by zero, one or two bits. [First](../../../traces/attemptAfirst.json) and [press](../../../traces/attemptApress.json) both show 80/00 at 0A/0B during held A. These are artificial visits.
+
+[Protocol and audio references](../../gameplay.md) checked against PollPorts, ProcessContactEdges, E4B4–CB and ConfigurePulses. Reversing D3 serial order for right shifts and keeping first four D4 samples for left shifts gives B row-major positions 7,11,10,6,9,5,1,2,4,3,12,8. Exactly reproduced by attribute offsets starting D9 with stride eight and four cells per row. A holes produce 0550 preset. Standard NES contact release predicts falling credit. Pulse one length write on rise cannot reload while 4015=AA. Pulse two remains enabled on fall. Physical pad and audio not tested.
+
+[Scenarios](../../scenarios.json) already cover both result screens, side changes and disconnect. CheckProgress returns to the NMI update path after each result, no further stage or ending selector. No meaningful progression bypass left. [NES-01](../../toolkit-issues.md) prevents direct pad testing. Another injection bypasses the same serial path and gives no structural discrimination. No new toolkit issues. No actionable redirect lead remains. Coordinator editorial review pending.

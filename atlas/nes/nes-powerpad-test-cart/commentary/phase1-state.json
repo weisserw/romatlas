@@ -1,0 +1,1001 @@
+{
+  "format": "romatlas-nes-map",
+  "version": 1,
+  "image_sha256": "4392b68e3bfde3177ebbd717f48e4c12010ce00b70396b552e76ca3746a0f2da",
+  "image_size": 24592,
+  "regions": [
+    {
+      "id": 1,
+      "offset": 0,
+      "length": 16,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "CartridgeHeader",
+      "comment": "",
+      "evidence": "iNES signature and size fields locate 16 KiB NROM PRG and 8 KiB CHR without trainer.",
+      "views": []
+    },
+    {
+      "id": 2,
+      "offset": 16,
+      "length": 197,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "Copy_ResetTest",
+      "comment": "",
+      "evidence": "Exact duplicated PRG block. Reset and NMI vectors seed initialization, pad polling and register-preserving interrupt paths. Calls and conditional branches stay instruction aligned. Absolute references still resolve into bank 1.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 49152,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "offset": 213,
+      "length": 4,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "Copy_RestoreStack80",
+      "comment": "",
+      "evidence": "Exact duplicated PRG block. Isolated stack switch between initialization returns. LDX immediate feeds TXS then RTS would consume a prearranged return at $0181/2. No caller established. Absolute references still resolve into bank 1.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 49349,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "offset": 217,
+      "length": 88,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "Copy_InitializeDisplay",
+      "comment": "",
+      "evidence": "Exact duplicated PRG block. Reset calls RAM and PPU loops. Palette copy jumps across literal bytes to RTS. Absolute references still resolve into bank 1.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 49353,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "offset": 305,
+      "length": 32,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "Copy_TestPalette",
+      "comment": "",
+      "evidence": "Exact duplicated PRG block. E113 reads 32 bytes by X into PPUDATA at $3F00. Absolute references still resolve into bank 1.",
+      "views": []
+    },
+    {
+      "id": 6,
+      "offset": 337,
+      "length": 196,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "Copy_PaletteDone",
+      "comment": "",
+      "evidence": "Exact duplicated PRG block. Palette return and reset-reachable attribute, sound, tile stream and mask helpers ending at RTS. Absolute references still resolve into bank 1.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 49473,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "offset": 533,
+      "length": 20,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "Copy_EnableSprites",
+      "comment": "",
+      "evidence": "Exact duplicated PRG block. Paired PPUMASK shadow bit 4 set and clear helpers match neighboring background controls. No caller established. Absolute references still resolve into bank 1.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 49669,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "offset": 553,
+      "length": 10,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "Copy_EnableNmi",
+      "comment": "",
+      "evidence": "Exact duplicated PRG block. JSR from E055 sets bit 7 in PPUCTRL and its shadow. Absolute references still resolve into bank 1.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 49689,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "offset": 563,
+      "length": 10,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "Copy_DisableNmi",
+      "comment": "",
+      "evidence": "Exact duplicated PRG block. Complementary PPUCTRL bit 7 clear and mirror with RTS. Caller unknown. Absolute references still resolve into bank 1.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 49699,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "offset": 573,
+      "length": 24,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "Copy_ClearScroll",
+      "comment": "",
+      "evidence": "Exact duplicated PRG block. Reset and side selection call scroll and mask setup. Separate RTS boundaries. Absolute references still resolve into bank 1.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 49709,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "offset": 597,
+      "length": 43,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "Copy_WriteFrameHex",
+      "comment": "",
+      "evidence": "Exact duplicated PRG block. Sets PPU address $2328, passes NMI count via $0E to local JSR $E257. Both nibbles offset by tile $30 to PPUDATA. No caller established. Absolute references still resolve into bank 1.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 49733,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "offset": 640,
+      "length": 580,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "Copy_SelectSideA",
+      "comment": "",
+      "evidence": "Exact duplicated PRG block. Reset and NMI paths reach both display setups, serial reads, edge processing, mask updates and completion stream calls. All exits balanced. Absolute references still resolve into bank 1.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 49776,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "offset": 1220,
+      "length": 12,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "Copy_SideBCells",
+      "comment": "",
+      "evidence": "Exact duplicated PRG block. E398 supplies Y=0..11 to edge handlers for low attribute addresses in $23xx. Side A skips zero entries. Absolute references still resolve into bank 1.",
+      "views": []
+    },
+    {
+      "id": 14,
+      "offset": 1232,
+      "length": 12,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "Copy_SideACells",
+      "comment": "",
+      "evidence": "Exact duplicated PRG block. E398 supplies Y=0..11 to edge handlers for low attribute addresses in $23xx. Side A skips zero entries. Absolute references still resolve into bank 1.",
+      "views": []
+    },
+    {
+      "id": 15,
+      "offset": 1290,
+      "length": 85,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "Copy_SelectSideByButton",
+      "comment": "",
+      "evidence": "Exact duplicated PRG block. Main loop calls button edge tests and prompt erasure. NMI edge handlers call two short pulse writes. Absolute references still resolve into bank 1.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 50426,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "offset": 1375,
+      "length": 59,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "Copy_Banner",
+      "comment": "",
+      "evidence": "Exact duplicated PRG block. F000 selects this E1CC stream of PPU address pairs, lengths and tile runs ending at a zero address high byte. Absolute references still resolve into bank 1.",
+      "views": []
+    },
+    {
+      "id": 17,
+      "offset": 1434,
+      "length": 41,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "Copy_SideLabels",
+      "comment": "",
+      "evidence": "Exact duplicated PRG block. F002 selects this E1CC stream of PPU address pairs, lengths and tile runs ending at a zero address high byte. Absolute references still resolve into bank 1.",
+      "views": []
+    },
+    {
+      "id": 18,
+      "offset": 1475,
+      "length": 153,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "Copy_PadFrame",
+      "comment": "",
+      "evidence": "Exact duplicated PRG block. F004 selects this E1CC stream of PPU address pairs, lengths and tile runs ending at a zero address high byte. Absolute references still resolve into bank 1.",
+      "views": []
+    },
+    {
+      "id": 19,
+      "offset": 1628,
+      "length": 115,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "Copy_SideBLayout",
+      "comment": "",
+      "evidence": "Exact duplicated PRG block. F006 selects this E1CC stream of PPU address pairs, lengths and tile runs ending at a zero address high byte. Absolute references still resolve into bank 1.",
+      "views": []
+    },
+    {
+      "id": 20,
+      "offset": 1743,
+      "length": 115,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "Copy_SideALayout",
+      "comment": "",
+      "evidence": "Exact duplicated PRG block. F008 selects this E1CC stream of PPU address pairs, lengths and tile runs ending at a zero address high byte. Absolute references still resolve into bank 1.",
+      "views": []
+    },
+    {
+      "id": 21,
+      "offset": 1858,
+      "length": 94,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "Copy_ConnectPrompt",
+      "comment": "",
+      "evidence": "Exact duplicated PRG block. F00A selects this E1CC stream of PPU address pairs, lengths and tile runs ending at a zero address high byte. Absolute references still resolve into bank 1.",
+      "views": []
+    },
+    {
+      "id": 22,
+      "offset": 1244,
+      "length": 23,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "Copy_SideAResult",
+      "comment": "",
+      "evidence": "Exact duplicated PRG block. F00C selects this E1CC stream of PPU address pairs, lengths and tile runs ending at a zero address high byte. Absolute references still resolve into bank 1.",
+      "views": []
+    },
+    {
+      "id": 23,
+      "offset": 1267,
+      "length": 23,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "Copy_SideBResult",
+      "comment": "",
+      "evidence": "Exact duplicated PRG block. F00E selects this E1CC stream of PPU address pairs, lengths and tile runs ending at a zero address high byte. Absolute references still resolve into bank 1.",
+      "views": []
+    },
+    {
+      "id": 24,
+      "offset": 1952,
+      "length": 51,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "Copy_ButtonPrompts",
+      "comment": "",
+      "evidence": "Exact duplicated PRG block. F010 selects this E1CC stream of PPU address pairs, lengths and tile runs ending at a zero address high byte. Absolute references still resolve into bank 1.",
+      "views": []
+    },
+    {
+      "id": 25,
+      "offset": 2003,
+      "length": 2109,
+      "kind": "Padding",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "Copy_ScreenFill",
+      "comment": "",
+      "evidence": "Exact duplicated PRG block. Uniform $FF gap between complete objects at aligned address or vector boundary. No control transfers or reads identified. Absolute references still resolve into bank 1.",
+      "views": []
+    },
+    {
+      "id": 26,
+      "offset": 4130,
+      "length": 4072,
+      "kind": "Padding",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "Copy_VectorFill",
+      "comment": "",
+      "evidence": "Exact duplicated PRG block. Uniform $FF gap between complete objects at aligned address or vector boundary. No control transfers or reads identified. Absolute references still resolve into bank 1.",
+      "views": []
+    },
+    {
+      "id": 27,
+      "offset": 4112,
+      "length": 18,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "Copy_ScreenPointers",
+      "comment": "",
+      "evidence": "Exact duplicated PRG block. Nine little-endian pairs explicitly loaded by X/Y wrappers for E1CC. All nine streams parse to exact terminators. Absolute references still resolve into bank 1.",
+      "views": []
+    },
+    {
+      "id": 28,
+      "offset": 8202,
+      "length": 6,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "Copy_InterruptVectors",
+      "comment": "",
+      "evidence": "Exact duplicated PRG block. NMI $E06E, reset and IRQ $E000 at hardware vector offsets in bank 1. Only upper copy serves hardware. Absolute references still resolve into bank 1.",
+      "views": []
+    },
+    {
+      "id": 29,
+      "offset": 8208,
+      "length": 197,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ResetTest",
+      "comment": "",
+      "evidence": "Reset and NMI vectors seed initialization, pad polling and register-preserving interrupt paths. Calls and conditional branches stay instruction aligned.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 57344,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 30,
+      "offset": 8405,
+      "length": 4,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "RestoreStack80",
+      "comment": "",
+      "evidence": "Isolated stack switch between initialization returns. LDX immediate feeds TXS then RTS would consume a prearranged return at $0181/2. No caller established.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 57541,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 31,
+      "offset": 8409,
+      "length": 88,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "InitializeDisplay",
+      "comment": "",
+      "evidence": "Reset calls RAM and PPU loops. Palette copy jumps across literal bytes to RTS.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 57545,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 32,
+      "offset": 8497,
+      "length": 32,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "TestPalette",
+      "comment": "",
+      "evidence": "E113 reads 32 bytes by X into PPUDATA at $3F00.",
+      "views": []
+    },
+    {
+      "id": 33,
+      "offset": 8529,
+      "length": 196,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "PaletteDone",
+      "comment": "",
+      "evidence": "Palette return and reset-reachable attribute, sound, tile stream and mask helpers ending at RTS.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 57665,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 34,
+      "offset": 8725,
+      "length": 20,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "EnableSprites",
+      "comment": "",
+      "evidence": "Paired PPUMASK shadow bit 4 set and clear helpers match neighboring background controls. No caller established.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 57861,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 35,
+      "offset": 8745,
+      "length": 10,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "EnableNmi",
+      "comment": "",
+      "evidence": "JSR from E055 sets bit 7 in PPUCTRL and its shadow.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 57881,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 36,
+      "offset": 8755,
+      "length": 10,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "DisableNmi",
+      "comment": "",
+      "evidence": "Complementary PPUCTRL bit 7 clear and mirror with RTS. Caller unknown.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 57891,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 37,
+      "offset": 8765,
+      "length": 24,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ClearScroll",
+      "comment": "",
+      "evidence": "Reset and side selection call scroll and mask setup. Separate RTS boundaries.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 57901,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 38,
+      "offset": 8789,
+      "length": 43,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "WriteFrameHex",
+      "comment": "",
+      "evidence": "Sets PPU address $2328, passes NMI count via $0E to local JSR $E257. Both nibbles offset by tile $30 to PPUDATA. No caller established.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 57925,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 39,
+      "offset": 8832,
+      "length": 580,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "SelectSideA",
+      "comment": "",
+      "evidence": "Reset and NMI paths reach both display setups, serial reads, edge processing, mask updates and completion stream calls. All exits balanced.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 57968,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 40,
+      "offset": 9412,
+      "length": 12,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "SideBCells",
+      "comment": "",
+      "evidence": "E398 supplies Y=0..11 to edge handlers for low attribute addresses in $23xx. Side A skips zero entries.",
+      "views": []
+    },
+    {
+      "id": 41,
+      "offset": 9424,
+      "length": 12,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "SideACells",
+      "comment": "",
+      "evidence": "E398 supplies Y=0..11 to edge handlers for low attribute addresses in $23xx. Side A skips zero entries.",
+      "views": []
+    },
+    {
+      "id": 42,
+      "offset": 9482,
+      "length": 85,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "SelectSideByButton",
+      "comment": "",
+      "evidence": "Main loop calls button edge tests and prompt erasure. NMI edge handlers call two short pulse writes.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 58618,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 43,
+      "offset": 9567,
+      "length": 59,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "Banner",
+      "comment": "",
+      "evidence": "F000 selects this E1CC stream of PPU address pairs, lengths and tile runs ending at a zero address high byte.",
+      "views": []
+    },
+    {
+      "id": 44,
+      "offset": 9626,
+      "length": 41,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "SideLabels",
+      "comment": "",
+      "evidence": "F002 selects this E1CC stream of PPU address pairs, lengths and tile runs ending at a zero address high byte.",
+      "views": []
+    },
+    {
+      "id": 45,
+      "offset": 9667,
+      "length": 153,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "PadFrame",
+      "comment": "",
+      "evidence": "F004 selects this E1CC stream of PPU address pairs, lengths and tile runs ending at a zero address high byte.",
+      "views": []
+    },
+    {
+      "id": 46,
+      "offset": 9820,
+      "length": 115,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "SideBLayout",
+      "comment": "",
+      "evidence": "F006 selects this E1CC stream of PPU address pairs, lengths and tile runs ending at a zero address high byte.",
+      "views": []
+    },
+    {
+      "id": 47,
+      "offset": 9935,
+      "length": 115,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "SideALayout",
+      "comment": "",
+      "evidence": "F008 selects this E1CC stream of PPU address pairs, lengths and tile runs ending at a zero address high byte.",
+      "views": []
+    },
+    {
+      "id": 48,
+      "offset": 10050,
+      "length": 94,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ConnectPrompt",
+      "comment": "",
+      "evidence": "F00A selects this E1CC stream of PPU address pairs, lengths and tile runs ending at a zero address high byte.",
+      "views": []
+    },
+    {
+      "id": 49,
+      "offset": 9436,
+      "length": 23,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "SideAResult",
+      "comment": "",
+      "evidence": "F00C selects this E1CC stream of PPU address pairs, lengths and tile runs ending at a zero address high byte.",
+      "views": []
+    },
+    {
+      "id": 50,
+      "offset": 9459,
+      "length": 23,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "SideBResult",
+      "comment": "",
+      "evidence": "F00E selects this E1CC stream of PPU address pairs, lengths and tile runs ending at a zero address high byte.",
+      "views": []
+    },
+    {
+      "id": 51,
+      "offset": 10144,
+      "length": 51,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ButtonPrompts",
+      "comment": "",
+      "evidence": "F010 selects this E1CC stream of PPU address pairs, lengths and tile runs ending at a zero address high byte.",
+      "views": []
+    },
+    {
+      "id": 52,
+      "offset": 10195,
+      "length": 2109,
+      "kind": "Padding",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ScreenFill",
+      "comment": "",
+      "evidence": "Uniform $FF gap between complete objects at aligned address or vector boundary. No control transfers or reads identified.",
+      "views": []
+    },
+    {
+      "id": 53,
+      "offset": 12322,
+      "length": 4072,
+      "kind": "Padding",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "VectorFill",
+      "comment": "",
+      "evidence": "Uniform $FF gap between complete objects at aligned address or vector boundary. No control transfers or reads identified.",
+      "views": []
+    },
+    {
+      "id": 54,
+      "offset": 12304,
+      "length": 18,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ScreenPointers",
+      "comment": "",
+      "evidence": "Nine little-endian pairs explicitly loaded by X/Y wrappers for E1CC. All nine streams parse to exact terminators.",
+      "views": []
+    },
+    {
+      "id": 55,
+      "offset": 16394,
+      "length": 6,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "InterruptVectors",
+      "comment": "",
+      "evidence": "NMI $E06E, reset and IRQ $E000 at hardware vector offsets in bank 1. Only upper copy serves hardware.",
+      "views": []
+    },
+    {
+      "id": 56,
+      "offset": 16400,
+      "length": 4096,
+      "kind": "Image",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "LowerPatterns",
+      "comment": "",
+      "evidence": "Matching 256-tile pattern tables with paired eight-byte bitplanes. PPUCTRL selects upper table for background text and pad diagrams.",
+      "views": []
+    },
+    {
+      "id": 57,
+      "offset": 20496,
+      "length": 4096,
+      "kind": "Image",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "BackgroundPatterns",
+      "comment": "",
+      "evidence": "Matching 256-tile pattern tables with paired eight-byte bitplanes. PPUCTRL selects upper table for background text and pad diagrams.",
+      "views": []
+    }
+  ],
+  "next_id": 58
+}

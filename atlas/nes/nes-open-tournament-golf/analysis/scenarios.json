@@ -1,0 +1,94 @@
+[
+ {
+  "pass": 1,
+  "milestone": "Title",
+  "status": "visited",
+  "route": "Cold start with empty debugger saves. Tokens are frame counts followed by optional comma-separated held buttons, otherwise release all, port 1. Each step 90000000 ticks maximum, timeout 90000 ms. Trace capacity zero, brackets mark traced windows, otherwise off. Clear aggregates before branches. Independent traced startup [180] timed out at 172 frames and 5143534 cycles, bank slots 24,25,30,31. Use 172 frames for approximate replay, saved roots are authoritative. Normal route 300 5,start 80 to menu frame 385, save menu.",
+  "result": "Title then mode selection",
+  "evidence": "boot1.json"
+ },
+ {
+  "milestone": "US Stroke Play",
+  "status": "visited",
+  "route": "menu [4,a 15] 35 4,a 35 4,a 35 4,a 70 5,a 100 5,a 80 5,a 80 5,a 80 5,a 120 [15] 70 [42] 85 4,a 40 4,a 15 4,a 14 4,a 35 [14] 50 95 4,a 22 4,a 20 4,a 25 [4,a 20 4,a 19 4,a] 95",
+  "result": "One player US hole 1 par 4, swing and flight display, shot count 1 at frame 1792.",
+  "evidence": "play1.json"
+ },
+ {
+  "milestone": "Training UK 18",
+  "status": "visited",
+  "route": "menu 4,up 15 4,a 60 4,up 8 4,up 8 4,up 8 4,a 55 4,down 10 4,left 10 30 4,down 15 4,right 14 4,right 14. Save training1.snapshot frame 676. [4,a 12] 165 4,a 105 4,right 8 4,a 45",
+  "result": "UK 18 par 4 460 yards, aimed and opened club selector.",
+  "evidence": "later1.json"
+ },
+ {
+  "milestone": "Training US 9 artificial",
+  "status": "visited",
+  "route": "Restore training1.snapshot banks 28,29,30,31. Write internal RAM 0728..072A hex 01 01 08. [4,a 6] 165 4,a 100 4,up 10 4,a 50",
+  "result": "US 9 par 4 410 yards, 3W club display. Hole index at 072A confirmed. Course was US despite writing 01.",
+  "evidence": "patch1.json"
+ },
+ {
+  "milestone": "Training Japan 18",
+  "status": "visited",
+  "route": "Restore training1.snapshot 4,left 16 4,a 175 4,a 100 4,left 15",
+  "result": "JP18 par 5 605 yards, swing display",
+  "evidence": "training1.snapshot and frame 998 observation"
+ },
+ {
+  "milestone": "US Tournament",
+  "status": "visited",
+  "route": "menu 4,down 12 4,down 12 4,a 65 4,a 65 4,a 65 4,a 95 4,a 90 4,a 90 4,a 145 4,a 140 4,a 120. Save tour1.snapshot frame 1328. Test 4,start 80. Separately restore tee and patch RAM 94,95 to 11,11 hex then [4,select 5] 55.",
+  "result": "18-hole tournament introduction, tee, interrupt prompt. Patched options showed scorecard, green, lie, course, replay, leader board and exit. No Give Up.",
+  "evidence": "tour1.snapshot"
+ },
+ {
+  "milestone": "Tournament round end artificial",
+  "status": "visited",
+  "route": "Restore tour1.snapshot banks 26,27,30,31 release all, one operation to CD7D instruction boundary. RAM 94,95 hex 11,11 then PC 84B7 stack FF. Clear trace. [22] 100 [4,a 11] 95 4,a 105 4,a 75 4,a 85 4,a 85 4,a 100 4,a 70 4,a 90 4,a 90 4,a 130 [4,a 12] 80 4,a 120",
+  "result": "Counters 00 12, scorecard with skipped scores, signing dialogue, award of $1500 frame 2426 and title frame 2646. No claim of valid scoring or normal completion.",
+  "evidence": "finish1.json, end1.json, award1.json (cumulative), award1.ppm"
+ },
+ {
+  "milestone": "Match Play and alternate prizes",
+  "status": "deferred",
+  "route": "Select in Match per manual",
+  "result": "Distinct concession logic possible. Repeated training selections shared most fetches. Prioritize mode dispatch research before further long replay.",
+  "evidence": "gameplay.md"
+ },
+ {
+  "milestone": "Match concession",
+  "status": "visited",
+  "route": "Cold 300 5,start 80 4,down 12 4,a 65 4,a 65 4,a 65 1 4,a 95 4,a 90 4,a 90 4,a 145 4,a 140 4,a 120. Tee frame 1313. 4,select 55 4,up 15 4,up 15 4,a 45 75 (returned to tee). 4,select 65 then five repetitions 4,down 14 then 4,a 85 4,a 120. Trace off. Same frame limits as pass 1.",
+  "result": "Natural menu mode 4. Give Up prompt default Yes, then Luigi wins hole and Mario is one down frame 1906.",
+  "evidence": "gameplay.md and redirect/r1/report.md"
+ },
+ {
+  "milestone": "Artificial putting",
+  "status": "visited",
+  "route": "Import tour1.snapshot 26,27,30,31, release, one operation to CD7D. RAM address 0111 hex bytes 02 00 08 80 64 5B 88 80 53 F2 00 then PC 827F stack FF. 105 4,left 8 4,a 35 4,a 24 4,a 18 4,a 80. Separate identical restore and patch with only first 4 frames traced.",
+  "result": "Player 0 status 2 and position two Y units below target, loaded via 86C8. EDBC produced C9=6, green and PT at 1433 and shot count 1 frame 1618. First attempt using offset instead of address actually edited RAM 0000..000A and left tee position unchanged, discarded via restore.",
+  "evidence": "redirect/r1/put.json and gameplay.md"
+ },
+ {
+  "milestone": "Artificial staff credits and Thanks",
+  "status": "visited",
+  "route": "After put trace emulator.reset, trace off. 300 5,start 80, save and restore menu. 4,down 12 4,a 65 4,a 65 4,a 65. One operation to 95B6 frame 608 page slots 24,25,30,31. Save course. PC A7D3 stack FA retains D3AE stacked bank wrapper. 160 4,a 125 200. Save credit. RAM 06E7 hex C2 BE, 70 207 70 4,a 65.",
+  "result": "A7D3 sets 070B then A940 chooses BC7D. Staff intro then Executive Producer frame 1097. Skip to BEC2, 070A=0D then FF, Thanks frame 1444 and clubhouse exterior after A. No claim of valid prize or all names displayed.",
+  "evidence": "redirect/r1/credit.ppm, redirect/r1/thanks.ppm, redirect/r1/report.md"
+ },
+ {
+  "milestone": "Other award variants",
+  "status": "deferred",
+  "route": "9:B0D7 prize threshold and 12:A7BF sequence",
+  "result": "Rank and awards paths proposed statically and representative awards and staff already visited. Further variant selection repeats the interpreter.",
+  "evidence": "redirect/r1/report.md"
+ },
+ {
+  "milestone": "Staff introduction from title",
+  "status": "visited",
+  "route": "Clean 300 neutral, 144 B+Select+Right together, 145 neutral, 4 A, 150 neutral. No edits. Trace frames 425–438.",
+  "result": "Staff invitation frame 743. Eight hits on 12:8135. Natural introduction only.",
+  "evidence": "redirect/r2/report.md, redirect/r2/title.json, redirect/r2/title.ppm"
+ }
+]

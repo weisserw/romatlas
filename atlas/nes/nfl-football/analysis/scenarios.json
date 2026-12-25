@@ -1,0 +1,71 @@
+[
+  {
+    "milestone": "NFL opening",
+    "status": "visited",
+    "route": "Fresh emulator.start, enabled zero-capacity trace. 15 frames. Independent from menu run.",
+    "evidence": "d1start.json",
+    "result": "927 physical opcode starts."
+  },
+  {
+    "milestone": "Title to game and league selection",
+    "status": "visited",
+    "route": "Fresh emulator.start with tracing off and no buttons for 749 frames, 50 CPU operations, then 3 frames. Start 5, release 340. A 5, release 35, Start 5, release 40. From here use buttons list on port 1 and clear with [] between segments. Earlier exploratory single button/pressed parameters were ignored by this adapter, equivalent to empty list.",
+    "result": "NFL shield, game type, player 1 league. Frame 1182. All frame segments here and below have max_operations 100000000 and timeout_ms 60000. Default unmarked inputs released.",
+    "evidence": "gameplay.md, d1.py"
+  },
+  {
+    "milestone": "Team selection",
+    "status": "visited",
+    "route": "Continue with trace on capacity 0, repeat (Start 5, release 32) four times. Trace off at 1330.",
+    "result": "Computer team select. 1560 physical starts.",
+    "evidence": "d1menu.json"
+  },
+  {
+    "milestone": "Coin and kickoff",
+    "status": "visited",
+    "route": "Continue using frames,button,... tokens per d1.py. 5,start 60 5,start 80 5,a 60 [board] 10,start 50 8,a 65 8,a 55 10,a 20 10,start 40 10,a 80 120 15,a 35 10,b 75 10,a 85 85 15,a 55 15,b 60 [field]. Clear trace and enable capacity 0. 6,a,right. Trace off. 80,right 40,a 90,right [live].",
+    "result": "Bills vs Falcons. Q1 CPU bank 4 at frame 2491 field lineup. 1351 starts sampled. Live moving players, ball and 14:56 clock at 2707. Save clean snapshot live here. No RAM edits.",
+    "evidence": "d1kick.json, gameplay.md"
+  },
+  {
+    "milestone": "Final score",
+    "status": "visited",
+    "route": "Load live, buttons [], clear trace. Context [8,9,14,15]. emulator.memory.write space ram $81=[18,4] decimal and $85=[0,0,0,0]. Enable trace capacity 0 for 8 frames, disable, 155 frames. Continue 110 6,start 10.",
+    "result": "Artificial. 1651 opcode starts sampled. $82 became 5 and terminal score Falcons 0 Bills 0 with replay prompt visible at 2870. Start attempted after hold, subsequent restart not confirmed.",
+    "evidence": "d1finish.json, investigation.md"
+  },
+  {
+    "milestone": "Halftime and third quarter",
+    "status": "visited",
+    "route": "Load live, buttons [], clear trace. Context [8,9,14,15]. emulator.memory.write space ram $81=[18,2] decimal and $85=[0,0,0,0]. Trace off 132 frames, enabled capacity 0 for 5 frames, disable. 80 220 10,start 90 10,a 70.",
+    "result": "Artificial. 1068 starts sampled including transition to [2,3,14,15] at $CBE9, second half scoreboard and reversed kickoff at frame 3324.",
+    "evidence": "d1half.json, investigation.md"
+  },
+  {
+    "milestone": "Other game types",
+    "status": "deferred",
+    "route": "Branch at game type or let first kickoff finish.",
+    "result": "Ordinary scrimmage reached below. Alternate rules deferred as no distinct later campaign or connection to remaining gaps established.",
+    "evidence": "investigation.md"
+  },
+  {
+    "milestone": "Boss or campaign progression",
+    "status": "unavailable",
+    "result": "Single football match ends with replay prompt. No separate campaign apparent.",
+    "evidence": "gameplay.md"
+  },
+  {
+    "milestone": "First down defensive revision and live scrimmage",
+    "route": "redirect/r1-cuts/route.py. Natural live route then 11 x 120 released frames, 4 B+Right, 3 released, 4 A+Up, 3 released, 4 A+Up, 285 released, 12 Right+A, 40 released. Trace only 18 chord frames. Correction for script replay: insert six additional released 120-frame steps before the chord to match route.log.",
+    "status": "visited",
+    "result": "State $27 at 4027, $AA becomes $10 then $18. $A2 changes FF to 1C. State $28 then $07, down 1 and 14:12 at 4382.",
+    "evidence": "redirect/r1-cuts/{route.log,chord.json,revised.png,down.png}"
+  },
+  {
+    "milestone": "Return from final score to game type",
+    "status": "visited",
+    "route": "d2replay.py uses route.py through 2707 plus five 120 waits, earlier chords and movement per d2replay.log. Save scrimmage at 3662 [8,9,14,15]. RAM $81=[18,4] decimal $85=[0,0,0,0]. Released 200 220 70. Trace clear, capacity zero for 6,start 8 then trace off 135 released. Restore snapshot, release.",
+    "result": "Artificial. Quarter 5, Start led to game type screen at 4301. 1068 starts, 222 new relative to d1 and chord.",
+    "evidence": "d2replay.log, d2return.json, d2return.png"
+  }
+]

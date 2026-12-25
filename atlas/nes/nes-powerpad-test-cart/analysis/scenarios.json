@@ -1,0 +1,72 @@
+[
+  {
+    "milestone": "Connection",
+    "status": "visited",
+    "route": "NTSC NROM [0,1,0,1] from reset. Port 1 neutral 7 frames, A+Start 2, neutral 2, one operation. Save idle. Each step limited to 2000000 CPU ticks and 30000 ms.",
+    "result": "Prompt and polling. 182 instruction starts. No pad signature.",
+    "evidence": [
+      "visit.py",
+      "../traces/connect.json"
+    ]
+  },
+  {
+    "milestone": "Physical pad handshake",
+    "status": "unavailable",
+    "route": "Standard controller in both ports",
+    "result": "No D3/D4 pad support. No campaign or credits in this service application.",
+    "evidence": [
+      "visit.py",
+      "../traces/connect.json"
+    ]
+  },
+  {
+    "milestone": "Late A sample",
+    "status": "attempted",
+    "route": "Restore idle, clear trace, hold a, set PC E040 stack FD at operation boundary, step 2 frames and one operation, release. RAM 06..09 hex AF F0 00 00, step frame and operation then 00 0F AF F0 and step frame.",
+    "result": "Too late. Returned to connection poll. Replaced with PC-synchronized sample.",
+    "evidence": [
+      "visit.py",
+      "../traces/sideARelease.json"
+    ]
+  },
+  {
+    "milestone": "Side A press, release and result",
+    "status": "visited",
+    "route": "Artificial. Restore idle, clear trace, hold a, set PC E040 stack FD to take connection-success continuation. At three consecutive E05E stops after serial reads (max 14000 operations each) write RAM 06..09 hex 00 0F 00 0F then AF FF 00 0F then 00 0F AF F0. Release button at second stop. Step one frame after each write. Then up to 7000 operations to E058.",
+    "result": "Completion FF 0F at 12/13 and tiles at PPU 2196. Intermediate captures attemptAfirst, press and release.",
+    "evidence": [
+      "visit.py",
+      "../traces/attemptAresult.json"
+    ]
+  },
+  {
+    "milestone": "Late B sample",
+    "status": "attempted",
+    "route": "Restore idle, clear trace, hold b, set PC E040 stack FD at operation boundary, step 2 frames and one operation, release. RAM 06..09 hex FF F0 00 00, step frame and operation then 00 0F FF F0 and step frame.",
+    "result": "Too late. Returned to connection poll. Replaced with PC-synchronized sample.",
+    "evidence": [
+      "visit.py",
+      "../traces/sideBRelease.json"
+    ]
+  },
+  {
+    "milestone": "Side B press, release and result",
+    "status": "visited",
+    "route": "Artificial. Restore idle, clear trace, hold b, set PC E040 stack FD to take connection-success continuation. At three consecutive E05E stops after serial reads (max 14000 operations each) write RAM 06..09 hex 00 0F 00 0F then FF FF 00 0F then 00 0F FF F0. Release button at second stop. Step one frame after each write. Then up to 7000 operations to E058.",
+    "result": "Completion FF 0F at 14/15 and tiles at PPU 2296. Intermediate captures attemptBfirst, press and release.",
+    "evidence": [
+      "visit.py",
+      "../traces/attemptBresult.json"
+    ]
+  },
+  {
+    "milestone": "Back to B and disconnect",
+    "status": "visited",
+    "route": "From artificial A result at E058 write 40 00 at RAM 0A..0B. Neutral one frame.",
+    "result": "Side flag cleared, B layout selected, then reset wait E0B3.",
+    "evidence": [
+      "visit.py",
+      "../traces/backToB.json"
+    ]
+  }
+]

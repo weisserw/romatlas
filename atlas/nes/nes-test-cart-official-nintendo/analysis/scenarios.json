@@ -1,0 +1,155 @@
+[
+  {
+    "id": "D1",
+    "route": "Sequential from cold start. NTSC fixed NROM slots 0,1,2,3. Snapshot switch at 495, no restore or edits. 15M CPU ticks / 30 seconds per segment. Empty buttons release.",
+    "status": "visited",
+    "milestones": [
+      {
+        "milestone": "Title",
+        "status": "visited",
+        "port1": "",
+        "port2": "",
+        "held_frames": 0,
+        "release_both_frames": 40,
+        "trace_first_frames": 4,
+        "result": "Initial border and title"
+      },
+      {
+        "milestone": "Video RAM",
+        "status": "visited",
+        "port1": "a",
+        "port2": "",
+        "held_frames": 5,
+        "release_both_frames": 200,
+        "trace_first_frames": 5,
+        "result": "$8A68 test then VIDEO RAM TEST / U4"
+      },
+      {
+        "milestone": "Work RAM",
+        "status": "visited",
+        "port1": "a",
+        "port2": "",
+        "held_frames": 5,
+        "release_both_frames": 200,
+        "trace_first_frames": 5,
+        "result": "WORK RAM TEST / U1"
+      },
+      {
+        "milestone": "Controller switches",
+        "status": "visited",
+        "port1": "a",
+        "port2": "",
+        "held_frames": 5,
+        "release_both_frames": 40,
+        "trace_first_frames": 5,
+        "result": "CONTROLLER SW TEST and A+B prompt"
+      },
+      {
+        "milestone": "Both ports",
+        "status": "visited",
+        "port1": "start select",
+        "port2": "left b",
+        "held_frames": 5,
+        "release_both_frames": 20,
+        "trace_first_frames": 2,
+        "result": "Still in switch test, $E4=$42 at frame 500"
+      },
+      {
+        "milestone": "Object display",
+        "status": "visited",
+        "port1": "a b",
+        "port2": "",
+        "held_frames": 5,
+        "release_both_frames": 20,
+        "trace_first_frames": 5,
+        "result": "OBJ TEST, origins $4060 / $6060"
+      },
+      {
+        "milestone": "Object motion",
+        "status": "visited",
+        "port1": "right",
+        "port2": "",
+        "held_frames": 5,
+        "release_both_frames": 20,
+        "trace_first_frames": 3,
+        "result": "Both X values $60 to $6F"
+      },
+      {
+        "milestone": "Swatches 1",
+        "status": "visited",
+        "port1": "a",
+        "port2": "",
+        "held_frames": 5,
+        "release_both_frames": 24,
+        "trace_first_frames": 5,
+        "result": "Tile runs 00/01 and advance prompt"
+      },
+      {
+        "milestone": "Swatches 2",
+        "status": "visited",
+        "port1": "a",
+        "port2": "",
+        "held_frames": 5,
+        "release_both_frames": 24,
+        "trace_first_frames": 5,
+        "result": "Same pattern with second palette path"
+      },
+      {
+        "milestone": "Swatches 3",
+        "status": "visited",
+        "port1": "a",
+        "port2": "",
+        "held_frames": 5,
+        "release_both_frames": 24,
+        "trace_first_frames": 5,
+        "result": "Same pattern with third palette path"
+      },
+      {
+        "milestone": "Grid",
+        "status": "visited",
+        "port1": "a",
+        "port2": "",
+        "held_frames": 5,
+        "release_both_frames": 24,
+        "trace_first_frames": 5,
+        "result": "$A9 run at PPU $2080"
+      },
+      {
+        "milestone": "Terminal",
+        "status": "visited",
+        "port1": "a",
+        "port2": "",
+        "held_frames": 5,
+        "release_both_frames": 24,
+        "trace_first_frames": 5,
+        "result": "END OF TEST and $AC run"
+      },
+      {
+        "milestone": "Restart",
+        "status": "visited",
+        "port1": "a",
+        "port2": "",
+        "held_frames": 5,
+        "release_both_frames": 24,
+        "trace_first_frames": 5,
+        "result": "Title border returns"
+      }
+    ],
+    "evidence": [
+      "route1.py",
+      "play1.py",
+      "route1.log",
+      "fetch1.json"
+    ]
+  },
+  {
+    "id": "D1-other",
+    "milestone": "Levels, encounters, bosses, credits",
+    "status": "unavailable",
+    "reason": "Diagnostic cartridge main sequence $8370-$86D0 loops to title after END OF TEST. No difficult progression requiring artificial state.",
+    "evidence": [
+      "route1.log",
+      "../generated/pass-001/game.asm"
+    ]
+  }
+]

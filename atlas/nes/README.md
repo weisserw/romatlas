@@ -4,7 +4,7 @@ ROMAtlas aims to reverse engineer every Nintendo Entertainment System game relea
 
 Use your own iNES or NES 2.0 image. The 16-byte header can differ as long as the game data after it and the cartridge layout match.
 
-**340 games**
+**348 games**
 
 Each archive contains reverse-engineered metadata for generating a complete, annotated 6502 assembly listing. ROMAtlas verifies that the source rebuilds the original ROM byte for byte. Individual routines and data structures may still have open questions.
 
@@ -401,6 +401,14 @@ Titles are sorted without leading articles.
 ## N
 
 - [NARC](narc/README.md)
+- [NES Open Tournament Golf](nes-open-tournament-golf/README.md)
+- [NES Play Action Football](nes-play-action-football/README.md)
+- [NFL](nfl-football/README.md)
+- [Nigel Mansell's World Championship Racing](nigel-mansell-s-world-championship-challenge/README.md)
+- [A Nightmare on Elm Street](nightmare-on-elm-street-a/README.md)
+- [Nightshade](nightshade/README.md)
+- [Nintendo World Class Service - Control Deck Test Cartridge](nes-test-cart-official-nintendo/README.md)
+- [Nintendo World Class Service: Power Pad Test Cartridge](nes-powerpad-test-cart/README.md)
 
 ## R
 

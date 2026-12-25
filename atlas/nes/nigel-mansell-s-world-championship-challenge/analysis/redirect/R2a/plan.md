@@ -1,0 +1,4 @@
+Redirect pass-002, R2a. Read prior R1a findings and static output, D2 progress, source lines 646–671 and 13562–13601. No edits to classification.
+- File 40A6. Cross-bank literal hits and direct call in D2 did not settle RTS. Compare all aligned bank starts and variable-bank callers for a common contract, include high-window aliases and calls through computed entries. A matching method slot or independently anchored one-byte padding could discriminate. Stop where alias use requires speculative entry.
+- File 1B0BD..1B0BF. D2 lacks continuation, isolated mask coincidence farther on. Compare plane phase and interruption boundaries across the container with program field accesses, actor entry references, code truncations and page layout. Look for support for a narrower data interval too. Stop if competing explanations remain with no independent constraint.
+- Review progression against saved checklist, reuse established evidence.

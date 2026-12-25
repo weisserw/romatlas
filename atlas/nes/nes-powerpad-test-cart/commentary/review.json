@@ -1,0 +1,2741 @@
+{
+  "version": 1,
+  "image_size": 24592,
+  "regions": [
+    {
+      "id": "region-1",
+      "offset": 0,
+      "length": 16,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "iNES signature and size fields locate 16 KiB NROM PRG and 8 KiB CHR without trainer.",
+        "label": "CartridgeHeader"
+      },
+      "status": "reviewed",
+      "summary": "iNES header for vertically mirrored NROM with 16 KiB PRG and 8 KiB CHR. No trainer.",
+      "source": [
+        "game.asm:114"
+      ],
+      "units": [
+        {
+          "name": "CartridgeHeader",
+          "offset": 0,
+          "length": 16,
+          "status": "reviewed",
+          "summary": "iNES header for vertically mirrored NROM with 16 KiB PRG and 8 KiB CHR. No trainer.",
+          "source": [
+            "game.asm:114"
+          ],
+          "bank": "Header"
+        }
+      ]
+    },
+    {
+      "id": "region-2",
+      "offset": 16,
+      "length": 197,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 49152,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                0,
+                1
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "Exact duplicated PRG block. Reset and NMI vectors seed initialization, pad polling and register-preserving interrupt paths. Calls and conditional branches stay instruction aligned. Absolute references still resolve into bank 1.",
+        "label": "Copy_ResetTest"
+      },
+      "status": "reviewed",
+      "summary": "Diagnostic startup, main polling loop and NMI service with hardware setup.",
+      "source": [
+        "game.asm:121"
+      ],
+      "units": [
+        {
+          "name": "Copy_ResetTest",
+          "offset": 16,
+          "length": 110,
+          "status": "reviewed",
+          "summary": "Initialize the diagnostic and show the connection prompt. Require a stable idle pad before drawing the controls.",
+          "source": [
+            "game.asm:121"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "Copy_UpdateDisplayNmi",
+          "offset": 126,
+          "length": 36,
+          "status": "reviewed",
+          "summary": "Refresh the test once per NMI. Preserve foreground registers and leave a status sample for the waiting loop.",
+          "source": [
+            "game.asm:175"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "Copy_WaitForDisplay",
+          "offset": 162,
+          "length": 9,
+          "status": "reviewed",
+          "summary": "Consume a nonzero PPU status sample from the interrupt.",
+          "source": [
+            "game.asm:199"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "Copy_StartHardware",
+          "offset": 171,
+          "length": 42,
+          "status": "reviewed",
+          "summary": "Blank the display and inhibit frame IRQs. Wait through two vblank flags before enabling audio and setting controller output.",
+          "source": [
+            "game.asm:207"
+          ],
+          "bank": "PRG 0"
+        }
+      ]
+    },
+    {
+      "id": "region-3",
+      "offset": 213,
+      "length": 4,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 49349,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                0,
+                1
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "Exact duplicated PRG block. Isolated stack switch between initialization returns. LDX immediate feeds TXS then RTS would consume a prearranged return at $0181/2. No caller established. Absolute references still resolve into bank 1.",
+        "label": "Copy_RestoreStack80"
+      },
+      "status": "reviewed",
+      "summary": "No caller identified. Returning with this stack pointer would require a little-endian word at $0181–$0182 holding the destination minus one.",
+      "source": [
+        "game.asm:235"
+      ],
+      "units": [
+        {
+          "name": "Copy_SwitchReturnStack",
+          "offset": 213,
+          "length": 4,
+          "status": "reviewed",
+          "summary": "No caller identified. Returning with this stack pointer would require a little-endian word at $0181–$0182 holding the destination minus one.",
+          "source": [
+            "game.asm:235"
+          ],
+          "bank": "PRG 0"
+        }
+      ]
+    },
+    {
+      "id": "region-4",
+      "offset": 217,
+      "length": 88,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 49353,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                0,
+                1
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "Exact duplicated PRG block. Reset calls RAM and PPU loops. Palette copy jumps across literal bytes to RTS. Absolute references still resolve into bank 1.",
+        "label": "Copy_InitializeDisplay"
+      },
+      "status": "reviewed",
+      "summary": "Reset working RAM and initialize nametables and palette.",
+      "source": [
+        "game.asm:245"
+      ],
+      "units": [
+        {
+          "name": "Copy_InitializeDisplay",
+          "offset": 217,
+          "length": 34,
+          "status": "reviewed",
+          "summary": "Reset working state. Zero-page indexing wraps, so all eight sweeps clear the same page before a separate fill of page two.",
+          "source": [
+            "game.asm:245"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "Copy_FillNametables",
+          "offset": 251,
+          "length": 28,
+          "status": "reviewed",
+          "summary": "Write eight pages of the same tile value across both physical nametables, including their attributes.",
+          "source": [
+            "game.asm:269"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "Copy_LoadPalette",
+          "offset": 279,
+          "length": 26,
+          "status": "reviewed",
+          "summary": "Send the full palette to the PPU. Jump over its inline colors to return.",
+          "source": [
+            "game.asm:288"
+          ],
+          "bank": "PRG 0"
+        }
+      ]
+    },
+    {
+      "id": "region-5",
+      "offset": 305,
+      "length": 32,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "Exact duplicated PRG block. E113 reads 32 bytes by X into PPUDATA at $3F00. Absolute references still resolve into bank 1.",
+        "label": "Copy_TestPalette"
+      },
+      "status": "reviewed",
+      "summary": "Eight four-byte color groups in PPU write order, background first and sprites second.",
+      "source": [
+        "game.asm:306"
+      ],
+      "units": [
+        {
+          "name": "Copy_TestPalette",
+          "offset": 305,
+          "length": 32,
+          "status": "reviewed",
+          "summary": "Eight four-byte color groups in PPU write order, background first and sprites second.",
+          "source": [
+            "game.asm:306"
+          ],
+          "bank": "PRG 0"
+        }
+      ]
+    },
+    {
+      "id": "region-6",
+      "offset": 337,
+      "length": 196,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 49473,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                0,
+                1
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "Exact duplicated PRG block. Palette return and reset-reachable attribute, sound, tile stream and mask helpers ending at RTS. Absolute references still resolve into bank 1.",
+        "label": "Copy_PaletteDone"
+      },
+      "status": "reviewed",
+      "summary": "Return over palette data, prepare audio and attributes, and stream tile runs with background control.",
+      "source": [
+        "game.asm:321"
+      ],
+      "units": [
+        {
+          "name": "Copy_PaletteDone",
+          "offset": 337,
+          "length": 1,
+          "status": "reviewed",
+          "summary": "Return from the palette transfer.",
+          "source": [
+            "game.asm:321"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "Copy_SetBaseAttributes",
+          "offset": 338,
+          "length": 41,
+          "status": "reviewed",
+          "summary": "Start with palette zero throughout the first screen. Give the bottom instruction strip its own palette.",
+          "source": [
+            "game.asm:325"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "Copy_ConfigurePulses",
+          "offset": 379,
+          "length": 28,
+          "status": "reviewed",
+          "summary": "Give both pulse channels matching envelope and timer settings. The final status write leaves only pulse two enabled among them.",
+          "source": [
+            "game.asm:350"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "Copy_AccentPanel",
+          "offset": 407,
+          "length": 19,
+          "status": "reviewed",
+          "summary": "Color two adjacent attribute cells above the contact rows.",
+          "source": [
+            "game.asm:365"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "Copy_DrawBanner",
+          "offset": 426,
+          "length": 10,
+          "status": "reviewed",
+          "summary": "Draw the diagnostic title.",
+          "source": [
+            "game.asm:376"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "Copy_DrawSideLabels",
+          "offset": 436,
+          "length": 10,
+          "status": "reviewed",
+          "summary": "Caption the two side indicators.",
+          "source": [
+            "game.asm:383"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "Copy_DrawPadFrame",
+          "offset": 446,
+          "length": 10,
+          "status": "reviewed",
+          "summary": "Draw the shared outline around the test positions.",
+          "source": [
+            "game.asm:390"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "Copy_DrawConnectPrompt",
+          "offset": 456,
+          "length": 10,
+          "status": "reviewed",
+          "summary": "Show the connection instructions and fault warning.",
+          "source": [
+            "game.asm:397"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "Copy_DrawButtonPrompts",
+          "offset": 466,
+          "length": 10,
+          "status": "reviewed",
+          "summary": "Show the A and B selection instructions.",
+          "source": [
+            "game.asm:404"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "Copy_DrawTileRuns",
+          "offset": 476,
+          "length": 37,
+          "status": "reviewed",
+          "summary": "Draw a stream starting at X low, Y high. Reuse Y as a byte cursor, so each script must finish within one page of offsets.",
+          "source": [
+            "game.asm:411"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "Copy_ShowBackground",
+          "offset": 513,
+          "length": 10,
+          "status": "reviewed",
+          "summary": "Restore the background without changing the other mask bits.",
+          "source": [
+            "game.asm:440"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "Copy_HideBackground",
+          "offset": 523,
+          "length": 10,
+          "status": "reviewed",
+          "summary": "Blank the background for screen updates.",
+          "source": [
+            "game.asm:448"
+          ],
+          "bank": "PRG 0"
+        }
+      ]
+    },
+    {
+      "id": "region-7",
+      "offset": 533,
+      "length": 20,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 49669,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                0,
+                1
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "Exact duplicated PRG block. Paired PPUMASK shadow bit 4 set and clear helpers match neighboring background controls. No caller established. Absolute references still resolve into bank 1.",
+        "label": "Copy_EnableSprites"
+      },
+      "status": "reviewed",
+      "summary": "Set sprite visibility in hardware and its shadow. No known caller. Clear sprite visibility in both masks. No known caller.",
+      "source": [
+        "game.asm:459"
+      ],
+      "units": [
+        {
+          "name": "Copy_EnableSprites",
+          "offset": 533,
+          "length": 10,
+          "status": "reviewed",
+          "summary": "Set sprite visibility in hardware and its shadow. No known caller.",
+          "source": [
+            "game.asm:459"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "Copy_DisableSprites",
+          "offset": 543,
+          "length": 10,
+          "status": "reviewed",
+          "summary": "Clear sprite visibility in both masks. No known caller.",
+          "source": [
+            "game.asm:467"
+          ],
+          "bank": "PRG 0"
+        }
+      ]
+    },
+    {
+      "id": "region-8",
+      "offset": 553,
+      "length": 10,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 49689,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                0,
+                1
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "Exact duplicated PRG block. JSR from E055 sets bit 7 in PPUCTRL and its shadow. Absolute references still resolve into bank 1.",
+        "label": "Copy_EnableNmi"
+      },
+      "status": "reviewed",
+      "summary": "Start interrupt-driven test updates while preserving the pattern selection.",
+      "source": [
+        "game.asm:478"
+      ],
+      "units": [
+        {
+          "name": "Copy_EnableNmi",
+          "offset": 553,
+          "length": 10,
+          "status": "reviewed",
+          "summary": "Start interrupt-driven test updates while preserving the pattern selection.",
+          "source": [
+            "game.asm:478"
+          ],
+          "bank": "PRG 0"
+        }
+      ]
+    },
+    {
+      "id": "region-9",
+      "offset": 563,
+      "length": 10,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 49699,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                0,
+                1
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "Exact duplicated PRG block. Complementary PPUCTRL bit 7 clear and mirror with RTS. Caller unknown. Absolute references still resolve into bank 1.",
+        "label": "Copy_DisableNmi"
+      },
+      "status": "reviewed",
+      "summary": "Stop display interrupts. No known caller.",
+      "source": [
+        "game.asm:489"
+      ],
+      "units": [
+        {
+          "name": "Copy_DisableNmi",
+          "offset": 563,
+          "length": 10,
+          "status": "reviewed",
+          "summary": "Stop display interrupts. No known caller.",
+          "source": [
+            "game.asm:489"
+          ],
+          "bank": "PRG 0"
+        }
+      ]
+    },
+    {
+      "id": "region-10",
+      "offset": 573,
+      "length": 24,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 49709,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                0,
+                1
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "Exact duplicated PRG block. Reset and side selection call scroll and mask setup. Separate RTS boundaries. Absolute references still resolve into bank 1.",
+        "label": "Copy_ClearScroll"
+      },
+      "status": "reviewed",
+      "summary": "Restore the screen origin after VRAM writes. Start both checklists over. Precredit the four absent side A positions so both tests can use the same completion condition.",
+      "source": [
+        "game.asm:500"
+      ],
+      "units": [
+        {
+          "name": "Copy_ClearScroll",
+          "offset": 573,
+          "length": 9,
+          "status": "reviewed",
+          "summary": "Restore the screen origin after VRAM writes.",
+          "source": [
+            "game.asm:500"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "Copy_ResetProgress",
+          "offset": 582,
+          "length": 15,
+          "status": "reviewed",
+          "summary": "Start both checklists over. Precredit the four absent side A positions so both tests can use the same completion condition.",
+          "source": [
+            "game.asm:507"
+          ],
+          "bank": "PRG 0"
+        }
+      ]
+    },
+    {
+      "id": "region-11",
+      "offset": 597,
+      "length": 43,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 49733,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                0,
+                1
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "Exact duplicated PRG block. Sets PPU address $2328, passes NMI count via $0E to local JSR $E257. Both nibbles offset by tile $30 to PPUDATA. No caller established. Absolute references still resolve into bank 1.",
+        "label": "Copy_WriteFrameHex"
+      },
+      "status": "reviewed",
+      "summary": "Show the interrupt count in the lower text area. No known caller. Emit the scratch byte as two tiles. Four rotations bring its upper nibble down and masking removes incoming carry.",
+      "source": [
+        "game.asm:522"
+      ],
+      "units": [
+        {
+          "name": "Copy_WriteFrameHex",
+          "offset": 597,
+          "length": 18,
+          "status": "reviewed",
+          "summary": "Show the interrupt count in the lower text area. No known caller.",
+          "source": [
+            "game.asm:522"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "Copy_DrawNibbles",
+          "offset": 615,
+          "length": 25,
+          "status": "reviewed",
+          "summary": "Emit the scratch byte as two tiles. Four rotations bring its upper nibble down and masking removes incoming carry.",
+          "source": [
+            "game.asm:533"
+          ],
+          "bank": "PRG 0"
+        }
+      ]
+    },
+    {
+      "id": "region-12",
+      "offset": 640,
+      "length": 580,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 49776,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                0,
+                1
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "Exact duplicated PRG block. Reset and NMI paths reach both display setups, serial reads, edge processing, mask updates and completion stream calls. All exits balanced. Absolute references still resolve into bank 1.",
+        "label": "Copy_SelectSideA"
+      },
+      "status": "reviewed",
+      "summary": "Switch layouts, sample inputs, paint changed contacts and test completion masks.",
+      "source": [
+        "game.asm:555"
+      ],
+      "units": [
+        {
+          "name": "Copy_SelectSideA",
+          "offset": 640,
+          "length": 64,
+          "status": "reviewed",
+          "summary": "Draw the eight-position layout. Swap the side accents and reset both test histories.",
+          "source": [
+            "game.asm:555"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "Copy_SelectSideB",
+          "offset": 704,
+          "length": 64,
+          "status": "reviewed",
+          "summary": "Draw the twelve-position layout. Reverse the accents used for side A and start with fresh masks.",
+          "source": [
+            "game.asm:583"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "Copy_ClearCellColors",
+          "offset": 768,
+          "length": 61,
+          "status": "reviewed",
+          "summary": "Reset the three rows of four contact attributes to palette zero.",
+          "source": [
+            "game.asm:611"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "Copy_ClearContacts",
+          "offset": 829,
+          "length": 11,
+          "status": "reviewed",
+          "summary": "Forget current and previous contact bits when switching layouts.",
+          "source": [
+            "game.asm:645"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "Copy_CycleTitleColors",
+          "offset": 840,
+          "length": 42,
+          "status": "reviewed",
+          "summary": "Recolor the title every 32 interrupts. The repeated $55 step changes all quadrants together until wrap resets the cycle.",
+          "source": [
+            "game.asm:654"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "Copy_PollPorts",
+          "offset": 882,
+          "length": 54,
+          "status": "reviewed",
+          "summary": "Save contact history and the possibly shifted button byte. Combine the two ports on each of eight clocks before separating buttons and pad lines.",
+          "source": [
+            "game.asm:685"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "Copy_ProcessContactEdges",
+          "offset": 936,
+          "length": 73,
+          "status": "reviewed",
+          "summary": "Compare eight low-line bits from the right and four high-line bits from the left. Restore each live sample after destructive shifts.",
+          "source": [
+            "game.asm:719"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "Copy_MarkRisingEdge",
+          "offset": 1009,
+          "length": 38,
+          "status": "reviewed",
+          "summary": "A rising bit indicates a press on a standard pad. Color the cell and request a pulse, skipping absent positions on side A.",
+          "source": [
+            "game.asm:765"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "Copy_MarkFallingEdge",
+          "offset": 1047,
+          "length": 44,
+          "status": "reviewed",
+          "summary": "Credit a release before recoloring the cell. Absent side A positions already count and skip feedback.",
+          "source": [
+            "game.asm:788"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "Copy_CreditSideA",
+          "offset": 1091,
+          "length": 38,
+          "status": "reviewed",
+          "summary": "Set the position bit in the A checklist. Carry out of the first byte transfers counting to the low nibble in the next byte (bits 0–3).",
+          "source": [
+            "game.asm:813"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "Copy_CreditSideB",
+          "offset": 1129,
+          "length": 38,
+          "status": "reviewed",
+          "summary": "Set the position bit in the B checklist. Continue at bit zero of the second byte after eight shifts.",
+          "source": [
+            "game.asm:843"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "Copy_CheckProgress",
+          "offset": 1167,
+          "length": 33,
+          "status": "reviewed",
+          "summary": "Redraw each completed result every update. Incrementing an all-ones byte yields zero, with unused bits forced high for each upper byte.",
+          "source": [
+            "game.asm:873"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "Copy_DrawSideAResult",
+          "offset": 1200,
+          "length": 10,
+          "status": "reviewed",
+          "summary": "Paint the upper completion message.",
+          "source": [
+            "game.asm:898"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "Copy_DrawSideBResult",
+          "offset": 1210,
+          "length": 10,
+          "status": "reviewed",
+          "summary": "Paint the lower completion message.",
+          "source": [
+            "game.asm:905"
+          ],
+          "bank": "PRG 0"
+        }
+      ]
+    },
+    {
+      "id": "region-13",
+      "offset": 1220,
+      "length": 12,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "Exact duplicated PRG block. E398 supplies Y=0..11 to edge handlers for low attribute addresses in $23xx. Side A skips zero entries. Absolute references still resolve into bank 1.",
+        "label": "Copy_SideBCells"
+      },
+      "status": "reviewed",
+      "summary": "Low bytes of attribute addresses on page $23, indexed by contact order for all twelve side B positions.",
+      "source": [
+        "game.asm:915"
+      ],
+      "units": [
+        {
+          "name": "Copy_SideBCells",
+          "offset": 1220,
+          "length": 12,
+          "status": "reviewed",
+          "summary": "Low bytes of attribute addresses on page $23, indexed by contact order for all twelve side B positions.",
+          "source": [
+            "game.asm:915"
+          ],
+          "bank": "PRG 0"
+        }
+      ]
+    },
+    {
+      "id": "region-14",
+      "offset": 1232,
+      "length": 12,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "Exact duplicated PRG block. E398 supplies Y=0..11 to edge handlers for low attribute addresses in $23xx. Side A skips zero entries. Absolute references still resolve into bank 1.",
+        "label": "Copy_SideACells"
+      },
+      "status": "reviewed",
+      "summary": "Side A attribute offsets on page $23. Zeros omit positions 4, 6, 8 and 10, matching the preset progress bits.",
+      "source": [
+        "game.asm:925"
+      ],
+      "units": [
+        {
+          "name": "Copy_SideACells",
+          "offset": 1232,
+          "length": 12,
+          "status": "reviewed",
+          "summary": "Side A attribute offsets on page $23. Zeros omit positions 4, 6, 8 and 10, matching the preset progress bits.",
+          "source": [
+            "game.asm:925"
+          ],
+          "bank": "PRG 0"
+        }
+      ]
+    },
+    {
+      "id": "region-22",
+      "offset": 1244,
+      "length": 23,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "Exact duplicated PRG block. F00C selects this E1CC stream of PPU address pairs, lengths and tile runs ending at a zero address high byte. Absolute references still resolve into bank 1.",
+        "label": "Copy_SideAResult"
+      },
+      "status": "reviewed",
+      "summary": "Tile runs for the upper result glyphs. Each row starts with a big-endian PPU address and byte count.",
+      "source": [
+        "game.asm:935"
+      ],
+      "units": [
+        {
+          "name": "Copy_SideAResult",
+          "offset": 1244,
+          "length": 23,
+          "status": "reviewed",
+          "summary": "Tile runs for the upper result glyphs. Each row starts with a big-endian PPU address and byte count.",
+          "source": [
+            "game.asm:935"
+          ],
+          "bank": "PRG 0"
+        }
+      ]
+    },
+    {
+      "id": "region-23",
+      "offset": 1267,
+      "length": 23,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "Exact duplicated PRG block. F00E selects this E1CC stream of PPU address pairs, lengths and tile runs ending at a zero address high byte. Absolute references still resolve into bank 1.",
+        "label": "Copy_SideBResult"
+      },
+      "status": "reviewed",
+      "summary": "Tile runs for the lower result glyphs. Each row starts with a big-endian PPU address and byte count.",
+      "source": [
+        "game.asm:945"
+      ],
+      "units": [
+        {
+          "name": "Copy_SideBResult",
+          "offset": 1267,
+          "length": 23,
+          "status": "reviewed",
+          "summary": "Tile runs for the lower result glyphs. Each row starts with a big-endian PPU address and byte count.",
+          "source": [
+            "game.asm:945"
+          ],
+          "bank": "PRG 0"
+        }
+      ]
+    },
+    {
+      "id": "region-15",
+      "offset": 1290,
+      "length": 85,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 50426,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                0,
+                1
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "Exact duplicated PRG block. Main loop calls button edge tests and prompt erasure. NMI edge handlers call two short pulse writes. Absolute references still resolve into bank 1.",
+        "label": "Copy_SelectSideByButton"
+      },
+      "status": "reviewed",
+      "summary": "Button selection, pulse triggers and connection prompt erasure.",
+      "source": [
+        "game.asm:955"
+      ],
+      "units": [
+        {
+          "name": "Copy_SelectSideByButton",
+          "offset": 1290,
+          "length": 52,
+          "status": "reviewed",
+          "summary": "Test A first. A high history bit skips the live shift, so B can test A instead. PollPorts saves the shifted Buttons byte, which can distort the next edge test.",
+          "source": [
+            "game.asm:955"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "Copy_TriggerRisePulse",
+          "offset": 1342,
+          "length": 6,
+          "status": "reviewed",
+          "summary": "Attempt a pulse on press. The earlier status write disables pulse one, so a standard APU ignores this length reload.",
+          "source": [
+            "game.asm:987"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "Copy_TriggerFallPulse",
+          "offset": 1348,
+          "length": 6,
+          "status": "reviewed",
+          "summary": "Reload pulse two on a falling edge.",
+          "source": [
+            "game.asm:994"
+          ],
+          "bank": "PRG 0"
+        },
+        {
+          "name": "Copy_ErasePrompt",
+          "offset": 1354,
+          "length": 21,
+          "status": "reviewed",
+          "summary": "Cover four text rows with spaces before drawing the test panel.",
+          "source": [
+            "game.asm:1000"
+          ],
+          "bank": "PRG 0"
+        }
+      ]
+    },
+    {
+      "id": "region-16",
+      "offset": 1375,
+      "length": 59,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "Exact duplicated PRG block. F000 selects this E1CC stream of PPU address pairs, lengths and tile runs ending at a zero address high byte. Absolute references still resolve into bank 1.",
+        "label": "Copy_Banner"
+      },
+      "status": "reviewed",
+      "summary": "Tile runs for the two-row title. Each row starts with a big-endian PPU address and byte count.",
+      "source": [
+        "game.asm:1017"
+      ],
+      "units": [
+        {
+          "name": "Copy_Banner",
+          "offset": 1375,
+          "length": 59,
+          "status": "reviewed",
+          "summary": "Tile runs for the two-row title. Each row starts with a big-endian PPU address and byte count.",
+          "source": [
+            "game.asm:1017"
+          ],
+          "bank": "PRG 0"
+        }
+      ]
+    },
+    {
+      "id": "region-17",
+      "offset": 1434,
+      "length": 41,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "Exact duplicated PRG block. F002 selects this E1CC stream of PPU address pairs, lengths and tile runs ending at a zero address high byte. Absolute references still resolve into bank 1.",
+        "label": "Copy_SideLabels"
+      },
+      "status": "reviewed",
+      "summary": "Tile runs for the paired side captions. Each row starts with a big-endian PPU address and byte count.",
+      "source": [
+        "game.asm:1027"
+      ],
+      "units": [
+        {
+          "name": "Copy_SideLabels",
+          "offset": 1434,
+          "length": 41,
+          "status": "reviewed",
+          "summary": "Tile runs for the paired side captions. Each row starts with a big-endian PPU address and byte count.",
+          "source": [
+            "game.asm:1027"
+          ],
+          "bank": "PRG 0"
+        }
+      ]
+    },
+    {
+      "id": "region-18",
+      "offset": 1475,
+      "length": 153,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "Exact duplicated PRG block. F004 selects this E1CC stream of PPU address pairs, lengths and tile runs ending at a zero address high byte. Absolute references still resolve into bank 1.",
+        "label": "Copy_PadFrame"
+      },
+      "status": "reviewed",
+      "summary": "Tile runs for the shared border and spacer rows. Each row starts with a big-endian PPU address and byte count.",
+      "source": [
+        "game.asm:1039"
+      ],
+      "units": [
+        {
+          "name": "Copy_PadFrame",
+          "offset": 1475,
+          "length": 153,
+          "status": "reviewed",
+          "summary": "Tile runs for the shared border and spacer rows. Each row starts with a big-endian PPU address and byte count.",
+          "source": [
+            "game.asm:1039"
+          ],
+          "bank": "PRG 0"
+        }
+      ]
+    },
+    {
+      "id": "region-19",
+      "offset": 1628,
+      "length": 115,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "Exact duplicated PRG block. F006 selects this E1CC stream of PPU address pairs, lengths and tile runs ending at a zero address high byte. Absolute references still resolve into bank 1.",
+        "label": "Copy_SideBLayout"
+      },
+      "status": "reviewed",
+      "summary": "Tile runs for the twelve-position diagram. Each row starts with a big-endian PPU address and byte count.",
+      "source": [
+        "game.asm:1055"
+      ],
+      "units": [
+        {
+          "name": "Copy_SideBLayout",
+          "offset": 1628,
+          "length": 115,
+          "status": "reviewed",
+          "summary": "Tile runs for the twelve-position diagram. Each row starts with a big-endian PPU address and byte count.",
+          "source": [
+            "game.asm:1055"
+          ],
+          "bank": "PRG 0"
+        }
+      ]
+    },
+    {
+      "id": "region-20",
+      "offset": 1743,
+      "length": 115,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "Exact duplicated PRG block. F008 selects this E1CC stream of PPU address pairs, lengths and tile runs ending at a zero address high byte. Absolute references still resolve into bank 1.",
+        "label": "Copy_SideALayout"
+      },
+      "status": "reviewed",
+      "summary": "Tile runs for the eight-position diagram. Each row starts with a big-endian PPU address and byte count.",
+      "source": [
+        "game.asm:1069"
+      ],
+      "units": [
+        {
+          "name": "Copy_SideALayout",
+          "offset": 1743,
+          "length": 115,
+          "status": "reviewed",
+          "summary": "Tile runs for the eight-position diagram. Each row starts with a big-endian PPU address and byte count.",
+          "source": [
+            "game.asm:1069"
+          ],
+          "bank": "PRG 0"
+        }
+      ]
+    },
+    {
+      "id": "region-21",
+      "offset": 1858,
+      "length": 94,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "Exact duplicated PRG block. F00A selects this E1CC stream of PPU address pairs, lengths and tile runs ending at a zero address high byte. Absolute references still resolve into bank 1.",
+        "label": "Copy_ConnectPrompt"
+      },
+      "status": "reviewed",
+      "summary": "Tile runs for the connection and fault text. Each row starts with a big-endian PPU address and byte count.",
+      "source": [
+        "game.asm:1083"
+      ],
+      "units": [
+        {
+          "name": "Copy_ConnectPrompt",
+          "offset": 1858,
+          "length": 94,
+          "status": "reviewed",
+          "summary": "Tile runs for the connection and fault text. Each row starts with a big-endian PPU address and byte count.",
+          "source": [
+            "game.asm:1083"
+          ],
+          "bank": "PRG 0"
+        }
+      ]
+    },
+    {
+      "id": "region-24",
+      "offset": 1952,
+      "length": 51,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "Exact duplicated PRG block. F010 selects this E1CC stream of PPU address pairs, lengths and tile runs ending at a zero address high byte. Absolute references still resolve into bank 1.",
+        "label": "Copy_ButtonPrompts"
+      },
+      "status": "reviewed",
+      "summary": "Tile runs for the side selection text. Each row starts with a big-endian PPU address and byte count.",
+      "source": [
+        "game.asm:1094"
+      ],
+      "units": [
+        {
+          "name": "Copy_ButtonPrompts",
+          "offset": 1952,
+          "length": 51,
+          "status": "reviewed",
+          "summary": "Tile runs for the side selection text. Each row starts with a big-endian PPU address and byte count.",
+          "source": [
+            "game.asm:1094"
+          ],
+          "bank": "PRG 0"
+        }
+      ]
+    },
+    {
+      "id": "region-25",
+      "offset": 2003,
+      "length": 2109,
+      "kind": "Padding",
+      "phase1": {
+        "views": [],
+        "evidence": "Exact duplicated PRG block. Uniform $FF gap between complete objects at aligned address or vector boundary. No control transfers or reads identified. Absolute references still resolve into bank 1.",
+        "label": "Copy_ScreenFill"
+      },
+      "status": "reviewed",
+      "summary": "Uniform $FF padding between the final tile stream and its aligned directory.",
+      "source": [
+        "game.asm:1104"
+      ],
+      "units": [
+        {
+          "name": "Copy_ScreenFill",
+          "offset": 2003,
+          "length": 2109,
+          "status": "reviewed",
+          "summary": "Uniform $FF padding between the final tile stream and its aligned directory.",
+          "source": [
+            "game.asm:1104"
+          ],
+          "bank": "PRG 0"
+        }
+      ]
+    },
+    {
+      "id": "region-27",
+      "offset": 4112,
+      "length": 18,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "Exact duplicated PRG block. Nine little-endian pairs explicitly loaded by X/Y wrappers for E1CC. All nine streams parse to exact terminators. Absolute references still resolve into bank 1.",
+        "label": "Copy_ScreenPointers"
+      },
+      "status": "reviewed",
+      "summary": "Little-endian stream pointers in wrapper load order by slot. The low byte goes to X and the high byte to Y.",
+      "source": [
+        "game.asm:1111"
+      ],
+      "units": [
+        {
+          "name": "Copy_ScreenPointers",
+          "offset": 4112,
+          "length": 18,
+          "status": "reviewed",
+          "summary": "Little-endian stream pointers in wrapper load order by slot. The low byte goes to X and the high byte to Y.",
+          "source": [
+            "game.asm:1111"
+          ],
+          "bank": "PRG 0"
+        }
+      ]
+    },
+    {
+      "id": "region-26",
+      "offset": 4130,
+      "length": 4072,
+      "kind": "Padding",
+      "phase1": {
+        "views": [],
+        "evidence": "Exact duplicated PRG block. Uniform $FF gap between complete objects at aligned address or vector boundary. No control transfers or reads identified. Absolute references still resolve into bank 1.",
+        "label": "Copy_VectorFill"
+      },
+      "status": "reviewed",
+      "summary": "Uniform $FF padding from the end of the directory up to the vector words.",
+      "source": [
+        "game.asm:1127"
+      ],
+      "units": [
+        {
+          "name": "Copy_VectorFill",
+          "offset": 4130,
+          "length": 4072,
+          "status": "reviewed",
+          "summary": "Uniform $FF padding from the end of the directory up to the vector words.",
+          "source": [
+            "game.asm:1127"
+          ],
+          "bank": "PRG 0"
+        }
+      ]
+    },
+    {
+      "id": "region-28",
+      "offset": 8202,
+      "length": 6,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "Exact duplicated PRG block. NMI $E06E, reset and IRQ $E000 at hardware vector offsets in bank 1. Only upper copy serves hardware. Absolute references still resolve into bank 1.",
+        "label": "Copy_InterruptVectors"
+      },
+      "status": "reviewed",
+      "summary": "Duplicate interrupt words. Only the upper bank supplies hardware vectors.",
+      "source": [
+        "game.asm:1134"
+      ],
+      "units": [
+        {
+          "name": "Copy_InterruptVectors",
+          "offset": 8202,
+          "length": 6,
+          "status": "reviewed",
+          "summary": "Duplicate interrupt words. Only the upper bank supplies hardware vectors.",
+          "source": [
+            "game.asm:1134"
+          ],
+          "bank": "PRG 0"
+        }
+      ]
+    },
+    {
+      "id": "region-29",
+      "offset": 8208,
+      "length": 197,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 57344,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                0,
+                1
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "Reset and NMI vectors seed initialization, pad polling and register-preserving interrupt paths. Calls and conditional branches stay instruction aligned.",
+        "label": "ResetTest"
+      },
+      "status": "reviewed",
+      "summary": "Diagnostic startup, main polling loop and NMI service with hardware setup.",
+      "source": [
+        "game.asm:1141"
+      ],
+      "units": [
+        {
+          "name": "ResetTest",
+          "offset": 8208,
+          "length": 110,
+          "status": "reviewed",
+          "summary": "Initialize the diagnostic and show the connection prompt. Require a stable idle pad before drawing the controls.",
+          "source": [
+            "game.asm:1141"
+          ],
+          "bank": "PRG 1"
+        },
+        {
+          "name": "UpdateDisplayNmi",
+          "offset": 8318,
+          "length": 36,
+          "status": "reviewed",
+          "summary": "Refresh the test once per NMI. Preserve foreground registers and leave a status sample for the waiting loop.",
+          "source": [
+            "game.asm:1195"
+          ],
+          "bank": "PRG 1"
+        },
+        {
+          "name": "WaitForDisplay",
+          "offset": 8354,
+          "length": 9,
+          "status": "reviewed",
+          "summary": "Consume a nonzero PPU status sample from the interrupt.",
+          "source": [
+            "game.asm:1219"
+          ],
+          "bank": "PRG 1"
+        },
+        {
+          "name": "StartHardware",
+          "offset": 8363,
+          "length": 42,
+          "status": "reviewed",
+          "summary": "Blank the display and inhibit frame IRQs. Wait through two vblank flags before enabling audio and setting controller output.",
+          "source": [
+            "game.asm:1227"
+          ],
+          "bank": "PRG 1"
+        }
+      ]
+    },
+    {
+      "id": "region-30",
+      "offset": 8405,
+      "length": 4,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 57541,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                0,
+                1
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "Isolated stack switch between initialization returns. LDX immediate feeds TXS then RTS would consume a prearranged return at $0181/2. No caller established.",
+        "label": "RestoreStack80"
+      },
+      "status": "reviewed",
+      "summary": "No caller identified. Returning with this stack pointer would require a little-endian word at $0181–$0182 holding the destination minus one.",
+      "source": [
+        "game.asm:1255"
+      ],
+      "units": [
+        {
+          "name": "SwitchReturnStack",
+          "offset": 8405,
+          "length": 4,
+          "status": "reviewed",
+          "summary": "No caller identified. Returning with this stack pointer would require a little-endian word at $0181–$0182 holding the destination minus one.",
+          "source": [
+            "game.asm:1255"
+          ],
+          "bank": "PRG 1"
+        }
+      ]
+    },
+    {
+      "id": "region-31",
+      "offset": 8409,
+      "length": 88,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 57545,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                0,
+                1
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "Reset calls RAM and PPU loops. Palette copy jumps across literal bytes to RTS.",
+        "label": "InitializeDisplay"
+      },
+      "status": "reviewed",
+      "summary": "Reset working RAM and initialize nametables and palette.",
+      "source": [
+        "game.asm:1265"
+      ],
+      "units": [
+        {
+          "name": "InitializeDisplay",
+          "offset": 8409,
+          "length": 34,
+          "status": "reviewed",
+          "summary": "Reset working state. Zero-page indexing wraps, so all eight sweeps clear the same page before a separate fill of page two.",
+          "source": [
+            "game.asm:1265"
+          ],
+          "bank": "PRG 1"
+        },
+        {
+          "name": "FillNametables",
+          "offset": 8443,
+          "length": 28,
+          "status": "reviewed",
+          "summary": "Write eight pages of the same tile value across both physical nametables, including their attributes.",
+          "source": [
+            "game.asm:1289"
+          ],
+          "bank": "PRG 1"
+        },
+        {
+          "name": "LoadPalette",
+          "offset": 8471,
+          "length": 26,
+          "status": "reviewed",
+          "summary": "Send the full palette to the PPU. Jump over its inline colors to return.",
+          "source": [
+            "game.asm:1308"
+          ],
+          "bank": "PRG 1"
+        }
+      ]
+    },
+    {
+      "id": "region-32",
+      "offset": 8497,
+      "length": 32,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "E113 reads 32 bytes by X into PPUDATA at $3F00.",
+        "label": "TestPalette"
+      },
+      "status": "reviewed",
+      "summary": "Eight four-byte color groups in PPU write order, background first and sprites second.",
+      "source": [
+        "game.asm:1326"
+      ],
+      "units": [
+        {
+          "name": "TestPalette",
+          "offset": 8497,
+          "length": 32,
+          "status": "reviewed",
+          "summary": "Eight four-byte color groups in PPU write order, background first and sprites second.",
+          "source": [
+            "game.asm:1326"
+          ],
+          "bank": "PRG 1"
+        }
+      ]
+    },
+    {
+      "id": "region-33",
+      "offset": 8529,
+      "length": 196,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 57665,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                0,
+                1
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "Palette return and reset-reachable attribute, sound, tile stream and mask helpers ending at RTS.",
+        "label": "PaletteDone"
+      },
+      "status": "reviewed",
+      "summary": "Return over palette data, prepare audio and attributes, and stream tile runs with background control.",
+      "source": [
+        "game.asm:1341"
+      ],
+      "units": [
+        {
+          "name": "PaletteDone",
+          "offset": 8529,
+          "length": 1,
+          "status": "reviewed",
+          "summary": "Return from the palette transfer.",
+          "source": [
+            "game.asm:1341"
+          ],
+          "bank": "PRG 1"
+        },
+        {
+          "name": "SetBaseAttributes",
+          "offset": 8530,
+          "length": 41,
+          "status": "reviewed",
+          "summary": "Start with palette zero throughout the first screen. Give the bottom instruction strip its own palette.",
+          "source": [
+            "game.asm:1345"
+          ],
+          "bank": "PRG 1"
+        },
+        {
+          "name": "ConfigurePulses",
+          "offset": 8571,
+          "length": 28,
+          "status": "reviewed",
+          "summary": "Give both pulse channels matching envelope and timer settings. The final status write leaves only pulse two enabled among them.",
+          "source": [
+            "game.asm:1370"
+          ],
+          "bank": "PRG 1"
+        },
+        {
+          "name": "AccentPanel",
+          "offset": 8599,
+          "length": 19,
+          "status": "reviewed",
+          "summary": "Color two adjacent attribute cells above the contact rows.",
+          "source": [
+            "game.asm:1385"
+          ],
+          "bank": "PRG 1"
+        },
+        {
+          "name": "DrawBanner",
+          "offset": 8618,
+          "length": 10,
+          "status": "reviewed",
+          "summary": "Draw the diagnostic title.",
+          "source": [
+            "game.asm:1396"
+          ],
+          "bank": "PRG 1"
+        },
+        {
+          "name": "DrawSideLabels",
+          "offset": 8628,
+          "length": 10,
+          "status": "reviewed",
+          "summary": "Caption the two side indicators.",
+          "source": [
+            "game.asm:1403"
+          ],
+          "bank": "PRG 1"
+        },
+        {
+          "name": "DrawPadFrame",
+          "offset": 8638,
+          "length": 10,
+          "status": "reviewed",
+          "summary": "Draw the shared outline around the test positions.",
+          "source": [
+            "game.asm:1410"
+          ],
+          "bank": "PRG 1"
+        },
+        {
+          "name": "DrawConnectPrompt",
+          "offset": 8648,
+          "length": 10,
+          "status": "reviewed",
+          "summary": "Show the connection instructions and fault warning.",
+          "source": [
+            "game.asm:1417"
+          ],
+          "bank": "PRG 1"
+        },
+        {
+          "name": "DrawButtonPrompts",
+          "offset": 8658,
+          "length": 10,
+          "status": "reviewed",
+          "summary": "Show the A and B selection instructions.",
+          "source": [
+            "game.asm:1424"
+          ],
+          "bank": "PRG 1"
+        },
+        {
+          "name": "DrawTileRuns",
+          "offset": 8668,
+          "length": 37,
+          "status": "reviewed",
+          "summary": "Draw a stream starting at X low, Y high. Reuse Y as a byte cursor, so each script must finish within one page of offsets.",
+          "source": [
+            "game.asm:1431"
+          ],
+          "bank": "PRG 1"
+        },
+        {
+          "name": "ShowBackground",
+          "offset": 8705,
+          "length": 10,
+          "status": "reviewed",
+          "summary": "Restore the background without changing the other mask bits.",
+          "source": [
+            "game.asm:1460"
+          ],
+          "bank": "PRG 1"
+        },
+        {
+          "name": "HideBackground",
+          "offset": 8715,
+          "length": 10,
+          "status": "reviewed",
+          "summary": "Blank the background for screen updates.",
+          "source": [
+            "game.asm:1468"
+          ],
+          "bank": "PRG 1"
+        }
+      ]
+    },
+    {
+      "id": "region-34",
+      "offset": 8725,
+      "length": 20,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 57861,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                0,
+                1
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "Paired PPUMASK shadow bit 4 set and clear helpers match neighboring background controls. No caller established.",
+        "label": "EnableSprites"
+      },
+      "status": "reviewed",
+      "summary": "Set sprite visibility in hardware and its shadow. No known caller. Clear sprite visibility in both masks. No known caller.",
+      "source": [
+        "game.asm:1479"
+      ],
+      "units": [
+        {
+          "name": "EnableSprites",
+          "offset": 8725,
+          "length": 10,
+          "status": "reviewed",
+          "summary": "Set sprite visibility in hardware and its shadow. No known caller.",
+          "source": [
+            "game.asm:1479"
+          ],
+          "bank": "PRG 1"
+        },
+        {
+          "name": "DisableSprites",
+          "offset": 8735,
+          "length": 10,
+          "status": "reviewed",
+          "summary": "Clear sprite visibility in both masks. No known caller.",
+          "source": [
+            "game.asm:1487"
+          ],
+          "bank": "PRG 1"
+        }
+      ]
+    },
+    {
+      "id": "region-35",
+      "offset": 8745,
+      "length": 10,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 57881,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                0,
+                1
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "JSR from E055 sets bit 7 in PPUCTRL and its shadow.",
+        "label": "EnableNmi"
+      },
+      "status": "reviewed",
+      "summary": "Start interrupt-driven test updates while preserving the pattern selection.",
+      "source": [
+        "game.asm:1498"
+      ],
+      "units": [
+        {
+          "name": "EnableNmi",
+          "offset": 8745,
+          "length": 10,
+          "status": "reviewed",
+          "summary": "Start interrupt-driven test updates while preserving the pattern selection.",
+          "source": [
+            "game.asm:1498"
+          ],
+          "bank": "PRG 1"
+        }
+      ]
+    },
+    {
+      "id": "region-36",
+      "offset": 8755,
+      "length": 10,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 57891,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                0,
+                1
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "Complementary PPUCTRL bit 7 clear and mirror with RTS. Caller unknown.",
+        "label": "DisableNmi"
+      },
+      "status": "reviewed",
+      "summary": "Stop display interrupts. No known caller.",
+      "source": [
+        "game.asm:1509"
+      ],
+      "units": [
+        {
+          "name": "DisableNmi",
+          "offset": 8755,
+          "length": 10,
+          "status": "reviewed",
+          "summary": "Stop display interrupts. No known caller.",
+          "source": [
+            "game.asm:1509"
+          ],
+          "bank": "PRG 1"
+        }
+      ]
+    },
+    {
+      "id": "region-37",
+      "offset": 8765,
+      "length": 24,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 57901,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                0,
+                1
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "Reset and side selection call scroll and mask setup. Separate RTS boundaries.",
+        "label": "ClearScroll"
+      },
+      "status": "reviewed",
+      "summary": "Restore the screen origin after VRAM writes. Start both checklists over. Precredit the four absent side A positions so both tests can use the same completion condition.",
+      "source": [
+        "game.asm:1520"
+      ],
+      "units": [
+        {
+          "name": "ClearScroll",
+          "offset": 8765,
+          "length": 9,
+          "status": "reviewed",
+          "summary": "Restore the screen origin after VRAM writes.",
+          "source": [
+            "game.asm:1520"
+          ],
+          "bank": "PRG 1"
+        },
+        {
+          "name": "ResetProgress",
+          "offset": 8774,
+          "length": 15,
+          "status": "reviewed",
+          "summary": "Start both checklists over. Precredit the four absent side A positions so both tests can use the same completion condition.",
+          "source": [
+            "game.asm:1527"
+          ],
+          "bank": "PRG 1"
+        }
+      ]
+    },
+    {
+      "id": "region-38",
+      "offset": 8789,
+      "length": 43,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 57925,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                0,
+                1
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "Sets PPU address $2328, passes NMI count via $0E to local JSR $E257. Both nibbles offset by tile $30 to PPUDATA. No caller established.",
+        "label": "WriteFrameHex"
+      },
+      "status": "reviewed",
+      "summary": "Show the interrupt count in the lower text area. No known caller. Emit the scratch byte as two tiles. Four rotations bring its upper nibble down and masking removes incoming carry.",
+      "source": [
+        "game.asm:1542"
+      ],
+      "units": [
+        {
+          "name": "WriteFrameHex",
+          "offset": 8789,
+          "length": 18,
+          "status": "reviewed",
+          "summary": "Show the interrupt count in the lower text area. No known caller.",
+          "source": [
+            "game.asm:1542"
+          ],
+          "bank": "PRG 1"
+        },
+        {
+          "name": "DrawNibbles",
+          "offset": 8807,
+          "length": 25,
+          "status": "reviewed",
+          "summary": "Emit the scratch byte as two tiles. Four rotations bring its upper nibble down and masking removes incoming carry.",
+          "source": [
+            "game.asm:1553"
+          ],
+          "bank": "PRG 1"
+        }
+      ]
+    },
+    {
+      "id": "region-39",
+      "offset": 8832,
+      "length": 580,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 57968,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                0,
+                1
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "Reset and NMI paths reach both display setups, serial reads, edge processing, mask updates and completion stream calls. All exits balanced.",
+        "label": "SelectSideA"
+      },
+      "status": "reviewed",
+      "summary": "Switch layouts, sample inputs, paint changed contacts and test completion masks.",
+      "source": [
+        "game.asm:1575"
+      ],
+      "units": [
+        {
+          "name": "SelectSideA",
+          "offset": 8832,
+          "length": 64,
+          "status": "reviewed",
+          "summary": "Draw the eight-position layout. Swap the side accents and reset both test histories.",
+          "source": [
+            "game.asm:1575"
+          ],
+          "bank": "PRG 1"
+        },
+        {
+          "name": "SelectSideB",
+          "offset": 8896,
+          "length": 64,
+          "status": "reviewed",
+          "summary": "Draw the twelve-position layout. Reverse the accents used for side A and start with fresh masks.",
+          "source": [
+            "game.asm:1603"
+          ],
+          "bank": "PRG 1"
+        },
+        {
+          "name": "ClearCellColors",
+          "offset": 8960,
+          "length": 61,
+          "status": "reviewed",
+          "summary": "Reset the three rows of four contact attributes to palette zero.",
+          "source": [
+            "game.asm:1631"
+          ],
+          "bank": "PRG 1"
+        },
+        {
+          "name": "ClearContacts",
+          "offset": 9021,
+          "length": 11,
+          "status": "reviewed",
+          "summary": "Forget current and previous contact bits when switching layouts.",
+          "source": [
+            "game.asm:1665"
+          ],
+          "bank": "PRG 1"
+        },
+        {
+          "name": "CycleTitleColors",
+          "offset": 9032,
+          "length": 42,
+          "status": "reviewed",
+          "summary": "Recolor the title every 32 interrupts. The repeated $55 step changes all quadrants together until wrap resets the cycle.",
+          "source": [
+            "game.asm:1674"
+          ],
+          "bank": "PRG 1"
+        },
+        {
+          "name": "PollPorts",
+          "offset": 9074,
+          "length": 54,
+          "status": "reviewed",
+          "summary": "Save contact history and the possibly shifted button byte. Combine the two ports on each of eight clocks before separating buttons and pad lines.",
+          "source": [
+            "game.asm:1705"
+          ],
+          "bank": "PRG 1"
+        },
+        {
+          "name": "ProcessContactEdges",
+          "offset": 9128,
+          "length": 73,
+          "status": "reviewed",
+          "summary": "Compare eight low-line bits from the right and four high-line bits from the left. Restore each live sample after destructive shifts.",
+          "source": [
+            "game.asm:1739"
+          ],
+          "bank": "PRG 1"
+        },
+        {
+          "name": "MarkRisingEdge",
+          "offset": 9201,
+          "length": 38,
+          "status": "reviewed",
+          "summary": "A rising bit indicates a press on a standard pad. Color the cell and request a pulse, skipping absent positions on side A.",
+          "source": [
+            "game.asm:1785"
+          ],
+          "bank": "PRG 1"
+        },
+        {
+          "name": "MarkFallingEdge",
+          "offset": 9239,
+          "length": 44,
+          "status": "reviewed",
+          "summary": "Credit a release before recoloring the cell. Absent side A positions already count and skip feedback.",
+          "source": [
+            "game.asm:1808"
+          ],
+          "bank": "PRG 1"
+        },
+        {
+          "name": "CreditSideA",
+          "offset": 9283,
+          "length": 38,
+          "status": "reviewed",
+          "summary": "Set the position bit in the A checklist. Carry out of the first byte transfers counting to the low nibble in the next byte (bits 0–3).",
+          "source": [
+            "game.asm:1833"
+          ],
+          "bank": "PRG 1"
+        },
+        {
+          "name": "CreditSideB",
+          "offset": 9321,
+          "length": 38,
+          "status": "reviewed",
+          "summary": "Set the position bit in the B checklist. Continue at bit zero of the second byte after eight shifts.",
+          "source": [
+            "game.asm:1863"
+          ],
+          "bank": "PRG 1"
+        },
+        {
+          "name": "CheckProgress",
+          "offset": 9359,
+          "length": 33,
+          "status": "reviewed",
+          "summary": "Redraw each completed result every update. Incrementing an all-ones byte yields zero, with unused bits forced high for each upper byte.",
+          "source": [
+            "game.asm:1893"
+          ],
+          "bank": "PRG 1"
+        },
+        {
+          "name": "DrawSideAResult",
+          "offset": 9392,
+          "length": 10,
+          "status": "reviewed",
+          "summary": "Paint the upper completion message.",
+          "source": [
+            "game.asm:1918"
+          ],
+          "bank": "PRG 1"
+        },
+        {
+          "name": "DrawSideBResult",
+          "offset": 9402,
+          "length": 10,
+          "status": "reviewed",
+          "summary": "Paint the lower completion message.",
+          "source": [
+            "game.asm:1925"
+          ],
+          "bank": "PRG 1"
+        }
+      ]
+    },
+    {
+      "id": "region-40",
+      "offset": 9412,
+      "length": 12,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "E398 supplies Y=0..11 to edge handlers for low attribute addresses in $23xx. Side A skips zero entries.",
+        "label": "SideBCells"
+      },
+      "status": "reviewed",
+      "summary": "Low bytes of attribute addresses on page $23, indexed by contact order for all twelve side B positions.",
+      "source": [
+        "game.asm:1935"
+      ],
+      "units": [
+        {
+          "name": "SideBCells",
+          "offset": 9412,
+          "length": 12,
+          "status": "reviewed",
+          "summary": "Low bytes of attribute addresses on page $23, indexed by contact order for all twelve side B positions.",
+          "source": [
+            "game.asm:1935"
+          ],
+          "bank": "PRG 1"
+        }
+      ]
+    },
+    {
+      "id": "region-41",
+      "offset": 9424,
+      "length": 12,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "E398 supplies Y=0..11 to edge handlers for low attribute addresses in $23xx. Side A skips zero entries.",
+        "label": "SideACells"
+      },
+      "status": "reviewed",
+      "summary": "Side A attribute offsets on page $23. Zeros omit positions 4, 6, 8 and 10, matching the preset progress bits.",
+      "source": [
+        "game.asm:1945"
+      ],
+      "units": [
+        {
+          "name": "SideACells",
+          "offset": 9424,
+          "length": 12,
+          "status": "reviewed",
+          "summary": "Side A attribute offsets on page $23. Zeros omit positions 4, 6, 8 and 10, matching the preset progress bits.",
+          "source": [
+            "game.asm:1945"
+          ],
+          "bank": "PRG 1"
+        }
+      ]
+    },
+    {
+      "id": "region-49",
+      "offset": 9436,
+      "length": 23,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "F00C selects this E1CC stream of PPU address pairs, lengths and tile runs ending at a zero address high byte.",
+        "label": "SideAResult"
+      },
+      "status": "reviewed",
+      "summary": "Tile runs for the upper result glyphs. Each row starts with a big-endian PPU address and byte count.",
+      "source": [
+        "game.asm:1955"
+      ],
+      "units": [
+        {
+          "name": "SideAResult",
+          "offset": 9436,
+          "length": 23,
+          "status": "reviewed",
+          "summary": "Tile runs for the upper result glyphs. Each row starts with a big-endian PPU address and byte count.",
+          "source": [
+            "game.asm:1955"
+          ],
+          "bank": "PRG 1"
+        }
+      ]
+    },
+    {
+      "id": "region-50",
+      "offset": 9459,
+      "length": 23,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "F00E selects this E1CC stream of PPU address pairs, lengths and tile runs ending at a zero address high byte.",
+        "label": "SideBResult"
+      },
+      "status": "reviewed",
+      "summary": "Tile runs for the lower result glyphs. Each row starts with a big-endian PPU address and byte count.",
+      "source": [
+        "game.asm:1965"
+      ],
+      "units": [
+        {
+          "name": "SideBResult",
+          "offset": 9459,
+          "length": 23,
+          "status": "reviewed",
+          "summary": "Tile runs for the lower result glyphs. Each row starts with a big-endian PPU address and byte count.",
+          "source": [
+            "game.asm:1965"
+          ],
+          "bank": "PRG 1"
+        }
+      ]
+    },
+    {
+      "id": "region-42",
+      "offset": 9482,
+      "length": 85,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 58618,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                0,
+                1
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "Main loop calls button edge tests and prompt erasure. NMI edge handlers call two short pulse writes.",
+        "label": "SelectSideByButton"
+      },
+      "status": "reviewed",
+      "summary": "Button selection, pulse triggers and connection prompt erasure.",
+      "source": [
+        "game.asm:1975"
+      ],
+      "units": [
+        {
+          "name": "SelectSideByButton",
+          "offset": 9482,
+          "length": 52,
+          "status": "reviewed",
+          "summary": "Test A first. A high history bit skips the live shift, so B can test A instead. PollPorts saves the shifted Buttons byte, which can distort the next edge test.",
+          "source": [
+            "game.asm:1975"
+          ],
+          "bank": "PRG 1"
+        },
+        {
+          "name": "TriggerRisePulse",
+          "offset": 9534,
+          "length": 6,
+          "status": "reviewed",
+          "summary": "Attempt a pulse on press. The earlier status write disables pulse one, so a standard APU ignores this length reload.",
+          "source": [
+            "game.asm:2007"
+          ],
+          "bank": "PRG 1"
+        },
+        {
+          "name": "TriggerFallPulse",
+          "offset": 9540,
+          "length": 6,
+          "status": "reviewed",
+          "summary": "Reload pulse two on a falling edge.",
+          "source": [
+            "game.asm:2014"
+          ],
+          "bank": "PRG 1"
+        },
+        {
+          "name": "ErasePrompt",
+          "offset": 9546,
+          "length": 21,
+          "status": "reviewed",
+          "summary": "Cover four text rows with spaces before drawing the test panel.",
+          "source": [
+            "game.asm:2020"
+          ],
+          "bank": "PRG 1"
+        }
+      ]
+    },
+    {
+      "id": "region-43",
+      "offset": 9567,
+      "length": 59,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "F000 selects this E1CC stream of PPU address pairs, lengths and tile runs ending at a zero address high byte.",
+        "label": "Banner"
+      },
+      "status": "reviewed",
+      "summary": "Tile runs for the two-row title. Each row starts with a big-endian PPU address and byte count.",
+      "source": [
+        "game.asm:2037"
+      ],
+      "units": [
+        {
+          "name": "Banner",
+          "offset": 9567,
+          "length": 59,
+          "status": "reviewed",
+          "summary": "Tile runs for the two-row title. Each row starts with a big-endian PPU address and byte count.",
+          "source": [
+            "game.asm:2037"
+          ],
+          "bank": "PRG 1"
+        }
+      ]
+    },
+    {
+      "id": "region-44",
+      "offset": 9626,
+      "length": 41,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "F002 selects this E1CC stream of PPU address pairs, lengths and tile runs ending at a zero address high byte.",
+        "label": "SideLabels"
+      },
+      "status": "reviewed",
+      "summary": "Tile runs for the paired side captions. Each row starts with a big-endian PPU address and byte count.",
+      "source": [
+        "game.asm:2047"
+      ],
+      "units": [
+        {
+          "name": "SideLabels",
+          "offset": 9626,
+          "length": 41,
+          "status": "reviewed",
+          "summary": "Tile runs for the paired side captions. Each row starts with a big-endian PPU address and byte count.",
+          "source": [
+            "game.asm:2047"
+          ],
+          "bank": "PRG 1"
+        }
+      ]
+    },
+    {
+      "id": "region-45",
+      "offset": 9667,
+      "length": 153,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "F004 selects this E1CC stream of PPU address pairs, lengths and tile runs ending at a zero address high byte.",
+        "label": "PadFrame"
+      },
+      "status": "reviewed",
+      "summary": "Tile runs for the shared border and spacer rows. Each row starts with a big-endian PPU address and byte count.",
+      "source": [
+        "game.asm:2059"
+      ],
+      "units": [
+        {
+          "name": "PadFrame",
+          "offset": 9667,
+          "length": 153,
+          "status": "reviewed",
+          "summary": "Tile runs for the shared border and spacer rows. Each row starts with a big-endian PPU address and byte count.",
+          "source": [
+            "game.asm:2059"
+          ],
+          "bank": "PRG 1"
+        }
+      ]
+    },
+    {
+      "id": "region-46",
+      "offset": 9820,
+      "length": 115,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "F006 selects this E1CC stream of PPU address pairs, lengths and tile runs ending at a zero address high byte.",
+        "label": "SideBLayout"
+      },
+      "status": "reviewed",
+      "summary": "Tile runs for the twelve-position diagram. Each row starts with a big-endian PPU address and byte count.",
+      "source": [
+        "game.asm:2075"
+      ],
+      "units": [
+        {
+          "name": "SideBLayout",
+          "offset": 9820,
+          "length": 115,
+          "status": "reviewed",
+          "summary": "Tile runs for the twelve-position diagram. Each row starts with a big-endian PPU address and byte count.",
+          "source": [
+            "game.asm:2075"
+          ],
+          "bank": "PRG 1"
+        }
+      ]
+    },
+    {
+      "id": "region-47",
+      "offset": 9935,
+      "length": 115,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "F008 selects this E1CC stream of PPU address pairs, lengths and tile runs ending at a zero address high byte.",
+        "label": "SideALayout"
+      },
+      "status": "reviewed",
+      "summary": "Tile runs for the eight-position diagram. Each row starts with a big-endian PPU address and byte count.",
+      "source": [
+        "game.asm:2089"
+      ],
+      "units": [
+        {
+          "name": "SideALayout",
+          "offset": 9935,
+          "length": 115,
+          "status": "reviewed",
+          "summary": "Tile runs for the eight-position diagram. Each row starts with a big-endian PPU address and byte count.",
+          "source": [
+            "game.asm:2089"
+          ],
+          "bank": "PRG 1"
+        }
+      ]
+    },
+    {
+      "id": "region-48",
+      "offset": 10050,
+      "length": 94,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "F00A selects this E1CC stream of PPU address pairs, lengths and tile runs ending at a zero address high byte.",
+        "label": "ConnectPrompt"
+      },
+      "status": "reviewed",
+      "summary": "Tile runs for the connection and fault text. Each row starts with a big-endian PPU address and byte count.",
+      "source": [
+        "game.asm:2103"
+      ],
+      "units": [
+        {
+          "name": "ConnectPrompt",
+          "offset": 10050,
+          "length": 94,
+          "status": "reviewed",
+          "summary": "Tile runs for the connection and fault text. Each row starts with a big-endian PPU address and byte count.",
+          "source": [
+            "game.asm:2103"
+          ],
+          "bank": "PRG 1"
+        }
+      ]
+    },
+    {
+      "id": "region-51",
+      "offset": 10144,
+      "length": 51,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "F010 selects this E1CC stream of PPU address pairs, lengths and tile runs ending at a zero address high byte.",
+        "label": "ButtonPrompts"
+      },
+      "status": "reviewed",
+      "summary": "Tile runs for the side selection text. Each row starts with a big-endian PPU address and byte count.",
+      "source": [
+        "game.asm:2114"
+      ],
+      "units": [
+        {
+          "name": "ButtonPrompts",
+          "offset": 10144,
+          "length": 51,
+          "status": "reviewed",
+          "summary": "Tile runs for the side selection text. Each row starts with a big-endian PPU address and byte count.",
+          "source": [
+            "game.asm:2114"
+          ],
+          "bank": "PRG 1"
+        }
+      ]
+    },
+    {
+      "id": "region-52",
+      "offset": 10195,
+      "length": 2109,
+      "kind": "Padding",
+      "phase1": {
+        "views": [],
+        "evidence": "Uniform $FF gap between complete objects at aligned address or vector boundary. No control transfers or reads identified.",
+        "label": "ScreenFill"
+      },
+      "status": "reviewed",
+      "summary": "Uniform $FF padding between the final tile stream and its aligned directory.",
+      "source": [
+        "game.asm:2124"
+      ],
+      "units": [
+        {
+          "name": "ScreenFill",
+          "offset": 10195,
+          "length": 2109,
+          "status": "reviewed",
+          "summary": "Uniform $FF padding between the final tile stream and its aligned directory.",
+          "source": [
+            "game.asm:2124"
+          ],
+          "bank": "PRG 1"
+        }
+      ]
+    },
+    {
+      "id": "region-54",
+      "offset": 12304,
+      "length": 18,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "Nine little-endian pairs explicitly loaded by X/Y wrappers for E1CC. All nine streams parse to exact terminators.",
+        "label": "ScreenPointers"
+      },
+      "status": "reviewed",
+      "summary": "Little-endian stream pointers in wrapper load order by slot. The low byte goes to X and the high byte to Y.",
+      "source": [
+        "game.asm:2131"
+      ],
+      "units": [
+        {
+          "name": "ScreenPointers",
+          "offset": 12304,
+          "length": 18,
+          "status": "reviewed",
+          "summary": "Little-endian stream pointers in wrapper load order by slot. The low byte goes to X and the high byte to Y.",
+          "source": [
+            "game.asm:2131"
+          ],
+          "bank": "PRG 1"
+        }
+      ]
+    },
+    {
+      "id": "region-53",
+      "offset": 12322,
+      "length": 4072,
+      "kind": "Padding",
+      "phase1": {
+        "views": [],
+        "evidence": "Uniform $FF gap between complete objects at aligned address or vector boundary. No control transfers or reads identified.",
+        "label": "VectorFill"
+      },
+      "status": "reviewed",
+      "summary": "Uniform $FF padding from the end of the directory up to the vector words.",
+      "source": [
+        "game.asm:2147"
+      ],
+      "units": [
+        {
+          "name": "VectorFill",
+          "offset": 12322,
+          "length": 4072,
+          "status": "reviewed",
+          "summary": "Uniform $FF padding from the end of the directory up to the vector words.",
+          "source": [
+            "game.asm:2147"
+          ],
+          "bank": "PRG 1"
+        }
+      ]
+    },
+    {
+      "id": "region-55",
+      "offset": 16394,
+      "length": 6,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "NMI $E06E, reset and IRQ $E000 at hardware vector offsets in bank 1. Only upper copy serves hardware.",
+        "label": "InterruptVectors"
+      },
+      "status": "reviewed",
+      "summary": "Hardware reads NMI, reset and IRQ pointers here. IRQ shares the reset entry.",
+      "source": [
+        "game.asm:2154"
+      ],
+      "units": [
+        {
+          "name": "InterruptVectors",
+          "offset": 16394,
+          "length": 6,
+          "status": "reviewed",
+          "summary": "Hardware reads NMI, reset and IRQ pointers here. IRQ shares the reset entry.",
+          "source": [
+            "game.asm:2154"
+          ],
+          "bank": "PRG 1"
+        }
+      ]
+    },
+    {
+      "id": "region-56",
+      "offset": 16400,
+      "length": 4096,
+      "kind": "Image",
+      "phase1": {
+        "views": [],
+        "evidence": "Matching 256-tile pattern tables with paired eight-byte bitplanes. PPUCTRL selects upper table for background text and pad diagrams.",
+        "label": "LowerPatterns"
+      },
+      "status": "reviewed",
+      "summary": "Lower pattern table. Each of 256 tiles stores eight low plane rows then eight high plane rows. Matches the upper table.",
+      "source": [
+        "game.asm:2160"
+      ],
+      "units": [
+        {
+          "name": "LowerPatterns",
+          "offset": 16400,
+          "length": 4096,
+          "status": "reviewed",
+          "summary": "Lower pattern table. Each of 256 tiles stores eight low plane rows then eight high plane rows. Matches the upper table.",
+          "source": [
+            "game.asm:2160"
+          ],
+          "bank": "CHR"
+        }
+      ]
+    },
+    {
+      "id": "region-57",
+      "offset": 20496,
+      "length": 4096,
+      "kind": "Image",
+      "phase1": {
+        "views": [],
+        "evidence": "Matching 256-tile pattern tables with paired eight-byte bitplanes. PPUCTRL selects upper table for background text and pad diagrams.",
+        "label": "BackgroundPatterns"
+      },
+      "status": "reviewed",
+      "summary": "Upper pattern table selected for background rendering. Its 256 two-plane tiles supply text and pad graphics.",
+      "source": [
+        "game.asm:2166"
+      ],
+      "units": [
+        {
+          "name": "BackgroundPatterns",
+          "offset": 20496,
+          "length": 4096,
+          "status": "reviewed",
+          "summary": "Upper pattern table selected for background rendering. Its 256 two-plane tiles supply text and pad graphics.",
+          "source": [
+            "game.asm:2166"
+          ],
+          "bank": "CHR"
+        }
+      ]
+    }
+  ],
+  "editorial_audit": {
+    "status": "reviewed",
+    "notes": "Checked unit boundaries, source locations, symbols and paired bank comments against pass-001 and redirect 001. Clarified shifted button history, signature checks, return stack contract, contact edges, pulse gating and padding. Hardware and caller limits remain explicit."
+  }
+}

@@ -1,0 +1,9 @@
+# Commentary uncertainties
+
+The [prior questions](../analysis/round-1/commentary/uncertainties.md) about inline dispatch, palette and window records were resolved structurally by [pass 002](../analysis/investigation.md). The source now shows key and handler entries, range records, the palette cache and clip fields. The page ten reward callback runs under the object page selected by UpdateObjects. Its lower-window address alone cannot establish physical identity.
+
+Page numbers in the source describe 16 KiB selections. For page p the lower slots are 2p and 2p+1 with 30 and 31 fixed in ordinary play. The paired stores in RunDrawPairs may affect the mapper. Reads afterward rely on fixed-page availability. No writable ROM assumption follows. Entry into isolated sound adjustments and natural use of every selector remain uncertain.
+
+Scratch names describe common uses in each context. Secondary scoring, exact effect identities, some special awards, shot coefficients and the meaning of individual record fields remain tentative. Display labels use nominal positions and dimensions. Table names based on a consumer identify the access base, without asserting an entire array length. Indexed references, local patterns, control barriers and stream lengths were inspected in the redirect and pass 002 evidence. Some mixed tile, sound and numeric payloads still lack internal record boundaries. Continuation slices of streams share the preceding command format. No structural retry suggested without new evidence.
+
+[Redirect 002](../analysis/redirect/r2/report.md) confirmed the controller-one staff introduction from the title. The short trace covers qualifying samples. The later message selection follows from static code. A complete unassisted credits run remains unverified. Reward animations reach the screen exit without an $ED command on the checked paths. Their global extent and other callback uses remain unresolved.

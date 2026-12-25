@@ -1,0 +1,18 @@
+{
+ "round":1,"platform":"NES mapper 7, AxROM pages p=0..3 map [4p..4p+3]. Patches at frame boundaries on page 0, same effective slot set [0,1,2,3].",
+ "method":"run.py serve, emulator.start, emulator.input port 1 buttons array per segment replacing all buttons. Decimal frames, - means release. emulator.step max_operations 100000000 timeout_ms 300000. Snapshot after named segment, load before branch, trace.clear on restore and reassert input. Hex RAM byte patches via emulator.memory.write. T marks trace enabled Instruction capacity zero, other spans untraced. All steps returned target frames. Detail discarded by design, aggregate_dropped checked at startup and last natural sample (0).",
+ "evidence":"hits1.json [natural,artificial] sorted physical ROM opcode offsets aggregated across T windows only. See investigation.md. Screens read via framebuffer, conclusions below. Snapshot names session local, replay routes.",
+ "milestones":[
+ {"milestone":"title and player selection","status":"visited","route":"T6- 1133- T3- 4- 2start 80- =menu","result":"Copyright then Freddy title then one-player highlight. First 1146 neutral includes ineffective singular button calls (NES-01). $0699 became 1 on Start."},
+ {"milestone":"menu variation","status":"visited","route":"menu 1down 5- 1up 5- 4start 90-","result":"Street with order $06F7=3."},
+ {"milestone":"street and blocked entrance","status":"visited","route":"menu 3start 110- =street T5up 70- 42right+a+b 38right+b 32up","result":"Order 2. First door remains shut, snake, outdoor movement. 2235 cumulative natural sampled starts including startup/title."},
+ {"milestone":"natural house","status":"visited","route":"street 435right+b 283right+a+b 45right 26up 170- T4right+b+a 30right+b","result":"$0422:$040B=0480 at second entrance, $0148=10, $1F=0C then 10. Inside with stairs, bone and airborne enemies, jump. 450 additional sampled natural starts."},
+ {"milestone":"controlled entrance and first house","status":"visited","route":"street 06F7=00 22up =enter 190- T3right+a+b 30right","result":"Artificial. Door hold 10, state 0C. Interior with stairs, bone and bat. 1956 sampled starts."},
+ {"milestone":"later forest area","status":"visited","route":"enter 06EA=03 06C6=00 198- T2right+b+a 26right+b","result":"Artificial. State 10, area 07, course 19. Jump over spikes in woodland. 1812 sampled starts."},
+ {"milestone":"school","status":"visited","route":"enter 06EA=06 06C6=00 198- T2right+b+a 26right+b =school","result":"Artificial. State 10, area 04, course 0D. Locker hallway with skeleton, score 2000. 1694 sampled starts. Replayed once to capture school snapshot."},
+ {"milestone":"sleep timer shortcut","status":"attempted","route":"school 014E=01 014F=01 175- T3a+b+left 20left","result":"Still school, $0150=0. Do not infer transition. Bypassed with direct transition below."},
+ {"milestone":"Freddy encounter","status":"visited","route":"school 001F=00 0026=58 0027=CA 230- T3a+b+right 26right 65right+b T3a+b","result":"Artificial $CA58 transition. Blue brick arena, Freddy sprite in close combat, $0150=1, $0113=0F. No win claimed."},
+ {"milestone":"ending","status":"visited","route":"street 001F=00 0026=D1 0027=F2 T3- 104- T2start","result":"Artificial $F2D1 transition reached $1F=16, tombstone and ending text through OR HAS IT. No natural completion claim."},
+ {"milestone":"other individual bosses and intermediates","status":"deferred","route":"No further repeated door trials","result":"Representative systems and terminal screen covered. Object handlers structurally resolved via $B02C. No additional promising gameplay question for remaining two small intervals."}
+ ]
+}
