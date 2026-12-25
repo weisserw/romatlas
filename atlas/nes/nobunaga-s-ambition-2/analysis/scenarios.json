@@ -1,0 +1,93 @@
+[
+  {
+    "milestone": "R1 replay conventions",
+    "status": "visited",
+    "route": "analysis/r1.py go syntax. Each token buttons.frames explicitly replaces port 1. Leading dot means release. g(...) means each button 5 frames then release 30. Fresh emulator.start per route unless continuing. Max 60 frames per RPC, 30s supervisory timeout. Trace off except as noted. No RAM or register edits.",
+    "evidence": "analysis/progress.md",
+    "result": "All routes NTSC in configured debugger. PRG RAM slot $6000 bank 5 at campaign endpoints, no high RAM slots."
+  },
+  {
+    "milestone": "Reset through game initialization",
+    "status": "visited",
+    "route": "fresh .60 with trace enabled, capacity zero, six 10-frame steps",
+    "result": "1582 distinct instructions. PRG [16,1,30,31] sampled at frame 50",
+    "evidence": "analysis/boot60.json"
+  },
+  {
+    "milestone": "New game",
+    "status": "visited",
+    "route": "fresh .182 start.5 .80 start.5 .50 a.6 .90 start.6 .80 a.5 .60 start.5 .70 start.5 .70 start.5 .60",
+    "result": "frame 784. Both following paths begin here.",
+    "evidence": "analysis/gameplay.md"
+  },
+  {
+    "milestone": "Warlord Rivalry spectator",
+    "status": "visited",
+    "route": "New game, g(a a a), a.5 .24 .10 a.5 .90 g(a a a) a.30 .40 b.10 .120 right.8 a.8 .50 left.8 .5 a.8 .120 g(a right a a) .120 .8 .280 .400 .580 .600 .600",
+    "result": "Mar 1560 Setsu fief 25, AI planning through Apr and May. First 2 frames of startup plus 889 to 918 traced. During .24 timeout stopped 876400 cycles after frame 889 at 27348994. For exact replay of .24 after a.5 use the difference between 27348994 and the then-current CPU cycles. Trace cleared and enabled 1795 to 1803. 1117 and 974 distinct instructions incl overlap. F2483 [2,3,30,31].",
+    "evidence": [
+      "analysis/menu918.json",
+      "analysis/entry1803.json",
+      "analysis/spring.snap"
+    ]
+  },
+  {
+    "milestone": "Nobunaga's Ambition solo late scenario",
+    "status": "visited",
+    "route": "New game, g(a down a right a a) .160 .160 .260 a.8 .260 left.8 .6 a.8 .120 g(a a a) a.18 .80 left.6 .6 a.8 .130 g(a right a left a) .310 .450",
+    "result": "Oda confirmation f1842 [16,1,30,31], ability selection, commands Mar 1582 f3272 [2,13,30,31].",
+    "evidence": [
+      "analysis/oda.snap",
+      "analysis/cmd.snap"
+    ]
+  },
+  {
+    "milestone": "Military orders",
+    "status": "visited",
+    "route": "restore cmd, up.5 .10 up.5 .10 up.5 .10 a.6 .65",
+    "result": "Hire, reassign, train and war menu [2,5,30,31]",
+    "evidence": "analysis/cmd.snap"
+  },
+  {
+    "milestone": "Samurai move and appointment",
+    "status": "visited",
+    "route": "restore cmd, a.6 .60 g(a a) .110 .180 left.6 .6 a.6 .130 a.8 .160 left.10 .50 up.10 .60 a.8 .120 a.6 .20 b.6 .65 g(up up a up up a left a) a.6 .290 g(a left a left a)",
+    "result": "Map choice, officer list, resource commitment, move confirmation, replacement governor selection f4945 [2,0,30,31]. AI turn f5120.",
+    "evidence": "analysis/cmd.snap"
+  },
+  {
+    "milestone": "Hex war",
+    "status": "attempted",
+    "route": "Restore cmd. up.5 .10 up.5 .10 up.5 .10 a.6 .65 up.5 .10 a.6 .80 .250 a.6 .110 a.6 .120",
+    "result": "Attack prompt f3489 then highlighted map f3981 [1,5,30,31]. No transition to combat with A. Need eligible adjacent foe.",
+    "evidence": "analysis/cmd.snap"
+  },
+  {
+    "milestone": "Victory and ending",
+    "status": "deferred",
+    "route": "Late scenario shortcut above, static lookup of victory message",
+    "result": "No supported full-country ownership edit. $7Axx state outside debugger write range. Redirect needs transition contract at bank 14, see ledger.",
+    "evidence": "analysis/investigation.md"
+  },
+  {
+    "milestone": "Unification and terminal screen",
+    "route": "analysis/redirect/r01-native/advance.py and finalscene.py",
+    "result": "Artificial VM stores, Oda win and separate final screen shortcut [14,15,30,31] RAM5",
+    "status": "visited",
+    "evidence": "analysis/redirect/r01-native/results.md"
+  },
+  {
+    "milestone": "Invasion from Setsu",
+    "route": "analysis/redirect/r01-native/combat.py",
+    "result": "Ordinary controls through deployment and hex terrain, f5534 [9,21,30,31] RAM5",
+    "status": "visited",
+    "evidence": "analysis/redirect/r01-native/results.md"
+  },
+  {
+    "milestone": "Artificial reserved dispatch test",
+    "route": "analysis/r2trap.py from cmd.snap, no input, 2200 operations then debugger edits and at most 26 operations per selector",
+    "status": "visited",
+    "result": "80 resumes E458, FF returns into operand then repeated interrupts at EB9B. RAM5 [2,13,30,31].",
+    "evidence": "analysis/r2dispatch.log"
+  }
+]

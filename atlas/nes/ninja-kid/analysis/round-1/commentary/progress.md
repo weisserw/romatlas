@@ -1,0 +1,7 @@
+# Commentary • round 1
+
+Complete for pass-001b. The map and state match the frozen hashes. The [inventory](review.json) covers physical [0, 65552) with 144 reviewed regions and 715 units (579 code sections, 136 data or padding units). [Location checks](../analysis/c1/check_locations.py) confirmed contiguous unit coverage and exact source labels. No pending ranges, structural changes or new leads. Editorial audit remains pending for acceptance.
+
+[Source](source/game.asm) uses fixed PRG [0,1,2,3] with separate CHR selection. Reviewed startup and NMI dispatch, scrolling and split rendering, player and weapon physics, actor tables and movement, boss contacts and rewards, map and tower logic, controller polling, video transfers, reset signatures, sound commands, all tables and the four CHR banks. Examples include SpawnActor at line 8751, BossContactBounds at 9935 (the biases and widths used by TestBossContact, correcting the old color interpretation), DispatchTower at 14320, QueueTransfer at 16264 and SampleEnvelope at 16826. Early and late stage objects reuse RAM. Adjacent tables and code subentries are named where distinct consumers or paths show their roles.
+
+Fresh [verification](verification.json) rebuilt the annotated source byte-identically. The [reading copy](reading-after.asm) was refreshed and compared to source after removing its wrapper. See [uncertainties](uncertainties.md) for semantic limits. Local drafting files in analysis/c1 describe this pass only. Continue from source, since replaying the drafting script would replace later edits.

@@ -1,0 +1,9 @@
+# Gameplay research
+
+No research performed yet. Follow workflow.md's Game familiarization section. Record source URLs, version uncertainty, actionable routes and local confirmation separately.
+
+## Round 1 • Ninja Gaiden III, The Ancient Ship of Doom
+English Tecmo title screen ©1991 and Nintendo of America licensing line at frame 1447 support US release, revision unknown. [NES manual](https://www.digitpress.com/library/manuals/nes/Ninja%20Gaiden%20III.pdf#page=5) supplied HUD interpretation, pause and wall-jump hypotheses. Tested full-array Start to skip opening, start and skip interlude, right/A/B movement, jump and attack, Up+B and pause toggle inputs. HUD progression and movement verified. No isolated wall-jump or special-power confirmation. No password relied upon. Code $AA41 checks held $FA and attract counter $ED=8 for alternate $EE/$EF initial values, untested. Local stage and victory scene shortcuts in [scenarios](scenarios.json), [investigation](investigation.md) take precedence for exploration. Different art and HUD across all seven acts. Final mechanical boss appears after delayed entrance. Ending identified by script 19's special skip lock and reset path, only opening sequence observed.
+
+### Public title and release
+[Nintendo Life](https://www.nintendolife.com/reviews/3ds-eshop/ninja_gaiden_iii_the_ancient_ship_of_doom_nes) identifies the North American game as Ninja Gaiden III: The Ancient Ship of Doom. [Arcade History](https://www.arcade-history.com/game/55401/ninja-gaiden-iii-the-ancient-ship-of-doom-model-nes-3n-usa) dates the US NES cartridge NES-3N-USA to 1991. [Gameplay review](https://gamefaqs.gamespot.com/nes/587490-ninja-gaiden-iii-the-ancient-ship-of-doom/reviews/66103) describes overhead pipe traversal, a feature not isolated in the local input trials. These references inform the public description only.

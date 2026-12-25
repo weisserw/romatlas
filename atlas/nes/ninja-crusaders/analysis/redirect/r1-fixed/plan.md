@@ -1,0 +1,3 @@
+# pass-001 · R1 fixed-bank redirect
+
+No previous redirect. [Pass 1](../../investigation.md) found no contiguous pointer or clean fallthrough. [C1](../../../commentary/uncertainties.md) changes that inference via an actual split pointer. Check roster siblings, consumer/template and script contracts at $E864–66, test $E867 separately against next opcode and homologous terminators. Stop at a discriminating static contract. At $E8F4–F6 test biased or constructed references, indirect dispatch, sibling stubs versus padding conventions, alignment and nearby flags. Accept a subinterval if supported, stop if the same isolated RTS sequence still fits both roles without a discriminator. Fixed MMC3 bank 15 throughout, offsets include header.

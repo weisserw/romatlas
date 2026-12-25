@@ -1,0 +1,4669 @@
+{
+  "format": "romatlas-nes-map",
+  "version": 1,
+  "image_sha256": "6d7180fe83c851dee3b0bd2300cb937583881dd0aecea6a278ee8627a583e6c6",
+  "image_size": 65552,
+  "regions": [
+    {
+      "id": 1,
+      "offset": 0,
+      "length": 16,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "CartridgeHeader",
+      "comment": "",
+      "evidence": "iNES magic, bank sizes and mapper 3 metadata match inspection.",
+      "views": []
+    },
+    {
+      "id": 2,
+      "offset": 16,
+      "length": 10,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ResetChecks",
+      "comment": "",
+      "evidence": "Comparison bytes at F16C/F173 and six ASCII BANDAI controller masks at F0DE",
+      "views": []
+    },
+    {
+      "id": 3,
+      "offset": 26,
+      "length": 742,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "Reset",
+      "comment": "",
+      "evidence": "Fixed CNROM PRG. Vector and indexed callback traversal follows direct control flow and aligned instruction boundaries. See D1 dispatch audit.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 32778,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "offset": 768,
+      "length": 32,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "BlockBasePairs",
+      "comment": "",
+      "evidence": "EFA3 loads paired bases into $25..28. EFCD selects by high bit of packed screen index.",
+      "views": []
+    },
+    {
+      "id": 5,
+      "offset": 800,
+      "length": 187,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed CNROM PRG. Vector and indexed callback traversal follows direct control flow and aligned instruction boundaries. See D1 dispatch audit.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 33552,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "offset": 987,
+      "length": 64,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ScreenSources",
+      "comment": "",
+      "evidence": "ReadSceneStream indexes packed CHR grid addresses with an even stage key. Only the documented subset has confirmed resources.",
+      "views": []
+    },
+    {
+      "id": 148,
+      "offset": 1051,
+      "length": 56,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "SceneSection",
+      "comment": "",
+      "evidence": "Section bit $40 selects attribute streams. Tower keys $20..26 instead load raw bytes via $81A3.",
+      "views": []
+    },
+    {
+      "id": 149,
+      "offset": 1107,
+      "length": 8,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "DiagnosticColors",
+      "comment": "",
+      "evidence": "Checksum failure uses $8443,Y. Late stage attribute words including $3A and $3E share this final section.",
+      "views": []
+    },
+    {
+      "id": 7,
+      "offset": 1115,
+      "length": 221,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed CNROM PRG. Vector and indexed callback traversal follows direct control flow and aligned instruction boundaries. See D1 dispatch audit.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 33867,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "offset": 1336,
+      "length": 3,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "DispatchNmi",
+      "comment": "",
+      "evidence": "Fixed CNROM PRG. Vector and indexed callback traversal follows direct control flow and aligned instruction boundaries. See D1 dispatch audit.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 34088,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "offset": 1339,
+      "length": 12,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "NmiHandlers",
+      "comment": "",
+      "evidence": "CCC4 doubles the mode to install a callback for 8528",
+      "views": []
+    },
+    {
+      "id": 10,
+      "offset": 1351,
+      "length": 18,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "Nmi",
+      "comment": "",
+      "evidence": "Fixed CNROM PRG. Vector and indexed callback traversal follows direct control flow and aligned instruction boundaries. See D1 dispatch audit.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 34103,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "offset": 1369,
+      "length": 1,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "InterruptReturn",
+      "comment": "",
+      "evidence": "Fixed CNROM PRG. Vector and indexed callback traversal follows direct control flow and aligned instruction boundaries. See D1 dispatch audit.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 34121,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "offset": 1370,
+      "length": 66,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "TitleTick",
+      "comment": "",
+      "evidence": "Fixed CNROM PRG. Vector and indexed callback traversal follows direct control flow and aligned instruction boundaries. See D1 dispatch audit.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 34122,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "offset": 1436,
+      "length": 101,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ActionTick",
+      "comment": "",
+      "evidence": "Fixed CNROM PRG. Vector and indexed callback traversal follows direct control flow and aligned instruction boundaries. See D1 dispatch audit.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 34188,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "offset": 1537,
+      "length": 244,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "StageTick",
+      "comment": "",
+      "evidence": "Fixed CNROM PRG. Vector and indexed callback traversal follows direct control flow and aligned instruction boundaries. See D1 dispatch audit.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 34289,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "offset": 1781,
+      "length": 32,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "SpriteStrip",
+      "comment": "",
+      "evidence": "86C4 copies repeated four-byte sprite records in reverse order to $051C,Y.",
+      "views": []
+    },
+    {
+      "id": 16,
+      "offset": 1813,
+      "length": 1825,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed CNROM PRG. Vector and indexed callback traversal follows direct control flow and aligned instruction boundaries. See D1 dispatch audit.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 34565,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "offset": 3638,
+      "length": 236,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "SpriteParts",
+      "comment": "",
+      "evidence": "Repeated offset and tile tuples indexed at 8D77/8DBF/8DD9",
+      "views": []
+    },
+    {
+      "id": 18,
+      "offset": 3874,
+      "length": 86,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed CNROM PRG. Vector and indexed callback traversal follows direct control flow and aligned instruction boundaries. See D1 dispatch audit.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 36626,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "offset": 3960,
+      "length": 16,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "MotionSteps",
+      "comment": "",
+      "evidence": "Signed wave offsets indexed by 8F62",
+      "views": []
+    },
+    {
+      "id": 20,
+      "offset": 3976,
+      "length": 1963,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed CNROM PRG. Vector and indexed callback traversal follows direct control flow and aligned instruction boundaries. See D1 dispatch audit.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 36728,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "offset": 5939,
+      "length": 16,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "Oscillation",
+      "comment": "",
+      "evidence": "Signed wave indexed by 974D",
+      "views": []
+    },
+    {
+      "id": 22,
+      "offset": 5955,
+      "length": 835,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed CNROM PRG. Vector and indexed callback traversal follows direct control flow and aligned instruction boundaries. See D1 dispatch audit.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 38707,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "offset": 6790,
+      "length": 60,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Repeated sprite tile and attribute pairs with flip bits or blank cells, bounded by code. Exact frame grouping unresolved.",
+      "views": []
+    },
+    {
+      "id": 24,
+      "offset": 6850,
+      "length": 554,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed CNROM PRG. Vector and indexed callback traversal follows direct control flow and aligned instruction boundaries. See D1 dispatch audit.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 39602,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 25,
+      "offset": 7404,
+      "length": 56,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Repeated sprite tile and attribute pairs with flip bits or blank cells, bounded by code. Exact frame grouping unresolved.",
+      "views": []
+    },
+    {
+      "id": 26,
+      "offset": 7460,
+      "length": 304,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed CNROM PRG. Vector and indexed callback traversal follows direct control flow and aligned instruction boundaries. See D1 dispatch audit.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 40212,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 27,
+      "offset": 7764,
+      "length": 32,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ArcSteps",
+      "comment": "",
+      "evidence": "Mirrored magnitude curves read at 9D62/71",
+      "views": []
+    },
+    {
+      "id": 28,
+      "offset": 7796,
+      "length": 59,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed CNROM PRG. Vector and indexed callback traversal follows direct control flow and aligned instruction boundaries. See D1 dispatch audit.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 40548,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 29,
+      "offset": 7855,
+      "length": 48,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "AnimationPairs",
+      "comment": "",
+      "evidence": "Repeated tile and flag runs referenced at 9E94/99",
+      "views": []
+    },
+    {
+      "id": 30,
+      "offset": 7903,
+      "length": 306,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed CNROM PRG. Vector and indexed callback traversal follows direct control flow and aligned instruction boundaries. See D1 dispatch audit.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 40655,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 31,
+      "offset": 8209,
+      "length": 346,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed CNROM PRG. Vector and indexed callback traversal follows direct control flow and aligned instruction boundaries. See D1 dispatch audit.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 40961,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 32,
+      "offset": 8555,
+      "length": 28,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Repeated sprite tile and attribute pairs with flip bits or blank cells, bounded by code. Exact frame grouping unresolved.",
+      "views": []
+    },
+    {
+      "id": 33,
+      "offset": 8583,
+      "length": 265,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed CNROM PRG. Vector and indexed callback traversal follows direct control flow and aligned instruction boundaries. See D1 dispatch audit.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 41335,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 34,
+      "offset": 8848,
+      "length": 56,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Repeated sprite tile and attribute pairs with flip bits or blank cells, bounded by code. Exact frame grouping unresolved.",
+      "views": []
+    },
+    {
+      "id": 35,
+      "offset": 8904,
+      "length": 1384,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed CNROM PRG. Vector and indexed callback traversal follows direct control flow and aligned instruction boundaries. See D1 dispatch audit.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 41656,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 36,
+      "offset": 10288,
+      "length": 16,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "WaveSteps",
+      "comment": "",
+      "evidence": "Symmetric signed offsets at A88B",
+      "views": []
+    },
+    {
+      "id": 37,
+      "offset": 10304,
+      "length": 903,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed CNROM PRG. Vector and indexed callback traversal follows direct control flow and aligned instruction boundaries. See D1 dispatch audit.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 43056,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 38,
+      "offset": 11207,
+      "length": 73,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "RewardGraphics",
+      "comment": "",
+      "evidence": "Tile/attribute pairs followed by increasing LE reward values and display codes at AC28..45",
+      "views": []
+    },
+    {
+      "id": 39,
+      "offset": 11280,
+      "length": 625,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed CNROM PRG. Vector and indexed callback traversal follows direct control flow and aligned instruction boundaries. See D1 dispatch audit.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 44032,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 40,
+      "offset": 11905,
+      "length": 32,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Repeated sprite tile and attribute pairs with flip bits or blank cells, bounded by code. Exact frame grouping unresolved.",
+      "views": []
+    },
+    {
+      "id": 41,
+      "offset": 11937,
+      "length": 252,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed CNROM PRG. Vector and indexed callback traversal follows direct control flow and aligned instruction boundaries. See D1 dispatch audit.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 44689,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 42,
+      "offset": 12189,
+      "length": 128,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Repeated sprite tile and attribute pairs with flip bits or blank cells, bounded by code. Exact frame grouping unresolved.",
+      "views": []
+    },
+    {
+      "id": 43,
+      "offset": 12317,
+      "length": 732,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed CNROM PRG. Vector and indexed callback traversal follows direct control flow and aligned instruction boundaries. See D1 dispatch audit.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 45069,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 44,
+      "offset": 13049,
+      "length": 60,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Repeated sprite tile and attribute pairs with flip bits or blank cells, bounded by code. Exact frame grouping unresolved.",
+      "views": []
+    },
+    {
+      "id": 45,
+      "offset": 13109,
+      "length": 431,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed CNROM PRG. Vector and indexed callback traversal follows direct control flow and aligned instruction boundaries. See D1 dispatch audit.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 45861,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 46,
+      "offset": 13540,
+      "length": 124,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "PlacementRows",
+      "comment": "",
+      "evidence": "Two groups of ten PPU and position triples separated by zero bytes, accessed at B47A/B58D",
+      "views": []
+    },
+    {
+      "id": 47,
+      "offset": 13664,
+      "length": 371,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed CNROM PRG. Vector and indexed callback traversal follows direct control flow and aligned instruction boundaries. See D1 dispatch audit.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 46416,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 48,
+      "offset": 14035,
+      "length": 16,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "DifficultySteps",
+      "comment": "",
+      "evidence": "Paired staircases at B6ED and B701",
+      "views": []
+    },
+    {
+      "id": 49,
+      "offset": 14051,
+      "length": 152,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed CNROM PRG. Vector and indexed callback traversal follows direct control flow and aligned instruction boundaries. See D1 dispatch audit.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 46803,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 50,
+      "offset": 14203,
+      "length": 50,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ActorHandlers",
+      "comment": "",
+      "evidence": "25 LE dispatch words for doubled $0225,X at B759, matching parallel actor arrays",
+      "views": []
+    },
+    {
+      "id": 51,
+      "offset": 14253,
+      "length": 199,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed CNROM PRG. Vector and indexed callback traversal follows direct control flow and aligned instruction boundaries. See D1 dispatch audit.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 47005,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 52,
+      "offset": 14452,
+      "length": 200,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ActorGroups",
+      "comment": "",
+      "evidence": "Five-slot rows of small actor selectors at B96B",
+      "views": []
+    },
+    {
+      "id": 53,
+      "offset": 14652,
+      "length": 211,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed CNROM PRG. Vector and indexed callback traversal follows direct control flow and aligned instruction boundaries. See D1 dispatch audit.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 47404,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 54,
+      "offset": 14863,
+      "length": 100,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ActorParameters",
+      "comment": "",
+      "evidence": "Repeating LE values and selectors read by B977..83",
+      "views": []
+    },
+    {
+      "id": 55,
+      "offset": 14963,
+      "length": 97,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed CNROM PRG. Vector and indexed callback traversal follows direct control flow and aligned instruction boundaries. See D1 dispatch audit.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 47715,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 56,
+      "offset": 15060,
+      "length": 700,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ActorFrames",
+      "comment": "",
+      "evidence": "Four-byte records at BA75..82 point into regular tile and flip tuples",
+      "views": []
+    },
+    {
+      "id": 57,
+      "offset": 15760,
+      "length": 640,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed CNROM PRG. Vector and indexed callback traversal follows direct control flow and aligned instruction boundaries. See D1 dispatch audit.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 48512,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 58,
+      "offset": 16400,
+      "length": 109,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed CNROM PRG. Vector and indexed callback traversal follows direct control flow and aligned instruction boundaries. See D1 dispatch audit.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 49152,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 59,
+      "offset": 16509,
+      "length": 100,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ActorProperties",
+      "comment": "",
+      "evidence": "Four 25-byte low-valued arrays indexed by actor type at BA69/C184/C231/C1C2",
+      "views": []
+    },
+    {
+      "id": 60,
+      "offset": 16609,
+      "length": 485,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed CNROM PRG. Vector and indexed callback traversal follows direct control flow and aligned instruction boundaries. See D1 dispatch audit.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 49361,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 61,
+      "offset": 17094,
+      "length": 48,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "BossPointers",
+      "comment": "",
+      "evidence": "Three columns of eight addresses selected by doubled boss index at DB9A",
+      "views": []
+    },
+    {
+      "id": 62,
+      "offset": 17142,
+      "length": 219,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed CNROM PRG. Vector and indexed callback traversal follows direct control flow and aligned instruction boundaries. See D1 dispatch audit.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 49894,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 63,
+      "offset": 17361,
+      "length": 50,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ActorScores",
+      "comment": "",
+      "evidence": "25 LE multiples of 100 read at C396/9B",
+      "views": []
+    },
+    {
+      "id": 64,
+      "offset": 17411,
+      "length": 214,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed CNROM PRG. Vector and indexed callback traversal follows direct control flow and aligned instruction boundaries. See D1 dispatch audit.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 50163,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 65,
+      "offset": 17625,
+      "length": 48,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "BossContactBounds",
+      "comment": "",
+      "evidence": "Fortress $3E uses the eight-entry map permutation at $E00B. TestBossContact reads six bytes per boss at $C513..39, unsigned bias and width for X, standing Y and crouching Y. Overlap branches to protection checks.",
+      "views": []
+    },
+    {
+      "id": 66,
+      "offset": 17673,
+      "length": 252,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed CNROM PRG. Vector and indexed callback traversal follows direct control flow and aligned instruction boundaries. See D1 dispatch audit.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 50425,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 67,
+      "offset": 17925,
+      "length": 518,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "BossResources",
+      "comment": "",
+      "evidence": "Small indexed groups at C30E/C455/813C/CB54 followed by symmetric tile and flag pairs",
+      "views": []
+    },
+    {
+      "id": 68,
+      "offset": 18443,
+      "length": 1211,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed CNROM PRG. Vector and indexed callback traversal follows direct control flow and aligned instruction boundaries. See D1 dispatch audit.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 51195,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 69,
+      "offset": 19654,
+      "length": 7,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "AdvanceSource",
+      "comment": "",
+      "evidence": "Increment the low byte and carry into the adjacent high byte on wrap, then RTS. Source pair $21/$22.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 52406,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 70,
+      "offset": 19661,
+      "length": 7,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "AdvanceSecondary",
+      "comment": "",
+      "evidence": "Increment the low byte and carry into the adjacent high byte on wrap, then RTS. Parallel helper for $23/$24 beside $CCB6. Caller unresolved.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 52413,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 71,
+      "offset": 19668,
+      "length": 470,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "SelectNmi",
+      "comment": "",
+      "evidence": "Fixed CNROM PRG. Vector and indexed callback traversal follows direct control flow and aligned instruction boundaries. See D1 dispatch audit.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 52420,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 72,
+      "offset": 20138,
+      "length": 21,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "DecimalPowers",
+      "comment": "",
+      "evidence": "Descending three-byte decimal place values at CE4F..5D",
+      "views": []
+    },
+    {
+      "id": 73,
+      "offset": 20159,
+      "length": 216,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed CNROM PRG. Vector and indexed callback traversal follows direct control flow and aligned instruction boundaries. See D1 dispatch audit.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 52911,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 74,
+      "offset": 20375,
+      "length": 9,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "GameOverTiles",
+      "comment": "",
+      "evidence": "CF78..84 supplies source and count nine for the PPU copy",
+      "views": []
+    },
+    {
+      "id": 75,
+      "offset": 20384,
+      "length": 404,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed CNROM PRG. Vector and indexed callback traversal follows direct control flow and aligned instruction boundaries. See D1 dispatch audit.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 53136,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 76,
+      "offset": 20788,
+      "length": 4,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "HudOffsets",
+      "comment": "",
+      "evidence": "D0EE uses these ascending offsets as low addresses",
+      "views": []
+    },
+    {
+      "id": 77,
+      "offset": 20792,
+      "length": 43,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed CNROM PRG. Vector and indexed callback traversal follows direct control flow and aligned instruction boundaries. See D1 dispatch audit.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 53544,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 78,
+      "offset": 20835,
+      "length": 20,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "MeterTiles",
+      "comment": "",
+      "evidence": "Two runs of ten tiles with source offset by $4F at D138",
+      "views": []
+    },
+    {
+      "id": 79,
+      "offset": 20855,
+      "length": 615,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed CNROM PRG. Vector and indexed callback traversal follows direct control flow and aligned instruction boundaries. See D1 dispatch audit.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 53607,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 80,
+      "offset": 21470,
+      "length": 6,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ItemRewards",
+      "comment": "",
+      "evidence": "Low halves of six point awards loaded at $D3AC.",
+      "views": []
+    },
+    {
+      "id": 145,
+      "offset": 21476,
+      "length": 6,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "RewardHigh",
+      "comment": "",
+      "evidence": "Matching indexed upper bytes at $D3B1 before AwardWithoutProgress.",
+      "views": []
+    },
+    {
+      "id": 81,
+      "offset": 21482,
+      "length": 964,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed CNROM PRG. Vector and indexed callback traversal follows direct control flow and aligned instruction boundaries. See D1 dispatch audit.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 54234,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 82,
+      "offset": 22446,
+      "length": 396,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "EncounterResources",
+      "comment": "",
+      "evidence": "Repeated small selector arrays and coordinate fields indexed at D5E3/D2F8/D605/D43B/D733, then repeated tile-attribute pairs",
+      "views": []
+    },
+    {
+      "id": 83,
+      "offset": 22842,
+      "length": 681,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed CNROM PRG. Vector and indexed callback traversal follows direct control flow and aligned instruction boundaries. See D1 dispatch audit.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 55594,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 84,
+      "offset": 23523,
+      "length": 9,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "HelperFrames",
+      "comment": "",
+      "evidence": "HelperArt uses one-based indices 1..9 with page $07. In fortress scenes these point into the CHR bank 3 transfer beginning at file 65273.",
+      "views": []
+    },
+    {
+      "id": 146,
+      "offset": 23532,
+      "length": 3,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ReserveColumns",
+      "comment": "",
+      "evidence": "D99D indexes three reserve X positions from $DBDB,Y using one-based Y.",
+      "views": []
+    },
+    {
+      "id": 85,
+      "offset": 23535,
+      "length": 301,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "MapTick",
+      "comment": "",
+      "evidence": "Fixed CNROM PRG. Vector and indexed callback traversal follows direct control flow and aligned instruction boundaries. See D1 dispatch audit.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 56287,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 86,
+      "offset": 23836,
+      "length": 6,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Small constants and mirrored facing flags at DCE6 between a tail jump and map loop",
+      "views": []
+    },
+    {
+      "id": 87,
+      "offset": 23842,
+      "length": 363,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed CNROM PRG. Vector and indexed callback traversal follows direct control flow and aligned instruction boundaries. See D1 dispatch audit.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 56594,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 88,
+      "offset": 24205,
+      "length": 5,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "MapResources",
+      "comment": "",
+      "evidence": "ShowInterlude selects an accent byte by stage family at $E22F.",
+      "views": []
+    },
+    {
+      "id": 274,
+      "offset": 24210,
+      "length": 8,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "CoordinateLists",
+      "comment": "",
+      "evidence": "LookupMapPositions selects one of four LE pointers. The first three point into the map transfer at $0760, $0782 and $07A4.",
+      "views": []
+    },
+    {
+      "id": 275,
+      "offset": 24218,
+      "length": 34,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "MapPositions3",
+      "comment": "",
+      "evidence": "Fourth layout at $DE8A. PlaceAvatar doubles indices 0..16 to access Y and X, including the signed key special case.",
+      "views": []
+    },
+    {
+      "id": 89,
+      "offset": 24252,
+      "length": 69,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed CNROM PRG. Vector and indexed callback traversal follows direct control flow and aligned instruction boundaries. See D1 dispatch audit.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 57004,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 90,
+      "offset": 24321,
+      "length": 8,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "MapAvatarTiles",
+      "comment": "",
+      "evidence": "DEDE..DEEA builds a pointer to one of two tile pairs",
+      "views": []
+    },
+    {
+      "id": 91,
+      "offset": 24329,
+      "length": 263,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed CNROM PRG. Vector and indexed callback traversal follows direct control flow and aligned instruction boundaries. See D1 dispatch audit.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 57081,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 92,
+      "offset": 24592,
+      "length": 3,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed CNROM PRG. Vector and indexed callback traversal follows direct control flow and aligned instruction boundaries. See D1 dispatch audit.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 57344,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 93,
+      "offset": 24595,
+      "length": 16,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "FortressPositions",
+      "comment": "",
+      "evidence": "Four coordinate pairs and eight boss selectors read by DFD4..DFEF",
+      "views": []
+    },
+    {
+      "id": 94,
+      "offset": 24611,
+      "length": 18,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "BuildMap",
+      "comment": "",
+      "evidence": "Fixed CNROM PRG. Vector and indexed callback traversal follows direct control flow and aligned instruction boundaries. See D1 dispatch audit.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 57363,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 95,
+      "offset": 24629,
+      "length": 89,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "StoreMapScale",
+      "comment": "",
+      "evidence": "Fixed CNROM PRG. Vector and indexed callback traversal follows direct control flow and aligned instruction boundaries. See D1 dispatch audit.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 57381,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 96,
+      "offset": 24718,
+      "length": 32,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "MapDefinitions",
+      "comment": "",
+      "evidence": "Map number low nibble selects one of 16 adjacent layout records by LE pointer at $E02D.",
+      "views": []
+    },
+    {
+      "id": 150,
+      "offset": 24750,
+      "length": 8,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "VariantHandlers",
+      "comment": "",
+      "evidence": "Four LE callbacks selected by masked marker bits at $DDBF.",
+      "views": []
+    },
+    {
+      "id": 151,
+      "offset": 24758,
+      "length": 5,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "MarkerKinds",
+      "comment": "",
+      "evidence": "Five base codes for layout selectors 0..4 at $E115.",
+      "views": []
+    },
+    {
+      "id": 152,
+      "offset": 24763,
+      "length": 105,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "MapLayouts",
+      "comment": "",
+      "evidence": "Sixteen adjacent records at MapDefinitions targets. Key, last index and index+1 selectors per $E039..57. Extra markers use selector 4.",
+      "views": []
+    },
+    {
+      "id": 97,
+      "offset": 24868,
+      "length": 58,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed CNROM PRG. Vector and indexed callback traversal follows direct control flow and aligned instruction boundaries. See D1 dispatch audit.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 57620,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 98,
+      "offset": 24926,
+      "length": 4,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "UpperMasks",
+      "comment": "",
+      "evidence": "One-hot masks read at E138/145 after unconditional branch at E14C",
+      "views": []
+    },
+    {
+      "id": 99,
+      "offset": 24930,
+      "length": 93,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed CNROM PRG. Vector and indexed callback traversal follows direct control flow and aligned instruction boundaries. See D1 dispatch audit.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 57682,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 100,
+      "offset": 25023,
+      "length": 229,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "InterludeTick",
+      "comment": "",
+      "evidence": "Fixed CNROM PRG. Vector and indexed callback traversal follows direct control flow and aligned instruction boundaries. See D1 dispatch audit.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 57775,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 101,
+      "offset": 25252,
+      "length": 8,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "InterludeTiles",
+      "comment": "",
+      "evidence": "Eight retry tiles uploaded at $E27E.",
+      "views": []
+    },
+    {
+      "id": 276,
+      "offset": 25260,
+      "length": 10,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "CaptionPointers",
+      "comment": "",
+      "evidence": "Five LE RAM addresses into the 80 bytes loaded at $070C. Stage family capped at four.",
+      "views": []
+    },
+    {
+      "id": 277,
+      "offset": 25270,
+      "length": 5,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "CaptionLengths",
+      "comment": "",
+      "evidence": "One byte per caption gives tile count for transfer and centering.",
+      "views": []
+    },
+    {
+      "id": 278,
+      "offset": 25275,
+      "length": 8,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "MarkerAdjustments",
+      "comment": "",
+      "evidence": "DrawMarker selects signed Y and X offsets by stage bits 1 and 2.",
+      "views": []
+    },
+    {
+      "id": 102,
+      "offset": 25283,
+      "length": 342,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed CNROM PRG. Vector and indexed callback traversal follows direct control flow and aligned instruction boundaries. See D1 dispatch audit.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 58035,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 103,
+      "offset": 25625,
+      "length": 19,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "DispatchTower",
+      "comment": "",
+      "evidence": "Fixed CNROM PRG. Vector and indexed callback traversal follows direct control flow and aligned instruction boundaries. See D1 dispatch audit.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 58377,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 104,
+      "offset": 25644,
+      "length": 8,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "TowerHandlers",
+      "comment": "",
+      "evidence": "Even stage delta selects LE target at E409",
+      "views": []
+    },
+    {
+      "id": 105,
+      "offset": 25652,
+      "length": 270,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed CNROM PRG. Vector and indexed callback traversal follows direct control flow and aligned instruction boundaries. See D1 dispatch audit.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 58404,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 106,
+      "offset": 25922,
+      "length": 16,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Repeated sprite tile and attribute pairs with flip bits or blank cells, bounded by code. Exact frame grouping unresolved.",
+      "views": []
+    },
+    {
+      "id": 107,
+      "offset": 25938,
+      "length": 168,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed CNROM PRG. Vector and indexed callback traversal follows direct control flow and aligned instruction boundaries. See D1 dispatch audit.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 58690,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 108,
+      "offset": 26106,
+      "length": 8,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Repeated sprite tile and attribute pairs with flip bits or blank cells, bounded by code. Exact frame grouping unresolved.",
+      "views": []
+    },
+    {
+      "id": 109,
+      "offset": 26114,
+      "length": 227,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed CNROM PRG. Vector and indexed callback traversal follows direct control flow and aligned instruction boundaries. See D1 dispatch audit.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 58866,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 110,
+      "offset": 26341,
+      "length": 22,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Paired tile and attribute bytes plus small indexed parameters at E620",
+      "views": []
+    },
+    {
+      "id": 111,
+      "offset": 26363,
+      "length": 305,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed CNROM PRG. Vector and indexed callback traversal follows direct control flow and aligned instruction boundaries. See D1 dispatch audit.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 59115,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 112,
+      "offset": 26668,
+      "length": 24,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Repeated sprite tile and attribute pairs with flip bits or blank cells, bounded by code. Exact frame grouping unresolved.",
+      "views": []
+    },
+    {
+      "id": 113,
+      "offset": 26692,
+      "length": 103,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed CNROM PRG. Vector and indexed callback traversal follows direct control flow and aligned instruction boundaries. See D1 dispatch audit.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 59444,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 114,
+      "offset": 26795,
+      "length": 4,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "TowerMasks",
+      "comment": "",
+      "evidence": "E893 reads repeated high-bit constants",
+      "views": []
+    },
+    {
+      "id": 115,
+      "offset": 26799,
+      "length": 116,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed CNROM PRG. Vector and indexed callback traversal follows direct control flow and aligned instruction boundaries. See D1 dispatch audit.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 59551,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 116,
+      "offset": 26915,
+      "length": 8,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "TowerDrawHandlers",
+      "comment": "",
+      "evidence": "Even stage delta selects LE target at E900",
+      "views": []
+    },
+    {
+      "id": 117,
+      "offset": 26923,
+      "length": 64,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed CNROM PRG. Vector and indexed callback traversal follows direct control flow and aligned instruction boundaries. See D1 dispatch audit.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 59675,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 118,
+      "offset": 26987,
+      "length": 16,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Repeated sprite tile and attribute pairs with flip bits or blank cells, bounded by code. Exact frame grouping unresolved.",
+      "views": []
+    },
+    {
+      "id": 119,
+      "offset": 27003,
+      "length": 21,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed CNROM PRG. Vector and indexed callback traversal follows direct control flow and aligned instruction boundaries. See D1 dispatch audit.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 59755,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 120,
+      "offset": 27024,
+      "length": 16,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Repeated sprite tile and attribute pairs with flip bits or blank cells, bounded by code. Exact frame grouping unresolved.",
+      "views": []
+    },
+    {
+      "id": 121,
+      "offset": 27040,
+      "length": 29,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed CNROM PRG. Vector and indexed callback traversal follows direct control flow and aligned instruction boundaries. See D1 dispatch audit.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 59792,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 122,
+      "offset": 27069,
+      "length": 32,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Repeated sprite tile and attribute pairs with flip bits or blank cells, bounded by code. Exact frame grouping unresolved.",
+      "views": []
+    },
+    {
+      "id": 123,
+      "offset": 27101,
+      "length": 207,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed CNROM PRG. Vector and indexed callback traversal follows direct control flow and aligned instruction boundaries. See D1 dispatch audit.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 59853,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 124,
+      "offset": 27308,
+      "length": 4,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ObjectOffsets",
+      "comment": "",
+      "evidence": "Indexed arithmetic progression at EA95",
+      "views": []
+    },
+    {
+      "id": 125,
+      "offset": 27312,
+      "length": 196,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed CNROM PRG. Vector and indexed callback traversal follows direct control flow and aligned instruction boundaries. See D1 dispatch audit.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 60064,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 126,
+      "offset": 27508,
+      "length": 88,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "TowerParts",
+      "comment": "",
+      "evidence": "Small coordinate permutations at EAF4/EB10/15 followed by tile pairs",
+      "views": []
+    },
+    {
+      "id": 127,
+      "offset": 27596,
+      "length": 105,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed CNROM PRG. Vector and indexed callback traversal follows direct control flow and aligned instruction boundaries. See D1 dispatch audit.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 60348,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 128,
+      "offset": 27701,
+      "length": 446,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ReadPads",
+      "comment": "",
+      "evidence": "Fixed CNROM PRG. Vector and indexed callback traversal follows direct control flow and aligned instruction boundaries. See D1 dispatch audit.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 60453,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 129,
+      "offset": 28147,
+      "length": 28,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "PaletteOverrides",
+      "comment": "",
+      "evidence": "LoadPalette uses Stage/2 to choose the backdrop. This prefix precedes two additional lookups in the following group.",
+      "views": []
+    },
+    {
+      "id": 147,
+      "offset": 28175,
+      "length": 36,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "BossColorGroups",
+      "comment": "",
+      "evidence": "Stage $3A and $3E read backdrop bytes 1 and 3 here. Encounter 1..8 selects colors at 4*i+1 through 4*i+3 for boss sprites.",
+      "views": []
+    },
+    {
+      "id": 130,
+      "offset": 28211,
+      "length": 584,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed CNROM PRG. Vector and indexed callback traversal follows direct control flow and aligned instruction boundaries. See D1 dispatch audit.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 60963,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 131,
+      "offset": 28795,
+      "length": 11,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "SelectChr",
+      "comment": "",
+      "evidence": "Fixed CNROM PRG. Vector and indexed callback traversal follows direct control flow and aligned instruction boundaries. See D1 dispatch audit.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 61547,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 132,
+      "offset": 28806,
+      "length": 4,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "BankWriteValues",
+      "comment": "",
+      "evidence": "F070 writes $30..33 against matching ROM values for CNROM bank selection",
+      "views": []
+    },
+    {
+      "id": 133,
+      "offset": 28810,
+      "length": 1067,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed CNROM PRG. Vector and indexed callback traversal follows direct control flow and aligned instruction boundaries. See D1 dispatch audit.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 61562,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 134,
+      "offset": 29877,
+      "length": 24,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "PitchPeriods",
+      "comment": "",
+      "evidence": "Twelve descending LE periods shifted at F354..368",
+      "views": []
+    },
+    {
+      "id": 135,
+      "offset": 29901,
+      "length": 8,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "BitMasks",
+      "comment": "",
+      "evidence": "One-hot and complementary masks at E15A and F3B9",
+      "views": []
+    },
+    {
+      "id": 136,
+      "offset": 29909,
+      "length": 72,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "EnvelopeCurves",
+      "comment": "",
+      "evidence": "Packed nibbles extracted at F41D",
+      "views": []
+    },
+    {
+      "id": 137,
+      "offset": 29981,
+      "length": 579,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "SoundStreams",
+      "comment": "",
+      "evidence": "Repeated command and duration pairs with FF endings, channel pointers including E1D1..F6",
+      "views": []
+    },
+    {
+      "id": 138,
+      "offset": 30560,
+      "length": 236,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ScreenBlocks",
+      "comment": "",
+      "evidence": "ExpandRow uses base $F750 from BlockBasePairs with four-byte column pairs. Decoded scenes index through $F83B. Sparse selections possible.",
+      "views": []
+    },
+    {
+      "id": 153,
+      "offset": 30796,
+      "length": 100,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "BlocksF83C",
+      "comment": "",
+      "evidence": "ExpandRow uses base $F83C from BlockBasePairs with four-byte column pairs. Decoded scenes index through $F89F. Sparse selections possible.",
+      "views": []
+    },
+    {
+      "id": 154,
+      "offset": 30896,
+      "length": 240,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "BlocksF8A0",
+      "comment": "",
+      "evidence": "ExpandRow uses base $F8A0 from BlockBasePairs with four-byte column pairs. Decoded scenes index through $F98F. Sparse selections possible.",
+      "views": []
+    },
+    {
+      "id": 155,
+      "offset": 31136,
+      "length": 52,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "BlocksF990",
+      "comment": "",
+      "evidence": "ExpandRow uses base $F990 from BlockBasePairs with four-byte column pairs. Decoded scenes index through $F9C3. Sparse selections possible.",
+      "views": []
+    },
+    {
+      "id": 156,
+      "offset": 31188,
+      "length": 64,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "BlocksF9C4",
+      "comment": "",
+      "evidence": "ExpandRow uses base $F9C4 from BlockBasePairs with four-byte column pairs. Decoded scenes index through $FA03. Sparse selections possible.",
+      "views": []
+    },
+    {
+      "id": 157,
+      "offset": 31252,
+      "length": 32,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "BlocksFA04",
+      "comment": "",
+      "evidence": "ExpandRow uses base $FA04 from BlockBasePairs with four-byte column pairs. Decoded scenes index through $FA23. Sparse selections possible.",
+      "views": []
+    },
+    {
+      "id": 158,
+      "offset": 31284,
+      "length": 100,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "BlocksFA24",
+      "comment": "",
+      "evidence": "ExpandRow uses base $FA24 from BlockBasePairs with four-byte column pairs. Decoded scenes index through $FA87. Sparse selections possible.",
+      "views": []
+    },
+    {
+      "id": 159,
+      "offset": 31384,
+      "length": 512,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "BlocksFA88",
+      "comment": "",
+      "evidence": "ExpandRow uses base $FA88 from BlockBasePairs with four-byte column pairs. Decoded scenes index through $FC87. Sparse selections possible.",
+      "views": []
+    },
+    {
+      "id": 160,
+      "offset": 31896,
+      "length": 96,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "BlocksFC88",
+      "comment": "",
+      "evidence": "ExpandRow uses base $FC88 from BlockBasePairs with four-byte column pairs. Decoded scenes index through $FCE7. Sparse selections possible.",
+      "views": []
+    },
+    {
+      "id": 161,
+      "offset": 31992,
+      "length": 508,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "BlocksFCE8",
+      "comment": "",
+      "evidence": "ExpandRow uses base $FCE8 from BlockBasePairs with four-byte column pairs. Decoded scenes index through $FEE3. Sparse selections possible.",
+      "views": []
+    },
+    {
+      "id": 162,
+      "offset": 32500,
+      "length": 4,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Single aligned quartet between the last selected $FCE8 cell and the next base. Same tile pattern, selection unresolved.",
+      "views": []
+    },
+    {
+      "id": 163,
+      "offset": 32504,
+      "length": 172,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "BlocksFEE8",
+      "comment": "",
+      "evidence": "ExpandRow uses base $FEE8 from BlockBasePairs with four-byte column pairs. Decoded scenes index through $FF93. Sparse selections possible.",
+      "views": []
+    },
+    {
+      "id": 139,
+      "offset": 32676,
+      "length": 102,
+      "kind": "Padding",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "BankTail",
+      "comment": "",
+      "evidence": "Uniform FF run after tile rows ending immediately before vector words",
+      "views": []
+    },
+    {
+      "id": 140,
+      "offset": 32778,
+      "length": 6,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "Vectors",
+      "comment": "",
+      "evidence": "Standard NMI, reset and IRQ addresses resolve to save/restore, startup and RTI",
+      "views": []
+    },
+    {
+      "id": 141,
+      "offset": 32784,
+      "length": 2304,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ChrBank0",
+      "comment": "",
+      "evidence": "iNES CHR data in CNROM bank 0. Exact pattern or resource grouping unresolved.",
+      "views": []
+    },
+    {
+      "id": 164,
+      "offset": 35088,
+      "length": 136,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "Grid3E",
+      "comment": "",
+      "evidence": "Stage $3E grid via ReadSceneStream. $BD repeats value count+1 times, $F9 terminates.",
+      "views": []
+    },
+    {
+      "id": 165,
+      "offset": 35224,
+      "length": 136,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "TowerAttr20",
+      "comment": "",
+      "evidence": "Raw attribute read window for stage $20. ReadVideo takes 64 bytes then nine scroll phases fetch eight each. Allocation may differ.",
+      "views": []
+    },
+    {
+      "id": 166,
+      "offset": 35360,
+      "length": 99,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "Attr18",
+      "comment": "",
+      "evidence": "Stage $18 attributes via ReadSceneStream. $BD repeats value count+1 times, $F9 terminates.",
+      "views": []
+    },
+    {
+      "id": 167,
+      "offset": 35459,
+      "length": 60,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "Attr32",
+      "comment": "",
+      "evidence": "Stage $32 attributes via ReadSceneStream. $BD repeats value count+1 times, $F9 terminates.",
+      "views": []
+    },
+    {
+      "id": 168,
+      "offset": 35519,
+      "length": 4657,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "iNES CHR data in CNROM bank 0. Exact pattern or resource grouping unresolved.",
+      "views": []
+    },
+    {
+      "id": 169,
+      "offset": 40176,
+      "length": 220,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "Grid00",
+      "comment": "",
+      "evidence": "Stage $00 grid via ReadSceneStream. $BD repeats value count+1 times, $F9 terminates.",
+      "views": []
+    },
+    {
+      "id": 170,
+      "offset": 40396,
+      "length": 286,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "Grid08",
+      "comment": "",
+      "evidence": "Stage $08 grid via ReadSceneStream. $BD repeats value count+1 times, $F9 terminates.",
+      "views": []
+    },
+    {
+      "id": 171,
+      "offset": 40682,
+      "length": 162,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "Grid34",
+      "comment": "",
+      "evidence": "Stage $34 grid via ReadSceneStream. $BD repeats value count+1 times, $F9 terminates.",
+      "views": []
+    },
+    {
+      "id": 172,
+      "offset": 40844,
+      "length": 82,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "Attr0C",
+      "comment": "",
+      "evidence": "Stage $0C attributes via ReadSceneStream. $BD repeats value count+1 times, $F9 terminates.",
+      "views": []
+    },
+    {
+      "id": 173,
+      "offset": 40926,
+      "length": 50,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "Attr30",
+      "comment": "",
+      "evidence": "Stage $30 attributes via ReadSceneStream. $BD repeats value count+1 times, $F9 terminates.",
+      "views": []
+    },
+    {
+      "id": 142,
+      "offset": 40976,
+      "length": 3328,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ChrBank1",
+      "comment": "",
+      "evidence": "iNES CHR data in CNROM bank 1. Exact pattern or resource grouping unresolved.",
+      "views": []
+    },
+    {
+      "id": 174,
+      "offset": 44304,
+      "length": 58,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "Attr06",
+      "comment": "",
+      "evidence": "Stage $06 attributes via ReadSceneStream. $BD repeats value count+1 times, $F9 terminates.",
+      "views": []
+    },
+    {
+      "id": 175,
+      "offset": 44362,
+      "length": 136,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "TowerAttr24",
+      "comment": "",
+      "evidence": "Raw attribute read window for stage $24. ReadVideo takes 64 bytes then nine scroll phases fetch eight each. Allocation may differ.",
+      "views": []
+    },
+    {
+      "id": 176,
+      "offset": 44498,
+      "length": 136,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "TowerAttr26",
+      "comment": "",
+      "evidence": "Raw attribute read window for stage $26. ReadVideo takes 64 bytes then nine scroll phases fetch eight each. Allocation may differ.",
+      "views": []
+    },
+    {
+      "id": 177,
+      "offset": 44634,
+      "length": 2086,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "iNES CHR data in CNROM bank 1. Exact pattern or resource grouping unresolved.",
+      "views": []
+    },
+    {
+      "id": 178,
+      "offset": 46720,
+      "length": 251,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "Grid02",
+      "comment": "",
+      "evidence": "Stage $02 grid via ReadSceneStream. $BD repeats value count+1 times, $F9 terminates.",
+      "views": []
+    },
+    {
+      "id": 179,
+      "offset": 46971,
+      "length": 284,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "Grid04",
+      "comment": "",
+      "evidence": "Stage $04 grid via ReadSceneStream. $BD repeats value count+1 times, $F9 terminates.",
+      "views": []
+    },
+    {
+      "id": 180,
+      "offset": 47255,
+      "length": 207,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "Grid06",
+      "comment": "",
+      "evidence": "Stage $06 grid via ReadSceneStream. $BD repeats value count+1 times, $F9 terminates.",
+      "views": []
+    },
+    {
+      "id": 181,
+      "offset": 47462,
+      "length": 174,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "Grid0A",
+      "comment": "",
+      "evidence": "Stage $0A grid via ReadSceneStream. $BD repeats value count+1 times, $F9 terminates.",
+      "views": []
+    },
+    {
+      "id": 182,
+      "offset": 47636,
+      "length": 222,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "Grid0C",
+      "comment": "",
+      "evidence": "Stage $0C grid via ReadSceneStream. $BD repeats value count+1 times, $F9 terminates.",
+      "views": []
+    },
+    {
+      "id": 183,
+      "offset": 47858,
+      "length": 250,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "Grid0E",
+      "comment": "",
+      "evidence": "Stage $0E grid via ReadSceneStream. $BD repeats value count+1 times, $F9 terminates.",
+      "views": []
+    },
+    {
+      "id": 184,
+      "offset": 48108,
+      "length": 197,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "Grid10",
+      "comment": "",
+      "evidence": "Stage $10 grid via ReadSceneStream. $BD repeats value count+1 times, $F9 terminates.",
+      "views": []
+    },
+    {
+      "id": 185,
+      "offset": 48305,
+      "length": 71,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "Attr08",
+      "comment": "",
+      "evidence": "Stage $08 attributes via ReadSceneStream. $BD repeats value count+1 times, $F9 terminates.",
+      "views": []
+    },
+    {
+      "id": 186,
+      "offset": 48376,
+      "length": 105,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "Attr1A",
+      "comment": "",
+      "evidence": "Stage $1A attributes via ReadSceneStream. $BD repeats value count+1 times, $F9 terminates.",
+      "views": []
+    },
+    {
+      "id": 187,
+      "offset": 48481,
+      "length": 60,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "Attr36",
+      "comment": "",
+      "evidence": "Stage $36 attributes via ReadSceneStream. $BD repeats value count+1 times, $F9 terminates.",
+      "views": []
+    },
+    {
+      "id": 188,
+      "offset": 48541,
+      "length": 25,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "Attr3A",
+      "comment": "",
+      "evidence": "Stage $3A attributes via ReadSceneStream. $BD repeats value count+1 times, $F9 terminates.",
+      "views": []
+    },
+    {
+      "id": 189,
+      "offset": 48566,
+      "length": 26,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "Attr3E",
+      "comment": "",
+      "evidence": "Stage $3E attributes via ReadSceneStream. $BD repeats value count+1 times, $F9 terminates.",
+      "views": []
+    },
+    {
+      "id": 190,
+      "offset": 48592,
+      "length": 576,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "iNES CHR data in CNROM bank 1. Exact pattern or resource grouping unresolved.",
+      "views": []
+    },
+    {
+      "id": 143,
+      "offset": 49168,
+      "length": 2832,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ChrBank2",
+      "comment": "",
+      "evidence": "iNES CHR data in CNROM bank 2. Exact pattern or resource grouping unresolved.",
+      "views": []
+    },
+    {
+      "id": 191,
+      "offset": 52000,
+      "length": 134,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "Grid12",
+      "comment": "",
+      "evidence": "Stage $12 grid via ReadSceneStream. $BD repeats value count+1 times, $F9 terminates.",
+      "views": []
+    },
+    {
+      "id": 192,
+      "offset": 52134,
+      "length": 136,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "TowerAttr22",
+      "comment": "",
+      "evidence": "Raw attribute read window for stage $22. ReadVideo takes 64 bytes then nine scroll phases fetch eight each. Allocation may differ.",
+      "views": []
+    },
+    {
+      "id": 193,
+      "offset": 52270,
+      "length": 97,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "Attr04",
+      "comment": "",
+      "evidence": "Stage $04 attributes via ReadSceneStream. $BD repeats value count+1 times, $F9 terminates.",
+      "views": []
+    },
+    {
+      "id": 194,
+      "offset": 52367,
+      "length": 1,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "iNES CHR data in CNROM bank 2. Exact pattern or resource grouping unresolved.",
+      "views": []
+    },
+    {
+      "id": 195,
+      "offset": 52368,
+      "length": 12,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "BgColors00",
+      "comment": "",
+      "evidence": "LoadPalette stage $00 reads four background triples at packed $4C80.",
+      "views": []
+    },
+    {
+      "id": 196,
+      "offset": 52380,
+      "length": 12,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "BgColors02",
+      "comment": "",
+      "evidence": "LoadPalette stage $02 reads four background triples at packed $4C8C.",
+      "views": []
+    },
+    {
+      "id": 197,
+      "offset": 52392,
+      "length": 12,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "BgColors04",
+      "comment": "",
+      "evidence": "LoadPalette stage $04 reads four background triples at packed $4C98.",
+      "views": []
+    },
+    {
+      "id": 198,
+      "offset": 52404,
+      "length": 12,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "BgColors06",
+      "comment": "",
+      "evidence": "LoadPalette stage $06 reads four background triples at packed $4CA4.",
+      "views": []
+    },
+    {
+      "id": 199,
+      "offset": 52416,
+      "length": 12,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "BgColors08",
+      "comment": "",
+      "evidence": "LoadPalette stage $08 reads four background triples at packed $4CB0.",
+      "views": []
+    },
+    {
+      "id": 200,
+      "offset": 52428,
+      "length": 12,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "BgColors0A",
+      "comment": "",
+      "evidence": "LoadPalette stage $0A reads four background triples at packed $4CBC.",
+      "views": []
+    },
+    {
+      "id": 201,
+      "offset": 52440,
+      "length": 12,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "BgColors0C",
+      "comment": "",
+      "evidence": "LoadPalette stage $0C reads four background triples at packed $4CC8.",
+      "views": []
+    },
+    {
+      "id": 202,
+      "offset": 52452,
+      "length": 12,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "BgColors0E",
+      "comment": "",
+      "evidence": "LoadPalette stage $0E reads four background triples at packed $4CD4.",
+      "views": []
+    },
+    {
+      "id": 203,
+      "offset": 52464,
+      "length": 12,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "BgColors10",
+      "comment": "",
+      "evidence": "LoadPalette stage $10 reads four background triples at packed $4CE0.",
+      "views": []
+    },
+    {
+      "id": 204,
+      "offset": 52476,
+      "length": 12,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "BgColors12",
+      "comment": "",
+      "evidence": "LoadPalette stage $12 reads four background triples at packed $4CEC.",
+      "views": []
+    },
+    {
+      "id": 205,
+      "offset": 52488,
+      "length": 24,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "iNES CHR data in CNROM bank 2. Exact pattern or resource grouping unresolved.",
+      "views": []
+    },
+    {
+      "id": 206,
+      "offset": 52512,
+      "length": 12,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "BgColors18",
+      "comment": "",
+      "evidence": "LoadPalette stage $18 reads four background triples at packed $4D10.",
+      "views": []
+    },
+    {
+      "id": 207,
+      "offset": 52524,
+      "length": 12,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "BgColors1A",
+      "comment": "",
+      "evidence": "LoadPalette stage $1A reads four background triples at packed $4D1C.",
+      "views": []
+    },
+    {
+      "id": 208,
+      "offset": 52536,
+      "length": 24,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "iNES CHR data in CNROM bank 2. Exact pattern or resource grouping unresolved.",
+      "views": []
+    },
+    {
+      "id": 209,
+      "offset": 52560,
+      "length": 12,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "BgColors20",
+      "comment": "",
+      "evidence": "LoadPalette stage $20 reads four background triples at packed $4D40.",
+      "views": []
+    },
+    {
+      "id": 210,
+      "offset": 52572,
+      "length": 12,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "BgColors22",
+      "comment": "",
+      "evidence": "LoadPalette stage $22 reads four background triples at packed $4D4C.",
+      "views": []
+    },
+    {
+      "id": 211,
+      "offset": 52584,
+      "length": 12,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "BgColors24",
+      "comment": "",
+      "evidence": "LoadPalette stage $24 reads four background triples at packed $4D58.",
+      "views": []
+    },
+    {
+      "id": 212,
+      "offset": 52596,
+      "length": 12,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "BgColors26",
+      "comment": "",
+      "evidence": "LoadPalette stage $26 reads four background triples at packed $4D64.",
+      "views": []
+    },
+    {
+      "id": 213,
+      "offset": 52608,
+      "length": 37,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "Attr0A",
+      "comment": "",
+      "evidence": "Stage $0A attributes via ReadSceneStream. $BD repeats value count+1 times, $F9 terminates.",
+      "views": []
+    },
+    {
+      "id": 214,
+      "offset": 52645,
+      "length": 11,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "iNES CHR data in CNROM bank 2. Exact pattern or resource grouping unresolved.",
+      "views": []
+    },
+    {
+      "id": 215,
+      "offset": 52656,
+      "length": 12,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "BgColors30",
+      "comment": "",
+      "evidence": "LoadPalette stage $30 reads four background triples at packed $4DA0.",
+      "views": []
+    },
+    {
+      "id": 216,
+      "offset": 52668,
+      "length": 12,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "BgColors32",
+      "comment": "",
+      "evidence": "LoadPalette stage $32 reads four background triples at packed $4DAC.",
+      "views": []
+    },
+    {
+      "id": 217,
+      "offset": 52680,
+      "length": 12,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "BgColors34",
+      "comment": "",
+      "evidence": "LoadPalette stage $34 reads four background triples at packed $4DB8.",
+      "views": []
+    },
+    {
+      "id": 218,
+      "offset": 52692,
+      "length": 12,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "BgColors36",
+      "comment": "",
+      "evidence": "LoadPalette stage $36 reads four background triples at packed $4DC4.",
+      "views": []
+    },
+    {
+      "id": 219,
+      "offset": 52704,
+      "length": 12,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "iNES CHR data in CNROM bank 2. Exact pattern or resource grouping unresolved.",
+      "views": []
+    },
+    {
+      "id": 220,
+      "offset": 52716,
+      "length": 12,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "BgColors3A",
+      "comment": "",
+      "evidence": "LoadPalette stage $3A reads four background triples at packed $4DDC.",
+      "views": []
+    },
+    {
+      "id": 221,
+      "offset": 52728,
+      "length": 12,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "iNES CHR data in CNROM bank 2. Exact pattern or resource grouping unresolved.",
+      "views": []
+    },
+    {
+      "id": 222,
+      "offset": 52740,
+      "length": 12,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "BgColors3E",
+      "comment": "",
+      "evidence": "LoadPalette stage $3E reads four background triples at packed $4DF4.",
+      "views": []
+    },
+    {
+      "id": 223,
+      "offset": 52752,
+      "length": 12,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ObjColors00",
+      "comment": "",
+      "evidence": "LoadPalette stage $00 reads four sprite triples at packed $4E00.",
+      "views": []
+    },
+    {
+      "id": 224,
+      "offset": 52764,
+      "length": 12,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ObjColors02",
+      "comment": "",
+      "evidence": "LoadPalette stage $02 reads four sprite triples at packed $4E0C.",
+      "views": []
+    },
+    {
+      "id": 225,
+      "offset": 52776,
+      "length": 12,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ObjColors04",
+      "comment": "",
+      "evidence": "LoadPalette stage $04 reads four sprite triples at packed $4E18.",
+      "views": []
+    },
+    {
+      "id": 226,
+      "offset": 52788,
+      "length": 12,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ObjColors06",
+      "comment": "",
+      "evidence": "LoadPalette stage $06 reads four sprite triples at packed $4E24.",
+      "views": []
+    },
+    {
+      "id": 227,
+      "offset": 52800,
+      "length": 12,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ObjColors08",
+      "comment": "",
+      "evidence": "LoadPalette stage $08 reads four sprite triples at packed $4E30.",
+      "views": []
+    },
+    {
+      "id": 228,
+      "offset": 52812,
+      "length": 12,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ObjColors0A",
+      "comment": "",
+      "evidence": "LoadPalette stage $0A reads four sprite triples at packed $4E3C.",
+      "views": []
+    },
+    {
+      "id": 229,
+      "offset": 52824,
+      "length": 12,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ObjColors0C",
+      "comment": "",
+      "evidence": "LoadPalette stage $0C reads four sprite triples at packed $4E48.",
+      "views": []
+    },
+    {
+      "id": 230,
+      "offset": 52836,
+      "length": 12,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ObjColors0E",
+      "comment": "",
+      "evidence": "LoadPalette stage $0E reads four sprite triples at packed $4E54.",
+      "views": []
+    },
+    {
+      "id": 231,
+      "offset": 52848,
+      "length": 12,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ObjColors10",
+      "comment": "",
+      "evidence": "LoadPalette stage $10 reads four sprite triples at packed $4E60.",
+      "views": []
+    },
+    {
+      "id": 232,
+      "offset": 52860,
+      "length": 12,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ObjColors12",
+      "comment": "",
+      "evidence": "LoadPalette stage $12 reads four sprite triples at packed $4E6C.",
+      "views": []
+    },
+    {
+      "id": 233,
+      "offset": 52872,
+      "length": 24,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "iNES CHR data in CNROM bank 2. Exact pattern or resource grouping unresolved.",
+      "views": []
+    },
+    {
+      "id": 234,
+      "offset": 52896,
+      "length": 12,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ObjColors18",
+      "comment": "",
+      "evidence": "LoadPalette stage $18 reads four sprite triples at packed $4E90.",
+      "views": []
+    },
+    {
+      "id": 235,
+      "offset": 52908,
+      "length": 12,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ObjColors1A",
+      "comment": "",
+      "evidence": "LoadPalette stage $1A reads four sprite triples at packed $4E9C.",
+      "views": []
+    },
+    {
+      "id": 236,
+      "offset": 52920,
+      "length": 24,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "iNES CHR data in CNROM bank 2. Exact pattern or resource grouping unresolved.",
+      "views": []
+    },
+    {
+      "id": 237,
+      "offset": 52944,
+      "length": 12,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ObjColors20",
+      "comment": "",
+      "evidence": "LoadPalette stage $20 reads four sprite triples at packed $4EC0.",
+      "views": []
+    },
+    {
+      "id": 238,
+      "offset": 52956,
+      "length": 12,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ObjColors22",
+      "comment": "",
+      "evidence": "LoadPalette stage $22 reads four sprite triples at packed $4ECC.",
+      "views": []
+    },
+    {
+      "id": 239,
+      "offset": 52968,
+      "length": 12,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ObjColors24",
+      "comment": "",
+      "evidence": "LoadPalette stage $24 reads four sprite triples at packed $4ED8.",
+      "views": []
+    },
+    {
+      "id": 240,
+      "offset": 52980,
+      "length": 12,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ObjColors26",
+      "comment": "",
+      "evidence": "LoadPalette stage $26 reads four sprite triples at packed $4EE4.",
+      "views": []
+    },
+    {
+      "id": 241,
+      "offset": 52992,
+      "length": 47,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "Attr10",
+      "comment": "",
+      "evidence": "Stage $10 attributes via ReadSceneStream. $BD repeats value count+1 times, $F9 terminates.",
+      "views": []
+    },
+    {
+      "id": 242,
+      "offset": 53039,
+      "length": 1,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "iNES CHR data in CNROM bank 2. Exact pattern or resource grouping unresolved.",
+      "views": []
+    },
+    {
+      "id": 243,
+      "offset": 53040,
+      "length": 12,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ObjColors30",
+      "comment": "",
+      "evidence": "LoadPalette stage $30 reads four sprite triples at packed $4F20.",
+      "views": []
+    },
+    {
+      "id": 244,
+      "offset": 53052,
+      "length": 12,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ObjColors32",
+      "comment": "",
+      "evidence": "LoadPalette stage $32 reads four sprite triples at packed $4F2C.",
+      "views": []
+    },
+    {
+      "id": 245,
+      "offset": 53064,
+      "length": 12,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ObjColors34",
+      "comment": "",
+      "evidence": "LoadPalette stage $34 reads four sprite triples at packed $4F38.",
+      "views": []
+    },
+    {
+      "id": 246,
+      "offset": 53076,
+      "length": 12,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ObjColors36",
+      "comment": "",
+      "evidence": "LoadPalette stage $36 reads four sprite triples at packed $4F44.",
+      "views": []
+    },
+    {
+      "id": 247,
+      "offset": 53088,
+      "length": 12,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "iNES CHR data in CNROM bank 2. Exact pattern or resource grouping unresolved.",
+      "views": []
+    },
+    {
+      "id": 248,
+      "offset": 53100,
+      "length": 12,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ObjColors3A",
+      "comment": "",
+      "evidence": "LoadPalette stage $3A reads four sprite triples at packed $4F5C.",
+      "views": []
+    },
+    {
+      "id": 249,
+      "offset": 53112,
+      "length": 12,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "iNES CHR data in CNROM bank 2. Exact pattern or resource grouping unresolved.",
+      "views": []
+    },
+    {
+      "id": 250,
+      "offset": 53124,
+      "length": 12,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ObjColors3E",
+      "comment": "",
+      "evidence": "LoadPalette stage $3E reads four sprite triples at packed $4F74.",
+      "views": []
+    },
+    {
+      "id": 251,
+      "offset": 53136,
+      "length": 2432,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "iNES CHR data in CNROM bank 2. Exact pattern or resource grouping unresolved.",
+      "views": []
+    },
+    {
+      "id": 252,
+      "offset": 55568,
+      "length": 380,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "Grid20",
+      "comment": "",
+      "evidence": "Stage $20 grid via ReadSceneStream. $BD repeats value count+1 times, $F9 terminates.",
+      "views": []
+    },
+    {
+      "id": 253,
+      "offset": 55948,
+      "length": 339,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "Grid22",
+      "comment": "",
+      "evidence": "Stage $22 grid via ReadSceneStream. $BD repeats value count+1 times, $F9 terminates.",
+      "views": []
+    },
+    {
+      "id": 254,
+      "offset": 56287,
+      "length": 303,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "Grid24",
+      "comment": "",
+      "evidence": "Stage $24 grid via ReadSceneStream. $BD repeats value count+1 times, $F9 terminates.",
+      "views": []
+    },
+    {
+      "id": 255,
+      "offset": 56590,
+      "length": 340,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "Grid26",
+      "comment": "",
+      "evidence": "Stage $26 grid via ReadSceneStream. $BD repeats value count+1 times, $F9 terminates.",
+      "views": []
+    },
+    {
+      "id": 256,
+      "offset": 56930,
+      "length": 57,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "Attr0E",
+      "comment": "",
+      "evidence": "57-byte prefix emits 129 bytes before decoding continues through Grid36.",
+      "views": []
+    },
+    {
+      "id": 257,
+      "offset": 56987,
+      "length": 161,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "Grid36",
+      "comment": "",
+      "evidence": "Grid36 also supplies the last 240 output bytes of Attr0E through the common $F9.",
+      "views": []
+    },
+    {
+      "id": 258,
+      "offset": 57148,
+      "length": 142,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "Grid3A",
+      "comment": "",
+      "evidence": "Stage $3A grid via ReadSceneStream. $BD repeats value count+1 times, $F9 terminates.",
+      "views": []
+    },
+    {
+      "id": 259,
+      "offset": 57290,
+      "length": 17,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "iNES CHR data in CNROM bank 2. Exact pattern or resource grouping unresolved.",
+      "views": []
+    },
+    {
+      "id": 260,
+      "offset": 57307,
+      "length": 53,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "Attr34",
+      "comment": "",
+      "evidence": "Stage $34 attributes via ReadSceneStream. $BD repeats value count+1 times, $F9 terminates.",
+      "views": []
+    },
+    {
+      "id": 144,
+      "offset": 57360,
+      "length": 3168,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ChrBank3",
+      "comment": "",
+      "evidence": "iNES CHR data in CNROM bank 3. Exact pattern or resource grouping unresolved.",
+      "views": []
+    },
+    {
+      "id": 261,
+      "offset": 60528,
+      "length": 282,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "Grid18",
+      "comment": "",
+      "evidence": "Stage $18 grid via ReadSceneStream. $BD repeats value count+1 times, $F9 terminates.",
+      "views": []
+    },
+    {
+      "id": 262,
+      "offset": 60810,
+      "length": 278,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "Grid1A",
+      "comment": "",
+      "evidence": "Stage $1A grid via ReadSceneStream. $BD repeats value count+1 times, $F9 terminates.",
+      "views": []
+    },
+    {
+      "id": 263,
+      "offset": 61088,
+      "length": 176,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "Grid32",
+      "comment": "",
+      "evidence": "Stage $32 grid via ReadSceneStream. $BD repeats value count+1 times, $F9 terminates.",
+      "views": []
+    },
+    {
+      "id": 264,
+      "offset": 61264,
+      "length": 72,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "Attr12",
+      "comment": "",
+      "evidence": "Stage $12 attributes via ReadSceneStream. $BD repeats value count+1 times, $F9 terminates.",
+      "views": []
+    },
+    {
+      "id": 265,
+      "offset": 61336,
+      "length": 3192,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "iNES CHR data in CNROM bank 3. Exact pattern or resource grouping unresolved.",
+      "views": []
+    },
+    {
+      "id": 266,
+      "offset": 64528,
+      "length": 84,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "Attr00",
+      "comment": "",
+      "evidence": "Stage $00 attributes via ReadSceneStream. $BD repeats value count+1 times, $F9 terminates.",
+      "views": []
+    },
+    {
+      "id": 267,
+      "offset": 64612,
+      "length": 109,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "Attr02",
+      "comment": "",
+      "evidence": "Stage $02 attributes via ReadSceneStream. $BD repeats value count+1 times, $F9 terminates.",
+      "views": []
+    },
+    {
+      "id": 268,
+      "offset": 64721,
+      "length": 124,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "Grid30",
+      "comment": "",
+      "evidence": "Stage $30 grid via ReadSceneStream. $BD repeats value count+1 times, $F9 terminates.",
+      "views": []
+    },
+    {
+      "id": 269,
+      "offset": 64845,
+      "length": 84,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "MapArt",
+      "comment": "",
+      "evidence": "Map copy to $070C starts with seven 12-byte marker frames. ScaleMarkerFrame triples multiples of four from 0 to 24 for DrawSixParts.",
+      "views": []
+    },
+    {
+      "id": 279,
+      "offset": 64929,
+      "length": 34,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "MapPositions0",
+      "comment": "",
+      "evidence": "CoordinateLists entry 0 addresses 17 Y,X pairs in the map copy. PlaceAvatar includes index 16 for a negative key with zero low nibble.",
+      "views": []
+    },
+    {
+      "id": 280,
+      "offset": 64963,
+      "length": 34,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "MapPositions1",
+      "comment": "",
+      "evidence": "CoordinateLists entry 1 addresses 17 Y,X pairs in the map copy. PlaceAvatar includes index 16 for a negative key with zero low nibble.",
+      "views": []
+    },
+    {
+      "id": 281,
+      "offset": 64997,
+      "length": 34,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "MapPositions2",
+      "comment": "",
+      "evidence": "CoordinateLists entry 2 addresses 17 Y,X pairs in the map copy. PlaceAvatar includes index 16 for a negative key with zero low nibble.",
+      "views": []
+    },
+    {
+      "id": 282,
+      "offset": 65031,
+      "length": 5,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "MapTransferEnd",
+      "comment": "",
+      "evidence": "Five trailing bytes of the 191-byte map load match MapResources. No specific RAM use established.",
+      "views": []
+    },
+    {
+      "id": 270,
+      "offset": 65036,
+      "length": 75,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "TitleArt",
+      "comment": "",
+      "evidence": "Title pulse two stream at RAM $070C. InitStream uses a four-byte header. ReadCommand advances by words, with relative loop offsets and one final $FF.",
+      "views": []
+    },
+    {
+      "id": 283,
+      "offset": 65111,
+      "length": 8,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Uniform $FF bytes between a verified stream stop and the next transfer or voice start. Purpose unresolved.",
+      "views": []
+    },
+    {
+      "id": 284,
+      "offset": 65119,
+      "length": 71,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "TitleTriangle",
+      "comment": "",
+      "evidence": "Title triangle stream at RAM $075F. InitStream uses a four-byte header. ReadCommand advances by words, with relative loop offsets and one final $FF.",
+      "views": []
+    },
+    {
+      "id": 285,
+      "offset": 65190,
+      "length": 28,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Uniform $FF bytes between a verified stream stop and the next transfer or voice start. Purpose unresolved.",
+      "views": []
+    },
+    {
+      "id": 286,
+      "offset": 65218,
+      "length": 51,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "TitleNoise",
+      "comment": "",
+      "evidence": "Title noise stream at RAM $07C2. InitStream uses a four-byte header. ReadCommand advances by words, with relative loop offsets and one final $FF.",
+      "views": []
+    },
+    {
+      "id": 287,
+      "offset": 65269,
+      "length": 4,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Uniform $FF bytes between a verified stream stop and the next transfer or voice start. Purpose unresolved.",
+      "views": []
+    },
+    {
+      "id": 271,
+      "offset": 65273,
+      "length": 51,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "BossArt",
+      "comment": "",
+      "evidence": "Fortress pulse one stream at RAM $070C. InitStream uses a four-byte header. ReadCommand advances by words, with relative loop offsets and one final $FF.",
+      "views": []
+    },
+    {
+      "id": 288,
+      "offset": 65324,
+      "length": 59,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "FortressTriangle",
+      "comment": "",
+      "evidence": "Fortress triangle stream at RAM $073F. InitStream uses a four-byte header. ReadCommand advances by words, with relative loop offsets and one final $FF.",
+      "views": []
+    },
+    {
+      "id": 289,
+      "offset": 65383,
+      "length": 16,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "HelperFrame1",
+      "comment": "",
+      "evidence": "HelperFrames index 1. DrawActiveHelper selects 8 tile and flag pairs.",
+      "views": []
+    },
+    {
+      "id": 290,
+      "offset": 65399,
+      "length": 16,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "HelperFrame4",
+      "comment": "",
+      "evidence": "HelperFrames index 4. DrawActiveHelper selects 8 tile and flag pairs.",
+      "views": []
+    },
+    {
+      "id": 291,
+      "offset": 65415,
+      "length": 3,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "HelperFrame7",
+      "comment": "",
+      "evidence": "HelperFrames index 7. DrawVerticalPair skips the flag after blank tile $30, giving a three-byte extent.",
+      "views": []
+    },
+    {
+      "id": 292,
+      "offset": 65418,
+      "length": 12,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "HelperFrame2",
+      "comment": "",
+      "evidence": "HelperFrames index 2. DrawActiveHelper selects 6 tile and flag pairs.",
+      "views": []
+    },
+    {
+      "id": 293,
+      "offset": 65430,
+      "length": 12,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "HelperFrame5",
+      "comment": "",
+      "evidence": "HelperFrames index 5. DrawActiveHelper selects 6 tile and flag pairs.",
+      "views": []
+    },
+    {
+      "id": 294,
+      "offset": 65442,
+      "length": 3,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "HelperFrame8",
+      "comment": "",
+      "evidence": "HelperFrames index 8. DrawVerticalPair skips the flag after blank tile $30, giving a three-byte extent.",
+      "views": []
+    },
+    {
+      "id": 295,
+      "offset": 65445,
+      "length": 12,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "HelperFrame6",
+      "comment": "",
+      "evidence": "HelperFrames index 6. DrawActiveHelper selects 6 tile and flag pairs.",
+      "views": []
+    },
+    {
+      "id": 296,
+      "offset": 65457,
+      "length": 12,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "HelperFrame3",
+      "comment": "",
+      "evidence": "HelperFrames index 3. DrawActiveHelper selects 6 tile and flag pairs.",
+      "views": []
+    },
+    {
+      "id": 297,
+      "offset": 65469,
+      "length": 3,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "HelperFrame9",
+      "comment": "",
+      "evidence": "HelperFrames index 9. DrawVerticalPair skips the flag after blank tile $30, giving a three-byte extent.",
+      "views": []
+    },
+    {
+      "id": 272,
+      "offset": 65472,
+      "length": 9,
+      "kind": "Text",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "SharedSceneArt",
+      "comment": "",
+      "evidence": "ShowInterlude caption 0, nine tiles from $070C. Also copied by the fortress transfer without proven caption use.",
+      "views": []
+    },
+    {
+      "id": 298,
+      "offset": 65481,
+      "length": 3,
+      "kind": "Text",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "FieldCaption",
+      "comment": "",
+      "evidence": "First three tiles of caption 1 at $0715, shared with the last three bytes of the fortress copy.",
+      "views": []
+    },
+    {
+      "id": 273,
+      "offset": 65484,
+      "length": 9,
+      "kind": "Text",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "InterludeArtTail",
+      "comment": "",
+      "evidence": "Remaining nine tiles of caption 1 after the shared area. CaptionLengths specifies twelve in total.",
+      "views": []
+    },
+    {
+      "id": 299,
+      "offset": 65493,
+      "length": 16,
+      "kind": "Text",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "WarfareCaption",
+      "comment": "",
+      "evidence": "Caption 2 at $0721. Sixteen uppercase or space tiles per CaptionLengths.",
+      "views": []
+    },
+    {
+      "id": 300,
+      "offset": 65509,
+      "length": 15,
+      "kind": "Text",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "InfernoCaption",
+      "comment": "",
+      "evidence": "Caption 3 at $0731. Fifteen uppercase or space tiles per CaptionLengths.",
+      "views": []
+    },
+    {
+      "id": 301,
+      "offset": 65524,
+      "length": 23,
+      "kind": "Text",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ChallengeCaption",
+      "comment": "",
+      "evidence": "Caption 4 at $0740. Twenty-three tiles including $30 spaces and one $0C.",
+      "views": []
+    },
+    {
+      "id": 302,
+      "offset": 65547,
+      "length": 5,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Five zeros finish the 80-byte interlude load after the last caption.",
+      "views": []
+    }
+  ],
+  "next_id": 303
+}

@@ -1,0 +1,6 @@
+# Semantic limits • round 1
+
+- Badge, marks, helper and weapon labels describe observed or inferred mechanics. The item tables, award masks and map tests establish changes in memory. Matching each item to a manual term or proving an unaided path to every variant remains open.
+- The fixed PRG view and each CHR bank have distinct inventory records. ReadSceneStream, ReadVideo, LoadPalette and SelectChr show that pattern storage also feeds CPU buffers. CoordinateLists even mixes three RAM targets with an inline PRG list. The bank comments identify consumers without claiming an exact split of every tile, palette and packed stream. Sound entry labels record starts and may share downstream commands. Some sprite strips have spare cells or uncertain pose boundaries.
+- AdvanceSecondary at source line 10831 mirrors the preceding two-byte increment. Its caller remains unidentified. IdleFrame is the RTS at the end of SelectNmi, independently installed by InitSession. Static paths describe behavior without asserting every selector was exercised.
+- CheckWarmReset compares successive inputs to the six mask bytes. The reset sequence and the second-pad checksum diagnostic were inspected statically. No new hardware test was performed.

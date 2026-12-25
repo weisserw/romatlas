@@ -1,0 +1,10 @@
+# Pass-003 editorial acceptance
+
+Reviewed the current source against the [frozen map](baseline.json), [review inventory](review.json), [round 3 evidence](../analysis/redirect/r3/handoff.md) and earlier checks. Reused existing review for unaffected code and resources. The final inventory covers 302 regions and 880 units, including 582 code units. The three additional entries separate TestFlashingItem from the nibble helper and the reward burst and paired display from their loop return.
+
+- Corrected ShowInterlude to describe the actual order of caption load, voice setup, saving Stage and installing TitleStage. Added a note on the carry used for centering. Reproduced the [glyph and alias check](../analysis/redirect/r3/check.py) on all 22 scene buffer aliases. CHR bank 3 and the upper background pattern table establish CaptionDash and CaptionSpace. Corrected source, summaries and uncertainty record.
+- Checked longer routines for purpose plus a mechanism or consequence. Clarified vertical clipping, contact tests, movement limits, actor firing, helper deployment, recurring sound and map probes. Replaced residual numeric fortress and tower comparisons and the reward frame pointer with symbols. Checked symbol definitions including suffixes, absolute and zero-page references, the 16-byte voice layout and RAM overlays.
+- Confirmed the scene overlap, map lists, pose boundaries, stream stops and residual unknown meanings against the [D3 handoff](../analysis/d3/handoff.md). The fourth tower read window and unselected block quartet retain their limits. No classification change, new execution claim or additional structural lead.
+- Updated entry summaries and source locations, retaining the scaffold and physical offsets. [Known uncertainties](uncertainties.md) concern semantics and use. No pending editorial ranges.
+
+The [final audit](audit.json) passed with byte identity. [Independent location checks](../analysis/c1/check_locations.py) confirmed contiguous unit coverage of [0, 65552), exact label lines and an identical reading-copy body. Both frozen baseline hashes match the current map and state.

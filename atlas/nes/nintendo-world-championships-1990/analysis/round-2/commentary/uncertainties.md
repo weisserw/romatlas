@@ -1,0 +1,9 @@
+# Pass-002 redirect handoff
+
+Physical offsets include the header. See the [reading copy](reading-after.asm), [P2 evidence](../analysis/pass2/handoff.md) and [prior questions](../analysis/round-1/commentary/uncertainties.md). The earlier inline word, screen stream, dispatch, course and upload questions now have structural evidence. No additional controller route is implied by the remaining gaps.
+
+* $600F, $6C89, $700F, $7211, $153AA..$153AB and $15D0E..$15D0F match parts of Mario instructions. Compare both ends with the corresponding instruction in the Mario view at the same CPU placement. Look for independent use of the surviving bytes without extending over either neighbor. MirrorCall and RemnantCall aliases describe intended destinations in the complete copy. There is no guarantee those destinations survive in the displayed window.
+* $81B6, $3C250 and $3C30A look like extra returns. Check for dispatch aliases and matched entry contracts. Compare the spacing of BlocksMapperReturnHook with adjacent serial entries before drawing an analogy. A spare RTS byte alone is inconclusive.
+* $27811 before RaceUploadIntro and $3CAE2, $3CF0E, $3FF36 before RaceRestoreCourse, RaceStartSoundService and RaceStartMappedProgram could be operands or residual constants. Check other copies of the surrounding instruction tails and compare the first register use with any incoming edges. A plausible missing opcode alone cannot settle the boundary.
+
+Names for sound variants and optional multiplayer and ending paths describe static effects. Scratch names have local meanings and indexed names may denote only the first record. The running bank for calls out of remnant code and the game significance of packed lookup fields remain uncertain. The fixed race pair shares multiple lower windows. Consult P2 chronology for the actual low pair during transfers. RAM program names describe copied material and its interface. No original-ROM execution claim follows.

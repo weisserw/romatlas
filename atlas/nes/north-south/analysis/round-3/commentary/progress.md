@@ -1,0 +1,7 @@
+# Round 3 commentary handoff
+
+Pass-003 changed both frozen files. Preserved the full prior tree under analysis/round-2/commentary and prepared a verified baseline. The [migration](../analysis/c3/migrate.py) compared frozen blocks and dependency metadata by physical span, carried unchanged reviews with updated locations and rebuilt 27 data ranges from their new boundaries. All 1,409 entries and 2,016 units reviewed, including 993 code ranges with 1,164 distinct routine names, 399 data ranges, 16 CHR pages and one explained unknown. No classified work deferred. [Inventory](../analysis/c3/inventory.txt) checked physical coverage, source links, routine notes and control operands.
+
+In source/game.asm, see meter layout at 1432, marker endpoints at 13141, opening colors at 25966, route directory at 27979, animation at 28061, group pointers at 28251, bank continuation at 28303 and display patch at 28581. Used symbolic low and high bytes in callers, named actor fields and distinguished looping from the final action. Meter consumers establish two side pointers into two dimensioned blocks with reversed pointer order in fort. See [round 2 evidence](../analysis/redirect/r2/handoff.md). No change to structural totals or new execution claim.
+
+Both the migrated batch and the final source rebuilt byte identically. [Final verification](../analysis/c3/final-verification.json) and reading-after.asm refreshed. See uncertainties.md. Editorial acceptance remains pending.

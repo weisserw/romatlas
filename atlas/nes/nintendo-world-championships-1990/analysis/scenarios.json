@@ -1,0 +1,114 @@
+[
+  {
+    "milestone": "Original cartridge",
+    "status": "unavailable",
+    "result": "NES-01 prevents debugger startup. Every route below uses local header byte 6 = 0x90 instead of 0x92, no other difference. All artificial relative to original.",
+    "evidence": "toolkit-issues.md"
+  },
+  {
+    "milestone": "Protocol",
+    "status": "visited",
+    "route": "p1buttons.py helpers. Frame step max_operations 100000000 timeout_ms 30000. Input arrays replace indicated port, empty releases. Each trace = 2 frames, clear first, capacity 0, Instruction aggregate only. roots*.json suffix is ending frame, prefix per experiment. stage(k) restores intro snapshot, releases both, advances 1 operation, writes $500 stub in script for k=1,2,3, pc=$500 stack=$ff. Context 0..3 then 4..7 / 28..31 with dynamic lower pair / 8..11 respectively.",
+    "evidence": "p1buttons.py"
+  },
+  {
+    "milestone": "Competition start",
+    "status": "visited",
+    "route": "p1buttons.py g prefix through g758. Frame90 intro snapshot. Start P2 for 10, release 120, trace, P1 right+B and jump per script.",
+    "result": "Get Ready, Mario title and world intro",
+    "evidence": "pass1/g222.png"
+  },
+  {
+    "milestone": "Mario play",
+    "status": "visited",
+    "route": "p1mario.py h prefix stage(1), 415 frames right+B then jumps.",
+    "result": "Scrolling, enemy and blocks in 1-1",
+    "evidence": "pass1/h626.png"
+  },
+  {
+    "milestone": "Race",
+    "status": "visited",
+    "route": "p1buttons.py g prefix stage(2) until g602 +70 up B. Existing g672 filename interrupted capture. p1games.py j prefix stage(2) alternate.",
+    "result": "Road and car, steering/acceleration attempted, speed still 000.",
+    "evidence": "pass1/j829.png"
+  },
+  {
+    "milestone": "Tetris",
+    "status": "visited",
+    "route": "p1games.py j prefix stage(3).",
+    "result": "Drop, rotate and stack, next piece and nonzero points",
+    "evidence": "pass1/j495.png"
+  },
+  {
+    "milestone": "Initial neutral probes",
+    "status": "attempted",
+    "route": "p1play.py helper. NES-02 caused neutral throughout, including P2 Start attempts at 100+10, 290+20 and 610+20 in separate startup probes and p1extra.py. Main neutral run 120+40+120+trace+10+175+trace+6*(1+2) then snapshot intro at f487.",
+    "result": "Title waits. Initial 60-frame trace 529 contextual roots. Legacy unprefixed files.",
+    "evidence": "roots282.json"
+  },
+  {
+    "milestone": "Neutral shortcuts",
+    "status": "visited",
+    "route": "From f487 restore intro before each stage(k), as above. k1 +46 trace +155 +25 trace. k1 alternate +315 +30 trace +60 trace. k2 +47 trace +110 trace. k2 alternate +430 trace +90 trace +160 trace. k3 +48 trace +230 trace +50 trace, save blocks f821. All neutral. Duplicate f535 and f919 frame names interrupted captures only.",
+    "result": "Mario, race, Tetris loops reached.",
+    "evidence": "roots1173.json"
+  },
+  {
+    "milestone": "Timeout and result",
+    "status": "visited",
+    "route": "From blocks f821 [8..11] neutral advance 1 operation (1000 max, 1000ms), set PC=$6010 RAM IRQ JMP $604A, +98 trace. Restore blocks neutral +1 frame then same PC procedure +390 trace.",
+    "result": "TIME then final total in [0..3], artificial IRQ entry, no elapsed timer claim.",
+    "evidence": "pass1/f1214.png"
+  },
+  {
+    "milestone": "Continuous race finish, later Mario areas, real timer",
+    "status": "deferred",
+    "route": "Investigate $6014, coin trigger and course completion in redirect.",
+    "result": "Distinct games and terminal score reached via selectors. Full timed replay expensive and acceleration unresolved.",
+    "evidence": "investigation.md"
+  },
+  {
+    "milestone": "Race acceleration",
+    "status": "visited",
+    "route": "NES-01 analogue only, analysis/redirect/r1/probe.py via probe.py. See handoff.md.",
+    "result": "A only. 83 km/h, cursor advanced, steering right.",
+    "evidence": [
+      "analysis/redirect/r1/log",
+      "analysis/redirect/r1/race.png",
+      "analysis/redirect/r1/race.json"
+    ]
+  },
+  {
+    "milestone": "Course completion",
+    "status": "visited",
+    "route": "NES-01 analogue only, analysis/redirect/r1/finish.py via probe.py. See handoff.md.",
+    "result": "Patch $66/67 to 19 82. FF finish, speed decreases then Tetris down+A.",
+    "evidence": [
+      "analysis/redirect/r1/f2.log",
+      "analysis/redirect/r1/drop.png",
+      "analysis/redirect/r1/drop.json"
+    ]
+  },
+  {
+    "milestone": "Coin credit exit",
+    "status": "visited",
+    "route": "NES-01 analogue only, analysis/redirect/r1/credit.py via probe.py. See handoff.md.",
+    "result": "No collision on c2.log. Inject JSR BBFE with $75e=49 via RAM stub, credit to 50 then countdown and race title.",
+    "evidence": [
+      "analysis/redirect/r1/c3.log",
+      "analysis/redirect/r1/after.png",
+      "analysis/redirect/r1/after.json"
+    ]
+  },
+  {
+    "milestone": "Late Mario",
+    "status": "visited",
+    "route": "NES-01 analogue only, analysis/redirect/r1/world.py via probe.py. See handoff.md.",
+    "result": "World=7 area=0 before gameplay mode. HUD 8-1 and running jump.",
+    "evidence": [
+      "analysis/redirect/r1/w.log",
+      "analysis/redirect/r1/jump.png",
+      "analysis/redirect/r1/jump.json"
+    ]
+  }
+]

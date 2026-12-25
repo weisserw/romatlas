@@ -1,0 +1,7 @@
+# Commentary uncertainties
+
+## Round two
+
+- [ResumeAfterShots_RTS](source/game.asm#L15715) at physical $1D30E and [AnchorThreshold_RTS](source/game.asm#L18298) at $1E3CB are inferred redundant returns under MMC3 [4,5,14,15]. Both jumps to RestartAnimation use the dispatcher’s stack entry and bypass the RTS. The next patrol consumes the seeded timer, as in the sequence after LandDive. The anchor threshold matches PauseAtBottom but branches to drift. Neither return has a known entry. Revisit on a conflicting reader or entry. See [comparison](../analysis/redirect/r01-tails/review.md) and [accepted leads](../analysis/leads.json).
+- Slot roles follow array stride, movement, contact and drawing behavior. Many fields are reused. Volley, charge, hazard, boss part and attachment names describe visible mechanics inferred from code. Exact characters, item identities, unseen scene and track boundaries and selection in normal play remain uncertain. The apparent self-targets at object indices $5E, $92, $95, $96 and $9C do not establish executable code inside ObjectHandlers.
+- Retained large data areas use prior reference, format, false-decode and grid checks from the [investigation](../analysis/investigation.md), plus this pass's consumer review. Room grids, sprite lists, scene dictionaries, stage lists, audio programs, DMC and CHR are mixed or incompletely delimited internally. Table names denote CPU views under the stated bank contracts. The five deliberately literal BIT operands contain alternate instructions documented in source.

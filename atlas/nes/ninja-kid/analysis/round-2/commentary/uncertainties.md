@@ -1,0 +1,6 @@
+# Semantic limits • round 2
+
+- Stage families and item names describe mechanics. Badge, marks, helper and weapon terms need independent confirmation to match official names. Static map keys, scene transfers and variant handlers do not establish normal gameplay through every selection.
+- The [resource review](../analysis/d2/handoff.md) identifies 8,019 distinct CHR bytes read by the checked scene paths. GroundFourAttributes continues through MapFourGrid. SharedSceneArt serves two transfers. Other gaps can hold pattern or resource bytes. The fourth tower window bounds actual addressing without establishing original asset allocation. The aligned quartet at UnconfirmedBlocks has no supported grid selection.
+- AdvanceSecondary at source line 10938 mirrors the adjacent increment helper. A raw byte match overlaps an instruction and does not establish a caller. IdleFrame remains the final RTS of SelectNmi, independently installed by InitSession.
+- Sound entry labels identify stream starts and may share commands. Sprite frame boundaries and spare cells remain uncertain in some strips. The warm-reset input masks and second-pad checksum diagnostic were reviewed statically. Existing [routes](../analysis/scenarios.json) distinguish natural and edited play.

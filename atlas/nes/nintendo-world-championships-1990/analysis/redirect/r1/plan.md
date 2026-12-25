@@ -1,0 +1,3 @@
+Input pass-001. Prior Up+B and A+B tests gave 000. BIT $2e checks V before N, try A alone after countdown, stop on speed and cursor confirmation. Resolve stream bank and finish byte before patch. Coin exit use supported pickup or call the increment routine, distinguish injected control. Compare exact P1 gaps, inline lengths and dispatch continuations, long mirrored matches and table/graphics runs. Stop at ambiguous bank or mixed boundaries.
+finish 755 and coin 415 concurrent timeout 30s before measurements, divide same input into <=120 frames per call.
+coin stage +415 right b, jumps c2.log no credit. Restored snapshot pending instruction, rejected register edit. Advance one operation. Use actual 4-frame countdown. Also test world 7 before mode 1 initializes (via $9C03).

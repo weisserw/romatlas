@@ -1,0 +1,124 @@
+[
+  {
+    "milestone": "T title and menu",
+    "status": "visited",
+    "route": "Fresh emulator, 200 frames empty = T, Start 5 empty 30 = password, Start 4 empty 42 = choose at frame 281. All recipes replace port 1 buttons each segment, port 2 empty. step unit frame, max_operations 90000000 timeout_ms 30000 per segment. Save named snapshots at branch points in same session, clear trace on restore, reassert buttons. To reproduce menus.json replay T with Start 5 empty 12 traced, empty 18 untraced, Start 5 empty 12 traced, empty 25 untraced.",
+    "result": "English tournament password and team selection. Observed [10,11,14,15] at T, [12,13,14,15] at choose.",
+    "evidence": [
+      "title.png",
+      "team.png",
+      "choose.png",
+      "menus.json",
+      "rep.png"
+    ]
+  },
+  {
+    "milestone": "N opening match",
+    "status": "visited",
+    "route": "From choose, trace Start 4 empty 9, stop tracing empty 45. Then three cycles Start 4 empty 42. Trace right+a 13, right+b 14, a+b 8.",
+    "result": "USA v Cameroon, positions, tactics, kickoff and pitch. Frame 477 [4,5,14,15], 512 [6,7,14,15].",
+    "evidence": [
+      "pick2.png",
+      "m1.png",
+      "m2.png",
+      "m3.png",
+      "play.png",
+      "natural.json"
+    ]
+  },
+  {
+    "milestone": "F late tournament and final",
+    "status": "visited",
+    "route": "Restore choose. Write RAM $0512 = $0B, Start 4 empty 54, then three cycles Start 4 empty 42, right+b 35, right+a 35, a+b 20. Save late at frame 567 [0,1,14,15]. Write $0517..1B = 02 00 01 01 00. Trace right 8, untraced empty 90. Three cycles Start 4 empty 42, Start 5 left+b 32. Save second, frame 840 [0,1,14,15].",
+    "result": "Final USA against W.Germany, moving ball, half time 2-0, second half formation reversed, pause and resume. Artificial.",
+    "evidence": [
+      "final.png",
+      "f3.png",
+      "run.png",
+      "half.png",
+      "h2.png",
+      "h3.png",
+      "h4.png",
+      "finish.json"
+    ]
+  },
+  {
+    "milestone": "W tournament ending",
+    "status": "visited",
+    "route": "Continue F from second without clearing. Write $0519..1B = 01 01 00. Trace left+a 10, empty untraced 110. Trace Start 10, empty untraced 100. Trace empty 5 then untraced empty 275.",
+    "result": "2-0 final and World Champion celebration, $0439=81 hex at frame 1070. Still ceremony at 1350. Artificial.",
+    "evidence": [
+      "score.png",
+      "cup.png",
+      "end.png",
+      "finish.json"
+    ]
+  },
+  {
+    "milestone": "Loss terminal",
+    "status": "visited",
+    "route": "Restore second. Write $0517..1B = 00 01 01 01 00, left 120. Trace Start 8 then untraced empty 90.",
+    "result": "0-1, password 12800, back at title. Artificial.",
+    "evidence": [
+      "lose.png",
+      "lose2.png",
+      "defeat.json"
+    ]
+  },
+  {
+    "milestone": "VS two-player mode",
+    "status": "visited",
+    "route": "Restore T, down 4 empty 8, trace Start 5 empty 8. Untraced empty 40, five cycles Start 4 empty 42. Trace right+a 10 then untraced right+b 70.",
+    "result": "Opponent, field, formation, strategy then match with 9:59 clock and clustered players. Natural.",
+    "evidence": [
+      "vs.png",
+      "vs2.png",
+      "v3.png",
+      "v4.png",
+      "v5.png",
+      "v7.png",
+      "v8.png",
+      "versus.json"
+    ]
+  },
+  {
+    "milestone": "Intermediate rounds",
+    "status": "deferred",
+    "route": "F with $0512=05 before team confirmation is a candidate.",
+    "result": "Final and opener already cover match loop, other opponent-specific paths need targeted selector review.",
+    "evidence": [
+      "flow1.py"
+    ]
+  },
+  {
+    "milestone": "Post-ceremony credits",
+    "status": "attempted",
+    "route": "W last 280 frames idle",
+    "result": "Celebration continues. No independent credits entry confirmed.",
+    "evidence": [
+      "end.png"
+    ]
+  },
+  {
+    "milestone": "Three or four controllers",
+    "status": "unavailable",
+    "route": "Default emulator two ports",
+    "result": "No multitap test.",
+    "evidence": [
+      "gameplay.md"
+    ]
+  },
+  {
+    "milestone": "W extension, terminal screen and automatic return",
+    "route": "redirect/r1/credits.py, F/W edits then idle to 2553 before Start",
+    "status": "visited",
+    "result": "Artificial. The End 2253, title 2553, no separate credits sampled. See run.log for banks and trace summary.",
+    "evidence": [
+      "redirect/r1/credits.py",
+      "redirect/r1/run.log",
+      "redirect/r1/t1.png",
+      "redirect/r1/t3.png",
+      "redirect/r1/t4.png"
+    ]
+  }
+]

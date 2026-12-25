@@ -4,7 +4,7 @@ ROMAtlas aims to reverse engineer every Nintendo Entertainment System game relea
 
 Use your own iNES or NES 2.0 image. The 16-byte header can differ as long as the game data after it and the cartridge layout match.
 
-**348 games**
+**356 games**
 
 Each archive contains reverse-engineered metadata for generating a complete, annotated 6502 assembly listing. ROMAtlas verifies that the source rebuilds the original ROM byte for byte. Individual routines and data structures may still have open questions.
 
@@ -407,8 +407,16 @@ Titles are sorted without leading articles.
 - [Nigel Mansell's World Championship Racing](nigel-mansell-s-world-championship-challenge/README.md)
 - [A Nightmare on Elm Street](nightmare-on-elm-street-a/README.md)
 - [Nightshade](nightshade/README.md)
+- [Ninja Crusaders](ninja-crusaders/README.md)
+- [Ninja Gaiden II: The Dark Sword of Chaos](ninja-gaiden-ii-the-dark-sword-of-chaos/README.md)
+- [Ninja Gaiden III: The Ancient Ship of Doom](ninja-gaiden-iii-the-ancient-ship-of-doom/README.md)
+- [Ninja Kid](ninja-kid/README.md)
+- [Nintendo World Championships 1990](nintendo-world-championships-1990/README.md)
 - [Nintendo World Class Service - Control Deck Test Cartridge](nes-test-cart-official-nintendo/README.md)
 - [Nintendo World Class Service: Power Pad Test Cartridge](nes-powerpad-test-cart/README.md)
+- [Nintendo World Cup](nintendo-world-cup/README.md)
+- [Nobunaga's Ambition II](nobunaga-s-ambition-2/README.md)
+- [North & South](north-south/README.md)
 
 ## R
 

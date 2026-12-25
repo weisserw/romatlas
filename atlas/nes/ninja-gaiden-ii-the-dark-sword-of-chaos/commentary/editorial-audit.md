@@ -1,0 +1,7 @@
+# Editorial acceptance for pass-003
+
+Compared the frozen inputs with [pass-002b](../maps/pass-002b.json) and retained its [full review](../analysis/round-2/commentary/editorial-audit.md). The only change in generated assembly was a comment block at the existing one-byte include. The image and linker layout matched. All 789 previous map records retained their physical spans, evidence, labels and CPU views. The new region occupies the previous unknown span exactly.
+
+[DrawSoundActors](source/game.asm#L12578) jumps to RenderObjects, which returns directly to the caller. [QueueHexChoice](source/game.asm#L12446) uses HexGlyphs at $DDA3 to read the sixteen entries at DigitTiles. [BuildSoundPanel](source/game.asm#L12476) discards the out-of-range load for choice $4B. The [boundary note](source/game.asm#L12592) identifies the user exception and preserves both possible explanations for $60. The [earlier investigation](../analysis/redirect/r2a/review.md) provides no basis for a more specific label.
+
+Checked the complete [inventory](review.json) against source. All 705 code regions have units. All 673 unit names have definitions and the 10,439 instructions retain the reviewed operands. No raw direct transfer or forced-width numeric memory operand surfaced. Corrected 274 region references that pointed to blank lines immediately before their introductory comments. Four existing unnamed runs and the new manual byte have prose explaining their boundaries or uncertainties. No pending editorial work. See [limitations](uncertainties.md) and [machine audit](audit.json).
