@@ -1,0 +1,5 @@
+# Final editorial review · pass-003
+
+[Transfer checks](carry.py) compared generated source and local image bytes, then matched each scaffold record by physical range. All unchanged records retain the same phase evidence and views. Every unit tiles its parent with its neighbors, has a label definition and retains its line references. No bare direct hex operands or long hex label suffixes surfaced. The [prior editorial review](../analysis/round-2/commentary/editorial-audit.md) still applies to the unchanged routines and structures.
+
+In [game.asm](source/game.asm) lines 10897–10934, WaitFrame loops or jumps away. RunSoundBank at 13596 calls TickSound and jumps to SelectObjects at 15665. The return follows the page check in SelectPage. FadeOut begins separately and shares a wait loop with FadeIn. The intervening byte stays literal. Its revised note and region 935 distinguish the Manual Data exception from evidence of an entry or use. See the [prior comparison](../analysis/redirect/r2/handoff.md).

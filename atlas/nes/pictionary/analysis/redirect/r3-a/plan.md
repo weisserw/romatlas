@@ -1,0 +1,3 @@
+# pass-003 r3-a
+
+[Prior analysis](../r2-a/review.md) rejected FX on divergent endpoints. Separate evidence for the BIT from representability. Check mapping and decode guarantees, MMC1 side effects, and whether the stranded operand after RTI independently begins an alternate path. Stop if covering the next byte requires inventing a decode or discarding a supported start. Review unchanged rejections against source and [primary comparisons](../r2-a/results) and examine changed neighboring boundaries. Refresh complement from state. Check unresolved source and scenarios for independent continuations.

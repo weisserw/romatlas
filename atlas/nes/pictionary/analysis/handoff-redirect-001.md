@@ -1,0 +1,5 @@
+# Redirect 001 → independent disassembly
+
+pass-001 unchanged. ROM classification: 99.93% (261982 / 262160 bytes classified; 178 bytes unknown). Nine [ready leads](leads.json), 155 proposed Static bytes, zero newly accepted. [Review and exact recipes](redirect/r1-a/review.md), [results](redirect/r1-a/results), [input ledger](investigation.md). Preserve original observations when splitting the two mode skips. Recheck die and interrupt templates independently. Correct both attack skip comments. [NES-001](toolkit-issues.md) documents representation limit.
+
+If all accepted, remaining 23 bytes inclusive physical hex are 03F3B–3C,07F3B–3C (displaced prefix), 18A81,18C15 (unsafe alternate stream), 1FE9C–9F,1FEB8–B9 (disrupted stubs), 1FF3B–3C (probable orphan operand), 20000–20008 (damaged trailer). See review for contexts, negative evidence and continuations. No productive open experiment left in this batch. No changes to ROM, map, toolkit, gameplay or commentary. 21 GiB free, scratch absent.

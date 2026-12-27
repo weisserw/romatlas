@@ -1,0 +1,68 @@
+{
+  "round": 1,
+  "platform": "NTSC CNROM fixed PRG [0,1,2,3]",
+  "steps": "frame, 50000000 max_operations and timeout_ms 60000 per step. Port 1 buttons replaces the complete set. '-' releases all. Reassert on restore. Hex RAM address=value and decimal frame counts.",
+  "evidence": "Scripts and matching .log files in analysis. Lines are frame, buttons, RAM hex from $18/2 $30/12 $48/14 $8E/3 $F5/3, with PPU nametable samples. Snapshots local under traces/.",
+  "progression": [
+    {
+      "milestone": "Attract",
+      "status": "visited",
+      "route": "probe.py initial input probe used button/pressed which NES ignored. Replay 755-",
+      "result": "Title becomes jump, hazard and disk instructions by 755. See gameplay.md."
+    },
+    {
+      "milestone": "Title and controls",
+      "status": "visited",
+      "route": "270- 2start 133- 2start 32- 2start 50- 2a 140- 2start 130-",
+      "result": "play1.log, saved f270 and f765. 1P control confirmation."
+    },
+    {
+      "milestone": "1-1",
+      "status": "visited",
+      "route": "f765 then 5*(2a 29-) then 4*85- to normal. Then down left right up start start down down right left each 3 pressed 22 released.",
+      "result": "nat1.log, HUD, actor states, pause $35 and life loss. cov1.json records frames 1336-1338."
+    },
+    {
+      "milestone": "5-1 and 9-4",
+      "status": "visited",
+      "route": "normal separately with 49=10 34=03 4e=05 or 49=23 34=03 4e=09. 42- then right down right down down each 2 pressed 19 released.",
+      "result": "later1.log, artificial HUD levels and scoring. Snapshots level16 and level35."
+    },
+    {
+      "milestone": "Movement checks",
+      "status": "visited",
+      "route": "Restore each separately. f270 2start, normal 2right, level16 2down, level35 2right 170down",
+      "result": "check1.log, cov272-0, cov1262-0, cov1409-16 and cov1409-35 JSON. Artificial 9-4 increased score and lost a life."
+    },
+    {
+      "milestone": "Ending",
+      "status": "visited",
+      "route": "level35 with 34=0a 23=01 then release for 4 45 120 150 200 200 240 to ending snapshot. From ending separately release 2 then 5*200. Alternative ending with 2e=01 then 12- and 5*215-.",
+      "result": "later1.log, end1.log and finish1.log. Artificial $34=0C, $49=24, animation, return to $49=00 $34=02 by frame 3453 on shortened timer. cov1411-36 and cov2368-36 JSON."
+    },
+    {
+      "milestone": "Game over and Continue",
+      "status": "visited",
+      "route": "normal with 4c=01 then 4up 114- 225-",
+      "result": "finish1.log shows both screens, artificial."
+    },
+    {
+      "milestone": "Boss",
+      "status": "unavailable",
+      "route": "9-4 completion path",
+      "result": "No separate boss identified in round flow."
+    },
+    {
+      "milestone": "Two player",
+      "route": "f270 Select 2 release 2 Start 2 release 140",
+      "status": "visited",
+      "result": "alt1.log $20 and $21 become 01 in control phase. No second player turn tested."
+    },
+    {
+      "milestone": "Disk ride",
+      "route": "normal then right x3 up x3 each 3 pressed 19 released, separately normal then right x4 up once each 3 pressed 41 released then release 100",
+      "status": "visited",
+      "result": "alt1.log short spacing missed target. disk1.log reached $53=0D then 0E, player and right disk X both D3. Score 120."
+    }
+  ]
+}

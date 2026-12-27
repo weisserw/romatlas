@@ -1,0 +1,7 @@
+# Round 1 editorial review
+
+Reviewed the pass-001 listing after [redirect 001](../analysis/redirect/001/review.md). The baseline map and state stayed unchanged. The source covers all 19,385 canonical instructions and 112 data regions. The review records cover 827 named routines or continuations and all 112 data units. Each physical slice links back to its source label and bank context. Editorial changes kept the original scaffold, evidence and local binary references.
+
+Replaced 217 openings that repeated their labels and checked related descriptions against the assembly. The new notes explain such details as how jump timers switch vertical direction, how charge visibility follows the high byte of camera-relative X, how the script fills two halves of an attribute page and how the effect layer yields its channel. Corrected names for the two charge paths and the five-slot sprite rotation. Rechecked controller operand entries and the copies of the displaced actor helpers. A final normalized comparison found no identical label and unit description.
+
+Both fade inventories now include the final stop marker and distinguish the 51 possible fill bytes that follow within each broad data region. The older copy's use, provenance of blank graphics and precise identities of some actor types remain uncertain. See [uncertainties](uncertainties.md). No classification changes or outstanding editorial exclusions.

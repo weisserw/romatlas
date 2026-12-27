@@ -1,0 +1,214 @@
+{
+  "version": 1,
+  "round": 1,
+  "format": "Execute rows in order with r1.py. frames/buttons/traced prefix then optional capture name, - releases all. Port 1 exact set per step. Every prefix and remainder bounded 30M ticks/180000 ms each. Hex RAM edits via emulator.memory.write. trace.clear after each row, zero detail capacity, Frame detail intentionally dropped, no aggregate drops. All rows from tunnel onward artificial. JSON capture stores exact ending context and RAM.",
+  "scenarios": [
+    {
+      "id": "boot",
+      "milestone": "Title",
+      "recipe": "power; 120/-/5 title120; save title; 5/-/3 press; 120/-/3 s1; save s1",
+      "result": "Platoon title animation in [12,13,14,15]. Early button attempts through m3 used singular fields ignored by NES, equivalent to release.",
+      "status": "visited",
+      "evidence": [
+        "traces/boot-coverage.json",
+        "traces/{stepName}.ppm and .json for named steps"
+      ],
+      "uniqueInstructions": 922
+    },
+    {
+      "id": "m2",
+      "milestone": "Intro",
+      "recipe": "10/-/2 s2; 140/-/1 s3; save s3",
+      "result": "Nintendo licensing screen.",
+      "status": "visited",
+      "evidence": [
+        "traces/m2-coverage.json",
+        "traces/{stepName}.ppm and .json for named steps"
+      ],
+      "uniqueInstructions": 332
+    },
+    {
+      "id": "m3",
+      "milestone": "Intro continued",
+      "recipe": "20/-/4 press3; 110/-/1 s4; save s4",
+      "result": "Title wait loop persists.",
+      "status": "visited",
+      "evidence": [
+        "traces/m3-coverage.json",
+        "traces/{stepName}.ppm and .json for named steps"
+      ],
+      "uniqueInstructions": 284
+    },
+    {
+      "id": "start",
+      "milestone": "Jungle",
+      "recipe": "5/start/4 go; 90/right+b/2 jungle; save j; 80/right+a/3 jump; save jump",
+      "result": "[10,11,14,15] jungle and HUD.",
+      "status": "visited",
+      "evidence": [
+        "traces/start-coverage.json",
+        "traces/{stepName}.ppm and .json for named steps"
+      ],
+      "uniqueInstructions": 1888
+    },
+    {
+      "id": "fight",
+      "milestone": "Pause and movement",
+      "recipe": "20/start/2 pause; 4/-/0; 5/start/0; 95/right+b+up/3 fight",
+      "result": "Pause then play with movement and fire.",
+      "status": "visited",
+      "evidence": [
+        "traces/fight-coverage.json",
+        "traces/{stepName}.ppm and .json for named steps"
+      ],
+      "uniqueInstructions": 1054
+    },
+    {
+      "id": "tunnel",
+      "milestone": "Stage exit and tunnel",
+      "recipe": "load jump; AE=01; 6/b/4 exit; 100/-/2 tunnel; save t; 50/up+b/3 walk",
+      "result": "[8,9,14,15] after $80BC exit check. B dismisses briefing. First-person corridor and map.",
+      "status": "visited",
+      "evidence": [
+        "traces/tunnel-coverage.json",
+        "traces/{stepName}.ppm and .json for named steps"
+      ],
+      "uniqueInstructions": 1468
+    },
+    {
+      "id": "bunker",
+      "milestone": "Early tunnel exit attempt",
+      "recipe": "load t; BC=20; 10/-/5 e2; 105/-/2 bunker; save b; 80/right+b+a/4 flare",
+      "result": "Still tunnels. Flag written before stage initialized. Replaced by night.",
+      "status": "attempted",
+      "evidence": [
+        "traces/bunker-coverage.json",
+        "traces/{stepName}.ppm and .json for named steps"
+      ],
+      "uniqueInstructions": 1272
+    },
+    {
+      "id": "maze",
+      "milestone": "Explore tunnel",
+      "recipe": "load t; 55/up+b/2 walk2; save maze; 34/right+a/3 turn",
+      "result": "Tunnel play initialized.",
+      "status": "visited",
+      "evidence": [
+        "traces/maze-coverage.json",
+        "traces/{stepName}.ppm and .json for named steps"
+      ],
+      "uniqueInstructions": 1290
+    },
+    {
+      "id": "night",
+      "milestone": "Dugout briefing",
+      "recipe": "load maze; BC=20; 12/-/5 e3; 55/b/3 night; save night",
+      "result": "Bit test $8089 leads to [6,7,14,15]. Night briefing waits for fresh B.",
+      "status": "visited",
+      "evidence": [
+        "traces/night-coverage.json",
+        "traces/{stepName}.ppm and .json for named steps"
+      ],
+      "uniqueInstructions": 660
+    },
+    {
+      "id": "defend",
+      "milestone": "Night defense",
+      "recipe": "86=00; 4/-/0; 25/b/4 dig; 60/left+a+b/4 defend",
+      "result": "Dugout view with moving crosshair, defense loop PC $810B.",
+      "status": "visited",
+      "evidence": [
+        "traces/defend-coverage.json",
+        "traces/{stepName}.ppm and .json for named steps"
+      ],
+      "uniqueInstructions": 1146
+    },
+    {
+      "id": "last",
+      "milestone": "Final approach",
+      "recipe": "load night; 86=01; 4/-/0; 35/b/6 last; save last; 6/-/0; 60/up+b/5 advance; save adv",
+      "result": "$8B5A compares briefing selector. [4,5,14,15] timed rear view.",
+      "status": "visited",
+      "evidence": [
+        "traces/last-coverage.json",
+        "traces/{stepName}.ppm and .json for named steps"
+      ],
+      "uniqueInstructions": 662
+    },
+    {
+      "id": "action",
+      "milestone": "Final stage movement",
+      "recipe": "70/left+up+b/3 action; 55/right+a/3 shoot",
+      "result": "Timed stage movement with combat inputs. No natural final kill confirmed.",
+      "status": "visited",
+      "evidence": [
+        "traces/action-coverage.json",
+        "traces/{stepName}.ppm and .json for named steps"
+      ],
+      "uniqueInstructions": 1147
+    },
+    {
+      "id": "won",
+      "milestone": "Final victory sequence",
+      "recipe": "load adv; D8=06; set only PC=8BD1 at boundary S=FF; 12/-/5 won; 85/-/2 after; save after",
+      "result": "$8BC5 increments kill count, six jumps to nonreturning victory path with explicit audio setup and scripted position updates. Position converged then [0,1,14,15] film.",
+      "status": "visited",
+      "evidence": [
+        "traces/won-coverage.json",
+        "traces/{stepName}.ppm and .json for named steps"
+      ],
+      "uniqueInstructions": 826
+    },
+    {
+      "id": "movie",
+      "milestone": "Ending film",
+      "recipe": "130/start/2 movie; 160/-/2 movie2",
+      "result": "Film sequence continued. Credits timing and live final encounter deferred, static script covered and film waits repetitive.",
+      "status": "visited",
+      "evidence": [
+        "traces/movie-coverage.json",
+        "traces/{stepName}.ppm and .json for named steps"
+      ],
+      "uniqueInstructions": 294
+    },
+    {
+      "id": "over",
+      "milestone": "Loss and restart",
+      "recipe": "load jump; AF=01; B2=00; 15/-/5 lose; 55/b/4 over",
+      "result": "$806C failure path to [2,3,14,15], B returns to title.",
+      "status": "visited",
+      "evidence": [
+        "traces/over-coverage.json",
+        "traces/{stepName}.ppm and .json for named steps"
+      ],
+      "uniqueInstructions": 1048
+    },
+    {
+      "id": "names",
+      "milestone": "Ranking keys and music test",
+      "recipe": "Replay names.py from power. Jump then AF=01 B2=00 EA=28 E9=00. 15/-/0 5/b/0 16/-/0 save edit. Restore per padded name, 12=09 13=26 20\u201329=ten ASCII bytes. 7/b/5 12/-/1 then KOMADA only 4/up/3 3/-/0 5/b/3 3/-/0 4/down/3",
+      "result": "Artificial. KOMADA wraps selection 0 to 8 to 0, plays row eight. SUZUKIKUN and HIROKUN enter film, KOMADA X returns to title.",
+      "evidence": [
+        "analysis/redirect/r1/names.py",
+        "analysis/redirect/r1/KOMADA.json",
+        "analysis/redirect/r1/SUZUKIKUN.json",
+        "analysis/redirect/r1/HIROKUN.json",
+        "analysis/redirect/r1/KOMADA_X.json",
+        "analysis/redirect/r1/music.ppm"
+      ],
+      "status": "visited"
+    },
+    {
+      "id": "shelter",
+      "milestone": "Final shelter fight",
+      "recipe": "Replay shelter.py through adv. 20=02 21=31 22=1D 28=80 29=04 2A=06. 10/-/4 50/-/3 45/right+b/4 30/left+a/4",
+      "result": "Artificial route six entered shelter view and combat loop, shared loss check returned. No natural kill.",
+      "evidence": [
+        "analysis/redirect/r1/shelter.py",
+        "analysis/redirect/r1/shelter.json",
+        "analysis/redirect/r1/shelter.ppm"
+      ],
+      "status": "visited"
+    }
+  ]
+}

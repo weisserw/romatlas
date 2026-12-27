@@ -1,0 +1,9 @@
+# Final editorial review · pass-002
+
+The frozen map and state have the same hash as the verified pass-002 checkpoint. All 935 scaffold entries have reviewed units. I checked that unit intersections tile their parent ranges and have definitions in the maintained [source](source/game.asm). Review credit carries across matching ranges from [round one](../analysis/round-1/commentary/progress.md). The changed parser guard and neighboring data notes are covered in the [handoff](progress.md).
+
+I checked longer routines with short descriptions against instructions, nearby branches and callers. The shot allocator now names the shared slot search and distinct failure exit, explains how ProbeY suppresses sound and uses symbolic object strides and cost thresholds. Straight shots rotate through four contact tests and latch hits until separation. The walker notes explain the inverted facing bit and jump marker. The scroll wrap skips 16 counter values. Controller timing, the two ranges of sprite Y entries, the alternate door directory and the frame caller's return through SelectObjects now have more precise descriptions or operands. Source line numbers are stable.
+
+The [remaining unknown](uncertainties.md) is one physical byte at 0x1C401. [Redirect comparison](../analysis/redirect/r2/handoff.md) found no separate transfer or layout contract. Its boundary note preserves both viable readings. Static BRK classification does not establish a natural triggering pose. Behavioral actor names, mixed record partitions and the other documented semantic limits remain. Editorial review confers no additional classification or execution credit.
+
+[Audit](audit.json) passed with 935 reviewed regions and 1,246 unit intersections. The standalone [verification](verification.json) and audit rebuild both matched the input. Audit refreshed the [reading copy](reading-after.asm).

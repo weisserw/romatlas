@@ -1,0 +1,158 @@
+[
+  {
+    "milestone": "Startup and attract",
+    "status": "visited",
+    "route": "Cold boot. Idle continuously. Trace frames 1\u201314, 980\u2013999 and 1915\u20131918 in separate branches. Save stage at 1054.",
+    "result": "ASG intro, Power Punch II title and interview. Initial button/pressed form silently yielded idle per NES-01.",
+    "evidence": [
+      "boot.json",
+      "title.json",
+      "story.json",
+      "toolkit-issues.md"
+    ],
+    "protocol": "Pass 001. Decimal frame counts, RAM values decimal, $ addresses hexadecimal. Cycle = 3 Start then 15 idle. emulator.input port 1 buttons full array before each step, idle [] including after snapshot.load. emulator.step unit frame, max_operations 40000*frames, timeout_ms 60000. emulator.memory.write space ram one byte. Snapshots local, replay ancestors to resume. Trace capacity 0, clear before branching. Evidence arrays [physical offset, CPU address, effective PRG banks] via analysis.contexts. Aggregate drops zero, detail discarded. Initial continuous trace trial 150 frames timed out and was excluded. Static graph independent of observations."
+  },
+  {
+    "milestone": "Choice",
+    "status": "visited",
+    "route": "stage \u2192 6 Start traced, 38 idle. Save choice at 1098.",
+    "result": "Start New / Continue Old, bank 2.",
+    "evidence": [
+      "choice.json",
+      "pass1-frames/1098.png"
+    ]
+  },
+  {
+    "milestone": "Password",
+    "status": "visited",
+    "route": "choice \u2192 5 Down, 4 idle, 5 Start, 38 idle.",
+    "result": "Password editor appeared with B placeholders. No password submitted.",
+    "evidence": [
+      "pass1-frames/password.png"
+    ]
+  },
+  {
+    "milestone": "Training ship",
+    "status": "visited",
+    "route": "choice \u2192 6 A, 50 idle. Save League at 1154 [14,9,12,15]. 9 cycles to train at 1316, 4 more to training ship at 1388.",
+    "result": "Solar league introduction, then Workout / Skip.",
+    "evidence": [
+      "pass1-frames/select1388.png"
+    ]
+  },
+  {
+    "milestone": "Workout",
+    "status": "visited",
+    "route": "1388 \u2192 3 cycles, 6 Up+A traced, 20 Down+B. Save work at 1468. Tried 26 Select,10 idle,28 Down,6 idle,13 A.",
+    "result": "Gym with player and sparring partner, bank 0. Select did not immediately exit.",
+    "evidence": [
+      "gym.json",
+      "pass1-frames/1468.png"
+    ]
+  },
+  {
+    "milestone": "Natural bout",
+    "status": "visited",
+    "route": "1388 \u2192 3 Down,3 idle,4 A,13 cycles,4 Up+A traced,12 cycles,110 idle,10 Up+A traced,14 Right+B.",
+    "result": "Skipped workout, opponent info, entrance bank 7 then live ring with actor 1 bank 3.",
+    "evidence": [
+      "natural.json",
+      "naturalFight.json",
+      "pass1-frames/naturalFight.png"
+    ]
+  },
+  {
+    "milestone": "Workout timer shortcut",
+    "status": "visited",
+    "route": "work \u2192 3 Select,20 idle,3 Down,4 idle,3 A,8 cycles. At 1645 [14,0,12,15] save prefight then write $0392=0. 20 cycles,5 Up+A traced,10 Right+B,64 idle,5 Up+A traced,14 B.",
+    "result": "Artificial. Exit workout, pre-fight, then first bout bank 3. first.json includes gym trace and fight1.json prefix.",
+    "evidence": [
+      "first.json",
+      "fight1.json",
+      "pass1-frames/2103.png"
+    ]
+  },
+  {
+    "milestone": "League entry 4",
+    "status": "visited",
+    "route": "Restore League, write $02D1=4, $043E=0. 120 idle,17 cycles,65 idle,6 A+Right traced,11 Up+B.",
+    "result": "Artificial. Distinct opponent, ring bank 10, $02D0=$02D1=4.",
+    "evidence": [
+      "mid4.json",
+      "pass1-frames/mid4.png"
+    ]
+  },
+  {
+    "milestone": "League entry 8",
+    "status": "visited",
+    "route": "Restore League, write $02D1=8, $043E=0. 120 idle,17 cycles,65 idle,6 A+Right traced,11 Up+B.",
+    "result": "Artificial. Distinct opponent, ring bank 11, $02D0=$02D1=8.",
+    "evidence": [
+      "mid8.json",
+      "pass1-frames/mid8.png"
+    ]
+  },
+  {
+    "milestone": "Championship opponent",
+    "status": "visited",
+    "route": "Restore League, write $02D1=13, $043E=0. 21 cycles,6 Up+A traced,18 B+Left,113 idle,10 Up+B traced,11 A+Left.",
+    "result": "Artificial. Entrance 14 bank 7 then opponent 13 bank 6 in ring, READY cleared and glove extended.",
+    "evidence": [
+      "boss.json",
+      "bossAction.json",
+      "pass1-frames/final13.png",
+      "pass1-frames/bossAct.png"
+    ]
+  },
+  {
+    "milestone": "Victory",
+    "status": "visited",
+    "route": "Restore League, write $02D1=14, $043E=0. 16 cycles,4 Start traced,65 idle.",
+    "result": "Artificial. Belt and congratulations scene bank 9.",
+    "evidence": [
+      "ending.json",
+      "pass1-frames/won.png"
+    ]
+  },
+  {
+    "milestone": "Credits roll and loss variants",
+    "status": "deferred",
+    "route": "Victory screen sampled only.",
+    "result": "No route to separate roll confirmed. Remaining bytes are local reset and workout candidates with no evident tie to loss or credit variants.",
+    "evidence": [
+      "investigation.md"
+    ]
+  },
+  {
+    "milestone": "Closing panel, credit roll and title return",
+    "status": "visited",
+    "route": "Artificial. See redirect/r1/milestones.md for exact inputs, banks, budgets and patches.",
+    "result": "Belt, closing poses, final record, scroll and Start exit. Second branch accelerated through staff credit with leftover tiles.",
+    "evidence": [
+      "redirect/r1/milestones.md",
+      "redirect/r1/check2.png",
+      "redirect/r1/credits.json",
+      "redirect/r1/roll.json",
+      "redirect/r1/exit.json",
+      "redirect/r1/after.png",
+      "redirect/r1/wrap.json",
+      "redirect/r1/wrap2.json",
+      "redirect/r1/staff.png"
+    ]
+  },
+  {
+    "milestone": "Third fall and TKO",
+    "status": "visited",
+    "route": "Artificial. See redirect/r1/milestones.md for exact inputs, banks, budgets and patches.",
+    "result": "Outcome 255, TKO banner then profile and later workout. Intermediate screens unresolved.",
+    "evidence": [
+      "redirect/r1/milestones.md",
+      "redirect/r1/fight.png",
+      "redirect/r1/ko.json",
+      "redirect/r1/loss.png",
+      "redirect/r1/loss.json",
+      "redirect/r1/card.png",
+      "redirect/r1/exitPanel.png"
+    ]
+  }
+]

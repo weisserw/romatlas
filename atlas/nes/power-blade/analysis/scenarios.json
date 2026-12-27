@@ -1,0 +1,419 @@
+{
+  "round": 1,
+  "protocol": "Sequential from reset. Frame steps max_operations=40000*n timeout_ms=60000. Buttons sets active per segment then release all. Restore resets buttons explicitly. Patches hexadecimal CPU RAM byte writes before traced segment. Clear trace each segment, Instruction detail capacity zero, disabled outside windows. Snapshot names denote replay points. Context is post-window. Gains count starts in route order.",
+  "checklist": [
+    {
+      "milestone": "reset",
+      "before": "",
+      "buttons": "-",
+      "tracedFrames": 12,
+      "after": "idle198",
+      "snapshot": "title",
+      "result": "reset and title",
+      "status": "visited",
+      "context": {
+        "prg_banks": [
+          6,
+          7,
+          14,
+          15
+        ]
+      },
+      "artificial": false,
+      "newRomStarts": 810,
+      "evidence": [
+        "traces/reset.json",
+        "analysis/title.png"
+      ]
+    },
+    {
+      "milestone": "startGame",
+      "before": "",
+      "buttons": "start",
+      "tracedFrames": 7,
+      "after": "idle85",
+      "snapshot": "sel4",
+      "result": "title after intro skip",
+      "status": "visited",
+      "context": {
+        "prg_banks": [
+          6,
+          7,
+          14,
+          15
+        ]
+      },
+      "artificial": false,
+      "newRomStarts": 51,
+      "evidence": [
+        "traces/startGame.json",
+        "analysis/sel4.png"
+      ]
+    },
+    {
+      "milestone": "titleStart",
+      "before": "",
+      "buttons": "start",
+      "tracedFrames": 8,
+      "after": "idle90",
+      "snapshot": "sel5",
+      "result": "Normal or Expert",
+      "status": "visited",
+      "context": {
+        "prg_banks": [
+          6,
+          7,
+          14,
+          15
+        ]
+      },
+      "artificial": false,
+      "newRomStarts": 0,
+      "evidence": [
+        "traces/titleStart.json",
+        "analysis/sel5.png"
+      ]
+    },
+    {
+      "milestone": "selectRight",
+      "before": "From sel5 start4 idle80 right4 idle10 start4 idle80 right4 idle10 idle180 save map3 f776",
+      "buttons": "right",
+      "tracedFrames": 4,
+      "after": "idle15",
+      "snapshot": "sectorR",
+      "result": "sector 1 to 6 cursor, $56 00 to 05",
+      "status": "visited",
+      "context": {
+        "prg_banks": [
+          6,
+          7,
+          14,
+          15
+        ]
+      },
+      "artificial": false,
+      "newRomStarts": 322,
+      "evidence": [
+        "traces/selectRight.json",
+        "analysis/sectorR.png"
+      ]
+    },
+    {
+      "milestone": "enter",
+      "before": "",
+      "buttons": "start",
+      "tracedFrames": 10,
+      "after": "idle115",
+      "snapshot": "level",
+      "result": "sector 6 initialized",
+      "status": "visited",
+      "context": {
+        "prg_banks": [
+          6,
+          7,
+          14,
+          15
+        ]
+      },
+      "artificial": false,
+      "newRomStarts": 76,
+      "evidence": [
+        "traces/enter.json",
+        "analysis/level.png"
+      ]
+    },
+    {
+      "milestone": "fight6",
+      "before": "right+a+b18",
+      "buttons": "right",
+      "tracedFrames": 12,
+      "after": "idle34",
+      "snapshot": "seen6",
+      "result": "horizontal movement after jump and throw",
+      "status": "visited",
+      "context": {
+        "prg_banks": [
+          6,
+          7,
+          14,
+          15
+        ]
+      },
+      "artificial": false,
+      "newRomStarts": 1136,
+      "evidence": [
+        "traces/fight6.json",
+        "analysis/seen6.png"
+      ]
+    },
+    {
+      "milestone": "finalEnter",
+      "before": "restore map3 patch 56=06 59=3f",
+      "buttons": "start",
+      "tracedFrames": 8,
+      "after": "idle120",
+      "snapshot": "level7",
+      "result": "sector 7 gate",
+      "status": "visited",
+      "context": {
+        "prg_banks": [
+          6,
+          7,
+          14,
+          15
+        ]
+      },
+      "artificial": true,
+      "newRomStarts": 2,
+      "evidence": [
+        "traces/finalEnter.json",
+        "analysis/level7.png"
+      ]
+    },
+    {
+      "milestone": "attack7",
+      "before": "idle140 save gate f1044",
+      "buttons": "right",
+      "tracedFrames": 9,
+      "after": "a+b+right4 idle45",
+      "snapshot": "battle7",
+      "result": "gate dialogue still active",
+      "status": "attempted",
+      "context": {
+        "prg_banks": [
+          6,
+          7,
+          14,
+          15
+        ]
+      },
+      "artificial": true,
+      "newRomStarts": 199,
+      "evidence": [
+        "traces/attack7.json",
+        "analysis/battle7.png"
+      ]
+    },
+    {
+      "milestone": "gateSkip",
+      "before": "restore gate patch 52=01",
+      "buttons": "start",
+      "tracedFrames": 10,
+      "after": "idle110",
+      "snapshot": "g2",
+      "result": "intruder alert",
+      "status": "visited",
+      "context": {
+        "prg_banks": [
+          6,
+          7,
+          14,
+          15
+        ]
+      },
+      "artificial": true,
+      "newRomStarts": 113,
+      "evidence": [
+        "traces/gateSkip.json",
+        "analysis/g2.png"
+      ]
+    },
+    {
+      "milestone": "bossInit",
+      "before": "restore map3 patch 56=06 59=3f 2a=06 28=02 18=04 19=00 4c=00",
+      "buttons": "-",
+      "tracedFrames": 12,
+      "after": "idle96",
+      "snapshot": "boss",
+      "result": "sector 7 checkpoint 2, room with shutter, no boss yet",
+      "status": "visited",
+      "context": {
+        "prg_banks": [
+          6,
+          7,
+          14,
+          15
+        ]
+      },
+      "artificial": true,
+      "newRomStarts": 536,
+      "evidence": [
+        "traces/bossInit.json",
+        "analysis/boss.png"
+      ]
+    },
+    {
+      "milestone": "checkpoint",
+      "before": "",
+      "buttons": "right",
+      "tracedFrames": 9,
+      "after": "a+b+right4 idle28",
+      "snapshot": "check",
+      "result": "checkpoint movement",
+      "status": "visited",
+      "context": {
+        "prg_banks": [
+          6,
+          7,
+          14,
+          15
+        ]
+      },
+      "artificial": true,
+      "newRomStarts": 331,
+      "evidence": [
+        "traces/checkpoint.json",
+        "analysis/check.png"
+      ]
+    },
+    {
+      "milestone": "enemy",
+      "before": "restore boss patch 0404=50 0593=00 04e8=c0 04c2=80",
+      "buttons": "right",
+      "tracedFrames": 10,
+      "after": "a+b+right4 idle46",
+      "snapshot": "enemy2",
+      "result": "boss-class object and satellites, encounter in patched room",
+      "status": "visited",
+      "context": {
+        "prg_banks": [
+          6,
+          7,
+          14,
+          15
+        ]
+      },
+      "artificial": true,
+      "newRomStarts": 34,
+      "evidence": [
+        "traces/enemy.json",
+        "analysis/enemy2.png"
+      ]
+    },
+    {
+      "milestone": "endingInit",
+      "before": "restore boss patch 26=00 36=00 28=00 18=08 19=00 55=00",
+      "buttons": "-",
+      "tracedFrames": 12,
+      "after": "idle92",
+      "snapshot": "ending",
+      "result": "monitor cutscene",
+      "status": "visited",
+      "context": {
+        "prg_banks": [
+          6,
+          7,
+          14,
+          15
+        ]
+      },
+      "artificial": true,
+      "newRomStarts": 39,
+      "evidence": [
+        "traces/endingInit.json",
+        "analysis/ending.png"
+      ]
+    },
+    {
+      "milestone": "end2",
+      "before": "patch 52=01 53=00",
+      "buttons": "start",
+      "tracedFrames": 8,
+      "after": "idle70",
+      "snapshot": "story",
+      "result": "monitor scene continues",
+      "status": "visited",
+      "context": {
+        "prg_banks": [
+          6,
+          7,
+          14,
+          15
+        ]
+      },
+      "artificial": true,
+      "newRomStarts": 26,
+      "evidence": [
+        "traces/end2.json",
+        "analysis/story.png"
+      ]
+    },
+    {
+      "milestone": "endingLater",
+      "before": "restore ending idle220",
+      "buttons": "-",
+      "tracedFrames": 6,
+      "after": "idle0",
+      "snapshot": "endingLater",
+      "result": "sector 2 disarmed text",
+      "status": "visited",
+      "context": {
+        "prg_banks": [
+          6,
+          7,
+          14,
+          15
+        ]
+      },
+      "artificial": true,
+      "newRomStarts": 3,
+      "evidence": [
+        "traces/endingLater.json",
+        "analysis/endingLater.png"
+      ]
+    },
+    {
+      "milestone": "ground",
+      "before": "reset to level frame 920 per verified.py, b3 idle6",
+      "buttons": "-",
+      "tracedFrames": 15,
+      "after": "idle0",
+      "context": {
+        "prg_banks": [
+          6,
+          7,
+          14,
+          15
+        ]
+      },
+      "artificial": false,
+      "result": "Grounded flag 10 cleared, D5F3 and D5FE..D600 instruction fetches.",
+      "status": "visited",
+      "evidence": [
+        "analysis/redirect/r1/ground.json",
+        "analysis/redirect/r1/verified.py",
+        "analysis/redirect/r1/verified.log"
+      ]
+    },
+    {
+      "milestone": "form",
+      "before": "restore map f776, patch 56=06 59=3f 2a=06 28=02 18=04 19=00 4c=00 idle108 save boss at f884 then patch 0404=56 0593=0e 05a6=01 05b9=05",
+      "buttons": "-",
+      "tracedFrames": 8,
+      "after": "idle 7 x 300",
+      "context": {
+        "prg_banks": [
+          6,
+          7,
+          14,
+          15
+        ]
+      },
+      "artificial": true,
+      "result": "Final form exit, mode 7 dialogue and GAME OVER with THANK YOU! at step 11.",
+      "status": "visited",
+      "evidence": [
+        "analysis/redirect/r1/form.json",
+        "analysis/redirect/r1/verified.py",
+        "analysis/redirect/r1/verified.log",
+        "analysis/r1final1.png",
+        "analysis/r1final3.png",
+        "analysis/r1final5.png",
+        "analysis/r1final6.png",
+        "analysis/r1final7.png"
+      ]
+    }
+  ],
+  "deferred": "Expert and remaining sector permutations deferred as repetitive. Terminal reached via assisted final-form handler, no separate credits roll identified. Mode 7 step 11 dispatches to RTS.",
+  "priorDeferredR1": "Expert, other sector permutations and full credits deferred. Sector map, distinct checkpoints, boss handler and ending exercised. No natural completion claim."
+}

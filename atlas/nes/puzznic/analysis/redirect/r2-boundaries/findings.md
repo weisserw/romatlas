@@ -1,0 +1,18 @@
+# Redirect 002, pass-002
+
+No structural proposals or changes. All six leads verified previously. [Audit](audit.py) from workspace root against internal state and current pre-comment assembly, [result](result) half-open physical ledger. Unknown complement empty, all 65,552 bytes covered once including header. CNROM [0,1,2,3], physical CPU minus $7FF0, SHA-256 per workspace.json. Static reasoning only. Direct control destinations all decoded. [Reading source](../../../commentary/reading-after.asm) reviewed through named consumers and numeric pre-comment operands, including detached, data and generic sites. No explicit unreviewed gaps.
+
+## Challenge to detached code
+
+See [original ranges](../r1-contracts/ledger), [pointer search](../r1-contracts/survey), [parallels](../../check2.log) and [contracts](../r1-contracts/findings.md). Nearest competing claim for $8492/$8738/$D4D3 is isolated spacing. The first two terminate a sound-test loop jump and cursor-copy return respectively. $D4D3 terminates a jump to the sibling icon writer $D4A9. All three precede independently used entries. Linked JMP/RTS and RTS/RTS examples establish placement only. Three identical singleton opcodes in these positions without shared alignment, alongside the detached local transfers, still favor static returns. No alternate callers established.
+
+New abs-index envelope check finds $D4D3 theoretically within range of HUD reads. $D361 starts count zero, advances at most once per eight iterations then fills to eight, so doubled indices 0..14 select pairs through $D4A0. $D422 doubles X=0..7 for attribute offsets. $D469,Y needs Y=$6A to hit the RTS, but $06C7,X receives the original 0..7 loop index. Unfilled entries can retain older values, no evidence for $6A. $866E/72 use doubled 0..2 bounded at $867D. Candidate immediate halves near $DF43/96 combine PPU destination low $A2 with lengths or task waits, no grid pointers. Together with exact aligned subsystem references and local operand reuse these checks support retaining title/grid loads as fragments. Combined grid call contract remains unsupported. No new claim of live execution or categorical exclusion of computed uses.
+
+## Data and progression
+
+* $A34E uses zero-based FlashFrame and branches to removal on first FE at $A4D8 (physical $24E8). Marked-pair path consumes 24 bytes inclusive. No additional absolute reader found for $A4D9–A509 ($68 then 48 zeros). Keep aggregate data. No inferred purpose for suffix.
+* Gravnic $C60C records all have zero fourth byte. $9A79 returns Y at second byte, $D1D4 advances once for moves. $D1E1 advances twice via $D1F7 on puzzle timer path. No basis for assigning Gravnic fourth field that role.
+* Following $EB90 descriptor counts, $EA0D duration, $E92E commands and $EA33 increment gives 49 unique stream roots, 37 distinct release sites and 15 AC redirects. Across all descriptors the static union consumes every byte $EED6–FEE2 (physical $6EE6–7EF2), bounded by six leading zero bytes at $EED0 and FF tail. No crossing or hidden code evidence. Shared continuations preclude assuming separate serialized records. No selection claim.
+* Seven direct latch stores load 0, 1 or 2. No concrete bank 3 selector, no effect on header image extent. [Checklist](../../scenarios.json) includes both browsers, movement, transitions, final boards and endings. No distinct boss system evident. Replaying artificial boards or forcing isolated PCs would not discriminate remaining historical/semantic alternatives.
+
+No structural work remains identified. Carry these refinements into editorial audit. No toolkit issues found.

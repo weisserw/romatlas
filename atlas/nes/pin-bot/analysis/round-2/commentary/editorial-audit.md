@@ -1,0 +1,9 @@
+# Final editorial review of pass-003
+
+The frozen map and state match the current files byte for byte. Carried forward [prior review](progress.md) for unchanged material. All 1,016 regions and 1,513 units remain reviewed. Source lines were preserved for the inventory and investigation links.
+
+* Checked all 3,182 assembly definitions including attached hexadecimal suffixes. The four apparent matches ending in Tile148, Tile151, Tile198 and Tile172 [load these tile numbers](source/game.asm#L20590). Both remaining direct numeric memory operands are [overlapping BIT and immediate loads](source/game.asm#L10872). Corrected OAM references by field and record stride. Rechecked shared branch destinations and named 32 by their common effect, including [skipping the trail](source/game.asm#L18495).
+* Checked long blocks with short openings for mechanism detail. Clarified the [raster delay bypass](source/game.asm#L6580), repeated pattern uploads and saved sprite cursor. The [contact lookup](source/game.asm#L16070) now explains the jump operand in pair six, cell index and quadrant, parallel mask layout and speed deduction after restoring play. No executable grid entry inferred. Corrected the [guidance boundary](source/game.asm#L11511).
+* Traced [first-place credits](source/game.asm#L21073) through the split pointer arrays, backward row decoder, glyph expansion and timer exit to initials. The [replay](../analysis/gameplay.md) uses edits. Unassisted progression remains unproven.
+
+The [rejection review](../analysis/redirect/r2/review.md) resolves the pending checks in [uncertainties](uncertainties.md). Four split instruction bytes lack faithful map support and four isolated return-like bytes lack decisive evidence. No readability work deferred. Structural classification remains incomplete.

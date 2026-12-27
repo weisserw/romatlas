@@ -1,0 +1,19 @@
+# Commentary uncertainties
+
+Carry forward relevant phase-1 ambiguities as their regions are reviewed.
+
+## Pass 001
+
+The assembly treats view changes as local to the routine. Actor dispatch through the bank 6 wrappers assumes the common helpers stay in the lower bank 10 window, and room display work assumes its caller selected bank 13. The high byte of a CPU address alone cannot identify a bank. The active table index domains and ordinary reachability of alternate menu, reaction and final scene states remain open.
+
+Names describe observed mechanics where the story role is uncertain. Scene counters overlap actor memory. Music work fields and compound sprite identities are tentative. The two sign-dependent effect paths are named by direction of control rather than an assumed final visual result. Source comments describe the possible structure of the 16 unknown regions without changing map coverage. The branch at file $0D0B1 targets the operand of the linear INC. The target stays numeric because the source has no alternate instruction view.
+
+Data review combined the pass-001 evidence with a scan of the direct operands, stage and room selectors, caller-selected windows, page patterns, short rectangle headers and indexed tables. The exact uses of the residual bitplane patterns, isolated display fragments, alternate map strips and embedded streams remain uncertain. CHR names identify physical groups only. No fixed visual meaning follows from the group index.
+
+## Pass 002
+
+The former unknowns were subdivided according to the new static evidence. Fourteen fragments remain. The first review above describes the earlier baseline only. Relative branches in new code resolve to aligned local instructions. In bank nine the absolute jump at file $13893 uses the lower slot. The return at $1376E has an upper-slot view, so the jump remains numeric. By contrast the upper-slot departure branch can use ReturnWhileDepartureWaits.
+
+The different array layouts likely represent displaced implementations. Their field names describe local uses. A patrol anchor can also act as a counter in another handler. Contact, cue and animation purposes are inferred from repeated calls, comparisons and field changes. They do not establish the behavior of currently mapped foreign callees. The panel's temporary bank-five selection explains two matching timer calls, conditional on the bank writer behaving as this sequence expects.
+
+Compared inline words with their adjacent dispatchers and code boundaries, examined indexed bases and repeated strides, and followed record, palette and row consumers. The long displacement profiles, extra frame groups and sparse object fields lack complete index domains. In bank nine the overlapping offsets at $13CBC and $13CFC assume the lower slot of the nearby reader. Other consumers could use different aliases.

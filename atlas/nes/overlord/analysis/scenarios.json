@@ -1,0 +1,81 @@
+[
+  {
+    "milestone": "Reset, title, menu",
+    "status": "visited",
+    "route": "From fresh start and trace.clear idle 1310 frames. Save menu at 1396. Each token is buttons.frames for port 1 or just frames for release. + indicates aggregate trace enabled, otherwise disabled. 10M operations and 60s per step. First 16 log lines used unsupported singular button fields so effective inputs were neutral. Trace first 4259794 cycles (180-frame request timed out mid-frame 143), coast 110 frames, then lines 1\u201316 with extra neutral six frames before line 16.",
+    "frames": "start.+6 80",
+    "result": "Overlord and enemy selection. 969 sampled instruction sites cumulative.",
+    "evidence": [
+      "traces/r1log lines 17-18"
+    ]
+  },
+  {
+    "milestone": "Second campaign, map, planet management",
+    "status": "visited",
+    "route": "Continue menu, save play at 1794.",
+    "frames": "a.+6 100 +4 80 start.+8 65 +6 125 +4 down.+3 2 a.+6 38 +3 up.+3 3 a.+6 40 +4 a.+8 54 +4 b.+5 25 right.4 15 a.+6 65 +3 b.+6 55 +4 start.+4 20 select.+5 25 start.+4 40 right.5 20 a.+8 50 +3 a.+6 60 +3 up.5 30 a.+8 70 +3 a.+12 50 +4 down.6 45 right.5 40 a.+6 70 +4 right.5 28 a.+6 50 +4 right.4 35 a.+7 55 +4 up.5 35 a.+8 65 +4 right.5 35 a.+7 60 +4",
+    "result": "A cycled opponent. Start confirmed, FE=1. Planet panel, no ships warning. Start and Select tried without confirming a save. 4005 cumulative sites.",
+    "evidence": [
+      "traces/r1log lines 19-99",
+      "traces/play.png",
+      "traces/planet.png"
+    ]
+  },
+  {
+    "milestone": "Final campaign and shipyard",
+    "status": "visited",
+    "route": "Restore menu, save final at 1746. After line 128 idle 10M cycles via frame request count=340 max_operations=10000000 stopped by operation budget at frame 2685 cycle 79981940. Save late after line 131 (2766, 82370628 cycles, PC C1CC, stack FF, banks 24/25/30/31).",
+    "frames": "select.5 76 select.5 76 select.5 76 start.+4 100 +3 start.+6 120 select.+8 50 +3 down.4 36 right.4 35 a.+7 70 +4 up.6 65 a.+6 65 +3 a.+8 100 +4 a.+8 70 +3 a.+8 75 +4 up.5 39 a.+6 30 a.+5 75 +3 a.+6 48 a.+5 35 +3",
+    "result": "FE=3, enemy in slot 31. Shipyard and energy ship info, purchase not confirmed. 4084 cumulative sites.",
+    "evidence": [
+      "traces/r1log lines 100-146",
+      "traces/last.png",
+      "traces/shipyard.png"
+    ]
+  },
+  {
+    "milestone": "Final victory",
+    "status": "visited",
+    "route": "Artificial. Restore late and reassert neutral. Write internal $04BC=3 and set PC $C596 at instruction boundary. Nonreturning teardown reached via $FEFD by outcome code, dispatcher $EE23. Ownership write $725F=6 rejected without edit.",
+    "frames": "+3 105 +5 120 a.+4 80 start.+5 65",
+    "result": "Fireworks over skyline. Start returned to publisher logo. 5242 cumulative sites.",
+    "evidence": [
+      "traces/r1log lines 147-154",
+      "traces/victory.png"
+    ]
+  },
+  {
+    "milestone": "Defeat",
+    "status": "visited",
+    "route": "Artificial. Restore late and reassert neutral. Write internal $04BC=4 and set PC $C596 at instruction boundary. Nonreturning teardown reached via $FEFD by outcome code, dispatcher $EE23. Ownership write $725F=6 rejected without edit.",
+    "frames": "+3 105 +4 105 start.+5 70",
+    "result": "Red enemy face above skyline. 5311 cumulative sites.",
+    "evidence": [
+      "traces/r1log lines 155-160",
+      "traces/defeat.png"
+    ]
+  },
+  {
+    "milestone": "Battle, pause and resume",
+    "status": "visited",
+    "route": "Artificial. Restore late and release buttons. Home index $76C2=0. Write $01FE..FF=C9 C1 so RTS reaches $C1CA. Set PC=$C7A8 A=6 stack=$FD. Step 15 operations then 150 singles (cap 1800) through NMI to $8000, SP FB, banks 28/29/30/31. Set PC=$8579 to enter battle initialization directly in that service frame.",
+    "frames": "+8 55 +5 60 right,a.+6 45 up,b.+5 20 start.+5 36 +3 start.+5 55 left,a.+6 65 +3",
+    "result": "Mode 6, battlefield HUD, directional and A/B inputs, Start paused and resumed. No claim of populated opposing fleets. 7202 cumulative sites.",
+    "evidence": [
+      "traces/r1log lines 161-176",
+      "traces/battle.png",
+      "traces/paused.png",
+      "traces/resume.png"
+    ]
+  },
+  {
+    "milestone": "Other opponents and separate boss stages",
+    "status": "deferred",
+    "route": "One and three Select increments traverse the selection list.",
+    "frames": "select.5 76 select.5 76 select.5 76 start.+4 100 +3",
+    "result": "First and third campaigns deferred as variants of the initialized systems. No independent boss stage found.",
+    "evidence": [
+      "traces/r1log lines 100-108"
+    ]
+  }
+]

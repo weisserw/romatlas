@@ -1,0 +1,5 @@
+# Round 1 commentary handoff
+
+Input and output classification remain pass-002, 100.00% (196624 / 196624 bytes classified, 0 unknown). [Buildable listing](../commentary/source/game.asm), [reading copy](../commentary/reading-after.asm), [inventory](../commentary/review.json), [limitations](../commentary/uncertainties.md), [fresh verification](../commentary/verification.json). All 167 regions reviewed across 392 units. No pending source ranges. The regenerated listing verifies byte-identically. Editorial audit reserved for final acceptance.
+
+No incoming [leads](leads.json) or new structural gaps. Static callers clarify some graph.fragments seeds. With slots [10,11,14,15], BCFF calls CD6D (ClearProjectiles), B8A4, B78F, BB3E and B9B9 call D44C, D461, D476 and D48B respectively (pickup and throw cues). With [8,9,14,15], B715, B823 and B837 call E3B3 (RandomBit). These improve reachability context without changing a boundary or demonstrating runtime selection. Other alternate entry contracts remain qualified. Redirect can use the cross-bank caller evidence when evaluating prior assumptions. No toolkit issues or map edits.

@@ -1,0 +1,3 @@
+# Pass-004 limits
+
+[Round 2](../analysis/round-2/commentary/uncertainties.md) retains the established bank, audio and RAM interpretations and limits on awards, effects, packing and repeated patterns. The [redirect checks](../analysis/redirect/r2/review.md) already tested the earlier questions about isolated returns. No known entry or layout resolves the four $60 bytes. Reopen only with independent evidence. NES-02 still prevents faithful mapping of the two split instructions in play banks [14,0,1,15]. See the [physical ledger](../analysis/manual-fallback.md) and [source](source/game.asm#L20692). Manual Data records storage only. Natural Solar progression remains uncertain.

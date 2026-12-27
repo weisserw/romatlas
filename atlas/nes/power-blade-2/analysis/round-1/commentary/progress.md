@@ -1,0 +1,19 @@
+# Commentary progress
+
+Prepared verified baseline. All semantic review entries are pending.
+
+Round 1. Prepared pass-001 once. Verified an initial symbolic edit of the 19,846 instructions and all data with commentary.py verify, byte-identical (source hash 902d1df2b268a725287011b0985002bde6ae5d52102fe215ddb5ca5df113bf08). Editorial work continues on path descriptions and inline data. Reviewed the object, movement, stack, video, scene and audio paths against physical views. Pending follow-up spans all banks for consistency.
+
+## Pass-001 commentary handoff
+
+Current-source scope covered. [Buildable source](source/game.asm) and [reading copy](reading-after.asm) cover 19,846 instructions (43,725 bytes), 72,251 data bytes, 16 text bytes and 131,072 CHR bytes. The 15,096 unresolved bytes in 177 intervals remain unknown with explanatory notes. Checked all 2,144 scaffold records and 3,559 unit segments for valid source lines, contiguous classified coverage and summaries. Dispatch tables use 60 named word lists. Code units can split across phase-one confidence boundaries. No classified ranges deferred. Final editorial audit remains pending.
+
+The edit combined targeted routine analysis with programmatic control-flow, operand and summary construction. The common helpers and hardware paths have hand-written explanations. Many short cases have mechanically derived descriptions of state effects and branch conditions. Review these as contracts become clearer, especially slot-local payloads and reused scene fields. [Uncertainties and redirect checks](uncertainties.md) cover the limits. Examples include the palette fade, player and actor dispatch, signed fractional movement, sound commands, double controller reads, NMI video queue and inline arguments with a stacked return PC. The pass-specific editing scripts under analysis are historical working notes, not a regeneration tool for later rounds. Preserve this source and review inventory.
+
+Fresh commentary.py verify passed with byte_identical true, ROM SHA-256 17ff0f30e6e6023995cae1f8a2c67d22fe680f65d37f2724dbb55116d8516bca, source SHA-256 c6492f2c2612e6903bf78072c52c3c8cc7488ccb7f4d8c88cfc42126e5ccd178. commentary.py read refreshed reading-after.asm. No map or toolkit changes. Existing NES-01 remains recorded in [toolkit issues](../analysis/toolkit-issues.md). Disk check 22 GiB available, scratch 192 KiB.
+
+## Round 1 readability follow-up
+
+The first handoff had systematic commentary defects. Its generic arithmetic prose ignored explicit carry initialization, its summaries could cite their own entry as a continuation and backward branches to shared returns were described as repeats. Reworked the control-flow summaries across banks and added 240 targeted annotations in the local edit pass, including [projected player Y](source/game.asm#L9924), [paired voice arbitration and register suppression](source/game.asm#L22347), [grid check](source/game.asm#L2745), coordinate projections, pose history, cell and track processing. Removed the blanket conditional and carry templates, checked for self-referencing unit prose and reserved loop labels for verified fall-through cycles. Repeated operations still use ordinals where the tested field or effect alone is shared. Uncertain object identities and switched entries remain as documented in [uncertainties](uncertainties.md).
+
+Rechecked all 2,144 scaffold entries, 3,559 unit segments, 19,846 instructions and 262,160 bytes of inventory against the edited 32,011-line source. All classified bytes covered. Source links refreshed. Fresh commentary.py verify passed byte-identically, ROM SHA-256 17ff0f30e6e6023995cae1f8a2c67d22fe680f65d37f2724dbb55116d8516bca and source SHA-256 10faa2e62823b7bbb9f8a91a4014f21e2386427d3e55c3ac0183cc4e0854236d. commentary.py read refreshed the reading copy. No original bytes, maps or toolkit changed. Final audit pending.

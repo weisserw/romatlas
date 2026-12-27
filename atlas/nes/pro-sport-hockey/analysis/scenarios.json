@@ -1,0 +1,124 @@
+[
+  {
+    "milestone": "Title",
+    "route": "Port 1 frames. Number alone releases all, suffix is entire button set. Max 30000000 ticks and 90s per segment. Reset 600 497. Alternate neutral captures at frames 1-9,1098-1103,1191-1196. start/title trace tags recorded intended start but preliminary button-by-button RPC had neutral effect.",
+    "result": "Logo, intro, title. Use buttons array thereafter.",
+    "evidence": [
+      "analysis/obs1/boot.json",
+      "analysis/obs1/start.json",
+      "analysis/obs1/title.json"
+    ],
+    "status": "visited",
+    "new_rom_starts": 748
+  },
+  {
+    "milestone": "Mode select and Super Cup",
+    "route": "1097 neutral as above then 3Start 85 (real.snap), (5A 60)x3 5Start 60 5A 60 5Start 90 8A 64 6Start 85 5A 70 (play.snap), 5Right+B 117Right+A (mid.snap). See route1.py.",
+    "result": "Chicago vs Philadelphia, group A, lineup, faceoff, skating, puck and clock 4:58.",
+    "evidence": [
+      "analysis/obs1/play.json"
+    ],
+    "status": "visited",
+    "new_rom_starts": 2845
+  },
+  {
+    "milestone": "Pause and lineup",
+    "route": "play.snap 8A 64 6Start 85 5A 70 5Right+B 117Right+A",
+    "result": "Pause at 4:59, change lineup.",
+    "evidence": [
+      "analysis/obs1/cup.json",
+      "analysis/obs1/ice.json"
+    ],
+    "status": "visited",
+    "new_rom_starts": 640
+  },
+  {
+    "milestone": "Training",
+    "route": "real.snap 4Down 6 4Down 6 5A 55 6A 70 6A 65 6Start 85 6Up+A 60Right+B 40Up",
+    "result": "Offense/defense selection, Chicago against Philadelphia and solo drill on ice.",
+    "evidence": [
+      "analysis/obs1/training.json",
+      "analysis/obs1/offense.json"
+    ],
+    "status": "visited",
+    "new_rom_starts": 438
+  },
+  {
+    "milestone": "Artificial period break",
+    "route": "mid.snap [10,11,14,15] RAM $56..58 decimal 58,1,0 then 5Up+B 100 155 5A 90",
+    "result": "Period over 00-00, scene 2/17.",
+    "evidence": [
+      "analysis/obs1/period.json",
+      "analysis/obs1/inter.json"
+    ],
+    "status": "visited",
+    "new_rom_starts": 466
+  },
+  {
+    "milestone": "Artificial match victory",
+    "route": "Restore mid.snap same clock patch plus $A9=$82, $4E6..7=1,0 then 5Up+B 100 155 6A 75 5A 65. Save post.",
+    "result": "Win/lose Chicago 01 Philadelphia 00, then Super Cup password scene 2/22.",
+    "evidence": [
+      "analysis/obs1/end.json",
+      "analysis/obs1/result.json"
+    ],
+    "status": "visited",
+    "new_rom_starts": 101
+  },
+  {
+    "milestone": "Artificial finals and ending",
+    "route": "post [0,1,14,15] $4F2=7 then 8A 110 7A 95 6Start 100 5A 100 6Start 90",
+    "result": "Tournament bracket (repeated Chicago due incomplete tournament state), trophy and THE CHAMPION TEAM CHICAGO at 2807, obs1/champion.png, then scene 2/35. Full credits unconfirmed.",
+    "evidence": [
+      "analysis/obs1/final.json",
+      "analysis/obs1/champ.json",
+      "analysis/obs1/victory.json"
+    ],
+    "status": "visited",
+    "new_rom_starts": 169
+  },
+  {
+    "milestone": "Early invalid shortcuts",
+    "route": "1415 neutral clean title/demo snapshot [0,1,14,15]. Separately restore then set $60=$80 5 60, $60=$81 9 75 5Start 90 (Start ineffective), or $60..61=$82,1 6 75.",
+    "result": "Intro, black or partial graphics. Wrong subscene for match. Excluded these probes, including table fetches. Superseded by initialized routes.",
+    "evidence": [
+      "analysis/obs1/scene0.json",
+      "analysis/obs1/scene1.json",
+      "analysis/obs1/menu1.json"
+    ],
+    "status": "attempted",
+    "new_rom_starts": 0
+  },
+  {
+    "milestone": "Other modes",
+    "route": "Exhibition, options and defense drill",
+    "result": "Deferred after representative match and training. No boss progression identified.",
+    "evidence": [],
+    "status": "deferred",
+    "new_rom_starts": 0
+  },
+  {
+    "milestone": "Artificial championship extension",
+    "route": "analysis/end2.py restores mid.snap, replays victory and finals exactly per above, then 180 neutral 6A. Port 1, per-step 30M ticks and 90s. Next 180 neutral timed out, excluded.",
+    "result": "Still scene 2/35 Chicago champion, frames 3083 and 3089. Zero aggregate drops.",
+    "status": "visited",
+    "new_rom_starts": 23,
+    "evidence": [
+      "analysis/obs2/end0.json",
+      "analysis/obs2/end1.json"
+    ]
+  },
+  {
+    "milestone": "Artificial congratulations and presentation loop",
+    "route": "analysis/terminal2.py from mid.snap replays victory and finals, then snapshot scene0 at 2903. RAM $AD=10 decimal, 5 neutral traced then 65 neutral. Snapshot scene1 at 2973. RAM $AD=10 decimal, 5 Start traced then 65 neutral. Both edits [0,1,14,15], scene handlers [12,13,14,15]. Port 1, 30M ticks and 90s per step.",
+    "result": "Scene 2/35 to 2/36 CONGRATULATIONS! to 2/32 hockey image. Update words at 18086+70 and +72 target A652 and A65F. A68F checks seconds. No separate credits established. No aggregate drops.",
+    "status": "visited",
+    "new_rom_starts": 11,
+    "evidence": [
+      "analysis/obs2/term0.json",
+      "analysis/obs2/term1.json",
+      "analysis/obs2/term2_0.png",
+      "analysis/obs2/term2_1.png"
+    ]
+  }
+]

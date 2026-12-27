@@ -1,0 +1,7 @@
+# Round 2 commentary for pass-002
+
+Preserved the entire [first review](../analysis/round-1/commentary/progress.md) before preparing the changed baseline. Compared the 23,904 original instructions and their views by physical offset, carried their valid descriptions, and updated changed dependencies including the anchor frames, the final cell in bank five and the departure join. The current source covers 30,930 instructions in 67,289 bytes, 194,841 classified non-code bytes and fourteen explained unknown intervals totaling thirty bytes. The 1,285 scaffold regions contain 2,144 reviewed units. No classified interval deferred.
+
+New commentary explains the paired sprite timers, split-coordinate patrols, record scanners, contact and wait dispatch, signed height samples, alternating map rows, stage return stack and displaced mapper wrappers. The alternate layouts have their own RAM symbols. Six additional inline word tables distinguish local destinations from foreign addresses. See [uncertainties](uncertainties.md) and [handoff](../analysis/c2/handoff.md).
+
+An initial build caught a duplicate wait name. The final checks also corrected a same-address mapper store alias and preserved the upper-window branch at the departure seam. The [fresh rebuild](verification.json) matched the input byte for byte. Refreshed reading-after.asm and checked all region and unit extents, locations and code views. Both baseline hashes match the current map and state. Editorial audit remains pending.

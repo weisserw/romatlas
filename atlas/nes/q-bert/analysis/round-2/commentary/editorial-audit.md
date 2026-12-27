@@ -1,0 +1,7 @@
+# Final editorial review · pass-002
+
+The [audit](audit.json) accepted all 170 entries and 471 units, rebuilt the original bytes exactly and refreshed [the reading copy](reading-after.asm). Checked the expanded body against game.asm, the physical partition through EOF, every unit location against its label, and region starts against first units. The only numbered labels are the four pattern banks. Branch and memory references use named operands. Reused prior review for unaffected material.
+
+* [CheckClimbLanding](source/game.asm#L4171) now distinguishes two branches to RejectClimb. A missing neighbor leaves the actor slot on the stack. On success the slot has already been pulled before testing PosY. If the height branch fires, the next PLA takes the low return byte. [Stack analysis](../analysis/redirect/r2-exits/results.md) leaves reachability open. Used CellLimit and the shared DrawingCell alias along the neighbor path.
+* [GetCellAddress](source/game.asm#L4792) now labels the ROM bytes in low/high order. The 56 little-endian words starting at file $3D4B span PPU addresses $20C2–231A. WriteCellRow sends the page first and adds 32 to the low byte with carry into the page. The same scratch aliases now follow that value through both routines.
+* The notes at AfterAppend and PauseGap still describe the two ambiguous bytes, file $01DE and $21CF. [Uncertainties](uncertainties.md) remain applicable. No deferred editorial work. Structural classification remains incomplete.

@@ -1,0 +1,7 @@
+# Redirect r3 • pass-003 closure
+
+[Commentary](../../commentary3-handoff.md) and [disassembly](../../pass3-handoff.md) complete for this checkpoint. [Pass-003](../../../maps/pass-003.json), current export and internal state share SHA-256 c2da8cbd847d9d7830dcc9d9628d04543792c9d4af22720cfbc50f203a5d7dac. Sorted non-Unknown intervals exactly partition [0,65552) across 507 regions. Unknown complement `[]`. All 506 prior regions match pass-002. The sole addition is region 534, decimal `[[4089,1]]`, user-authorized Manual Data of unknown meaning at confidence zero. Independent structural evidence covers 65,551 bytes.
+
+[D1-RTS rejection review](../r2/review.md) still applies. Comparing the [frozen source](../../round-2/commentary/source/game.asm) and [current source](../../../commentary/source/game.asm#L2382) shows only annotation changes around physical $0FF9, CPU $8FE9, fixed CNROM PRG0 in [0,1,2,3]. The sixteen defaults exclude $60 and NMI starts at $8FEA. [Reference checks](../r1/static.txt) found no direct edge or ordinary pointer to $8FE9. Computed entry remains possible. Neither the copy boundary nor legal RTS decoding distinguishes residual data from a standalone return. No new consumer, parallel layout or independent transfer supports reopening. Reachability remains unknown.
+
+No new research, ready leads or redirect byte proposals or acceptances. Final editorial audit and verification remain separate.

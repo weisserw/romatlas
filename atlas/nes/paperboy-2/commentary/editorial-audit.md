@@ -1,0 +1,5 @@
+# Pass-002 editorial review
+
+The [prior review](../analysis/round-1/commentary/editorial-audit.md) applies to all 903 unchanged ranges. The frozen assembly comparison adds only Manual Data annotations at the three singletons. Matched the physical intervals, evidence, labels and CPU views of unchanged entries, checked review status and source locations throughout, and retained the task field aliases and banked return explanations.
+
+Rechecked both loop returns and the tail transfer through SelectBank against the [prior investigation](../analysis/redirect/r1-stack/review.md). Revised the three [boundary notes](uncertainties.md) and distinguished the inventory names by preceding routine. No assembly symbol or control-flow assumption follows from the fallback. The refreshed reading copy differs only in these comments. No known editorial defects remain. The coordinator checked the source diff, loop exits, task continuation and banked call explanations. All 903 unaffected review entries match the earlier review. The 1,077 reviewed unit fragments together cover the full image.

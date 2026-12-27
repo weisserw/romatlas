@@ -1,0 +1,9 @@
+# Final editorial review of pass-001
+
+The current map and saved analysis state match the frozen inputs. Review covers all 878 regions, with 1,056 unit records where routine or structure descriptions are useful. Each code region is covered by its units. Source locations were checked against physical region headers and code lines. Unknown complement is empty. The final check retains earlier coverage for unaffected source.
+
+The initial branch labels sometimes described a single incoming comparison or the pointer used to read a field. The follow-up review replaced those names throughout with the effect or common destination. UpdateTownFlags now separates the palette set and clear paths from the empty slot test. The address-like symbol scan found no residual address tags. Pair numbers on reset copies identify MMC1 windows. The town layout destination table now names the PPU address it supplies.
+
+[Redirect evidence](../analysis/redirect/r1-closure/notes.md) and the pair four consumers agree on the staff captions, blank line, graphic rows and ending image. The listing separates these records within the original data region. Checked the FF terminator in every row and expanded the encoded counts arithmetically to 2,048 tiles. Four zero counts take 256 iterations each because the store precedes DEX. In the palette transitions, the five-byte copy advances four bytes. Its last read can reach the next routine without changing that routine's classification. The ending shortcut supplies artificial execution evidence only.
+
+A trial using relocatable data labels for CPU pointers failed the byte comparison. Explicit pair four CPU pointer constants corrected the header displacement. The revised source rebuilt identically. [Review inventory](review.json) and [reading copy](reading-after.asm) refer to the local source. Keep the limitations in [uncertainties](uncertainties.md) with this review. No pending source review ranges or new structural leads.

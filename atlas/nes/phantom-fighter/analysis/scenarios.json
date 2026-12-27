@@ -1,0 +1,153 @@
+[
+  {
+    "legend": "Numbers are frames with complete port 1 held set, bare for release. S Start, A B face buttons, U D L R directions. nM repeats 6AR 6R n times. * enables aggregate trace only for that step. Brackets save snapshot. Hex braces write internal RAM in order. All patches artificial. Context lists first 8 KiB bank b of [b,b+1,30,31]. Each JSON capture is summary then [physical opcode, CPU, b, hits]. Detail capacity zero. Max 30M ticks, 90s per step. First 180 timed out at 175 frames (5238314 cycles, replay 175 frames). Branches clear trace. Probe functions in d1/probe.py."
+  },
+  {
+    "milestone": "Title, New Game, town one, first door and melee",
+    "status": "visited",
+    "recipe": "power on *175 10S 80 8S 102[t2] 6S 86[t3] 6S 110 5A 140 60R *15R 70R *4B 19M 30R 24M 30R 160R[road] 51L 12R *9U 105[house] *11AR 12M 15B",
+    "observed": "Title, new game at normal speed, town welcome, scrolling and indoor encounter at X=$170.",
+    "context": "26 at title, 4 at road, 14 door, 0 house",
+    "execution_samples": 3906,
+    "additional_physical_opcodes": 3906,
+    "evidence": [
+      "d1/ordinary.json",
+      "d1/t2.png",
+      "d1/t3.png",
+      "d1/t4.png",
+      "d1/walk2.png",
+      "d1/walk3.png",
+      "d1/road.png",
+      "d1/house.png",
+      "d1/house2.png"
+    ]
+  },
+  {
+    "milestone": "Continue",
+    "status": "visited",
+    "recipe": "restore t3 4D 6 *8S 84 *4A 20R",
+    "observed": "Password keyboard appears. No valid password tested.",
+    "context": "26",
+    "execution_samples": 1385,
+    "additional_physical_opcodes": 327,
+    "evidence": [
+      "d1/continue.json",
+      "d1/entry.png"
+    ]
+  },
+  {
+    "milestone": "Final town cave",
+    "status": "visited",
+    "recipe": "restore road {4A=07 4B=07 423=00 424=16 87=03} *5U 108 *8RB 13M 8UA",
+    "observed": "Town 8, three jade indicators, interior encounter $53 and room list $AAA7.",
+    "context": "4 to 14 to 4",
+    "execution_samples": 3150,
+    "additional_physical_opcodes": 112,
+    "evidence": [
+      "d1/cave.json",
+      "d1/boss.png",
+      "d1/boss2.png"
+    ]
+  },
+  {
+    "milestone": "Last cave encounter",
+    "status": "visited",
+    "recipe": "restore road {4A=07 4B=07 423=00 424=16 87=03} 5U {44=BB} 95 *8AR 18M 10B[witch2]",
+    "observed": "Shifted selected room pointer to fifth record $AABB. Enemy slot $440=26 instead of 12. Identity as Obo inferred.",
+    "context": "4 to 14 when patching $44, then 4",
+    "execution_samples": 2470,
+    "additional_physical_opcodes": 245,
+    "evidence": [
+      "d1/witchfight.json",
+      "d1/witch.png",
+      "d1/witch2.png"
+    ]
+  },
+  {
+    "milestone": "Final cave combat",
+    "status": "visited",
+    "recipe": "continue witch2 95R *7B 70L",
+    "observed": "Player knocked down. Opponent state active. No boss victory claimed.",
+    "context": "4 to 14",
+    "execution_samples": 2960,
+    "additional_physical_opcodes": 50,
+    "evidence": [
+      "d1/opponent.json",
+      "d1/fight.png",
+      "d1/fight2.png"
+    ]
+  },
+  {
+    "milestone": "Town clear and password transition",
+    "status": "visited",
+    "recipe": "restore road {4A=03 4B=03 69=01} 90 *8A 170",
+    "observed": "Town 4 outro then password instructions.",
+    "context": "4 to 0 to 2",
+    "execution_samples": 822,
+    "additional_physical_opcodes": 241,
+    "evidence": [
+      "d1/midtown.json",
+      "d1/mid.png",
+      "d1/mid2.png"
+    ]
+  },
+  {
+    "milestone": "Loss and retry",
+    "status": "visited",
+    "recipe": "restore road {4A=03 4B=03 65=01} 120 *6A 25M 20",
+    "observed": "Assistant dialogue.",
+    "context": "4 to 2",
+    "execution_samples": 499,
+    "additional_physical_opcodes": 30,
+    "evidence": [
+      "d1/retryroute.json",
+      "d1/retry.png",
+      "d1/retry2.png"
+    ]
+  },
+  {
+    "milestone": "Password display",
+    "status": "visited",
+    "recipe": "continue retry2 28M 20 33M 10 *5A",
+    "observed": "Password and retry question.",
+    "context": "2",
+    "execution_samples": 811,
+    "additional_physical_opcodes": 109,
+    "evidence": [
+      "d1/retrylate.json",
+      "d1/retry3.png",
+      "d1/retry4.png"
+    ]
+  },
+  {
+    "milestone": "Ending",
+    "status": "visited",
+    "recipe": "restore road {4B=07 4A=07 69=01} *5 89 *7S 360 *4A",
+    "observed": "Town wraps and bank pair 4 plays the finale animation. Later credits not followed.",
+    "context": "4 to 8",
+    "execution_samples": 1154,
+    "additional_physical_opcodes": 109,
+    "evidence": [
+      "d1/ending.json",
+      "d1/end.png",
+      "d1/end2.png"
+    ]
+  },
+  {
+    "milestone": "Credits and final logo hold",
+    "status": "visited",
+    "recipe": "Replay road, then Ending recipe through 4A, then 7 x 50 released [first] {1FC=79 1FD=A1 46=01} 180 *87 207 *6S",
+    "observed": "First staff caption, then FCI logo retaining some previous lettering after skipping timed groups. Six hold loop iterations. Artificial. Coverage in raw analysis.coverage format with trace summary.",
+    "context": "4 at road to 8 at first and final display, pair 14 during audio service",
+    "execution_samples": 770,
+    "evidence": [
+      "redirect/r1-closure/credits.py",
+      "redirect/r1-closure/run.txt",
+      "redirect/r1-closure/first.png",
+      "redirect/r1-closure/last.png",
+      "redirect/r1-closure/hold.png",
+      "redirect/r1-closure/last.json",
+      "redirect/r1-closure/notes.md"
+    ]
+  }
+]

@@ -1,0 +1,615 @@
+{
+  "pass_id": "pass-001",
+  "prg_banks": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "replay": "From emulator.start run rows in order. Each number gives neutral frames. Strings give frame count then complete port 1 buttons. +name saves and -name restores then trace.clear. Dictionaries patch backing RAM decimal addresses with decimal byte(s). Trace only the extra final frame of each row with last buttons retained. See pass1.py. First five rows corrected to actual neutral inputs. Every restore branch starts from an unedited snapshot.",
+  "budget": "Per step 9000000 CPU ticks, timeout_ms 30000. Trace Instruction capacity 256, aggregate coverage. routes1.jsonl by id lists original attempts and cumulative CPU starts since last restore.",
+  "routes": [
+    {
+      "id": "menu",
+      "inputs": [
+        125,
+        "4",
+        55
+      ],
+      "traced_frames": 1,
+      "artificial": false,
+      "new_fetch_starts": 265
+    },
+    {
+      "id": "select",
+      "inputs": [
+        160,
+        "4",
+        45
+      ],
+      "traced_frames": 1,
+      "artificial": false,
+      "new_fetch_starts": 33
+    },
+    {
+      "id": "m",
+      "inputs": [
+        "3",
+        42
+      ],
+      "traced_frames": 1,
+      "artificial": false,
+      "new_fetch_starts": 0
+    },
+    {
+      "id": "p",
+      "inputs": [
+        "+m",
+        "3",
+        100
+      ],
+      "traced_frames": 1,
+      "artificial": false,
+      "new_fetch_starts": 0
+    },
+    {
+      "id": "st",
+      "inputs": [
+        "8"
+      ],
+      "traced_frames": 1,
+      "artificial": false,
+      "new_fetch_starts": 0
+    },
+    {
+      "id": "mode",
+      "inputs": [
+        "-m",
+        "4 start",
+        45
+      ],
+      "traced_frames": 1,
+      "artificial": false,
+      "new_fetch_starts": 16,
+      "status": "visited",
+      "result": "Mode menu after title prompt",
+      "evidence": "analysis/captures1/mode.png"
+    },
+    {
+      "id": "play",
+      "inputs": [
+        "+mode",
+        "4 start",
+        140
+      ],
+      "traced_frames": 1,
+      "artificial": false,
+      "new_fetch_starts": 30
+    },
+    {
+      "id": "first",
+      "inputs": [
+        90
+      ],
+      "traced_frames": 1,
+      "artificial": false,
+      "new_fetch_starts": 696,
+      "status": "visited",
+      "result": "Puzznic 1-1 board",
+      "evidence": "analysis/captures1/first.png"
+    },
+    {
+      "id": "grav",
+      "inputs": [
+        "-mode",
+        "4 down",
+        14,
+        "4 start",
+        240
+      ],
+      "traced_frames": 1,
+      "artificial": false,
+      "new_fetch_starts": 54,
+      "status": "visited",
+      "result": "Gravnic 1-1 board",
+      "evidence": "analysis/captures1/grav.png"
+    },
+    {
+      "id": "push",
+      "inputs": [
+        "+g",
+        "5 right a",
+        32
+      ],
+      "traced_frames": 1,
+      "artificial": false,
+      "new_fetch_starts": 0
+    },
+    {
+      "id": "fall",
+      "inputs": [
+        "5 down a",
+        35
+      ],
+      "traced_frames": 1,
+      "artificial": false,
+      "new_fetch_starts": 93,
+      "status": "visited",
+      "result": "Right then down plus A spent two moves and displaced pieces",
+      "evidence": "analysis/captures1/fall.png"
+    },
+    {
+      "id": "late",
+      "inputs": [
+        "-mode",
+        {
+          "1768": 16,
+          "1289": 159
+        },
+        "4 start",
+        80,
+        "4 a",
+        90
+      ],
+      "traced_frames": 1,
+      "artificial": true,
+      "new_fetch_starts": 5,
+      "status": "visited",
+      "result": "Puzznic 16-10 active board",
+      "evidence": "analysis/captures1/late.png"
+    },
+    {
+      "id": "slide",
+      "inputs": [
+        "+final",
+        "12 right a",
+        12
+      ],
+      "traced_frames": 1,
+      "artificial": true,
+      "new_fetch_starts": 1,
+      "status": "visited",
+      "result": "Final board after direction + A",
+      "evidence": "analysis/captures1/slide.png"
+    },
+    {
+      "id": "win",
+      "inputs": [
+        "-final",
+        {
+          "1297": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        10
+      ],
+      "traced_frames": 1,
+      "artificial": true,
+      "new_fetch_starts": 216
+    },
+    {
+      "id": "score",
+      "inputs": [
+        150
+      ],
+      "traced_frames": 1,
+      "artificial": true,
+      "new_fetch_starts": 151,
+      "status": "visited",
+      "result": "Puzznic 16-10 clear bonus",
+      "evidence": "analysis/captures1/score.png"
+    },
+    {
+      "id": "end",
+      "inputs": [
+        210
+      ],
+      "traced_frames": 1,
+      "artificial": true,
+      "new_fetch_starts": 0
+    },
+    {
+      "id": "glast",
+      "inputs": [
+        "-mode",
+        {
+          "1768": 17,
+          "1289": 79
+        },
+        "4 start",
+        220
+      ],
+      "traced_frames": 1,
+      "artificial": true,
+      "new_fetch_starts": 0,
+      "status": "visited",
+      "result": "Gravnic 8-10 active board",
+      "evidence": "analysis/captures1/glast.png"
+    },
+    {
+      "id": "gmove",
+      "inputs": [
+        "5 left a",
+        44
+      ],
+      "traced_frames": 1,
+      "artificial": true,
+      "new_fetch_starts": 18,
+      "status": "visited",
+      "result": "Left + A spent a move and shifted pieces",
+      "evidence": "analysis/captures1/gmove.png"
+    },
+    {
+      "id": "gclear",
+      "inputs": [
+        {
+          "1297": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        10
+      ],
+      "traced_frames": 1,
+      "artificial": true,
+      "new_fetch_starts": 0
+    },
+    {
+      "id": "gscore",
+      "inputs": [
+        250
+      ],
+      "traced_frames": 1,
+      "artificial": true,
+      "new_fetch_starts": 2,
+      "status": "visited",
+      "result": "Congratulations, all rounds cleared",
+      "evidence": "analysis/captures1/gscore.png"
+    },
+    {
+      "id": "gend",
+      "inputs": [
+        225
+      ],
+      "traced_frames": 1,
+      "artificial": true,
+      "new_fetch_starts": 0,
+      "status": "visited",
+      "result": "Game Over",
+      "evidence": "analysis/captures1/gend.png"
+    },
+    {
+      "id": "gthanks",
+      "inputs": [
+        100
+      ],
+      "traced_frames": 1,
+      "artificial": true,
+      "new_fetch_starts": 0
+    },
+    {
+      "id": "pwd",
+      "inputs": [
+        "-mode",
+        "5 up",
+        14,
+        "4 start",
+        70,
+        "3 a",
+        10,
+        "4 right",
+        8,
+        "4 a",
+        12
+      ],
+      "traced_frames": 1,
+      "artificial": false,
+      "new_fetch_starts": 38,
+      "status": "visited",
+      "result": "Password input shows BC",
+      "evidence": "analysis/captures1/pwd.png"
+    },
+    {
+      "id": "down",
+      "inputs": [
+        "-g",
+        "4 down a",
+        48
+      ],
+      "traced_frames": 1,
+      "artificial": false,
+      "new_fetch_starts": 0
+    },
+    {
+      "id": "right",
+      "inputs": [
+        "4 right a",
+        60
+      ],
+      "traced_frames": 1,
+      "artificial": false,
+      "new_fetch_starts": 0
+    },
+    {
+      "id": "up",
+      "inputs": [
+        "4 up a",
+        60
+      ],
+      "traced_frames": 1,
+      "artificial": false,
+      "new_fetch_starts": 13
+    },
+    {
+      "id": "left",
+      "inputs": [
+        "4 left a",
+        85
+      ],
+      "traced_frames": 1,
+      "artificial": false,
+      "new_fetch_starts": 0,
+      "status": "visited",
+      "result": "Four successive directions consumed moves",
+      "evidence": "analysis/captures1/left.png"
+    },
+    {
+      "id": "rise",
+      "inputs": [
+        "-g",
+        "5 down a",
+        50,
+        "5 up a",
+        50
+      ],
+      "traced_frames": 1,
+      "artificial": false,
+      "new_fetch_starts": 0
+    },
+    {
+      "id": "retry",
+      "inputs": [
+        "4 b",
+        45
+      ],
+      "traced_frames": 1,
+      "artificial": false,
+      "new_fetch_starts": 0
+    },
+    {
+      "id": "pause",
+      "inputs": [
+        "3 start",
+        26
+      ],
+      "traced_frames": 1,
+      "artificial": false,
+      "new_fetch_starts": 10,
+      "status": "visited",
+      "result": "Gravnic Retry and password",
+      "evidence": "analysis/captures1/pause.png"
+    },
+    {
+      "id": "check",
+      "inputs": [
+        "-mode",
+        {
+          "1768": 16,
+          "1289": 154
+        },
+        "4 start",
+        85,
+        "4 a",
+        115
+      ],
+      "traced_frames": 1,
+      "artificial": true,
+      "new_fetch_starts": 0,
+      "status": "visited",
+      "result": "16-5 board initialized despite compressed stream anomaly",
+      "evidence": "analysis/captures1/check.png"
+    },
+    {
+      "id": "pausep",
+      "inputs": [
+        "4 start",
+        34
+      ],
+      "traced_frames": 1,
+      "artificial": true,
+      "new_fetch_starts": 0,
+      "status": "visited",
+      "result": "16-5 retry and password",
+      "evidence": "analysis/captures1/pausep.png"
+    },
+    {
+      "id": "retryp",
+      "inputs": [
+        "4 select",
+        16
+      ],
+      "traced_frames": 1,
+      "artificial": true,
+      "new_fetch_starts": 0
+    },
+    {
+      "id": "resume",
+      "inputs": [
+        "4 a",
+        95
+      ],
+      "traced_frames": 1,
+      "artificial": true,
+      "new_fetch_starts": 0
+    },
+    {
+      "id": "again",
+      "inputs": [
+        80
+      ],
+      "traced_frames": 1,
+      "artificial": true,
+      "new_fetch_starts": 0,
+      "status": "visited",
+      "result": "Retried 16-5",
+      "evidence": "analysis/captures1/again.png"
+    },
+    {
+      "id": "pfirst",
+      "inputs": [
+        "-mode",
+        "4 start",
+        100,
+        "4 a",
+        85
+      ],
+      "traced_frames": 1,
+      "artificial": false,
+      "new_fetch_starts": 11
+    },
+    {
+      "id": "walk",
+      "inputs": [
+        "16 right",
+        10,
+        "14 down",
+        12,
+        "14 right a",
+        18
+      ],
+      "traced_frames": 1,
+      "artificial": false,
+      "new_fetch_starts": 4,
+      "status": "visited",
+      "result": "Cursor shifted and green block dropped after directional and A inputs",
+      "evidence": "analysis/captures1/walk.png"
+    },
+    {
+      "id": "popup",
+      "inputs": [
+        "4 start",
+        36
+      ],
+      "traced_frames": 1,
+      "artificial": false,
+      "new_fetch_starts": 0,
+      "status": "visited",
+      "result": "Retry dialog with password",
+      "evidence": "analysis/captures1/popup.png"
+    },
+    {
+      "id": "reject",
+      "inputs": [
+        "4 right",
+        8,
+        "5 a",
+        18
+      ],
+      "traced_frames": 1,
+      "artificial": false,
+      "new_fetch_starts": 0,
+      "status": "visited",
+      "result": "Cancel returned to board",
+      "evidence": "analysis/captures1/reject.png"
+    },
+    {
+      "id": "timeout",
+      "inputs": [
+        {
+          "1296": 0,
+          "1293": 0,
+          "1294": 0
+        },
+        115
+      ],
+      "traced_frames": 1,
+      "artificial": true,
+      "new_fetch_starts": 19,
+      "status": "visited",
+      "result": "Continue countdown and password",
+      "evidence": "analysis/captures1/timeout.png"
+    },
+    {
+      "id": "cont",
+      "inputs": [
+        "4 start",
+        50
+      ],
+      "traced_frames": 1,
+      "artificial": true,
+      "new_fetch_starts": 0,
+      "status": "visited",
+      "result": "Start restarted 1-1",
+      "evidence": "analysis/captures1/cont.png"
+    }
+  ],
+  "remaining": [
+    {
+      "milestone": "Puzznic congratulations",
+      "status": "visited",
+      "reason": "Previously deferred, resolved in redirect-001 via end.py"
+    },
+    {
+      "milestone": "Boss encounters",
+      "status": "unavailable",
+      "reason": "Board games, no separate boss mechanism evident."
+    }
+  ],
+  "redirect-001": [
+    {
+      "milestone": "Puzznic browser",
+      "status": "visited",
+      "artificial": false,
+      "recipe": "analysis/redirect/r1-contracts/probe.py",
+      "evidence": [
+        "analysis/redirect/r1-contracts/log",
+        "analysis/redirect/r1-contracts/puzzle.png"
+      ],
+      "result": "B wrapped to 16-10, Start accepted"
+    },
+    {
+      "milestone": "Gravnic browser",
+      "status": "visited",
+      "artificial": false,
+      "recipe": "analysis/redirect/r1-contracts/gravity.py",
+      "evidence": [
+        "analysis/redirect/r1-contracts/log2",
+        "analysis/redirect/r1-contracts/gravity2.png"
+      ],
+      "result": "B wrapped to 8-10, Start accepted after correcting wrong fourth key"
+    },
+    {
+      "milestone": "16-5 board overrun",
+      "status": "visited",
+      "artificial": true,
+      "recipe": "analysis/redirect/r1-contracts/store.py",
+      "evidence": [
+        "analysis/redirect/r1-contracts/store.log",
+        "analysis/redirect/r1-contracts/board.log",
+        "analysis/redirect/r1-contracts/board.py"
+      ],
+      "result": "X=230 store, 650 bits consumed"
+    },
+    {
+      "milestone": "Puzznic congratulations",
+      "status": "visited",
+      "artificial": true,
+      "recipe": "analysis/redirect/r1-contracts/end.py",
+      "evidence": [
+        "analysis/redirect/r1-contracts/end.log",
+        "analysis/redirect/r1-contracts/ending0.png",
+        "analysis/redirect/r1-contracts/ending3.png"
+      ],
+      "result": "Stage 160, congratulations then Game Over, resolves pass-001 deferral"
+    }
+  ]
+}

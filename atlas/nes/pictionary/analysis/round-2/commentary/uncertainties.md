@@ -1,0 +1,8 @@
+# Commentary uncertainties for pass-002
+
+The [comparison record](../analysis/redirect/r1-a/review.md) and [investigation](../analysis/investigation.md) supersede the earlier BIT hypothesis for the attacks. Physical ranges below are inclusive.
+
+- $18A81 and $18C15 remain unresolved. Compare NoiseAttack and NoiseFxAttack with NoiseModeSkip and NoiseFxModeSkip in [game.asm](source/game.asm). The mode commands absorb a two-byte instruction cleanly. The attacks would leave $07 and execute SLO. Any alternate path must explain these register effects while preserving both branch destinations. NES-001 affects representation separately from this behavioral question.
+- $03F3B–3C, $07F3B–3C and $1FF3B–3C resemble operands immediately before copy or test logic. A surviving whole instruction at a matching boundary in another layout could discriminate these readings. The current reset jump occupies each proposed opcode position.
+- $1FE9C–9F and $1FEB8–B9 interrupt the jump runs and precede the delay. Consider the repeated final $DB independently of reconstructing whole missing jumps. It could be part of a displaced target or unrelated content. $20000–08 begins with a halt opcode and contains two zeros. Neither the tag convention nor the interrupted serial writer identifies a boundary inside it.
+- Credit encoding at $1FC02–0F, individual puzzle records, spare rows and CHR payloads retain uncertain meanings. The second picture skip threshold, particle scan reentry and script pointer decrement limitations from [round 1](../analysis/round-1/commentary/uncertainties.md) remain. No new gameplay reachability is inferred.

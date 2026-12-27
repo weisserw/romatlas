@@ -1,0 +1,248 @@
+[
+  {
+    "milestone": "R1 replay convention",
+    "route": "analysis/r1.py and show.py. Fresh start, frames, buttons array on port 1 replaces previous input. Number alone releases all. go(B,N) holds N then releases 8. A* means go(A,5). T marks traced frames, capacity 0 Instruction detail. max_operations 40000 per frame, 90s RPC. Restore named replay points then reassert input. Hex patches use CPU RAM.",
+    "result": "Evidence in analysis/. Traced physical contexts include four effective PRG slots per fetch. New counts use checklist order. No aggregate drops. Clean named snapshots session-local.",
+    "status": "visited",
+    "evidence": []
+  },
+  {
+    "milestone": "Start",
+    "route": "T7 479 = selection. TStart10 20 = early [12,13,30,31]. Continue 22 = enter.",
+    "result": "Title, then transition.",
+    "status": "visited",
+    "evidence": [
+      "selection.png",
+      "enter.png",
+      "boot.json"
+    ],
+    "boot": {
+      "unique": 639,
+      "new": 639
+    }
+  },
+  {
+    "milestone": "Prologue",
+    "route": "enter 70 A5 100 TA6 60 = cmd. 46 A* 140 = road.",
+    "result": "Prologue advances",
+    "status": "visited",
+    "evidence": [
+      "play.png",
+      "action.png",
+      "cmd.png",
+      "intro.png",
+      "intro2.png",
+      "road.png",
+      "cmd.json"
+    ],
+    "cmd": {
+      "unique": 590,
+      "new": 293
+    }
+  },
+  {
+    "milestone": "Dialogue",
+    "route": "road TA5 40",
+    "result": "Story continues",
+    "status": "visited",
+    "evidence": [
+      "road2.png",
+      "road2.json"
+    ],
+    "road2": {
+      "unique": 765,
+      "new": 460
+    }
+  },
+  {
+    "milestone": "Travel",
+    "route": "road 33 A* = move. 12 A* go(Down,4) A* = normal. 10 A* go(Down,6) TA6 30",
+    "result": "Celery area then junction. Repeated interaction returns to scene loading.",
+    "status": "visited",
+    "evidence": [
+      "menu.png",
+      "move.png",
+      "normal.png",
+      "look.png",
+      "look.json"
+    ],
+    "look": {
+      "unique": 895,
+      "new": 256
+    }
+  },
+  {
+    "milestone": "Continue",
+    "route": "selection go(Select,4) Start6 100 = password. go(Left,3) three times, two A*, go(Right,3) twice, A*, go(Down,3), A*, TStart6 150 go(Right,4) A5 60",
+    "result": "GG67 failed battle entry. Last digit needs Right.",
+    "status": "visited",
+    "evidence": [
+      "password.png",
+      "gg.png",
+      "debug.png",
+      "debug2.png",
+      "debug.json"
+    ],
+    "debug": {
+      "unique": 627,
+      "new": 264
+    }
+  },
+  {
+    "milestone": "Battle",
+    "route": "Same as Continue with extra go(Right,3) after Down before last A*. TStart8 145 go(Down,4) TA4 70",
+    "result": "GG62 confirmed via $027F length 4 and 0F 0F 05 01. Battle choices visible.",
+    "status": "visited",
+    "evidence": [
+      "gg62.png",
+      "ggplay.png",
+      "gg62.json"
+    ],
+    "gg62": {
+      "unique": 808,
+      "new": 127
+    }
+  },
+  {
+    "milestone": "Artificial chapter setup",
+    "route": "Restore early before each chapter. $9C=01 $0324=00,chapter. For room routes release 8 then set $0529=room and release 125. All scene endpoints [28,29,30,31].",
+    "result": "E541 clears chapter then E564 reads restored fields before DC66. enter patch already too late. At +18 scene already loading, so room changes missed initialization. Moved to +8 after monitoring $03B2.",
+    "status": "visited",
+    "evidence": [
+      "final.png",
+      "maze.png",
+      "maze2.png"
+    ]
+  },
+  {
+    "milestone": "Chapter 4 maze",
+    "route": "Setup 03 room 0D = lab. TUp4 go(Right,8) go(A,8). Separately lab 150 TUp4 go(Left,8) A*. Separately lab 360 $0000=90,1E go(Up,5)",
+    "result": "Black screen until enabling display. Parsley Forest visible, movement state updated.",
+    "status": "visited",
+    "evidence": [
+      "lab.png",
+      "mazeplay2.png",
+      "visible.png",
+      "lab.json",
+      "mazeplay.json"
+    ],
+    "lab": {
+      "unique": 419,
+      "new": 80
+    },
+    "mazeplay": {
+      "unique": 563,
+      "new": 87
+    }
+  },
+  {
+    "milestone": "Chapter 8 maze",
+    "route": "Setup 07 room 2A = castle. 160 then 10 A* still black. Restore castle $0000=90,1E 160 go(Up,5) TLeft5 32",
+    "result": "Basement maze visible",
+    "status": "visited",
+    "evidence": [
+      "castle2.png",
+      "late.png",
+      "late.json"
+    ],
+    "late": {
+      "unique": 366,
+      "new": 4
+    }
+  },
+  {
+    "milestone": "Chapter 9",
+    "route": "Setup 08 with no room patch. Release 150 then 20 A* = ch9b",
+    "result": "Orange Park command menu",
+    "status": "visited",
+    "evidence": [
+      "ch9.png",
+      "ch9b.png"
+    ]
+  },
+  {
+    "milestone": "Combat shortcut",
+    "route": "ch9b $0363=04 T5 110 go(Down,4) A5 70",
+    "result": "A6D7 path produces fight choices",
+    "status": "visited",
+    "evidence": [
+      "battle.png",
+      "fight.png",
+      "fight.json"
+    ],
+    "fight": {
+      "unique": 562,
+      "new": 136
+    }
+  },
+  {
+    "milestone": "Ending",
+    "route": "ch9b $0528=01 TA6 160",
+    "result": "Scene unchanged with transition set. 8BD4 chapter 8 check routes through DCD6 to bank pair 26/27 ending castle sequence.",
+    "status": "visited",
+    "evidence": [
+      "end.png",
+      "end.json"
+    ],
+    "end": {
+      "unique": 570,
+      "new": 0
+    }
+  },
+  {
+    "milestone": "Specific boss and scrolling credits",
+    "route": "No dedicated opponent chosen.",
+    "result": "Battle system and final transition confirmed separately. Opponent selector and time to staff roll unresolved. More menu play unlikely to identify remaining fixed-bank byte.",
+    "status": "deferred",
+    "evidence": []
+  },
+  {
+    "milestone": "Redirect R1 artificial staff roll",
+    "route": "R1 conventions with trace disabled except T. Fresh 486 Start10 20 save early. $9C=01 $0324=00,08 release 150 then 20 A* save ch9b. $0528=01 A6 160 $026E=01 220 $026E=01 270 T6 280 save scroll.",
+    "result": "First $026E edit too early (D6), still illustrated ending. Second from 60 shortens delay. $0274=09 $04=14 decimal then 109 decimal. Staff appears. [26,27,30,31] and audio [22,23,30,31].",
+    "evidence": [
+      "redirect/r1/roll.png",
+      "redirect/r1/staff.png",
+      "redirect/r1/staff.json",
+      "redirect/r1/scroll.png"
+    ],
+    "status": "visited"
+  },
+  {
+    "milestone": "Redirect R1 artificial final card",
+    "route": "scroll $0274=01 $04=EF T7 170. Restore scroll same patches 205 T6 155.",
+    "result": "Screens decremented to zero. Blank at first check then THE END with residual text from skipping eight screens. Same contexts as roll.",
+    "evidence": [
+      "redirect/r1/card.json",
+      "redirect/r1/final.png",
+      "redirect/r1/caption.json",
+      "redirect/r1/caption.png"
+    ],
+    "status": "visited"
+  },
+  {
+    "milestone": "Redirect R1 opponent 9",
+    "route": "Restore ch9b $052A=03 $0363=04 release 90 T12 50 go(Down,4) A5 60 TLeft5 40.",
+    "result": "Forces loaded-scene comparison without changing backdrop. $03A9=09 $03AE=03 and $03AA changes 00 to 01. Hand display and direction prompt. Graphics [24,25,30,31], play [28,29,30,31] and audio.",
+    "evidence": [
+      "redirect/r1/boss.json",
+      "redirect/r1/boss.png",
+      "redirect/r1/choice.json",
+      "redirect/r1/choice.png"
+    ],
+    "status": "visited"
+  },
+  {
+    "milestone": "Redirect R1 chapter 8 boss",
+    "route": "Restore early $9C=01 $0324=00,07 release 8 $0529=2C release 180 then 10 A* save scene. $0363=04 release 84 T24 65 go(Down,4) A6 75. Restore scene $0363=04 release 108 T48 T20.",
+    "result": "Crowned antagonist, likely Minister encounter. Battle screen, $03A9=08 $03AE=05. First 48-frame window still setting up. Next 20 include FindOpponent at physical 3ABFA. Same bank contexts as opponent 9.",
+    "evidence": [
+      "redirect/r1/scene.png",
+      "redirect/r1/minister.json",
+      "redirect/r1/minister.png",
+      "redirect/r1/selector.json",
+      "redirect/r1/selected.json"
+    ],
+    "status": "visited"
+  }
+]

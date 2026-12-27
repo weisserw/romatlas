@@ -1,0 +1,9 @@
+Pass-001b C1. Prior d1boss0 writes $780/$783/$79f mid-stage and shows corrupted backdrop. Test whether actually feeding event #85 at $8dfc (stage 0 base $8cfd plus 255) fixes it, controlling for aligned camera and live actors. Compare an early clean stage with D1's active play. Check accepted handlers, patterns and queue transfer, then follow script 0 setup if alignment is insufficient. Stop on specific differences or absent further setup evidence. Check static uncertainties with independent selector arithmetic, transfer delimiters and cross-reference scan of source including generic entries. A conflicting target or structural boundary goes to disassembly.
+
+Direct forced and clean early stage event both show fragmentary graphics. Clean event has a complete helicopter shifted from the forced case. Stage zero $8e41 layout indexed by X page * 4 - Y page gives $0a at D/-2 and $0b at E/-2. PageExits grants right at D and left only at E. Script 0 ends on Y -2. Replace the missing map setup by scrolling normally over the preceding full page with event 82 selected (two FF barriers and another blank before #85). Compare the new background, camera and first transfers. Stop on correct screen or failed scroll with no supported fix.
+
+scroll.log shows camera stuck at D:00. ReadTerrain subtracts PageCorrection (-2 gives $20) so Y $a8 probes row 8 of $99d9 in pair 2, tile $54 property $08. WalkRight needs $c0 mask nonzero. Try $d8 for ground and player to probe walkable row B ($0a property $48). Narrow sampling to wrap for accepted transfers.
+
+check.log failed initial address constraint at the palette trailers. $3f00 ff $0000 ff is two zero-length runs, legal under AppendFightList. Test exact end and permit only that specific empty pair in addition to ordinary addresses.
+
+walk.log confirms successful movement but frame 922 camera $c5 before the $f0 band. Advance to frame 982 for wrap sample, ensure holding right until event fires. Record video queue tail.

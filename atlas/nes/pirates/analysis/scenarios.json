@@ -1,0 +1,94 @@
+[
+  {
+    "milestone": "D1 opening and career",
+    "status": "visited",
+    "recipe": "Start fresh. All budgets are NES frames with max_operations 90000000 and timeout_ms 30000 per call. Button:frames means hold for the stated count, - means release all. Start with -:259 (first trace timed out mid-frame at 59 and untraced +200, equivalent same continuous neutral input to frame 259), start:3 -:100 start:3 -:55 (new career), twice [a:3 -:42] (English highlighted), seven times [a:3 -:40]. Save duel at frame 811, banks 12..15.",
+    "result": "Pirates title, English buccaneer story and ship deck duel. Ordinary route.",
+    "evidence": [
+      "gameplay.md",
+      "duel.json"
+    ]
+  },
+  {
+    "milestone": "D1 duel",
+    "status": "visited",
+    "recipe": "From duel, right+a:10 traced, right+a:180 right+a:230 right+a:190 right+b:150. Restore duel, left+b:380 left+b:170. Restore duel and write RAM $65..68 = 3A 12 3A 12 hex (paired fighter positions), left+b:210 left+b:240.",
+    "result": "Fighters advanced to opposite edges across trials. Position shortcut placed both near left edge. No decisive finish in those trials.",
+    "evidence": [
+      "duel.json",
+      "investigation.md"
+    ]
+  },
+  {
+    "milestone": "D1 victory and Port Royale",
+    "status": "visited",
+    "recipe": "Restore clean duel, write RAM $7D..7E = 01 01 hex (outcome/countdown per $F7D1..F7E9). Trace a:6 then -:65 a:3 -:60 a:3 -:60. Save town at frame 1008, banks 8..11. All subsequent trials artificial. a:3 -:60 a:3 -:45 tested first town option.",
+    "result": "Victory text, then Port Royale town with six actions. First option returned to same menu.",
+    "evidence": [
+      "duelout.json",
+      "investigation.md"
+    ]
+  },
+  {
+    "milestone": "D1 divide and retirement ending",
+    "status": "visited",
+    "recipe": "Continue after first town option. Three times [down:3 -:14], a:3 -:48 a:3 -:70. Trace down:3 -:12 a:3 -:5. Then -:60, twice [a:3 -:60], three times [select:3 -:50].",
+    "result": "Plunder split, retirement prompt, retired aged 25, Hall of Fame (farm hand) and option to resume.",
+    "evidence": [
+      "retire.json",
+      "gameplay.md"
+    ]
+  },
+  {
+    "milestone": "D1 sea travel and navigation",
+    "status": "visited",
+    "recipe": "Restore town, up:3 -:14 a:3 -:60 a:3 -:60 returned to menu. Five times [down:3 -:14] a:3 -:45. Save sea at 1284. Trace right+a:8 then right:110 select:3 -:45. Four times [down:3 -:14], a:3 -:50 a:3 -:60 down+a:210.",
+    "result": "Ship on coast, April 23 1660 navigation menu, returned to open water and coastline scrolled. Map selection not confirmed.",
+    "evidence": [
+      "sea.json",
+      "investigation.md"
+    ]
+  },
+  {
+    "milestone": "D1 additional naval battles and historical alternatives",
+    "status": "deferred",
+    "recipe": "Reuse town to sail for additional encounter research if needed.",
+    "result": "Further encounters not required for structural gaps. Representative combat, travel, town and terminal state reached. No known mandatory distinct stage/boss chain. Superseded by D1b period and naval trials below.",
+    "evidence": [
+      "gameplay.md",
+      "investigation.md"
+    ]
+  },
+  {
+    "milestone": "D1b historical period test",
+    "status": "attempted",
+    "recipe": "After D1 sea trial reset emulator (artificial flag persisted), -:259 start:3 -:100 start:3 -:55 a:3 -:42 down:3 -:14 a:3 -:35. Five times [down:3 -:14] then twice [a:3 -:42]. Trace a:3 -:6 then -:38, four times [a:3 -:40], three times [a:3 -:42]. Save alternate at duel, write RAM $7D..7E = 01 01 then a:3 -:65 and twice [a:3 -:60], five times [down:3 -:14], a:3 -:80 select:3 -:55.",
+    "result": "Observed period list then name confirmation and another English duel. Travel date April 20 1660 disproves first interpretation of cursor as Sunset. W3:D95D..D974 uses indices 0..6, 1 remapped to 2 for wrapped label. Need six downward moves for 1680. Reset clears prior snapshots.",
+    "evidence": [
+      "sunset.json",
+      "trials1.py"
+    ]
+  },
+  {
+    "milestone": "D1b historical period retest",
+    "status": "visited",
+    "recipe": "Fresh emulator, -:259 start:3 -:100 start:3 -:55 a:3 -:42 down:3 -:25 a:3 -:80. Save period at 576. Five times [down:3 -:25], nine times [a:3 -:50] gave duel and $5A=5 (default). Reload period, six times [down:3 -:25], nine times [a:3 -:50]. Save duel6, RAM $7D..7E = 01 01 as before in W3, a:3 -:65 a:3 -:60 a:3 -:60. Save nassau, five times [down:3 -:14], a:3 -:80. Save sea at frame 1583, select:3 -:55.",
+    "result": "Period $5A=6, duel, Nassau and April 20 1680 travel menu confirm Pirates\u2019 Sunset.",
+    "evidence": [
+      "gameplay.md"
+    ]
+  },
+  {
+    "milestone": "D1b ship combat",
+    "status": "visited",
+    "recipe": "Restore new sea (1583), release, step 1 operation. W3 stack FF PC F109. Set PC A5A8, trace -:5 then -:40 and -:40 again (contact). Retry from new sea, release, step 1 operation then 21000 cycles and 1 operation to F109 at cycle 47161272, stack FF. Set PC A5A8, trace -:5 then -:40 (contact2). Save lookout. Twice [up:3 -:25 a:3 -:45], then up:3 -:25 a:3 -:60. Save battle at frame 1871, trace right+a:8 then right+a:60 b:90.",
+    "result": "First edit did not fetch A5A8, early NMI likely. Retimed edit showed lookout. Investigated twice then selected close for battle. Sloop vs English cargo fluyt, guns loaded then reloading, moving ships. Artificial contact, no claim of natural encounter or win.",
+    "evidence": [
+      "contact.json",
+      "contact2.json",
+      "battle.json",
+      "trials1.py",
+      "investigation.md"
+    ]
+  }
+]

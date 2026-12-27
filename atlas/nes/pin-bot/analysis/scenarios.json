@@ -1,0 +1,653 @@
+[
+  {
+    "milestone": "l8",
+    "origin": "reset",
+    "steps": [
+      [
+        9,
+        "",
+        9
+      ],
+      [
+        141,
+        "",
+        1
+      ],
+      [
+        4,
+        "",
+        4
+      ],
+      [
+        90,
+        "",
+        3
+      ],
+      [
+        210,
+        "",
+        2
+      ],
+      [
+        5,
+        "",
+        5
+      ],
+      [
+        90,
+        "",
+        3
+      ],
+      [
+        280,
+        "",
+        2
+      ],
+      [
+        6,
+        "",
+        3
+      ],
+      [
+        80,
+        "",
+        2
+      ],
+      [
+        220,
+        "",
+        3
+      ],
+      [
+        5,
+        "",
+        5
+      ],
+      [
+        95,
+        "",
+        3
+      ],
+      [
+        4,
+        "",
+        4
+      ],
+      [
+        185,
+        "",
+        3
+      ],
+      [
+        4,
+        "",
+        4
+      ],
+      [
+        95,
+        "",
+        3
+      ],
+      [
+        120,
+        "",
+        2
+      ],
+      [
+        4,
+        "",
+        4
+      ],
+      [
+        110,
+        "",
+        3
+      ]
+    ],
+    "patch_hex": {},
+    "result": "Attract cycle to player menu f1757, ineffective input calls NES-01 corrected to empty.",
+    "status": "visited",
+    "evidence": [
+      "d1/l8.json",
+      "d1/l8.png"
+    ],
+    "protocol": "Port 1 [frames, buttons, traced suffix frames]. Empty releases all. Frame steps split at trace boundary with max_operations 20000000 timeout_ms 100000 each. Restore named origin, clear trace and set listed buttons. Patch via ram one byte each before input. See d1/play.py and investigation.md."
+  },
+  {
+    "milestone": "flips",
+    "origin": "l8",
+    "steps": [
+      [
+        4,
+        "start",
+        4
+      ],
+      [
+        100,
+        "",
+        4
+      ],
+      [
+        80,
+        "",
+        3
+      ],
+      [
+        160,
+        "",
+        4
+      ],
+      [
+        45,
+        "a",
+        3
+      ],
+      [
+        100,
+        "",
+        5
+      ],
+      [
+        65,
+        "a",
+        3
+      ],
+      [
+        55,
+        "",
+        4
+      ],
+      [
+        10,
+        "left a start",
+        3
+      ],
+      [
+        85,
+        "",
+        3
+      ],
+      [
+        50,
+        "down",
+        2
+      ],
+      [
+        80,
+        "",
+        4
+      ],
+      [
+        46,
+        "b",
+        3
+      ],
+      [
+        15,
+        "",
+        2
+      ],
+      [
+        5,
+        "b",
+        3
+      ],
+      [
+        65,
+        "",
+        3
+      ],
+      [
+        20,
+        "left a",
+        4
+      ],
+      [
+        95,
+        "",
+        5
+      ]
+    ],
+    "patch_hex": {},
+    "result": "Start gives Player 1 Ball 1, speech switches to 10/11. A and Down fail to launch. B pulls plunger, release sends ball up, both flippers tested. Save live f2837.",
+    "status": "visited",
+    "evidence": [
+      "d1/live.json",
+      "d1/flips.png"
+    ],
+    "protocol": "Port 1 [frames, buttons, traced suffix frames]. Empty releases all. Frame steps split at trace boundary with max_operations 20000000 timeout_ms 100000 each. Restore named origin, clear trace and set listed buttons. Patch via ram one byte each before input. See d1/play.py and investigation.md."
+  },
+  {
+    "milestone": "drain2",
+    "origin": "live",
+    "steps": [
+      [
+        170,
+        "",
+        4
+      ],
+      [
+        170,
+        "",
+        3
+      ]
+    ],
+    "patch_hex": {},
+    "result": "Scoring, Energy display and lower flippers, save drain f3177.",
+    "status": "visited",
+    "evidence": [
+      "d1/drain.json",
+      "d1/drain2.png"
+    ],
+    "protocol": "Port 1 [frames, buttons, traced suffix frames]. Empty releases all. Frame steps split at trace boundary with max_operations 20000000 timeout_ms 100000 each. Restore named origin, clear trace and set listed buttons. Patch via ram one byte each before input. See d1/play.py and investigation.md."
+  },
+  {
+    "milestone": "multi",
+    "origin": "live",
+    "steps": [
+      [
+        12,
+        "left a",
+        6
+      ],
+      [
+        45,
+        "b",
+        2
+      ],
+      [
+        75,
+        "",
+        4
+      ]
+    ],
+    "patch_hex": {
+      "4a": "6c",
+      "b1": "00"
+    },
+    "result": "Scroll and serve shortcut 86C0 activates both ball slots, B release gives two moving balls. Scroll seams visible.",
+    "status": "visited",
+    "evidence": [
+      "d1/multi.json",
+      "d1/multi.png"
+    ],
+    "protocol": "Port 1 [frames, buttons, traced suffix frames]. Empty releases all. Frame steps split at trace boundary with max_operations 20000000 timeout_ms 100000 each. Restore named origin, clear trace and set listed buttons. Patch via ram one byte each before input. See d1/play.py and investigation.md."
+  },
+  {
+    "milestone": "end1",
+    "origin": "drain",
+    "steps": [
+      [
+        12,
+        "",
+        5
+      ],
+      [
+        150,
+        "",
+        4
+      ]
+    ],
+    "patch_hex": {
+      "50": "02",
+      "427": "01",
+      "428": "01"
+    },
+    "result": "Inactive slots alone did not trigger bonus, state 00. Superseded by over.",
+    "status": "attempted",
+    "evidence": [
+      "d1/end1.json",
+      "d1/end1.png"
+    ],
+    "protocol": "Port 1 [frames, buttons, traced suffix frames]. Empty releases all. Frame steps split at trace boundary with max_operations 20000000 timeout_ms 100000 each. Restore named origin, clear trace and set listed buttons. Patch via ram one byte each before input. See d1/play.py and investigation.md."
+  },
+  {
+    "milestone": "terminal2",
+    "origin": "drain",
+    "steps": [
+      [
+        15,
+        "",
+        5
+      ],
+      [
+        120,
+        "",
+        4
+      ],
+      [
+        6,
+        "a",
+        4
+      ],
+      [
+        110,
+        "",
+        3
+      ]
+    ],
+    "patch_hex": {
+      "50": "02",
+      "04": "30",
+      "17": "00"
+    },
+    "result": "Uninitialized bonus screen, no useful finish, excluded.",
+    "status": "attempted",
+    "evidence": [
+      "d1/term.json",
+      "d1/terminal2.png"
+    ],
+    "protocol": "Port 1 [frames, buttons, traced suffix frames]. Empty releases all. Frame steps split at trace boundary with max_operations 20000000 timeout_ms 100000 each. Restore named origin, clear trace and set listed buttons. Patch via ram one byte each before input. See d1/play.py and investigation.md."
+  },
+  {
+    "milestone": "over",
+    "origin": "drain",
+    "steps": [
+      [
+        10,
+        "",
+        8
+      ],
+      [
+        110,
+        "",
+        3
+      ]
+    ],
+    "patch_hex": {
+      "50": "02",
+      "04": "32",
+      "53": "01",
+      "17": "00"
+    },
+    "result": "Final ball bonus exit E237 triggers states 28 then 2A and terminal animation.",
+    "status": "visited",
+    "evidence": [
+      "d1/over.json",
+      "d1/over.png"
+    ],
+    "protocol": "Port 1 [frames, buttons, traced suffix frames]. Empty releases all. Frame steps split at trace boundary with max_operations 20000000 timeout_ms 100000 each. Restore named origin, clear trace and set listed buttons. Patch via ram one byte each before input. See d1/play.py and investigation.md."
+  },
+  {
+    "milestone": "scores",
+    "origin": "drain",
+    "steps": [
+      [
+        240,
+        "",
+        3
+      ],
+      [
+        5,
+        "start",
+        4
+      ],
+      [
+        100,
+        "",
+        4
+      ]
+    ],
+    "patch_hex": {
+      "50": "02",
+      "04": "32",
+      "53": "01",
+      "17": "00"
+    },
+    "result": "Longer branch, Start exits animation to high scores.",
+    "status": "visited",
+    "evidence": [
+      "d1/scores.json",
+      "d1/scores.png"
+    ],
+    "protocol": "Port 1 [frames, buttons, traced suffix frames]. Empty releases all. Frame steps split at trace boundary with max_operations 20000000 timeout_ms 100000 each. Restore named origin, clear trace and set listed buttons. Patch via ram one byte each before input. See d1/play.py and investigation.md."
+  },
+  {
+    "milestone": "lateplay",
+    "origin": "drain",
+    "steps": [
+      [
+        8,
+        "",
+        6
+      ],
+      [
+        80,
+        "a left",
+        4
+      ]
+    ],
+    "patch_hex": {
+      "04": "42",
+      "53": "01",
+      "39": "0c",
+      "3a": "01",
+      "d4": "bf"
+    },
+    "result": "A047 advances palette to DF, gray table, state 04 then flippers in play.",
+    "status": "visited",
+    "evidence": [
+      "d1/lateplay.json",
+      "d1/lateplay.png"
+    ],
+    "protocol": "Port 1 [frames, buttons, traced suffix frames]. Empty releases all. Frame steps split at trace boundary with max_operations 20000000 timeout_ms 100000 each. Restore named origin, clear trace and set listed buttons. Patch via ram one byte each before input. See d1/play.py and investigation.md."
+  },
+  {
+    "milestone": "enemy2",
+    "origin": "lateplay continuation",
+    "steps": [
+      [
+        16,
+        "left",
+        5
+      ],
+      [
+        110,
+        "",
+        3
+      ],
+      [
+        70,
+        "a",
+        4
+      ]
+    ],
+    "patch_hex": {
+      "6b7": "00",
+      "4a": "6c"
+    },
+    "result": "8650 event gate enters 52 and shows BONUS with bursts, enemy identity unconfirmed.",
+    "status": "visited",
+    "evidence": [
+      "d1/finale.json",
+      "d1/enemy2.png"
+    ],
+    "protocol": "Port 1 [frames, buttons, traced suffix frames]. Empty releases all. Frame steps split at trace boundary with max_operations 20000000 timeout_ms 100000 each. Restore named origin, clear trace and set listed buttons. Patch via ram one byte each before input. See d1/play.py and investigation.md."
+  },
+  {
+    "milestone": "Distinct boss, campaign credits",
+    "status": "unavailable",
+    "result": "No separate fight or credits route identified in manual/review or score loop. Solar selection and obstacle triggers left for redirect, not evidence of absence."
+  },
+  {
+    "milestone": "ff",
+    "origin": "drain",
+    "patch_hex": {
+      "04": "42",
+      "53": "01",
+      "39": "0c",
+      "3a": "01",
+      "d4": "df"
+    },
+    "steps": [
+      [
+        8,
+        "",
+        3
+      ],
+      [
+        80,
+        "a left",
+        3
+      ]
+    ],
+    "status": "visited",
+    "result": "FF palette and gameplay state 00 f3265. Trace last 3 frames of each call including first. See route.py for exact replay.",
+    "evidence": [
+      "redirect/r1/route.py",
+      "redirect/r1/route.log",
+      "redirect/r1/zone.json",
+      "redirect/r1/zone2.png",
+      "redirect/r1/zone3.png"
+    ]
+  },
+  {
+    "milestone": "zone3",
+    "origin": "ff",
+    "patch_hex": {
+      "6b7": "00",
+      "4a": "6c",
+      "6b9": "01",
+      "6ba": "01",
+      "6bb": "00"
+    },
+    "steps": [
+      [
+        16,
+        "left",
+        3
+      ],
+      [
+        110,
+        "",
+        3
+      ],
+      [
+        70,
+        "a",
+        3
+      ],
+      [
+        135,
+        "a left",
+        3
+      ],
+      [
+        145,
+        "",
+        3
+      ]
+    ],
+    "status": "visited",
+    "result": "Artificial variant 3. State 52 then 54 then 56 then 00. Zone 1 changes type 1 to 2. Sampled C4CE, C527, B8D2. No specific enemy identity claimed.",
+    "evidence": [
+      "redirect/r1/route.py",
+      "redirect/r1/route.log",
+      "redirect/r1/zone.json",
+      "redirect/r1/zone2.png",
+      "redirect/r1/zone3.png"
+    ]
+  },
+  {
+    "milestone": "zone4 timing",
+    "origin": "ff",
+    "status": "attempted",
+    "before_patch": "Restore ff separately then empty buttons for 1, 2, 3 frames respectively without trace. Banks 14,0,1,15.",
+    "patch_hex": {
+      "6b7": "00",
+      "4a": "6c",
+      "6b9": "01",
+      "6ba": "01",
+      "6bb": "00"
+    },
+    "steps": [
+      [
+        16,
+        "left",
+        3
+      ]
+    ],
+    "result": "All three reached $04=52 and $DB=3. Unique instruction counts 697,725,697. State and counts only. No coverage inference.",
+    "evidence": [
+      "d2/zone.py",
+      "d2/zone.log"
+    ]
+  },
+  {
+    "milestone": "First place credits",
+    "origin": "drain",
+    "steps": [
+      [
+        240,
+        "",
+        3
+      ],
+      [
+        5,
+        "start",
+        4
+      ],
+      [
+        100,
+        "",
+        4
+      ],
+      [
+        390,
+        "",
+        3
+      ]
+    ],
+    "patch_hex": {
+      "50": "02",
+      "04": "32",
+      "53": "01",
+      "17": "00",
+      "600": "63"
+    },
+    "result": "First place owner 0, state 3A, camera F4, staff credits visible. Snapshot scroll.",
+    "status": "visited",
+    "evidence": [
+      "redirect/r2/credits.py",
+      "redirect/r2/play.log",
+      "redirect/r2/sample.json",
+      "redirect/r2/credits.png"
+    ],
+    "protocol": "Replay l8, flips and drain2 with trace off. Restore drain, clear trace, patch, continue across scroll snapshot without restoring until end. Both edits under [14,0,1,15]. Port 1 [frames, buttons, traced suffix frames]. Empty releases all. Frame steps split at trace boundary with max_operations 20000000 timeout_ms 100000 each."
+  },
+  {
+    "milestone": "Initials after credits",
+    "origin": "scroll",
+    "steps": [
+      [
+        70,
+        "",
+        3
+      ],
+      [
+        6,
+        "a",
+        3
+      ],
+      [
+        15,
+        "",
+        3
+      ]
+    ],
+    "patch_hex": {
+      "4a": "80",
+      "4b": "05",
+      "17": "01"
+    },
+    "result": "State 24. A entered and cursor 1. Restored drain.",
+    "status": "visited",
+    "evidence": [
+      "redirect/r2/credits.py",
+      "redirect/r2/play.log",
+      "redirect/r2/sample.json",
+      "redirect/r2/entry.png"
+    ],
+    "protocol": "Replay l8, flips and drain2 with trace off. Restore drain, clear trace, patch, continue across scroll snapshot without restoring until end. Both edits under [14,0,1,15]. Port 1 [frames, buttons, traced suffix frames]. Empty releases all. Frame steps split at trace boundary with max_operations 20000000 timeout_ms 100000 each."
+  }
+]

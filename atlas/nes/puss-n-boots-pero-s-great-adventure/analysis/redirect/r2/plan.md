@@ -1,0 +1,1 @@
+Pass-002 R1-frame-return. Reuse r1 negative transfer tests. Compare newly accepted guard and isolated Static RTS regions against standalone entry hypothesis. A comparable independently anchored location or repeated return slot could support the byte without proving use. Stop if all controls require extra structural evidence absent here. No emulator replay.

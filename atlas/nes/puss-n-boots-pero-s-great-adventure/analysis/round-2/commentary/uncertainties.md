@@ -1,0 +1,5 @@
+# Commentary uncertainties
+
+- Physical 0x1C401 at fixed $C3F1 [null,null,14,15] remains unknown. See source/game.asm lines 10897–10915 and [R1-frame-return](../analysis/redirect/r1/handoff.md). An alternate entry or evidence distinguishing dead code from spacing could reopen this. No new transfer identified.
+- Physical 0x1FE20 at $FE10 [12,13,14,15] is now a static BRK. [Pass-002](../analysis/d2/handoff.md) distinguishes the exceptional branch from ordinary tags. No established natural entry, deliberate recovery or debugger purpose. The player reader at line 18424 lacks this guard.
+- Stage and object names describe behavior. Several different scripts could represent the same visual actor. Scratch aliases are local to a computation, especially the object movement pairs and rectangle readers. Uniform gaps, sparse pattern tails and mixed layout, encounter and sound groups have incomplete internal partitions. The sound hold time's other uses and the meaning of several mode and trigger choices remain uncertain.

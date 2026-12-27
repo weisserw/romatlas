@@ -4,7 +4,7 @@ ROMAtlas aims to reverse engineer every Nintendo Entertainment System game relea
 
 Use your own iNES or NES 2.0 image. The 16-byte header can differ as long as the game data after it and the cartridge layout match.
 
-**356 games**
+**385 games**
 
 Each archive contains reverse-engineered metadata for generating a complete, annotated 6502 assembly listing. ROMAtlas verifies that the source rebuilds the original ROM byte for byte. Individual routines and data structures may still have open questions.
 
@@ -16,7 +16,7 @@ Each archive contains reverse-engineered metadata for generating a complete, ann
 
 Titles are sorted without leading articles.
 
-[0–9](#09) · [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#g) · [H](#h) · [I](#i) · [J](#j) · [K](#k) · [L](#l) · [M](#m) · [N](#n) · [R](#r)
+[0–9](#09) · [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#g) · [H](#h) · [I](#i) · [J](#j) · [K](#k) · [L](#l) · [M](#m) · [N](#n) · [O](#o) · [P](#p) · [Q](#q) · [R](#r)
 
 ## 0–9
 
@@ -212,6 +212,7 @@ Titles are sorted without leading articles.
 - [Fire 'n Ice](fire-n-ice/README.md)
 - [Fisher-Price: Firehouse Rescue](firehouse-rescue/README.md)
 - [Fisher-Price: I Can Remember](i-can-remember/README.md)
+- [Fisher-Price: Perfect Fit](perfect-fit/README.md)
 - [Fist of the North Star](fist-of-the-north-star/README.md)
 - [Flight of the Intruder](flight-of-the-intruder/README.md)
 - [The Flintstones: The Rescue of Dino & Hoppy](flintstones-the-the-rescue-of-dino-hoppy/README.md)
@@ -219,6 +220,7 @@ Titles are sorted without leading articles.
 - [Flying Dragon: The Secret Scroll](flying-dragon-the-secret-scroll/README.md)
 - [Flying Warriors](flying-warriors/README.md)
 - [Formula One: Built To Win](formula-one-built-to-win/README.md)
+- [Fox's Peter Pan & the Pirates: The Revenge of Captain Hook](peter-pan-the-pirates/README.md)
 - [Frankenstein: The Monster Returns](frankenstein-the-monster-returns/README.md)
 - [Freedom Force](freedom-force/README.md)
 - [Friday the 13th](friday-the-13th/README.md)
@@ -417,6 +419,42 @@ Titles are sorted without leading articles.
 - [Nintendo World Cup](nintendo-world-cup/README.md)
 - [Nobunaga's Ambition II](nobunaga-s-ambition-2/README.md)
 - [North & South](north-south/README.md)
+
+## O
+
+- [Operation Wolf](operation-wolf/README.md)
+- [Orb-3D](orb-3d/README.md)
+- [Othello](othello/README.md)
+- [Overlord](overlord/README.md)
+
+## P
+
+- [P.O.W.: Prisoners of War](p-o-w-prisoners-of-war/README.md)
+- [Palamedes](palamedes/README.md)
+- [Panic Restaurant](panic-restaurant/README.md)
+- [Paperboy](paperboy/README.md)
+- [Paperboy 2](paperboy-2/README.md)
+- [Phantom Fighter](phantom-fighter/README.md)
+- [Pictionary](pictionary/README.md)
+- [Pin Bot](pin-bot/README.md)
+- [Pinball Quest](pinball-quest/README.md)
+- [Pipe Dream](pipe-dream/README.md)
+- [Pirates!](pirates/README.md)
+- [Platoon](platoon/README.md)
+- [Power Blade](power-blade/README.md)
+- [Power Blade 2](power-blade-2/README.md)
+- [Power Punch II](power-punch-2/README.md)
+- [Predator](predator/README.md)
+- [Prince of Persia](prince-of-persia/README.md)
+- [Princess Tomato in the Salad Kingdom](princess-tomato-in-salad-kingdom/README.md)
+- [Pro Sport Hockey](pro-sport-hockey/README.md)
+- [The Punisher](punisher-the/README.md)
+- [Puss 'N Boots: Pero's Great Adventure](puss-n-boots-pero-s-great-adventure/README.md)
+- [Puzznic](puzznic/README.md)
+
+## Q
+
+- [Q*bert](q-bert/README.md)
 
 ## R
 

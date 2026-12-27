@@ -1,0 +1,65 @@
+[
+  {
+    "milestone": "Title",
+    "status": "visited",
+    "route": "New emulator. See d1/play.py. All routes in frames, + enables Instruction trace aggregate capacity 0, no suffix disables. /buttons replaces port 1 including releases, omission is neutral. Port 2 idle. $ denotes hex RAM, other values decimal. All sampled PRG banks [0,1,2,3]. 8+ 585. Save title at frame 593. Clear trace on each snapshot load and reassert inputs.",
+    "result": "1 PLAYER preselected. Earlier separate 100-frame probe timed out at frame 58 under full trace and was excluded. Initial scalar input probes had no effect as confirmed at $04-$07, hence recorded below as idle.",
+    "evidence": "d1/frames/title.png"
+  },
+  {
+    "milestone": "One player and selectable level 5",
+    "status": "visited",
+    "route": "Continue from 593 without clearing. 4 50 4+ 45 4+ 90 2 2 2 3 3 (idle to 802), 3+/start 32. Save level. Repeat (2/down 2) four times then 3+/start 150 7+/right,a. Save solo at 1013.",
+    "result": "Level menu then stage 1, $17=4 and shot in flight. 1564 distinct natural starts through this point.",
+    "evidence": "d1/frames/a2.png, d1/frames/shot.png, d1/end20.json natural records"
+  },
+  {
+    "milestone": "Solo controls and loss",
+    "status": "visited",
+    "route": "Restore solo, clear. 5+/b,left 22/a 3+/start 5 2+/start 22/up 4+/a,right. Save active at 1076. Set $16=2, 5+ 40 32 3+.",
+    "result": "Movement, die change and pause toggle inputs, then artificial game over via CA43. 1369 natural starts, 1804 union after edit.",
+    "evidence": "d1/action.json, d1/gameover.json, d1/frames/defeat.png"
+  },
+  {
+    "milestone": "Final stage and solo ending",
+    "status": "visited",
+    "route": "Directly from solo without clearing. Set $57=19 $56=9 $48=2 per CAC2 and AC4B. 4+ 120 8+/left,b 12/a. Set $16=1, 2+ 32. Set $49=1, 6+ 80 3+/start.",
+    "result": "Artificial stage 20 board initialized through C95A, shot and result timer then starry ending scene via AC69/B0CF. 2157 unique starts in combined path.",
+    "evidence": "d1/end20.json, d1/frames/last.png, d1/frames/fire.png, d1/frames/ending.png"
+  },
+  {
+    "milestone": "Two players",
+    "status": "visited",
+    "route": "Restore title, clear. 2+/down 2 2+/start 40 2+/start 10 2/start 12 2/start 115 5+/left,a.",
+    "result": "Set count and handicap menus then dual boards. Last start may pause. 540 traced starts.",
+    "evidence": "d1/duel.json, d1/frames/du2.png, d1/frames/du5.png"
+  },
+  {
+    "milestone": "Tournament first match",
+    "status": "visited",
+    "route": "Restore title, clear. Twice (2+/down 2), 2+/start 35 2+/start 80 3+/start 120 4+/a,right 3+/b 85 5+/a,left. Save combat at 940.",
+    "result": "16 entrants then active two-board match with CPU. 1511 natural starts.",
+    "evidence": "d1/tournament.json, d1/frames/tour2.png, d1/frames/tour6.png"
+  },
+  {
+    "milestone": "Tournament later opponents and victory",
+    "status": "visited",
+    "route": "Continue combat. $5F=1 $646=2 $16=3 then 4+. Follow exact bounded d1/advance.py loop from frame 944 (65 iterations through frame 1255, decimal patches, t=1 means traced). 152 5+/a. $49=1 $4A=0 then 7+ 75 6+/a.",
+    "result": "Artificial P1 wins via CA48, timers shortened. Rounds 2-4 initialized and advanced through wins at iterations 18,36,58. $57 reached 4, bracket champion then outdoor victory sequence. 2651 union starts. Later rounds sampled transitions only. No separate boss observed.",
+    "evidence": "d1/advance.json, d1/victory.json, d1/frames/adv18.png, d1/frames/adv36.png, d1/frames/adv58.png, d1/frames/final.png, d1/frames/parade2.png"
+  },
+  {
+    "milestone": "sound selector",
+    "route": "r1/visit.py. Save idle title frame 593, reload and clear trace for each. Hold pad two A+B throughout. Pad one 3+/start 24 2+/down 3 3+/a 28 24 3+/b. No edits, PRG [0,1,2,3].",
+    "status": "visited",
+    "result": "BGM 2 played via ABC6 and stopped via ABB7",
+    "evidence": "redirect/r1/sound.json, redirect/r1/r1sound.png, redirect/r1/log"
+  },
+  {
+    "milestone": "scene selector",
+    "route": "r1/visit.py. Save idle title frame 593, reload and clear trace for each. Hold pad two A+Right throughout. Pad one 3+/start 24 2+/down 3 3+/a 28 24 3+/b. No edits, PRG [0,1,2,3].",
+    "status": "visited",
+    "result": "Interlude state 31 step 4 with AC14 sampled three times",
+    "evidence": "redirect/r1/scene.json, redirect/r1/r1scene.png, redirect/r1/log"
+  }
+]

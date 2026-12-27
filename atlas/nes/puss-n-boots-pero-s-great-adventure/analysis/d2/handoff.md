@@ -1,0 +1,7 @@
+# Pass-002 · incomplete
+
+[Guard check](guard.py) uses pass-001. Before mutation the r1 check reproduced [results](../redirect/r1/results.txt) exactly. Independent bank-aware decoding and directory traversal verify R1-box-guard, new Static region 934 at 0x1FE20, $FE10 [12,13,14,15]. The two BCCs split unsigned tags into raw rectangle, low-nibble count and exceptional $90+. The second compare and branch isolate one byte inside the routine. The parallel player count path fixes AND/STA at $FE11. Inert filler would leave the extra test without purpose. $FFFE selects RTI at $D648, resuming at $FE12 (SLO $2A85), bypassing the count store. Keep the normal view. No recovery or debugger intent inferred.
+
+183 slots tile 47 unique records $B57A–B6F2, raw or $81–84. Six alias $B6F3. Of the other eleven, ten use $FFFF ($D6), one $0400 RAM. No collision-eligible ordinary producer established for those exceptional poses. An invalid pose patch would only reproduce known control flow. All connected intervals already classified. Reuse [16 visited scenarios](../scenarios.json) through credits. No further progression gate known.
+
+Commentary should refresh the BRK and stale unknown note. Only physical 0x1C401, fixed $C3F1 [null,null,14,15], remains unknown. R1-frame-return stays blocked per [comparison](../redirect/r1/handoff.md). Unlike the parser guard, JMP leaves no fallthrough. Neither the one-byte RTS encoding nor the caller's stack distinguishes vestigial code from a spacer. Reopen on evidence of alternate transfer or repeated build variant.

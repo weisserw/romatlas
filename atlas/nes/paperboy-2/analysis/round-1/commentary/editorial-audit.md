@@ -1,0 +1,5 @@
+# Final editorial review of pass-001
+
+The header and all 32 PRG banks are covered by the source review. Reviewed unknowns retain byte directives and individual explanations. The [rejection review](../analysis/redirect/r1-stack/review.md) supports keeping all three uncertain. No structure or source range changed after redirect.
+
+Checked the handoff against the inventory and inspected label suffixes and branch names. The street search now distinguishes position bounds from feature type tests. Road preparation identifies the pending tile flush. ThrowPaper explains why the supply changes after allocation. CallBanked explains the three-byte return adjustment. The task wrapper now distinguishes the result pointer from the allocation size, and the timer and stack fields use the scheduler aliases. The task-entry stack construction and bank-switch return agree with the redirect analysis. No pending classified ranges or known editorial defects remain. [Open meanings](uncertainties.md) include actor identities and internal asset divisions.

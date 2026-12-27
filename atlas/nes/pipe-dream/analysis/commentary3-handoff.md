@@ -1,0 +1,3 @@
+## Round 3 commentary • pass-003
+
+[Current-source readability complete](../commentary/progress.md) across 507 entries and 346 distinct units, no deferred ranges. [Round 2](round-2/commentary/) preserved. Only [UnresolvedBoundary](../commentary/source/game.asm#L2385) changed in source. Decimal [[4089,1]] alone carries user-authorized Manual Data of unknown meaning. [D1-RTS](../commentary/uncertainties.md) remains ambiguous between residual data and an isolated RTS. No new leads or research. Evidence supports 65,551 bytes independently. Fresh [verification](../commentary/verification.json) byte-identical, [reading copy](../commentary/reading-after.asm) refreshed. Final editorial audit pending.

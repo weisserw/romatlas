@@ -1,0 +1,169 @@
+[
+  {
+    "milestone": "Title and player selection",
+    "recipe": "NES reset, port 1 buttons array. Number is emulator.step frame count. Each interval replaces all buttons, - releases. 555- total, snapshot f555 (26/27/30/31). First probe segments 120,5,55,4,45,3,14,70,4,55,180 all neutral. Trace f229..246.",
+    "result": "Title at 120, player choices by 555. Early probes used singular button/pressed which the NES adapter ignores, so the route was neutral.",
+    "evidence": [
+      "r1-frames/f120.png",
+      "r1-frames/f555.png"
+    ],
+    "traces": {},
+    "status": "visited"
+  },
+  {
+    "milestone": "Attract mode",
+    "recipe": "Continue f555 neutral for 10,100,3,60,3,150,8,100,120,48,170,25,120 frames. Trace f881..889 plus prior menu window. Separate neutral branch reload f555 for 16,160,31,144,8,12,8,71,162,17,65,200 frames, trace f555..571 and f906..934.",
+    "result": "Timer reaches zero. Auto-play at f1472, $01CE=1. These samples include no successful manual controls.",
+    "evidence": [
+      "r1-frames/f1472.png"
+    ],
+    "traces": {
+      "r1-menu.json": {
+        "instructions": 401,
+        "aggregate_dropped": 0,
+        "detail_dropped": 166807,
+        "frames": 25
+      },
+      "r1-play.json": {
+        "instructions": 1040,
+        "aggregate_dropped": 0,
+        "detail_dropped": 296437,
+        "frames": 44
+      }
+    },
+    "status": "visited"
+  },
+  {
+    "milestone": "Easy Street, subscribers and Monday",
+    "recipe": "Restore f555, clear trace. 21 start, 90 -, 60 -, 86 -, 9 up+a, 10 up+right, 8 up+b, 50 -, 10 up+right+a, 7 up, 9 up+b. Snapshot p915 (26/27/30/31). Trace p812..839 and p889..915.",
+    "result": "Subscriber and non-subscriber maps, Monday headline. $01CE=0 and five lives.",
+    "evidence": [
+      "r1-frames/p666.png",
+      "r1-frames/p889.png",
+      "r1-frames/p915.png"
+    ],
+    "traces": {
+      "r1-start.json": {
+        "instructions": 739,
+        "aggregate_dropped": 0,
+        "detail_dropped": 186135,
+        "frames": 27
+      },
+      "r1-street.json": {
+        "instructions": 1261,
+        "aggregate_dropped": 0,
+        "detail_dropped": 367445,
+        "frames": 53
+      }
+    },
+    "status": "visited"
+  },
+  {
+    "milestone": "Riding, throws and obstacles",
+    "recipe": "From p915 100 up, 80 up+left+a, 12 up+a, 6 up+right, 12 up+b, 100 up+right, 100 up. Trace p1095..1125. Start, street and ride aggregates are cumulative.",
+    "result": "Papers drop from ten to nine then eight. Rider moves past fence, trees and graveyard.",
+    "evidence": [
+      "r1-frames/p1095.png",
+      "r1-frames/p1125.png",
+      "r1-frames/p1225.png",
+      "r1-frames/p1325.png"
+    ],
+    "traces": {
+      "r1-ride.json": {
+        "instructions": 5089,
+        "aggregate_dropped": 0,
+        "detail_dropped": 608642,
+        "frames": 83
+      }
+    },
+    "status": "visited"
+  },
+  {
+    "milestone": "Final street, stunt course and crash",
+    "recipe": "Restore p915, clear trace. Write internal RAM hex 01CD=06 01CF=02 01D8=13 01D9=C8 01DA=03 0196=C3. 130 -, 90 up+a, 10 up+b, 145 up. Snapshot z1290 (22/23/30/31). 140 up+a. Trace z1135..1145.",
+    "result": "Artificial Hard Way near finish. Existing Monday image retained until redraw. Cones, ramps, ring, crash, lives 5 to 4, restart.",
+    "evidence": [
+      "r1-frames/z1135.png",
+      "r1-frames/z1290.png",
+      "r1-frames/z1430.png"
+    ],
+    "traces": {
+      "r1-hard.json": {
+        "instructions": 3889,
+        "aggregate_dropped": 0,
+        "detail_dropped": 86437,
+        "frames": 10
+      }
+    },
+    "status": "visited"
+  },
+  {
+    "milestone": "Sunday report and win",
+    "recipe": "Restore z1290, clear trace. RAM 01DE=02, 97 -, 8 -, 145 -, 152 -, 180 -, 130 -. Snapshot e2002 (26/27/30/31). Trace e1387..1395. Continue 145 -. Also reload e2002, clear trace then 76 -, 18 -, 130 -, 168 start, trace win2078..2096. Reload e2002 clear trace and trace 53 -.",
+    "result": "Artificial Sunday cancellations and survivor followed by Paperboy Wins Big. Win headline still visible at frame 2394.",
+    "evidence": [
+      "r1-frames/e1540.png",
+      "r1-frames/e2002.png",
+      "r1-frames/end2055.png",
+      "r1-frames/win2394.png"
+    ],
+    "traces": {
+      "r1-report.json": {
+        "instructions": 475,
+        "aggregate_dropped": 0,
+        "detail_dropped": 54614,
+        "frames": 8
+      },
+      "r1-win.json": {
+        "instructions": 363,
+        "aggregate_dropped": 0,
+        "detail_dropped": 119891,
+        "frames": 18
+      },
+      "r1-terminal.json": {
+        "instructions": 906,
+        "aggregate_dropped": 0,
+        "detail_dropped": 361051,
+        "frames": 53
+      }
+    },
+    "status": "visited"
+  },
+  {
+    "milestone": "Middle Road and co-op",
+    "recipe": "Not replayed. Route pairs at fixed $C9F3 and second player handling at $81F9 share day scheduler.",
+    "result": "Early and terminal streets and common handler graph covered. Defer variants pending distinct evidence need.",
+    "evidence": [],
+    "traces": {},
+    "status": "deferred"
+  },
+  {
+    "milestone": "Boss",
+    "recipe": "Manual describes street obstacles and bonus course, no distinct boss encounter identified.",
+    "result": "No separate boss target established.",
+    "evidence": [],
+    "traces": {},
+    "status": "unavailable"
+  },
+  {
+    "milestone": "Middle Road checkpoint (redirect r1-stack)",
+    "status": "visited",
+    "recipe": "Replay to p915 and save midbase [26,27,30,31], write RAM hex 01CF=01 01D8=0A 01D9=C7 01DA=E5 from StreetStarts+6. Port 1 full replacements 130 neutral, 90 up+a, 10 up+b traced, 110 up+right, 44 up+left+a. Restore midbase. See script and run2.log.",
+    "result": "Artificial checkpoint only. Riding, paper in flight, fence then sidewalk and rider down. [22,23,30,31] at frames 1135,1145,1255,1299. No full route rebuild or co-op claim. Supersedes Middle Road deferral only.",
+    "evidence": [
+      "redirect/r1-stack/middle2.py",
+      "redirect/r1-stack/run2.log",
+      "redirect/r1-stack/middle1145.png",
+      "redirect/r1-stack/middle1299.png",
+      "redirect/r1-stack/ride.json"
+    ],
+    "traces": {
+      "redirect/r1-stack/ride.json": {
+        "instructions": 3637,
+        "aggregate_dropped": 0,
+        "detail_dropped": 80670,
+        "frames": 10
+      }
+    }
+  }
+]
