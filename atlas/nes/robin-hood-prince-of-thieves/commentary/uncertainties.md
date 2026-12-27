@@ -1,0 +1,8 @@
+# Remaining questions
+
+At physical $3C094 in bank 30, CPU $C084 with PRG banks [unknown, unknown, 30, 31], the [single-byte exception](../analysis/d3/handoff.md) records Manual Data with confidence zero. Its meaning remains unknown. [WaitFrame](source/game.asm) returns before the byte and CopyBattleWalls starts immediately after it (lines 13376–13393). NMI already restores registers and exits earlier. The [prior review](../analysis/redirect/r2/handoff.md) identified neither an independent interrupt frame nor a data consumer. A spare RTI and incidental residue both remain plausible.
+
+The seven skipped returns are now static code. No entry or execution is claimed. The return at physical $3BFA5 remains the least certain because the next bytes are partial names. Reopen if evidence places it inside an identifier or delimiter.
+The password table has eighteen full entries. The search bound of nineteen means one extra possible read of code as characters. That operand alone gives no basis for changing the text extent. In pair fourteen the item lists indexed by the password setup accompany party members, as shown by the eleven-byte stride, member lookup and equipment readers. Precise member names and some item effects are undetermined.
+
+The descriptions of packed image-like pools use repeated masks, grid spacing, pointer runs and known consumers reviewed in [the discovery records](../analysis/d1/handoff.md). There is no established common image format across those blocks. Actor state labels describe their use in control flow. Some cutscene identities, individual script effects, resource names and original symbol fragments remain uncertain. Temporary RAM aliases describe the selected mode or caller, with neutral working names retained for shared scratch.

@@ -1,0 +1,295 @@
+{
+  "version": 1,
+  "protocol": "Frames with exact held port 1 inputs, omitted buttons released. * enables Instruction trace (capacity 0) only for that step. Coverage gains in listed order. Each step bounded at 100000000 ticks and 60000 ms. Clear traces and release buttons after snapshot restore. Apply RAM patches in listed order before stepping. Effective banks [4,5,6,7] at saved branch, precise per-fetch contexts in JSON triples [physical file offset, CPU PC, banks].",
+  "milestones": [
+    {
+      "milestone": "Title, team selection, pitching staff, first inning",
+      "status": "visited",
+      "start": "power on",
+      "RAM_hex": null,
+      "frames": "1*,319,3 start,65,4 a,70,4 start,135,4 a,120,4 a,210,400,100",
+      "result": "1P California versus Boston. First at-bat f1439. Save s7 here.",
+      "coverage": [
+        {
+          "id": "reset",
+          "frame": 1,
+          "artificial": false,
+          "newCodeBytes": 27,
+          "aggregateDropped": 0,
+          "detailDropped": 7337
+        }
+      ],
+      "evidence": [
+        "pass1/reset.json",
+        "pass1/batter.png"
+      ]
+    },
+    {
+      "milestone": "Early swing",
+      "status": "visited",
+      "start": "pass1/batter.snap",
+      "RAM_hex": null,
+      "frames": "2*,44,3 a*,30 a",
+      "result": "Leaves ready state 7 for pitch state 8.",
+      "coverage": [
+        {
+          "id": "atbat",
+          "frame": 1441,
+          "artificial": false,
+          "newCodeBytes": 1334,
+          "aggregateDropped": 0,
+          "detailDropped": 19075
+        },
+        {
+          "id": "swing",
+          "frame": 1488,
+          "artificial": false,
+          "newCodeBytes": 126,
+          "aggregateDropped": 0,
+          "detailDropped": 28624
+        }
+      ],
+      "evidence": [
+        "pass1/atbat.json",
+        "pass1/swing.json"
+      ]
+    },
+    {
+      "milestone": "Time and substitutions",
+      "status": "visited",
+      "start": "pass1/batter.snap",
+      "RAM_hex": null,
+      "frames": "3 start*,3,3 a*,15,3 down,3,3 a,30",
+      "result": "TIME and hitter replacement choices visible. Selection attempted.",
+      "coverage": [
+        {
+          "id": "pause",
+          "frame": 1442,
+          "artificial": false,
+          "newCodeBytes": 393,
+          "aggregateDropped": 0,
+          "detailDropped": 28652
+        },
+        {
+          "id": "sub",
+          "frame": 1448,
+          "artificial": false,
+          "newCodeBytes": 62,
+          "aggregateDropped": 0,
+          "detailDropped": 27496
+        }
+      ],
+      "evidence": [
+        "pass1/pause.json",
+        "pass1/sub.json",
+        "pass1/sub.png"
+      ]
+    },
+    {
+      "milestone": "Ninth inning decision",
+      "status": "visited",
+      "start": "pass1/batter.snap",
+      "RAM_hex": {
+        "0114": "09",
+        "0119": "01",
+        "22": "01"
+      },
+      "frames": "3*,205,3*,80,4 start,50",
+      "result": "Game Over on side change. Score displays can disagree with patched totals because individual innings were unchanged.",
+      "coverage": [
+        {
+          "id": "ninth",
+          "frame": 1442,
+          "artificial": true,
+          "newCodeBytes": 1320,
+          "aggregateDropped": 0,
+          "detailDropped": 28445
+        },
+        {
+          "id": "final",
+          "frame": 1650,
+          "artificial": true,
+          "newCodeBytes": 39,
+          "aggregateDropped": 0,
+          "detailDropped": 28720
+        }
+      ],
+      "evidence": [
+        "pass1/ninth.json",
+        "pass1/final.json",
+        "pass1/ninth.png",
+        "pass1/end.png",
+        "pass1/after.png"
+      ]
+    },
+    {
+      "milestone": "Bottom of first and pitching",
+      "status": "visited",
+      "start": "pass1/batter.snap",
+      "RAM_hex": {
+        "22": "01"
+      },
+      "frames": "3*,212,4 down+a*,42 right,24,3 left+a*,55 a",
+      "result": "Pitching as Witt. Windup and pitch state 8, no fielding claim for this window.",
+      "coverage": [
+        {
+          "id": "bottom",
+          "frame": 1442,
+          "artificial": true,
+          "newCodeBytes": 1,
+          "aggregateDropped": 0,
+          "detailDropped": 28445
+        },
+        {
+          "id": "pitch",
+          "frame": 1658,
+          "artificial": true,
+          "newCodeBytes": 137,
+          "aggregateDropped": 0,
+          "detailDropped": 38265
+        },
+        {
+          "id": "field",
+          "frame": 1727,
+          "artificial": true,
+          "newCodeBytes": 104,
+          "aggregateDropped": 0,
+          "detailDropped": 28536
+        }
+      ],
+      "evidence": [
+        "pass1/bottom.json",
+        "pass1/pitch.json",
+        "pass1/field.json",
+        "pass1/bottom.png",
+        "pass1/throw.png",
+        "pass1/field.png"
+      ]
+    },
+    {
+      "milestone": "Finish bottom ninth ahead",
+      "status": "visited",
+      "start": "pass1/batter.snap",
+      "RAM_hex": {
+        "0114": "09",
+        "0118": "01",
+        "0115": "10",
+        "017D": "01",
+        "22": "01",
+        "EC": "08"
+      },
+      "frames": "3*,205,250",
+      "result": "Win count advanced to 9. Game Over visible during countdown.",
+      "coverage": [
+        {
+          "id": "win",
+          "frame": 1442,
+          "artificial": true,
+          "newCodeBytes": 41,
+          "aggregateDropped": 0,
+          "detailDropped": 28446
+        }
+      ],
+      "evidence": [
+        "pass1/win.json",
+        "pass1/win.png",
+        "pass1/later.png"
+      ]
+    },
+    {
+      "milestone": "Last game and season result",
+      "status": "visited",
+      "start": "pass1/batter.snap",
+      "RAM_hex": {
+        "0114": "09",
+        "0118": "01",
+        "0115": "10",
+        "017D": "01",
+        "22": "01",
+        "EC": "08",
+        "E2": "09"
+      },
+      "frames": "3*,510,2*,120,3 start,80",
+      "result": "Sports news shows California wins and final 9W\u20130L record. Start returns to title.",
+      "coverage": [
+        {
+          "id": "season",
+          "frame": 1442,
+          "artificial": true,
+          "newCodeBytes": 0,
+          "aggregateDropped": 0,
+          "detailDropped": 28446
+        },
+        {
+          "id": "series",
+          "frame": 1954,
+          "artificial": true,
+          "newCodeBytes": 17,
+          "aggregateDropped": 0,
+          "detailDropped": 19183
+        }
+      ],
+      "evidence": [
+        "pass1/season.json",
+        "pass1/series.json",
+        "pass1/season.png",
+        "pass1/series.png",
+        "pass1/restart.png"
+      ]
+    },
+    {
+      "milestone": "Strike",
+      "status": "visited",
+      "start": "pass1/batter.snap",
+      "RAM_hex": null,
+      "frames": "78,26 a,50,2 right+b*",
+      "result": "Swing resulted in strike. Strike count 1.",
+      "coverage": [
+        {
+          "id": "play",
+          "frame": 1595,
+          "artificial": false,
+          "newCodeBytes": 65,
+          "aggregateDropped": 0,
+          "detailDropped": 19057
+        }
+      ],
+      "evidence": [
+        "pass1/play.json"
+      ]
+    },
+    {
+      "milestone": "Ball in play and field transition",
+      "status": "visited",
+      "start": "pass1/batter.snap",
+      "RAM_hex": null,
+      "frames": "119,19 a,37,4 up+b*,70 up+b,2 right+a*,75",
+      "result": "Foul down first-base line. Field mode $0A then strike one back at plate.",
+      "coverage": [
+        {
+          "id": "liveball",
+          "frame": 1618,
+          "artificial": false,
+          "newCodeBytes": 3867,
+          "aggregateDropped": 0,
+          "detailDropped": 37196
+        },
+        {
+          "id": "run",
+          "frame": 1690,
+          "artificial": false,
+          "newCodeBytes": 256,
+          "aggregateDropped": 0,
+          "detailDropped": 18812
+        }
+      ],
+      "evidence": [
+        "pass1/liveball.json",
+        "pass1/run.json",
+        "pass1/contact.png",
+        "pass1/run.png",
+        "pass1/call.png"
+      ]
+    }
+  ]
+}

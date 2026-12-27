@@ -1,0 +1,9 @@
+# Gameplay research
+
+No research performed yet. Follow workflow.md's Game familiarization section. Record source URLs, version uncertainty, actionable routes and local confirmation separately.
+
+## Pass 001
+Race America, US NES. Title capture [d1/m3.png](d1/m3.png), 1991 Milton Bradley copyright and North American license [boot](d1/boot.png). Coordinator reports payload CRC A8B0DA56 matches NES-RB-USA at https://nesdir.github.io/mapper1.html and 1992 release at https://www.mobygames.com/game/33421/race-america/releases/ . Revision unspecified. [US manual](https://www.digitpress.com/library/manuals/nes/Alex%20DeMeo%27s%20Race%20America.pdf) pp 4–6 suggests left/right and A or Start on racer count, A for throttle, release A then up/down for gear, steer around oil. Nine legs from Boston through LA, drag and enduro systems. Test via d1/fast.log from m3 (earlier exploratory button/pressed syntax delivered neutral input only). Title Start and racer count Start confirmed at title and choose. No distinct boss expected.
+
+### Runtime checks
+[scenarios.json](scenarios.json) records the replay, including correct NES buttons arrays. Start after a nonempty driver name did not finish naming here. Up then Right then A selected END. Red then blue car showcase animations precede the leg screen. A and Up/steer trials moved the speed display from 0 to 32 mph by [r2](d1/r2.png), without isolating an optimal shift. [Denver](d1/denver.png) confirms leg nine to Los Angeles with 990 miles, [endur](d1/endur.png) shows Hollywood and [mid2](d1/mid2.png) a snowy road. These are RAM-assisted visits. State 7 with $0660=2 shows the summary, 8 and 9 show a trophy and undefeated champion plaque, 10 shows a newspaper. Terminal results forced with synthetic scores, no assertion of earning a title. No built-in shortcut needed.

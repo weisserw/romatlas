@@ -4,7 +4,7 @@ ROMAtlas aims to reverse engineer every Nintendo Entertainment System game relea
 
 Use your own iNES or NES 2.0 image. The 16-byte header can differ as long as the game data after it and the cartridge layout match.
 
-**385 games**
+**409 games**
 
 Each archive contains reverse-engineered metadata for generating a complete, annotated 6502 assembly listing. ROMAtlas verifies that the source rebuilds the original ROM byte for byte. Individual routines and data structures may still have open questions.
 
@@ -49,6 +49,7 @@ Titles are sorted without leading articles.
 - [Air Fortress](air-fortress/README.md)
 - [Airwolf](airwolf/README.md)
 - [Al Unser Jr.'s Turbo Racing](al-unser-jr-turbo-racing/README.md)
+- [Alex DeMeo's Race America](race-america/README.md)
 - [Alfred Chicken](alfred-chicken/README.md)
 - [Alien 3](alien-3/README.md)
 - [All-Pro Basketball](all-pro-basketball/README.md)
@@ -349,6 +350,7 @@ Titles are sorted without leading articles.
 - [Lee Trevino's Fighting Golf](lee-trevino-s-fighting-golf/README.md)
 - [The Legend of Kage](legend-of-kage-the/README.md)
 - [Legendary Wings](legendary-wings/README.md)
+- [Legends of the Diamond](legends-of-the-diamond-the-baseball-championship-game/README.md)
 - [Lemmings](lemmings/README.md)
 - [Lethal Weapon](lethal-weapon/README.md)
 - [Life Force](life-force/README.md)
@@ -396,6 +398,7 @@ Titles are sorted without leading articles.
 - [Monopoly](monopoly/README.md)
 - [Monster Truck Rally](monster-truck-rally/README.md)
 - [Motor City Patrol](motor-city-patrol/README.md)
+- [MTV Remote Control](remote-control/README.md)
 - [Muppet Adventure: Chaos at the Carnival](jim-henson-s-muppet-adventure-chaos-at-the-carnival/README.md)
 - [The Mutant Virus: Crisis in a Computer World!](mutant-virus-the/README.md)
 - [Mystery Quest](mystery-quest/README.md)
@@ -455,9 +458,30 @@ Titles are sorted without leading articles.
 ## Q
 
 - [Q*bert](q-bert/README.md)
+- [Qix](qix/README.md)
 
 ## R
 
+- [R.B.I. Baseball](r-b-i-baseball/README.md)
+- [R.C. Pro-Am](r-c-pro-am/README.md)
+- [R.C. Pro-Am II](r-c-pro-am-ii/README.md)
+- [Racket Attack](racket-attack/README.md)
+- [Rad Racer](rad-racer/README.md)
+- [Rad Racer II](rad-racer-2/README.md)
+- [Raid on Bungeling Bay](raid-on-bungeling-bay/README.md)
+- [Rainbow Islands](rainbow-islands-the-story-of-bubble-bobble-2/README.md)
+- [Rally Bike](rally-bike/README.md)
+- [Rambo](rambo/README.md)
+- [Rampage](rampage/README.md)
+- [Rampart](rampart/README.md)
+- [Renegade](renegade/README.md)
+- [Rescue: The Embassy Mission](rescue-the-embassy-mission/README.md)
+- [Ring King](ring-king/README.md)
+- [River City Ransom](river-city-ransom/README.md)
+- [RoadBlasters](roadblasters/README.md)
+- [Robin Hood: Prince of Thieves](robin-hood-prince-of-thieves/README.md)
+- [RoboCop 2](robocop-2/README.md)
+- [RoboWarrior](robo-warrior/README.md)
 - [Rygar](rygar/README.md)
 
 [Browse all platforms](../README.md) · [ROMAtlas home](../../README.md)

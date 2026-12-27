@@ -1,0 +1,9 @@
+# Round 2 disassembly · pass-002
+
+The user authorized a manual generic data exception solely for the terminal pass-001 residual. I checked that the input ROM hash and size matched the internal state, which matched both current and pass-001 maps byte for byte. Marking each physical byte of every non-Unknown region in a 262160-byte array and grouping uncovered runs gave exactly `[[128704, 1]]` in decimal offset and length, within the ten-byte limit. Physical [128704, 128705) includes the header in its addressing. This is $1F6C0, PRG bank 15, CPU $F6B0 under [null, null, 14, 15].
+
+The [prior review](redirect/r01-text/review.md) accounts for four called return hooks before this byte. The printable path calls $F6B1 directly. The intervening byte could encode another return stub or be spare data. Meaning, code versus data and reachability remain unresolved. [Lead](leads.json) text-return-f6b0 stays blocked. No gameplay, research or lead retry occurred.
+
+After map.load and validation, map.annotate added region 547 as unlabeled Data with Manual provenance and confidence 0.0 to reflect the absence of structural proof. All 546 prior regions compare equal. The map now covers 262160 bytes with no gaps. Evidence supports 262159 bytes (18324 code and 243835 data). One user-authorized exception accounts for the remaining mapped byte. The 5074 observed code bytes, 104 labels and all counts outside PRG 15 remain unchanged.
+
+map.validate, map.save and map.export succeeded. The configured validator accepted the saved state and exported map. [Checkpoint verification](pass-002-verification.json) confirms a byte-identical rebuild. State, current and [pass-002](../maps/pass-002.json) have SHA-256 `0a6703a54b21499eb2a0db4c7f945ae7d3c773fecb23467f985647f330148f09`. ROM SHA-256 remains `9ead7cf790212da63eb649e9d733b33e3e694f1f6a89b8435a101fc57b8b9ff0`. Next phase should retain the uncertainty in commentary.

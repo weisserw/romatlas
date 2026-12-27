@@ -1,0 +1,3 @@
+# Redirect 1 at pass-001
+
+Read the portable regions and ROM independently of the pass-001 worklist. Check instruction views, direct targets under each bank, possible fallthroughs into non-code, indirect directory targets and stack-reader boundaries. Reconcile exceptions with dispatch consumers, NMI saves and source. An unexplained entry or conflicting stream extent warrants a lead. For request 37 test whether the linked commands refer to it and whether the independent last stream parses to the nonuniform edge. For field event six trace producers through display and duration use. Check for other concrete questions against prior progression and readability scope. Scratch 3.4 MiB and 21 GiB free at start.

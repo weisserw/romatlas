@@ -1,0 +1,557 @@
+[
+  {
+    "milestone": "boot",
+    "status": "visited",
+    "observed": "Title and mapper initialization",
+    "base": null,
+    "patch_ram_hex": {},
+    "artificial": false,
+    "route": "12/128",
+    "trace_windows": [
+      0
+    ],
+    "final_banks": [
+      6,
+      1,
+      6,
+      7
+    ],
+    "unique_rom_pcs": 252,
+    "new_rom_pcs": 252,
+    "evidence": [
+      "d1/boot.json",
+      "d1/boot.png",
+      "investigation.md"
+    ],
+    "protocol": "Reset, port 1, snapshots by milestone. Restore base before patch. Slash separates windows numbered from zero. Space separates steps. Decimal frames, optional comma and all held buttons (a A, b B, s Start, z Select, u Up, D Down, L Left, R Right). Omission releases all. Reassert each step. Each step max 100000000 ticks, timeout 90000 ms. Clear trace each milestone, enable only listed windows, capacity 0. New PCs counted in ledger order. RAM edits via emulator.memory.write space ram, single byte. See d1/fast.py."
+  },
+  {
+    "milestone": "menu",
+    "status": "attempted",
+    "observed": "Rejected single-button input form, title only",
+    "base": "boot",
+    "patch_ram_hex": {},
+    "artificial": false,
+    "route": "6/68",
+    "trace_windows": [
+      0
+    ],
+    "final_banks": [
+      6,
+      1,
+      6,
+      7
+    ],
+    "unique_rom_pcs": 94,
+    "new_rom_pcs": 29,
+    "evidence": [
+      "d1/menu.json",
+      "d1/menu.png",
+      "investigation.md"
+    ]
+  },
+  {
+    "milestone": "start",
+    "status": "attempted",
+    "observed": "Rejected single-button input form, title only",
+    "base": "menu",
+    "patch_ram_hex": {},
+    "artificial": false,
+    "route": "5/120",
+    "trace_windows": [
+      0
+    ],
+    "final_banks": [
+      6,
+      1,
+      6,
+      7
+    ],
+    "unique_rom_pcs": 94,
+    "new_rom_pcs": 0,
+    "evidence": [
+      "d1/start.json",
+      "d1/start.png",
+      "investigation.md"
+    ]
+  },
+  {
+    "milestone": "race",
+    "status": "attempted",
+    "observed": "Rejected single-button input form, title only",
+    "base": "start",
+    "patch_ram_hex": {},
+    "artificial": false,
+    "route": "180/5",
+    "trace_windows": [
+      1
+    ],
+    "final_banks": [
+      6,
+      1,
+      6,
+      7
+    ],
+    "unique_rom_pcs": 94,
+    "new_rom_pcs": 0,
+    "evidence": [
+      "d1/race.json",
+      "d1/race.png",
+      "investigation.md"
+    ]
+  },
+  {
+    "milestone": "map1",
+    "status": "attempted",
+    "observed": "Rejected single-button input form, title only",
+    "base": "race",
+    "patch_ram_hex": {},
+    "artificial": false,
+    "route": "6/60",
+    "trace_windows": [
+      0
+    ],
+    "final_banks": [
+      6,
+      1,
+      6,
+      7
+    ],
+    "unique_rom_pcs": 94,
+    "new_rom_pcs": 0,
+    "evidence": [
+      "d1/map1.json",
+      "d1/map1.png",
+      "investigation.md"
+    ]
+  },
+  {
+    "milestone": "music",
+    "status": "attempted",
+    "observed": "Rejected single-button input form, title only",
+    "base": "map1",
+    "patch_ram_hex": {},
+    "artificial": false,
+    "route": "6 20 6/110",
+    "trace_windows": [],
+    "final_banks": [
+      6,
+      1,
+      6,
+      7
+    ],
+    "unique_rom_pcs": 0,
+    "new_rom_pcs": 0,
+    "evidence": [
+      "d1/music.json",
+      "d1/music.png",
+      "investigation.md"
+    ]
+  },
+  {
+    "milestone": "course",
+    "status": "visited",
+    "observed": "Stage 1 Key West course screen with music menu",
+    "base": "boot",
+    "patch_ram_hex": {},
+    "artificial": false,
+    "route": "6,s/70",
+    "trace_windows": [
+      0
+    ],
+    "final_banks": [
+      0,
+      1,
+      6,
+      7
+    ],
+    "unique_rom_pcs": 141,
+    "new_rom_pcs": 34,
+    "evidence": [
+      "d1/course.json",
+      "d1/course.png",
+      "investigation.md"
+    ]
+  },
+  {
+    "milestone": "drive",
+    "status": "visited",
+    "observed": "Select changes $0B to 1, Start and accelerate through lights to daylight driving",
+    "base": "course",
+    "patch_ram_hex": {},
+    "artificial": false,
+    "route": "6,z 10 6,s 56/7/220,a/4,a",
+    "trace_windows": [
+      1,
+      3
+    ],
+    "final_banks": [
+      0,
+      1,
+      6,
+      7
+    ],
+    "unique_rom_pcs": 1873,
+    "new_rom_pcs": 1799,
+    "evidence": [
+      "d1/drive.json",
+      "d1/drive.png",
+      "investigation.md"
+    ]
+  },
+  {
+    "milestone": "turn",
+    "status": "visited",
+    "observed": "Steer right then left and brake, visible tire smoke",
+    "base": "drive",
+    "patch_ram_hex": {},
+    "artificial": false,
+    "route": "84,aR/3,aR/72,aL/3,bL",
+    "trace_windows": [
+      1,
+      3
+    ],
+    "final_banks": [
+      0,
+      1,
+      6,
+      7
+    ],
+    "unique_rom_pcs": 2418,
+    "new_rom_pcs": 610,
+    "evidence": [
+      "d1/turn.json",
+      "d1/turn.png",
+      "investigation.md"
+    ]
+  },
+  {
+    "milestone": "paused",
+    "status": "visited",
+    "observed": "Pause and resume, sampled $F3DF and $F3E5 then race loop",
+    "base": "turn",
+    "patch_ram_hex": {},
+    "artificial": false,
+    "route": "5,s/10/4,s/30",
+    "trace_windows": [
+      0,
+      2
+    ],
+    "final_banks": [
+      0,
+      1,
+      6,
+      7
+    ],
+    "unique_rom_pcs": 2208,
+    "new_rom_pcs": 114,
+    "evidence": [
+      "d1/paused.json",
+      "d1/paused.png",
+      "investigation.md"
+    ]
+  },
+  {
+    "milestone": "final",
+    "status": "visited",
+    "observed": "Stage 8 Bay Bridge via manual selector, $0A=7",
+    "base": "boot",
+    "patch_ram_hex": {},
+    "artificial": false,
+    "route": "2,b 2 2,b 2 2,b 2 2,b 2 2,b 2 2,b 2 2,b 2 6,Lus 64/3",
+    "trace_windows": [
+      1
+    ],
+    "final_banks": [
+      0,
+      1,
+      6,
+      7
+    ],
+    "unique_rom_pcs": 180,
+    "new_rom_pcs": 63,
+    "evidence": [
+      "d1/final.json",
+      "d1/final.png",
+      "investigation.md"
+    ]
+  },
+  {
+    "milestone": "lastdrive",
+    "status": "visited",
+    "observed": "Bay Bridge skyline and running race timer after countdown",
+    "base": "final",
+    "patch_ram_hex": {},
+    "artificial": false,
+    "route": "6,s 80/3/235,aD/4,aR",
+    "trace_windows": [
+      1,
+      3
+    ],
+    "final_banks": [
+      0,
+      1,
+      6,
+      7
+    ],
+    "unique_rom_pcs": 1859,
+    "new_rom_pcs": 30,
+    "evidence": [
+      "d1/lastdrive.json",
+      "d1/lastdrive.png",
+      "investigation.md"
+    ]
+  },
+  {
+    "milestone": "goal",
+    "status": "visited",
+    "observed": "Stage 8 finish, fetches $F3F6 and $F439, stationary car",
+    "base": "lastdrive",
+    "patch_ram_hex": {
+      "$4C": "$01",
+      "$5F": "$00"
+    },
+    "artificial": true,
+    "route": "6/240/4",
+    "trace_windows": [
+      0,
+      2
+    ],
+    "final_banks": [
+      0,
+      1,
+      6,
+      7
+    ],
+    "unique_rom_pcs": 2049,
+    "new_rom_pcs": 151,
+    "evidence": [
+      "d1/goal.json",
+      "d1/goal.png",
+      "investigation.md"
+    ]
+  },
+  {
+    "milestone": "end",
+    "status": "visited",
+    "observed": "Ending, $0E=1 and fetches $F495 and $FA00, Congratulations",
+    "base": "goal",
+    "patch_ram_hex": {},
+    "artificial": true,
+    "route": "300/5",
+    "trace_windows": [
+      1
+    ],
+    "final_banks": [
+      0,
+      1,
+      6,
+      7
+    ],
+    "unique_rom_pcs": 1356,
+    "new_rom_pcs": 126,
+    "evidence": [
+      "d1/end.json",
+      "d1/end.png",
+      "investigation.md"
+    ]
+  },
+  {
+    "milestone": "credits",
+    "status": "visited",
+    "observed": "Credits loop continues with moving sunset, fetches $F495 and $FA00",
+    "base": "end",
+    "patch_ram_hex": {},
+    "artificial": true,
+    "route": "180,a/6",
+    "trace_windows": [
+      1
+    ],
+    "final_banks": [
+      0,
+      1,
+      6,
+      7
+    ],
+    "unique_rom_pcs": 1380,
+    "new_rom_pcs": 4,
+    "evidence": [
+      "d1/credits.json",
+      "d1/credits.png",
+      "investigation.md"
+    ]
+  },
+  {
+    "milestone": "timeout",
+    "status": "visited",
+    "observed": "Timeout path enters $F4AE then returns to course overview",
+    "base": "turn",
+    "patch_ram_hex": {
+      "$3A": "$01",
+      "$5F": "$00"
+    },
+    "artificial": true,
+    "route": "7/205/4",
+    "trace_windows": [
+      0,
+      2
+    ],
+    "final_banks": [
+      0,
+      1,
+      6,
+      7
+    ],
+    "unique_rom_pcs": 2251,
+    "new_rom_pcs": 100,
+    "evidence": [
+      "d1/timeout.json",
+      "d1/timeout.png",
+      "investigation.md"
+    ]
+  },
+  {
+    "milestone": "practice",
+    "status": "visited",
+    "observed": "Stage 5 Las Vegas Blvd. via artificial B count, $0A=4 and $0F=8",
+    "base": "boot",
+    "patch_ram_hex": {
+      "$12": "$0C"
+    },
+    "artificial": true,
+    "route": "6,Lus 75/4",
+    "trace_windows": [
+      1
+    ],
+    "final_banks": [
+      0,
+      1,
+      6,
+      7
+    ],
+    "unique_rom_pcs": 180,
+    "new_rom_pcs": 0,
+    "evidence": [
+      "d1/practice.json",
+      "d1/practice.png",
+      "investigation.md"
+    ]
+  },
+  {
+    "milestone": "night",
+    "status": "visited",
+    "observed": "Midnight Practice, dark race with running clock",
+    "base": "practice",
+    "patch_ram_hex": {},
+    "artificial": true,
+    "route": "6,s 300,a/4,aL",
+    "trace_windows": [
+      1
+    ],
+    "final_banks": [
+      0,
+      1,
+      6,
+      7
+    ],
+    "unique_rom_pcs": 1875,
+    "new_rom_pcs": 82,
+    "evidence": [
+      "d1/night.json",
+      "d1/night.png",
+      "investigation.md"
+    ]
+  },
+  {
+    "milestone": "Bosses",
+    "status": "unavailable",
+    "observed": "Eight-course timed racing loop with checkpoint, timeout and finish branches. No boss system identified.",
+    "evidence": [
+      "investigation.md"
+    ]
+  },
+  {
+    "milestone": "Other stages and later individual credit cards",
+    "status": "deferred",
+    "observed": "Shared stage setup and looping ending already sampled. Remaining courses 2-4 and 6-7 select distinct data through same engine. No full unassisted race win claimed.",
+    "evidence": [
+      "investigation.md"
+    ]
+  },
+  {
+    "milestone": "marker",
+    "status": "visited",
+    "observed": "Stage 8 segment 27 marker becomes pending",
+    "base": "lastdrive",
+    "patch_ram_hex": {
+      "$39": "$1B",
+      "$67": "$1F"
+    },
+    "artificial": true,
+    "route": "5,a",
+    "trace_windows": [
+      0
+    ],
+    "final_banks": [
+      0,
+      1,
+      6,
+      7
+    ],
+    "evidence": [
+      "redirect/r1/marker.json",
+      "redirect/r1/marker.png",
+      "redirect/r1/README.md"
+    ]
+  },
+  {
+    "milestone": "bonus",
+    "status": "visited",
+    "observed": "Stage 8 first checkpoint awards 40 seconds, clock now 1 min 17 s",
+    "base": "marker",
+    "patch_ram_hex": {
+      "$67": "$13"
+    },
+    "artificial": true,
+    "route": "5,a",
+    "trace_windows": [
+      0
+    ],
+    "final_banks": [
+      0,
+      1,
+      6,
+      7
+    ],
+    "evidence": [
+      "redirect/r1/bonus.json",
+      "redirect/r1/bonus.png",
+      "redirect/r1/README.md"
+    ]
+  },
+  {
+    "milestone": "card",
+    "status": "visited",
+    "observed": "Final credit card THE END held, ending mode two",
+    "base": "end",
+    "patch_ram_hex": {
+      "$39": "$30"
+    },
+    "artificial": true,
+    "route": "5",
+    "trace_windows": [
+      0
+    ],
+    "final_banks": [
+      0,
+      1,
+      6,
+      7
+    ],
+    "evidence": [
+      "redirect/r1/card.json",
+      "redirect/r1/card.png",
+      "redirect/r1/README.md"
+    ]
+  }
+]

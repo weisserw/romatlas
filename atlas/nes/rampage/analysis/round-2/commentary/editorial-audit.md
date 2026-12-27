@@ -1,0 +1,7 @@
+# Final editorial review of pass-002
+
+Accepted the current-source review with one explained unknown. The round 2 range check matched 29,985 instruction starts and the full physical span. All 1,882 units had matching labels and source positions. All 1,372 regions include review summaries. The single unclassified byte at file $1C20E is explicitly emitted and explained at game.asm line 28271.
+
+Retained the first pass's routine reviews after checking the physical migration. Checked the day directory and record widths, decimal score carry, player dispatch stack, collapse updates, command table and fixed-bank crossing. The title branches distinguish the demo from interactive play. The five changed intervals distinguish static structure from actual entry. In particular the alternate player jump requires a saved pointer and cannot be reached through the nearby warning return. The extra strip return and skipped NOPs have mechanical explanations without an asserted caller or timing effect.
+
+Checked symbolic memory operands and searched definitions including suffixes for address-derived names. Numeric mode values, ordinals and field counts describe choices and layout. Exact object identities, effects and some reused workspace roles remain uncertain as detailed in [uncertainties](uncertainties.md). No known outstanding classified-source review gaps. See [audit](audit.json) for inventory and rebuild results. Editorial acceptance does not resolve the structural ambiguity.

@@ -1,0 +1,7 @@
+# Commentary uncertainties
+
+R1-RTS-sound remains unresolved at physical 0x10434, CPU $8424 with PRG banks [8,9,14,15]. The manual Data entry reflects a user exception only. The [driver comparison](../analysis/redirect/r2-envelope/review.md) supports the preceding return. The phase table cannot select the second byte and the reset call starts one byte later. Neither a spare return nor a spacer has independent support. See [the boundary note](source/game.asm#L14923). Revisit on an independent consumer or a comparable pair of anchored returns.
+
+The roof and reserve returns now have static structural support. Neither has a known caller. RestartViaResetVector assumes bit 7 set for a serial reset. The source explains the other case. No new execution is inferred.
+
+Page names identify local program groups, not original author symbols. The names for the two ordinary stage counters intentionally leave their collectible meanings open. The moving-platform alternate table operands in the second program overlap a contact routine. No interpretation as a separate data block follows. The firing instruction in the boss reads the preceding pose with a biased base. The call paths into independent helpers and physical execution of boot replicas remain uncertain. Resource tails after the largest map-selected tile group remain data without a specific assignment. CHR pattern counts include blank and duplicate tiles and cannot establish display usage.

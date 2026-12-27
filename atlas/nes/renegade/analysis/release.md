@@ -1,0 +1,5 @@
+# Renegade on the US NES
+
+The title screen identifies Renegade and bears a 1987 Taito America copyright. The US release year is 1988. Both the [MobyGames NES release history](https://www.mobygames.com/game/15682/renegade/releases/nes/) and the [North American licensed game list](https://vgstats.blogspot.com/2008/01/list-of-officially-licensed-nes-games.html) list January 1988. The [NES manual, page 6](https://www.digitpress.com/library/manuals/nes/Renegade.pdf#page=6) explains how facing changes the punch and back kick buttons. See [gameplay notes](gameplay.md) for local experiments.
+
+Pass-003 cross-check of the US NES release agrees with the January 1988 entry for NES-RG in [GameFAQs release details](https://gamefaqs.gamespot.com/nes/587564-renegade/data). [Nintendo Life](https://www.nintendolife.com/games/nes/renegade) identifies the beat 'em up genre. The [controller diagram and instructions](https://www.retrogames.cz/manualy/NES/NintendoNESRenegade.pdf#page=6) confirm that facing left reverses the two attacks.

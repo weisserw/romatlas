@@ -1,0 +1,162 @@
+[
+  {
+    "milestone": "Title",
+    "status": "visited",
+    "route": "Reset, neutral to frame 1151. First 150-frame traced request timed out at frame 95, cycle 2853598. Disable tracing and advance to absolute frame 1151. Early button/pressed trials effectively neutral (NES-01).",
+    "result": "Intro, license, New Game. Clean d1/title.snapshot, [28,29,30,31].",
+    "evidence": [
+      "d1/t4.png",
+      "d1/boot.obs"
+    ],
+    "unique_opcode_starts": 1667,
+    "additional_starts_in_checklist_order": 1667,
+    "conventions": "Frame numbers decimal. Each step uses emulator.input complete port 1 buttons (neutral = []), emulator.step unit frame max_operations 100000000 timeout_ms 120000. Trace capacity zero enabled in brackets and during boot window only. Clear trace on snapshot restore and reassert buttons. .obs holds summary and contextual opcode roots [file offset, CPU address, effective 8 KiB banks]. Detail dropped by design, no aggregate loss. All patches via emulator.memory.write in ram and PC via emulator.registers.set. Each branch starts fresh. ready = restore clean p4, $34=29 $33=7 neutral4 then save. trial = A6 neutral154 [right+A3] right+A41 neutral5 B5 left45. All branches with edits artificial. $ addresses and tile arrays hex, scalar patch values decimal unless prefixed."
+  },
+  {
+    "milestone": "New Game and prison",
+    "status": "visited",
+    "route": "Title, Start5 neutral235 [A3] then 9 \u00d7 (A10 neutral10) to newb. From there [up+A4] up+A60 Start3 neutral89. Separate restore of newb and Select4 neutral74.",
+    "result": "Jerusalem opening, controllable cell HP100, rescue dialogue. Select left prison visible.",
+    "evidence": [
+      "d1/new.png",
+      "d1/newb.png",
+      "d1/menu.png",
+      "d1/new.obs",
+      "d1/prison.obs"
+    ],
+    "unique_opcode_starts": 2104,
+    "additional_starts_in_checklist_order": 1584
+  },
+  {
+    "milestone": "Password keyboard",
+    "status": "visited",
+    "route": "Title, 8 \u00d7 (A2 neutral2), 8 \u00d7 (B2 neutral2), neutral80.",
+    "result": "Frame 1295 p4 in [6,7,30,31]. Clean d1/titleentry.snapshot.",
+    "evidence": [
+      "d1/p4.png"
+    ],
+    "unique_opcode_starts": 0,
+    "additional_starts_in_checklist_order": 0
+  },
+  {
+    "milestone": "Cursor overwrite",
+    "status": "attempted",
+    "route": "p4, set $34=29 and WEDDING tiles, [A3] neutral135. Separate ready+CASTLEIN without stack patch then trial.",
+    "result": "Blink restored FF into first or last slot. Remedied by ready and stack patch as needed.",
+    "evidence": [
+      "d1/wed.png",
+      "d1/route16.png",
+      "d1/wedding.obs",
+      "d1/route16.obs"
+    ],
+    "unique_opcode_starts": 768,
+    "additional_starts_in_checklist_order": 101
+  },
+  {
+    "milestone": "CHASE",
+    "status": "visited",
+    "route": "ready, $780..787=e7 ec e5 f7 e9 ff ff ff, trial.",
+    "result": "Mounted movement, scrolling and HP100.",
+    "evidence": [
+      "d1/route4.png",
+      "d1/route4b.png",
+      "d1/route4.obs"
+    ],
+    "unique_opcode_starts": 1836,
+    "additional_starts_in_checklist_order": 104
+  },
+  {
+    "milestone": "CELTS",
+    "status": "visited",
+    "route": "ready, $780..787=e7 e9 f0 f8 f7 ff ff ff, trial.",
+    "result": "Forest conversation with Duncan.",
+    "evidence": [
+      "d1/route13.png",
+      "d1/route13b.png",
+      "d1/route13.obs"
+    ],
+    "unique_opcode_starts": 460,
+    "additional_starts_in_checklist_order": 269
+  },
+  {
+    "milestone": "CASTLEIN",
+    "status": "visited",
+    "route": "ready, $780..787=e7 e5 f7 f8 f0 e9 ed f2, $1F9=F2, trial.",
+    "result": "Castle interior and dialogue.",
+    "evidence": [
+      "d1/visit16.png",
+      "d1/visit16b.png",
+      "d1/visit16.obs"
+    ],
+    "unique_opcode_starts": 506,
+    "additional_starts_in_checklist_order": 53
+  },
+  {
+    "milestone": "LOCKSLEY",
+    "status": "visited",
+    "route": "ready, $780..787=f0 f3 e7 ef f7 f0 e9 fd, $1F9=FD, trial.",
+    "result": "Road and rock barrier.",
+    "evidence": [
+      "d1/visit2.png",
+      "d1/visit2b.png",
+      "d1/visit2.obs"
+    ],
+    "unique_opcode_starts": 496,
+    "additional_starts_in_checklist_order": 1
+  },
+  {
+    "milestone": "BOAR",
+    "status": "visited",
+    "route": "ready, $780..787=e6 f3 e5 f6 ff ff ff ff, $1F9=FF, trial.",
+    "result": "Forest portrait and request for help.",
+    "evidence": [
+      "d1/visit6.png",
+      "d1/visit6b.png",
+      "d1/visit6.obs"
+    ],
+    "unique_opcode_starts": 413,
+    "additional_starts_in_checklist_order": 203
+  },
+  {
+    "milestone": "Wedding and ending",
+    "status": "visited",
+    "route": "ready, $780..787=fb e9 e8 e8 ed f2 eb ff, A6 neutral125 A4 neutral186. 36 \u00d7 (A6 neutral6), 22 \u00d7 (A5 neutral5), neutral600 [neutral2].",
+    "result": "Wedding caption, ceremony, kiss and final message at frame 2872. Final text in [8,9,30,31].",
+    "evidence": [
+      "d1/wed3.png",
+      "d1/wed4.png",
+      "d1/wed5.png",
+      "d1/wed6.png",
+      "d1/finale.obs"
+    ],
+    "unique_opcode_starts": 169,
+    "additional_starts_in_checklist_order": 0
+  },
+  {
+    "milestone": "Duel",
+    "status": "visited",
+    "route": "Title, RAM $8C=6 $604=64, PC=$BBDA, neutral120 [right+A4] right+A80 left+B48 [right+B5] right+A67.",
+    "result": "Castle sword fight in [20,21,30,31]. Selector 6 accepted by $BB8F. Combatants moved. Identity of opponent unconfirmed.",
+    "evidence": [
+      "d1/duelb.png",
+      "d1/duelc.png",
+      "d1/duel.obs",
+      "d1/duel2.obs"
+    ],
+    "unique_opcode_starts": 1327,
+    "additional_starts_in_checklist_order": 869
+  },
+  {
+    "milestone": "Battle",
+    "status": "visited",
+    "route": "Title, RAM $604=64, PC=$BAF4, neutral188 [right+A5] right+A35 down+B43.",
+    "result": "Multiple moving units at waterfall in [26,27,30,31].",
+    "evidence": [
+      "d1/mass.png",
+      "d1/mass2.png",
+      "d1/mass.obs"
+    ],
+    "unique_opcode_starts": 1325,
+    "additional_starts_in_checklist_order": 572
+  }
+]

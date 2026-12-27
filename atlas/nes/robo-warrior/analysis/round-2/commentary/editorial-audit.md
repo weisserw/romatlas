@@ -1,0 +1,10 @@
+# Pass-002 final editorial acceptance
+
+Accepted the current listing with 915 reviewed regions and 1,400 reviewed units. The [carry checks](carry.py) and unchanged source boundaries support reuse of the prior review. The [inventory](review.json) retains the full scaffold. No classified range awaits commentary.
+
+* Scanned 2,929 label and assignment definitions across the assembly and include. None contains digits. Checked apparent hexadecimal endings such as Piece, Head and Speed in context. No address suffixes found. No non-immediate instruction operand retained a raw hexadecimal address. The only unit names outside the symbol set are Separator and Unresolved boundary.
+* Traced the [frame dispatch](source/game.asm#L23234), all four drawing loops and their clipping branches. A clipped X reaches the tile skip directly. A drawn part reaches the counter after both skips. The initial skip remains static. Named the packed sign, extension, offset and flip masks and distinguished the paths retaining priority from those keeping only the palette. EmitSprite advances X through a single buffer, so its four stores now use the buffer alias. Fixed-field accesses still use individual OAM names.
+* Checked [blast timing](source/game.asm#L6278) against UpdateBombs and corrected a claim that contact was latched. Tick three arms the test without checking coordinates. Tick four consumes it. DestroyBossPart borrows the bomb coordinate pair for an effect. RestoreBombSlot falls through to HalfBombPosition to rebuild that pair before scanning further. Updated the affected summaries in place.
+* Verified the two seven-element groups against their indexed loads. The scan ends at $BD8A and the arrays begin at $BD8C. [R002](../analysis/redirect/r02-boundary/review.md) remains unresolved at physical $13D9B in [8,9,14,15]. Retained the earlier [consumer and format limits](uncertainties.md) for panel data, graphics and sound.
+
+[Audit](audit.json) passed. Fresh [verification](verification.json) matched all 131,088 bytes and the [reading copy](reading-after.asm) was refreshed. Classification remains incomplete.

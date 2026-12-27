@@ -1,0 +1,1687 @@
+{
+  "format": "romatlas-nes-map",
+  "version": 1,
+  "image_sha256": "577ceb8c441276aee3aec3f86a0592c84d57e2f97675dd84b07fd06dc4a3b213",
+  "image_size": 24592,
+  "regions": [
+    {
+      "id": 1,
+      "offset": 0,
+      "length": 16,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "CartridgeHeader",
+      "comment": "iNES signature, one PRG unit and one CHR unit. Vertical mirroring, mapper zero, no trainer. Inspected sizes account for the whole file.",
+      "evidence": "iNES signature, one PRG unit and one CHR unit. Vertical mirroring, mapper zero, no trainer. Inspected sizes account for the whole file.",
+      "views": []
+    },
+    {
+      "id": 2,
+      "offset": 16400,
+      "length": 5184,
+      "kind": "Image",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "SpriteAndTitlePatterns",
+      "comment": "Fixed CHR at PPU $0000 through $143F. Paired 8-byte bitplanes, including 68 title glyph tiles selected by C73B-C75E from pattern table one.",
+      "evidence": "Fixed CHR at PPU $0000 through $143F. Paired 8-byte bitplanes, including 68 title glyph tiles selected by C73B-C75E from pattern table one.",
+      "views": []
+    },
+    {
+      "id": 3,
+      "offset": 21584,
+      "length": 136,
+      "kind": "Text",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "TitleCredits",
+      "comment": "C67D sets PPU $1440 and buffers a page to $0700. C53F interprets these tile IDs and high-bit blank runs until zero. Title screen matches.",
+      "evidence": "C67D sets PPU $1440 and buffers a page to $0700. C53F interprets these tile IDs and high-bit blank runs until zero. Title screen matches.",
+      "views": []
+    },
+    {
+      "id": 4,
+      "offset": 21720,
+      "length": 312,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "BlankPatternArea",
+      "comment": "Uniform zero after the title terminator up to the first font tile at PPU $1600. Includes bytes in the C67D copy beyond the string.",
+      "evidence": "Uniform zero after the title terminator up to the first font tile at PPU $1600. Includes bytes in the C67D copy beyond the string.",
+      "views": []
+    },
+    {
+      "id": 5,
+      "offset": 22032,
+      "length": 2560,
+      "kind": "Image",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "FontAndTerrainPatterns",
+      "comment": "Fixed CHR starting at background tile $60. Letter shapes in the low planes match title tile IDs, followed by HUD and terrain patterns.",
+      "evidence": "Fixed CHR starting at background tile $60. Letter shapes in the low planes match title tile IDs, followed by HUD and terrain patterns.",
+      "views": []
+    },
+    {
+      "id": 6,
+      "offset": 16,
+      "length": 10,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "NROM vector flow from C000, C04C or C2C0, including direct calls and branch joins. Static control flow in $C000 mirror with embedded tables excluded. Execution varies by state.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 49152,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "offset": 26,
+      "length": 40,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "PaletteColors",
+      "comment": "C4BC/C4C9/C4D6 choose colors from this low-valued set for $3F00 via C006. D6E0 also indexes the tail.",
+      "evidence": "C4BC/C4C9/C4D6 choose colors from this low-valued set for $3F00 via C006. D6E0 also indexes the tail.",
+      "views": []
+    },
+    {
+      "id": 8,
+      "offset": 66,
+      "length": 810,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "NROM vector flow from C000, C04C or C2C0, including direct calls and branch joins. Static control flow in $C000 mirror with embedded tables excluded. Execution varies by state.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 49202,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "offset": 876,
+      "length": 134,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "SoundSequences",
+      "comment": "C342/C347 select period word halves. Repeating note, rhythm and effect streams are indexed at C1D1/C1FA/C1FF/C25D/C2A7 into the APU logic.",
+      "evidence": "C342/C347 select period word halves. Repeating note, rhythm and effect streams are indexed at C1D1/C1FA/C1FF/C25D/C2A7 into the APU logic.",
+      "views": []
+    },
+    {
+      "id": 10,
+      "offset": 1010,
+      "length": 579,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "NROM vector flow from C000, C04C or C2C0, including direct calls and branch joins. Static control flow in $C000 mirror with embedded tables excluded. Execution varies by state.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 50146,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "offset": 1589,
+      "length": 88,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "CompositeSpriteParts",
+      "comment": "C600/C60A/C614/C61E combine offsets, tile IDs and reflection attributes for OAM shadow $0700.",
+      "evidence": "C600/C60A/C614/C61E combine offsets, tile IDs and reflection attributes for OAM shadow $0700.",
+      "views": []
+    },
+    {
+      "id": 12,
+      "offset": 1677,
+      "length": 45,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "NROM vector flow from C000, C04C or C2C0, including direct calls and branch joins. Static control flow in $C000 mirror with embedded tables excluded. Execution varies by state.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 50813,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "offset": 1722,
+      "length": 18,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "TitleTileRuns",
+      "comment": "C73D-C75E reads six address-high/address-low/count triples. Lengths total 68, ending at tile $43.",
+      "evidence": "C73D-C75E reads six address-high/address-low/count triples. Lengths total 68, ending at tile $43.",
+      "views": []
+    },
+    {
+      "id": 14,
+      "offset": 1740,
+      "length": 39,
+      "kind": "Text",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "LegacyTitleText",
+      "comment": "Text in C53F format with high-bit spacing and two zero terminators. Attribution matches the title, selection unresolved.",
+      "evidence": "Text in C53F format with high-bit spacing and two zero terminators. Attribution matches the title, selection unresolved.",
+      "views": []
+    },
+    {
+      "id": 15,
+      "offset": 1779,
+      "length": 151,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "NROM vector flow from C000, C04C or C2C0, including direct calls and branch joins. Static control flow in $C000 mirror with embedded tables excluded. Execution varies by state.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 50915,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "offset": 1930,
+      "length": 3,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.87,
+      "label": "PrintTitleThenPoll",
+      "comment": "",
+      "evidence": "Single JSR C53F bracketed by C779 RTS and C77D menu entry. With a prepared $4E string and PPU cursor it prints to the terminator, leaving exactly the pointer C783 can advance via C539. Same printer is tail-called at C6A7. Direct title path jumps around this optional entry. No caller asserted.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 51066,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "offset": 1933,
+      "length": 371,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "NROM vector flow from C000, C04C or C2C0, including direct calls and branch joins. Static control flow in $C000 mirror with embedded tables excluded. Execution varies by state.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 51069,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "offset": 2304,
+      "length": 11,
+      "kind": "Text",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "GameOverText",
+      "comment": "C8D7 points $4E to this terminated tile string and C94D displays it.",
+      "evidence": "C8D7 points $4E to this terminated tile string and C94D displays it.",
+      "views": []
+    },
+    {
+      "id": 19,
+      "offset": 2315,
+      "length": 116,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "NROM vector flow from C000, C04C or C2C0, including direct calls and branch joins. Static control flow in $C000 mirror with embedded tables excluded. Execution varies by state.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 51451,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "offset": 2431,
+      "length": 31,
+      "kind": "Text",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "StatusText",
+      "comment": "C849 sets up C53F to render round, factory, lives and score fields with encoded spaces.",
+      "evidence": "C849 sets up C53F to render round, factory, lives and score fields with encoded spaces.",
+      "views": []
+    },
+    {
+      "id": 21,
+      "offset": 2462,
+      "length": 326,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "NROM vector flow from C000, C04C or C2C0, including direct calls and branch joins. Static control flow in $C000 mirror with embedded tables excluded. Execution varies by state.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 51598,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "offset": 2788,
+      "length": 18,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ObjectSetupValues",
+      "comment": "CAB7/CAC2/CACD use three groups spaced by six for indexed initialization.",
+      "evidence": "CAB7/CAC2/CACD use three groups spaced by six for indexed initialization.",
+      "views": []
+    },
+    {
+      "id": 23,
+      "offset": 2806,
+      "length": 153,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "NROM vector flow from C000, C04C or C2C0, including direct calls and branch joins. Static control flow in $C000 mirror with embedded tables excluded. Execution varies by state.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 51942,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "offset": 2959,
+      "length": 317,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "FactorySetupTables",
+      "comment": "CAF2-CB3F and CA14-CA6B select index spans and parallel object properties. C9AD copies the final repeated small values to $0667.",
+      "evidence": "CAF2-CB3F and CA14-CA6B select index spans and parallel object properties. C9AD copies the final repeated small values to $0667.",
+      "views": []
+    },
+    {
+      "id": 25,
+      "offset": 3276,
+      "length": 46,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "NROM vector flow from C000, C04C or C2C0, including direct calls and branch joins. Static control flow in $C000 mirror with embedded tables excluded. Execution varies by state.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 52412,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 26,
+      "offset": 3322,
+      "length": 60,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "InitialWorldObjects",
+      "comment": "CCC2-CCE7 copies six arrays with ten entries apiece into the object fields starting at index eleven.",
+      "evidence": "CCC2-CCE7 copies six arrays with ten entries apiece into the object fields starting at index eleven.",
+      "views": []
+    },
+    {
+      "id": 27,
+      "offset": 3382,
+      "length": 226,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "NROM vector flow from C000, C04C or C2C0, including direct calls and branch joins. Static control flow in $C000 mirror with embedded tables excluded. Execution varies by state.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 52518,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 28,
+      "offset": 3608,
+      "length": 22,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "FlightDefaults",
+      "comment": "CD77-CD81 copies exactly $16 bytes to $A5. CE06 must branch after decrementing seven, excluding instruction fallthrough.",
+      "evidence": "CD77-CD81 copies exactly $16 bytes to $A5. CE06 must branch after decrementing seven, excluding instruction fallthrough.",
+      "views": []
+    },
+    {
+      "id": 29,
+      "offset": 3630,
+      "length": 120,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "NROM vector flow from C000, C04C or C2C0, including direct calls and branch joins. Static control flow in $C000 mirror with embedded tables excluded. Execution varies by state.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 52766,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 30,
+      "offset": 3750,
+      "length": 61,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "OverlayRecords",
+      "comment": "CE55 reads position and tile fields up to $FF. Five streams align with the split addresses at CEC9/CECE.",
+      "evidence": "CE55 reads position and tile fields up to $FF. Five streams align with the split addresses at CEC9/CECE.",
+      "views": []
+    },
+    {
+      "id": 31,
+      "offset": 3811,
+      "length": 289,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "NROM vector flow from C000, C04C or C2C0, including direct calls and branch joins. Static control flow in $C000 mirror with embedded tables excluded. Execution varies by state.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 52947,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 32,
+      "offset": 4100,
+      "length": 11,
+      "kind": "Text",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "CompleteText",
+      "comment": "CFE3 selects a zero-terminated completion banner via $4E.",
+      "evidence": "CFE3 selects a zero-terminated completion banner via $4E.",
+      "views": []
+    },
+    {
+      "id": 33,
+      "offset": 4111,
+      "length": 278,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "NROM vector flow from C000, C04C or C2C0, including direct calls and branch joins. Static control flow in $C000 mirror with embedded tables excluded. Execution varies by state.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 53247,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 34,
+      "offset": 4389,
+      "length": 16,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "HudSprites",
+      "comment": "D0AE and D075 copy groups of four bytes to $07C8 and $07F4 for HUD sprites.",
+      "evidence": "D0AE and D075 copy groups of four bytes to $07C8 and $07F4 for HUD sprites.",
+      "views": []
+    },
+    {
+      "id": 35,
+      "offset": 4405,
+      "length": 211,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "NROM vector flow from C000, C04C or C2C0, including direct calls and branch joins. Static control flow in $C000 mirror with embedded tables excluded. Execution varies by state.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 53541,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 36,
+      "offset": 4616,
+      "length": 8,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "EffectParameters",
+      "comment": "D1C3 passes one of these compact indexed values to C4F9.",
+      "evidence": "D1C3 passes one of these compact indexed values to C4F9.",
+      "views": []
+    },
+    {
+      "id": 37,
+      "offset": 4624,
+      "length": 69,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "NROM vector flow from C000, C04C or C2C0, including direct calls and branch joins. Static control flow in $C000 mirror with embedded tables excluded. Execution varies by state.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 53760,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 38,
+      "offset": 4693,
+      "length": 7,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ConstructionMasks",
+      "comment": "D262 masks $12 by a value selected with the factory count. Seven progressively slower timing masks.",
+      "evidence": "D262 masks $12 by a value selected with the factory count. Seven progressively slower timing masks.",
+      "views": []
+    },
+    {
+      "id": 39,
+      "offset": 4700,
+      "length": 434,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "NROM vector flow from C000, C04C or C2C0, including direct calls and branch joins. Static control flow in $C000 mirror with embedded tables excluded. Execution varies by state.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 53836,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 40,
+      "offset": 5134,
+      "length": 36,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "FlightSteps",
+      "comment": "D3C3/D3EB select two sets of directional components with high-bit sign and cyclic symmetry.",
+      "evidence": "D3C3/D3EB select two sets of directional components with high-bit sign and cyclic symmetry.",
+      "views": []
+    },
+    {
+      "id": 41,
+      "offset": 5170,
+      "length": 139,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "NROM vector flow from C000, C04C or C2C0, including direct calls and branch joins. Static control flow in $C000 mirror with embedded tables excluded. Execution varies by state.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 54306,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 42,
+      "offset": 5309,
+      "length": 18,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ProjectileTimers",
+      "comment": "D496 initializes $0A, counted down at D4BF. The values vary with the firing direction.",
+      "evidence": "D496 initializes $0A, counted down at D4BF. The values vary with the firing direction.",
+      "views": []
+    },
+    {
+      "id": 43,
+      "offset": 5327,
+      "length": 126,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "NROM vector flow from C000, C04C or C2C0, including direct calls and branch joins. Static control flow in $C000 mirror with embedded tables excluded. Execution varies by state.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 54463,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 44,
+      "offset": 5453,
+      "length": 36,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ProjectileSteps",
+      "comment": "D4CC/D4D7 select paired cyclic components passed to D524 for both axes.",
+      "evidence": "D4CC/D4D7 select paired cyclic components passed to D524 for both axes.",
+      "views": []
+    },
+    {
+      "id": 45,
+      "offset": 5489,
+      "length": 92,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "NROM vector flow from C000, C04C or C2C0, including direct calls and branch joins. Static control flow in $C000 mirror with embedded tables excluded. Execution varies by state.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 54625,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 46,
+      "offset": 5581,
+      "length": 12,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ObjectDisplacements",
+      "comment": "D57F-D5B6 indexes four groups of three to position objects.",
+      "evidence": "D57F-D5B6 indexes four groups of three to position objects.",
+      "views": []
+    },
+    {
+      "id": 47,
+      "offset": 5593,
+      "length": 173,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "NROM vector flow from C000, C04C or C2C0, including direct calls and branch joins. Static control flow in $C000 mirror with embedded tables excluded. Execution varies by state.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 54729,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 48,
+      "offset": 5766,
+      "length": 24,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ShipEffects",
+      "comment": "D658/D65E pair effect values for a sequence controlled by $BA and $BC.",
+      "evidence": "D658/D65E pair effect values for a sequence controlled by $BA and $BC.",
+      "views": []
+    },
+    {
+      "id": 49,
+      "offset": 5790,
+      "length": 553,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "NROM vector flow from C000, C04C or C2C0, including direct calls and branch joins. Static control flow in $C000 mirror with embedded tables excluded. Execution varies by state.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 54926,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 50,
+      "offset": 6343,
+      "length": 35,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "FactoryRates",
+      "comment": "D873-D89E uses five groups of seven for production settings and counters indexed by $BD.",
+      "evidence": "D873-D89E uses five groups of seven for production settings and counters indexed by $BD.",
+      "views": []
+    },
+    {
+      "id": 51,
+      "offset": 6378,
+      "length": 89,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "NROM vector flow from C000, C04C or C2C0, including direct calls and branch joins. Static control flow in $C000 mirror with embedded tables excluded. Execution varies by state.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 55514,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 52,
+      "offset": 6467,
+      "length": 15,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "DirectionGlyphs",
+      "comment": "D911 chooses a tile for $0240 from the repeated $C2-$D7 series.",
+      "evidence": "D911 chooses a tile for $0240 from the repeated $C2-$D7 series.",
+      "views": []
+    },
+    {
+      "id": 53,
+      "offset": 6482,
+      "length": 307,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "NROM vector flow from C000, C04C or C2C0, including direct calls and branch joins. Static control flow in $C000 mirror with embedded tables excluded. Execution varies by state.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 55618,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 54,
+      "offset": 6789,
+      "length": 307,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "MotionAndSpawnTables",
+      "comment": "DA2E/DA34 select symmetric steps. C72A copies a 42-byte seed, DBCC/DBD0/DBD5 and DD64-DDC8 index grouped object fields.",
+      "evidence": "DA2E/DA34 select symmetric steps. C72A copies a 42-byte seed, DBCC/DBD0/DBD5 and DD64-DDC8 index grouped object fields.",
+      "views": []
+    },
+    {
+      "id": 55,
+      "offset": 7096,
+      "length": 179,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "NROM vector flow from C000, C04C or C2C0, including direct calls and branch joins. Static control flow in $C000 mirror with embedded tables excluded. Execution varies by state.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 56232,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 56,
+      "offset": 7275,
+      "length": 38,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "HeadingComponents",
+      "comment": "DC45/DC50/DC55 map heading to tile and two signed components.",
+      "evidence": "DC45/DC50/DC55 map heading to tile and two signed components.",
+      "views": []
+    },
+    {
+      "id": 57,
+      "offset": 7313,
+      "length": 635,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "NROM vector flow from C000, C04C or C2C0, including direct calls and branch joins. Static control flow in $C000 mirror with embedded tables excluded. Execution varies by state.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 56449,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 58,
+      "offset": 7948,
+      "length": 292,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "PathRecords",
+      "comment": "DCB6/DE7D select orientations. DEBF-DEF1 index short delimited sequences and paired packed values at DFA8/DFE4.",
+      "evidence": "DCB6/DE7D select orientations. DEBF-DEF1 index short delimited sequences and paired packed values at DFA8/DFE4.",
+      "views": []
+    },
+    {
+      "id": 59,
+      "offset": 8240,
+      "length": 294,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "NROM vector flow from C000, C04C or C2C0, including direct calls and branch joins. Static control flow in $C000 mirror with embedded tables excluded. Execution varies by state.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 57376,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 60,
+      "offset": 8534,
+      "length": 17,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "DirectionOrder",
+      "comment": "E126 indexes a cyclic permutation of the twelve headings.",
+      "evidence": "E126 indexes a cyclic permutation of the twelve headings.",
+      "views": []
+    },
+    {
+      "id": 61,
+      "offset": 8551,
+      "length": 149,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "NROM vector flow from C000, C04C or C2C0, including direct calls and branch joins. Static control flow in $C000 mirror with embedded tables excluded. Execution varies by state.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 57687,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 62,
+      "offset": 8700,
+      "length": 26,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "AxisSteps",
+      "comment": "E1DD/E1E2 select matched signed components in two groups of thirteen.",
+      "evidence": "E1DD/E1E2 select matched signed components in two groups of thirteen.",
+      "views": []
+    },
+    {
+      "id": 63,
+      "offset": 8726,
+      "length": 233,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "NROM vector flow from C000, C04C or C2C0, including direct calls and branch joins. Static control flow in $C000 mirror with embedded tables excluded. Execution varies by state.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 57862,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 64,
+      "offset": 8959,
+      "length": 18,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ObjectDispatch",
+      "comment": "E2D8 bounds the object number below nine, doubles it and reads low/high pairs for JMP ($0001). Slot zero has the same skip target as slots three and six.",
+      "evidence": "E2D8 bounds the object number below nine, doubles it and reads low/high pairs for JMP ($0001). Slot zero has the same skip target as slots three and six.",
+      "views": []
+    },
+    {
+      "id": 65,
+      "offset": 8977,
+      "length": 265,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "E2EC dispatch and direct object logic. Indexed object state updates join the E320 slot loop or return through called helpers. Static control flow in $C000 mirror with embedded tables excluded. Execution varies by state.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 58113,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 66,
+      "offset": 9242,
+      "length": 8,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "BurstPositions",
+      "comment": "E3F1/E3F7 load paired displacements for EDD7 and EDE2. E408 always branches after loading $FF.",
+      "evidence": "E3F1/E3F7 load paired displacements for EDD7 and EDE2. E408 always branches after loading $FF.",
+      "views": []
+    },
+    {
+      "id": 67,
+      "offset": 9250,
+      "length": 340,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "E2EC dispatch and direct object logic. Indexed object state updates join the E320 slot loop or return through called helpers. Static control flow in $C000 mirror with embedded tables excluded. Execution varies by state.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 58386,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 68,
+      "offset": 9590,
+      "length": 33,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "FacingSteps",
+      "comment": "Symmetric signed steps precede the repeating $A0-$A7 facing tiles indexed at E546.",
+      "evidence": "Symmetric signed steps precede the repeating $A0-$A7 facing tiles indexed at E546.",
+      "views": []
+    },
+    {
+      "id": 69,
+      "offset": 9623,
+      "length": 326,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "NROM vector flow from C000, C04C or C2C0, including direct calls and branch joins. Static control flow in $C000 mirror with embedded tables excluded. Execution varies by state.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 58759,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 70,
+      "offset": 9949,
+      "length": 24,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "SlotMasks",
+      "comment": "E589/E9CB/ECBF/ECC7 use one-hot flags, a second aligned set and complements for slot bookkeeping.",
+      "evidence": "E589/E9CB/ECBF/ECC7 use one-hot flags, a second aligned set and complements for slot bookkeeping.",
+      "views": []
+    },
+    {
+      "id": 71,
+      "offset": 9973,
+      "length": 316,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "NROM vector flow from C000, C04C or C2C0, including direct calls and branch joins. Static control flow in $C000 mirror with embedded tables excluded. Execution varies by state.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 59109,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 72,
+      "offset": 10289,
+      "length": 12,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "StripHandlers",
+      "comment": "E806 reads four low bytes, four high bytes and four update bits. E814 calls via $1B then signals the PPU queue.",
+      "evidence": "E806 reads four low bytes, four high bytes and four update bits. E814 calls via $1B then signals the PPU queue.",
+      "views": []
+    },
+    {
+      "id": 73,
+      "offset": 10301,
+      "length": 226,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Direct world update flow plus E79D/E7A0/E7A3 dispatch. Direction and wrap tests select scrolling or object visibility handlers with common returns. Static control flow in $C000 mirror with embedded tables excluded. Execution varies by state.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 59437,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 74,
+      "offset": 10527,
+      "length": 20,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "WorldWrapAndHandlers",
+      "comment": "E8B7-E906 apply two-axis wrap limits. E892/E898 and E8CD/E8D3 choose four direction handlers by axis and sign.",
+      "evidence": "E8B7-E906 apply two-axis wrap limits. E892/E898 and E8CD/E8D3 choose four direction handlers by axis and sign.",
+      "views": []
+    },
+    {
+      "id": 75,
+      "offset": 10547,
+      "length": 679,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Direct world update flow plus E79D/E7A0/E7A3 dispatch. Direction and wrap tests select scrolling or object visibility handlers with common returns. Static control flow in $C000 mirror with embedded tables excluded. Execution varies by state.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 59683,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 76,
+      "offset": 11226,
+      "length": 4,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "VerticalTests",
+      "comment": "EB10 and EB30 set $1B from two little-endian addresses. Complementary branches EBC6/EBC8 skip these words.",
+      "evidence": "EB10 and EB30 set $1B from two little-endian addresses. Complementary branches EBC6/EBC8 skip these words.",
+      "views": []
+    },
+    {
+      "id": 77,
+      "offset": 11230,
+      "length": 654,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Direct world update flow plus E79D/E7A0/E7A3 dispatch. Direction and wrap tests select scrolling or object visibility handlers with common returns. Static control flow in $C000 mirror with embedded tables excluded. Execution varies by state.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 60366,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 78,
+      "offset": 11884,
+      "length": 10,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "WorldLimits",
+      "comment": "EE09-EE55 use paired high and low bytes for coordinate comparisons and wrap.",
+      "evidence": "EE09-EE55 use paired high and low bytes for coordinate comparisons and wrap.",
+      "views": []
+    },
+    {
+      "id": 79,
+      "offset": 11894,
+      "length": 78,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "NROM vector flow from C000, C04C or C2C0, including direct calls and branch joins. Static control flow in $C000 mirror with embedded tables excluded. Execution varies by state.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 61030,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 80,
+      "offset": 11972,
+      "length": 8,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ViewOriginOffsets",
+      "comment": "EE7C-EEAE combine axis offsets and wrap bounds with the player position.",
+      "evidence": "EE7C-EEAE combine axis offsets and wrap bounds with the player position.",
+      "views": []
+    },
+    {
+      "id": 81,
+      "offset": 11980,
+      "length": 107,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "NROM vector flow from C000, C04C or C2C0, including direct calls and branch joins. Static control flow in $C000 mirror with embedded tables excluded. Execution varies by state.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 61116,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 82,
+      "offset": 12087,
+      "length": 10,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "SpritePlacement",
+      "comment": "EF19/EF1D select two groups of five draw parameters.",
+      "evidence": "EF19/EF1D select two groups of five draw parameters.",
+      "views": []
+    },
+    {
+      "id": 83,
+      "offset": 12097,
+      "length": 623,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "NROM vector flow from C000, C04C or C2C0, including direct calls and branch joins. Static control flow in $C000 mirror with embedded tables excluded. Execution varies by state.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 61233,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 84,
+      "offset": 12720,
+      "length": 48,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "SpriteTransforms",
+      "comment": "F16D and F018-F0A7 use permutation, frame and offset arrays to assemble sprites.",
+      "evidence": "F16D and F018-F0A7 use permutation, frame and offset arrays to assemble sprites.",
+      "views": []
+    },
+    {
+      "id": 85,
+      "offset": 12768,
+      "length": 453,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "E806 selects strip builders F303/F2BB/F376/F325 through $1B. Matching axis updates, bounded row or column output and balanced returns. Static control flow in $C000 mirror with embedded tables excluded. Execution varies by state.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 61904,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 86,
+      "offset": 13221,
+      "length": 91,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "WorldLayout",
+      "comment": "F1FB indexes ten row bases. F204 uses the following nine rows of nine sector IDs, with sector zero implicit along the outer axes.",
+      "evidence": "F1FB indexes ten row bases. F204 uses the following nine rows of nine sector IDs, with sector zero implicit along the outer axes.",
+      "views": []
+    },
+    {
+      "id": 87,
+      "offset": 13312,
+      "length": 22,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "SectorPointers",
+      "comment": "F21C chooses a 40-byte offset, F20D/F212 load a group base. Nine little-endian bases advance by 160 bytes.",
+      "evidence": "F21C chooses a 40-byte offset, F20D/F212 load a group base. Nine little-endian bases advance by 160 bytes.",
+      "views": []
+    },
+    {
+      "id": 88,
+      "offset": 13334,
+      "length": 40,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "BlockPointers",
+      "comment": "F298 chooses one of eight offsets in steps of 25. F289/F28E read from sixteen word bases advancing by 200 modulo 65536. High selectors need not occur.",
+      "evidence": "F298 chooses one of eight offsets in steps of 25. F289/F28E read from sixteen word bases advancing by 200 modulo 65536. High selectors need not occur.",
+      "views": []
+    },
+    {
+      "id": 89,
+      "offset": 13374,
+      "length": 1360,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "SectorBlocks",
+      "comment": "F237/F25F divide the 40 by 25 sector into eight by five block IDs. 34 groups of 40 end at the first tile block.",
+      "evidence": "F237/F25F divide the 40 by 25 sector into eight by five block IDs. 34 groups of 40 end at the first tile block.",
+      "views": []
+    },
+    {
+      "id": 90,
+      "offset": 14734,
+      "length": 1650,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "TerrainTiles",
+      "comment": "F27A-F2BA reads 5 by 5 tiles per block. Sector IDs cover 0 through 65, exactly 66 blocks before the uniform bank tail.",
+      "evidence": "F27A-F2BA reads 5 by 5 tiles per block. Sector IDs cover 0 through 65, exactly 66 blocks before the uniform bank tail.",
+      "views": []
+    },
+    {
+      "id": 91,
+      "offset": 16384,
+      "length": 10,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "VectorGap",
+      "comment": "Ten identical $FF bytes separate the last tile block from the fixed vectors.",
+      "evidence": "Ten identical $FF bytes separate the last tile block from the fixed vectors.",
+      "views": []
+    },
+    {
+      "id": 92,
+      "offset": 16394,
+      "length": 6,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "InterruptVectors",
+      "comment": "Three fixed little-endian words in NMI, reset, IRQ order resolve to C04C, C000 and C2C0 in the mirrored PRG.",
+      "evidence": "Three fixed little-endian words in NMI, reset, IRQ order resolve to C04C, C000 and C2C0 in the mirrored PRG.",
+      "views": []
+    }
+  ],
+  "next_id": 93
+}

@@ -1,0 +1,130 @@
+[
+  {
+    "milestone": "Title and player count",
+    "status": "visited",
+    "from_snapshot": "cold",
+    "actions": "+ 4 - 115 [title] 36 + 3 - 38 24 140 23 5 3 2 start:3 42 [choices]",
+    "result": "Title then Jaleco League player count. Prior single-button calls ignored, all neutral until frame 393. menuTrace also contains the next A segment. 717 measured at choices in log.",
+    "distinct_instruction_offsets": 717,
+    "evidence": [
+      "pass1/play.log",
+      "pass1/menuTrace.json",
+      "pass1/title.ppm",
+      "pass1/choices.ppm"
+    ]
+  },
+  {
+    "milestone": "Tournament selection and clay opener",
+    "status": "visited",
+    "from_snapshot": "choices",
+    "actions": "+ a:3 - 21 A A A A A 40 A 50 A 190 180 start:3 40 [round] right:3 4 A 135 190 + 4 - 85 [serve2]",
+    "result": "Bernard, automatic rival selection, clay court, first match against Eagle.",
+    "distinct_instruction_offsets": 1147,
+    "evidence": [
+      "pass1/play.log",
+      "pass1/natural.json",
+      "pass1/choose.ppm",
+      "pass1/bracket.ppm",
+      "pass1/round.ppm",
+      "pass1/court.ppm",
+      "pass1/serve2.ppm"
+    ]
+  },
+  {
+    "milestone": "Clay serve and rally",
+    "status": "visited",
+    "from_snapshot": "serve2",
+    "actions": "+ a:3 - 20 + right+a:3 - up+right:26 b:4 30 [hit] left:25 a:4 45 + 4 - 55 [point]",
+    "result": "Ball in flight and scrolling court, $2E reached $30.",
+    "distinct_instruction_offsets": 2535,
+    "evidence": [
+      "pass1/play.log",
+      "pass1/point.json",
+      "pass1/hit.ppm",
+      "pass1/point.ppm"
+    ]
+  },
+  {
+    "milestone": "Seventh win, handshake, trophy",
+    "status": "visited",
+    "from_snapshot": "point",
+    "actions": "write(2E=32,68=02,5E=06,5F=06,60=06,036E=06) + 5 - 15 [won] 205 + 5 - [award] 150 + 4 - 178 [winner] write(7C=87) + 5 - 175 [victory] write(7C=96) + 6 - 160 [trophy]",
+    "result": "Artificial point settlement posted 6-0 three times, 3 sets to 0, $036E advanced to 7. Timer edits advanced $40/$41 through handshake to Champion Bernard at $42.",
+    "distinct_instruction_offsets": 2013,
+    "evidence": [
+      "pass1/play.log",
+      "pass1/trophy.json",
+      "pass1/award.ppm",
+      "pass1/victory.ppm",
+      "pass1/trophy.ppm"
+    ]
+  },
+  {
+    "milestone": "Final match and hard court",
+    "status": "visited",
+    "from_snapshot": "round",
+    "actions": "write(036E=06) + a:3 - 165 [finalmatch] 260 + b:4 - 20 left+a:4 right:35 + 3 - [finalplay]",
+    "result": "Artificial final banner, blue court, serve in flight with $2E=$24. Existing Eagle retained, no claim of natural draw.",
+    "distinct_instruction_offsets": 1807,
+    "evidence": [
+      "pass1/play.log",
+      "pass1/finalplay.json",
+      "pass1/finalmatch.ppm",
+      "pass1/finalplay.ppm"
+    ]
+  },
+  {
+    "milestone": "Women profiles",
+    "status": "visited",
+    "from_snapshot": "choices",
+    "actions": "A R A R A 32 [women] + 4 - 32 R A 32",
+    "result": "Gray then Spohn, illustrated volley profile.",
+    "distinct_instruction_offsets": 743,
+    "evidence": [
+      "pass1/play.log",
+      "pass1/gray.json",
+      "pass1/women.ppm",
+      "pass1/gray.ppm"
+    ]
+  },
+  {
+    "milestone": "Continue",
+    "status": "visited",
+    "from_snapshot": "title",
+    "actions": "down:3 8 start:3 55 + a:3 3 right:2 - 15",
+    "result": "Password input screen. No successful resume claimed.",
+    "distinct_instruction_offsets": 875,
+    "evidence": [
+      "pass1/play.log",
+      "pass1/continue.json",
+      "pass1/continue.ppm"
+    ]
+  },
+  {
+    "milestone": "Two-controller grass match",
+    "status": "visited",
+    "from_snapshot": "choices",
+    "actions": "R A A A A 25 P2=a + 3 - P2=[] 30 P2=a 3 P2=[] 40 R R A 385 [vscourt] P2=right + a:3 - 19 a:4 P2=left+a up:18 + 3 - P2=[] 8 P2=b 4 P2=[] 18 P2=a + 4 - 32 P2=[]",
+    "result": "P2 selected rival and moved on grass, ball on court. Ended in $23, no sustained rally verified.",
+    "distinct_instruction_offsets": 1776,
+    "evidence": [
+      "pass1/play.log",
+      "pass1/vsserve.json",
+      "pass1/vsroster.ppm",
+      "pass1/vscourt.ppm",
+      "pass1/grass.ppm",
+      "pass1/vsserve.ppm"
+    ]
+  },
+  {
+    "milestone": "Replay convention and scope",
+    "status": "unavailable",
+    "result": "No distinct boss or further terminal identified after champion. Intermediate matches share common handlers, representative first/final sampled.",
+    "recipe": "Sequential routes share traces until a restore. Brackets mark named local snapshots, replay from cold when resuming. On restore trace.clear and resupply buttons. + and - enable/disable tracing with capacity 0, Instruction only. Decimal frame steps, neutral unless pad1 buttons:frames. A expands a:3 21, R right:3 8. P2 holds until changed. Each emulator.step max_operations 31000 per frame, timeout_ms 120000. RAM writes hexadecimal via emulator.memory.write. Effective PRG [0,1,14,15] at branch and edit snapshots. Captured contexts and log record transient changes. Actual inputs after correction use buttons arrays. Counts cumulative over traced windows in each branch.",
+    "evidence": [
+      "pass1/play.py",
+      "pass1/play.log",
+      "gameplay.md"
+    ]
+  }
+]

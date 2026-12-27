@@ -1,0 +1,128 @@
+[
+  {
+    "milestone": "R1 startup and menu",
+    "route": "Boot neutral 346 frames. Save menu. Down 3, neutral 4, save cont at 353.",
+    "result": "Data East USA splash then title. Arrow moved from Start to Continue. Local snapshot names, replay from boot in a fresh session.",
+    "context": "Boot [0,1,14,15], title [12,13,14,15]",
+    "status": "visited",
+    "evidence": [
+      "analysis/r1/river.png",
+      "analysis/r1/river.json"
+    ],
+    "protocol": "Counts in frames. Dash means empty buttons. Every segment replaces port 1 buttons, port 2 neutral. All cont patches artificial starting in [12,13,14,15]. Clear trace on restores. Step frames in chunks <=55 untraced, <=5 traced (*), 10000 ms each. Trace capacity zero Instruction filter. JSON contains cumulative [summary, contexts, state] since restore. Aggregate drops 0. Prefix boot exploratory traced timeout at 106 resumed to 346 with neutral input. Singular button parameters had no effect, subsequently used buttons arrays. Snapshot menu restored before recorded routes."
+  },
+  {
+    "milestone": "R1 River Rouge natural",
+    "route": "Restore menu. Start 4*, -35, Start 5, -50, Start 4, -55, Right+A+B 5*, Right+B 42, Right+A+B 6*, Right+A 28.",
+    "result": "River Rouge warehouse, player moved and jumped with projectile visible.",
+    "context": "[0,1,14,15]",
+    "status": "visited",
+    "evidence": [
+      "analysis/r1/river.png",
+      "analysis/r1/river.json"
+    ]
+  },
+  {
+    "milestone": "R1 final fight",
+    "route": "Restore cont and write one RAM byte $0059=13 (decimal). Start 4, -90, Start 5, -60, Right+B 4*. Right+A+B 35, B 4*, save fight.",
+    "result": "Rooftop boss. For each next patch continue same timeline.",
+    "context": "[10,11,14,15]",
+    "status": "visited",
+    "evidence": [
+      "analysis/r1/boss.png",
+      "analysis/r1/boss.json"
+    ]
+  },
+  {
+    "milestone": "R1 phase 2",
+    "route": "After preceding fight sample write RAM $065C=1, -72, Start 4, -60, Up+B 5*.",
+    "result": "Briefing transition, boss loop resumed. RAM $A7=1.",
+    "context": "[10,11,14,15], briefing [12,13,14,15]",
+    "status": "visited",
+    "evidence": [
+      "analysis/r1/phase2.png",
+      "analysis/r1/phase2.json"
+    ]
+  },
+  {
+    "milestone": "R1 phase 3",
+    "route": "After preceding fight sample write RAM $065C=1, -72, Start 4, -60, Left+B 5*.",
+    "result": "Briefing transition, boss loop resumed. RAM $A7=2.",
+    "context": "[10,11,14,15], briefing [12,13,14,15]",
+    "status": "visited",
+    "evidence": [
+      "analysis/r1/phase3.png",
+      "analysis/r1/phase3.json"
+    ]
+  },
+  {
+    "milestone": "R1 ending and credits",
+    "route": "From phase3 write RAM $065C=1, -90, -6*, capture end, Start 5*, -40.",
+    "result": "Congratulatory text and staff credits, then title.",
+    "context": "[10,11,14,15] then [12,13,14,15]",
+    "status": "visited",
+    "evidence": [
+      "analysis/r1/end.png",
+      "analysis/r1/end.json",
+      "analysis/r1/post.png",
+      "analysis/r1/post.json"
+    ]
+  },
+  {
+    "milestone": "R1 Industrial area",
+    "route": "Restore cont and write one RAM byte $0059=7 (decimal). Start 4, -90, Start 5, -60, Right+B 4*. Right+A+B 42, B 4*",
+    "result": "Jump near enemy, machinery and overhead pickups.",
+    "context": "[2, 3, 14, 15]",
+    "status": "visited",
+    "evidence": [
+      "analysis/r1/seven.png",
+      "analysis/r1/seven.json"
+    ]
+  },
+  {
+    "milestone": "R1 Civic Centrum",
+    "route": "Restore cont and write one RAM byte $0059=10 (decimal). Start 4, -90, Start 5, -60, Right+B 4*. Right+A+B 32, B 4*",
+    "result": "Vertical chains and hero airborne. Timeout at frame 505 during neutral, resumed 7 frames to 512 before Right+B.",
+    "context": "[4, 5, 14, 15]",
+    "status": "visited",
+    "evidence": [
+      "analysis/r1/ten.png",
+      "analysis/r1/ten.json"
+    ]
+  },
+  {
+    "milestone": "R1 Centrum Roof",
+    "route": "Restore cont and write one RAM byte $0059=12 (decimal). Start 4, -90, Start 5, -60, Right+B 4*. Right+B 25, A+B 4*",
+    "result": "Night skyline and hero on platform.",
+    "context": "[6, 7, 14, 15]",
+    "status": "visited",
+    "evidence": [
+      "analysis/r1/twelve.png",
+      "analysis/r1/twelve.json"
+    ]
+  },
+  {
+    "milestone": "R1 Face puzzle",
+    "route": "Restore cont and write one RAM byte $0059=20 (decimal). Start 4, -90, Start 5, -60, Right+B 4*. Right+B 24, Up+A 4*, -50, Right+A+B 4*",
+    "result": "Grid portrait and helmet then dark transition, contradicting tentative range hypothesis. Puzzle control not confirmed.",
+    "context": "[10, 11, 14, 15]",
+    "status": "visited",
+    "evidence": [
+      "analysis/r1/range.png",
+      "analysis/r1/range.json",
+      "analysis/r1/face.png",
+      "analysis/r1/face.json"
+    ]
+  },
+  {
+    "milestone": "R1 Special stage 24",
+    "route": "Restore cont and write one RAM byte $0059=24 (decimal). Start 4, -90, Start 5, -60, Right+B 4*. Right+B 30, Up+A 4*",
+    "result": "Shooting gallery facade with crosshair, ammo and score HUD. No hit confirmed.",
+    "context": "[10, 11, 14, 15]",
+    "status": "visited",
+    "evidence": [
+      "analysis/r1/target.png",
+      "analysis/r1/target.json"
+    ]
+  }
+]

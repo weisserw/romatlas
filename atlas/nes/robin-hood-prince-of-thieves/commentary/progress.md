@@ -1,0 +1,7 @@
+# Third commentary pass and final editorial review
+
+Preserved the [complete pass-002 commentary](../analysis/round-2/commentary/) before preparing pass 003. The [carry checks](../analysis/c3/carry.py) matched map and state to the respective frozen baselines. The generated listings differ only by the Manual Data annotation for one byte. Verified prior source against the previous audit, matched 1,054 unchanged regions by physical range, identity, kind and evidence including CPU views, and checked contiguous code units. Retained prior names and review credit.
+
+Replaced the sole former unknown record with the new scaffold's region 1055. At physical $3C094, WaitFrame has already returned and CopyBattleWalls begins at the next byte. Generic Data is a user-authorized exception without structural proof. The [remaining interpretations](uncertainties.md) stay open. Reviewed the NMI gates, tick and adjacent mask reader in [game.asm](source/game.asm) lines 13320–13417. Clarified the effect of MapperBusy on the tick and how BattleIndex selects one of nine mask pointers.
+
+All 262160 bytes covered by 896 code, 154 data and five text records. No pending ranges. The [location check](../analysis/c2/locations.py) matched 1,698 ordered positions and 16,235 instruction mnemonics. The [strict audit](audit.json) accepted 1,055 reviewed regions and 1,657 reviewed units. Preparation and [fresh verification](verification.json) rebuilt byte-identically. The audit refreshed the [reading copy](reading-after.asm).

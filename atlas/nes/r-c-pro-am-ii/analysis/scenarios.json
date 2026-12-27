@@ -1,0 +1,139 @@
+{
+  "pass": "001",
+  "conventions": "Frames on port 1. Every segment replaces held buttons including releases. Numbers decimal except $ addresses. Slot list for window w = [4w..4w+3]. All edits made in window 0 (0,1,2,3), only RAM. Snapshots session-local, recreate using prefixes. See pass1/play.py. Trace capacity 0 retains aggregates only. Each segment emulator.step max_operations 50000000 timeout_ms 120000, trace cleared on restore and before independent captures. obs files list physical offsets, CPU aliases, active slots and hits. Register edits none.",
+  "milestones": [
+    {
+      "milestone": "Reset and intro",
+      "status": "visited",
+      "route": "Reset, neutral 6 traced",
+      "result": "385 unique contexts. A separate preliminary neutral 180 and Start 5 then neutral 100 attempt timed out on both neutral segments at 120 s wall budget, ending frame 257 cycle 7676985 with 708 contexts (obsBoot.json). Use the six-frame run and replay below for deterministic timing.",
+      "evidence": [
+        "pass1/obsReset.json",
+        "pass1/discovery.json",
+        "pass1/obsBoot.json"
+      ]
+    },
+    {
+      "milestone": "Title and initials",
+      "status": "visited",
+      "route": "Neutral 180 Start4 neutral80 [fast] Start5 neutral70 [fast2] Start5 neutral100 [f3 snapshot, frame444]",
+      "result": "License, title, then initials. Unedited.",
+      "evidence": [
+        "pass1/fast.png",
+        "pass1/fast2.png",
+        "pass1/fast3.png"
+      ]
+    },
+    {
+      "milestone": "Track 1 and pause",
+      "status": "visited",
+      "route": "From f3 Start5 neutral90 Start5 neutral100 B+Right180 B+A+Left90 [race snapshot, frame914] B+A60 Start4 neutral60",
+      "result": "Track preview, start lights, then pause overlay. No RAM changes.",
+      "evidence": [
+        "pass1/fast4.png",
+        "pass1/fast5.png",
+        "pass1/race.png",
+        "pass1/race2.png"
+      ]
+    },
+    {
+      "milestone": "Driving",
+      "status": "visited",
+      "route": "Repeat title through race, splitting initial neutral 180 at frame 6, then B120, trace B+Right5 A+B3",
+      "result": "Racing with cars dispersed, 4247 contexts.",
+      "evidence": [
+        "pass1/normal.png",
+        "pass1/driving.png",
+        "pass1/obsDriving.json"
+      ]
+    },
+    {
+      "milestone": "Tug-o-Truck",
+      "status": "visited",
+      "route": "Restore f3, RAM $750=8 decimal, Start5 neutral110 Start4 B230 A5 B5 A5 B5 then trace A3 B3",
+      "result": "Tug challenge instructions and truck contest, 1587 contexts. Outcome untested.",
+      "evidence": [
+        "pass1/bonus.png",
+        "pass1/boost.png",
+        "pass1/tug.png",
+        "pass1/obsTug.json"
+      ]
+    },
+    {
+      "milestone": "Drag Race",
+      "status": "visited",
+      "route": "Restore f3, $750=17 decimal, Start5 neutral120 Start4 B250 A4 B4 then trace A3 B3",
+      "result": "Drag Race screen and grid, 2450 contexts. Outcome untested.",
+      "evidence": [
+        "pass1/bonus2.png",
+        "pass1/b2race.png",
+        "pass1/b2Trace.png",
+        "pass1/obsb2Trace.json"
+      ]
+    },
+    {
+      "milestone": "Final scheduled race",
+      "status": "visited",
+      "route": "Restore f3, $750=39 decimal, Start5 neutral130 Start3 B+Left310 then trace B+A+Right4 [ft snapshot, frame896]",
+      "result": "Track 36 preview and desert circuit, 2667 contexts.",
+      "evidence": [
+        "pass1/last.png",
+        "pass1/lastRace.png",
+        "pass1/finalTrace.png",
+        "pass1/obsfinalTrace.json"
+      ]
+    },
+    {
+      "milestone": "Finish without ranks",
+      "status": "attempted",
+      "route": "From ft RAM $44B=1 neutral140 Start5 neutral150 Start4 neutral170. Separate ft restore with $76D..770=0,1,2,3 and $44B=1 neutral165",
+      "result": "Both stall in window 2 around $E7E8 searching for a missing rank. Superseded by ranks 1 through 4.",
+      "evidence": [
+        "pass1/finish.png",
+        "pass1/post.png",
+        "pass1/post2.png",
+        "pass1/resZero.png"
+      ]
+    },
+    {
+      "milestone": "Race results and terminal league ranking",
+      "status": "visited",
+      "route": "Restore ft, $76D..770=1,2,3,4 and $44B=1, neutral155 [res], restore res, trace Start4 then neutral155 Start5 neutral120",
+      "result": "Ranked results, 315 contexts during Start, Pro-Am League table and title return. No separate credits observed.",
+      "evidence": [
+        "pass1/results.png",
+        "pass1/rTrace.png",
+        "pass1/obsrTrace.json",
+        "pass1/next.png",
+        "pass1/next2.png"
+      ]
+    },
+    {
+      "milestone": "Second race and model shop",
+      "status": "visited",
+      "route": "Restore race, $76D..770=1,2,3,4 and $44B=1, neutral180 Start4 neutral160 Start5 neutral110 trace Right5 A4 then neutral135 trace Right4 A4 B3 then neutral60",
+      "result": "Results to Track 2 preview, transition and model shop, red motor selection. 477 and 1011 contexts.",
+      "evidence": [
+        "pass1/oneRes.png",
+        "pass1/shop.png",
+        "pass1/shop2.png",
+        "pass1/sTrace.png",
+        "pass1/obssTrace.json",
+        "pass1/shop3.png",
+        "pass1/store.png",
+        "pass1/obsstore.json",
+        "pass1/shop4.png"
+      ]
+    },
+    {
+      "milestone": "Separate bosses or credits",
+      "status": "unavailable",
+      "route": "Track 36 finish shortcut above",
+      "result": "League ranking returned directly to title. No distinct boss or credits route identified.",
+      "evidence": [
+        "pass1/next.png",
+        "pass1/next2.png"
+      ]
+    }
+  ]
+}

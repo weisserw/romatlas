@@ -1,0 +1,179 @@
+[
+  {
+    "pass_id": "pass-001",
+    "instructions": "d1/play.py. Each token is complete port 1 buttons plus decimal frames, bare number releases all, star enables Instruction aggregate tracing with capacity zero. max_operations 50000000 timeout_ms 90000 per call. Brackets mark snapshot names. Clear trace on load, reassert controls. Endpoints .ctx contain accepted physical starts, hits and effective PRG bank contexts for windows since last restore. .summary details intentionally dropped. Same build only, replay from power. Writes use emulator.memory.write space ram. Menu page slots [10,11,14,15], gameplay [12,13,14,15], transient loads see traces. enter uses d1/password.py from keyboard. For each character write $03 column and $04 row per keyboard.png, a3 3 untraced, 500000 operations and 10000 ms per step. Write [4,7] for END then a5* 35 110. Restore clean keyboard for each. Snapshot limit reached at stage3. Further captures omitted new snapshot saves. A preliminary 180-frame full trace timed out at 20 s, discarded before startup route.",
+    "routes": [
+      {
+        "milestone": "Title",
+        "status": "visited",
+        "source": "power",
+        "artificial": false,
+        "plan": "12* 180 5* 150 6* 100 10* 60 220 450 [menu2] 8* 80 450 4* 4 6* 80 15* 4 15* 50 4",
+        "result": "Startup and idle title. All neutral, including attempted button/pressed calls documented in NES-01. Last 4 neutral frames after boot aggregation.",
+        "evidence": [
+          "d1/title.png",
+          "d1/game.png",
+          "d1/menu2.png",
+          "d1/boot.ctx",
+          "d1/boot.cov",
+          "d1/boot.summary"
+        ],
+        "traced_unique_starts": 627
+      },
+      {
+        "milestone": "Continue",
+        "status": "visited",
+        "source": "menu2",
+        "artificial": false,
+        "plan": "select4* 3 start6* 55 160 [keyboard] a4* 5",
+        "result": "Mission code keyboard and first digit.",
+        "evidence": [
+          "d1/choose.png",
+          "d1/keyboard.png",
+          "d1/gap.png",
+          "d1/keys.ctx",
+          "d1/keys.cov",
+          "d1/keys.summary"
+        ],
+        "traced_unique_starts": 753
+      },
+      {
+        "milestone": "Opening",
+        "status": "visited",
+        "source": "menu2",
+        "artificial": false,
+        "plan": "start5* 160 a4* 60 [choice]",
+        "result": "Helicopter and scrolling profile.",
+        "evidence": [
+          "d1/colonel.png",
+          "d1/choice.png",
+          "d1/story.ctx",
+          "d1/story.cov",
+          "d1/story.summary"
+        ],
+        "traced_unique_starts": 719
+      },
+      {
+        "milestone": "Briefing and landing",
+        "status": "visited",
+        "source": "choice",
+        "artificial": false,
+        "plan": "start8* 130 a6* 90 [opening2], restore opening2. 440 a10* 100 then ten pairs of a4 38 tracing A on zero-based iterations 0,4,9. right100 right+a+b10* right55 230 right+a+b14* right120 right+b10* right90",
+        "result": "After profile, A advances prison dialogue and accepts default responses. Transport lands at base.",
+        "evidence": [
+          "d1/story4.png",
+          "d1/R0.png",
+          "d1/R6.png",
+          "d1/R9.png",
+          "d1/walk.png",
+          "d1/land.png",
+          "d1/dash2.png",
+          "d1/base.ctx",
+          "d1/base.cov",
+          "d1/base.summary"
+        ],
+        "traced_unique_starts": 3128
+      },
+      {
+        "milestone": "Post-rescue",
+        "status": "visited",
+        "source": "keyboard",
+        "artificial": true,
+        "plan": "enter yDaB pc71 jQ0A uT3D nfWW 3UKT Yv4g G5WH then a5* 110 a4* 120 [return]",
+        "result": "Mission code accepted, rescue dialogue then base and jump input.",
+        "evidence": [
+          "d1/endcode.png",
+          "d1/end.png",
+          "d1/debrief.png",
+          "d1/return.png",
+          "d1/post.ctx",
+          "d1/post.cov",
+          "d1/post.summary"
+        ],
+        "traced_unique_starts": 2771
+      },
+      {
+        "milestone": "Final battle",
+        "status": "visited",
+        "source": "keyboard",
+        "artificial": true,
+        "plan": "enter cgwg 7r9r KLVj W!SB RcZP xZ9E VLyr Baf! then right+a+b12* right110 right+b10* right110",
+        "result": "Helicopter bombs, gunman, jump and movement. No defeat claimed.",
+        "evidence": [
+          "d1/bosscode.png",
+          "d1/boss.png",
+          "d1/fire.png",
+          "d1/march2.png",
+          "d1/battle.ctx",
+          "d1/battle.cov",
+          "d1/battle.summary"
+        ],
+        "traced_unique_starts": 3003
+      },
+      {
+        "milestone": "Room 40",
+        "status": "visited",
+        "source": "return",
+        "artificial": true,
+        "plan": "write $0100=$40 and $0117=$01 then 12* right65 right+a+b10* right55 [path2], restore path2. right180 right+a+b8* right80",
+        "result": "Fade waited at $C6E5, then underwater movement, enemies and health loss.",
+        "evidence": [
+          "d1/path2.png",
+          "d1/stage3.png",
+          "d1/stage5.png",
+          "d1/stage4.ctx",
+          "d1/stage4.cov",
+          "d1/stage4.summary"
+        ],
+        "traced_unique_starts": 2368
+      },
+      {
+        "milestone": "Closing scene",
+        "status": "visited",
+        "source": "return",
+        "artificial": true,
+        "plan": "write $0100=$B1 and $0117=$01 then 9* 130 a6* 200 [terminal4]",
+        "result": "Timed closing dialogue via last script.",
+        "evidence": [
+          "d1/terminal2.png",
+          "d1/terminal4.png",
+          "d1/terminal.ctx",
+          "d1/terminal.cov",
+          "d1/terminal.summary"
+        ],
+        "traced_unique_starts": 1003
+      },
+      {
+        "milestone": "Ending",
+        "status": "visited",
+        "source": "terminal4",
+        "artificial": true,
+        "plan": "190 8* 150 [credits], restore credits. 125 4* 360 [end2]",
+        "result": "Final lines followed by THE END.",
+        "evidence": [
+          "d1/ending.png",
+          "d1/end2.png",
+          "d1/roll.ctx",
+          "d1/roll.cov",
+          "d1/roll.summary"
+        ],
+        "traced_unique_starts": 381
+      },
+      {
+        "milestone": "Exit ending",
+        "status": "visited",
+        "source": "end2",
+        "artificial": true,
+        "plan": "start5* 60",
+        "result": "Start clears final screen and returns to page 5 interpreter.",
+        "evidence": [
+          "d1/restart2.png",
+          "d1/restart.ctx",
+          "d1/restart.cov",
+          "d1/restart.summary"
+        ],
+        "traced_unique_starts": 383
+      }
+    ]
+  }
+]

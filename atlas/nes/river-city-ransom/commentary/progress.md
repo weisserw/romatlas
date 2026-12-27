@@ -1,0 +1,7 @@
+# Round two commentary handoff
+
+Current-source readability complete for [pass-002](../maps/pass-002.json). All 1,215 regions and 1,705 unit records covering 1,108 names are reviewed. Physical totals are 48,739 code bytes, 77,656 data, 60 text, 4,633 padding and 131,072 CHR. No unknown or deferred ranges. Final editorial acceptance passed.
+
+Preserved [round one](../analysis/round-1/commentary/) before preparation. Both frozen inputs changed together. The baseline diff adds only [BreakOnWidthSentinel](source/game.asm#L9731) at file $10382. Checked all inherited ranges, execution views, evidence and local asset identity. Updated the null attack read, alternate BIT return and [IRQ](source/game.asm#L26966), plus the fifth [ending message](source/game.asm#L20796). The [limitations](uncertainties.md) include natural reachability, profile traversal, resource boundaries and CHR reuse. No new redirect question.
+
+Fresh [verification](verification.json) rebuilt the exact original. Refreshed the [reading copy](reading-after.asm) and checked expansion, physical partition, source locations and direct control operands with [coverage.py](notes/coverage.py). The name scan matched ordinary words including Fade and Face. Both frozen inputs match the live map and state. The [final editorial review](editorial-audit.md) clarified shop pointer traversal, resistance costs and two unreferenced tables. The [toolkit audit](audit.json) passed with a fresh byte-identical rebuild and refreshed reading copy. Expansion and coverage checks passed again.

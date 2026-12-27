@@ -1,0 +1,554 @@
+{
+  "pass_id": "pass-001",
+  "protocol": "From power or emulator.snapshot.import analysis/pass1/NAME.snap, clear trace, apply listed RAM writes via emulator.memory.write. Each tuple is capture stem, frames N, full buttons list space-separated (empty releases all), trace flag. Port 1. max_operations 32000*N, timeout_ms 60000. capacity 0, save trace.summary and analysis.contexts, clear after each trace. Patches imply artificial descendants. Blank names have no capture.",
+  "checklist": [
+    {
+      "milestone": "Title and idle",
+      "status": "visited",
+      "restore": "power",
+      "patch_ram_hex": null,
+      "frames_buttons_trace": [
+        [
+          "reset",
+          10,
+          "",
+          1
+        ],
+        [
+          "title",
+          160,
+          "",
+          0
+        ],
+        [
+          "select",
+          8,
+          "",
+          1
+        ],
+        [
+          "idle",
+          65,
+          "",
+          0
+        ],
+        [
+          "ok",
+          5,
+          "",
+          1
+        ],
+        [
+          "demo",
+          68,
+          "",
+          0
+        ],
+        [
+          "wait",
+          80,
+          "",
+          0
+        ]
+      ],
+      "observed": "Title remains visible with empty buttons. Early single-button field probes ignored by NES adapter. idle.snap is frame 243, banks 8/9/14/15.",
+      "evidence": [
+        "pass1/reset.png",
+        "pass1/reset.json",
+        "pass1/title.png",
+        "pass1/select.png",
+        "pass1/select.json",
+        "pass1/idle.png",
+        "pass1/ok.png",
+        "pass1/ok.json",
+        "pass1/demo.png",
+        "pass1/wait.png"
+      ],
+      "new_rom_instruction_starts": {
+        "reset": 253,
+        "select": 3,
+        "ok": 0
+      }
+    },
+    {
+      "milestone": "Car menu and attract mode",
+      "status": "visited",
+      "restore": "idle",
+      "patch_ram_hex": null,
+      "frames_buttons_trace": [
+        [
+          "car",
+          6,
+          "start",
+          1
+        ],
+        [
+          "cars",
+          20,
+          "",
+          0
+        ],
+        [
+          "second",
+          5,
+          "select",
+          0
+        ],
+        [
+          "chosen",
+          6,
+          "",
+          0
+        ],
+        [
+          "confirm",
+          5,
+          "start",
+          1
+        ],
+        [
+          "attract",
+          84,
+          "",
+          0
+        ]
+      ],
+      "observed": "Arrow moves to F1, demo with PRESS START. attract.snap frame 369 banks 12/13/14/15.",
+      "evidence": [
+        "pass1/car.png",
+        "pass1/car.json",
+        "pass1/cars.png",
+        "pass1/second.png",
+        "pass1/chosen.png",
+        "pass1/confirm.png",
+        "pass1/confirm.json",
+        "pass1/attract.png"
+      ],
+      "new_rom_instruction_starts": {
+        "car": 100,
+        "confirm": 10
+      }
+    },
+    {
+      "milestone": "Course 1",
+      "status": "visited",
+      "restore": "attract",
+      "patch_ram_hex": null,
+      "frames_buttons_trace": [
+        [
+          "normalInit",
+          7,
+          "start",
+          1
+        ],
+        [
+          "normalCard",
+          40,
+          "",
+          0
+        ],
+        [
+          "normalView",
+          131,
+          "a up",
+          0
+        ],
+        [
+          "normalSteer",
+          6,
+          "a up right select",
+          1
+        ],
+        [
+          "normalSpeed",
+          128,
+          "a up",
+          0
+        ]
+      ],
+      "observed": "Sunset Coastline, moving F1 with anaglyph colors. normalView and normalSpeed snapshots at frames 547 and 681 with 12/13/14/15.",
+      "evidence": [
+        "pass1/normalInit.png",
+        "pass1/normalInit.json",
+        "pass1/normalCard.png",
+        "pass1/normalView.png",
+        "pass1/normalSteer.png",
+        "pass1/normalSteer.json",
+        "pass1/normalSpeed.png"
+      ],
+      "new_rom_instruction_starts": {
+        "normalInit": 1195,
+        "normalSteer": 136
+      }
+    },
+    {
+      "milestone": "Radio input, acceleration, traffic, rollover and pause",
+      "status": "visited",
+      "restore": "normalSpeed",
+      "patch_ram_hex": null,
+      "frames_buttons_trace": [
+        [
+          "radio",
+          6,
+          "a down select",
+          1
+        ],
+        [
+          "turbo",
+          338,
+          "a up",
+          0
+        ],
+        [
+          "turn",
+          8,
+          "a right up",
+          1
+        ],
+        [
+          "slide",
+          78,
+          "a right",
+          0
+        ],
+        [
+          "brake",
+          7,
+          "b",
+          1
+        ],
+        [
+          "pause",
+          7,
+          "start",
+          1
+        ]
+      ],
+      "observed": "Color restored, speed 180, rollover by roadside, PAUSE visible. Audio not evaluated.",
+      "evidence": [
+        "pass1/radio.png",
+        "pass1/radio.json",
+        "pass1/turbo.png",
+        "pass1/turn.png",
+        "pass1/turn.json",
+        "pass1/slide.png",
+        "pass1/brake.png",
+        "pass1/brake.json",
+        "pass1/pause.png",
+        "pass1/pause.json"
+      ],
+      "new_rom_instruction_starts": {
+        "radio": 442,
+        "turn": 256,
+        "brake": 89,
+        "pause": 17
+      }
+    },
+    {
+      "milestone": "Course 5",
+      "status": "visited",
+      "restore": "attract",
+      "patch_ram_hex": null,
+      "frames_buttons_trace": [
+        [
+          null,
+          4,
+          "b",
+          0
+        ],
+        [
+          null,
+          4,
+          "",
+          0
+        ],
+        [
+          null,
+          4,
+          "b",
+          0
+        ],
+        [
+          null,
+          4,
+          "",
+          0
+        ],
+        [
+          null,
+          4,
+          "b",
+          0
+        ],
+        [
+          null,
+          4,
+          "",
+          0
+        ],
+        [
+          null,
+          4,
+          "b",
+          0
+        ],
+        [
+          null,
+          4,
+          "",
+          0
+        ],
+        [
+          "middle",
+          7,
+          "up right start",
+          1
+        ],
+        [
+          "middleCard",
+          44,
+          "",
+          0
+        ],
+        [
+          "middleDrive",
+          342,
+          "a up",
+          0
+        ],
+        [
+          "middleTurn",
+          6,
+          "a left",
+          1
+        ]
+      ],
+      "observed": "$34=4 before Start. Los Angeles Night Way and city lights while driving.",
+      "evidence": [
+        "pass1/middle.png",
+        "pass1/middle.json",
+        "pass1/middleCard.png",
+        "pass1/middleDrive.png",
+        "pass1/middleTurn.png",
+        "pass1/middleTurn.json"
+      ],
+      "new_rom_instruction_starts": {
+        "middle": 6,
+        "middleTurn": 57
+      }
+    },
+    {
+      "milestone": "Course 8",
+      "status": "visited",
+      "restore": "attract",
+      "patch_ram_hex": {
+        "0034": "07"
+      },
+      "frames_buttons_trace": [
+        [
+          "finalInit",
+          7,
+          "up right start",
+          1
+        ],
+        [
+          "finalCard",
+          40,
+          "",
+          0
+        ],
+        [
+          "finalView",
+          131,
+          "a up",
+          0
+        ],
+        [
+          "finalSteer",
+          6,
+          "a up right select",
+          1
+        ],
+        [
+          "finalSpeed",
+          128,
+          "a up",
+          0
+        ]
+      ],
+      "observed": "Last Seaside Running, dusk scene, steering and anaglyph driving.",
+      "evidence": [
+        "pass1/finalInit.png",
+        "pass1/finalInit.json",
+        "pass1/finalCard.png",
+        "pass1/finalView.png",
+        "pass1/finalSteer.png",
+        "pass1/finalSteer.json",
+        "pass1/finalSpeed.png"
+      ],
+      "new_rom_instruction_starts": {
+        "finalInit": 0,
+        "finalSteer": 0
+      }
+    },
+    {
+      "milestone": "Ending animation",
+      "status": "visited",
+      "restore": "attract",
+      "patch_ram_hex": {
+        "0034": "3C"
+      },
+      "frames_buttons_trace": [
+        [
+          "endInit",
+          7,
+          "up right start",
+          1
+        ],
+        [
+          "endCard",
+          40,
+          "",
+          0
+        ],
+        [
+          "endView",
+          131,
+          "a up",
+          0
+        ],
+        [
+          "credits",
+          5,
+          "",
+          1
+        ],
+        [
+          "later",
+          375,
+          "",
+          0
+        ]
+      ],
+      "observed": "Ending with red car crossing city waterfront and notes in banks 10/11/14/15. Credits text unconfirmed.",
+      "evidence": [
+        "pass1/endInit.png",
+        "pass1/endInit.json",
+        "pass1/endCard.png",
+        "pass1/endView.png",
+        "pass1/credits.png",
+        "pass1/credits.json",
+        "pass1/later.png"
+      ],
+      "new_rom_instruction_starts": {
+        "endInit": 180,
+        "credits": 12
+      }
+    },
+    {
+      "milestone": "Timeout and early continue attempt",
+      "status": "visited",
+      "restore": "normalView",
+      "patch_ram_hex": {
+        "0062": "00"
+      },
+      "frames_buttons_trace": [
+        [
+          "timeout",
+          9,
+          "",
+          1
+        ],
+        [
+          "lost",
+          194,
+          "",
+          0
+        ],
+        [
+          "continue",
+          8,
+          "a start",
+          1
+        ]
+      ],
+      "observed": "Game Over on course map. No visible continue yet.",
+      "evidence": [
+        "pass1/timeout.png",
+        "pass1/timeout.json",
+        "pass1/lost.png",
+        "pass1/continue.png",
+        "pass1/continue.json"
+      ],
+      "new_rom_instruction_starts": {
+        "timeout": 0,
+        "continue": 7
+      }
+    },
+    {
+      "milestone": "Finish transition and Course 2",
+      "status": "visited",
+      "restore": "normalView",
+      "patch_ram_hex": {
+        "0065": "01",
+        "0062": "00"
+      },
+      "frames_buttons_trace": [
+        [
+          "finish",
+          9,
+          "",
+          1
+        ],
+        [
+          "next",
+          55,
+          "",
+          0
+        ],
+        [
+          "nextRace",
+          205,
+          "a up",
+          0
+        ]
+      ],
+      "observed": "CA8C tests stopped car and finish countdown. Course 2 San Francisco Highway then moving car.",
+      "evidence": [
+        "pass1/finish.png",
+        "pass1/finish.json",
+        "pass1/next.png",
+        "pass1/nextRace.png"
+      ],
+      "new_rom_instruction_starts": {
+        "finish": 29
+      }
+    },
+    {
+      "milestone": "Courses 3, 4, 6 and 7",
+      "status": "deferred",
+      "reason": "Same low-three-bit course path and page loaders as sampled tracks, final track added no new fetched bytes.",
+      "evidence": [
+        "pass1/finalInit.json",
+        "pass1/middle.json"
+      ]
+    },
+    {
+      "milestone": "Full unassisted completion",
+      "status": "deferred",
+      "reason": "Ending sequence sampled directly, sustained driving already exposed traffic and crashes.",
+      "evidence": [
+        "pass1/finalInit.json",
+        "pass1/middle.json"
+      ]
+    },
+    {
+      "milestone": "Boss encounters",
+      "status": "unavailable",
+      "reason": "No separate boss indicated by racing progression or course wrap at CACA.",
+      "evidence": [
+        "../generated/pass-001/game.asm"
+      ]
+    }
+  ]
+}

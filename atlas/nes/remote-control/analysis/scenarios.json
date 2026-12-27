@@ -1,0 +1,130 @@
+[
+  {
+    "milestone": "Attract loop and legal notice",
+    "status": "visited",
+    "route": "NTSC fresh start, controller idle through frame 2507. Frame endpoints 240 300 400 460 580 800 940 1060 1120 1240 1250 1340 1890 1910 2070 2165 2185 2230 2350 2362 2417 2507. Save snapshot start.",
+    "result": "Logo and legal screen repeated. Initial button/pressed requests were equivalent to idle (NES-01), including a discarded idle continuation to 3538. One idle step timed out within f1805 and resumed to f1890. A separate startup trace timed out at 30 s and was discarded.",
+    "evidence": [
+      "logo.png",
+      "wait.png",
+      "natural.json"
+    ]
+  },
+  {
+    "milestone": "Contestants bypass test",
+    "status": "visited",
+    "route": "Artificial from start in [2,3,14,15]. Finish one operation to $FD5F. Set PC $C2B4 and S $7F to call contestant setup directly. Idle 100,8,32,100 frames. Restore start.",
+    "result": "Three seats appear. Superseded by normal route. Shortcut trace includes attract samples plus tagged artificial roots.",
+    "evidence": [
+      "contest.png",
+      "shortcut.json"
+    ]
+  },
+  {
+    "milestone": "Normal setup and first category",
+    "status": "visited",
+    "route": "Restore start. Clear trace, emulator.input port=1 buttons array. Frame durations, replacing all buttons each segment, '-' releases everything. 285- 12Start 140- 7Down 12Start 300- 12A 125- 12A 240-. Save round at f3652. All scenarios use emulator.step frame with max_operations 50000000 and timeout 90000ms (30000ms initial idle), trace Instruction capacity zero only for final two frames per segment. Detail intentionally discarded, no aggregate drops.",
+    "result": "Legal, contestants, Howie and two opponents, first category picker. RAM $95 was $08 after Start and $20 after Down. Slots [12,13,14,15] at round.",
+    "evidence": [
+      "menu3.png",
+      "show.png",
+      "quiz.png",
+      "answertrace2.json"
+    ]
+  },
+  {
+    "milestone": "Round one question",
+    "status": "visited",
+    "route": "Continue from round naturally. 10Right+A 130- 8A 130- 12A 12B 120- 10A 135- 12A 75- 10B 110- 9A 38- 9A 25Down 10B 108- 210- 9A 70- 9A 30- 12B 100-.",
+    "result": "Black and White TV, Munsters question, timed multiple choice. Susan had first attempt, Howie next. Early button taps during typing did not secure an answer.",
+    "evidence": [
+      "selected.png",
+      "check.png",
+      "ready.png",
+      "answer2.png",
+      "answertrace2.json"
+    ]
+  },
+  {
+    "milestone": "Round two",
+    "status": "visited",
+    "route": "Common artificial branch for each later milestone. Restore round independently, clear trace, release buttons, finish one operation (max_operations 1000, timeout 500ms) to $FD65. Replace PC and S=$7F for main loop entry, abandoning the old call chain. Bank [12,13,14,15]. Patches in hex to backing CPU RAM via emulator.memory.write before stepping. Round two PC=$C343, no RAM edits. 140- 15Left+A 145- 12A 180-.",
+    "result": "Doubled points announcement, fresh channels, category entry. $0368=02 and $037A starts with previous $0383.",
+    "evidence": [
+      "two.png",
+      "twoCategory.png",
+      "twoScreen.png",
+      "round2b.json"
+    ]
+  },
+  {
+    "milestone": "Off the Air",
+    "status": "visited",
+    "route": "Common branch PC=$C386 X=02. $0368=02 $0350=05 03 00 for third player lowest. 155- 140A 180-.",
+    "result": "Off the Air title and host dismissal. Did not wait for full chair removal.",
+    "evidence": [
+      "remove.png",
+      "lost.png",
+      "offtrace.json"
+    ]
+  },
+  {
+    "milestone": "Final round",
+    "status": "visited",
+    "route": "Common branch PC=$C3CF. $036D=00 01 finalists, $03B8=01 01 00 active seats, $0350=05 03 00 scores, $03B0=01 host redraw. 165- 55A 220- 20Down+A 90B.",
+    "result": "Lightning round introduction and janitor movie-title theme, $0368=03 and $0378=37. The shortcut retained a stale background.",
+    "evidence": [
+      "finalIntro.png",
+      "duelAnswer.png",
+      "finaltrace.json"
+    ]
+  },
+  {
+    "milestone": "Winner",
+    "status": "visited",
+    "route": "Common branch PC=$C426. $0368=03 $03B8=01 00 00 $0350=05 03 00 $03B0=01. 140- 160A 260-. 160- 15Start 95-.",
+    "result": "Winner announcement followed by survivor portrait on MTV logo, then title animation after Start. Stale background during announcement.",
+    "evidence": [
+      "winner.png",
+      "victory.png",
+      "endtrace.json",
+      "post.png",
+      "endall.json"
+    ]
+  },
+  {
+    "milestone": "Untimed channel replay trial",
+    "status": "attempted",
+    "route": "Restore round, clear trace. 10Right+A then 670- requested without preceding intro taps.",
+    "result": "90-second step timeout at f4224. Different timing from original quiz, discarded. No classification gain.",
+    "evidence": [
+      "answertrace2.json"
+    ]
+  },
+  {
+    "milestone": "Lightning answer board",
+    "status": "visited",
+    "route": "Common branch PC=$C3E8. $0368=03 $036D=00 01 $03B8=01 01 00 $0350=05 03 00 $0378=37 from final intro. 160- 15Down 18A 10B 110- then supplementary 14A 20B 70-.",
+    "result": "Timed janitor parody answer board, cursor and countdown advanced. Some sprite corruption due to skipping redraw. No inferred outcome.",
+    "evidence": [
+      "duelCheck.png",
+      "duelResult.png",
+      "matchtrace.json",
+      "confirmtrace.json"
+    ]
+  },
+  {
+    "milestone": "Both finalists computer-controlled",
+    "status": "visited",
+    "route": "Artificial fresh 240 idle frames and one operation. Save attract at $FD61 in [2,3,14,15]. RAM hex $0368=02 $036D=01 02 $0326=07 07 $03B8=00 01 01 $03B0=01. PC=$C3B0 stack=$7F. 1- traced, 140- 200A 160- untraced. Restore attract, release buttons. Exact budgets in replay.py.",
+    "result": "Initial ending.py stopped at trace formatting. Corrected replay confirms both seat checks and host segment 11. Computer defeat message appears with stale graphics, then clears. No restart or natural reachability claim.",
+    "evidence": [
+      "redirect/r01-text/ending.log",
+      "redirect/r01-text/replay.py",
+      "redirect/r01-text/replay.log",
+      "redirect/r01-text/dismiss.ppm",
+      "redirect/r01-text/resume.ppm",
+      "redirect/r01-text/return.ppm"
+    ]
+  }
+]

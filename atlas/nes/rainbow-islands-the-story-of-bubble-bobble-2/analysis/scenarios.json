@@ -1,0 +1,698 @@
+[
+  {
+    "milestone": "Boot",
+    "status": "visited",
+    "base": "cold",
+    "route": "[boot 18]",
+    "result": "Reset and PPU setup. Earlier 120-frame trace stopped on 30 s timeout. Discarded, restarted cold, used short samples.",
+    "evidence": [
+      {
+        "file": "r1/boot.obs",
+        "frames": 18,
+        "dropped_detail": 169003,
+        "aggregate_dropped": 0,
+        "bytes": 1461,
+        "new_bytes_in_ledger_order": 1461,
+        "contexts": [
+          [
+            0,
+            1,
+            14,
+            15
+          ],
+          [
+            8,
+            9,
+            14,
+            15
+          ],
+          [
+            12,
+            13,
+            14,
+            15
+          ]
+        ]
+      }
+    ],
+    "images": [],
+    "legend": "Round 1. Numbers are decimal frame counts on controller 1. Bare counts release all buttons. Reassert input on every step including after snapshot import. W writes hex RAM addresses and values with emulator.memory.write. Brackets identify trace windows, cleared before each. Each step max_operations 100000000, timeout_ms 30000. Snapshots in analysis/r1, made with emulator.snapshot.export. .obs stores summary then analysis.contexts rows [file offset, CPU address, effective first 8K bank, hits]. Fixed slots 14/15. Zero detail capacity, no aggregate losses. All branches from W onward artificial. Restore indicated base before alternatives. Only boot, select and jump are unedited. Evidence paths relative to analysis."
+  },
+  {
+    "milestone": "World select and starting round",
+    "status": "visited",
+    "base": "cold",
+    "route": "120, 5 Start, 155, 100, 240. Tap Left B Right Up Down Left Right B A, then A six more times. Each tap 3 held 3 released. [start 12 Start], 260 = map.sav, [stage 23 Start] = stage.sav, 60 = spawn.sav, [spawn 14], 60 = play.sav.",
+    "result": "Frame 120 Start too early. Title at 280, PRESS START at 620, WORLD 2 then wrap to WORLD 1. $502 went 01 to 00. Ready 1x1 then player amid green enemy and castle at f1139. A diagnostic trace of frames 121\u2013125 was cleared.",
+    "evidence": [
+      {
+        "file": "r1/start.obs",
+        "frames": 12,
+        "dropped_detail": 116090,
+        "aggregate_dropped": 0,
+        "bytes": 2495,
+        "new_bytes_in_ledger_order": 1597,
+        "contexts": [
+          [
+            0,
+            1,
+            14,
+            15
+          ],
+          [
+            2,
+            3,
+            14,
+            15
+          ],
+          [
+            8,
+            9,
+            14,
+            15
+          ],
+          [
+            12,
+            13,
+            14,
+            15
+          ]
+        ]
+      },
+      {
+        "file": "r1/stage.obs",
+        "frames": 23,
+        "dropped_detail": 224204,
+        "aggregate_dropped": 0,
+        "bytes": 685,
+        "new_bytes_in_ledger_order": 229,
+        "contexts": [
+          [
+            0,
+            1,
+            14,
+            15
+          ],
+          [
+            12,
+            13,
+            14,
+            15
+          ]
+        ]
+      },
+      {
+        "file": "r1/spawn.obs",
+        "frames": 14,
+        "dropped_detail": 134136,
+        "aggregate_dropped": 0,
+        "bytes": 1166,
+        "new_bytes_in_ledger_order": 508,
+        "contexts": [
+          [
+            0,
+            1,
+            14,
+            15
+          ],
+          [
+            10,
+            11,
+            14,
+            15
+          ],
+          [
+            12,
+            13,
+            14,
+            15
+          ]
+        ]
+      }
+    ],
+    "images": [
+      "r1/title.png"
+    ]
+  },
+  {
+    "milestone": "Jump, rainbow and pause input",
+    "status": "visited",
+    "base": "play.sav",
+    "route": "[jump 6 Right+A+B, 3, 4 Left+B, 2 Start, 3, 2 Start]",
+    "result": "Player displaced and airborne with rainbow. Start toggles sampled.",
+    "evidence": [
+      {
+        "file": "r1/jump.obs",
+        "frames": 20,
+        "dropped_detail": 196771,
+        "aggregate_dropped": 0,
+        "bytes": 3810,
+        "new_bytes_in_ledger_order": 1856,
+        "contexts": [
+          [
+            0,
+            1,
+            14,
+            15
+          ],
+          [
+            10,
+            11,
+            14,
+            15
+          ],
+          [
+            12,
+            13,
+            14,
+            15
+          ]
+        ]
+      }
+    ],
+    "images": []
+  },
+  {
+    "milestone": "World 5",
+    "status": "visited",
+    "base": "play.sav",
+    "route": "W502=04 501=00 500=23 506=02. 94, W14=01, 38, W14=01, 95, [middle 6 A+B+Left, 2, 4 Right+B]",
+    "result": "New blue castle stage, enemies and airborne attack after row index dropped to 21.",
+    "evidence": [
+      {
+        "file": "r1/middle.obs",
+        "frames": 12,
+        "dropped_detail": 119899,
+        "aggregate_dropped": 0,
+        "bytes": 3885,
+        "new_bytes_in_ledger_order": 682,
+        "contexts": [
+          [
+            0,
+            1,
+            14,
+            15
+          ],
+          [
+            10,
+            11,
+            14,
+            15
+          ],
+          [
+            12,
+            13,
+            14,
+            15
+          ]
+        ]
+      }
+    ],
+    "images": [
+      "r1/middle.png",
+      "r1/middleJump.png"
+    ]
+  },
+  {
+    "milestone": "Ending dispatch test",
+    "status": "visited",
+    "base": "play.sav",
+    "route": "W502=07 501=03 506=03 598=7F. [terminal 18], 120 = ending.sav, 90 A, 60 Start",
+    "result": "Treasure and Bobby dialogue. Trigger bypasses final combat.",
+    "evidence": [
+      {
+        "file": "r1/terminal.obs",
+        "frames": 18,
+        "dropped_detail": 173018,
+        "aggregate_dropped": 0,
+        "bytes": 3464,
+        "new_bytes_in_ledger_order": 547,
+        "contexts": [
+          [
+            0,
+            1,
+            14,
+            15
+          ],
+          [
+            10,
+            11,
+            14,
+            15
+          ],
+          [
+            12,
+            13,
+            14,
+            15
+          ]
+        ]
+      }
+    ],
+    "images": [
+      "r1/ending.png",
+      "r1/dialog.png"
+    ]
+  },
+  {
+    "milestone": "World 8 ready and row boundary",
+    "status": "attempted",
+    "base": "play.sav",
+    "route": "W502=07 501=03 500=01 506=02 598=7F. [late 16], 78, W14=01, 38, W14=01, [lateinit 16], 68 = boss.sav, [8x4 10 Right+A+B], 120",
+    "result": "8x4 ready and seven diamonds. Row FF and flag $508=01, player over stale ready art. Not a valid arena until transition 05.",
+    "evidence": [
+      {
+        "file": "r1/late.obs",
+        "frames": 16,
+        "dropped_detail": 156187,
+        "aggregate_dropped": 0,
+        "bytes": 2596,
+        "new_bytes_in_ledger_order": 0,
+        "contexts": [
+          [
+            0,
+            1,
+            14,
+            15
+          ],
+          [
+            10,
+            11,
+            14,
+            15
+          ],
+          [
+            12,
+            13,
+            14,
+            15
+          ]
+        ]
+      },
+      {
+        "file": "r1/lateinit.obs",
+        "frames": 16,
+        "dropped_detail": 155829,
+        "aggregate_dropped": 0,
+        "bytes": 2361,
+        "new_bytes_in_ledger_order": 310,
+        "contexts": [
+          [
+            0,
+            1,
+            14,
+            15
+          ],
+          [
+            6,
+            7,
+            14,
+            15
+          ],
+          [
+            10,
+            11,
+            14,
+            15
+          ],
+          [
+            12,
+            13,
+            14,
+            15
+          ]
+        ]
+      },
+      {
+        "file": "r1/8x4.obs",
+        "frames": 10,
+        "dropped_detail": 97430,
+        "aggregate_dropped": 0,
+        "bytes": 1998,
+        "new_bytes_in_ledger_order": 0,
+        "contexts": [
+          [
+            0,
+            1,
+            14,
+            15
+          ],
+          [
+            10,
+            11,
+            14,
+            15
+          ],
+          [
+            12,
+            13,
+            14,
+            15
+          ]
+        ]
+      }
+    ],
+    "images": [
+      "r1/ready8.png"
+    ]
+  },
+  {
+    "milestone": "World 8 boss and ghost",
+    "status": "visited",
+    "base": "boss.sav",
+    "route": "W506=05, [arena 18], 130 = arena.sav, [fight 8 A+B+Right, 3, 4 B], W38=00, [win 12], 150 = ghost. W38=00, 125, [second 8 B+A+Left], 80, 230, [story 18], 235 = story.sav",
+    "result": "Final arena under bank pair 10/11, large boss, ghost HP 14, fading island and treasure dialogue under 12/13.",
+    "evidence": [
+      {
+        "file": "r1/arena.obs",
+        "frames": 18,
+        "dropped_detail": 172241,
+        "aggregate_dropped": 0,
+        "bytes": 3058,
+        "new_bytes_in_ledger_order": 619,
+        "contexts": [
+          [
+            0,
+            1,
+            14,
+            15
+          ],
+          [
+            4,
+            5,
+            14,
+            15
+          ],
+          [
+            10,
+            11,
+            14,
+            15
+          ],
+          [
+            12,
+            13,
+            14,
+            15
+          ]
+        ]
+      },
+      {
+        "file": "r1/fight.obs",
+        "frames": 15,
+        "dropped_detail": 144099,
+        "aggregate_dropped": 0,
+        "bytes": 2400,
+        "new_bytes_in_ledger_order": 261,
+        "contexts": [
+          [
+            0,
+            1,
+            14,
+            15
+          ],
+          [
+            10,
+            11,
+            14,
+            15
+          ]
+        ]
+      },
+      {
+        "file": "r1/win.obs",
+        "frames": 12,
+        "dropped_detail": 115964,
+        "aggregate_dropped": 0,
+        "bytes": 2310,
+        "new_bytes_in_ledger_order": 274,
+        "contexts": [
+          [
+            0,
+            1,
+            14,
+            15
+          ],
+          [
+            10,
+            11,
+            14,
+            15
+          ]
+        ]
+      },
+      {
+        "file": "r1/second.obs",
+        "frames": 8,
+        "dropped_detail": 77621,
+        "aggregate_dropped": 0,
+        "bytes": 2006,
+        "new_bytes_in_ledger_order": 40,
+        "contexts": [
+          [
+            0,
+            1,
+            14,
+            15
+          ],
+          [
+            10,
+            11,
+            14,
+            15
+          ]
+        ]
+      },
+      {
+        "file": "r1/story.obs",
+        "frames": 18,
+        "dropped_detail": 174479,
+        "aggregate_dropped": 0,
+        "bytes": 923,
+        "new_bytes_in_ledger_order": 35,
+        "contexts": [
+          [
+            0,
+            1,
+            14,
+            15
+          ],
+          [
+            12,
+            13,
+            14,
+            15
+          ]
+        ]
+      }
+    ],
+    "images": [
+      "r1/finalboss.png",
+      "r1/ghost.png"
+    ]
+  },
+  {
+    "milestone": "Ending choice 0",
+    "status": "visited",
+    "base": "story.sav",
+    "route": "W51=08 53=00, [choice 20], 180",
+    "result": "Different dialogue offering fame, alternative endings not pursued past distinct branch.",
+    "evidence": [
+      {
+        "file": "r1/choice.obs",
+        "frames": 20,
+        "dropped_detail": 192642,
+        "aggregate_dropped": 0,
+        "bytes": 1148,
+        "new_bytes_in_ledger_order": 282,
+        "contexts": [
+          [
+            0,
+            1,
+            14,
+            15
+          ],
+          [
+            12,
+            13,
+            14,
+            15
+          ]
+        ]
+      }
+    ],
+    "images": [
+      "r1/choice.png"
+    ]
+  },
+  {
+    "milestone": "Ending choice 2 and rescue",
+    "status": "visited",
+    "base": "story.sav",
+    "route": "W51=08 53=02, 440, 280, [rescue 16 A], (20 A,4)x15, (12 A,4)x26, (14 A,2)x34, (14 A,2)x43. W51=01, 230. (14 A,2)x34. W468=40, 290. [beach 12], 80 A.",
+    "result": "Sally choice, dungeon and diamond, rescue dialogue, island sinking and family on beach. $51 edit shortens shake and $468 finishes sprite descent.",
+    "evidence": [
+      {
+        "file": "r1/rescue.obs",
+        "frames": 16,
+        "dropped_detail": 155094,
+        "aggregate_dropped": 0,
+        "bytes": 1027,
+        "new_bytes_in_ledger_order": 141,
+        "contexts": [
+          [
+            0,
+            1,
+            14,
+            15
+          ],
+          [
+            12,
+            13,
+            14,
+            15
+          ]
+        ]
+      },
+      {
+        "file": "r1/beach.obs",
+        "frames": 12,
+        "dropped_detail": 116617,
+        "aggregate_dropped": 0,
+        "bytes": 704,
+        "new_bytes_in_ledger_order": 4,
+        "contexts": [
+          [
+            0,
+            1,
+            14,
+            15
+          ],
+          [
+            12,
+            13,
+            14,
+            15
+          ]
+        ]
+      }
+    ],
+    "images": [
+      "r1/sally.png",
+      "r1/dungeon.png",
+      "r1/rescue.png",
+      "r1/island.png",
+      "r1/sink.png",
+      "r1/beach.png",
+      "r1/grampa.png"
+    ]
+  },
+  {
+    "milestone": "Sunset, credits and restart",
+    "status": "visited",
+    "base": "previous beach endpoint",
+    "route": "W51=04, [sunset 18], 70. W56=14, 116, [roll 12], 160 = roll.sav, [credits 29 A], W38=01, 44, [return 8 Start], 55",
+    "result": "Two floating figures, NES RAINBOW PROJECT scrolling under bank pair 4/5. Row countdown shortcut, Start returned to title.",
+    "evidence": [
+      {
+        "file": "r1/sunset.obs",
+        "frames": 18,
+        "dropped_detail": 173330,
+        "aggregate_dropped": 0,
+        "bytes": 1537,
+        "new_bytes_in_ledger_order": 240,
+        "contexts": [
+          [
+            0,
+            1,
+            14,
+            15
+          ],
+          [
+            12,
+            13,
+            14,
+            15
+          ]
+        ]
+      },
+      {
+        "file": "r1/roll.obs",
+        "frames": 12,
+        "dropped_detail": 116987,
+        "aggregate_dropped": 0,
+        "bytes": 601,
+        "new_bytes_in_ledger_order": 34,
+        "contexts": [
+          [
+            0,
+            1,
+            14,
+            15
+          ],
+          [
+            4,
+            5,
+            14,
+            15
+          ]
+        ]
+      },
+      {
+        "file": "r1/credits.obs",
+        "frames": 29,
+        "dropped_detail": 282590,
+        "aggregate_dropped": 0,
+        "bytes": 869,
+        "new_bytes_in_ledger_order": 71,
+        "contexts": [
+          [
+            0,
+            1,
+            14,
+            15
+          ],
+          [
+            4,
+            5,
+            14,
+            15
+          ]
+        ]
+      },
+      {
+        "file": "r1/return.obs",
+        "frames": 8,
+        "dropped_detail": 76572,
+        "aggregate_dropped": 0,
+        "bytes": 1080,
+        "new_bytes_in_ledger_order": 69,
+        "contexts": [
+          [
+            0,
+            1,
+            14,
+            15
+          ],
+          [
+            4,
+            5,
+            14,
+            15
+          ],
+          [
+            8,
+            9,
+            14,
+            15
+          ]
+        ]
+      }
+    ],
+    "images": [
+      "r1/sunset.png",
+      "r1/credits.png",
+      "r1/return.png"
+    ]
+  }
+]

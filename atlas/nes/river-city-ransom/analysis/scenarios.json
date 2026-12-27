@@ -1,0 +1,349 @@
+{
+  "legend": "Run python3 analysis/pass1/play.py RECIPE =NAME using unique output names. @ imports snapshot and clears trace. ! exports .sav, .ram and .png. +address:value writes RAM in hex. Decimal frames followed by comma-separated held buttons, bare count releases all. on/off toggle trace (initially off). 30M ticks, 180s per step. Log states give effective PRG banks and budgets. .ctx tuples are physical opcode offset, PC, banks and hit count, [null] for non-ROM. New counts in checklist order. Paths workspace-relative.",
+  "scenarios": [
+    {
+      "milestone": "intro",
+      "recipe": "on 12 off 58 !logo 110 !menu on 5 15 off 95 !begin",
+      "status": "visited",
+      "result": "Technos logo then player menu. Early singular Start request acted as release, NES-01",
+      "artificial": false,
+      "new_rom_pcs": 1448,
+      "evidence": [
+        "analysis/pass1/intro.log",
+        "analysis/pass1/intro.ctx",
+        "analysis/pass1/logo.png",
+        "analysis/pass1/menu.png",
+        "analysis/pass1/begin.png"
+      ]
+    },
+    {
+      "milestone": "pick",
+      "recipe": "@begin on 4 6 off 75 !p1 4 65 !p2 4 65 !p3",
+      "status": "attempted",
+      "result": "attempted Start using singular parameters, effective idle",
+      "artificial": false,
+      "new_rom_pcs": 0,
+      "evidence": [
+        "analysis/pass1/pick.log",
+        "analysis/pass1/pick.ctx",
+        "analysis/pass1/p1.png",
+        "analysis/pass1/p2.png",
+        "analysis/pass1/p3.png"
+      ]
+    },
+    {
+      "milestone": "confirm",
+      "recipe": "@p3 on 5 5 off 65 !m1 5 70 !m2 5 65 !m3",
+      "status": "attempted",
+      "result": "attempted A using singular parameters, effective idle",
+      "artificial": false,
+      "new_rom_pcs": 0,
+      "evidence": [
+        "analysis/pass1/confirm.log",
+        "analysis/pass1/confirm.ctx",
+        "analysis/pass1/m1.png",
+        "analysis/pass1/m2.png",
+        "analysis/pass1/m3.png"
+      ]
+    },
+    {
+      "milestone": "start",
+      "recipe": "@begin on 5,start 6 off 60 !s1 5,start 65 !s2 5,start 60 !s3",
+      "status": "visited",
+      "result": "Default 1P, normal novice, hostage letter",
+      "artificial": false,
+      "new_rom_pcs": 121,
+      "evidence": [
+        "analysis/pass1/start.log",
+        "analysis/pass1/start.ctx",
+        "analysis/pass1/s1.png",
+        "analysis/pass1/s2.png",
+        "analysis/pass1/s3.png"
+      ]
+    },
+    {
+      "milestone": "open",
+      "recipe": "@s3 5,start 35 !t1 on 5,start 8 off 60 !t2 5,start 60 !t3",
+      "status": "visited",
+      "result": "Letter to River City Ransom US title to initializing play",
+      "artificial": false,
+      "new_rom_pcs": 29,
+      "evidence": [
+        "analysis/pass1/open.log",
+        "analysis/pass1/open.ctx",
+        "analysis/pass1/t1.png",
+        "analysis/pass1/t2.png",
+        "analysis/pass1/t3.png"
+      ]
+    },
+    {
+      "milestone": "fight",
+      "recipe": "@t3 on 6,right 6,right,a off 40,right 10,right,a,b 34,right,b !f1 on 6,a 6,right,b off 30,right !f2 4,start 35 !pause",
+      "status": "visited",
+      "result": "Cross Town movement, attacks, jump inputs, pause scroll",
+      "artificial": false,
+      "new_rom_pcs": 3330,
+      "evidence": [
+        "analysis/pass1/fight.log",
+        "analysis/pass1/fight.ctx",
+        "analysis/pass1/f1.png",
+        "analysis/pass1/f2.png",
+        "analysis/pass1/pause.png"
+      ]
+    },
+    {
+      "milestone": "street",
+      "recipe": "@f2 5,right 4 95,right 6,a,right 6,right 6,b,right 38,right !street on 6,a,right 6,b,right off 54,right !street2",
+      "status": "visited",
+      "result": "Approach enemy as camera scrolls",
+      "artificial": false,
+      "new_rom_pcs": 490,
+      "evidence": [
+        "analysis/pass1/street.log",
+        "analysis/pass1/street.ctx",
+        "analysis/pass1/street.png",
+        "analysis/pass1/street2.png"
+      ]
+    },
+    {
+      "milestone": "melee",
+      "recipe": "@street2 on 6,right,a 4,right 5,right,b off 18,right 6,right,a,b 30,right 6,b 8 5,a 30,right !melee",
+      "status": "visited",
+      "result": "Two nearby armed opponents with combat input",
+      "artificial": false,
+      "new_rom_pcs": 388,
+      "evidence": [
+        "analysis/pass1/melee.log",
+        "analysis/pass1/melee.ctx",
+        "analysis/pass1/melee.png"
+      ]
+    },
+    {
+      "milestone": "status",
+      "recipe": "@pause 43 !choices 5,down 5 4,right 6 on 5,a 3 off 60 !stats",
+      "status": "visited",
+      "result": "Password screen via pause cursor",
+      "artificial": false,
+      "new_rom_pcs": 164,
+      "evidence": [
+        "analysis/pass1/status.log",
+        "analysis/pass1/status.ctx",
+        "analysis/pass1/choices.png",
+        "analysis/pass1/stats.png"
+      ]
+    },
+    {
+      "milestone": "roof",
+      "recipe": "@t2 5,start 30 !spawn +42:22 +46:22 on 4 off 44,right 10,a,right 40,right !roof1 on 8,b,right off 35,right !roof2",
+      "status": "visited",
+      "result": "Rooftop movement, boss absent without progression bits",
+      "artificial": true,
+      "new_rom_pcs": 445,
+      "evidence": [
+        "analysis/pass1/roof.log",
+        "analysis/pass1/roof.ctx",
+        "analysis/pass1/spawn.png",
+        "analysis/pass1/roof1.png",
+        "analysis/pass1/roof2.png"
+      ]
+    },
+    {
+      "milestone": "slick",
+      "recipe": "@spawn +42:22 +46:22 +44:ff 40 48,right on 6,right,b off 80,right 8,a !boss",
+      "status": "visited",
+      "result": "Simon appears with weapon and greeting",
+      "artificial": true,
+      "new_rom_pcs": 112,
+      "evidence": [
+        "analysis/pass1/slick.log",
+        "analysis/pass1/slick.ctx",
+        "analysis/pass1/boss.png"
+      ]
+    },
+    {
+      "milestone": "ko",
+      "recipe": "@boss +4c1:01 +4bd:00 +49f:3f +4a3:3f +83:74 40,left 5,a 6 6,a 6 6,a 6 6,b 6 6,b 35 !hit on 6,a off 58 !hit2",
+      "status": "attempted",
+      "result": "attempted low boss health, raised stats and close attacks. Dialogue still running, no KO established",
+      "artificial": true,
+      "new_rom_pcs": 11,
+      "evidence": [
+        "analysis/pass1/ko.log",
+        "analysis/pass1/ko.ctx",
+        "analysis/pass1/hit.png",
+        "analysis/pass1/hit2.png"
+      ]
+    },
+    {
+      "milestone": "terminal",
+      "recipe": "@boss +38:20 on 7 off 90 !end1 170 !end2",
+      "status": "visited",
+      "result": "Closing narration credits Alex and Ryan for defeating Simon",
+      "artificial": true,
+      "new_rom_pcs": 93,
+      "evidence": [
+        "analysis/pass1/terminal.log",
+        "analysis/pass1/terminal.ctx",
+        "analysis/pass1/end1.png",
+        "analysis/pass1/end2.png"
+      ]
+    },
+    {
+      "milestone": "gym",
+      "recipe": "@spawn +42:1e +46:1e 42,right 7,a,right on 7,b,right off 68,right !gym",
+      "status": "visited",
+      "result": "School interior, stairs and Cowboys turf",
+      "artificial": true,
+      "new_rom_pcs": 147,
+      "evidence": [
+        "analysis/pass1/gym.log",
+        "analysis/pass1/gym.ctx",
+        "analysis/pass1/gym.png"
+      ]
+    },
+    {
+      "milestone": "twins",
+      "recipe": "@spawn +42:20 +46:20 +44:3f 45 110,right 6,a,b on 5,b off 58,right !twins",
+      "status": "visited",
+      "result": "Upper school hallway and movement. Twins themselves unconfirmed",
+      "artificial": true,
+      "new_rom_pcs": 93,
+      "evidence": [
+        "analysis/pass1/twins.log",
+        "analysis/pass1/twins.ctx",
+        "analysis/pass1/twins.png"
+      ]
+    },
+    {
+      "milestone": "bridge",
+      "recipe": "@spawn +42:08 +46:08 60,right 70,right 5,right,a on 6,right,b off 50,right !bridge",
+      "status": "visited",
+      "result": "Benny dialogue with two enemies near stairs",
+      "artificial": true,
+      "new_rom_pcs": 164,
+      "evidence": [
+        "analysis/pass1/bridge.log",
+        "analysis/pass1/bridge.ctx",
+        "analysis/pass1/bridge.png"
+      ]
+    },
+    {
+      "milestone": "market",
+      "recipe": "@spawn +42:03 +46:03 46,right 12,up on 8,up off 55,up !mall",
+      "status": "visited",
+      "result": "Sticksville mall sign and Frat Guys turf",
+      "artificial": true,
+      "new_rom_pcs": 211,
+      "evidence": [
+        "analysis/pass1/market.log",
+        "analysis/pass1/market.ctx",
+        "analysis/pass1/mall.png"
+      ]
+    },
+    {
+      "milestone": "shop",
+      "recipe": "@spawn +42:01 +46:01 55,right 40,up !grotto on 6,up off 50,up 5,a 45 !store",
+      "status": "visited",
+      "result": "Sticksville trash pick-up and enemy",
+      "artificial": true,
+      "new_rom_pcs": 59,
+      "evidence": [
+        "analysis/pass1/shop.log",
+        "analysis/pass1/shop.ctx",
+        "analysis/pass1/grotto.png",
+        "analysis/pass1/store.png"
+      ]
+    },
+    {
+      "milestone": "mall2",
+      "recipe": "@spawn +42:02 +46:02 65,right 25,up !shopping on 6,up off 50,up 4,a 40 !shopping2",
+      "status": "visited",
+      "result": "Grotto Mall open sign. Up alone missed door",
+      "artificial": true,
+      "new_rom_pcs": 14,
+      "evidence": [
+        "analysis/pass1/mall2.log",
+        "analysis/pass1/mall2.ctx",
+        "analysis/pass1/shopping.png",
+        "analysis/pass1/shopping2.png"
+      ]
+    },
+    {
+      "milestone": "buy",
+      "recipe": "@shopping +83:58 3 on 6,up off 80,up !inside 5,a 48 !inside2",
+      "status": "visited",
+      "result": "X alignment entered Rise and Shine Cafe",
+      "artificial": true,
+      "new_rom_pcs": 217,
+      "evidence": [
+        "analysis/pass1/buy.log",
+        "analysis/pass1/buy.ctx",
+        "analysis/pass1/inside.png",
+        "analysis/pass1/inside2.png"
+      ]
+    },
+    {
+      "milestone": "order",
+      "recipe": "@inside2 55 4,a 36 !menufood on 5,a 5 off 50 5,a 56 !meal",
+      "status": "visited",
+      "result": "Cafe items and cursor",
+      "artificial": true,
+      "new_rom_pcs": 211,
+      "evidence": [
+        "analysis/pass1/order.log",
+        "analysis/pass1/order.ctx",
+        "analysis/pass1/menufood.png",
+        "analysis/pass1/meal.png"
+      ]
+    },
+    {
+      "milestone": "coffee",
+      "recipe": "@meal on 5,a 5 off 55 5,a 65 !coffee",
+      "status": "visited",
+      "result": "Coffee yes or no prompt",
+      "artificial": true,
+      "new_rom_pcs": 110,
+      "evidence": [
+        "analysis/pass1/coffee.log",
+        "analysis/pass1/coffee.ctx",
+        "analysis/pass1/coffee.png"
+      ]
+    },
+    {
+      "milestone": "pay",
+      "recipe": "@coffee 10 on 6,a 4 off 105 6,a 85 !paid",
+      "status": "visited",
+      "result": "Coffee purchase reduced cash to $19.05 and displayed WILL POWER 2 Up",
+      "artificial": true,
+      "new_rom_pcs": 369,
+      "evidence": [
+        "analysis/pass1/pay.log",
+        "analysis/pass1/pay.ctx",
+        "analysis/pass1/paid.png"
+      ]
+    },
+    {
+      "milestone": "null-attack-width",
+      "recipe": "python3 -B analysis/redirect/r1-width/probe.py",
+      "artificial": true,
+      "status": "visited",
+      "result": "Clean t3 Right reaches null first pointer. RAM $01=FF alone selects BRK, RTI to BIT and rejoin.",
+      "evidence": [
+        "analysis/redirect/r1-width/probe.log",
+        "analysis/redirect/r1-width/probe.py"
+      ]
+    },
+    {
+      "milestone": "last-credits-page",
+      "recipe": "python3 -B analysis/redirect/r1-width/credits.py",
+      "artificial": true,
+      "status": "visited",
+      "result": "end2 with $1A=04 and $6B8=FF at $B95B, then $1A=13 at $B980. Fifth ID $48, THE END, stable $B999 loop.",
+      "evidence": [
+        "analysis/redirect/r1-width/credits.log",
+        "analysis/redirect/r1-width/credits.py",
+        "analysis/redirect/r1-width/final.png"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+# Redirect 002 | pass-002
+
+Refresh the physical ledger and check current-source changes against the [prior review](../r01-contracts/review.md) and [edge test](../r01-contracts/check.py). R002 remains the sole question. Reuse the direct and vector results. That test records direct targets but omits implicit JSR returns. Check for a mapped JSR ending just before CPU $BD8B under any switchable page, including the possibility of a callee changing banks. A match warrants tracing the new selection and stacked caller. Without such a site or a supported stack rewrite, stop that avenue. Compare the scan with accepted skip contracts and generic data conventions. Review existing progression and other commentary gaps before handoff.

@@ -1,0 +1,164 @@
+[
+  {
+    "milestone": "Replay conventions",
+    "status": "visited",
+    "base": "NTSC power-on",
+    "recipe": "Run scripts in r1 from workspace. Per segment full port 1 buttons a b s=Start l=Left r=Right, dash releases all, number in frames, * trace enabled. 100000000 operation and 60000 ms caps per segment. RAM edits hex unless specified. Import named .snap files before each alternative, reassert buttons. All edits at [0,1,2,3], FFE4/FFEC can switch to/from [4,5,6,7].",
+    "observed": "Logs show frames, decimal PC, slots, mode, buttons, timer, course/cycle, cumulative trace roots. Coverage files contain physical starts and summaries.",
+    "evidence": [
+      "r1/lib.py",
+      "r1/natural.py",
+      "r1/late.py",
+      "r1/finish.py",
+      "r1/more.py"
+    ]
+  },
+  {
+    "milestone": "Title, player start and level 1",
+    "status": "visited",
+    "base": "power-on",
+    "recipe": "28-* 2s* 22-* [n2] 3s* 40-* [n4] 5s* 80- 5s* 110b 130b [n9] 10bl* 14abr* [n11]",
+    "observed": "3714 opcode starts. Race in progress with HUD and speed.",
+    "evidence": [
+      "r1/natural.log",
+      "r1/nat.json",
+      "r1/n0.png",
+      "r1/n2.png",
+      "r1/n4.png",
+      "r1/n11.png"
+    ]
+  },
+  {
+    "milestone": "Early track patch",
+    "status": "attempted",
+    "base": "n2.snap",
+    "recipe": "044B=17, 3s 38- 150- 75b",
+    "observed": "Reset to course 1 during setup. Superseded by later patch.",
+    "evidence": [
+      "r1/late.log",
+      "r1/l23_1.png"
+    ]
+  },
+  {
+    "milestone": "Level 24",
+    "status": "visited",
+    "base": "n4.snap",
+    "recipe": "044B=17 0049=02, 1- 38- 20- 75b 95b 10bl* 12abr*",
+    "observed": "Updated HUD, map and lap count, +185 starts.",
+    "evidence": [
+      "r1/race.log",
+      "r1/late23.json",
+      "r1/r23_6.png"
+    ]
+  },
+  {
+    "milestone": "Level 13",
+    "status": "visited",
+    "base": "n4.snap",
+    "recipe": "044B=0c 0049=02, 1- 38- 20- 75b 95b 10bl* 12abr*",
+    "observed": "Updated HUD, map and lap count, +74 starts.",
+    "evidence": [
+      "r1/race.log",
+      "r1/late12.json",
+      "r1/r12_6.png"
+    ]
+  },
+  {
+    "milestone": "Trophy room and rollover",
+    "status": "visited",
+    "base": "r23_6.snap",
+    "recipe": "05FC=09 to match 044E. 6b* 85- 95- 120- 8s* 148- 5a*",
+    "observed": "+212 starts. Trophy room then level 25, 044B/044C=00/01.",
+    "evidence": [
+      "r1/finish.log",
+      "r1/finish0.json",
+      "r1/f0_3.png",
+      "r1/f0_5.png"
+    ]
+  },
+  {
+    "milestone": "Game Over",
+    "status": "visited",
+    "base": "n11.snap",
+    "recipe": "05FD 05FE 05FF each 02 to match 044E. 6b* 85- 95- [f1_2] 120- 8s* 148- 5a*",
+    "observed": "+85 starts. Fourth place, Game Over then attract race.",
+    "evidence": [
+      "r1/finish.log",
+      "r1/finish1.json",
+      "r1/f1_3.png",
+      "r1/f1_5.png"
+    ]
+  },
+  {
+    "milestone": "Name registration",
+    "status": "visited",
+    "base": "f1_2.snap",
+    "recipe": "03E7=09, 115- 4s* 35- 6r* 6a* 4s* 50-",
+    "observed": "090000 entered on leaderboard, +181 starts.",
+    "evidence": [
+      "r1/more.log",
+      "r1/moref1_2.json",
+      "r1/mf1_22.png",
+      "r1/mf1_26.png"
+    ]
+  },
+  {
+    "milestone": "Active race 24",
+    "status": "visited",
+    "base": "r23_6.snap",
+    "recipe": "108b 7br* 6ab* 7bl*",
+    "observed": "Driving through bend and obstacle areas, +224 starts.",
+    "evidence": [
+      "r1/more.log",
+      "r1/morer23_6.json",
+      "r1/mr23_63.png"
+    ]
+  },
+  {
+    "milestone": "Active race 13",
+    "status": "visited",
+    "base": "r12_6.snap",
+    "recipe": "108b 7br* 6ab* 7bl*",
+    "observed": "Driving through bend and obstacle areas, +115 starts.",
+    "evidence": [
+      "r1/more.log",
+      "r1/morer12_6.json",
+      "r1/mr12_63.png"
+    ]
+  },
+  {
+    "milestone": "Boss or discrete ending",
+    "status": "unavailable",
+    "base": "course 24 finish",
+    "recipe": "See rollover above",
+    "observed": "No identified boss or discrete ending. Course wrap led to race 25.",
+    "evidence": [
+      "r1/f0_5.png",
+      "r1/walk.txt"
+    ]
+  },
+  {
+    "milestone": "Fast weapon",
+    "status": "visited",
+    "base": "r23_6.snap imported fresh, [0,1,2,3], artificial, conventions above",
+    "recipe": "0459=05 045A=02, 4b* 5ab* 15bl*",
+    "observed": "Launch path BD45/BD4A observed, ammo 05 to 04, slot 4 type 00 to 16 to 00.",
+    "evidence": [
+      "redirect/r001-contracts/play.py",
+      "redirect/r001-contracts/play.log",
+      "r1/r23_6.snap"
+    ]
+  },
+  {
+    "milestone": "Full-set upgrade at course 24",
+    "status": "visited",
+    "base": "r23_6.snap imported fresh, [0,1,2,3], artificial, conventions above",
+    "recipe": "03F7=08 05FC=09, 6b* 180- 180- 180- 60-* 8s* 130b",
+    "observed": "Collection 08 to 15 to 00 hex, tier 00 to 01, course/set 17/00 to 00/01, mode 02 to 06 to 04. Tier change during untraced interval inferred from RAM.",
+    "evidence": [
+      "redirect/r001-contracts/play.py",
+      "redirect/r001-contracts/play.log",
+      "r1/r23_6.snap"
+    ]
+  }
+]

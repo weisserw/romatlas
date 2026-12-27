@@ -1,0 +1,11 @@
+# Commentary uncertainties
+
+- [Packed samples](source/game.asm#L1710). Weighting selectors by 16 KiB explains 22 of 24 strides. Neighboring addresses suggest $A770 at index 17, which stores $9000. Even a change there would leave fixed-ROM crossings at indices 3, 11 and 18. No selector reader links the table to sample storage. Both pair changes replace the local return stream. Playback and reachable entry remain open.
+- [Screen prefix](source/game.asm#L85). The sixteen palette-like bytes lie outside the alternate copy and the four standard screen starts. No reader found. [CHR](source/game.asm#L14434) tile patterns and selected pages are established. Some artwork identities and the solid page's use remain open.
+- [Sound](source/game.asm#L3486). The 452 zero bytes could contain silent records or padding. No direct effect call selects an index beyond 25. Pointer entries 46 and 47 would read code.
+- [Sprites](source/game.asm#L3654). Measured dimensions agree with the packed sizes for all 338 nonzero frames. Among the 160 frames after holes, only 25 give matching dimensions at an in-range raw index. [ExpandSprite](source/game.asm#L1889) uses that raw index. Behavior 12 at projection offset two selects set 29 frame 24, with a measured width of 16 and stored raw width of 8. No collision outcome inferred. Timed steps and the nonzero projected rows select valid pointers and in-range dimensions at the offsets checked.
+- [Projected poses](source/game.asm#L11151). The last four pointer values address fade code. Their handlers do not use projection. [Ending cues](source/game.asm#L11974) use Y after StepAnimation. For example, on a timed return with Y equal to 19, the test reads animationTicks for slot three. Which cues are heard depends on slot state.
+- [Events](source/game.asm#L3864). Streams 51–53 have no established road starts. Some commands share handlers. Object actions do not identify all pictured vehicles.
+- [Initials](source/game.asm#L231) and [fade](source/game.asm#L12266). A rejected score retains a row pointer for the default letters. The menu palette loop first writes to stack page RAM at $01BF. Both paths are preserved. Intent is uncertain.
+
+The [reader checks](../analysis/redirect/r02-readers/result.txt) document the static comparisons. No structural question remains open from these checks.

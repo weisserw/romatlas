@@ -1,0 +1,5 @@
+# Pass 003 commentary and editorial acceptance
+
+Current-source readability complete with no deferred ranges. The [review](../../commentary/review.json) and [strict audit](../../commentary/audit.json) cover 1,055 regions and 1,657 units over all 262160 bytes. [Progress](../../commentary/progress.md) documents carry checks and editorial changes. [Prior commentary](../round-2/commentary/) is preserved. [Source](../../commentary/source/game.asm) SHA-256 846fa3f0fb32954ba952cb53aff053baa2369fabd3402f81c5cd8f1d6fed1f7b passed [fresh byte-identical verification](../../commentary/verification.json) against the unchanged input. [Reading copy](../../commentary/reading-after.asm) refreshed.
+
+The [map](../../maps/pass-003.json) covers 34227 code and 227933 other bytes including one Manual Data exception at physical $3C094. The exception has confidence zero and no structural proof. No independent interrupt entry or data use is established. See [limitations](../../commentary/uncertainties.md) and [disassembly handoff](../d3/handoff.md). No archive or publication performed.

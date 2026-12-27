@@ -1,0 +1,4 @@
+# Static text boundary review, pass-001
+
+[Previous audit](../../pass1-notes.md) identified adjacent direct calls and no fallthrough at $1F6C0. To distinguish additional Static RTS from a spacer, test complete hook families and independent dispatch domains, including transformed origins, stack paths and bank aliases. Compare other return runs and fill conventions. Seek a specific fifth slot constraint or independent non-code pattern. Stop when candidate roles share the same evidence and no further producer, format or call-site constraint appears. Review progression and other commentary gaps for connections before deciding.
+Initial ending.py attempt stopped before viewing the branch due to JSON CPU address string type. replay.py parses integer addresses to enable branch verification and continue to screen captures.

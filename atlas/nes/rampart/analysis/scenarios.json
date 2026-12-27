@@ -1,0 +1,419 @@
+{
+  "version": 1,
+  "notation": "frames/buttons/last traced frames, default released and one frame traced. + combines inputs, port1 default. Set arrays via emulator.input buttons then release after each segment. Restore named base for branches and trace.clear. Prefixes before @ stop at given frame. Each timeline accumulates samples until restore. Baseline no reset. See pass1/live.py. Patches use cpu internal RAM space ram and emulator.registers.set at instruction boundary.",
+  "max_operations": 100000000,
+  "timeout_ms": 30000,
+  "operation1": "single operation max_operations=200 timeout_ms=1000",
+  "trace": "capacity 0, kinds Instruction. Detail dropped deliberately, context aggregates intact. Framebuffer PPM converted to PNG losslessly.",
+  "scenarios": [
+    {
+      "milestone": "idle",
+      "status": "visited",
+      "base": "power",
+      "route": "1 179 5 115 300 4 60 10 90 240 10 70 100",
+      "result": "Attract and credits. Title snapshot at 600. Initial single-button RPC form ignored, all released.",
+      "artificial": false,
+      "new_fetch_offsets_in_list_order": 448,
+      "evidence": [
+        "pass1/idle.json",
+        "pass1/idle.png"
+      ]
+    },
+    {
+      "milestone": "map",
+      "status": "visited",
+      "base": "idle@600",
+      "route": "4/start/3 60 4/start/3 75",
+      "result": "Main snapshot at 664 then join countdown at 743.",
+      "artificial": false,
+      "new_fetch_offsets_in_list_order": 667,
+      "evidence": [
+        "pass1/map.json",
+        "pass1/map.png"
+      ]
+    },
+    {
+      "milestone": "select",
+      "status": "visited",
+      "base": "map",
+      "route": "4/start/2 130",
+      "result": "Beginner highlighted at 877.",
+      "artificial": false,
+      "new_fetch_offsets_in_list_order": 413,
+      "evidence": [
+        "pass1/select.json",
+        "pass1/select.png"
+      ]
+    },
+    {
+      "milestone": "castle",
+      "status": "visited",
+      "base": "select",
+      "route": "10/down/2 70 5/right/4 5/a/4 120",
+      "result": "Advanced +5000 text then coastal map loading.",
+      "artificial": false,
+      "new_fetch_offsets_in_list_order": 271,
+      "evidence": [
+        "pass1/castle.json",
+        "pass1/castle.png"
+      ]
+    },
+    {
+      "milestone": "cannon",
+      "status": "visited",
+      "base": "castle",
+      "route": "115 4/a/3 95",
+      "result": "Castle choice and blue wall drawing.",
+      "artificial": false,
+      "new_fetch_offsets_in_list_order": 441,
+      "evidence": [
+        "pass1/cannon.json",
+        "pass1/cannon.png"
+      ]
+    },
+    {
+      "milestone": "place",
+      "status": "visited",
+      "base": "cannon",
+      "route": "5/a/3 60",
+      "result": "Castle enclosure.",
+      "artificial": false,
+      "new_fetch_offsets_in_list_order": 222,
+      "evidence": [
+        "pass1/place.json",
+        "pass1/place.png"
+      ]
+    },
+    {
+      "milestone": "guns",
+      "status": "visited",
+      "base": "place",
+      "route": "120 4/a/3 13/right 5/a/3 75",
+      "result": "Place cannons banner.",
+      "artificial": false,
+      "new_fetch_offsets_in_list_order": 466,
+      "evidence": [
+        "pass1/guns.json",
+        "pass1/guns.png"
+      ]
+    },
+    {
+      "milestone": "ready",
+      "status": "visited",
+      "base": "guns",
+      "route": "6/left+a/3 150",
+      "result": "Gun cursor and countdown.",
+      "artificial": false,
+      "new_fetch_offsets_in_list_order": 66,
+      "evidence": [
+        "pass1/ready.json",
+        "pass1/ready.png"
+      ]
+    },
+    {
+      "milestone": "combat",
+      "status": "visited",
+      "base": "ready",
+      "route": "25/a+right+up/3 240",
+      "result": "Placement timer near expiry.",
+      "artificial": false,
+      "new_fetch_offsets_in_list_order": 0,
+      "evidence": [
+        "pass1/combat.json",
+        "pass1/combat.png"
+      ]
+    },
+    {
+      "milestone": "aim",
+      "status": "visited",
+      "base": "combat",
+      "route": "5/a/3 260 55/up+right+a/3",
+      "result": "Prepare for battle with ships. Split instruction captured here.",
+      "artificial": false,
+      "new_fetch_offsets_in_list_order": 290,
+      "evidence": [
+        "pass1/aim.json",
+        "pass1/aim.png"
+      ]
+    },
+    {
+      "milestone": "fight",
+      "status": "visited",
+      "base": "aim",
+      "route": "9/a/3 60/left+a/2 420",
+      "result": "Battle.",
+      "artificial": false,
+      "new_fetch_offsets_in_list_order": 384,
+      "evidence": [
+        "pass1/fight.json",
+        "pass1/fight.png"
+      ]
+    },
+    {
+      "milestone": "salvo",
+      "status": "visited",
+      "base": "fight",
+      "route": "20/up+a/3 6 27/a/2 340",
+      "result": "Shots and damaged walls.",
+      "artificial": false,
+      "new_fetch_offsets_in_list_order": 191,
+      "evidence": [
+        "pass1/salvo.json",
+        "pass1/salvo.png"
+      ]
+    },
+    {
+      "milestone": "repair",
+      "status": "visited",
+      "base": "salvo",
+      "route": "20/a+up/3 90 32/right+a/3 450 20/b+left/3 8/a/3",
+      "result": "Transition, $AD=1.",
+      "artificial": false,
+      "new_fetch_offsets_in_list_order": 116,
+      "evidence": [
+        "pass1/repair.json",
+        "pass1/repair.png"
+      ]
+    },
+    {
+      "milestone": "late",
+      "status": "visited",
+      "base": "select",
+      "route": "RAM[$A2]=$0D 5/a/4 206",
+      "result": "Island at $AE=9, $AF=0. Selector override from $E14F.",
+      "artificial": true,
+      "new_fetch_offsets_in_list_order": 24,
+      "evidence": [
+        "pass1/late.json",
+        "pass1/late.png"
+      ]
+    },
+    {
+      "milestone": "island",
+      "status": "visited",
+      "base": "late",
+      "route": "8/right/3 6/a/3 75",
+      "result": "Different castle selected, wall drawing.",
+      "artificial": true,
+      "new_fetch_offsets_in_list_order": 17,
+      "evidence": [
+        "pass1/island.json",
+        "pass1/island.png"
+      ]
+    },
+    {
+      "milestone": "win",
+      "status": "visited",
+      "base": "island",
+      "route": "operation1 PC=$E3FD,SP=$FF 4/-/4 120",
+      "result": "Victory wipe at frame 1177 plus one operation, [14,10,5,15], PC previously $FFA5. $E3FD starts screen wipe, then switches via $FE53 to bank 8 $B45A. Uses initialized playfield and top-level stack, no incoming A/X/Y needed.",
+      "artificial": true,
+      "new_fetch_offsets_in_list_order": 59,
+      "evidence": [
+        "pass1/win.json",
+        "pass1/win.png"
+      ]
+    },
+    {
+      "milestone": "epilogue",
+      "status": "visited",
+      "base": "win",
+      "route": "80 100",
+      "result": "YOU WON THE WAR and terms of surrender prompt.",
+      "artificial": true,
+      "new_fetch_offsets_in_list_order": 5,
+      "evidence": [
+        "pass1/epilogue.json",
+        "pass1/epilogue.png"
+      ]
+    },
+    {
+      "milestone": "surrender",
+      "status": "visited",
+      "base": "epilogue",
+      "route": "7/start/5 178",
+      "result": "After Start $AE=6, $E6=1 path, different map.",
+      "artificial": true,
+      "new_fetch_offsets_in_list_order": 11,
+      "evidence": [
+        "pass1/surrender.json",
+        "pass1/surrender.png"
+      ]
+    },
+    {
+      "milestone": "extra",
+      "status": "visited",
+      "base": "surrender",
+      "route": "5/down/3 5/a/3 95",
+      "result": "Wall placement on subsequent battlefield.",
+      "artificial": true,
+      "new_fetch_offsets_in_list_order": 94,
+      "evidence": [
+        "pass1/extra.json",
+        "pass1/extra.png"
+      ]
+    },
+    {
+      "milestone": "rebuild",
+      "status": "visited",
+      "base": "repair",
+      "route": "186 22/left+b/3 6/a/4",
+      "result": "Repair countdown, wall cursor.",
+      "artificial": false,
+      "new_fetch_offsets_in_list_order": 150,
+      "evidence": [
+        "pass1/rebuild.json",
+        "pass1/rebuild.png"
+      ]
+    },
+    {
+      "milestone": "options",
+      "status": "visited",
+      "base": "map@664",
+      "route": "3/down/2 6 4/a/3 68",
+      "result": "Options screen.",
+      "artificial": false,
+      "new_fetch_offsets_in_list_order": 132,
+      "evidence": [
+        "pass1/options.json",
+        "pass1/options.png"
+      ]
+    },
+    {
+      "milestone": "versus",
+      "status": "attempted",
+      "base": "map@664",
+      "route": "6/start+2:start/4 192",
+      "result": "Simultaneous Start leaves red waiting.",
+      "artificial": false,
+      "new_fetch_offsets_in_list_order": 29,
+      "evidence": [
+        "pass1/versus.json",
+        "pass1/versus.png"
+      ]
+    },
+    {
+      "milestone": "two",
+      "status": "visited",
+      "base": "map",
+      "route": "6/2:a/4 195 5/a/4 95",
+      "result": "P2 joins countdown. 2P settings cannon kill changed to impossible.",
+      "artificial": false,
+      "new_fetch_offsets_in_list_order": 63,
+      "evidence": [
+        "pass1/two.json",
+        "pass1/two.png"
+      ]
+    },
+    {
+      "milestone": "duel",
+      "status": "visited",
+      "base": "two",
+      "route": "6/start/4 230 6/a/3 80",
+      "result": "River battlefield, left wall drawing.",
+      "artificial": false,
+      "new_fetch_offsets_in_list_order": 251,
+      "evidence": [
+        "pass1/duel.json",
+        "pass1/duel.png"
+      ]
+    },
+    {
+      "milestone": "river",
+      "status": "visited",
+      "base": "duel",
+      "route": "6/left+2:right+2:a/3 120",
+      "result": "Dual castles enclosed.",
+      "artificial": false,
+      "new_fetch_offsets_in_list_order": 0,
+      "evidence": [
+        "pass1/river.json",
+        "pass1/river.png"
+      ]
+    },
+    {
+      "milestone": "Other difficulty epilogues, loss and continue",
+      "status": "deferred",
+      "result": "Distinct ending text at $110C1 onward and loss path $E395 supported statically. No lead needing further timing or score variants in this pass.",
+      "evidence": [
+        "pass1/graph.py"
+      ]
+    },
+    {
+      "milestone": "loss from aim",
+      "status": "attempted",
+      "artificial": true,
+      "base": "aim frame 2324 plus operation to boundary [14,13,7,15]",
+      "route": "RAM B0=1,0650=00. PC E395 SP FF. 2/-/2 110/-/2 5/start/5 225/-/2",
+      "result": "Forced loss while battle banner active. Last-life handler fetched, corrupted battle panel.",
+      "evidence": [
+        "redirect/r1/loss.py",
+        "redirect/r1/loss.json",
+        "redirect/r1/loss1.png",
+        "redirect/r1/loss3.png"
+      ]
+    },
+    {
+      "milestone": "retry from aim",
+      "status": "attempted",
+      "artificial": true,
+      "base": "aim frame 2324 plus operation to boundary [14,13,7,15]",
+      "route": "RAM B0=2,0650=00. PC E395 SP FF. 2/-/2 110/-/2 5/start/5 225/-/2",
+      "result": "Forced loss reached continue prompt, later samples include CPU 0/2/4, invalid basis for progression.",
+      "evidence": [
+        "redirect/r1/loss.py",
+        "redirect/r1/retry.json",
+        "redirect/r1/retry1.png",
+        "redirect/r1/retry3.png"
+      ]
+    },
+    {
+      "milestone": "final from rebuild",
+      "status": "visited",
+      "artificial": true,
+      "base": "rebuild 4040 [14,13,7,15]",
+      "route": "RAM B0=1,0650=00,C8=01,C9=FC. 4/-/4 180 180 140 6/start/6 200",
+      "result": "Blue army defeated panel after three scoring categories. Normal timer exit EA18 sampled.",
+      "evidence": [
+        "redirect/r1/tally.py",
+        "redirect/r1/final.json",
+        "redirect/r1/final1.png",
+        "redirect/r1/final2.png",
+        "redirect/r1/final3.png",
+        "redirect/r1/final5.png"
+      ]
+    },
+    {
+      "milestone": "continue from rebuild",
+      "status": "visited",
+      "artificial": true,
+      "base": "rebuild 4040 [14,13,7,15]",
+      "route": "RAM B0=2,0650=00,C8=01,C9=FC. 4/-/4 180 180 140 6/start/6 200",
+      "result": "Blue army defeated, press button to continue, timer 9. Start was pressed on prior tally, no acceptance inferred. Normal timer exit EA18 sampled.",
+      "evidence": [
+        "redirect/r1/tally.py",
+        "redirect/r1/continue.json",
+        "redirect/r1/continue1.png",
+        "redirect/r1/continue2.png",
+        "redirect/r1/continue3.png",
+        "redirect/r1/continue5.png"
+      ]
+    },
+    {
+      "milestone": "Hard ending story and return",
+      "status": "visited",
+      "artificial": true,
+      "base": "idle@600 plus operation to boundary [14,8,0,15]",
+      "route": "RAM 01FE=5F B6, 0101=02, FB=01, E6=07. PC FE59 SP FD A 01. 2/-/2 148 5/start/5 145 5/start/5 165",
+      "result": "FE59 and PRG8 B4AE fetched. HE! HE!, THE END ALMOST hard finish, then Nintendo license screen. Score submission not sampled. Other variants deferred as same rendering path.",
+      "evidence": [
+        "redirect/r1/ending.py",
+        "redirect/r1/ending.json",
+        "redirect/r1/ending1.png",
+        "redirect/r1/ending3.png",
+        "redirect/r1/ending5.png",
+        "redirect/r1/visits.txt"
+      ]
+    }
+  ]
+}

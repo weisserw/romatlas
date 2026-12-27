@@ -1,0 +1,7 @@
+# Round 1 | pass-001b
+
+All 14 unknown intervals have individual notes at their physical positions in [the listing](source/game.asm). [Redirect questions](../analysis/leads.json) distinguish the split write from the bypassed jumps, return encodings and interrupt-like sequence. The write uses a four-value site parameter set with three stack temporaries. It cannot be marked as a single contiguous instruction in the current NES map. The class dispatch in PRG14 uses PRG13 for the last two classes, while PRG12 reads the sprite pointers in PRG14. Do not merge identically addressed readers in the switchable window.
+
+The field names describe recurring uses. In particular, Walls and Enclosed have different meanings when both bits are set, including temporary ship reservations and moving cells. Objects can overlap them. The contour scan and trajectory arrays occupy the same pages at different times. CountTerritoryBits tests an extra index beyond the regular plane. Whether that extra bit count was intended is unresolved.
+
+Shape, message and scoring names describe consumers. The exact theme of each display, intended difficulty names, purpose of the pause counters, and individual boundaries within compressed art, sound streams, sprite groups and sample runout remain uncertain. The reconstructed code does not establish selection of every constructor, raster effect or alternate transition in ordinary play. See [investigation](../analysis/investigation.md) for execution coverage and [NES-1](../analysis/toolkit-issues.md) for the representation issue.

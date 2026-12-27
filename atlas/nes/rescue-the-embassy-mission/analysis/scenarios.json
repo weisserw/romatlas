@@ -1,0 +1,373 @@
+[
+ {
+  "id": "SC-01",
+  "milestone": "boot, KEMCO logo, attract street demo",
+  "status": "visited",
+  "reach": "natural",
+  "recipe": "tools/routes/01_boot_to_title.py (no input, 1200 frames)",
+  "result": "logo, street demo with car and van; helicopter, scope and title follow (SC-27). Correction in round 3: title.snap (frame 1200) shows the end of the street demo, not the title; START from there opens title and menu",
+  "evidence": [
+   "scratch/title.snap"
+  ],
+  "snapshot_note": "Regenerated in round 3 after the originals were deleted by mistake. State equals the power-on replay at the same frame (r3-a1/replay-and-attract.txt).",
+  "history": [
+   {
+    "status": "visited",
+    "result": "logo, demo with helicopter and scope, RESCUE title"
+   }
+  ]
+ },
+ {
+  "id": "SC-02",
+  "milestone": "rank/mission menu",
+  "status": "visited",
+  "reach": "natural",
+  "recipe": "tools/routes/02_title_to_menu.py (START x3 from title)",
+  "result": "menu; A confirms, down moves cursor",
+  "evidence": [
+   "scratch/menu.snap",
+   "scratch/m2.snap"
+  ],
+  "snapshot_note": "Regenerated in round 3 after the originals were deleted by mistake. State equals the power-on replay at the same frame (r3-a1/replay-and-attract.txt)."
+ },
+ {
+  "id": "SC-03",
+  "milestone": "briefing map and Training sniper street",
+  "status": "visited",
+  "reach": "natural",
+  "recipe": "tools/routes/03_menu_to_street.py up to the street.snap save; the later $0442|=8 poke in it has no useful effect",
+  "result": "street run; from a doorway the sniper must press down before left/right",
+  "evidence": [
+   "scratch/street.snap"
+  ],
+  "snapshot_note": "Regenerated in round 3 after the originals were deleted by mistake. State equals the power-on replay at the same frame (r3-a1/replay-and-attract.txt)."
+ },
+ {
+  "id": "SC-04",
+  "milestone": "all three snipers shot, GAME OVER",
+  "status": "visited",
+  "reach": "natural",
+  "recipe": "tools/routes/12, 13, then first half of 14 (repeat down 10 + right 30 frames; A on map)",
+  "result": "$0436-$0438 become $FF one at a time; A leaves map; GAME OVER screen ($D0CE) then restart",
+  "evidence": [
+   "scratch/go2.snap"
+  ],
+  "snapshot_note": "Regenerated in round 3 after the originals were deleted by mistake. Made by the same route; loads with the bank and RAM values of the expected phase; not compared with the original."
+ },
+ {
+  "id": "SC-05",
+  "milestone": "sniper reaches marked goal by play alone",
+  "status": "visited",
+  "reach": "natural",
+  "recipe": "tools/routes/16_natural_replay.py training",
+  "result": "all three snipers reach their posts",
+  "evidence": [
+   "analysis/redirect/r1-a1/natural-training.json"
+  ],
+  "history": [
+   {
+    "status": "deferred",
+    "reach": "natural",
+    "result": "not achieved; only the patched completion is proven"
+   }
+  ]
+ },
+ {
+  "id": "SC-06",
+  "milestone": "sniper phase complete, helicopter insertion",
+  "status": "visited",
+  "reach": "ram-patched",
+  "recipe": "tools/routes/04_snipers_patched.py: $0442|=$10 per sniper",
+  "result": "insertion scene, then sniper scope",
+  "evidence": [
+   "scratch/st2.snap",
+   "scratch/st3.snap"
+  ],
+  "snapshot_note": "Regenerated in round 3 after the originals were deleted by mistake. Made by the same route; loads with the bank and RAM values of the expected phase; not compared with the original."
+ },
+ {
+  "id": "SC-07",
+  "milestone": "sniper scope and command map",
+  "status": "visited",
+  "reach": "ram-patched",
+  "recipe": "tools/routes/05_scope_and_command.py (normal inputs after SC-06)",
+  "result": "aim, fire, SELECT opens command map",
+  "evidence": [
+   "scratch/cmd.snap"
+  ],
+  "snapshot_note": "Regenerated in round 3 after the originals were deleted by mistake. Made by the same route; loads with the bank and RAM values of the expected phase; not compared with the original."
+ },
+ {
+  "id": "SC-08",
+  "milestone": "rappelling and fall",
+  "status": "visited",
+  "reach": "ram-patched",
+  "recipe": "tools/routes/06_rappel.py (normal inputs after SC-06)",
+  "result": "rappel view; holding down too long kills the rescuer",
+  "evidence": [
+   "scratch/rap.snap"
+  ],
+  "snapshot_note": "Regenerated in round 3 after the originals were deleted by mistake. Made by the same route; loads with the bank and RAM values of the expected phase; not compared with the original."
+ },
+ {
+  "id": "SC-09",
+  "milestone": "natural window entry",
+  "status": "visited",
+  "reach": "natural",
+  "recipe": "tools/routes/16_natural_replay.py training (mark \"inside\")",
+  "result": "rescuer 0 enters the top-floor window with A+right",
+  "evidence": [
+   "analysis/redirect/r1-a1/natural-training.json",
+   "analysis/redirect/r1-a1/natural-entry.png"
+  ],
+  "history": [
+   {
+    "status": "attempted",
+    "reach": "ram-patched",
+    "result": "rescuer lost or no entry in every attempt"
+   }
+  ]
+ },
+ {
+  "id": "SC-10",
+  "milestone": "interior first-person rooms (Training)",
+  "status": "visited",
+  "reach": "ram-patched",
+  "recipe": "tools/routes/07_interior_patched.py: down 64 frames, $047D=0,0, $0478=5",
+  "result": "moved, turned, met terrorist, fired; kill not confirmed",
+  "evidence": [
+   "scratch/in.snap",
+   "scratch/in2.snap"
+  ],
+  "snapshot_note": "Regenerated in round 3 after the originals were deleted by mistake. Made by the same route; loads with the bank and RAM values of the expected phase; not compared with the original."
+ },
+ {
+  "id": "SC-11",
+  "milestone": "Training GAME CLEAR",
+  "status": "visited",
+  "reach": "ram-patched",
+  "recipe": "tools/routes/08_training_clear_patched.py: $04A0-$04CF=$C0",
+  "result": "GAME CLEAR screen",
+  "evidence": [
+   "scratch/res.snap"
+  ],
+  "snapshot_note": "Regenerated in round 3 after the originals were deleted by mistake. Made by the same route; loads with the bank and RAM values of the expected phase; not compared with the original."
+ },
+ {
+  "id": "SC-12",
+  "milestone": "report: DISASTER",
+  "status": "visited",
+  "reach": "ram-patched",
+  "recipe": "tools/routes/09: SC-11 patch plus $042F=2,$0430=4",
+  "result": "Commander/Jupiter report, hospital picture, press-start text, restart",
+  "evidence": [
+   "scratch/news.snap",
+   "scratch/news2.snap"
+  ],
+  "snapshot_note": "Regenerated in round 3 after the originals were deleted by mistake. Made by the same route; loads with the bank and RAM values of the expected phase; not compared with the original."
+ },
+ {
+  "id": "SC-13",
+  "milestone": "report: DIFFICULT MISSION",
+  "status": "visited",
+  "reach": "ram-patched",
+  "recipe": "tools/routes/10: $042F=1,2 plus lost squad flags",
+  "result": "text shown",
+  "evidence": []
+ },
+ {
+  "id": "SC-14",
+  "milestone": "report: TOTAL VICTORY",
+  "status": "visited",
+  "reach": "ram-patched",
+  "recipe": "tools/routes/14 second half: SC-12 patch plus $E5,$E7,$E9=0 each 70 frames",
+  "result": "full victory text and embassy picture; this is the best ending report",
+  "evidence": []
+ },
+ {
+  "id": "SC-15",
+  "milestone": "TIME OVER",
+  "status": "visited",
+  "reach": "ram-patched",
+  "recipe": "tools/routes/09: $0471,$0481,$0491=$FF, $0420|=$20",
+  "result": "TIME OVER screen then restart",
+  "evidence": []
+ },
+ {
+  "id": "SC-16",
+  "milestone": "Jupiter street, command map, rappel",
+  "status": "visited",
+  "reach": "ram-patched",
+  "recipe": "tools/routes/11_jupiter_patched.py (menu down x2, A, down x4, A)",
+  "result": "actors populated at $04A0-$04CF",
+  "evidence": [
+   "scratch/jin2.snap"
+  ],
+  "snapshot_note": "Regenerated in round 3 after the originals were deleted by mistake. Made by the same route; loads with the bank and RAM values of the expected phase; not compared with the original."
+ },
+ {
+  "id": "SC-17",
+  "milestone": "Jupiter interior",
+  "status": "visited",
+  "reach": "natural",
+  "recipe": "tools/routes/16_natural_replay.py jupiter",
+  "result": "all 40 enemies removed on three floors; earlier patched failures were the two-shot limit",
+  "evidence": [
+   "analysis/redirect/r1-a1/natural-jupiter.json"
+  ],
+  "history": [
+   {
+    "status": "attempted",
+    "reach": "ram-patched",
+    "result": "failed twice: rescuer becomes $FF and view returns to command map"
+   }
+  ]
+ },
+ {
+  "id": "SC-18",
+  "milestone": "stairs/other floors, hostage pickup, confirmed kill",
+  "status": "visited",
+  "reach": "natural",
+  "recipe": "tools/routes/16_natural_replay.py target",
+  "result": "stairs, all floors, three hostages freed, confirmed kills",
+  "evidence": [
+   "analysis/redirect/r1-a1/natural-target.json",
+   "analysis/redirect/r1-a1/natural-target-sheet.png"
+  ],
+  "history": [
+   {
+    "status": "deferred",
+    "reach": "ram-patched",
+    "result": "not reached; code is classified statically"
+   }
+  ]
+ },
+ {
+  "id": "SC-19",
+  "milestone": "Training GAME CLEAR by play",
+  "status": "visited",
+  "reach": "natural",
+  "recipe": "tools/routes/16_natural_replay.py training",
+  "result": "replayed from power-on; clear at frame 11,798",
+  "evidence": [
+   "analysis/redirect/r1-a1/natural-training.json",
+   "analysis/redirect/r1-a1/natural-training-end.png"
+  ]
+ },
+ {
+  "id": "SC-20",
+  "milestone": "TOTAL VICTORY report, Target mission",
+  "status": "visited",
+  "reach": "natural",
+  "recipe": "tools/routes/16_natural_replay.py target",
+  "result": "19 enemies removed, three hostages freed, no losses, full report ($7F=0); replayed from power-on, 14,894 frames",
+  "evidence": [
+   "analysis/redirect/r1-a1/natural-target.json",
+   "analysis/redirect/r1-a1/natural-target-sheet.png"
+  ]
+ },
+ {
+  "id": "SC-21",
+  "milestone": "TOTAL VICTORY report, Jupiter mission (last mission)",
+  "status": "visited",
+  "reach": "natural",
+  "recipe": "tools/routes/16_natural_replay.py jupiter",
+  "result": "40 enemies removed, three hostages freed, no losses, full report ($7F=0); replayed from power-on, 18,402 frames",
+  "evidence": [
+   "analysis/redirect/r1-a1/natural-jupiter.json",
+   "analysis/redirect/r1-a1/natural-jupiter-sheet.png",
+   "analysis/redirect/r1-a1/jupiter-report.png"
+  ]
+ },
+ {
+  "id": "SC-22",
+  "milestone": "enemy shot through the scope",
+  "status": "visited",
+  "reach": "ram-patched",
+  "recipe": "tools/routes/18_scope_kill.py: $04A0=$3A puts one enemy at a window; aim and shot are normal input",
+  "result": "first shot breaks the window, second removes the enemy. Unpatched attempts with two snipers saw no kill",
+  "evidence": [
+   "analysis/redirect/r1-a1/scope-kill-patched.png"
+  ]
+ },
+ {
+  "id": "SC-23",
+  "milestone": "TIME OVER by clock expiry",
+  "status": "visited",
+  "reach": "ram-patched",
+  "recipe": "tools/routes/19_time_over_clock.py: $0431-$0434=00:03",
+  "result": "clock reaches 00:00, bit 5 of $0420 is set, snipers are marked $FF, TIME OVER screen, then restart",
+  "evidence": [
+   "analysis/redirect/r1-a1/time-over.png"
+  ]
+ },
+ {
+  "id": "SC-24",
+  "milestone": "Captain rank, Trigger mission, to the TOTAL VICTORY report",
+  "status": "visited",
+  "reach": "ram-patched",
+  "recipe": "python3 analysis/redirect/r3-a1/captain_trigger.py (from scratch/menu.snap; menu, street and pause by buttons, later phases with the RAM patches listed in the script)",
+  "result": "rank 1 and mission 3 in RAM; 18 searchlight records in the street; clock starts at 12:00; 36 enemies; report with $7F=0. Completing it with buttons only was not tried: it needs about 20 minutes of search, uses the same code with other tables, and no question depends on it",
+  "evidence": [
+   "analysis/redirect/r3-a1/captain-trigger-patched.png"
+  ],
+  "history": [
+   {
+    "status": "deferred",
+    "result": "not run: same code paths with other tables; no open question depends on them"
+   },
+   {
+    "round": 2,
+    "status": "deferred",
+    "reach": "natural",
+    "result": "still not run: Ultimatum at Commander rank was completed instead (SC-25) with the same code and other tables; no open question depends on the rest"
+   }
+  ]
+ },
+ {
+  "id": "SC-25",
+  "milestone": "TOTAL VICTORY report, Ultimatum mission at Commander rank",
+  "status": "visited",
+  "reach": "natural",
+  "recipe": "python3 analysis/redirect/r2-a1/observe_replay.py ultimatum-commander",
+  "result": "replayed from power-on, 16,322 frames: three hostages freed, no losses ($7F=0), mission 2 and rank 2 in RAM",
+  "evidence": [
+   "analysis/redirect/r2-a1/natural-ultimatum-commander.json",
+   "analysis/redirect/r2-a1/end-ultimatum-commander.png"
+  ]
+ },
+ {
+  "id": "SC-26",
+  "milestone": "four searchlights on screen, sniper lit only by the undrawn one",
+  "status": "visited",
+  "reach": "ram-patched",
+  "recipe": "analysis/redirect/r2-a1/fourth_light.py: four light records at $0500 are placed each frame in scratch/street.snap",
+  "result": "$73 = 4, the fourth light is in the list but not on screen, and the sniper is fired at; no shot in the control run",
+  "evidence": [
+   "analysis/redirect/r2-a1/fourth-light-patched.png"
+  ]
+ },
+ {
+  "id": "SC-27",
+  "milestone": "full attract loop",
+  "status": "visited",
+  "reach": "natural",
+  "recipe": "python3 analysis/redirect/r3-a1/attract_loop.py (no input, 7200 frames)",
+  "result": "street demo, helicopter, scripted scope scene and RESCUE title, then the street demo again; one round takes about 3,120 frames",
+  "evidence": [
+   "analysis/redirect/r3-a1/attract-loop.png",
+   "analysis/redirect/r3-a1/replay-and-attract.txt"
+  ]
+ },
+ {
+  "id": "SC-28",
+  "milestone": "pause in the sniper street",
+  "status": "visited",
+  "reach": "natural",
+  "recipe": "analysis/redirect/r3-a1/captain_trigger.py, pause step (START, 180 frames, START)",
+  "result": "clock and searchlights stand still while paused and move again afterwards",
+  "evidence": [
+   "analysis/redirect/r3-a1/captain_trigger.py"
+  ]
+ }
+]

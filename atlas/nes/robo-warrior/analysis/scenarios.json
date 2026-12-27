@@ -1,0 +1,175 @@
+{
+  "version": 1,
+  "checkpoint": "pass-001",
+  "notation": "First-use named snapshots saved at segment ends. Replay dependencies before branching. Each segment is decimal frames, complete port 1 buttons (- releases all), slash last N traced frames, name. Reassert buttons on every segment after restoring. Hex edits via emulator.memory.write in cpu RAM immediately before next segment. Restores from go and walk are clean. Any edit and its descendants are artificial. Enable only Instruction at capacity 0 for traced frames, disable otherwise. Step unit frame, max_operations 100000000, timeout_ms 120000 per call. No chronological edge claims across branches. Trace summaries aggregated within the same session.",
+  "observations": "36 traced frames, 347908 instructions, detail deliberately discarded, aggregate_dropped 0. Context rows [physical offset, CPU address, first effective PRG bank, artificial flag]. Remaining slots are first+1,14,15. 3810 distinct coverage keys include artificial duplicates, 2797 unique offsets. Initial separate 120-frame continuous trace timed out, discarded and restarted with short samples.",
+  "milestones": [
+    {
+      "milestone": "Title and intro",
+      "from_snapshot": "emulator.start",
+      "route": "120 -/1 title, 10 start/1 start, 180 -/1 field, 90 start/1 play, 170 right+a/2 go",
+      "result": "Planet, title with Start and Continue, then arrival movie. Clean go at frame 570 with [12,13,14,15].",
+      "evidence": [
+        "pass-001/contexts.json",
+        "pass-001/field.png"
+      ],
+      "status": "visited"
+    },
+    {
+      "milestone": "Early control probe",
+      "from_snapshot": "go",
+      "route": "90 right+b/2 bomb, 35 select/1 menu",
+      "result": "Still in arrival movie. No inventory yet.",
+      "evidence": [
+        "pass-001/contexts.json"
+      ],
+      "status": "attempted"
+    },
+    {
+      "milestone": "Final arena",
+      "from_snapshot": "go",
+      "route": "$4A=1A $94=01, 100 right+a/2 boss, $FA=00, 125 left+a/2 boss2",
+      "result": "At $C2C1 waiting on sound at frame 670. Clear sound wait to enter bank 4 arena [8,9,14,15].",
+      "evidence": [
+        "pass-001/contexts.json"
+      ],
+      "status": "visited"
+    },
+    {
+      "milestone": "Ending first scene",
+      "from_snapshot": "go",
+      "route": "$4A=1B $94=01, 100 right+a/2 end",
+      "result": "Bank 6 sunset and campfire [12,13,14,15].",
+      "evidence": [
+        "pass-001/contexts.json"
+      ],
+      "status": "visited"
+    },
+    {
+      "milestone": "Period 7-1",
+      "from_snapshot": "go",
+      "route": "$4A=11 $94=01, 100 right+a/2 late, 160 right+b/2 late2",
+      "result": "Stage title then red labyrinth and enemies in bank 6.",
+      "evidence": [
+        "pass-001/contexts.json",
+        "pass-001/late.png",
+        "pass-001/late2.png"
+      ],
+      "status": "visited"
+    },
+    {
+      "milestone": "Natural play and inventory",
+      "from_snapshot": "go",
+      "route": "350 start/2 natural, 120 right+a/2 walk, 50 select/2 items",
+      "result": "Landing, moving ZED and opening stage level 1 inventory in bank 6.",
+      "evidence": [
+        "pass-001/contexts.json",
+        "pass-001/items.png"
+      ],
+      "status": "visited"
+    },
+    {
+      "milestone": "Final boss",
+      "from_snapshot": "boss2",
+      "route": "220 right+b/2 fight",
+      "result": "Opponent appeared in arena. Player moved across screen. Bank 4 active.",
+      "evidence": [
+        "pass-001/contexts.json",
+        "pass-001/fight.png"
+      ],
+      "status": "visited"
+    },
+    {
+      "milestone": "Wait for ending",
+      "from_snapshot": "end",
+      "route": "360 -/1 credits",
+      "result": "Still at campfire. Used scene progression gates below.",
+      "evidence": [
+        "pass-001/contexts.json"
+      ],
+      "status": "attempted"
+    },
+    {
+      "milestone": "Opening stage movement",
+      "from_snapshot": "walk",
+      "route": "100 up+b/2 attack, 90 right+a/2 shoot",
+      "result": "Walked up, then right among obstacles. Bomb count zero.",
+      "evidence": [
+        "pass-001/contexts.json"
+      ],
+      "status": "visited"
+    },
+    {
+      "milestone": "Staff and terminal page",
+      "from_snapshot": "end",
+      "route": "$94=04, 90 -/1 end2, $94=03, 150 -/2 staff, $0527=0C $19=FE, 60 -/1 final",
+      "result": "Bank 6 second scene then bank 3 [6,7,14,15] Legend of Altile text and END. $A627 and $A655 gate scene exits. $AF4D checks frame count before advancing page to 13.",
+      "evidence": [
+        "pass-001/contexts.json",
+        "pass-001/end2.png",
+        "pass-001/staff.png",
+        "pass-001/final.png"
+      ],
+      "status": "visited"
+    },
+    {
+      "milestone": "Shop, treasure and normal clear",
+      "from_snapshot": "walk",
+      "route": "No further route",
+      "result": "Separate item and transition requirements. Stage loads, combat, inventory and ending sampled already. Defer until a concrete question needs those systems.",
+      "evidence": [
+        "pass-001/contexts.json"
+      ],
+      "status": "deferred"
+    },
+    {
+      "milestone": "Stage 01 side room and return on death",
+      "from_snapshot": "go",
+      "route": "Artificial [12,13,14,15]. $4A=01 $94=01, 220 -/1 second, $77=1C $04AE=37. First 110 up+a/1. Revised from second also $01C7=40 then four consecutive 22 up+a/1. Clear trace per sample.",
+      "result": "First capture black after room load. Earlier samples find physical $1F8B0 onwards in the side room, panel 05 ID 01. Death already active at $7E=C4 persists despite energy patch. By 88 frames $7E=FF, $01EA=02 and saved player coordinates restored.",
+      "evidence": [
+        "redirect/r01-contracts/routes.py",
+        "redirect/r01-contracts/first.log",
+        "redirect/r01-contracts/follow.py",
+        "redirect/r01-contracts/follow.log",
+        "redirect/r01-contracts/side.png"
+      ],
+      "status": "visited"
+    },
+    {
+      "milestone": "Goal tile to shop and purchase",
+      "from_snapshot": "go",
+      "route": "Artificial [12,13,14,15]. Restore second as above. $01C0=27, 20 -/1 goal, $FA=00, 100 right/1 shop. $76=D0 $77=90 $58=20, 14 a/1 purchase, 160 right/1 advance. Clear trace per sample.",
+      "result": "Wait loop $1C459, then shop loop $18F06, $58 down to $1B matching 5 medal price. Right wall at X=E0 in counter row prevents exit.",
+      "evidence": [
+        "redirect/r01-contracts/follow.py",
+        "redirect/r01-contracts/follow.log",
+        "redirect/r01-contracts/purchase.png"
+      ],
+      "status": "visited"
+    },
+    {
+      "milestone": "Side room controlled movement and exit",
+      "from_snapshot": "second",
+      "route": "[12,13,14,15] artificial. $77=1C $04AE=37 $01C7=40 $7E=00. 62 up+a/1 move, 100 down/1 leave. Clear trace per sample.",
+      "result": "Y decreased from room initial D0 to 9D, side loop fetched at physical $1F8B0. Down returned to field, X=10 Y=24, $01EA=02 with $7E=00.",
+      "evidence": [
+        "redirect/r01-contracts/room.py",
+        "redirect/r01-contracts/room.log",
+        "redirect/r01-contracts/move.png"
+      ],
+      "status": "visited"
+    },
+    {
+      "milestone": "Shop lower exit and stage advance",
+      "from_snapshot": "second",
+      "route": "[12,13,14,15] artificial. $01C0=27, 20 - then $FA=00, 100 right. Trace left enabled during these replay frames, cleared before final segment. $76=F0 $77=C8, 140 right/1 next.",
+      "result": "Stage byte advanced to 02 without direct edit, black transition frame with 58 bank switches in final sample, ending [10,11,14,15]. No claim of active play on the new stage.",
+      "evidence": [
+        "redirect/r01-contracts/room.py",
+        "redirect/r01-contracts/room.log"
+      ],
+      "status": "visited"
+    }
+  ]
+}
