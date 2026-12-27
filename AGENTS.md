@@ -15,6 +15,8 @@ selects the workflow; this file does not activate disassembly, porting or QA.
   retain `run.py check` for full optimized validation. Avoid overlapping Cargo jobs.
 - Preserve unrelated changes and existing game workspaces. Do not implicitly
   migrate another platform's core, maps, toolchain or workspace.
+- Avoid Windows reserved names such as `COM1` through `COM9` in any case for
+  files and folders. Use `commentary-2` instead of `com2` so Windows can check out the repository.
 - Never download or commit commercial ROMs or extracted assets. Keep generated
   ROMs, source, traces and captures local. Preserve dependency licenses/notices.
 - Keep shared crates platform-neutral: do not import console adapters, cores or

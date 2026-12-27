@@ -22,6 +22,8 @@ selects the workflow; this file does not start or resume a goal.
   do not publish internal state as a portable map.
 - Preserve existing work, evidence, checkpoints and historical investigation
   records. Never commit the entire workspace; .gitignore is not authorization.
+- Avoid Windows reserved names such as `COM1` through `COM9` in any case for
+  files and folders. Use `commentary-2` instead of `com2` so Windows can check out the repository.
 - Toolkit repository: {toolkit}. Use the binary configured in workspace.json;
   new workspaces default to target/release/romatlas. Do not silently substitute
   another build. After separately authorized toolkit changes, rebuild the
