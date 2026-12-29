@@ -159,12 +159,14 @@ with tempfile.TemporaryDirectory(prefix="romatlas-workspaces-") as temporary:
     commentary = (work / "prompts/commentary.txt").read_text()
     for required in ["ALL currently classified source", "Preserve valid", "prior review credit",
                      "previous commentary under", "ordinary tentative prose",
-                     "including suffixes", "one useful detail", "Keep simple helpers brief",
+                     "including suffixes", "meaningful stage beside", "Keep simple helpers brief",
                      "not a small repair pass", "Reserve audit", "invalidate affected records only"]:
         assert required in commentary
     assert "(???)" not in commentary
     assert "do not assume missing comments mean there are" in redirect
     goal = (work / "goal.md").read_text()
+    assert "inspect representative complex routines" in goal
+    assert "records alone cannot establish readability" in goal
     assert "continue redirect" in goal
     assert "more than closure of its first selected graph" in goal
     assert "do not advance to redirect" in goal

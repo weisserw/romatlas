@@ -66,16 +66,63 @@ CopyDamagePalette and RestoreNormalPalette instead of CopyPalette_8312 and
 CopyPalette_8340. Use local scope where supported. Keep meaningful numbers such
 as player slots and bit widths. Addresses belong in operands, comments or evidence.
 
-Write clear, light prose. Open each routine with its purpose. For a nontrivial
-routine, add a short sentence explaining the most useful detail a reader would
-otherwise have to infer, such as why a value wraps, who consumes a result or
-which state must survive a call. For example, "Stage the next palette. The NMI
-handler copies it to video memory during blanking."
-Only include details supported by the code or evidence. Within longer routines,
-put a brief note at a surprising branch or change of strategy. A simple helper
-can stay at one line. Skip filler, opcode narration and repeats of the label.
-Document formats, units, bounds, bank context and consumers once, near the
-relevant structure. Revise existing comments in place to avoid duplication.
+Write clear, light prose. Keep individual comments concise and let the depth
+of explanation grow with the complexity of the code. Open each routine with
+its purpose. A simple helper can stay at one line, e.g. "Stage the next palette
+for the NMI handler to copy during blanking."
+
+For a nontrivial routine, explain every meaningful stage beside the relevant
+instructions. A reader should be able to trace the algorithm from names and
+comments without mentally executing the assembly. Cover the inputs, outputs,
+side effects and assumptions a caller would otherwise have to infer. Explain
+how intermediate values change meaning, what a loop maintains, why a branch
+takes a different path, and how unusual arithmetic, wrapping or state saved
+across calls affects the result, wherever relevant. Document formats, units,
+bounds, bank context and consumers near the structure. Connect packed fields
+to the code that interprets them. Use only supported facts and distinguish
+observed mechanics from inferred purpose. Skip filler and opcode narration.
+
+Worked example (illustrative 6502, adapt to the actual CPU and evidence):
+
+    ; Expand one packed tile run into the 32-column row. X is the next free
+    ; column (0..31) on entry. Return X just past the run, capped at 32.
+    ; The caller advances the input even when the row clips the run.
+    ; TileId is scratch. A and Y are clobbered.
+    ExpandTileRun:
+        lda PackedRun
+        and #$1f
+        sta TileId
+
+        ; The upper three bits store length minus one, so zero emits one tile.
+        lda PackedRun
+        lsr a
+        lsr a
+        lsr a
+        lsr a
+        lsr a
+        tay
+        iny
+
+        ; Y counts tiles left. Check the row edge before continuing so a
+        ; partial run cannot overwrite the start of the following row.
+        lda TileId
+    FillColumns:
+        sta RowBuffer,x
+        inx
+        cpx #32
+        beq RunDone
+        dey
+        bne FillColumns
+    RunDone:
+        rts
+
+Before handoff, inspect the reading copy for complex routines with only a
+header, unexplained stretches of logic and tables whose interpretation is
+left to the reader. Trace representative paths from inputs to effects using
+names and comments. Fill gaps in source, including similar cases elsewhere.
+Revise existing comments in place and preserve useful detail. Give source
+locations for representative checks in the existing progress report.
+Comment counts and review status alone cannot establish readability.
 
 Use ordinary tentative prose for material hypotheses, e.g. 'Probably selects the
 landing animation; also called during damage recovery.' Separate exact mechanics

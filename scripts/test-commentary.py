@@ -44,7 +44,9 @@ with tempfile.TemporaryDirectory(prefix="romatlas-commentary-") as temporary:
                      "fully commented and labeled listing", "ALL currently classified source",
                      "source readability separately", "clear, light prose", "ordinary tentative prose", "not an early exit",
                      "Never embed CPU addresses or file offsets", "otherwise have to infer",
-                     "simple helper", "At final acceptance", "mandatory whole-source reread",
+                     "simple helper", "explain every meaningful stage", "ExpandTileRun:",
+                     "length minus one", "Before handoff, inspect the reading copy",
+                     "At final acceptance", "mandatory whole-source reread",
                      "Do not repeatedly rebuild", "Keep unreviewed work"]:
         assert required in prompt
     assert "A small repair, useful finding or prepared lead is not a stop condition" in prompt

@@ -64,8 +64,15 @@ symbols. Each round completes the current readability backlog; final acceptance
 addresses remaining naming/comment gaps even in previously reviewed ranges. Unknown
 meanings must have useful mechanical descriptions and explicit uncertainty.
 Check for address-derived names, including suffixes on descriptive symbols.
-For nontrivial routines, look for a brief explanation of the key mechanism or
-consequence alongside the purpose. Simple helpers can stay at one line.
+At commentary handoff, inspect representative complex routines in the reading
+copy, including long or branch-heavy paths where present. Follow the algorithm
+from inputs to effects using names and comments. Check that each meaningful
+stage is explained where it occurs, including how packed data is interpreted
+and why state changes or boundary cases matter. A purpose header alone leaves
+complex logic unexplained. Simple helpers can stay at one line. Return concrete
+gaps to commentary for repair, including analogous omissions elsewhere. Reuse
+these checks at final editorial review. A passing rebuild and completed review
+records alone cannot establish readability.
 
 Commentary handoff gate: the worker must finish readable explanations and consistent
 symbols across ALL currently classified source, including older backlog. A small
