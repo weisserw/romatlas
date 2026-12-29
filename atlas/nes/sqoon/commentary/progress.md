@@ -1,0 +1,11 @@
+# Round 2 commentary • pass-002
+
+Preserved [round 1](../analysis/round-1/commentary/progress.md) before preparing the changed map and state. Compared all generated source boundaries, unchanged image and layout, labels, views and evidence. Only the three one-byte inclusions gained Manual Data notes. Reused 579 unchanged region reviews and reconciled the three replacements in the fresh [inventory](review.json). All 582 regions and 404 distinct units (797 records) cover the entire 40,976-byte file. Unit labels resolve to their original lines. Fixed NROM PRG banks [0,1,2,3]. Code 18,479 bytes, data 22,497 including three confidence-zero exceptions. [Unresolved meanings](uncertainties.md) remain.
+
+Reviewed the longest stretches between explanations, including repeated fuel thresholds and actor dispatch. Kept established names. Clarified [delivery and same-frame drawing](source/game.asm#L5331), [orbit projection, direction and edge checks](source/game.asm#L6616), fast and reward sprite pairs, [stream selection and target gate](source/game.asm#L9081) and [pickup bounds](source/game.asm#L11428). Checked the orbit arithmetic, stream restart and sound selector paths against the [reading copy](reading-after.asm).
+
+Current-source readability complete with no deferred ranges. [Fresh verification](verification.json) rebuilt byte-identically against a31def038dbf46af939474dc3ec6ec76f87fc5b9057dc8c0d240953cd88cdef5. Refreshed reading copy. Editorial audit reserved for final acceptance.
+
+## Pass-002 final editorial acceptance
+
+Delivery clears the special flag before drawing the passenger on the delivery frame. Pickup bounds are unsigned and wrap before comparison. Rechecked both clarifications and the three isolated bytes alongside the branch and data checks in [coordinator progress](../analysis/progress.md). Confirmed all 797 unit references resolve to their named source lines and cover the corresponding map intervals. No pending regions. [Strict audit](audit.json) passed and [fresh verification](verification.json) was byte-identical. The [reading copy](reading-after.asm) matches current source. The three [Manual exceptions](uncertainties.md) remain unresolved in meaning and original structural role.

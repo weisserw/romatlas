@@ -1,0 +1,184 @@
+[
+ {
+  "setup": "title.snap: 480 frames from power-on, Start 4 frames, 126 frames. game.snap: then A 6 frames, 206 frames.",
+  "runner": "python3 analysis/tools/scenarios.py NAME",
+  "tracing": "sampled: 8 frames after each step, then 1 of 5; \"full\" windows trace every frame"
+ },
+ {
+  "milestone": "Boot, legal, 7UP and title screens",
+  "recipe": "boot scenario, buttons only",
+  "result": "screens shown in order",
+  "evidence": [
+   "analysis/coverage/boot.json"
+  ],
+  "artificial_state": false,
+  "status": "visited"
+ },
+ {
+  "milestone": "Options screen",
+  "recipe": "options, options2: Down, A; options2 also writes $26 and $29=$26+1 before A or B",
+  "result": "all node actions change $05C5/$05C9/$05D1/$059C",
+  "evidence": [
+   "analysis/coverage/options.json",
+   "analysis/coverage/options2.json"
+  ],
+  "artificial_state": true,
+  "status": "visited"
+ },
+ {
+  "milestone": "Board editor",
+  "recipe": "edit: Down, Down, A; then A, B, Select, Start",
+  "result": "hole toggle, random symmetric board, return to title",
+  "evidence": [
+   "analysis/coverage/edit.json"
+  ],
+  "artificial_state": false,
+  "status": "visited"
+ },
+ {
+  "milestone": "Attract demo",
+  "recipe": "demo: write $10=9 to shorten the wait; A quits",
+  "result": "four computer players on a random board, then title",
+  "evidence": [
+   "analysis/coverage/demo.json"
+  ],
+  "artificial_state": true,
+  "status": "visited"
+ },
+ {
+  "milestone": "Normal game, human and computer turns, pause",
+  "recipe": "begin, play: buttons only from game.snap",
+  "result": "copy move, jump input, pause, computer replies",
+  "evidence": [
+   "analysis/coverage/begin.json",
+   "analysis/coverage/play.json"
+  ],
+  "artificial_state": false,
+  "status": "visited"
+ },
+ {
+  "milestone": "Four players, computer levels 2, 3 and 5",
+  "recipe": "cpu4: write $05C9, $05D1 and the board $0380",
+  "result": "player 2 (level 2) moved and player 3 (level 3) was on turn when the run ended; the level 5 player was not reached",
+  "evidence": [
+   "analysis/coverage/cpu4.json"
+  ],
+  "artificial_state": true,
+  "status": "visited"
+ },
+ {
+  "milestone": "Capture",
+  "recipe": "capture: write enemy pieces around the destination in $0380",
+  "result": "five pieces after the move",
+  "evidence": [
+   "analysis/coverage/capture.json"
+  ],
+  "artificial_state": true,
+  "status": "visited"
+ },
+ {
+  "milestone": "Move rejection, time extension, turn timeout",
+  "recipe": "reject: write $41, $05C5, $05F1, $05F5",
+  "result": "selection undone; $41 extended; turn passed",
+  "evidence": [
+   "analysis/coverage/reject.json",
+   "analysis/coverage/timer.json"
+  ],
+  "artificial_state": true,
+  "status": "visited"
+ },
+ {
+  "milestone": "Bonus reels, all four results",
+  "recipe": "wheel, wheel0-3, swap: write $05C3=1; hold $0642-$0644 on the wanted symbol for 40 frames",
+  "result": "extra turn, free move flag, colour swap, time extension",
+  "evidence": [
+   "analysis/coverage/wheel.json",
+   "analysis/coverage/wheel0.json",
+   "analysis/coverage/wheel1.json",
+   "analysis/coverage/wheel2.json",
+   "analysis/coverage/wheel3.json",
+   "analysis/coverage/swap.json"
+  ],
+  "artificial_state": true,
+  "status": "visited"
+ },
+ {
+  "milestone": "Free move to a distant cell",
+  "recipe": "freemove: write $05C1=1",
+  "result": "piece moved three columns",
+  "evidence": [
+   "analysis/coverage/freemove.json"
+  ],
+  "artificial_state": true,
+  "status": "visited"
+ },
+ {
+  "milestone": "Simple move animation",
+  "recipe": "anim2d: write $059C bit 7",
+  "result": "computer and human moves in simple mode",
+  "evidence": [
+   "analysis/coverage/anim2d.json"
+  ],
+  "artificial_state": true,
+  "status": "visited"
+ },
+ {
+  "milestone": "Game end, winner sign, fireworks, return to title",
+  "recipe": "end, endstart: write a nearly full board",
+  "result": "YELLOW WINS! sign, fireworks, title",
+  "evidence": [
+   "analysis/coverage/end.json",
+   "analysis/coverage/endstart.json"
+  ],
+  "artificial_state": true,
+  "status": "visited"
+ },
+ {
+  "milestone": "Credits ending",
+  "recipe": "secret: also write $05C9-$05CC=5",
+  "result": "sign shows CODE BY GRAEME DEVINE AND ..., then title after A",
+  "evidence": [
+   "analysis/coverage/secret.json"
+  ],
+  "artificial_state": true,
+  "status": "visited"
+ },
+ {
+  "milestone": "Tie between winners",
+  "recipe": "game.snap; write $0380: cells 0-23 = 1 except cell 1 = 0, cells 24-47 = 2, cell 48 = $80 (four players: twelve cells each of 1-4). Then A 4/40 frames, Right 4/40, A 4/60. python3 analysis/redirect/round-1/rt.py tie tie4",
+  "result": "24-24: sign shows BLUE!, YELLOW, DRAW! in turn. 12 each: GREEN, RED!, BLUE!, YELLOW, DRAW!. Every name is followed by a blank message.",
+  "evidence": [
+   "analysis/redirect/round-1/tie2.json",
+   "analysis/redirect/round-1/tie2.png",
+   "analysis/redirect/round-1/tie4.json",
+   "analysis/redirect/round-1/tie4.png"
+  ],
+  "artificial_state": true,
+  "status": "visited",
+  "history": [
+   "round 1 disassembly: deferred, same code path as the winner sign"
+  ]
+ },
+ {
+  "milestone": "Level 5 computer turn in a normal game",
+  "recipe": "title.snap, buttons only: Down, A (150 frames), A four times on the slot two entry, Start, A, then A, Right, A. python3 analysis/redirect/round-1/rt.py level5",
+  "result": "$05CA=5; SearchLevel 4 on the computer's turn; it copies cell 42 to 43 and play returns to player one, 3-3",
+  "evidence": [
+   "analysis/redirect/round-1/level5.json",
+   "analysis/redirect/round-1/level5.png"
+  ],
+  "artificial_state": false,
+  "status": "visited"
+ },
+ {
+  "milestone": "Bonus reels reached with buttons only",
+  "recipe": "first game after power-on: A, Right, Right, A; after the reply A, Right, Right, Down, A. python3 analysis/redirect/round-1/rt.py bonus",
+  "result": "landing on cell 11 starts the reels; control run with $05C3=60 does not",
+  "evidence": [
+   "analysis/redirect/round-1/bonus.json",
+   "analysis/redirect/round-1/bonus.png"
+  ],
+  "artificial_state": false,
+  "status": "visited"
+ }
+]

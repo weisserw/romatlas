@@ -1,0 +1,3211 @@
+{
+  "format": "romatlas-nes-map",
+  "version": 1,
+  "image_sha256": "7ca704e6f27087185b768240160c64fd56341335d154ce5104b46804330f8e0a",
+  "image_size": 40976,
+  "regions": [
+    {
+      "id": 1,
+      "offset": 0,
+      "length": 16,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": "CartridgeHeader",
+      "comment": "iNES header for fixed PRG with vertical mirroring.",
+      "evidence": "NES signature and size fields agree with the mapper 0 physical layout.",
+      "views": []
+    },
+    {
+      "id": 2,
+      "offset": 32784,
+      "length": 8192,
+      "kind": "Image",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": "CharacterPatterns",
+      "comment": "Two pattern tables each hold 256 planar tiles.",
+      "evidence": "Mapper 0 fixed 8 KiB CHR section, 16 bytes per tile with two bit planes.",
+      "views": []
+    },
+    {
+      "id": 3,
+      "offset": 255,
+      "length": 11,
+      "kind": "Text",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": "ClockHudText",
+      "comment": "TIME and POWER strings terminate at tile $80 and are addressed by $8261 records.",
+      "evidence": "NROM $80EF-$80F9. TIME and POWER strings terminate at tile $80 and are addressed by $8261 records.",
+      "views": []
+    },
+    {
+      "id": 4,
+      "offset": 266,
+      "length": 144,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": "HudBorderRecords",
+      "comment": "Seven-byte drawing commands through sentinel at $812B then tile sequences read by $81A3 and following loop.",
+      "evidence": "NROM $80FA-$8189. Seven-byte drawing commands through sentinel at $812B then tile sequences read by $81A3 and following loop. Operand references at $81A3, $81FB, $8205.",
+      "views": []
+    },
+    {
+      "id": 5,
+      "offset": 625,
+      "length": 12,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": "ClockHudCaptions",
+      "comment": "Four row and string-pointer triples indexed by $8245.",
+      "evidence": "NROM $8261-$826C. Four row and string-pointer triples indexed by $8245. Operand references at $8245, $824E, $8253.",
+      "views": []
+    },
+    {
+      "id": 6,
+      "offset": 753,
+      "length": 6,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": "PowerBarPointers",
+      "comment": "Three word targets into tile stream selected at $82CB.",
+      "evidence": "NROM $82E1-$82E6. Three word targets into tile stream selected at $82CB. Operand references at $82CB, $82D0.",
+      "views": []
+    },
+    {
+      "id": 7,
+      "offset": 833,
+      "length": 16,
+      "kind": "Text",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": "LevelMinutes",
+      "comment": "Eight two-digit starting minute values copied by $82F4 and converted at $FC95.",
+      "evidence": "NROM $8331-$8340. Eight two-digit starting minute values copied by $82F4 and converted at $FC95. Operand references at $82F4, $82FA, $FC95.",
+      "views": []
+    },
+    {
+      "id": 8,
+      "offset": 1148,
+      "length": 135,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": "LevelPlacementData",
+      "comment": "Level pointer directory and seven pairs per layout with seven object codes at $84EC for $844A loop.",
+      "evidence": "NROM $846C-$84F2. Level pointer directory and seven pairs per layout with seven object codes at $84EC for $844A loop. Operand references at $843E, $8443, $8450.",
+      "views": []
+    },
+    {
+      "id": 9,
+      "offset": 2167,
+      "length": 4,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": "PartialPowerTiles",
+      "comment": "Power remainder masked to two bits selects last gauge tile.",
+      "evidence": "NROM $8867-$886A. Power remainder masked to two bits selects last gauge tile. Operand references at $8849.",
+      "views": []
+    },
+    {
+      "id": 10,
+      "offset": 2227,
+      "length": 20,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": "DirectionTileGroups",
+      "comment": "Four groups of five tiles addressed via split pointers at $88FC and $8900.",
+      "evidence": "NROM $88A3-$88B6. Four groups of five tiles addressed via split pointers at $88FC and $8900.",
+      "views": []
+    },
+    {
+      "id": 11,
+      "offset": 2312,
+      "length": 88,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": "DirectionLookups",
+      "comment": "Split tile pointers and directional conversions including nibble index to cardinal at $8990.",
+      "evidence": "NROM $88F8-$894F. Split tile pointers and directional conversions including nibble index to cardinal at $8990. Operand references at $88DA, $88E3, $88E8.",
+      "views": []
+    },
+    {
+      "id": 12,
+      "offset": 2721,
+      "length": 12,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": "SpecialSpriteIds",
+      "comment": "Consecutive sprite selectors remapped after subtraction at $8A87.",
+      "evidence": "NROM $8A91-$8A9C. Consecutive sprite selectors remapped after subtraction at $8A87. Operand references at $8A8B.",
+      "views": []
+    },
+    {
+      "id": 13,
+      "offset": 2802,
+      "length": 182,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": "SpriteLayerIds",
+      "comment": "Paired selectors drive consecutive draws via $8AC7.",
+      "evidence": "NROM $8AE2-$8B97. Paired selectors drive consecutive draws via $8AC7. Operand references at $8A73, $8A7B.",
+      "views": []
+    },
+    {
+      "id": 14,
+      "offset": 3048,
+      "length": 10,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": "DirectionVariants",
+      "comment": "Direction codes and flags indexed in $8C6C and $8C94 paths.",
+      "evidence": "NROM $8BD8-$8BE1. Direction codes and flags indexed in $8C6C and $8C94 paths. Operand references at $8C6C, $8C94, $8C98.",
+      "views": []
+    },
+    {
+      "id": 15,
+      "offset": 3450,
+      "length": 4,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": "PackedFieldMasks",
+      "comment": "One low bit per two-bit field tested by $8D40.",
+      "evidence": "NROM $8D6A-$8D6D. One low bit per two-bit field tested by $8D40. Operand references at $8D0B, $8D28, $8D40.",
+      "views": []
+    },
+    {
+      "id": 16,
+      "offset": 3518,
+      "length": 8,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": "AdjacencyDispatch",
+      "comment": "Four neighbor checks compare room deltas of plus or minus one or seven.",
+      "evidence": "NROM $8DAE-$8DB5. Four neighbor checks compare room deltas of plus or minus one or seven. Operand references at $8D98, $8D9D.",
+      "views": []
+    },
+    {
+      "id": 17,
+      "offset": 3802,
+      "length": 109,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": "SimulatedInputs",
+      "comment": "Button masks and pointers to repeated timed commands loaded at $8EB1 and $8EBD.",
+      "evidence": "NROM $8ECA-$8F36. Button masks and pointers to repeated timed commands loaded at $8EB1 and $8EBD. Operand references at $8EB1, $8EB6, $8EBD.",
+      "views": []
+    },
+    {
+      "id": 18,
+      "offset": 3957,
+      "length": 34,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": "DisplayDispatch",
+      "comment": "Seventeen service vectors from doubled request through $8F59 including shared returns and PPU handlers.",
+      "evidence": "NROM $8F65-$8F86. Seventeen service vectors from doubled request through $8F59 including shared returns and PPU handlers. Operand references at $8F47, $8F4C.",
+      "views": []
+    },
+    {
+      "id": 19,
+      "offset": 4616,
+      "length": 58,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": "PatternDispatch",
+      "comment": "Stepped entry vectors into chains of repeated calls to $9232 via $91F4.",
+      "evidence": "NROM $91F8-$9231. Stepped entry vectors into chains of repeated calls to $9232 via $91F4. Operand references at $91E2, $91E7.",
+      "views": []
+    },
+    {
+      "id": 20,
+      "offset": 5547,
+      "length": 280,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": "TileStripPointers",
+      "comment": "Directory addresses streams of repeating tile indices selected at $958E.",
+      "evidence": "NROM $959B-$96B2. Directory addresses streams of repeating tile indices selected at $958E. Operand references at $958E, $9593.",
+      "views": []
+    },
+    {
+      "id": 21,
+      "offset": 6041,
+      "length": 238,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": "CoordinatePatterns",
+      "comment": "Offset groups and word pointers to coordinate pairs ending in $80.",
+      "evidence": "NROM $9789-$9876. Offset groups and word pointers to coordinate pairs ending in $80. Operand references at $96FB, $9700, $9772.",
+      "views": []
+    },
+    {
+      "id": 22,
+      "offset": 6484,
+      "length": 48,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": "LevelStartRooms",
+      "comment": "Eight pointers into four-coordinate spy starting layouts read by $99BD.",
+      "evidence": "NROM $9944-$9973. Eight pointers into four-coordinate spy starting layouts read by $99BD. Operand references at $99BD, $99C3.",
+      "views": []
+    },
+    {
+      "id": 23,
+      "offset": 6733,
+      "length": 6,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": "ModeFlags",
+      "comment": "Three flag pairs merged into player state by $9A29.",
+      "evidence": "NROM $9A3D-$9A42. Three flag pairs merged into player state by $9A29. Operand references at $9A2E, $9A35.",
+      "views": []
+    },
+    {
+      "id": 24,
+      "offset": 7191,
+      "length": 1836,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": "AnimationSequences",
+      "comment": "Parallel pointer directories and sentinel streams feeding frame selection at $A36F and $A454 with repeated five-byte records.",
+      "evidence": "NROM $9C07-$A332. Parallel pointer directories and sentinel streams feeding frame selection at $A36F and $A454 with repeated five-byte records. Operand references at $A36F, $A375, $A3C7.",
+      "views": []
+    },
+    {
+      "id": 25,
+      "offset": 9747,
+      "length": 3,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": "ActionParameters",
+      "comment": "Three constants loaded into $8C by alternate action paths.",
+      "evidence": "NROM $A603-$A605. Three constants loaded into $8C by alternate action paths. Operand references at $A7F1, $A7F7, $A7FD.",
+      "views": []
+    },
+    {
+      "id": 26,
+      "offset": 10357,
+      "length": 5558,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": "CompositeSpriteFrames",
+      "comment": "Word targets lead to repeated relative position attribute and tile groups ending in $80 for $8AC7 with trailing flags read at $BEA0.",
+      "evidence": "NROM $A865-$BE1A. Word targets lead to repeated relative position attribute and tile groups ending in $80 for $8AC7 with trailing flags read at $BEA0. Operand references at $8AC9, $8ACF, $BEA0.",
+      "views": []
+    },
+    {
+      "id": 27,
+      "offset": 16419,
+      "length": 1318,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": "RoomLayouts",
+      "comment": "Room descriptors plus per-level pointer directories at $C105 and $C3A1 and palette records near $C345.",
+      "evidence": "NROM $C013-$C538. Room descriptors plus per-level pointer directories at $C105 and $C3A1 and palette records near $C345. Operand references at $8503, $850A, $8600.",
+      "views": []
+    },
+    {
+      "id": 28,
+      "offset": 18226,
+      "length": 32,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": "DrawPositions",
+      "comment": "Paired coordinates copied to $057C and $057D at $C715.",
+      "evidence": "NROM $C722-$C741. Paired coordinates copied to $057C and $057D at $C715. Operand references at $C715, $C71B.",
+      "views": []
+    },
+    {
+      "id": 29,
+      "offset": 18308,
+      "length": 416,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": "DrawPatternPointers",
+      "comment": "Word directory and packed tile streams supplied to display command $10.",
+      "evidence": "NROM $C774-$C913. Word directory and packed tile streams supplied to display command $10. Operand references at $C75F, $C764.",
+      "views": []
+    },
+    {
+      "id": 30,
+      "offset": 18795,
+      "length": 83,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": "StatusSpriteData",
+      "comment": "Coordinate pairs and pointers into terminated sprite groups indexed after $C92D.",
+      "evidence": "NROM $C95B-$C9AD. Coordinate pairs and pointers into terminated sprite groups indexed after $C92D. Operand references at $C936, $C93B, $C941.",
+      "views": []
+    },
+    {
+      "id": 31,
+      "offset": 18947,
+      "length": 8,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": "NeighborDispatch",
+      "comment": "Four index calculations selected by direction via $C9EF.",
+      "evidence": "NROM $C9F3-$C9FA. Four index calculations selected by direction via $C9EF. Operand references at $C9DD, $C9E2.",
+      "views": []
+    },
+    {
+      "id": 32,
+      "offset": 19305,
+      "length": 4,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": "DirectionMasks",
+      "comment": "Permuted one-hot masks used at $CB41.",
+      "evidence": "NROM $CB59-$CB5C. Permuted one-hot masks used at $CB41. Operand references at $CB41.",
+      "views": []
+    },
+    {
+      "id": 33,
+      "offset": 19360,
+      "length": 8,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": "BitMasks",
+      "comment": "Ascending powers of two indexed at $CB86.",
+      "evidence": "NROM $CB90-$CB97. Ascending powers of two indexed at $CB86. Operand references at $CB86.",
+      "views": []
+    },
+    {
+      "id": 34,
+      "offset": 19383,
+      "length": 8,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": "ExitRoomByLevel",
+      "comment": "Eight destinations compared with flattened room number at $CBBA.",
+      "evidence": "NROM $CBA7-$CBAE. Eight destinations compared with flattened room number at $CBBA. Operand references at $CBBA, $F2EE.",
+      "views": []
+    },
+    {
+      "id": 35,
+      "offset": 19653,
+      "length": 8,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": "MoveRoomDispatch",
+      "comment": "Four handlers adjust a single room coordinate by one via $CCAE.",
+      "evidence": "NROM $CCB5-$CCBC. Four handlers adjust a single room coordinate by one via $CCAE. Operand references at $CC9C, $CCA1.",
+      "views": []
+    },
+    {
+      "id": 36,
+      "offset": 19692,
+      "length": 8,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": "RoomEntryCoordinates",
+      "comment": "Paired positions copied into current and previous coordinate fields at $CCCD.",
+      "evidence": "NROM $CCDC-$CCE3. Paired positions copied into current and previous coordinate fields at $CCCD. Operand references at $CCCD, $CCD4.",
+      "views": []
+    },
+    {
+      "id": 37,
+      "offset": 20795,
+      "length": 26,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": "PitchPeriods",
+      "comment": "Descending period words and zero pair indexed by audio code at $D026.",
+      "evidence": "NROM $D12B-$D144. Descending period words and zero pair indexed by audio code at $D026. Operand references at $D026, $D02C, $D05B.",
+      "views": []
+    },
+    {
+      "id": 38,
+      "offset": 20929,
+      "length": 16,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": "SoundDispatch",
+      "comment": "Bit-selected register writers or shared return targets via $D196.",
+      "evidence": "NROM $D1B1-$D1C0. Bit-selected register writers or shared return targets via $D196. Operand references at $D184, $D189.",
+      "views": []
+    },
+    {
+      "id": 39,
+      "offset": 21060,
+      "length": 1056,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": "SoundSequences",
+      "comment": "Register settings consumed at $D21C with sound pointer tables and repeated event streams selected by $CD6B and $CE1C.",
+      "evidence": "NROM $D234-$D653. Register settings consumed at $D21C with sound pointer tables and repeated event streams selected by $CD6B and $CE1C. Operand references at $CD6B, $CD71, $CE1C.",
+      "views": []
+    },
+    {
+      "id": 40,
+      "offset": 22175,
+      "length": 121,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": "TitleDrawCommands",
+      "comment": "Repeating position pointer and style groups referencing title graphics and captions.",
+      "evidence": "NROM $D68F-$D707. Repeating position pointer and style groups referencing title graphics and captions. Operand references at $D666, $D66E, $D674.",
+      "views": []
+    },
+    {
+      "id": 41,
+      "offset": 22339,
+      "length": 37,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": "TitleOffsets",
+      "comment": "Offset list indexed at $D70A followed by four-byte sprite pieces ending in $80.",
+      "evidence": "NROM $D733-$D757. Offset list indexed at $D70A followed by four-byte sprite pieces ending in $80. Operand references at $D70A.",
+      "views": []
+    },
+    {
+      "id": 42,
+      "offset": 22446,
+      "length": 289,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": "TitleTileStrings",
+      "comment": "Position and style prefixes before terminated title credits then repeated tile groups read by $D758 and $D68F records.",
+      "evidence": "NROM $D79E-$D8BE. Position and style prefixes before terminated title credits then repeated tile groups read by $D758 and $D68F records. Operand references at $D758, $D75E, $D764.",
+      "views": []
+    },
+    {
+      "id": 43,
+      "offset": 22946,
+      "length": 48,
+      "kind": "Text",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": "LicenseText",
+      "comment": "Three $80-terminated licensing lines matching startup screen.",
+      "evidence": "NROM $D992-$D9C1. Three $80-terminated licensing lines matching startup screen.",
+      "views": []
+    },
+    {
+      "id": 44,
+      "offset": 23222,
+      "length": 6,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": "PositionAdjustments",
+      "comment": "Two triplets of signed offsets loaded at $DA6B and $DA73.",
+      "evidence": "NROM $DAA6-$DAAB. Two triplets of signed offsets loaded at $DA6B and $DA73. Operand references at $DA6B, $DA73.",
+      "views": []
+    },
+    {
+      "id": 45,
+      "offset": 23452,
+      "length": 6,
+      "kind": "Text",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": "FloorText",
+      "comment": "Two map captions ending in $80 match 1F and 2F.",
+      "evidence": "NROM $DB8C-$DB91. Two map captions ending in $80 match 1F and 2F.",
+      "views": []
+    },
+    {
+      "id": 46,
+      "offset": 23510,
+      "length": 37,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": "MenuAndInputTables",
+      "comment": "Stepped positions and tile values followed by eight button masks for $E663.",
+      "evidence": "NROM $DBC6-$DBEA. Stepped positions and tile values followed by eight button masks for $E663. Operand references at $88D3, $9734, $9743.",
+      "views": []
+    },
+    {
+      "id": 47,
+      "offset": 24067,
+      "length": 12,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": "StoragePointers",
+      "comment": "Six RAM addresses read in pairs by $DDE8.",
+      "evidence": "NROM $DDF3-$DDFE. Six RAM addresses read in pairs by $DDE8. Operand references at $DDE8, $DDED.",
+      "views": []
+    },
+    {
+      "id": 48,
+      "offset": 24270,
+      "length": 12,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": "ObjectVariants",
+      "comment": "Two groups indexed by $8D at $DE60 and $DE70.",
+      "evidence": "NROM $DEBE-$DEC9. Two groups indexed by $8D at $DE60 and $DE70. Operand references at $DE60, $DE70.",
+      "views": []
+    },
+    {
+      "id": 49,
+      "offset": 24296,
+      "length": 6,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": "ObjectFlags",
+      "comment": "Small bit flags read at $DEE9.",
+      "evidence": "NROM $DED8-$DEDD. Small bit flags read at $DEE9. Operand references at $DEE9.",
+      "views": []
+    },
+    {
+      "id": 50,
+      "offset": 24788,
+      "length": 4,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": "ActionCodes",
+      "comment": "Four consecutive variants in permuted order read at $E100.",
+      "evidence": "NROM $E0C4-$E0C7. Four consecutive variants in permuted order read at $E100. Operand references at $E100.",
+      "views": []
+    },
+    {
+      "id": 51,
+      "offset": 24871,
+      "length": 2,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": "TimerPenalties",
+      "comment": "Countdown loop counts at $E19B and $E1F9.",
+      "evidence": "NROM $E117-$E118. Countdown loop counts at $E19B and $E1F9. Operand references at $E19B, $E1F9.",
+      "views": []
+    },
+    {
+      "id": 52,
+      "offset": 26166,
+      "length": 61,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": "OptionCaptions",
+      "comment": "Five coordinate pairs and pointers to $80-terminated menu labels used by $E5FB.",
+      "evidence": "NROM $E626-$E662. Five coordinate pairs and pointers to $80-terminated menu labels used by $E5FB. Operand references at $E605, $E60A, $E612.",
+      "views": []
+    },
+    {
+      "id": 53,
+      "offset": 26350,
+      "length": 3,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": "ModeMarkerRows",
+      "comment": "Mode-selected cursor positions loaded at $E6D3.",
+      "evidence": "NROM $E6DE-$E6E0. Mode-selected cursor positions loaded at $E6D3. Operand references at $E6D3.",
+      "views": []
+    },
+    {
+      "id": 54,
+      "offset": 27289,
+      "length": 198,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": "AirportSequence",
+      "comment": "Parallel 22-step columns indexed by the escape animation loop at $E85C.",
+      "evidence": "NROM $EA89-$EB4E. Parallel 22-step columns indexed by the escape animation loop at $E85C. Operand references at $E92E, $E934, $E93A.",
+      "views": []
+    },
+    {
+      "id": 55,
+      "offset": 27606,
+      "length": 423,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": "AirportTiles",
+      "comment": "Large repeating tile strips followed by masks and coordinate sequences read near $ED48.",
+      "evidence": "NROM $EBC6-$ED6C. Large repeating tile strips followed by masks and coordinate sequences read near $ED48. Operand references at $EDAE, $EE21, $EE48.",
+      "views": []
+    },
+    {
+      "id": 56,
+      "offset": 28433,
+      "length": 34,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": "EndSpriteFrames",
+      "comment": "Two four-piece groups of sprite tuples ending in $80.",
+      "evidence": "NROM $EF01-$EF22. Two four-piece groups of sprite tuples ending in $80.",
+      "views": []
+    },
+    {
+      "id": 57,
+      "offset": 28644,
+      "length": 18,
+      "kind": "Text",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": "EndCaptions",
+      "comment": "TIME OVER and THE END encoded as terminated tile strings.",
+      "evidence": "NROM $EFD4-$EFE5. TIME OVER and THE END encoded as terminated tile strings.",
+      "views": []
+    },
+    {
+      "id": 58,
+      "offset": 29323,
+      "length": 28,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": "ComputerRoomDispatch",
+      "comment": "Fourteen vectors for $041B state handlers through $F277.",
+      "evidence": "NROM $F27B-$F296. Fourteen vectors for $041B state handlers through $F277. Operand references at $F265, $F26A.",
+      "views": []
+    },
+    {
+      "id": 59,
+      "offset": 29398,
+      "length": 20,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": "ComputerEncounterDispatch",
+      "comment": "Ten vectors for $041C handlers through $F2C2 including a shared return.",
+      "evidence": "NROM $F2C6-$F2D9. Ten vectors for $041C handlers through $F2C2 including a shared return. Operand references at $F2B0, $F2B5.",
+      "views": []
+    },
+    {
+      "id": 60,
+      "offset": 29542,
+      "length": 4,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": "TurnForward",
+      "comment": "Four-way cyclic permutation selected by $F34F.",
+      "evidence": "NROM $F356-$F359. Four-way cyclic permutation selected by $F34F. Operand references at $F34F.",
+      "views": []
+    },
+    {
+      "id": 61,
+      "offset": 29556,
+      "length": 4,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": "TurnBackward",
+      "comment": "Inverse cyclic permutation selected by $F35D.",
+      "evidence": "NROM $F364-$F367. Inverse cyclic permutation selected by $F35D. Operand references at $F35D.",
+      "views": []
+    },
+    {
+      "id": 62,
+      "offset": 29633,
+      "length": 32,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": "RouteChoices",
+      "comment": "Direction permutations and destination triples indexed at $F378 and $F39E.",
+      "evidence": "NROM $F3B1-$F3D0. Direction permutations and destination triples indexed at $F378 and $F39E. Operand references at $F378, $F37E, $F39E.",
+      "views": []
+    },
+    {
+      "id": 63,
+      "offset": 29878,
+      "length": 40,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": "ComputerTargets",
+      "comment": "Repeated four-field records read by $F477 through $F483.",
+      "evidence": "NROM $F4A6-$F4CD. Repeated four-field records read by $F477 through $F483. Operand references at $F477, $F47D, $F483.",
+      "views": []
+    },
+    {
+      "id": 64,
+      "offset": 30647,
+      "length": 10,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": "ComputerChoices",
+      "comment": "Repeated selectors loaded at $F792.",
+      "evidence": "NROM $F7A7-$F7B0. Repeated selectors loaded at $F792. Operand references at $F792.",
+      "views": []
+    },
+    {
+      "id": 65,
+      "offset": 30700,
+      "length": 8,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": "ComputerWaitByLevel",
+      "comment": "Eight thresholds for state counter at $F7C9.",
+      "evidence": "NROM $F7DC-$F7E3. Eight thresholds for state counter at $F7C9. Operand references at $F7C9.",
+      "views": []
+    },
+    {
+      "id": 66,
+      "offset": 30876,
+      "length": 24,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": "EncounterTargets",
+      "comment": "Direction choices and coordinate records read by $F878 through $F897.",
+      "evidence": "NROM $F88C-$F8A3. Direction choices and coordinate records read by $F878 through $F897. Operand references at $F848, $F84E, $F854.",
+      "views": []
+    },
+    {
+      "id": 67,
+      "offset": 31447,
+      "length": 33,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": "MapMarkerPieces",
+      "comment": "Four sprite tuples ending in $80 and level-specific byte indices and bit masks at $FAD8 and $FAE0.",
+      "evidence": "NROM $FAC7-$FAE7. Four sprite tuples ending in $80 and level-specific byte indices and bit masks at $FAD8 and $FAE0. Operand references at $FAF8, $FAFE.",
+      "views": []
+    },
+    {
+      "id": 68,
+      "offset": 31511,
+      "length": 20,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": "MapCaptions",
+      "comment": "Terminated LEVEL and floor labels with positions selected at $FB71 and $FB92.",
+      "evidence": "NROM $FB07-$FB1A. Terminated LEVEL and floor labels with positions selected at $FB71 and $FB92. Operand references at $FB71, $FB82, $FB87.",
+      "views": []
+    },
+    {
+      "id": 69,
+      "offset": 31728,
+      "length": 11,
+      "kind": "Text",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": "ResultHeadings",
+      "comment": "LEVEL and TIME captions copied at $FC14 and $FC36.",
+      "evidence": "NROM $FBE0-$FBEA. LEVEL and TIME captions copied at $FC14 and $FC36. Operand references at $FC14, $FC36.",
+      "views": []
+    },
+    {
+      "id": 70,
+      "offset": 32126,
+      "length": 82,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": "RuleCaptions",
+      "comment": "Two groups of coordinates plus pointer directory and terminated inventory instructions.",
+      "evidence": "NROM $FD6E-$FDBF. Two groups of coordinates plus pointer directory and terminated inventory instructions. Operand references at $FD47, $FD4C, $FD58.",
+      "views": []
+    },
+    {
+      "id": 71,
+      "offset": 32246,
+      "length": 12,
+      "kind": "Text",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": "PushButtonText",
+      "comment": "Encoded prompt ending with $80 immediately after display setup.",
+      "evidence": "NROM $FDE6-$FDF1. Encoded prompt ending with $80 immediately after display setup.",
+      "views": []
+    },
+    {
+      "id": 72,
+      "offset": 32301,
+      "length": 39,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": "ModeNames",
+      "comment": "Four pointers to terminated training computer player and demo captions.",
+      "evidence": "NROM $FE1D-$FE43. Four pointers to terminated training computer player and demo captions. Operand references at $FE08, $FE0D.",
+      "views": []
+    },
+    {
+      "id": 73,
+      "offset": 32728,
+      "length": 50,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "Three eight-byte bit patterns after IRQ return with repeated high-bit groups and trailing zero run before vectors, no specific use asserted.",
+      "evidence": "NROM $FFC8-$FFF9. Three eight-byte bit patterns after IRQ return with repeated high-bit groups and trailing zero run before vectors, no specific use asserted.",
+      "views": []
+    },
+    {
+      "id": 74,
+      "offset": 32778,
+      "length": 6,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": "InterruptVectors",
+      "comment": "Hardware NMI reset IRQ little-endian words point to $8066 $8000 $FFC7.",
+      "evidence": "NROM $FFFA-$FFFF. Hardware NMI reset IRQ little-endian words point to $8066 $8000 $FFC7.",
+      "views": []
+    },
+    {
+      "id": 164,
+      "offset": 16,
+      "length": 102,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": "Reset",
+      "comment": "Wait for VBlank, clear working RAM and initialize PPU control before entering the title loop.",
+      "evidence": "Static successors from NROM reset or interrupt vectors, including branch and subroutine paths.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 32768,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 165,
+      "offset": 118,
+      "length": 137,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": "Nmi",
+      "comment": "Preserve interrupted registers while servicing graphics and audio. The polling helper shifts both controllers into RAM.",
+      "evidence": "Static successors from NROM reset or interrupt vectors, including branch and subroutine paths.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 32870,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 166,
+      "offset": 410,
+      "length": 215,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "Build the two HUD panels from border commands and caption pointers.",
+      "evidence": "Static successors from NROM reset or interrupt vectors, including branch and subroutine paths.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 33162,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 167,
+      "offset": 637,
+      "length": 116,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "Select a panel origin and redraw its power display from tile strips.",
+      "evidence": "Static successors from NROM reset or interrupt vectors, including branch and subroutine paths.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 33389,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 168,
+      "offset": 759,
+      "length": 74,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "Initialize both clocks from the selected level or use fifteen minutes for two players.",
+      "evidence": "Static successors from NROM reset or interrupt vectors, including branch and subroutine paths.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 33511,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 169,
+      "offset": 849,
+      "length": 299,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "Tick the two clocks once per second, refresh their digits and seed level objects from placement pairs.",
+      "evidence": "Static successors from NROM reset or interrupt vectors, including branch and subroutine paths.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 33601,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 170,
+      "offset": 1283,
+      "length": 124,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "Load the starting rooms and map, then prepare each panel and its initial power and time.",
+      "evidence": "Static successors from NROM reset or interrupt vectors, including branch and subroutine paths.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 34035,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 171,
+      "offset": 1407,
+      "length": 15,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": "ApplyBothActionStates",
+      "comment": "Save X while applying the same action handler to both spy slots.",
+      "evidence": "Self-contained wrapper preserves X on the stack, calls the known $85AE handler for slots $00 and $20, restores X and returns. No caller established.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 34159,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 172,
+      "offset": 1422,
+      "length": 745,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "Process carried objects and room actions, then compose gauge tiles from full and partial units.",
+      "evidence": "Static successors from NROM reset or interrupt vectors, including branch and subroutine paths.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 34174,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 173,
+      "offset": 2171,
+      "length": 56,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "Place a power strip in the selected panel and initialize both gauges to 24.",
+      "evidence": "Static successors from NROM reset or interrupt vectors, including branch and subroutine paths.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 34923,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 174,
+      "offset": 2247,
+      "length": 65,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "Choose a panel row and submit four directional tile groups for display.",
+      "evidence": "Static successors from NROM reset or interrupt vectors, including branch and subroutine paths.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 34999,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 175,
+      "offset": 2400,
+      "length": 321,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "Convert controller direction bits to movement and select sprite layers for each spy.",
+      "evidence": "Static successors from NROM reset or interrupt vectors, including branch and subroutine paths.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 35152,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 176,
+      "offset": 2733,
+      "length": 69,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "Normalize alternate frame codes and pass a composite sprite pointer to the renderer.",
+      "evidence": "Static successors from NROM reset or interrupt vectors, including branch and subroutine paths.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 35485,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 177,
+      "offset": 2984,
+      "length": 64,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "Draw eligible spy states with direction-dependent artwork.",
+      "evidence": "Static successors from NROM reset or interrupt vectors, including branch and subroutine paths.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 35736,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 178,
+      "offset": 3058,
+      "length": 392,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "Check directional actions against packed room fields for both spies.",
+      "evidence": "Static successors from NROM reset or interrupt vectors, including branch and subroutine paths.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 35810,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 179,
+      "offset": 3454,
+      "length": 64,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "Compare floors before dispatching a same-floor neighbor test.",
+      "evidence": "Static successors from NROM reset or interrupt vectors, including branch and subroutine paths.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 36206,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 180,
+      "offset": 3526,
+      "length": 55,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "Select a direction code when the two room indices differ by one column or one row.",
+      "evidence": "Indexed JMP ($005E) dispatch via $8DAE. Handlers and their direct successors obey the JSR trampoline return contract and operate on shared dispatcher state.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 36278,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 181,
+      "offset": 3581,
+      "length": 221,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "Resolve room positions for comparison and convert simulated commands into controller masks.",
+      "evidence": "Static successors from NROM reset or interrupt vectors, including branch and subroutine paths.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 36333,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 182,
+      "offset": 3911,
+      "length": 46,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": "DisplayService",
+      "comment": "Preserve caller registers around an indexed display request and refresh controller input.",
+      "evidence": "Static successors from NROM reset or interrupt vectors, including branch and subroutine paths.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 36663,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 183,
+      "offset": 3991,
+      "length": 625,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "Handle screen clears, tile transfers and sprite requests, with a second dispatch for patterned draws.",
+      "evidence": "Indexed JMP ($005E) dispatch via $8F65 or nested $91F8. Handlers and their direct successors obey the JSR trampoline return contract and operate on shared dispatcher state.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 36743,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 184,
+      "offset": 4674,
+      "length": 193,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "Expand pattern entries into repeated draws, advancing placement between pieces.",
+      "evidence": "Indexed JMP ($005E) dispatch via $8F65 or nested $91F8. Handlers and their direct successors obey the JSR trampoline return contract and operate on shared dispatcher state.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 37426,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 185,
+      "offset": 4867,
+      "length": 680,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "Service buffered PPU updates during the display interrupt and select tile strips for transfer.",
+      "evidence": "Static successors from NROM reset or interrupt vectors, including branch and subroutine paths.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 37619,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 186,
+      "offset": 5827,
+      "length": 214,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "Consult room descriptors for each spy and select coordinate patterns.",
+      "evidence": "Static successors from NROM reset or interrupt vectors, including branch and subroutine paths.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 38579,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 187,
+      "offset": 6279,
+      "length": 205,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "Check each spy against room features using packed direction flags.",
+      "evidence": "Static successors from NROM reset or interrupt vectors, including branch and subroutine paths.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 39031,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 188,
+      "offset": 6532,
+      "length": 111,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "Initialize the two spy records with positions from the chosen level.",
+      "evidence": "Static successors from NROM reset or interrupt vectors, including branch and subroutine paths.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 39284,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 189,
+      "offset": 6643,
+      "length": 90,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": "TitleCycle",
+      "comment": "Run title and options, initialize the selected match and merge the mode flags into each spy.",
+      "evidence": "Static successors from NROM reset or interrupt vectors, including branch and subroutine paths.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 39395,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 190,
+      "offset": 6739,
+      "length": 15,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "Reset sound flags, mark the starting map and prepare the match counter.",
+      "evidence": "Static successors from NROM reset or interrupt vectors, including branch and subroutine paths.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 39491,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 191,
+      "offset": 6754,
+      "length": 437,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": "MatchLoop",
+      "comment": "Advance computer input, interactions, rendering and clocks until pause, escape or termination.",
+      "evidence": "Static successors from NROM reset or interrupt vectors, including branch and subroutine paths.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 39506,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 192,
+      "offset": 9027,
+      "length": 720,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "Advance both spies through frame sequences, handling the end sentinel and applying frame properties.",
+      "evidence": "Static successors from NROM reset or interrupt vectors, including branch and subroutine paths.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 41779,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 193,
+      "offset": 9750,
+      "length": 607,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "Check action readiness and choose per-spy action parameters.",
+      "evidence": "Static successors from NROM reset or interrupt vectors, including branch and subroutine paths.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 42502,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 194,
+      "offset": 15915,
+      "length": 485,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "Compare spy state and positions using variant flags before returning a boolean result.",
+      "evidence": "Static successors from NROM reset or interrupt vectors, including branch and subroutine paths.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 48667,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 195,
+      "offset": 16400,
+      "length": 19,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "Finish the position check by restoring X and returning zero or one in A.",
+      "evidence": "Static successors from NROM reset or interrupt vectors, including branch and subroutine paths.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 49152,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 196,
+      "offset": 17737,
+      "length": 489,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "Transfer palettes and compose room features at panel-relative coordinates.",
+      "evidence": "Static successors from NROM reset or interrupt vectors, including branch and subroutine paths.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 50489,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 197,
+      "offset": 18258,
+      "length": 50,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "Offset the lower panel by thirteen rows and select the tile pattern from its directory.",
+      "evidence": "Static successors from NROM reset or interrupt vectors, including branch and subroutine paths.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 51010,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 198,
+      "offset": 18724,
+      "length": 71,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "Draw the current status sprite only for active spies in the supported state range.",
+      "evidence": "Static successors from NROM reset or interrupt vectors, including branch and subroutine paths.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 51476,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 199,
+      "offset": 18878,
+      "length": 69,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "Flatten room coordinates using seven columns and 35 rooms per floor, then dispatch neighbor lookups.",
+      "evidence": "Static successors from NROM reset or interrupt vectors, including branch and subroutine paths.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 51630,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 200,
+      "offset": 18955,
+      "length": 142,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "Calculate adjacent field indices with direction-specific edge checks.",
+      "evidence": "Indexed JMP ($005E) dispatch via $C9F3. Handlers and their direct successors obey the JSR trampoline return contract and operate on shared dispatcher state.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 51707,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 201,
+      "offset": 19097,
+      "length": 208,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "Assemble a room display from its descriptors and directional masks.",
+      "evidence": "Static successors from NROM reset or interrupt vectors, including branch and subroutine paths.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 51849,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 202,
+      "offset": 19309,
+      "length": 51,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "Gate special room features on the corresponding bit in the floor map.",
+      "evidence": "Static successors from NROM reset or interrupt vectors, including branch and subroutine paths.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 52061,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 203,
+      "offset": 19368,
+      "length": 15,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "Draw the exit marker in the level's designated escape room.",
+      "evidence": "Static successors from NROM reset or interrupt vectors, including branch and subroutine paths.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 52120,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 204,
+      "offset": 19391,
+      "length": 262,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "Check the exit index, unpack room descriptors and prepare room transitions.",
+      "evidence": "Static successors from NROM reset or interrupt vectors, including branch and subroutine paths.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 52143,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 205,
+      "offset": 19661,
+      "length": 12,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "Adjust one room coordinate by a single step in the selected direction.",
+      "evidence": "Indexed JMP ($005E) dispatch via $CCB5. Handlers and their direct successors obey the JSR trampoline return contract and operate on shared dispatcher state.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 52413,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 206,
+      "offset": 19673,
+      "length": 19,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "Copy the entry position into both current and previous coordinates.",
+      "evidence": "Static successors from NROM reset or interrupt vectors, including branch and subroutine paths.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 52425,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 207,
+      "offset": 19700,
+      "length": 1095,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "Seed special animation states and service the sound sequencer, converting pitch indices into APU periods.",
+      "evidence": "Static successors from NROM reset or interrupt vectors, including branch and subroutine paths.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 52452,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 208,
+      "offset": 20821,
+      "length": 108,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "Select sound handlers by shifting the channel mask.",
+      "evidence": "Static successors from NROM reset or interrupt vectors, including branch and subroutine paths.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 53573,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 209,
+      "offset": 20945,
+      "length": 90,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "Send sequence parameters to the noise or second pulse channel unless sound is suppressed.",
+      "evidence": "Indexed JMP ($005E) dispatch via $D1B1. Handlers and their direct successors obey the JSR trampoline return contract and operate on shared dispatcher state.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 53697,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 210,
+      "offset": 21035,
+      "length": 1,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "Return immediately for sound slots with no register update.",
+      "evidence": "Static successors from NROM reset or interrupt vectors, including branch and subroutine paths.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 53787,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 211,
+      "offset": 21036,
+      "length": 24,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "Fetch the next register value and optionally merge the low volume nibble.",
+      "evidence": "Indexed JMP ($005E) dispatch via $D1B1. Handlers and their direct successors obey the JSR trampoline return contract and operate on shared dispatcher state.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 53788,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 212,
+      "offset": 22116,
+      "length": 59,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "Set title display control and walk its drawing commands.",
+      "evidence": "Static successors from NROM reset or interrupt vectors, including branch and subroutine paths.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 54868,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 213,
+      "offset": 22296,
+      "length": 43,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "Iterate title offsets until the sentinel and submit the remaining sprite pieces.",
+      "evidence": "Static successors from NROM reset or interrupt vectors, including branch and subroutine paths.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 55048,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 214,
+      "offset": 22376,
+      "length": 70,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "Decode placement and style before rendering each title string.",
+      "evidence": "Static successors from NROM reset or interrupt vectors, including branch and subroutine paths.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 55128,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 215,
+      "offset": 22735,
+      "length": 211,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "Prepare the licensing screen and its three lines of text.",
+      "evidence": "Static successors from NROM reset or interrupt vectors, including branch and subroutine paths.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 55487,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 216,
+      "offset": 22994,
+      "length": 228,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "Show the title, accept input or start the idle demonstration, then adjust spy positions.",
+      "evidence": "Static successors from NROM reset or interrupt vectors, including branch and subroutine paths.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 55746,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 217,
+      "offset": 23228,
+      "length": 224,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "Update split-screen panels and render floor maps from room data.",
+      "evidence": "Static successors from NROM reset or interrupt vectors, including branch and subroutine paths.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 55980,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 218,
+      "offset": 23458,
+      "length": 52,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "Place a floor marker in the correct panel and advance the map cursor.",
+      "evidence": "Static successors from NROM reset or interrupt vectors, including branch and subroutine paths.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 56210,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 219,
+      "offset": 23547,
+      "length": 520,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "Process the two spies' object displays and resolve indexed storage addresses.",
+      "evidence": "Static successors from NROM reset or interrupt vectors, including branch and subroutine paths.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 56299,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 220,
+      "offset": 24079,
+      "length": 191,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "Select stored object records and translate findings to room display variants.",
+      "evidence": "Static successors from NROM reset or interrupt vectors, including branch and subroutine paths.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 56831,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 221,
+      "offset": 24282,
+      "length": 14,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "Merge a collected object's bit into the inventory mask.",
+      "evidence": "Static successors from NROM reset or interrupt vectors, including branch and subroutine paths.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 57034,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 222,
+      "offset": 24302,
+      "length": 291,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "Convert item codes to inventory bits and check room interactions for the active spy.",
+      "evidence": "Static successors from NROM reset or interrupt vectors, including branch and subroutine paths.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 57054,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 223,
+      "offset": 24593,
+      "length": 195,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "Continue the action check across the bank boundary and select the interaction to display.",
+      "evidence": "Static successors from NROM reset or interrupt vectors, including branch and subroutine paths.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 57345,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 224,
+      "offset": 24792,
+      "length": 79,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "Use packed room flags to apply or display the action at a neighboring field.",
+      "evidence": "Static successors from NROM reset or interrupt vectors, including branch and subroutine paths.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 57544,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 225,
+      "offset": 24873,
+      "length": 1293,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "Handle spy state changes and time penalties, then provide the option-screen drawing and input loop.",
+      "evidence": "Static successors from NROM reset or interrupt vectors, including branch and subroutine paths.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 57625,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 226,
+      "offset": 26227,
+      "length": 123,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "Debounce controller choices and update the mode cursor.",
+      "evidence": "Static successors from NROM reset or interrupt vectors, including branch and subroutine paths.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 58979,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 227,
+      "offset": 26353,
+      "length": 138,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "Cycle modes, clamp the level index to zero through seven and test the exit rectangle.",
+      "evidence": "Static successors from NROM reset or interrupt vectors, including branch and subroutine paths.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 59105,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 228,
+      "offset": 26491,
+      "length": 134,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": "CheckEscapes",
+      "comment": "Require an exit-room action with briefcase and sufficient contents before marking a winner.",
+      "evidence": "Static successors from NROM reset or interrupt vectors, including branch and subroutine paths.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 59243,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 229,
+      "offset": 26625,
+      "length": 664,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": "ShowAirport",
+      "comment": "Select the winning panel and animate the airport departure in 22 steps.",
+      "evidence": "Static successors from NROM reset or interrupt vectors, including branch and subroutine paths.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 59377,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 230,
+      "offset": 27487,
+      "length": 119,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "Send the airport backdrop tile strips to the display service.",
+      "evidence": "Static successors from NROM reset or interrupt vectors, including branch and subroutine paths.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 60239,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 231,
+      "offset": 28029,
+      "length": 404,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "Update each spy's timed effects and restore action displays.",
+      "evidence": "Static successors from NROM reset or interrupt vectors, including branch and subroutine paths.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 60781,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 232,
+      "offset": 28467,
+      "length": 177,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "Draw state-dependent markers and inspect room flags for both spies.",
+      "evidence": "Static successors from NROM reset or interrupt vectors, including branch and subroutine paths.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 61219,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 233,
+      "offset": 28662,
+      "length": 556,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "Process exhausted clocks, time-over messages and match termination.",
+      "evidence": "Static successors from NROM reset or interrupt vectors, including branch and subroutine paths.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 61414,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 234,
+      "offset": 29218,
+      "length": 105,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": "UpdateComputerPlayers",
+      "comment": "Gate computer turns on mode and spy availability, then dispatch the current room strategy.",
+      "evidence": "Static successors from NROM reset or interrupt vectors, including branch and subroutine paths.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 61970,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 235,
+      "offset": 29351,
+      "length": 47,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "Start or resume the computer encounter handler selected by its saved state.",
+      "evidence": "Static successors from NROM reset or interrupt vectors, including branch and subroutine paths.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 62103,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 236,
+      "offset": 29418,
+      "length": 124,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "Choose a direction and switch to the exit target when all items are present in the exit room.",
+      "evidence": "Indexed JMP ($005E) dispatch via $F27B or $F2C6. Handlers and their direct successors obey the JSR trampoline return contract and operate on shared dispatcher state.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 62170,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 237,
+      "offset": 29546,
+      "length": 10,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "Rotate the computer's direction through the inverse permutation.",
+      "evidence": "Indexed JMP ($005E) dispatch via $F27B or $F2C6. Handlers and their direct successors obey the JSR trampoline return contract and operate on shared dispatcher state.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 62298,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 238,
+      "offset": 29560,
+      "length": 73,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "Try directions in priority order until a room test succeeds.",
+      "evidence": "Indexed JMP ($005E) dispatch via $F27B or $F2C6. Handlers and their direct successors obey the JSR trampoline return contract and operate on shared dispatcher state.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 62312,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 239,
+      "offset": 29665,
+      "length": 213,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "Inspect room features and choose a target from the computer's coordinate records.",
+      "evidence": "Indexed JMP ($005E) dispatch via $F27B or $F2C6. Handlers and their direct successors obey the JSR trampoline return contract and operate on shared dispatcher state.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 62417,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 240,
+      "offset": 29918,
+      "length": 729,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "Advance the computer's room strategy and update movement and action requests.",
+      "evidence": "Indexed JMP ($005E) dispatch via $F27B or $F2C6. Handlers and their direct successors obey the JSR trampoline return contract and operate on shared dispatcher state.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 62670,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 241,
+      "offset": 30657,
+      "length": 43,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "Compare saved inventory with current contents and apply the level-dependent delay.",
+      "evidence": "Indexed JMP ($005E) dispatch via $F27B or $F2C6. Handlers and their direct successors obey the JSR trampoline return contract and operate on shared dispatcher state.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 63409,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 242,
+      "offset": 30708,
+      "length": 168,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "Change strategy state and establish an encounter target relative to the spy.",
+      "evidence": "Indexed JMP ($005E) dispatch via $F27B or $F2C6. Handlers and their direct successors obey the JSR trampoline return contract and operate on shared dispatcher state.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 63460,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 243,
+      "offset": 30900,
+      "length": 314,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "Update encounter choices and delay counters before handing control back to room logic.",
+      "evidence": "Indexed JMP ($005E) dispatch via $F27B or $F2C6. Handlers and their direct successors obey the JSR trampoline return contract and operate on shared dispatcher state.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 63652,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 244,
+      "offset": 31214,
+      "length": 233,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "Process timed action requests for both spies and update their map markers.",
+      "evidence": "Static successors from NROM reset or interrupt vectors, including branch and subroutine paths.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 63966,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 245,
+      "offset": 31480,
+      "length": 31,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "Clear map flags and set the level-specific starting bit.",
+      "evidence": "Static successors from NROM reset or interrupt vectors, including branch and subroutine paths.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 64232,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 246,
+      "offset": 31531,
+      "length": 197,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "Display the level and floor plans until Start or the preview timeout.",
+      "evidence": "Static successors from NROM reset or interrupt vectors, including branch and subroutine paths.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 64283,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 247,
+      "offset": 31739,
+      "length": 387,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "Compose match results with mode, level and elapsed time from the winner's clock.",
+      "evidence": "Static successors from NROM reset or interrupt vectors, including branch and subroutine paths.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 64491,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 248,
+      "offset": 32208,
+      "length": 38,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "Place the button prompt relative to the winning panel.",
+      "evidence": "Static successors from NROM reset or interrupt vectors, including branch and subroutine paths.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 64960,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 249,
+      "offset": 32258,
+      "length": 43,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "Select and draw the mode caption on the results screen.",
+      "evidence": "Static successors from NROM reset or interrupt vectors, including branch and subroutine paths.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 65010,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 250,
+      "offset": 32340,
+      "length": 122,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "Fade the palettes toward black while clamping dark entries.",
+      "evidence": "Indexed JMP ($005E) dispatch via $F27B or $F2C6. Handlers and their direct successors obey the JSR trampoline return contract and operate on shared dispatcher state.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 65092,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 251,
+      "offset": 32462,
+      "length": 265,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "Restore saved palette colors in stages and provide direct APU effects.",
+      "evidence": "Static successors from NROM reset or interrupt vectors, including branch and subroutine paths.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 65214,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 252,
+      "offset": 32727,
+      "length": 1,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": "IrqReturn",
+      "comment": "Return from the hardware IRQ vector.",
+      "evidence": "Static successors from NROM reset or interrupt vectors, including branch and subroutine paths.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 65479,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    }
+  ],
+  "next_id": 253
+}

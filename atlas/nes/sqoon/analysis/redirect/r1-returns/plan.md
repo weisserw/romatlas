@@ -1,0 +1,7 @@
+# R1 return review from pass-001
+
+[Earlier inspection](../../investigation.md) found no literal direct word or known fetch at $943E, $969C or $A0DD. Before inheriting this as a rejection, test a different structural question. Does this program pair tail jumps or loop ends with a second instruction having an independent return contract, or consistently delimit routines with a byte outside control flow? Compare all consecutive exits, their incoming branch/call contracts and same-target siblings. Test indexed reach, split pointer possibilities, stack returns and aligned data alternatives separately. A consistent external contract or bounded repeated unit can support a proposal even without a live caller. Stop if comparison only suggests origin without resolving instruction vs data. Forced PC entry into a single RTS would not discriminate. Review later milestones for remaining practical transitions separately.
+
+## Corrected terminal milestone
+
+The pass-001 base approach via $D835 generated slot kind $10 at $045F (base.json). Both projectile handlers skip it and the hull can take it. Test the later timed $E0 command at $D856, which points to $D85A and the D5/D6/D7 sequence at $D88F/$D89D/$D8AB. Check for the five-hit D6 mechanic and depletion of the four-target counter, then the stream return. Stop on confirmed effects or a stalled transition without a supported shortcut. No boss identity presumed.

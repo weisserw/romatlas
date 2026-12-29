@@ -1,0 +1,76 @@
+[
+  {
+    "milestone":"Pass 001 setup and title",
+    "status":"visited",
+    "route":"Fresh emulator.start, emulator.reset, trace.clear. NROM main prg_banks=[0,1,2,3] throughout. Frame steps with max_operations 20000000, timeout_ms 150000 except initial 180 frames at 7000000/30000. Each step sets emulator.input port 1 buttons to exactly listed words, empty releases all, pad 2 idle. + means enabled Instruction trace with capacity 0 for this step only. After snapshot load clear trace and set next buttons explicitly. Snapshots session-local. Patches are emulator.memory.write space ram, hex address and bytes. Trace JSON hits keyed by decimal CPU PC, subtract 32752 for physical file.",
+    "steps":["180","6","35","85","4 +","55","7","50","225","30","105","2 +"],
+    "result":"License then title at frame 365. Early trials of singular button/pressed were neutral on this NES adapter. An initial trace-on 180 frame test at 10s timed out after 10 frames, discarded by reset and trace.clear. All listed final steps completed.",
+    "evidence":["views1/title.png","views1/m2.png","natural1.json"]
+  },
+  {
+    "milestone":"Training level 1 and movement",
+    "status":"visited",
+    "route":"Continue from 824. Save menu1 at frame 877 and live at 1246.",
+    "steps":["3 start +","50","4 start +","110","15 a","85","12 right +","140","3 right +","20 right","3 b +","9 down","5 a +","10","25 up"],
+    "result":"Training map then both spies moving and clock counting down. Tested trap and action controls without claiming successful deployment. Natural aggregate 1869 PCs.",
+    "evidence":["views1/menu1.png","views1/stage1.png","views1/live.png","views1/trap.png","natural1.json"]
+  },
+  {
+    "milestone":"VS COM level 8",
+    "status":"visited",
+    "route":"Restore menu1. Down selects mode 1. Patch level index before match initialization. Save game8 at 1080 after Left.",
+    "steps":["5 down","4","07B0=07","3 start +","102","4 start","81","4 left +","22 up","3 b +","7","3 b","6 right"],
+    "result":"Two floor map and level 8 label. Start skips preview. Twenty minute clocks, player movement and opponent departing through rear door. Artificial branch adds 20 PCs.",
+    "evidence":["views1/map8.png","views1/game8.png","views1/action8.png","late1.json"]
+  },
+  {
+    "milestone":"Airport escape and final prompt",
+    "status":"visited",
+    "route":"Restore game8. Give white current and previous coordinates, room 1, floor zero, briefcase and mask. A inside the exit rectangle.",
+    "steps":["001E=68 40 68 40 01 00 00","002A=01","00E5=0F","10 a +","124","3 +","233","2 +","256","2 +","332","2 +","281","3 +","550","3 +"],
+    "result":"White flag $1D=$C8, accepted fetches at $E7EE and $E7F1, airport, plane, PUSH BUTTON. VS COM level 8 displayed. Artificial branch adds 605 PCs.",
+    "evidence":["views1/end8.png","views1/result.png","views1/win.png","win1.json"]
+  },
+  {
+    "milestone":"Timeout and elimination",
+    "status":"visited",
+    "route":"Restore clean live. Exhaust both minute displays and arm tick.",
+    "steps":["0400=30 30 3A 30 30","0406=30 30 3A 30 30","000C=3C","5 +","85","3 +","155","2 +"],
+    "result":"Both spies float away then both panels read TIME OVER. Artificial branch adds 585 PCs.",
+    "evidence":["views1/timeup.png","views1/timeout.png","timeout1.json"]
+  },
+  {"milestone":"Separate boss or credits","status":"unavailable","result":"No separate boss or staff roll identified in match structure, level 8 results or manual.","evidence":["gameplay.md","views1/win.png"]},
+  {"milestone":"Middle maps and two human controllers","status":"deferred","result":"Same match initialization and timer systems. No structural residuals after late map and two terminal routes.","evidence":["investigation.md"]},
+{
+  "milestone": "Level 5 VS COM planner and upper floor descent",
+  "status": "visited",
+  "route": "NROM [0,1,2,3]. See redirect/r1-rooms/probe.py then branches.py. Fresh start, reset, trace.clear. Steps in frames, pad 1, pad 2 idle, omitted buttons release. Each max_operations 20000000 timeout_ms 150000. + means Instruction tracing capacity 0. Patch notation RAM hex. Restore clean five and trace.clear before each branch and after final branch. All edits artificial.",
+  "steps": [
+    "180",
+    "644",
+    "3 start",
+    "50",
+    "5 down",
+    "4",
+    "save menu",
+    "07B0=04",
+    "3 start",
+    "102",
+    "4 start",
+    "81",
+    "4 left",
+    "save five at 1080",
+    "five \u2192 0042=01 01 00, 0436=07 00, 043A=00 00, 0441=00, 0443=00, 0445=01, 044A=00, 053E=00, 0057=00, 4 +",
+    "five \u2192 0042=00 02 00, 0436=07 00, 043A=00 03, 0441=00, 0443=00, 0445=0A, 044A=00, 0544=00, 0057=00, 4 +",
+    "five \u2192 001E=80 48 80 48 01 01 01, 05A1=01, 5 down +, 105, 3 right +"
+  ],
+  "result": "Level $5D=04 and map $C22D. Computer at index 8 probed 18 times, at index 14 cursor 10 read into code. White started on upper floor at index 43, fetched $E483 and descended to index 8. White at ($80,$3A) by frame 1193. No natural transition claim.",
+  "evidence": [
+    "redirect/r1-rooms/review.md",
+    "redirect/r1-rooms/route.json",
+    "redirect/r1-rooms/ten.json",
+    "redirect/r1-rooms/floor.json",
+    "redirect/r1-rooms/landed.json"
+  ]
+}
+]

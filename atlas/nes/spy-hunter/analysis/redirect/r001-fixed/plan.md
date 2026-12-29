@@ -1,0 +1,8 @@
+# R1 · pass-001 C1, empty incoming lead list
+All fixed [0,1,2,3]. Verify selector producers including saved fields against the directory terminus, and map the sprite grid width from callers. Compare air.snap progression with OAM writes. Probe route 8 from sail.snap by making the under-nose terrain cell 10 at X=$B0. Compare course pointer $DB82 before the FF rectangle reset with $DB89 after, installing matching override fields. If the parser instead reads F7 itself look for a repeat edge. Follow through to road arrival while advancing. Stop on repeated behavior or missing state. Audit static entry flow, passive data and remaining progression against D1 before handoff. No prior R attempt. Free 20G, scratch 4K.
+
+Gate pilot reached $DB83 at +1, $DB89 at +183 and $DB8A at +303 with descriptor $DBBC and pan $6D. Capture at +303 aborted (existing scratch name). Retain gate108.png. Revised: start with FF reset and $DB89 in reset, capture earlier and late travel code separately, extend transfer past +503 to check completion. Air: trace sparse samples only.
+
+Air samples decrement Y by one per frame from $AB, predicting entry only after +171. Extend to +356 with tracing concentrated around visible draws and following phase changes. Check alternate pairs against sprite page rather than relying only on rendered appearance.
+
+Gate at +689 has reached route nine but travel is $03E4 vs finish at $0430. Use revised sampling around +130 graphics setup (test provisional indexed equipment read), +730 completion and +900 return to control. Keep identical gate input until +689. Heading one constant because initial X aligned. Test steering left then right near the visible phase to sample more headings.

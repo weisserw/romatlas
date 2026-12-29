@@ -1,0 +1,264 @@
+{
+  "pass_id": "pass-001",
+  "context": {
+    "prg_banks": [
+      0,
+      1,
+      2,
+      3
+    ]
+  },
+  "steps_format": "Each token is frame count, optional * for trace enabled, optional colon with complete port 1 buttons list. Omitted buttons release all. emulator.step max_operations 20000000 timeout_ms 180000 per segment. trace.configure capacity 0 kinds Instruction. Detail dropped by design, no aggregate losses. CPU RAM writes use consecutive hex bytes before steps. All branches restore clean phase snapshot.",
+  "scenarios": [
+    {
+      "milestone": "Title and startup",
+      "status": "visited",
+      "origin": "fresh emulator.start and trace.clear",
+      "ram_hex": {},
+      "steps": "4* 116 3* 157 3* 130 4* 120 3* 140",
+      "result": "Title visible and no start. Singular input API sent neutral in every segment, see NES-01.",
+      "unique_opcode_offsets": 1679,
+      "new_offsets_vs_prior_rows": 1679,
+      "evidence": [
+        "pass1/go2.png",
+        "pass1/go2.json",
+        "pass1/route-cov.json"
+      ]
+    },
+    {
+      "milestone": "Start, phase one, weapons, pause, resume and dive",
+      "status": "visited",
+      "origin": "fresh emulator.start and trace.clear",
+      "ram_hex": {},
+      "steps": "35 6*:start 75 3*:a+b+right 80:a+b+right 2*:start 3 2:start 50:a+b+down 3*:a+b+left",
+      "result": "phase.png at 116 is reusable clean branch. attack.png at 199, pause.json $0658=1 at 201, dive at 259.",
+      "unique_opcode_offsets": 2259,
+      "new_offsets_vs_prior_rows": 1541,
+      "evidence": [
+        "pass1/dive.png",
+        "pass1/dive.json",
+        "pass1/natural-cov.json"
+      ]
+    },
+    {
+      "milestone": "Phase 4",
+      "status": "visited",
+      "origin": "phase snapshot at frame 116, clear trace then reassert buttons",
+      "ram_hex": {
+        "fc": "04",
+        "0472": "01"
+      },
+      "steps": "4*:a+b+right 45:a+b+down 2*:a+b+left",
+      "result": "Phase banner, new terrain, movement and updated column cursor. See 4init.png too.",
+      "unique_opcode_offsets": 1472,
+      "new_offsets_vs_prior_rows": 31,
+      "evidence": [
+        "pass1/4.png",
+        "pass1/4.json",
+        "pass1/4-cov.json"
+      ]
+    },
+    {
+      "milestone": "Phase 7",
+      "status": "visited",
+      "origin": "phase snapshot at frame 116, clear trace then reassert buttons",
+      "ram_hex": {
+        "fc": "07",
+        "0472": "01"
+      },
+      "steps": "4*:a+b+right 45:a+b+down 2*:a+b+left",
+      "result": "Phase banner, new terrain, movement and updated column cursor. See 7init.png too.",
+      "unique_opcode_offsets": 1506,
+      "new_offsets_vs_prior_rows": 13,
+      "evidence": [
+        "pass1/7.png",
+        "pass1/7.json",
+        "pass1/7-cov.json"
+      ]
+    },
+    {
+      "milestone": "Phase 8",
+      "status": "visited",
+      "origin": "phase snapshot at frame 116, clear trace then reassert buttons",
+      "ram_hex": {
+        "fc": "08",
+        "0472": "01"
+      },
+      "steps": "4*:a+b+right 45:a+b+down 2*:a+b+left",
+      "result": "Phase banner, new terrain, movement and updated column cursor. See 8init.png too.",
+      "unique_opcode_offsets": 1542,
+      "new_offsets_vs_prior_rows": 53,
+      "evidence": [
+        "pass1/8.png",
+        "pass1/8.json",
+        "pass1/8-cov.json"
+      ]
+    },
+    {
+      "milestone": "Reinforcement screen",
+      "status": "visited",
+      "origin": "phase snapshot at frame 116, clear trace then reassert buttons",
+      "ram_hex": {
+        "fc": "07",
+        "a0": "07 d7",
+        "a5": "00",
+        "9b": "00"
+      },
+      "steps": "4*:a+b+right 45:a+b+down 2*:a+b+left",
+      "result": "C0 dispatch displays Neptunians text, phase 8 pending.",
+      "unique_opcode_offsets": 465,
+      "new_offsets_vs_prior_rows": 29,
+      "evidence": [
+        "pass1/end.png",
+        "pass1/end.json",
+        "pass1/end-cov.json"
+      ]
+    },
+    {
+      "milestone": "Loop after final phase",
+      "status": "visited",
+      "origin": "phase snapshot at frame 116, clear trace then reassert buttons",
+      "ram_hex": {
+        "fc": "08",
+        "a0": "59 d8",
+        "a5": "00",
+        "9b": "00"
+      },
+      "steps": "4*:a+b+right 45:a+b+down 2*:a+b+left",
+      "result": "F0 dispatch toggles FB to one, phase 1 reloaded with dark sky.",
+      "unique_opcode_offsets": 1489,
+      "new_offsets_vs_prior_rows": 17,
+      "evidence": [
+        "pass1/loop.png",
+        "pass1/loop.json",
+        "pass1/loop-cov.json"
+      ]
+    },
+    {
+      "milestone": "Game Over",
+      "status": "visited",
+      "origin": "phase snapshot at frame 116, clear trace then reassert buttons",
+      "ram_hex": {
+        "2f": "00",
+        "50": "05 02"
+      },
+      "steps": "4*:a+b+right 45:a+b+down 2*:a+b+left",
+      "result": "No spare lives path reaches 06/01 and GAME OVER sprites.",
+      "unique_opcode_offsets": 518,
+      "new_offsets_vs_prior_rows": 44,
+      "evidence": [
+        "pass1/over.png",
+        "pass1/over.json",
+        "pass1/over-cov.json"
+      ]
+    },
+    {
+      "milestone": "Full passenger load",
+      "status": "visited",
+      "origin": "phase snapshot at frame 116, clear trace then reassert buttons",
+      "ram_hex": {
+        "05a7": "09",
+        "0502": "2e"
+      },
+      "steps": "3*:a+b+up 96:a+b+up 3*:a+b",
+      "result": "Island appears at surface and $05B1 activates. No transfer claimed.",
+      "unique_opcode_offsets": 1559,
+      "new_offsets_vs_prior_rows": 247,
+      "evidence": [
+        "pass1/rescue.png",
+        "pass1/rescue.json",
+        "pass1/rescue-cov.json"
+      ]
+    },
+    {
+      "milestone": "Phase 8 base / boss approach",
+      "status": "attempted",
+      "origin": "phase snapshot at frame 116, clear trace then reassert buttons",
+      "ram_hex": {
+        "fc": "08",
+        "a0": "35 d8",
+        "a5": "00",
+        "9b": "00"
+      },
+      "steps": "3*:a+b+up 96:a+b+right 3*:a+b",
+      "result": "FA object slot active and structure at right, shots in flight. No confirmed boss defeat.",
+      "unique_opcode_offsets": 1398,
+      "new_offsets_vs_prior_rows": 29,
+      "evidence": [
+        "pass1/base.png",
+        "pass1/base.json",
+        "pass1/base-cov.json"
+      ]
+    },
+    {
+      "milestone": "Longer normal firing and approach",
+      "status": "visited",
+      "origin": "phase snapshot at frame 116, clear trace then reassert buttons",
+      "ram_hex": {},
+      "steps": "3*:a+b+up 96:a+b+right 3*:a+b 180:a+b+left 3*:a+b+down",
+      "result": "cruise.png at 218, terrain continues scrolling. No new code outside static graph.",
+      "unique_opcode_offsets": 1630,
+      "new_offsets_vs_prior_rows": 16,
+      "evidence": [
+        "pass1/coast.png",
+        "pass1/coast.json",
+        "pass1/coast-cov.json"
+      ]
+    },
+    {
+      "milestone": "Separate ending or credits",
+      "status": "unavailable",
+      "result": "Inspected phase 8 loop and preceding message in end and loop runs. No dedicated credits transition established, further loops speculative.",
+      "evidence": [
+        "pass1/end.png",
+        "pass1/loop.png"
+      ]
+    },
+    {
+      "milestone": "Phase 8 timed structure and armored collision",
+      "status": "visited",
+      "origin": "r1-returns, imported frame 116 phase snapshot into fresh server, saved clean and cleared trace. Brackets denote additional RAM hex writes before next segment.",
+      "ram_hex": {
+        "fc": "08",
+        "a0": "56 d8",
+        "a5": "00",
+        "9b": "00"
+      },
+      "steps": "3*:a+b+right 168:right 3*:up [0456=04,0577=c0,0579=e8,057d=01] 2*:up [0577=c0,0579=df,057d=01] 2*:up [0577=c0,0579=ee,057d=01] 2*:up 112:left 3*:up",
+      "result": "D5 D6 D7 records at frame 290. Fifth-hit branch at B35C with preloaded four hits, then D5 and D7 removed. Four targets reduced to one. Scroll hold at frame 411. Repeated route through 290 for continuation.",
+      "unique_opcode_offsets": 1988,
+      "new_offsets_vs_prior_rows": 312,
+      "evidence": [
+        "redirect/r1-returns/timed.json",
+        "redirect/r1-returns/hit.json",
+        "redirect/r1-returns/later.json",
+        "redirect/r1-returns/timed-cov.json",
+        "redirect/r1-returns/timed.png",
+        "redirect/r1-returns/hit.png",
+        "redirect/r1-returns/later.png"
+      ]
+    },
+    {
+      "milestone": "Phase 8 last target and detour exit",
+      "status": "visited",
+      "origin": "r1-returns, imported frame 116 phase snapshot into fresh server, saved clean and cleared trace. Brackets denote additional RAM hex writes before next segment.",
+      "ram_hex": {
+        "fc": "08",
+        "a0": "56 d8",
+        "a5": "00",
+        "9b": "00"
+      },
+      "steps": "3*:a+b+right [0462=01,a0=17 d9,a5=00,9b=00] 32:left 2*:up [0577=a0,0579=ee,057d=01] 2*:up [a0=46 d9,a5=00,9b=00] 18*:a+b+right",
+      "result": "Independent shortcut preloads one remaining. Kind 91 at 045f. B3D1 cleared gate and counter now zero at 155. B757 restored stream, pointer D858 and blank count 1f at 173, just before previously tested F0. No natural completion claim.",
+      "unique_opcode_offsets": 2069,
+      "new_offsets_vs_prior_rows": 144,
+      "evidence": [
+        "redirect/r1-returns/fourth.json",
+        "redirect/r1-returns/resume.json",
+        "redirect/r1-returns/resume-cov.json",
+        "redirect/r1-returns/fourth.png",
+        "redirect/r1-returns/resume.png"
+      ]
+    }
+  ]
+}

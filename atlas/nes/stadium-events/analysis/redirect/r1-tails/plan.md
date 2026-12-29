@@ -1,0 +1,8 @@
+# Pass-001 redirect plan
+
+[Prior barriers](../../investigation.md) and [review](../../../commentary/uncertainties.md) leave three gaps after complete returns. No incoming leads. Fixed CNROM [0,1,2,3]. Investigate the following before proposing a structural decision. No forced PC trials. The observed gameplay checklist already includes all four events, assisted sixth victory and ending, with no later milestone identified.
+
+* $14B9 and $3513 separately. Replace isolated direct word checks with a search for biased addresses, split immediates feeding stack dispatch and index overlap, then compare adjacent return patterns and data boundaries across the accepted image. A separate stacked entry or a supported repeated format would discriminate single RTS from incidental data. Stop if comparable bytes alone remain.
+* $327D–327F. Instead of requiring the bypassed store to be taken, compare the full parallel functions at instruction granularity, tracking substitutions, flag contracts and caller dependence. A matched alternate epilogue including the adjacent carry return would support static code. Stop at any mismatch that undermines the proposed role or incompatible data use.
+* $3514–3516. Compare complete saved-X exits against incoming and sibling name stack contracts and repeated non-publishing exits elsewhere. Check whether the proposed fragment restores a specific local invariant without extra assumptions. Stop if it only decodes plausibly.
+* Inspect remaining source, indirect transfers, tables and indexed reads for conflicting or finer interpretations. Revisit linked control/data only where a discriminating continuation is identifiable.

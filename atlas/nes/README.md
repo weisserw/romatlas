@@ -4,7 +4,7 @@ ROMAtlas aims to reverse engineer every Nintendo Entertainment System game relea
 
 Use your own iNES or NES 2.0 image. The 16-byte header can differ as long as the game data after it and the cartridge layout match.
 
-**456 games**
+**462 games**
 
 Each archive contains reverse-engineered metadata for generating a complete, annotated 6502 assembly listing. ROMAtlas verifies that the source rebuilds the original ROM byte for byte. Individual routines and data structures may still have open questions.
 
@@ -533,5 +533,11 @@ Titles are sorted without leading articles.
 - [Space Shuttle Project](space-shuttle-project/README.md)
 - [Spelunker](spelunker/README.md)
 - [Spider-Man: Return of the Sinister Six](spider-man-return-of-the-sinister-six/README.md)
+- [Spot: The Video Game](spot/README.md)
+- [Spy Hunter](spy-hunter/README.md)
+- [Spy vs Spy](spy-vs-spy/README.md)
+- [Sqoon](sqoon/README.md)
+- [Stadium Events](stadium-events/README.md)
+- [Star Force](star-force/README.md)
 
 [Browse all platforms](../README.md) · [ROMAtlas home](../../README.md)
