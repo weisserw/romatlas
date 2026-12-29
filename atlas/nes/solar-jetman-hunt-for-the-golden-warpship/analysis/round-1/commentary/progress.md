@@ -1,0 +1,11 @@
+# Commentary progress
+
+Prepared verified baseline. All semantic review entries are pending.
+
+## Round 1 complete for current source
+
+Reviewed pass-001 with unchanged map and state SHA-256 2a4c3cc2183f54a03fec02bbbd00a2726291b8a30295539a1bf7b48cef1b4180. All eight windows, 57,760 code bytes and 204,378 classified data bytes including the header are covered. [Review inventory](review.json) retains the full 1,478-entry partition with 2,033 physical fragments for 1,174 named units. Repeated fragments carry the containing unit and local line. The 22 ambiguous bytes have boundary notes under [C1-NMI and C1-RTS](uncertainties.md). No classified ranges are deferred. Editorial review remains pending.
+
+[Buildable source](source/game.asm) and [fields](source/fields.inc) cover all 27,598 instructions with 3,825 labels and 1,069 equates. Reviewed compressed instruction walks, banked callers, split target tables, aligned data references and direct effects at branches. Replaced generator boundaries with continuous bank listings and kept the physical inventory in review.json. The source describes [state dispatch](source/game.asm#L2987), [overlapping terrain cursor entries](source/game.asm#L19831), [collision lists](source/game.asm#L21743), [audio dispatch](source/game.asm#L24481), [square-table multiplication](source/game.asm#L28875) and [actor callbacks](source/game.asm#L31618). Conditions and destinations informed branch naming, with manual overrides for visually similar paths. Directives still use the local image for binary assets. The [working notes](../analysis/c1/notes) and [data review](../analysis/c1/data) are historical inputs. Reuse the maintained source and inventory for later edits.
+
+Configured verify passed after symbol repairs and after the final edits. [Final report](verification.json) records byte-identical SHA-256 77a878028b7e11fadfb1f76899c8e64022783784092eb0e651f6369121741efe. Refreshed [reading copy](reading-after.asm). [Inventory checks](../analysis/c1/validate.py) confirm every range, unit anchor, bank context, source digest and symbolic memory/control operand. No new emulator runs or changes to structural evidence. No new toolkit findings. See [NES-001](../analysis/toolkit-issues.md).

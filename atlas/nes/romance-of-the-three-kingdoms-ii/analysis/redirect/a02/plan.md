@@ -1,0 +1,7 @@
+# A02, pass-002 redirect
+
+Target physical [3FA2D,3FA33), PRG31 $FA1D..22. A01 found only a bank 27 resource word and no VM args or targets. FD0A..0C showed that repeated returns can be code. The accepted spare exits and skipped anchors in [review](../../r2-notes.md) justify reassessing weaker static structure without requiring a live caller.
+
+Check the full return run including its independently supported prefix, adjacent and parallel hooks, aligned reserves and seven-byte replaceable forms (e.g. two JSRs and RTS). Compare against actual instruction padding, spare exits and repeated data. Check calculated dispatch, split addresses, branches and stacked entry minus one, since ordinary words may miss a smaller entry set. Follow matches with a supported consumer. A discriminating slot/length convention, indexed address or bounded fill role would reopen the corresponding subrange. Stop when only unanchored arrangements and assumptions about patching remain. Review scenario coverage and source gaps for other actionable paths. No speculative forced entry.
+
+Observed neighbor #4141 also maps PRG31 in the A000 slot. Test physical aliases $9A1D, BA1D, DA1D and matching $6000-window hypotheses separately, resolving direct matches in the caller's effective context. Examine $FA1C itself as potential stacked entry minus one. Check whether repeated returns qualify as instruction padding without claiming separate services.

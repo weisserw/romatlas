@@ -1,0 +1,5 @@
+# Commentary 002 handoff
+
+Completed current-source readability on verified [pass-002](pass-002-handoff.md). All six lead IDs R1-PAGES, R1-AUDIO, R1-FIXED, R1-STRIDES, R1-ROUTINES and R1-FIELDS incorporated. No new leads. Preserved [001](round-1/commentary/). Reviewed 2,182 regions and 2,277 units, including 29,169 instructions and all unknown boundaries. No pending classified ranges. [Progress](../commentary/progress.md), [inventory](../commentary/review.json), [byte-identical verification](commentary-002-verification.json) and refreshed [reading copy](../commentary/reading-after.asm). Map and state unchanged. Editorial audit pending. No [toolkit issues](toolkit-issues.md) found.
+
+Classification remains incomplete at 393,212 / 393,232 bytes. For redirect see [19 residual intervals](pass-002-unknown.json) and [limitations](../commentary/uncertainties.md). The stack precondition, exceptional placement word, effect overlap and biased lookups are explained in source. No new execution or reachability claims.

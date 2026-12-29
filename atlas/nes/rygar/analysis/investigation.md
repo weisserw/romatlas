@@ -1,210 +1,80 @@
 # Investigation ledger
 
+Initial checkpoint had no reviewed regions. See the round entries below for subsequent decisions.
+
 ## Round 1 disassembly — pass-001
-
-- Established raw baseline and then independent classification. Baseline fidelity
-  did not count as structural evidence. Final verified map/source: `pass-001`.
-- Validated reset $C000 and interrupt $C0F6 in fixed banks14/15. Startup and normal
-  gameplay supplied actual fetch roots. Bounded contextual static closure stopped
-  at calls/possibly mapper-affecting writes; observed successors were separate
-  evidence. Stable final static-only recomputation from persisted roots/contracts
-  reproduces every classified instruction start.
-- Natural title/start, Sueru rightward combat and jump pulses, death/continue,
-  status/selection and pause exercised. Gran not reached; brute repetition after
-  death had reduced prospect. Routes and snapshots in scenarios.json.
-- Full structural audit: 6034 instruction starts, all exact official encodings;
-  5131 distinct physical instruction starts were actually fetched in saved traces
-  (5315 observed bank/CPU context records). Static-only entries are not observed.
-- Rejected physical103264 ($9350 under [12,13,14,15]): preceding BCC $9314 and
-  BCS $9316 use unchanged carry. Neither path falls through; the apparent trailing
-  BRK lacks independent entry evidence. Removed one byte; do not re-add unchanged.
-  See pass-001/final-structural-review.json. This is not a terminal rejection review.
-- Accepted Data consumers: startup seed $C0AB[8] copied with X=7..0 by reset;
-  bank selector $C0D3[8] consumed by self-write bank helper $C0EC, finite complete
-  UxROM 0..7 bank domain and exact adjacent helper boundaries; task bank table
-  $C193[16] and handler pointers $C1A8[16x2] consumed by scheduler $C15B/$C17D
-  with Y<16 and doubled pointer index. Zero-valued task fields remain bounded
-  fields, not code claims. Copyright $C092-$C0AA has semantic text and independently
-  proved adjacent idle-JMP/initializer boundaries. iNES header and vectors have
-  architectural/parser evidence. Proofs also retained in map evidence/comments.
-- Static task handler entry contract checked from bounded dispatch table:
-  task-entry-inspection.json records the eleven nonzero bank/pointer destinations.
-  Inline dispatcher payload following calls to $C0DB is never treated as a normal
-  JSR return continuation. A pointer alone was not used to assert code.
-
-New redirect questions L001-L003 are actionable investigations, not ready proposals.
-No unchanged failed lead should be retried. No terminal exhaustion claim; current
-source commentary comes next, then investigate these frontiers together as useful.
-
-Final counts: Code11775, Data86, Text25; classified11886/131088, unknown119202.
-Per-bank counts and exact complement: pass-001/classification-counts.json and
-pass-001/unknown-ranges.json. No toolkit issues found; see toolkit-issues.md.
-
-## Round1 redirect r1-20261020 — completed combined batch
-
-[Handoff](redirect/r1-20261020/handoff.md), [reasoning](redirect/r1-20261020/findings.md),
-[proposals](redirect/r1-20261020/proposals.json), exact unknown ledger in same
-directory. L001–L003 moved investigate→ready after materially improved static
-contracts/consumer bounds and bounded natural graphics transfer traces.161
-proposals /66393 bytes remain unaccepted; classification unchanged11886,unknown
-119202. Full preidentified type/handler avenues followed rather than selecting
-only a first ready graph. Four nested bounds used independent BCC endpoints when
-a first origin criterion was too narrow. Universal animation local-container
-model counterexamples preserved; only bounded330 pointer bytes proposed there.
-Evidence-linked deferrals are selector/geometry/phase constraints, not a live
-caller requirement. No terminal exhaustion; independent disassembly next.
-Mandatory graphics-loop commentary correction persists in editorial-corrections.
-No toolkit issues found; see toolkit-issues.md.
-
-## Round2 disassembly — pass-002-reviewed
-
-ROM classification: 59.75% (78330 / 131088 bytes classified; 52758 bytes unknown).
-
-L001/L002/L003 ready→verified for the supported batch, after independent primary
-consumer/role/bounds/context review and fresh code decoding. Original161 proposals
-accepted66393 bytes; additional51 Data bytes in initialized ending/event consumers
-accepted, total66444. Exact per-bank counts/unknown complement in
-[disassembly-r2/classification-counts.json](disassembly-r2/classification-counts.json)
-and [unknown-ranges.json](disassembly-r2/unknown-ranges.json); new Static code is
-not natural reachability evidence. All new4408 starts independently accounted by
-226 entry roots in closure-audit.json; no graph-blind import or payload fallthrough.
-Detailed discrimination/lead outcomes and localized deferrals:
-[review.md](disassembly-r2/review.md). Existing103264 rejection retained; new
-complementary branch pair B41F/B421 does have independently targeted B423 code
-(B407 BNE), so no overbroad rejection there. Animation types2/3/25 counterexamples
-remain local to the stronger pointed-container model; bounded arrays accepted.
-Unconsumed graphics400 bytes/audio separators and ending threshold6/7 stay unknown.
-No changed normal-gameplay route/reachability claim; prior diminishing Sueru/menu
-evidence retained. No terminal exhaustion; next full-source commentary then redirect.
-
-Internal save/export/map validation and final pass-002-reviewed ca65/ld65 rebuild
-all passed, ok=true byte_identical=true. Intermediate pass-002 is superseded old
-9.07% map; expected annotation validation failures were restored before final batch.
-No toolkit issues found; see [report](toolkit-issues.md).
-
-## Redirect r2-20261020 combined ready
-
-Input pass-002-reviewed/current-source commentary-r2. Persistent L004-L007 ready;21012uniqueproposedbytes,0accepted. Connected sourcefrontier865newstarts, localizedphase/sharedstreammodel andspritecountgrammar,15area/override/trigger/text/timedspawncontracts,independentpalette/UI/tileplaneandfinitefielddomains. No unchangedgameplayreplays. Five animationcells, matrixdimensions/normalization,eventWork8rowwidths,eligibleattack/pickupstatebounds,fallbackrespawnpages andunconsumedasset/fillroles remain specifically unresolved. Negative resultslocalized; no terminalexhaustion. Exact artifact/evidence paths, staticrecipes and preservation: redirect/r2-20261020/handoff.md and review.md. No toolkit issues found.
-
-## Round3 disassembly — pass-003-reviewed
-
-ROM classification: 75.78% (99342 / 131088 bytes classified; 31746 bytes unknown).
-L004-L007 ready→verified for all21012supportedbytes (1688Code/865starts,19324Data); independent consumer/root/return/context review, fresh exact closure, animation header checks and script reproduction. See [review](disassembly-r3/review.md), [audit](disassembly-r3/independent-audit.json), [per-bank counts](disassembly-r3/classification-counts.json) and [exact unknown complement](disassembly-r3/unknown-ranges.json). All Static; no new gameplay sequence/coverage. Specific local deferrals and next commentary scope in [handoff](disassembly-r3/handoff.md); no terminal exhaustion. Checkpoint validate/generate/rebuild byte identity passed; preserved prior610regionobjects and commentary/source/name-crosswalk. No toolkit issues found; toolkit-issues.md.
-
-
-## Redirect r3-20261020 combined ready
-
-Input pass-003-reviewed/current-source commentary-r3. NewL008/L00915226StaticData bytes315proposals,0accepted. Corrected strong prerequisite failures into bounded role unions: state header/result semantics, independently anchored upper geometry payload/246x16nodes, shared256x8lower views, finiteattribute177cells, rooted4bytebitmap276. Connectedattack/auxiliary/spawn/sentinel/fallbackprefix fields included; original failedclaims preserved/narrowed. Complete11307start source audit/primary suffix+graphics review; second intermediate2972nonintegral16/dimensions and untyped suffixes remain scoped, no new runtime or fill claims. Exact405disposition ledger31746Unknown, preservation/mapvalidatepassed. Handoff: [r3](redirect/r3-20261020/handoff.md); no terminal exhaustion. No toolkit issues found.
-
-
-## Round4 disassembly — pass-004-reviewed
-
-ROM classification: 87.40% (114568 / 131088 bytes classified; 16520 bytes unknown).
-
-L008/L009 ready→verified:315StaticData regions15226bytes, no Code/runtime input additions. Role-only independent anchors, full state/selector semantic consistency and same-format shared unions reviewed against primary consumers. All prior1455 region objects and source/commentary/crosswalk preserved. Exact per-bank counts, residuals, local deferrals and accepted-standard comparison: [review](disassembly-r4/review.md), [counts](disassembly-r4/classification-counts.json), [unknown](disassembly-r4/unknown-ranges.json). Existing103264 impossibility preserved; no whole-gap fill inference, original dimensions or natural event eligibility asserted. Full residual investigation remains redirect work after current-source Data commentary integration. Checkpoint validate/generate/byte-identical rebuild passed. No toolkit issues found; [report](toolkit-issues.md).
-
-
-## Round5 disassembly — pass-005-reviewed
-
-ROM classification: 89.36% (117138 / 131088 bytes classified; 13950 bytes unknown).
-
-L010 verified17StaticData proposals2570bytes. Independent primary decode/orientation/contracts/context/arithmetic review accepts2525finite second-root cells plus separate35internal minimum-prefix fields,8attribute slots,2action tiles;412suffix remains Unknown. No new Code/starts/runtime routes. Prior1770objects/source/reading/crosswalk unchanged. Exact per-bank/residual/evidence in [review](disassembly-r5/review.md), [counts](disassembly-r5/classification-counts.json), [unknown](disassembly-r5/unknown-ranges.json). Fresh checkpoint validation and byte-identical131088-byte rebuild passed. Next current-source commentary; no terminal exhaustion. No toolkit issues found; [report](toolkit-issues.md).
-
-
-## Round6 disassembly — L011 verified
-
-ROM classification: 89.37% (117150 / 131088 bytes classified; 13938 bytes unknown).
-
-Independent12root common-index layout acceptance,12StaticData bytes,0Code. Original allocation/reads remain unproved; independent256-coordinate symbolic search mechanics/bounds and competitor assessment in [review](disassembly-r6/review.md). Per-bank/residual counts in [counts](disassembly-r6/classification-counts.json), exact13938Unknown in [complement](disassembly-r6/unknown-ranges.json). All1787prior objects and maintained source preserved. Fresh pass-006-reviewed validate/generate/byte-identical131088-byte rebuild passed. No new gameplay scenario or unchanged replay. Next full current-source commentary then redirect; no terminal exhaustion. No toolkit issues found; [report](toolkit-issues.md).
-
-## Redirect r6-20261020 active
-Input pass-006-reviewed/commentary-r6;117150classified/13938Unknown. Research only. Frontier: primary consumer/boundary review of ending/action and scoped residual constraints, exact72-gap ledger refresh; prior reviews reused only on unchanged premises.
-
-## Redirect r6-20261020 — terminal incomplete recommendation
-
-Input pass-006-reviewed/commentary-r6. Classification unchanged117150/131088(89.37%),13938Unknown,exact72gaps. Zero new proposals,accepted bytes,Code,runtime inputs or gameplay routes. Reused unchanged sound reviews; freshly inspected ending threshold8vs6-ID boundaries, two-axis extents vs3-spaced roots, repeated action-attribute tail, animation domains, coordinate sentinel/prefix alternatives, independent uniform suffixes, graphics400 occurrence and audio token/command boundaries. Prior eight-threshold “conflict” narrowed to coupled-eight-record failure; arbitrary unpaired allocation not disproved. Terminal incomplete recommended ONLY for coordinator primary-rationale inspection: [rejection review](redirect/r6-20261020/rejection-review.md), [handoff](redirect/r6-20261020/handoff.md), [exact ledger](redirect/r6-20261020/unknown-ledger.json).
-
-Fresh configured private JSON-RPC api.describe/load/immutable map.validate passed; targeted bank-aware consumer decodes captured, primary byte checks and exact current=internal=pass006 map equality/source hashes passed. No fresh research rebuild; commentary-r6 byte-identical verification preserved by exact hashes. Maps/state/source/ROM/configured toolkit untouched; no commits. No useful justified revised method remains among identified concrete avenues; this is not proof of universal exhaustion or full acceptance. No toolkit issues found; [report](toolkit-issues.md).
-
-## Redirect r6 reopened — graphics representation claim
-Coordinator identified narrower backing-role inference using typed neighbor endpoints, coherent tile grammar and exact known duplicate. Prior rejection addressed asset occurrence/use too strongly. Same redirect resumes; prior terminal review preserved. Frontier in redirect/r6-20261020/frontier.json.
-
-## Redirect r6 corrected graphics representation — L012ready
-
-Coordinator critique resumed SAME redirect after terminal recommendation: narrower physical44672..45072 NES2bpp tile-backing representation, separate from natural transfer/original asset/fill purpose. Exact first16tile duplicate43008 and preceding planar stripe continuity; remaining384bytes exactly12two-tile pairs with zero secondplane and symmetric closed8x16 border/notch grammar. Allother15984bank2bytes independently consumed graphics sources; transfer endpoints bound hole. Hardware-only H/V/HV matching across3047consumedtiles supports firsttile only, no broader consumed-match claim. Prior patterned reserve/copy competitor preserves representation role; old asset/use rejection narrowed, historical terminal review preserved.
-
-L012ready400StaticData bytes/2proposals,0accepted; current117150classified/13938Unknown unchanged,fullacceptance13538Unknown. [Current handoff](redirect/r6-20261020/graphics-handoff.md), [corrected primary review](redirect/r6-20261020/graphics-corrected-premise-review.md), [audit](redirect/r6-20261020/graphics-representation-audit.json), [ledger](redirect/r6-20261020/graphics-unknown-ledger.json). Other concrete reviewed avenues retain unchanged scoped premises; no independent useful method deferred. Reproducible audit errors=[]; corrected-commentary source hashes and immutable ROM/map/state/toolkit checks passed. No runtime/map/source edits/new rebuild or commits; independent disassembly next. No toolkit issues found; [report](toolkit-issues.md).
-
-
-## Round7 disassembly — L012 verified
-
-ROM classification: 89.67% (117550 / 131088 bytes classified; 13538 bytes unknown).
-
-L012 verified400StaticData bytes in2separately accepted regions16+384;0Code/new starts. Independent63descriptor source union/endpoints, exact duplicate and cross-boundary stripe, twelve closed-border/notch planar pairs and concrete format alternatives reviewed. Natural upload, original standalone asset and original fill purpose unresolved. [Review](disassembly-r7/review.md), [audit](disassembly-r7/independent-audit.json), [reproduce](disassembly-r7/audit.py). No new execution or scenario; no unchanged replay.
-
-All1799prior region objects preserved;1801total,22619Code/11307starts,94906Data including16header bytes,25Text. Maintained source/reading/review/crosswalk/assets and ROM/configured release hashes unchanged; [preservation](disassembly-r7/preservation.json). Exact remaining13538Unknown across71gaps: [complement](disassembly-r7/unknown-ranges.json), [counts](disassembly-r7/classification-counts.json). Physical103264 remains Unknown. Other residual reviews unchanged; no terminal claim.
-
-| Bank8 | Code | Data | Text | Unknown |
-|---:|---:|---:|---:|---:|
-| 0 | 0 | 8192 | 0 | 0 |
-| 1 | 0 | 8192 | 0 | 0 |
-| 2 | 0 | 8192 | 0 | 0 |
-| 3 | 0 | 8192 | 0 | 0 |
-| 4 | 0 | 8192 | 0 | 0 |
-| 5 | 0 | 8192 | 0 | 0 |
-| 6 | 638 | 7510 | 0 | 44 |
-| 7 | 0 | 389 | 0 | 7803 |
-| 8 | 0 | 7690 | 0 | 502 |
-| 9 | 0 | 7976 | 0 | 216 |
-| 10 | 3273 | 4268 | 0 | 651 |
-| 11 | 5979 | 1527 | 0 | 686 |
-| 12 | 4904 | 2816 | 0 | 472 |
-| 13 | 1138 | 5065 | 0 | 1989 |
-| 14 | 5835 | 1653 | 25 | 679 |
-| 15 | 852 | 6844 | 0 | 496 |
-
-Fresh map.validate/save/export passed; internal=current=pass007. Fresh `python3 run.py checkpoint pass-007-reviewed` validate/generate/ca65+ld65 whole131088-byte verification ok=true,byte_identical=true. [Verification](pass-007-reviewed-verification.json). No toolkit/ROM/maintained-source edits or rebuilds/commits. Next full current-source commentary integrates2regions/400bytes and reconciles graphics Unknown prose; preserve11307start/347unit review credit, then coordinator review. Whole-ROM classification incomplete. No toolkit issues found; [report](toolkit-issues.md).
-
-
-## Redirect r7-20261020
-Current71-gap/13538Unknown ledger refresh and graphics-correction analogy audit complete. Closest residual six00/40attribute copy has independently typed neighboring exemplar and code endpoint, but common mask sequence does not discriminate ordinary constants versus OAM occurrence; absent natural selection is not the rejection. Other unchanged primary residual reviews reused with exact scope; historical graphics rejection excluded. No ready lead or justified new method; terminal incomplete recommendation accepted after coordinator inspection. [Review](redirect/r7-20261020/rejection-review.md), [handoff](redirect/r7-20261020/handoff.md). Maps/source/ROM/toolkit preserved; no new execution. No toolkit issues found.
-
-
-## Round8 disassembly — revised policy, full structural classification
 
 ROM classification: 100.00% (131088 / 131088 bytes classified; 0 bytes unknown).
 
-Revised user policy and attachment independently evaluated. Accepted13538previously Unknown bytes in72regions:13276StaticData/70unlabeled generic regions and262StaticCode/2regions/144starts. All1801prior region objects unchanged;1873total,22881Code/11451starts,108182Data including16header bytes,25Text. Exact Unknown complement empty. No unresolved effective bank contexts in accepted code views; natural entry/use remains unconfirmed for new static routines and many data blocks.
+Internal union is continuous from $00000 to $20010 exclusive. 22,881 code bytes in 11,451 instructions and 108,207 non-code bytes including the header. All 630 regions carry evidence. Aggregate fetch coverage spans 3,307 instruction starts (6,480 bytes, including artificial observations). Full commentary and editorial review pending. No incoming lead IDs.
 
-[Structural review](disassembly-r8/review.md), [exact boundary review](disassembly-r8/data-boundary-review.json), [routine audit](disassembly-r8/routine-audit.json), [all11307old-start conflict scan](disassembly-r8/code-conflicts.json), [accepted annotations](disassembly-r8/accepted-regions.json), [counts](disassembly-r8/classification-counts.json), [empty complement](disassembly-r8/unknown-ranges.json), [preservation](disassembly-r8/preservation.json). Generic Data deliberately claims only non-code role; no invented format/consumer/padding/reserve semantics. L013verified252-byte9354alternate terrain updater under[12,13,14,15], independent of prior9350failure;1024threshold-selector and33792loop-state cases checked. L014verified generic non-code bulk and interior field gaps. L015verified10-byteC780signed scaling prefix into existingC78Ahelper; all256signed inputs checked, old suffix preserved. See analysis/leads.json.
-
-| Bank8 | Code | Data | Text | Unknown |
-|---:|---:|---:|---:|---:|
+| Physical 8 KiB PRG | Code | Other classified | Unknown | Fetched bytes |
+|---|---:|---:|---:|---:|
+| Header | 0 | 16 | 0 | 0 |
 | 0 | 0 | 8192 | 0 | 0 |
 | 1 | 0 | 8192 | 0 | 0 |
 | 2 | 0 | 8192 | 0 | 0 |
 | 3 | 0 | 8192 | 0 | 0 |
 | 4 | 0 | 8192 | 0 | 0 |
 | 5 | 0 | 8192 | 0 | 0 |
-| 6 | 638 | 7554 | 0 | 0 |
+| 6 | 638 | 7554 | 0 | 426 |
 | 7 | 0 | 8192 | 0 | 0 |
 | 8 | 0 | 8192 | 0 | 0 |
 | 9 | 0 | 8192 | 0 | 0 |
-| 10 | 3273 | 4919 | 0 | 0 |
-| 11 | 5979 | 2213 | 0 | 0 |
-| 12 | 5156 | 3036 | 0 | 0 |
-| 13 | 1138 | 7054 | 0 | 0 |
-| 14 | 5845 | 2322 | 25 | 0 |
-| 15 | 852 | 7340 | 0 | 0 |
+| 10 | 3273 | 4919 | 0 | 1760 |
+| 11 | 5979 | 2213 | 0 | 1241 |
+| 12 | 5156 | 3036 | 0 | 1097 |
+| 13 | 1138 | 7054 | 0 | 355 |
+| 14 | 5845 | 2347 | 0 | 914 |
+| 15 | 852 | 7340 | 0 | 687 |
 
-Fresh configured `python3 run.py inspect` passed. Fresh map.validate/save/export passed; internal=current=pass008. Fresh `python3 run.py checkpoint pass-008-reviewed` validated/generates/ca65+ld65 reassembles all131088bytes byte-identically, ok=true/byte_identical=true. [Verification](pass-008-reviewed-verification.json), [checkpoint](../maps/pass-008-reviewed.json), [generated listing](../generated/pass-008-reviewed/game.asm). ROM SHA256115b50b36d4dfb7beaa032f868f1b6f11c8384764c79428fe821c1e23f5ebdc6 unchanged. Existing configured release used, no toolkit/source edits/rebuilds or commits. All24prior maintained commentary source hashes match r7; labels, variables, branch comments, crosswalk and347unit/11307start review credit retained.
+[Verified baseline](baseline-verification.json) and [pass-001 rebuild](pass-001-verification.json) both byte-identical to input SHA-256 72faa25c81e9535b39b5e2b2242e930bc55ff0d1131f9baf1920930d43692ce8. map.validate succeeded. Saved [internal state](state.json), [current export](../maps/current.json), [checkpoint](../maps/pass-001.json) and [assembly](../generated/pass-001/game.asm). Pass map SHA-256 bcf70bdbdde7973fb457901b6086a042c666306487ff3d1d08655b29d2716bca.
 
-Broad gameplay checklist persisted in [scenarios.json](scenarios.json), with [gameplay familiarity](gameplay.md). Supported MainState6destination pipeline visits12/17/24/3A/47: final numeric areas03/07/0D/16/1B, each distinct rendered active gameplay plus move/attack/jump/release inputs. Exact patches0300..031Ftask set,1Ddestination,41step,CA/CBhealth48, clean exported snapshots, budgets and effective banks retained. Area names not inferred; rope/water scenery is not claimed traversal. Full frame and actual accepted fetch evidence saved. Successful status spell: Mind20/selector1/freshA -> Mind15/CD10. Boss arena47visited and two bounded far/close combat attempts emitted weapon/projectiles and fetched attack initializer; boss health05E2remained15, no hit or victory. Close-position patch0512=B0/0502=00 follows clean restore. Do not force indefinitely.
+Evidence in [scenarios](scenarios.json), [bank-aware listing](d1/listing), [gap inspection](d1/review), [traversal](d1/walk.py) and [annotation definitions](d1/annotate.py). Title, jump, field and menu by normal input. Artificial transitions reached the overhead world, mountain, dialogue, boss, opening doors and terminal message. No claim of unaided completion. No unresolved physical gaps. Next review static-only entries, inline dispatch boundaries and readable behavior across the generated source. [Toolkit issues](toolkit-issues.md) — no toolkit issues found.
 
-Ending uses established main10/step0 full22-step initializer, then supported timer acceleration from exported clean step8snapshot (0533=FF;2B=00 only signed-delay states; heldStart at15). Reaches main0/frame685 and visible terminal END. This is artificial progression, not natural completion/boss victory. [END](disassembly-r8/ending-terminal.png), [ending exact timer/input log](disassembly-r8/ending-timer-log.json), [spell recipe](disassembly-r8/spell-recipe.json), [boss recipe](disassembly-r8/boss-actions.json), [close attempt](disassembly-r8/boss-close-actions.json). Prior natural routes remain distinct.
+### Structural decisions and reachability
 
-All retained complete-paged artificial fetched roots are checked against current Code classifications with no Data conflicts; aggregate_dropped=0. Original long captures contain first1000roots, so all six original patch routes were deterministically repeated for complete pages:3511/3609/3853/3839/4340/2409contextual root records (21561summed records), all zero non-Code conflicts, aggregate_dropped=0 and exact original final CPU/state/RAM equality. No classification correction was needed. [Complete original-route audit](disassembly-r8/original-route-fetch-audit.json), [additional short/boss/spell/ending fetch audit](disassembly-r8/artificial-fetch-audit.json). Detail drops at zero-capacity tracing are expected; aggregate drops are checked separately. Snapshots remain local same-build artifacts; no full-hardware compatibility or natural reachability claim.
+* Verified reset/NMI vector targets against initialization and PPU save/restore code before static discovery ([reset](d1/rootc000.json), [interrupt](d1/rootc0f6.json), 500-instruction cap, static only). The toolkit stops early at conservative stores. Extended with [walk.py](d1/walk.py) using physical analysis.decode successors and actual fetched roots. Earlier exploratory result in d1/result is superseded. That script cached a decoder run past a 16 KiB boundary and incorrectly reused relative branches based at $C000 for $8000. Constraining each cached instruction to its starting bank removed conflicting reset paths. Final listing checked for overlaps and unofficial opcodes, with neither found. No trial was mapped before review.
+* Mapper 2 logical bank b in this listing denotes effective slots [2b,2b+1,14,15] at $8000. Fixed code uses [null,null,14,15] when the selected pair is not intrinsic. $C0EC writes X via the identity table. $C111 selects bank 6 for $8CA9 and $C144 selects 3 for the frame tail at $8000 after fixed sound work. $C53E selects 6 for $9235. $C173 reads parallel task bank and handler entries, then tail-jumps. Eleven populated entries feed matched routines and five slots are zero. $D341 and the associated fixed actor handlers operate with bank 5 from $B2B3/$B2FE, sharing the saved substate on stack, slot $1E and $08 progress counter with $B0CB and related code. Banked callers rely on restoration by fixed transfer code through $C193 indexed by current task. $E235 dispatches sound operands via LE words $E246 through $E259 to routines advancing stream Y and channel fields. No claim that all conceivable nibbles are valid.
+* Verified 31 inline tables after $C0DB calls. The dispatcher consumes the JSR return address and pushes high then low from PC+1+2A for RTS. The [counts](d1/walk.py) stop at coherent handler entries with shared variable contracts, branch joins and calls. Examples include task/substate arrays at $804F/$806A in bank 6, 33 object kinds independently mirrored at bank 5 $8093, $B13B columns and fixed $D356, plus matching PLA paths consuming the mode pushed by $D34D. Null slots do not seed code. These bounds describe the inline data, without asserting that every entry can be selected. No fallthrough past paired BCC/BCS at $934C or BEQ/BNE at $944C in bank 6.
+* Two inferred entries merit explicit review. $C780 starts immediately after the mode-indexed 0F/10 pair and sign-extends the ASL carry into $00, then enters the same variable-count shift loop as four callers at $C78A, here with Y=3. Bank 6 $9354 follows a four-byte $40-stride sequence and transforms the $FF stack cursor using $C55D, matches the $9235 path's bucket/threshold/field lookups, and loops over the two $038A/$040E bitplanes with a count and balanced RTS. These register and buffer dependencies independently support code, even though direct callers are unresolved.
+* [Gap audit](d1/review) gives physical non-inline intervals, leading bytes, indexed bases and referring offsets, sample JSR-like coincidences and constant runs. Cross-bank reads were resolved separately. $C791 streams eight-byte groups from a source with bank in low three bits and page high bit forced. Bank 6 $8618 expands 63 packed entries. Transfer size is eight times the $8892 count (zero means 256), plus $800 per destination low-bit repeat. Intervals cover the first two banks and all except local $2E70–$2FFF in bank 2. The latter repeats aligned plane rows with all-zero second planes and border motifs through the next tile set. Title and epilogue queues use the same encoding. $C1D4/$C805 select bank 4 for area dictionaries and $C34C selects 6 for $B000 background data. Bank 3 dialogue has 31 pointers meeting the first message and FE/FF grammar. Nine epilogue records exhaust $A600–$A6DE plus final zero at $A6DF. The final F2 D5 FC audio pattern precedes alternating bytes at file $1FE45. Generic constant islands were checked for indexed reads, repeating patterns and conflicts. Zero-run boundary EA bytes recur immediately before aligned sections, including bank 3 $A1FF followed by more zeros. No isolated NOP execution inferred. Specific semantics within packed layouts, exact source grouping, unused selectors and natural use of static routines remain open.
+* Timing probe [test.py](d1/test.py) halted on its 30 s limit at frame 37, superseded by [bounded windows](scenarios.json). An early exploratory route 40 neutral, 4 Start traced, 90 neutral reached the empty cliff [view](d1/start.png). Its initial pager was interrupted because next_offset remains at total, fixed by checking total in play.py. Final samples have zero aggregate drops. Detail capacity zero intentionally discards detail, exact counts retained in each JSON. Step budgets completed on the retained routes. Replay room and victory writes are based on $8553/$8654 and $D412/$D41E. Story shortcut leaves graphical residue from skipped setup. No evidence of a natural boss defeat or correct full end presentation.
 
-Structural classification complete, but full current-source readability/final acceptance remain pending. Next phase commentary must integrate72new map regions into preserved maintained source, comment new144instruction starts with variables/branches and proper CPU aliases, and replace/reconcile all71old Unknown scaffolds/prose with short generic-data uncertainty notes where applicable. Preserve previous347functional reviews/11307starts, labels/symbols/crosswalk; generic Data requires no invented names or meaning. Fresh maintained-source rebuild/read/hash verification and final editorial/archive audit still required. This worker did not run commentary or redirect.
+## Round 1 redirect • pass-001
 
-No toolkit issues found; [report](toolkit-issues.md). Only portable NES JSON mapping is distributable; input, snapshots, traces, source/assets stay local.
+[Read-only audit and closure checks](redirect/r1-a/handoff.md) found three ready corrections R1-sprites, R1-axis and R1-spawn. Counted records and zero-delay restart establish two data boundaries inside apparent zero runs. Scroll propagation confirms axis reversal. Dispatch and standalone code review found no new entry. No outstanding unknown bytes or further identified actionable avenues.
+
+## Round 2 disassembly — pass-002
+
+ROM classification: 100.00% (131088 / 131088 bytes classified; 0 bytes unknown).
+
+All 634 regions carry evidence. Only prior IDs 10, 11, 414, 415, 525 and 526 changed, with four new Static data splits. Sort by offset for traversal. Code, views and fetch evidence are unchanged. 22,881 code bytes and 108,207 other bytes. Saved [scenarios](scenarios.json) document 3,307 fetched starts covering 6,480 bytes including artificial routes. Normal menu and field, patched overhead, mountain, NPC, boss attack, doors and final text already cover representative milestones. No separate credits path identified after $A711 clears the task. Further replay would not distinguish these data boundaries. No new state edits or execution claims.
+
+* R1-sprites verified. [6,7,14,15] $806F/$8074 and $80BF–D7 select directories at $8139 and $8674. Forward parsing matched every distinct pointer to 71 player and 164 actor records. $993B needs six tuples including Y at file $D963 before fill at $D964.
+* R1-axis verified. [12,13,14,15] $855A–74 loads $8716 with X=1 and $86CA for X=0. $919F/$91AA route $17/$16 to $10/$11. $C117 resets the latch before horizontal then vertical $2005 writes. $16 wraps at 240. Swapped names on the original 76-byte columns.
+* R1-spawn verified. [12,13,14,15] $AB22–AB97 handles delay, packed repeat and cap, repeat delay, variant and position. Simulating cursor progress yielded 11 lists from 12 pointers. Eight records from $AD20 require restart zero at file $1AD58. Fill begins $1AD59. [10,11,14,15] area 02 key 01 selects 11 at $9AE1–E3 and task 8 selects bank 6 $AB0F. Static case only.
+
+[Independent checks](d2/verify.py), [listing](d1/listing), [map edits](d2/apply.py), [lead history](leads.json). No retries warranted without contradictory evidence. New splits separate directories and records. No change to natural selector or standalone helper uncertainty.
+
+| Physical 8 KiB PRG | Code | Other classified | Unknown | Fetched bytes |
+|---|---:|---:|---:|---:|
+| Header | 0 | 16 | 0 | 0 |
+| 0 | 0 | 8192 | 0 | 0 |
+| 1 | 0 | 8192 | 0 | 0 |
+| 2 | 0 | 8192 | 0 | 0 |
+| 3 | 0 | 8192 | 0 | 0 |
+| 4 | 0 | 8192 | 0 | 0 |
+| 5 | 0 | 8192 | 0 | 0 |
+| 6 | 638 | 7554 | 0 | 426 |
+| 7 | 0 | 8192 | 0 | 0 |
+| 8 | 0 | 8192 | 0 | 0 |
+| 9 | 0 | 8192 | 0 | 0 |
+| 10 | 3273 | 4919 | 0 | 1760 |
+| 11 | 5979 | 2213 | 0 | 1241 |
+| 12 | 5156 | 3036 | 0 | 1097 |
+| 13 | 1138 | 7054 | 0 | 355 |
+| 14 | 5845 | 2347 | 0 | 914 |
+| 15 | 852 | 7340 | 0 | 687 |
+
+map.validate succeeded. [State](state.json), [current export](../maps/current.json) and [checkpoint](../maps/pass-002.json) SHA-256 5a29f8ce1f5e4f60d95f7a7d97fc24f938d64702485b81bbac769eef80531f22. [Assembly](../generated/pass-002/game.asm) [verified byte-identical](pass-002-verification.json) to 72faa25c81e9535b39b5e2b2242e930bc55ff0d1131f9baf1920930d43692ce8. [Toolkit report](toolkit-issues.md) — no toolkit issues found. Full current-source commentary and editorial audit pending.

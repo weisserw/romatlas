@@ -1,0 +1,417 @@
+{
+  "version": 1,
+  "legend": "Replay commands in d1/play.py. @ imports snapshot, ! exports, = saves PNG and CPU RAM, + clears and enables trace, - disables and stores contexts, $addr:value writes one hex RAM byte. Other tokens are frames,pad1,pad2 with _ for simultaneous presses and missing fields released. Each step max 50000000 ticks, timeout 240000 ms. See d1/routes.log for states including banks. The interrupted title Select ramp2 route only ran through 70,right_b reliably.",
+  "milestones": [
+    {
+      "milestone": "Title and Start",
+      "route": "+ 6 -reset 84 =title !title 5,start 45 =start !start",
+      "observed": "Title and Start. English Skate or Die 2, Start Adventure, Select Ramp. Start enters blank transition.",
+      "status": "visited",
+      "artificial": false,
+      "evidence": [
+        "d1/reset.ctx",
+        "d1/title.png",
+        "d1/title.ram",
+        "d1/start.png",
+        "d1/start.ram"
+      ],
+      "additional_sampled_instruction_bytes": {
+        "reset": 226
+      }
+    },
+    {
+      "milestone": "Opening credits",
+      "route": "@start + 4,start 4 -skip 48 =menu !menu",
+      "observed": "Opening credits. Start sampled, STARRING text appears.",
+      "status": "attempted",
+      "artificial": false,
+      "evidence": [
+        "d1/skip.ctx",
+        "d1/menu.png",
+        "d1/menu.ram"
+      ],
+      "additional_sampled_instruction_bytes": {
+        "skip": 1687
+      }
+    },
+    {
+      "milestone": "Opening video",
+      "route": "@menu 8,start 54 =street !street + 6,right_b -street",
+      "observed": "Opening video. Second Start advances to a blank transition.",
+      "status": "visited",
+      "artificial": false,
+      "evidence": [
+        "d1/street.png",
+        "d1/street.ram",
+        "d1/street.ctx"
+      ],
+      "additional_sampled_instruction_bytes": {
+        "street": 69
+      }
+    },
+    {
+      "milestone": "Intro street view",
+      "route": "@street + 6,select -sel 64 =city !city",
+      "observed": "Intro street view. Select did not skip the next story.",
+      "status": "attempted",
+      "artificial": false,
+      "evidence": [
+        "d1/sel.ctx",
+        "d1/city.png",
+        "d1/city.ram"
+      ],
+      "additional_sampled_instruction_bytes": {
+        "sel": 0
+      }
+    },
+    {
+      "milestone": "Start bypassed story and displayed Level 1 card",
+      "route": "@city + 5,start 5 -intro 56 =play !play",
+      "observed": "Start bypassed story and displayed Level 1 card.",
+      "status": "visited",
+      "artificial": false,
+      "evidence": [
+        "d1/intro.ctx",
+        "d1/play.png",
+        "d1/play.ram"
+      ],
+      "additional_sampled_instruction_bytes": {
+        "intro": 470
+      }
+    },
+    {
+      "milestone": "Level 1 transition",
+      "route": "@play 148 12,right_b =go !go + 4,right_a -go",
+      "observed": "Level 1 transition. B changed held input, sample playback PC in pair 26/27.",
+      "status": "visited",
+      "artificial": false,
+      "evidence": [
+        "d1/go.png",
+        "d1/go.ram",
+        "d1/go.ctx"
+      ],
+      "additional_sampled_instruction_bytes": {
+        "go": 88
+      }
+    },
+    {
+      "milestone": "Trader dialogue with inventory",
+      "route": "@go 120,right_b =action !action + 5,right_a -action 8,,start 8,,a 8,,select 8,,b =armed !armed",
+      "observed": "Trader dialogue with inventory. Pad 2 sequence had no effect during dialogue, $05A7 stayed zero.",
+      "status": "visited",
+      "artificial": false,
+      "evidence": [
+        "d1/action.png",
+        "d1/action.ram",
+        "d1/action.ctx",
+        "d1/armed.png",
+        "d1/armed.ram"
+      ],
+      "additional_sampled_instruction_bytes": {
+        "action": 234
+      }
+    },
+    {
+      "milestone": "Trader still on screen after button taps",
+      "route": "@armed 10,a 12 10,b 12 8,start 30 =first !first",
+      "observed": "Trader still on screen after button taps.",
+      "status": "attempted",
+      "artificial": false,
+      "evidence": [
+        "d1/first.png",
+        "d1/first.ram"
+      ],
+      "additional_sampled_instruction_bytes": {}
+    },
+    {
+      "milestone": "Street gameplay appears",
+      "route": "@first 5,start 5 7,,start 7,,a 7,,select 7,,b =key !key",
+      "observed": "Street gameplay appears. Second premature cheat sequence still at step zero.",
+      "status": "visited",
+      "artificial": false,
+      "evidence": [
+        "d1/key.png",
+        "d1/key.ram"
+      ],
+      "additional_sampled_instruction_bytes": {}
+    },
+    {
+      "milestone": "Street movement and action buttons",
+      "route": "@key 30,right_a 40,right_b =free !free",
+      "observed": "Street movement and action buttons. Timer advances and position changes.",
+      "status": "visited",
+      "artificial": false,
+      "evidence": [
+        "d1/free.png",
+        "d1/free.ram"
+      ],
+      "additional_sampled_instruction_bytes": {}
+    },
+    {
+      "milestone": "Pad 2 sequence reaches $05A7=04 in active gameplay",
+      "route": "@key + 4,right,start -level1 6,right,a 6,right,select 6,right,b =unlock !unlock",
+      "observed": "Pad 2 sequence reaches $05A7=04 in active gameplay.",
+      "status": "visited",
+      "artificial": false,
+      "evidence": [
+        "d1/level1.ctx",
+        "d1/unlock.png",
+        "d1/unlock.ram"
+      ],
+      "additional_sampled_instruction_bytes": {
+        "level1": 3322
+      }
+    },
+    {
+      "milestone": "Mall",
+      "route": "@unlock + 5,,right -entermall 58,right_b 24,right_a =mall !mall + 3,down_b -mall",
+      "observed": "Mall. Bookseller, countdown HUD and movement, $0354=02.",
+      "status": "visited",
+      "artificial": false,
+      "evidence": [
+        "d1/entermall.ctx",
+        "d1/mall.png",
+        "d1/mall.ram",
+        "d1/mall.ctx"
+      ],
+      "additional_sampled_instruction_bytes": {
+        "entermall": 1233,
+        "mall": 612
+      }
+    },
+    {
+      "milestone": "Success video with CJ saying AWESOME SKATING",
+      "route": "@key $4d8:06 $fa:06 $35d:0f + 6 -ending 78 =ending !ending",
+      "observed": "Success video with CJ saying AWESOME SKATING. Queue scene 6 by reproducing $C8D9 writes.",
+      "status": "visited",
+      "artificial": true,
+      "evidence": [
+        "d1/ending.ctx",
+        "d1/ending.png",
+        "d1/ending.ram"
+      ],
+      "additional_sampled_instruction_bytes": {
+        "ending": 300
+      }
+    },
+    {
+      "milestone": "Beach",
+      "route": "@unlock + 5,,left -enterbeach 58,right_b 24,right_a =beach !beach + 3,down_b -beach",
+      "observed": "Beach. Sand, palm trees and new HUD, $0354=04.",
+      "status": "visited",
+      "artificial": false,
+      "evidence": [
+        "d1/enterbeach.ctx",
+        "d1/beach.png",
+        "d1/beach.ram",
+        "d1/beach.ctx"
+      ],
+      "additional_sampled_instruction_bytes": {
+        "enterbeach": 146,
+        "beach": 233
+      }
+    },
+    {
+      "milestone": "Warehouse",
+      "route": "@unlock + 5,,up -enterplanet 58,right_b 24,right_a =planet !planet + 3,down_b -planet",
+      "observed": "Warehouse. Metal doors and red HUD. Up calls $CABF which selects pair 16/17.",
+      "status": "visited",
+      "artificial": false,
+      "evidence": [
+        "d1/enterplanet.ctx",
+        "d1/planet.png",
+        "d1/planet.ram",
+        "d1/planet.ctx"
+      ],
+      "additional_sampled_instruction_bytes": {
+        "enterplanet": 383,
+        "planet": 98
+      }
+    },
+    {
+      "milestone": "Start advances success video to night scene",
+      "route": "@ending + 6,start -endskip 88 =pipe !pipe 20,right 42,left_b 32,left_a =trick + 5,right_b -trick",
+      "observed": "Start advances success video to night scene. No half-pipe yet.",
+      "status": "visited",
+      "artificial": true,
+      "evidence": [
+        "d1/endskip.ctx",
+        "d1/pipe.png",
+        "d1/pipe.ram",
+        "d1/trick.png",
+        "d1/trick.ram",
+        "d1/trick.ctx"
+      ],
+      "additional_sampled_instruction_bytes": {
+        "endskip": 352,
+        "trick": 23
+      }
+    },
+    {
+      "milestone": "Title Select enters timed half-pipe",
+      "route": "@title + 6,select -rampentry 75 =ramp !ramp 9,start 70,right_b 38,left_a =ramp2 + 4,right_b -ramp2",
+      "observed": "Title Select enters timed half-pipe. Initial run stopped externally after frame 250 before ramp2 capture. Continued independently from ramp.",
+      "status": "visited",
+      "artificial": false,
+      "evidence": [
+        "d1/rampentry.ctx",
+        "d1/ramp.png",
+        "d1/ramp.ram"
+      ],
+      "additional_sampled_instruction_bytes": {
+        "rampentry": 261
+      }
+    },
+    {
+      "milestone": "Ramp movement on upper platform",
+      "route": "@ramp + 4,right -rampskate 48,right 24,left_a =air !air + 4,left_b -air",
+      "observed": "Ramp movement on upper platform. Replaced interrupted route, timer still 3:00.",
+      "status": "visited",
+      "artificial": false,
+      "evidence": [
+        "d1/rampskate.ctx",
+        "d1/air.png",
+        "d1/air.ram",
+        "d1/air.ctx"
+      ],
+      "additional_sampled_instruction_bytes": {
+        "rampskate": 785,
+        "air": 53
+      }
+    },
+    {
+      "milestone": "Half-pipe descent",
+      "route": "@air 100,right_down 24,right_a =stunt + 3,left_b -stunt",
+      "observed": "Half-pipe descent. Timer 2:59 and skater at bottom.",
+      "status": "visited",
+      "artificial": false,
+      "evidence": [
+        "d1/stunt.png",
+        "d1/stunt.ram",
+        "d1/stunt.ctx"
+      ],
+      "additional_sampled_instruction_bytes": {
+        "stunt": 702
+      }
+    },
+    {
+      "milestone": "Warehouse loader checkpoint",
+      "route": "d1/room.py from unlock. Pad 1 released, pad 2 Up. Stop before PC B0E1 with 95000 operations or 30s maximum.",
+      "status": "visited",
+      "observed": "Matched in 24544 operations, effective banks [16,17,30,31]. Resume room.snap with controllers reasserted.",
+      "evidence": [
+        "d1/room.log",
+        "d1/room.snap"
+      ]
+    },
+    {
+      "milestone": "Rooftop encounter, two NPCs and player movement",
+      "route": "@room $4f6:ff + 2 -bossinit 52,right 23,right_b =boss !boss + 4,right_a -boss 60,right_b =fight",
+      "observed": "Rooftop encounter, two NPCs and player movement. $04F6 selects $9204 at pair 4/5, spawns type AE. No win claimed.",
+      "status": "visited",
+      "artificial": true,
+      "evidence": [
+        "d1/bossinit.ctx",
+        "d1/boss.png",
+        "d1/boss.ram",
+        "d1/boss.ctx",
+        "d1/fight.png",
+        "d1/fight.ram"
+      ],
+      "additional_sampled_instruction_bytes": {
+        "bossinit": 192,
+        "boss": 443
+      }
+    },
+    {
+      "milestone": "Green room with floor pickup, $04F7=41 selects type AD at $9149",
+      "route": "@room $4f7:41 + 2 -permit 55,right 27,right_a =permit + 3,right_b -item",
+      "observed": "Green room with floor pickup, $04F7=41 selects type AD at $9149. Permit identity inferred from $D898. No collection claimed.",
+      "status": "visited",
+      "artificial": true,
+      "evidence": [
+        "d1/permit.ctx",
+        "d1/permit.png",
+        "d1/permit.ram",
+        "d1/item.ctx"
+      ],
+      "additional_sampled_instruction_bytes": {
+        "permit": 70,
+        "item": 30
+      }
+    },
+    {
+      "milestone": "Select opened Rad Pack",
+      "route": "@free + 5,select -pack 31 =pack + 4,down -equip 9,right 10,b =pack2",
+      "observed": "Select opened Rad Pack. Down then Right and B transitioned away.",
+      "status": "visited",
+      "artificial": false,
+      "evidence": [
+        "d1/pack.ctx",
+        "d1/pack.png",
+        "d1/pack.ram",
+        "d1/equip.ctx",
+        "d1/pack2.png",
+        "d1/pack2.ram"
+      ],
+      "additional_sampled_instruction_bytes": {
+        "pack": 643,
+        "equip": 97
+      }
+    },
+    {
+      "milestone": "Queue scene 4 through $C8D9 contract from rooftop",
+      "route": "@boss $4d8:04 $fa:04 $35d:0f + 5 -final 100 =final !final",
+      "observed": "Queue scene 4 through $C8D9 contract from rooftop. Night scene reached.",
+      "status": "visited",
+      "artificial": true,
+      "evidence": [
+        "d1/final.ctx",
+        "d1/final.png",
+        "d1/final.ram"
+      ],
+      "additional_sampled_instruction_bytes": {
+        "final": 164
+      }
+    },
+    {
+      "milestone": "Start advances to terminal half-pipe",
+      "route": "@final 8,start 45 =end2 8,start 75 =end3 + 3,right -end3",
+      "observed": "Start advances to terminal half-pipe. Controller exercise, no credits roll demonstrated.",
+      "status": "visited",
+      "artificial": true,
+      "evidence": [
+        "d1/end2.png",
+        "d1/end2.ram",
+        "d1/end3.png",
+        "d1/end3.ram",
+        "d1/end3.ctx"
+      ],
+      "additional_sampled_instruction_bytes": {
+        "end3": 0
+      }
+    },
+    {
+      "milestone": "Credits and remaining interactions",
+      "route": "See final, end2 and end3. Early-game traders and cheats already supplied later systems.",
+      "status": "deferred",
+      "observed": "Success and night scenes lead into recurring ramp game. Distinct credits trigger beyond opening cast not established. Individual delivery rewards, full natural boss fight and score permutations deferred after representative system coverage.",
+      "evidence": [
+        "d1/end3.png"
+      ]
+    },
+    {
+      "milestone": "Intermission reset into title retaining panel stack",
+      "route": "r2-tails/warm.py from mall.snap. Release both pads, RAM hex 49=00, 4D8=05, 35D=10. Run until BAEB, left six frames, A until BB67, release 17 frames and until A099 then step three instructions. Restore mall. Script specifies limits.",
+      "observed": "Artificial panel switch and sample playback in banks [10,11,30,31]. Stack F0 with F6 B8 remained through A099. No A0F3 fetch established. First route retained stale A and exited panel directly.",
+      "status": "visited",
+      "artificial": true,
+      "evidence": [
+        "d1/mall.snap",
+        "redirect/r2-tails/warm.py",
+        "redirect/r2-tails/warm.txt",
+        "redirect/r2-tails/route.txt"
+      ]
+    }
+  ]
+}

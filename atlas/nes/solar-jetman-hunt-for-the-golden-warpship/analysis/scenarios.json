@@ -1,0 +1,329 @@
+[
+  {
+    "milestone": "Boot and title",
+    "status": "visited",
+    "route": "NTSC cold boot mapper 7, initial PRG [0,1,2,3]. Port 1 buttons [] for 1496 frames. Segments 250/3/48/225/180/4/90/25/235/205/3/135/9/84. Title active. Use f1496.snap or replay.",
+    "evidence": [
+      "d1/plain.ppm",
+      "d1/f1265.ppm",
+      "d1/f1496.ppm",
+      "d1/f1496.snap"
+    ],
+    "budget": "All frame calls have max_operations 40000 per frame, timeout_ms 90000. Initial controller trials in this route used the ineffective button/pressed syntax, equivalent to [] (NES-001). Traced 1404..1412, then cleared. Independent 250 frame trace timed out and was discarded. Short reset trace 6 frames 320 instruction locations, 0 aggregate drops, excluded from classification stats."
+  },
+  {
+    "milestone": "begin",
+    "status": "visited",
+    "route": "Restore f1496. Reset trace evidence. Reassert entire port 1 buttons per segment. + frames untraced, - frames traced, capacity zero. -5[start] +99[]",
+    "result": "Start accepted, approaching planet 1 Preludon, password and landing prompt.",
+    "evidence": [
+      "d1/begin.json",
+      "d1/begin.ppm"
+    ],
+    "artificial": false,
+    "unique_rom_starts": 1342,
+    "new_rom_starts": 1342,
+    "trace_detail_discarded": 253617,
+    "aggregate_dropped": 0
+  },
+  {
+    "milestone": "land",
+    "status": "visited",
+    "route": "Restore begin. Reset trace evidence. Reassert entire port 1 buttons per segment. + frames untraced, - frames traced, capacity zero. -4[start] +232[] -5[a b right]",
+    "result": "Start launches loading, bank 7 unpacking on black frame.",
+    "evidence": [
+      "d1/land.json",
+      "d1/land.ppm"
+    ],
+    "artificial": false,
+    "unique_rom_starts": 1445,
+    "new_rom_starts": 892,
+    "trace_detail_discarded": 478696,
+    "aggregate_dropped": 0
+  },
+  {
+    "milestone": "flight",
+    "status": "visited",
+    "route": "Restore land. Reset trace evidence. Reassert entire port 1 buttons per segment. + frames untraced, - frames traced, capacity zero. +250[] -6[a b left] +58[a b] -4[start] +15[]",
+    "result": "Mothership, energy, lives and score appear. Pause input tested.",
+    "evidence": [
+      "d1/flight.json",
+      "d1/flight.ppm"
+    ],
+    "artificial": false,
+    "unique_rom_starts": 2908,
+    "new_rom_starts": 1912,
+    "trace_detail_discarded": 676739,
+    "aggregate_dropped": 0
+  },
+  {
+    "milestone": "pod",
+    "status": "visited",
+    "route": "Restore flight. Reset trace evidence. Reassert entire port 1 buttons per segment. + frames untraced, - frames traced, capacity zero. +3[start] +86[a b left] -4[up a b] +110[a right] -5[b down]",
+    "result": "Pod in flight above mothership after resuming, directional changes and fire.",
+    "evidence": [
+      "d1/pod.json",
+      "d1/pod.ppm"
+    ],
+    "artificial": false,
+    "unique_rom_starts": 3832,
+    "new_rom_starts": 1574,
+    "trace_detail_discarded": 803141,
+    "aggregate_dropped": 0
+  },
+  {
+    "milestone": "password",
+    "status": "visited",
+    "route": "Restore f1496. Reset trace evidence. Reassert entire port 1 buttons per segment. + frames untraced, - frames traced, capacity zero. +3[select] +5[] -3[start] +98[] -4[up] +3[] -3[right]",
+    "result": "Select and Start open Continue. Up changes A to Z and Right moves cursor.",
+    "evidence": [
+      "d1/password.json",
+      "d1/password.ppm"
+    ],
+    "artificial": false,
+    "unique_rom_starts": 945,
+    "new_rom_starts": 122,
+    "trace_detail_discarded": 831771,
+    "aggregate_dropped": 0
+  },
+  {
+    "milestone": "late",
+    "status": "visited",
+    "route": "Restore begin. Write RAM $003B=$0B. Write RAM $00EA=$03. Reset trace evidence. Reassert entire port 1 buttons per segment. + frames untraced, - frames traced, capacity zero. -5[start] +220[] +220[] -6[a b right]",
+    "result": "Planet 12 index accepted during landing. Black loading screen, pending terrain.",
+    "evidence": [
+      "d1/late.json",
+      "d1/late.ppm"
+    ],
+    "artificial": true,
+    "unique_rom_starts": 1505,
+    "new_rom_starts": 41,
+    "trace_detail_discarded": 577166,
+    "aggregate_dropped": 0
+  },
+  {
+    "milestone": "latefly",
+    "status": "visited",
+    "route": "Restore late. Reset trace evidence. Reassert entire port 1 buttons per segment. + frames untraced, - frames traced, capacity zero. +248[] -5[a b right] +66[a b] -5[a left]",
+    "result": "Later flight HUD with distinct blue terrain, controls exercised.",
+    "evidence": [
+      "d1/latefly.json",
+      "d1/latefly.ppm"
+    ],
+    "artificial": true,
+    "unique_rom_starts": 3549,
+    "new_rom_starts": 215,
+    "trace_detail_discarded": 714153,
+    "aggregate_dropped": 0
+  },
+  {
+    "milestone": "final",
+    "status": "attempted",
+    "route": "Restore idle. From latefly run 1 operation while still holding A Left (idle). Operation budgets 100 then 40000 each, timeout_ms 5000. Window 0 PC $9570 stack FF. Write RAM $00DE=$FF,$F0. Set PC $9398. Reset trace evidence. Reassert entire port 1 buttons per segment. + frames untraced, - frames traced, capacity zero. -5[] +210[] -4[a b right]",
+    "result": "Attempt from frame edge interrupted, $3B unchanged. Superseded by final2.",
+    "evidence": [
+      "d1/final.json",
+      "d1/final.ppm"
+    ],
+    "artificial": true,
+    "unique_rom_starts": 3394,
+    "new_rom_starts": 200,
+    "trace_detail_discarded": 664065,
+    "aggregate_dropped": 0
+  },
+  {
+    "milestone": "final2",
+    "status": "visited",
+    "route": "Restore idle3. From latefly run 1 operation while still holding A Left (idle). Then 5000 and 3780 operations (idle3) with same buttons. Operation budgets 100 then 40000 each, timeout_ms 5000. Window 0 PC $9570 stack FF. Write RAM $00DE=$FF,$F0. Set PC $9398. Reset trace evidence. Reassert entire port 1 buttons per segment. + frames untraced, - frames traced, capacity zero. -4[] +210[] -3[a b]",
+    "result": "All-parts check accepted. $3B becomes $1A, side-scrolling golden ship and yellow hills.",
+    "evidence": [
+      "d1/final2.json",
+      "d1/final2.ppm"
+    ],
+    "artificial": true,
+    "unique_rom_starts": 3589,
+    "new_rom_starts": 538,
+    "trace_detail_discarded": 418007,
+    "aggregate_dropped": 0
+  },
+  {
+    "milestone": "shooter",
+    "status": "visited",
+    "route": "Restore final2. Reset trace evidence. Reassert entire port 1 buttons per segment. + frames untraced, - frames traced, capacity zero. +216[a b right] -6[a b up] +90[b] -5[a down]",
+    "result": "Final shooting and movement input, then Game Over. No boss kill demonstrated.",
+    "evidence": [
+      "d1/shooter.json",
+      "d1/shooter.ppm"
+    ],
+    "artificial": true,
+    "unique_rom_starts": 759,
+    "new_rom_starts": 92,
+    "trace_detail_discarded": 992821,
+    "aggregate_dropped": 0
+  },
+  {
+    "milestone": "boss",
+    "status": "visited",
+    "route": "Restore idle3. From latefly run 1 operation while still holding A Left (idle). Then 5000 and 3780 operations (idle3) with same buttons. Operation budgets 100 then 40000 each, timeout_ms 5000. Window 0 PC $9570 stack FF. Write RAM $00DB=$07. Write RAM $003B=$1A. Write RAM $009A=$80. Set PC $9398. Reset trace evidence. Reassert entire port 1 buttons per segment. + frames untraced, - frames traced, capacity zero. -6[] +103[] -7[a b right]",
+    "result": "Final outcome selector 7 bypasses combat and initializes seated pilot scene, actor $031A=$26. Filename refers to shortcut, not an observed boss fight.",
+    "evidence": [
+      "d1/boss.json",
+      "d1/boss.ppm"
+    ],
+    "artificial": true,
+    "unique_rom_starts": 794,
+    "new_rom_starts": 165,
+    "trace_detail_discarded": 876248,
+    "aggregate_dropped": 0
+  },
+  {
+    "milestone": "roll",
+    "status": "visited",
+    "route": "Restore boss. Write RAM $031A=$00. Reset trace evidence. Reassert entire port 1 buttons per segment. + frames untraced, - frames traced, capacity zero. -5[] +282[] -3[a]",
+    "result": "Clearing first ending actor advances to staff credits beneath Federation logo.",
+    "evidence": [
+      "d1/roll.json",
+      "d1/roll.ppm"
+    ],
+    "artificial": true,
+    "unique_rom_starts": 1188,
+    "new_rom_starts": 150,
+    "trace_detail_discarded": 542687,
+    "aggregate_dropped": 0
+  },
+  {
+    "milestone": "bonus",
+    "status": "visited",
+    "route": "Restore idle3. From latefly run 1 operation while still holding A Left (idle). Then 5000 and 3780 operations (idle3) with same buttons. Operation budgets 100 then 40000 each, timeout_ms 5000. Window 0 PC $9570 stack FF. Write RAM $003F=$07. Set PC $95C6. Reset trace evidence. Reassert entire port 1 buttons per segment. + frames untraced, - frames traced, capacity zero. -4[] +112[] -7[a left b] +58[a] -4[b right]",
+    "result": "State 7 from $A382 at bonus transition, warp-like pillar course, craft and timer.",
+    "evidence": [
+      "d1/bonus.json",
+      "d1/bonus.ppm"
+    ],
+    "artificial": true,
+    "unique_rom_starts": 1816,
+    "new_rom_starts": 489,
+    "trace_detail_discarded": 1126320,
+    "aggregate_dropped": 0
+  },
+  {
+    "milestone": "shop",
+    "status": "visited",
+    "route": "Restore idle3. From latefly run 1 operation while still holding A Left (idle). Then 5000 and 3780 operations (idle3) with same buttons. Operation budgets 100 then 40000 each, timeout_ms 5000. Window 0 PC $9570 stack FF. Write RAM $003B=$05. Write RAM $009A=$00. Write RAM $00EA=$01. Set PC $8761. Reset trace evidence. Reassert entire port 1 buttons per segment. + frames untraced, - frames traced, capacity zero. -6[] +170[] -6[left a] +48[] -3[start]",
+    "result": "Mid-game stage initialization routes to Interstellar Marketing, equipment and price display. Left/A then Start tested.",
+    "evidence": [
+      "d1/shop.json",
+      "d1/shop.ppm"
+    ],
+    "artificial": true,
+    "unique_rom_starts": 1599,
+    "new_rom_starts": 667,
+    "trace_detail_discarded": 872223,
+    "aggregate_dropped": 0
+  },
+  {
+    "milestone": "Boss combat and conventional victory",
+    "status": "deferred",
+    "route": "Final shooter reached, then Game Over. Used $DB=7 transition to test finale separately.",
+    "result": "No separate boss fight confirmed. Resolve final objective conditions before trying longer survival.",
+    "evidence": [
+      "d1/shooter.ppm",
+      "d1/boss.ppm"
+    ]
+  },
+  {
+    "milestone": "r1-enter",
+    "status": "visited",
+    "artificial": true,
+    "route": "Replay from d1/f1496.snap per linked script via begin, late, latefly, idle3, final2 without tracing setup. Save before each patch. From final2 W0 [0,1,2,3] patch RAM $00E0=19. Clear trace. Negative frames traced capacity zero. Port 1 -5[a b] +8[left a] -4[a]",
+    "budget": "40000 operations/frame, timeout_ms 90000 per segment. idle3 operation budgets as final2.",
+    "result": "Mode C0 and W0 AC14, early B4 still present.",
+    "evidence": [
+      "redirect/r1-switch/encounter.py",
+      "redirect/r1-switch/replay.txt",
+      "redirect/r1-switch/enter.json",
+      "redirect/r1-switch/enter.ppm",
+      "redirect/r1-switch/review.md"
+    ],
+    "unique_rom_starts": 3591,
+    "new_rom_starts": 231,
+    "aggregate_dropped": 0,
+    "trace_detail_discarded": 799090
+  },
+  {
+    "milestone": "r1-finish",
+    "status": "attempted",
+    "artificial": true,
+    "route": "Replay from d1/f1496.snap per linked script via begin, late, latefly, idle3, final2 without tracing setup. Save before each patch. From enter W0 [0,1,2,3] patch RAM $032E=0000000000. Clear trace. Negative frames traced capacity zero. Port 1 +12[a] -5[] +18[] -3[] +65[]",
+    "budget": "40000 operations/frame, timeout_ms 90000 per segment. idle3 operation budgets as final2.",
+    "result": "Clearing slots alone left B4 active again. DB remained 0.",
+    "evidence": [
+      "redirect/r1-switch/encounter.py",
+      "redirect/r1-switch/replay.txt",
+      "redirect/r1-switch/finish.json",
+      "redirect/r1-switch/finish.ppm",
+      "redirect/r1-switch/review.md"
+    ],
+    "unique_rom_starts": 2813,
+    "new_rom_starts": 32,
+    "aggregate_dropped": 0,
+    "trace_detail_discarded": 709976
+  },
+  {
+    "milestone": "r1-group",
+    "status": "attempted",
+    "artificial": true,
+    "route": "Replay from d1/f1496.snap per linked script via begin, late, latefly, idle3, final2 without tracing setup. Save before each patch. From final2 W0 [0,1,2,3] patch RAM $00E0=18, $004C=001a2002, $032E=0000000000000000, $0200=17, $021F=1a, $025D=7b, $027C=02. Clear trace. Negative frames traced capacity zero. Port 1 -5[a b] +12[left a] -4[a] +19[a right] -3[a up]",
+    "budget": "40000 operations/frame, timeout_ms 90000 per segment. idle3 operation budgets as final2.",
+    "result": "Camera overshot 1A00. No group arrived and mode remained 80.",
+    "evidence": [
+      "redirect/r1-switch/group.py",
+      "redirect/r1-switch/group.txt",
+      "redirect/r1-switch/group.json",
+      "redirect/r1-switch/group.ppm",
+      "redirect/r1-switch/review.md"
+    ],
+    "unique_rom_starts": 3042,
+    "new_rom_starts": 33,
+    "aggregate_dropped": 0,
+    "trace_detail_discarded": 1071375
+  },
+  {
+    "milestone": "r1-approach",
+    "status": "visited",
+    "artificial": true,
+    "route": "Replay from d1/f1496.snap per linked script via begin, late, latefly, idle3, final2 without tracing setup. Save before each patch. From final2 W0 [0,1,2,3] patch RAM $00E0=18, $004C=90192002, $032E=0000000000000000, $0200=a7, $021F=19, $025D=7b, $027C=02. Clear trace. Negative frames traced capacity zero. Port 1 -5[a b] +97[a] -4[a] +18[a right] -3[a up]",
+    "budget": "40000 operations/frame, timeout_ms 90000 per segment. idle3 operation budgets as final2.",
+    "result": "Two B7 actors with indices 0 and 4. Firing and direction inputs. W7 C063 and W0 AC14 sampled. Mode C0.",
+    "evidence": [
+      "redirect/r1-switch/approach.py",
+      "redirect/r1-switch/approach.txt",
+      "redirect/r1-switch/approach.json",
+      "redirect/r1-switch/approach.ppm",
+      "redirect/r1-switch/review.md"
+    ],
+    "unique_rom_starts": 3475,
+    "new_rom_starts": 203,
+    "aggregate_dropped": 0,
+    "trace_detail_discarded": 1070205
+  },
+  {
+    "milestone": "r1-win",
+    "status": "visited",
+    "artificial": true,
+    "route": "Replay from d1/f1496.snap per linked script via begin, late, latefly, idle3, final2 without tracing setup. Save before each patch. From approach W0 [0,1,2,3] patch RAM $032E=0000000000, $0460=0000000000. Clear trace. Negative frames traced capacity zero. Port 1 +4[] -7[] +88[] -3[a]",
+    "budget": "40000 operations/frame, timeout_ms 90000 per segment. idle3 operation budgets as final2.",
+    "result": "Assisted final encounter completion. W0 AC20 and AC45 sampled. DB reached 7 through the game check. No ordinary victory claimed.",
+    "evidence": [
+      "redirect/r1-switch/approach.py",
+      "redirect/r1-switch/approach.txt",
+      "redirect/r1-switch/win.json",
+      "redirect/r1-switch/win.ppm",
+      "redirect/r1-switch/review.md"
+    ],
+    "unique_rom_starts": 3005,
+    "new_rom_starts": 77,
+    "aggregate_dropped": 0,
+    "trace_detail_discarded": 774158
+  }
+]

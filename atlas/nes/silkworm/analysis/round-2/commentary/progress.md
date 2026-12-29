@@ -1,0 +1,9 @@
+# Round 2 · pass-002 commentary and editorial review complete
+
+Preserved the [full Round 1 commentary](../analysis/round-1/commentary/) before preparing the changed baseline. Compared both generated listings, assets, physical spans and bank views. The frozen map and state match pass-002. [Inventory](review.json) covers all 950 entries and 1387 units, including overlapping execution within FinishFinalBoss. Reviewed all 688 code, 226 data, 32 image and one text entries, plus the three explained unknown intervals. No classified source or editorial work deferred.
+
+The [source](source/game.asm) retains valid prior prose and review, names ten newly classified ranges and explains R1-01 through R1-06. ContinueOverlay at line 632 replaces the Y conversion. EndingFadeSuffix at 7156 has a displaced back edge. JeepDrawPrefix at 9615 branches within the fragment and jumps into the intact renderer. PanelFadeStores at 9726 sits between clipped operands and opcodes. ShiftedModeHigh at 17639 accounts for the page carry. FinishFinalBoss at 18231 keeps both sound stores and the formation call visible alongside the traced alternate alignment and IRQ return. The artificial jeep path ran with effective PRG slots [6,7,14,15] and entered the ending in [8,9,14,15].
+
+Checked direct operands, symbol use, source locations and inventory coverage. Consolidated repeated gate comments and named the pose pointers, strides, masks and temporary PanelJeepY alias. Rechecked the [remaining boundaries](uncertainties.md) and prior consumer analysis. No new leads. Four bytes of 262160 remain structurally unknown, separate from completed readability.
+
+[Fresh verification](verification.json) and [final audit](audit.json) both passed byte-identically against the unchanged input. The audit refreshed the [reading copy](reading-after.asm). Preserve source and local assets for reproduction.

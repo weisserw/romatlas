@@ -1,0 +1,9 @@
+# Gameplay research
+
+No research performed yet. Follow workflow.md's Game familiarization section. Record source URLs, version uncertainty, actionable routes and local confirmation separately.
+
+## Round 1
+
+Sesame Street 1-2-3, NES-H3-USA. Coordinator matched PRG/CHR CRCs 0847C623 and 0E03CD95 against https://nescartdb.com/profile/view/471/sesame-street-123 . The local opening credits say 1988. Catalog release year 1989, exact manufacturing revision unverified. US manual https://www.digitpress.com/library/manuals/nes/Sesame%20Street%20-%20123.pdf and alternate scan https://www.gamingalexandria.com/highquality/NES/Sesame%20Street%20123/Sesame%20Street%20123%20Manual%20-%20Original.pdf suggest directional menu selection, Start or Select to enter and to return within Astro, action buttons for matching. Search excerpts used as route hypotheses. See scenarios.json and ../traces/r1 for local tests.
+
+Wait through copyright. At frame 354 Start chooses Ernie. Down then wait for movement before Start chooses Astro. With insufficient delay Start led back through copyright. Ernie Up on the first entry advanced the wand to the first matching game. Astro Start returned from How Many Zips to its menu. Ernie's menu pairs instructions and six increasingly involved shape or color games. Astro offers five counting and arithmetic activities. Cursor RAM edits select late activities during normal menu dispatch. Hardest figure and Sum Up, Sum Down screens confirmed, including action tests. No campaign, password, boss or global credits ending identified from menus or dispatch. Individual rounds have endings. Astro $BB23 advances progress and the last vector enters $CA83, then $CAA4 resets the stack and dispatches via $87. The first game's reward runs the $F61C flight script twice and delays before returning to the menu. A branch into this completion path produced a flying Grover. We did not demonstrate winning naturally.

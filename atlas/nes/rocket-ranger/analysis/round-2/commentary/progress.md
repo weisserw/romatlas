@@ -1,0 +1,7 @@
+# Round 2 commentary • pass-002
+
+Current-source readability complete. [Inventory](review.json) covers 925 physical entries, 646 code fragments and 1,013 reviewed units. Each entry points to its source boundary and each unit to its label or introduction. The [assembly](source/game.asm) has 11,822 instructions and [719 equates](source/symbols.inc). No classified work deferred. Classification remains incomplete at 262,156 of 262,160 bytes.
+
+Preserved the [entire prior phase](../analysis/round-1/commentary/). Both baseline hashes changed. The two frozen listings differ only where nine bytes became code. [Carry record](../analysis/r2/carry.py) checks physical extents, image identity, execution views and phase evidence before reusing prior reviews. Rechecked the raid join, parallel story exit, adjacent six constants and four unknown boundaries. Updated mode, cue, timer and fuel operands across the listing. Cue names describe use sites. The same sound can serve several events.
+
+[Configured verification](verification.json) rebuilt byte-identically against input/game.nes. [Reading copy](reading-after.asm) refreshed. See [remaining uncertainties](uncertainties.md). [Final editorial audit](audit.json) passed on pass-002. Checked all physical boundaries and unit introductions. The first audit rejected redundant source/ prefixes, so all 1,938 inventory paths now resolve relative to the source root. Clarified that zero also enters the airship flash path. The final audit rebuilt byte-identically and refreshed the reading copy. Four single bytes remain unresolved.

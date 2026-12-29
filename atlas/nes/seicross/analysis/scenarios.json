@@ -1,0 +1,4291 @@
+{
+ "note": "Frame counts, pokes and buttons are exact in the scripts; boots are deterministic. artificial_ram=true means observed execution is not natural reachability.",
+ "progression": [
+  {
+   "milestone": "Boot and title",
+   "route": "cold boot, 60 frames",
+   "result": "title screen",
+   "status": "visited",
+   "artificial_ram": false,
+   "evidence": {
+    "script": "analysis/tools/scenarios/p1.py",
+    "capture": "analysis/captures/p1.png",
+    "coverage": "analysis/coverage/p1.json",
+    "windows": [
+     "boot",
+     "title"
+    ]
+   }
+  },
+  {
+   "milestone": "Attract demo",
+   "route": "no input for ~560 frames after title",
+   "result": "demo plays from AttractInputScript ($0502=1)",
+   "status": "visited",
+   "artificial_ram": false,
+   "evidence": {
+    "script": "analysis/tools/scenarios/p1.py",
+    "capture": "analysis/captures/p1.png",
+    "coverage": "analysis/coverage/p1.json",
+    "windows": [
+     "attract_demo"
+    ]
+   }
+  },
+  {
+   "milestone": "Title debug/cheat menu",
+   "route": "P2 A+B+Left held; P1 Up/Down set $0501, B selects stage $063D, A selects half $063C/$063F; Start with P1 A held applies them",
+   "result": "$0501=$22 gives invincibility; natural controller input",
+   "status": "visited",
+   "artificial_ram": false,
+   "evidence": {
+    "script": "analysis/tools/scenarios/p1.py",
+    "capture": "analysis/captures/p1.png",
+    "coverage": "analysis/coverage/p1.json",
+    "windows": [
+     "surface1"
+    ]
+   }
+  },
+  {
+   "milestone": "Two-player game",
+   "route": "Select, 30 frames, Start; then $78=0 for P1 death",
+   "result": "P2 START/turn switch and P2 controller play",
+   "status": "visited",
+   "artificial_ram": true,
+   "evidence": {
+    "script": "analysis/tools/scenarios/p4.py",
+    "capture": "analysis/captures/p4.png",
+    "coverage": "analysis/coverage/p4.json",
+    "windows": [
+     "two_player_switch",
+     "two_player_p2_play"
+    ]
+   }
+  },
+  {
+   "milestone": "Pause and resume",
+   "route": "Start in play, Start again",
+   "result": "PAUSE sprites, resume",
+   "status": "visited",
+   "artificial_ram": false,
+   "evidence": {
+    "script": "analysis/tools/scenarios/p2.py",
+    "capture": "analysis/captures/p2.png",
+    "coverage": "analysis/coverage/p2.json",
+    "windows": [
+     "pause",
+     "unpause"
+    ]
+   }
+  },
+  {
+   "milestone": "Weapon/upgrade states",
+   "route": "$05=1,2,3 then B fire",
+   "result": "all four shot forms",
+   "status": "visited",
+   "artificial_ram": true,
+   "evidence": {
+    "script": "analysis/tools/scenarios/p2.py",
+    "capture": "analysis/captures/p2.png",
+    "coverage": "analysis/coverage/p2.json",
+    "windows": [
+     "weapon1",
+     "weapon2",
+     "weapon3"
+    ]
+   }
+  },
+  {
+   "milestone": "Areas 1-3, fast and slow halves",
+   "route": "play.py begin(): boot 60 frames; P2 hold A+B+Left; P1 Up,Up,Down,Down (3 frames on/off) -> $0501=$22 invincible; Start+A 4 frames; 100 frames. goto(stage,half,hi): $061D,$061C,$061E=$F0,$061F=hi (4k-1),$061B=0; 330 frames",
+   "result": "all six stages displayed and exercised",
+   "status": "visited",
+   "artificial_ram": true,
+   "evidence": {
+    "script": "analysis/tools/scenarios/p1.py",
+    "capture": "analysis/captures/p1.png",
+    "coverage": "analysis/coverage/p1.json",
+    "windows": [
+     "surface1",
+     "s1_surf_1b",
+     "s1_surf_43",
+     "s1_under_1b",
+     "s1_under_43",
+     "s2_surf_1b",
+     "s2_surf_43",
+     "s2_under_1b",
+     "s2_under_43",
+     "s3_surf_1b",
+     "s3_surf_43",
+     "s3_under_1b",
+     "s3_under_43"
+    ]
+   }
+  },
+  {
+   "milestone": "End of a fast stage and bonus tally",
+   "route": "play.py begin(): boot 60 frames; P2 hold A+B+Left; P1 Up,Up,Down,Down (3 frames on/off) -> $0501=$22 invincible; Start+A 4 frames; 100 frames. goto(0,0,$3B), $64=3",
+   "result": "STOP line, exit door, BONUS POINT tally, switch to slow half",
+   "status": "visited",
+   "artificial_ram": true,
+   "evidence": {
+    "script": "analysis/tools/scenarios/p2.py",
+    "capture": "analysis/captures/p2.png",
+    "coverage": "analysis/coverage/p2.json",
+    "windows": [
+     "st1_mid_boss_surface+150",
+     "st1_mid_boss_surface+300",
+     "st1_mid_boss_surface+450",
+     "st1_mid_boss_surface+600",
+     "st1_mid_boss_surface+750",
+     "st1_mid_boss_surface+900",
+     "st1_mid_boss_surface+1050",
+     "st1_mid_boss_surface+1200",
+     "st1_mid_boss_surface+1350"
+    ]
+   }
+  },
+  {
+   "milestone": "Dinosaur tanks at stage end",
+   "route": "play.py begin(): boot 60 frames; P2 hold A+B+Left; P1 Up,Up,Down,Down (3 frames on/off) -> $0501=$22 invincible; Start+A 4 frames; 100 frames. goto(2,0,$67)",
+   "result": "dinosaurs scroll in and act (mechanical dinosaur, type $57)",
+   "status": "visited",
+   "artificial_ram": true,
+   "evidence": {
+    "script": "analysis/tools/scenarios/p3.py",
+    "capture": "analysis/captures/p3.png",
+    "coverage": "analysis/coverage/p3.json",
+    "windows": [
+     "st3_end_boss_loop+150",
+     "st3_end_boss_loop+300",
+     "st3_end_boss_loop+450",
+     "st3_end_boss_loop+600",
+     "st3_end_boss_loop+750",
+     "st3_end_boss_loop+900",
+     "st3_end_boss_loop+1050"
+    ]
+   }
+  },
+  {
+   "milestone": "Area transition 1 to 2",
+   "route": "play.py begin(): boot 60 frames; P2 hold A+B+Left; P1 Up,Up,Down,Down (3 frames on/off) -> $0501=$22 invincible; Start+A 4 frames; 100 frames. goto(0,1,$67)",
+   "result": "$061D 0->1, position wraps",
+   "status": "visited",
+   "artificial_ram": true,
+   "evidence": {
+    "script": "analysis/tools/scenarios/p3.py",
+    "capture": "analysis/captures/p3.png",
+    "coverage": "analysis/coverage/p3.json",
+    "windows": [
+     "st1_end_boss_underground+150",
+     "st1_end_boss_underground+300",
+     "st1_end_boss_underground+450",
+     "st1_end_boss_underground+600",
+     "st1_end_boss_underground+750",
+     "st1_end_boss_underground+900",
+     "st1_end_boss_underground+1050"
+    ]
+   }
+  },
+  {
+   "milestone": "Object mechanics",
+   "route": "area 1 slow $4C snapshot; objects of every handled type placed in slots 10-13, plain and hit",
+   "result": "handlers, explosions, scores, drops",
+   "status": "visited",
+   "artificial_ram": true,
+   "evidence": {
+    "script": "analysis/tools/scenarios/p4.py",
+    "capture": "analysis/captures/p4.png",
+    "coverage": "analysis/coverage/p4.json",
+    "windows": [
+     "objects_04_plain",
+     "objects_08_plain",
+     "objects_10_plain",
+     "objects_1b_plain",
+     "objects_21_plain",
+     "objects_41_plain",
+     "objects_45_plain",
+     "objects_49_plain",
+     "objects_4d_plain",
+     "objects_51_plain",
+     "objects_55_plain",
+     "objects_59_plain",
+     "objects_5f_plain",
+     "objects_04_hit",
+     "objects_08_hit",
+     "objects_10_hit",
+     "objects_1b_hit",
+     "objects_21_hit",
+     "objects_41_hit",
+     "objects_45_hit",
+     "objects_49_hit",
+     "objects_4d_hit",
+     "objects_51_hit",
+     "objects_55_hit",
+     "objects_59_hit",
+     "objects_5f_hit"
+    ]
+   }
+  },
+  {
+   "milestone": "Death, game over, title",
+   "route": "lives $0615=0, energy $78=0 after intro",
+   "result": "explosion, GAME OVER, return to title",
+   "status": "visited",
+   "artificial_ram": true,
+   "evidence": {
+    "script": "analysis/tools/scenarios/p4.py",
+    "capture": "analysis/captures/p4.png",
+    "coverage": "analysis/coverage/p4.json",
+    "windows": [
+     "game_over+70",
+     "game_over+140",
+     "game_over+210",
+     "game_over+280",
+     "title_after_game_over"
+    ]
+   }
+  },
+  {
+   "milestone": "Continue",
+   "route": "title Start with A held",
+   "result": "resumes saved stage registers",
+   "status": "visited",
+   "artificial_ram": false,
+   "evidence": {
+    "script": "analysis/tools/scenarios/p4.py",
+    "capture": "analysis/captures/p4.png",
+    "coverage": "analysis/coverage/p4.json",
+    "windows": [
+     "continue_A_start"
+    ]
+   }
+  },
+  {
+   "milestone": "Stage 6 clear / terminal message / loop",
+   "route": "play.py begin(): boot 60 frames; P2 hold A+B+Left; P1 Up,Up,Down,Down (3 frames on/off) -> $0501=$22 invincible; Start+A 4 frames; 100 frames. goto(2,1,$67), $0503=5, $64=1; $0501=0 once $0502&$20",
+   "result": "\"GET TO PET\" message, then play loops back to stage 5 ($061D stays 2); no credits or other ending exists in code",
+   "status": "visited",
+   "artificial_ram": true,
+   "evidence": {
+    "script": "analysis/tools/scenarios/p5.py",
+    "capture": "analysis/captures/p5.png",
+    "coverage": "analysis/coverage/p5.json",
+    "windows": [
+     "stage6_clear_message"
+    ]
+   }
+  },
+  {
+   "milestone": "Eight or more cleared stages",
+   "route": "t3.py: $0503=8, goto(0,1,$5F), 1720 frames holding A",
+   "result": "$B1=2, $AE=$AD; four tanks spawn in area 1",
+   "status": "visited",
+   "artificial_ram": true,
+   "evidence": {
+    "script": "analysis/redirect/r1-behaviour/t3.py",
+    "capture": "analysis/redirect/r1-behaviour/t3-frames.png",
+    "result": "analysis/redirect/r1-behaviour/t3.json"
+   }
+  }
+ ],
+ "windows": {
+  "p1": {
+   "boot": {
+    "new_opcodes": 63,
+    "ram500": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     233,
+     148,
+     0
+    ],
+    "player": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "energy": 192,
+    "weapon": 0,
+    "phase02": 0,
+    "parts64": 0,
+    "pc_types": [],
+    "frames": 16
+   },
+   "title": {
+    "new_opcodes": 37,
+    "ram500": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     233,
+     148,
+     0
+    ],
+    "player": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "energy": 192,
+    "weapon": 0,
+    "phase02": 0,
+    "parts64": 0,
+    "pc_types": [],
+    "frames": 52
+   },
+   "attract_demo": {
+    "new_opcodes": 456,
+    "ram500": [
+     0,
+     0,
+     1,
+     0,
+     0,
+     233,
+     148,
+     0
+    ],
+    "player": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "energy": 192,
+    "weapon": 0,
+    "phase02": 0,
+    "parts64": 0,
+    "pc_types": [
+     "01",
+     "09",
+     "0a"
+    ],
+    "frames": 632
+   },
+   "two_player": {
+    "new_opcodes": 2,
+    "ram500": [
+     0,
+     0,
+     8,
+     0,
+     0,
+     233,
+     148,
+     0
+    ],
+    "player": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "energy": 192,
+    "weapon": 0,
+    "phase02": 0,
+    "parts64": 0,
+    "pc_types": [],
+    "frames": 278
+   },
+   "surface1": {
+    "new_opcodes": 25,
+    "ram500": [
+     1,
+     34,
+     2,
+     0,
+     0,
+     233,
+     148,
+     0
+    ],
+    "player": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     3,
+     0,
+     0,
+     3,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "energy": 192,
+    "weapon": 0,
+    "phase02": 0,
+    "parts64": 0,
+    "pc_types": [
+     "01",
+     "09",
+     "0a"
+    ],
+    "frames": 221
+   },
+   "s1_surf_1b": {
+    "new_opcodes": 636,
+    "ram500": [
+     1,
+     34,
+     2,
+     0,
+     0,
+     233,
+     148,
+     0
+    ],
+    "player": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     2,
+     0,
+     0,
+     3,
+     0,
+     0,
+     20,
+     0,
+     0,
+     38,
+     30
+    ],
+    "energy": 239,
+    "weapon": 0,
+    "phase02": 0,
+    "parts64": 0,
+    "pc_types": [
+     "01",
+     "40",
+     "41",
+     "42",
+     "56"
+    ],
+    "frames": 533
+   },
+   "s1_surf_43": {
+    "new_opcodes": 136,
+    "ram500": [
+     1,
+     34,
+     2,
+     0,
+     0,
+     233,
+     148,
+     0
+    ],
+    "player": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     2,
+     0,
+     0,
+     3,
+     0,
+     0,
+     24,
+     0,
+     0,
+     38,
+     70
+    ],
+    "energy": 191,
+    "weapon": 0,
+    "phase02": 0,
+    "parts64": 0,
+    "pc_types": [
+     "01",
+     "06",
+     "43"
+    ],
+    "frames": 533
+   },
+   "s1_under_1b": {
+    "new_opcodes": 53,
+    "ram500": [
+     1,
+     34,
+     2,
+     0,
+     0,
+     233,
+     148,
+     0
+    ],
+    "player": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     2,
+     0,
+     0,
+     3,
+     0,
+     0,
+     8,
+     1,
+     0,
+     11,
+     29
+    ],
+    "energy": 191,
+    "weapon": 0,
+    "phase02": 0,
+    "parts64": 0,
+    "pc_types": [
+     "01",
+     "41",
+     "42"
+    ],
+    "frames": 533
+   },
+   "s1_under_43": {
+    "new_opcodes": 205,
+    "ram500": [
+     1,
+     34,
+     2,
+     0,
+     0,
+     233,
+     148,
+     0
+    ],
+    "player": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     2,
+     0,
+     0,
+     3,
+     0,
+     0,
+     8,
+     1,
+     0,
+     11,
+     69
+    ],
+    "energy": 191,
+    "weapon": 0,
+    "phase02": 0,
+    "parts64": 0,
+    "pc_types": [
+     "01",
+     "1b",
+     "4d"
+    ],
+    "frames": 533
+   },
+   "s2_surf_1b": {
+    "new_opcodes": 82,
+    "ram500": [
+     1,
+     34,
+     2,
+     0,
+     0,
+     233,
+     148,
+     0
+    ],
+    "player": [
+     1,
+     0,
+     0,
+     0,
+     0,
+     2,
+     0,
+     0,
+     3,
+     0,
+     0,
+     28,
+     0,
+     1,
+     38,
+     30
+    ],
+    "energy": 191,
+    "weapon": 0,
+    "phase02": 0,
+    "parts64": 1,
+    "pc_types": [
+     "01",
+     "06",
+     "07",
+     "40",
+     "41",
+     "42",
+     "56"
+    ],
+    "frames": 533
+   },
+   "s2_surf_43": {
+    "new_opcodes": 62,
+    "ram500": [
+     1,
+     34,
+     2,
+     0,
+     0,
+     233,
+     148,
+     0
+    ],
+    "player": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     2,
+     0,
+     0,
+     3,
+     0,
+     0,
+     44,
+     0,
+     1,
+     38,
+     70
+    ],
+    "energy": 191,
+    "weapon": 0,
+    "phase02": 0,
+    "parts64": 0,
+    "pc_types": [
+     "01",
+     "07",
+     "1b",
+     "45",
+     "4c",
+     "56"
+    ],
+    "frames": 533
+   },
+   "s2_under_1b": {
+    "new_opcodes": 12,
+    "ram500": [
+     1,
+     34,
+     2,
+     0,
+     0,
+     233,
+     148,
+     0
+    ],
+    "player": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     2,
+     0,
+     0,
+     3,
+     0,
+     0,
+     8,
+     1,
+     1,
+     11,
+     29
+    ],
+    "energy": 191,
+    "weapon": 0,
+    "phase02": 0,
+    "parts64": 0,
+    "pc_types": [
+     "01",
+     "41",
+     "42"
+    ],
+    "frames": 533
+   },
+   "s2_under_43": {
+    "new_opcodes": 64,
+    "ram500": [
+     1,
+     34,
+     2,
+     0,
+     0,
+     233,
+     148,
+     0
+    ],
+    "player": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     2,
+     0,
+     0,
+     3,
+     0,
+     0,
+     20,
+     1,
+     1,
+     11,
+     69
+    ],
+    "energy": 191,
+    "weapon": 0,
+    "phase02": 0,
+    "parts64": 0,
+    "pc_types": [
+     "01",
+     "07",
+     "18",
+     "1b",
+     "43",
+     "4d",
+     "56"
+    ],
+    "frames": 533
+   },
+   "s3_surf_1b": {
+    "new_opcodes": 0,
+    "ram500": [
+     1,
+     34,
+     2,
+     0,
+     0,
+     233,
+     148,
+     0
+    ],
+    "player": [
+     3,
+     0,
+     0,
+     0,
+     0,
+     2,
+     0,
+     0,
+     3,
+     0,
+     0,
+     24,
+     0,
+     2,
+     38,
+     30
+    ],
+    "energy": 191,
+    "weapon": 0,
+    "phase02": 0,
+    "parts64": 0,
+    "pc_types": [
+     "01",
+     "06",
+     "07",
+     "40",
+     "41"
+    ],
+    "frames": 533
+   },
+   "s3_surf_43": {
+    "new_opcodes": 68,
+    "ram500": [
+     1,
+     34,
+     2,
+     0,
+     0,
+     233,
+     148,
+     0
+    ],
+    "player": [
+     2,
+     0,
+     0,
+     0,
+     0,
+     2,
+     0,
+     0,
+     3,
+     0,
+     0,
+     44,
+     0,
+     2,
+     38,
+     70
+    ],
+    "energy": 191,
+    "weapon": 0,
+    "phase02": 0,
+    "parts64": 0,
+    "pc_types": [
+     "01",
+     "07",
+     "16",
+     "1b",
+     "47",
+     "4d",
+     "56"
+    ],
+    "frames": 533
+   },
+   "s3_under_1b": {
+    "new_opcodes": 27,
+    "ram500": [
+     1,
+     34,
+     2,
+     0,
+     0,
+     233,
+     148,
+     0
+    ],
+    "player": [
+     3,
+     0,
+     0,
+     0,
+     0,
+     2,
+     0,
+     0,
+     3,
+     0,
+     0,
+     8,
+     1,
+     2,
+     11,
+     29
+    ],
+    "energy": 191,
+    "weapon": 0,
+    "phase02": 0,
+    "parts64": 0,
+    "pc_types": [
+     "01",
+     "41"
+    ],
+    "frames": 533
+   },
+   "s3_under_43": {
+    "new_opcodes": 0,
+    "ram500": [
+     1,
+     34,
+     2,
+     0,
+     0,
+     233,
+     148,
+     0
+    ],
+    "player": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     2,
+     0,
+     0,
+     3,
+     0,
+     0,
+     20,
+     1,
+     2,
+     11,
+     69
+    ],
+    "energy": 191,
+    "weapon": 0,
+    "phase02": 0,
+    "parts64": 0,
+    "pc_types": [
+     "01",
+     "07",
+     "1b",
+     "43",
+     "4d",
+     "56"
+    ],
+    "frames": 533
+   }
+  },
+  "p2": {
+   "two_player_p1": {
+    "new_opcodes": 480,
+    "ram500": [
+     0,
+     0,
+     10,
+     0,
+     0,
+     233,
+     148,
+     0
+    ],
+    "player": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     3,
+     0,
+     0,
+     3,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "energy": 192,
+    "weapon": 0,
+    "phase02": 0,
+    "parts64": 0,
+    "pc_types": [
+     "01",
+     "09",
+     "0a"
+    ],
+    "frames": 223
+   },
+   "two_player_p2_turn": {
+    "new_opcodes": 51,
+    "ram500": [
+     0,
+     0,
+     10,
+     0,
+     16,
+     233,
+     148,
+     0
+    ],
+    "player": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     255,
+     0,
+     0,
+     3,
+     0,
+     0,
+     12,
+     0,
+     0,
+     62,
+     0
+    ],
+    "energy": 192,
+    "weapon": 0,
+    "phase02": 0,
+    "parts64": 0,
+    "pc_types": [
+     "01",
+     "09",
+     "0a",
+     "0c"
+    ],
+    "frames": 479
+   },
+   "pause": {
+    "new_opcodes": 6,
+    "ram500": [
+     1,
+     34,
+     2,
+     0,
+     0,
+     233,
+     148,
+     0
+    ],
+    "player": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     3,
+     0,
+     0,
+     3,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "energy": 192,
+    "weapon": 0,
+    "phase02": 0,
+    "parts64": 0,
+    "pc_types": [
+     "01",
+     "09",
+     "0a"
+    ],
+    "frames": 208
+   },
+   "unpause": {
+    "new_opcodes": 0,
+    "ram500": [
+     1,
+     34,
+     2,
+     0,
+     0,
+     233,
+     148,
+     0
+    ],
+    "player": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     3,
+     0,
+     0,
+     3,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "energy": 192,
+    "weapon": 0,
+    "phase02": 0,
+    "parts64": 0,
+    "pc_types": [
+     "01",
+     "09",
+     "0a"
+    ],
+    "frames": 215
+   },
+   "weapon1": {
+    "new_opcodes": 621,
+    "ram500": [
+     1,
+     34,
+     2,
+     0,
+     0,
+     233,
+     148,
+     0
+    ],
+    "player": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     2,
+     0,
+     0,
+     3,
+     0,
+     0,
+     4,
+     1,
+     0,
+     167,
+     28
+    ],
+    "energy": 191,
+    "weapon": 1,
+    "phase02": 0,
+    "parts64": 0,
+    "pc_types": [
+     "01",
+     "42"
+    ],
+    "frames": 433
+   },
+   "weapon2": {
+    "new_opcodes": 293,
+    "ram500": [
+     1,
+     34,
+     2,
+     0,
+     0,
+     233,
+     148,
+     0
+    ],
+    "player": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     2,
+     0,
+     0,
+     3,
+     0,
+     0,
+     12,
+     0,
+     0,
+     94,
+     29
+    ],
+    "energy": 178,
+    "weapon": 2,
+    "phase02": 0,
+    "parts64": 0,
+    "pc_types": [
+     "01",
+     "02",
+     "40",
+     "41",
+     "42"
+    ],
+    "frames": 433
+   },
+   "weapon3": {
+    "new_opcodes": 25,
+    "ram500": [
+     1,
+     34,
+     2,
+     0,
+     0,
+     233,
+     148,
+     0
+    ],
+    "player": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     2,
+     0,
+     0,
+     3,
+     0,
+     0,
+     4,
+     1,
+     0,
+     167,
+     28
+    ],
+    "energy": 178,
+    "weapon": 3,
+    "phase02": 0,
+    "parts64": 0,
+    "pc_types": [
+     "01",
+     "03",
+     "42"
+    ],
+    "frames": 433
+   },
+   "st1_mid_boss_surface+150": {
+    "new_opcodes": 199,
+    "ram500": [
+     1,
+     34,
+     2,
+     0,
+     0,
+     233,
+     148,
+     0
+    ],
+    "player": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     2,
+     0,
+     0,
+     3,
+     0,
+     0,
+     4,
+     0,
+     0,
+     182,
+     60
+    ],
+    "energy": 191,
+    "weapon": 0,
+    "phase02": 0,
+    "parts64": 3,
+    "pc_types": [
+     "01",
+     "51"
+    ],
+    "frames": 349
+   },
+   "st1_mid_boss_surface+300": {
+    "new_opcodes": 124,
+    "ram500": [
+     1,
+     34,
+     2,
+     0,
+     0,
+     233,
+     148,
+     0
+    ],
+    "player": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     2,
+     0,
+     0,
+     3,
+     0,
+     0,
+     8,
+     0,
+     0,
+     242,
+     61
+    ],
+    "energy": 191,
+    "weapon": 0,
+    "phase02": 0,
+    "parts64": 3,
+    "pc_types": [
+     "01",
+     "1b",
+     "56"
+    ],
+    "frames": 507
+   },
+   "st1_mid_boss_surface+450": {
+    "new_opcodes": 12,
+    "ram500": [
+     1,
+     34,
+     2,
+     0,
+     0,
+     233,
+     148,
+     0
+    ],
+    "player": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     2,
+     0,
+     0,
+     3,
+     0,
+     0,
+     8,
+     0,
+     0,
+     46,
+     63
+    ],
+    "energy": 191,
+    "weapon": 0,
+    "phase02": 4,
+    "parts64": 3,
+    "pc_types": [
+     "01"
+    ],
+    "frames": 665
+   },
+   "st1_mid_boss_surface+600": {
+    "new_opcodes": 55,
+    "ram500": [
+     1,
+     34,
+     34,
+     0,
+     0,
+     233,
+     148,
+     0
+    ],
+    "player": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     2,
+     0,
+     0,
+     3,
+     0,
+     0,
+     0,
+     0,
+     0,
+     40,
+     64
+    ],
+    "energy": 191,
+    "weapon": 0,
+    "phase02": 8,
+    "parts64": 1,
+    "pc_types": [
+     "01",
+     "05",
+     "0b"
+    ],
+    "frames": 823
+   },
+   "st1_mid_boss_surface+750": {
+    "new_opcodes": 3,
+    "ram500": [
+     1,
+     34,
+     34,
+     0,
+     0,
+     233,
+     148,
+     0
+    ],
+    "player": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     2,
+     0,
+     0,
+     3,
+     0,
+     0,
+     0,
+     0,
+     0,
+     40,
+     64
+    ],
+    "energy": 191,
+    "weapon": 0,
+    "phase02": 8,
+    "parts64": 0,
+    "pc_types": [
+     "01",
+     "05",
+     "0b"
+    ],
+    "frames": 981
+   },
+   "st1_mid_boss_surface+900": {
+    "new_opcodes": 8,
+    "ram500": [
+     1,
+     34,
+     34,
+     0,
+     0,
+     233,
+     148,
+     0
+    ],
+    "player": [
+     0,
+     3,
+     0,
+     0,
+     0,
+     2,
+     0,
+     0,
+     3,
+     0,
+     0,
+     0,
+     0,
+     0,
+     40,
+     64
+    ],
+    "energy": 191,
+    "weapon": 0,
+    "phase02": 8,
+    "parts64": 0,
+    "pc_types": [
+     "01",
+     "05",
+     "0b"
+    ],
+    "frames": 1139
+   },
+   "st1_mid_boss_surface+1050": {
+    "new_opcodes": 25,
+    "ram500": [
+     1,
+     34,
+     2,
+     1,
+     0,
+     233,
+     148,
+     0
+    ],
+    "player": [
+     0,
+     3,
+     0,
+     0,
+     0,
+     2,
+     0,
+     0,
+     3,
+     0,
+     0,
+     12,
+     1,
+     0,
+     112,
+     64
+    ],
+    "energy": 191,
+    "weapon": 0,
+    "phase02": 0,
+    "parts64": 0,
+    "pc_types": [
+     "01",
+     "05",
+     "43",
+     "51"
+    ],
+    "frames": 1297
+   },
+   "st1_mid_boss_surface+1200": {
+    "new_opcodes": 54,
+    "ram500": [
+     1,
+     34,
+     2,
+     1,
+     0,
+     233,
+     148,
+     0
+    ],
+    "player": [
+     0,
+     3,
+     0,
+     0,
+     0,
+     2,
+     0,
+     0,
+     3,
+     0,
+     0,
+     16,
+     1,
+     0,
+     14,
+     65
+    ],
+    "energy": 191,
+    "weapon": 0,
+    "phase02": 0,
+    "parts64": 0,
+    "pc_types": [
+     "01",
+     "07",
+     "1b",
+     "43",
+     "51"
+    ],
+    "frames": 1455
+   },
+   "st1_mid_boss_surface+1350": {
+    "new_opcodes": 14,
+    "ram500": [
+     1,
+     34,
+     2,
+     1,
+     0,
+     233,
+     148,
+     0
+    ],
+    "player": [
+     0,
+     3,
+     0,
+     0,
+     0,
+     2,
+     0,
+     0,
+     3,
+     0,
+     0,
+     28,
+     1,
+     0,
+     172,
+     65
+    ],
+    "energy": 191,
+    "weapon": 0,
+    "phase02": 0,
+    "parts64": 0,
+    "pc_types": [
+     "01",
+     "06",
+     "07"
+    ],
+    "frames": 1613
+   }
+  },
+  "p3": {
+   "st1_end_boss_underground+150": {
+    "new_opcodes": 832,
+    "ram500": [
+     1,
+     34,
+     2,
+     0,
+     0,
+     233,
+     148,
+     0
+    ],
+    "player": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     2,
+     0,
+     0,
+     3,
+     0,
+     0,
+     0,
+     1,
+     0,
+     83,
+     104
+    ],
+    "energy": 191,
+    "weapon": 0,
+    "phase02": 0,
+    "parts64": 0,
+    "pc_types": [
+     "01",
+     "0a"
+    ],
+    "frames": 349
+   },
+   "st1_end_boss_underground+300": {
+    "new_opcodes": 208,
+    "ram500": [
+     1,
+     34,
+     2,
+     0,
+     0,
+     233,
+     148,
+     0
+    ],
+    "player": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     2,
+     0,
+     0,
+     3,
+     0,
+     0,
+     4,
+     1,
+     0,
+     241,
+     104
+    ],
+    "energy": 191,
+    "weapon": 0,
+    "phase02": 0,
+    "parts64": 0,
+    "pc_types": [
+     "01",
+     "07"
+    ],
+    "frames": 507
+   },
+   "st1_end_boss_underground+450": {
+    "new_opcodes": 53,
+    "ram500": [
+     1,
+     34,
+     2,
+     0,
+     0,
+     233,
+     148,
+     0
+    ],
+    "player": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     2,
+     0,
+     0,
+     3,
+     0,
+     0,
+     12,
+     1,
+     0,
+     143,
+     105
+    ],
+    "energy": 191,
+    "weapon": 0,
+    "phase02": 0,
+    "parts64": 0,
+    "pc_types": [
+     "01",
+     "06",
+     "07"
+    ],
+    "frames": 665
+   },
+   "st1_end_boss_underground+600": {
+    "new_opcodes": 23,
+    "ram500": [
+     1,
+     34,
+     2,
+     0,
+     0,
+     233,
+     148,
+     0
+    ],
+    "player": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     2,
+     0,
+     0,
+     3,
+     0,
+     0,
+     20,
+     1,
+     0,
+     45,
+     106
+    ],
+    "energy": 191,
+    "weapon": 0,
+    "phase02": 0,
+    "parts64": 0,
+    "pc_types": [
+     "01",
+     "06",
+     "07"
+    ],
+    "frames": 823
+   },
+   "st1_end_boss_underground+750": {
+    "new_opcodes": 0,
+    "ram500": [
+     1,
+     34,
+     2,
+     0,
+     0,
+     233,
+     148,
+     0
+    ],
+    "player": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     2,
+     0,
+     0,
+     3,
+     0,
+     0,
+     20,
+     1,
+     0,
+     203,
+     106
+    ],
+    "energy": 191,
+    "weapon": 0,
+    "phase02": 3,
+    "parts64": 0,
+    "pc_types": [
+     "01",
+     "06"
+    ],
+    "frames": 981
+   },
+   "st1_end_boss_underground+900": {
+    "new_opcodes": 41,
+    "ram500": [
+     1,
+     34,
+     2,
+     0,
+     0,
+     233,
+     148,
+     0
+    ],
+    "player": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     2,
+     0,
+     0,
+     3,
+     0,
+     0,
+     20,
+     1,
+     0,
+     105,
+     107
+    ],
+    "energy": 191,
+    "weapon": 0,
+    "phase02": 5,
+    "parts64": 0,
+    "pc_types": [
+     "01"
+    ],
+    "frames": 1139
+   },
+   "st1_end_boss_underground+1050": {
+    "new_opcodes": 22,
+    "ram500": [
+     1,
+     34,
+     2,
+     0,
+     0,
+     233,
+     148,
+     0
+    ],
+    "player": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     2,
+     0,
+     0,
+     3,
+     0,
+     0,
+     0,
+     1,
+     1,
+     7,
+     0
+    ],
+    "energy": 191,
+    "weapon": 0,
+    "phase02": 8,
+    "parts64": 0,
+    "pc_types": [
+     "01",
+     "05"
+    ],
+    "frames": 1297
+   },
+   "st3_end_boss_loop+150": {
+    "new_opcodes": 282,
+    "ram500": [
+     1,
+     34,
+     2,
+     0,
+     0,
+     233,
+     148,
+     0
+    ],
+    "player": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     2,
+     0,
+     0,
+     3,
+     0,
+     0,
+     4,
+     0,
+     2,
+     182,
+     104
+    ],
+    "energy": 191,
+    "weapon": 0,
+    "phase02": 0,
+    "parts64": 0,
+    "pc_types": [
+     "01",
+     "1b",
+     "57"
+    ],
+    "frames": 349
+   },
+   "st3_end_boss_loop+300": {
+    "new_opcodes": 9,
+    "ram500": [
+     1,
+     34,
+     2,
+     0,
+     0,
+     233,
+     148,
+     0
+    ],
+    "player": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     2,
+     0,
+     0,
+     3,
+     0,
+     0,
+     12,
+     0,
+     2,
+     242,
+     105
+    ],
+    "energy": 191,
+    "weapon": 0,
+    "phase02": 0,
+    "parts64": 0,
+    "pc_types": [
+     "01",
+     "06",
+     "57"
+    ],
+    "frames": 507
+   },
+   "st3_end_boss_loop+450": {
+    "new_opcodes": 6,
+    "ram500": [
+     1,
+     34,
+     2,
+     0,
+     0,
+     233,
+     148,
+     0
+    ],
+    "player": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     2,
+     0,
+     0,
+     3,
+     0,
+     0,
+     12,
+     0,
+     2,
+     46,
+     107
+    ],
+    "energy": 191,
+    "weapon": 0,
+    "phase02": 4,
+    "parts64": 0,
+    "pc_types": [
+     "01"
+    ],
+    "frames": 665
+   },
+   "st3_end_boss_loop+600": {
+    "new_opcodes": 30,
+    "ram500": [
+     1,
+     34,
+     34,
+     0,
+     0,
+     233,
+     148,
+     0
+    ],
+    "player": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     2,
+     0,
+     0,
+     3,
+     0,
+     0,
+     0,
+     0,
+     2,
+     40,
+     0
+    ],
+    "energy": 191,
+    "weapon": 0,
+    "phase02": 8,
+    "parts64": 0,
+    "pc_types": [
+     "01",
+     "05"
+    ],
+    "frames": 823
+   },
+   "st3_end_boss_loop+750": {
+    "new_opcodes": 0,
+    "ram500": [
+     1,
+     34,
+     34,
+     0,
+     0,
+     233,
+     148,
+     0
+    ],
+    "player": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     2,
+     0,
+     0,
+     3,
+     0,
+     0,
+     0,
+     0,
+     2,
+     40,
+     0
+    ],
+    "energy": 191,
+    "weapon": 0,
+    "phase02": 8,
+    "parts64": 0,
+    "pc_types": [
+     "01",
+     "05"
+    ],
+    "frames": 981
+   },
+   "st3_end_boss_loop+900": {
+    "new_opcodes": 8,
+    "ram500": [
+     1,
+     34,
+     34,
+     0,
+     0,
+     233,
+     148,
+     0
+    ],
+    "player": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     2,
+     0,
+     0,
+     3,
+     0,
+     0,
+     0,
+     0,
+     2,
+     40,
+     0
+    ],
+    "energy": 191,
+    "weapon": 0,
+    "phase02": 8,
+    "parts64": 0,
+    "pc_types": [
+     "01",
+     "05"
+    ],
+    "frames": 1139
+   },
+   "st3_end_boss_loop+1050": {
+    "new_opcodes": 183,
+    "ram500": [
+     1,
+     34,
+     2,
+     1,
+     0,
+     233,
+     148,
+     0
+    ],
+    "player": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     2,
+     0,
+     0,
+     3,
+     0,
+     0,
+     8,
+     1,
+     2,
+     124,
+     0
+    ],
+    "energy": 191,
+    "weapon": 0,
+    "phase02": 0,
+    "parts64": 0,
+    "pc_types": [
+     "01",
+     "40",
+     "49"
+    ],
+    "frames": 1297
+   },
+   "death": {
+    "new_opcodes": 44,
+    "ram500": [
+     0,
+     0,
+     2,
+     0,
+     0,
+     233,
+     148,
+     0
+    ],
+    "player": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     255,
+     0,
+     0,
+     3,
+     0,
+     0,
+     0,
+     0,
+     0,
+     14,
+     0
+    ],
+    "energy": 0,
+    "weapon": 0,
+    "phase02": 0,
+    "parts64": 0,
+    "pc_types": [
+     "01",
+     "09",
+     "0a"
+    ],
+    "frames": 230
+   },
+   "game_over": {
+    "new_opcodes": 42,
+    "ram500": [
+     0,
+     0,
+     2,
+     0,
+     0,
+     233,
+     148,
+     0
+    ],
+    "player": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     255,
+     0,
+     0,
+     3,
+     0,
+     0,
+     8,
+     0,
+     0,
+     10,
+     1
+    ],
+    "energy": 0,
+    "weapon": 0,
+    "phase02": 0,
+    "parts64": 0,
+    "pc_types": [
+     "01",
+     "40",
+     "41"
+    ],
+    "frames": 356
+   },
+   "after_game_over": {
+    "new_opcodes": 15,
+    "ram500": [
+     0,
+     0,
+     2,
+     0,
+     0,
+     233,
+     148,
+     0
+    ],
+    "player": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     254,
+     0,
+     0,
+     3,
+     0,
+     0,
+     8,
+     0,
+     0,
+     230,
+     0
+    ],
+    "energy": 184,
+    "weapon": 0,
+    "phase02": 0,
+    "parts64": 0,
+    "pc_types": [
+     "01",
+     "40",
+     "41"
+    ],
+    "frames": 660
+   },
+   "loop3_bonus+750": {
+    "new_opcodes": 6,
+    "ram500": [
+     0,
+     0,
+     34,
+     5,
+     0,
+     233,
+     148,
+     0
+    ],
+    "player": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     2,
+     0,
+     0,
+     3,
+     0,
+     0,
+     0,
+     0,
+     0,
+     40,
+     64
+    ],
+    "energy": 192,
+    "weapon": 0,
+    "phase02": 8,
+    "parts64": 0,
+    "pc_types": [
+     "01",
+     "05",
+     "0b"
+    ],
+    "frames": 920
+   },
+   "loop3_bonus+825": {
+    "new_opcodes": 0,
+    "ram500": [
+     0,
+     0,
+     34,
+     5,
+     0,
+     233,
+     148,
+     0
+    ],
+    "player": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     2,
+     0,
+     0,
+     3,
+     0,
+     0,
+     0,
+     0,
+     0,
+     40,
+     64
+    ],
+    "energy": 192,
+    "weapon": 0,
+    "phase02": 8,
+    "parts64": 0,
+    "pc_types": [
+     "01",
+     "05",
+     "0b"
+    ],
+    "frames": 1001
+   },
+   "loop3_bonus+900": {
+    "new_opcodes": 63,
+    "ram500": [
+     0,
+     0,
+     34,
+     5,
+     0,
+     233,
+     148,
+     0
+    ],
+    "player": [
+     0,
+     1,
+     0,
+     0,
+     0,
+     2,
+     0,
+     0,
+     3,
+     0,
+     0,
+     0,
+     0,
+     0,
+     40,
+     64
+    ],
+    "energy": 192,
+    "weapon": 0,
+    "phase02": 8,
+    "parts64": 0,
+    "pc_types": [
+     "01",
+     "05",
+     "0b"
+    ],
+    "frames": 1082
+   },
+   "loop3_bonus+975": {
+    "new_opcodes": 0,
+    "ram500": [
+     0,
+     0,
+     34,
+     5,
+     0,
+     233,
+     148,
+     0
+    ],
+    "player": [
+     0,
+     2,
+     0,
+     0,
+     0,
+     2,
+     0,
+     0,
+     3,
+     0,
+     0,
+     0,
+     0,
+     0,
+     40,
+     64
+    ],
+    "energy": 192,
+    "weapon": 0,
+    "phase02": 8,
+    "parts64": 0,
+    "pc_types": [
+     "01",
+     "05",
+     "0b"
+    ],
+    "frames": 1163
+   },
+   "loop3_bonus+1050": {
+    "new_opcodes": 65,
+    "ram500": [
+     0,
+     0,
+     2,
+     6,
+     0,
+     233,
+     148,
+     0
+    ],
+    "player": [
+     0,
+     2,
+     0,
+     0,
+     0,
+     2,
+     0,
+     0,
+     3,
+     0,
+     0,
+     12,
+     1,
+     0,
+     90,
+     64
+    ],
+    "energy": 189,
+    "weapon": 0,
+    "phase02": 0,
+    "parts64": 0,
+    "pc_types": [
+     "01",
+     "04",
+     "05",
+     "43",
+     "51"
+    ],
+    "frames": 1244
+   },
+   "loop3_bonus+1125": {
+    "new_opcodes": 47,
+    "ram500": [
+     0,
+     0,
+     2,
+     6,
+     0,
+     233,
+     148,
+     0
+    ],
+    "player": [
+     0,
+     2,
+     0,
+     0,
+     0,
+     2,
+     0,
+     0,
+     3,
+     0,
+     0,
+     12,
+     1,
+     0,
+     171,
+     64
+    ],
+    "energy": 187,
+    "weapon": 0,
+    "phase02": 0,
+    "parts64": 0,
+    "pc_types": [
+     "01",
+     "1b",
+     "43",
+     "51"
+    ],
+    "frames": 1325
+   },
+   "loop3_bonus+1200": {
+    "new_opcodes": 44,
+    "ram500": [
+     0,
+     0,
+     2,
+     6,
+     0,
+     233,
+     148,
+     0
+    ],
+    "player": [
+     0,
+     2,
+     0,
+     0,
+     0,
+     2,
+     0,
+     0,
+     3,
+     0,
+     0,
+     12,
+     1,
+     0,
+     252,
+     64
+    ],
+    "energy": 192,
+    "weapon": 0,
+    "phase02": 0,
+    "parts64": 0,
+    "pc_types": [
+     "01",
+     "1b",
+     "43",
+     "51"
+    ],
+    "frames": 1406
+   }
+  },
+  "p4": {
+   "game_over+70": {
+    "new_opcodes": 936,
+    "ram500": [
+     0,
+     0,
+     2,
+     0,
+     0,
+     233,
+     148,
+     0
+    ],
+    "player": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     3,
+     0,
+     0,
+     24,
+     0,
+     0,
+     176,
+     1
+    ],
+    "energy": 0,
+    "weapon": 0,
+    "phase02": 0,
+    "parts64": 0,
+    "pc_types": [
+     "01",
+     "06",
+     "07",
+     "40",
+     "41",
+     "42",
+     "56"
+    ],
+    "frames": 439
+   },
+   "game_over+140": {
+    "new_opcodes": 180,
+    "ram500": [
+     0,
+     0,
+     2,
+     0,
+     0,
+     233,
+     148,
+     0
+    ],
+    "player": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     3,
+     0,
+     0,
+     24,
+     0,
+     0,
+     70,
+     2
+    ],
+    "energy": 0,
+    "weapon": 0,
+    "phase02": 0,
+    "parts64": 0,
+    "pc_types": [
+     "01",
+     "06",
+     "07",
+     "40",
+     "41",
+     "42"
+    ],
+    "frames": 514
+   },
+   "game_over+210": {
+    "new_opcodes": 124,
+    "ram500": [
+     0,
+     0,
+     19,
+     0,
+     0,
+     233,
+     148,
+     0
+    ],
+    "player": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     3,
+     0,
+     0,
+     28,
+     0,
+     0,
+     220,
+     2
+    ],
+    "energy": 0,
+    "weapon": 0,
+    "phase02": 0,
+    "parts64": 0,
+    "pc_types": [
+     "40",
+     "41",
+     "42",
+     "43"
+    ],
+    "frames": 589
+   },
+   "game_over+280": {
+    "new_opcodes": 69,
+    "ram500": [
+     0,
+     0,
+     19,
+     0,
+     0,
+     233,
+     148,
+     0
+    ],
+    "player": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     3,
+     0,
+     0,
+     32,
+     0,
+     0,
+     114,
+     3
+    ],
+    "energy": 0,
+    "weapon": 0,
+    "phase02": 0,
+    "parts64": 0,
+    "pc_types": [
+     "40",
+     "41",
+     "42",
+     "43"
+    ],
+    "frames": 664
+   },
+   "title_after_game_over": {
+    "new_opcodes": 53,
+    "ram500": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     233,
+     148,
+     0
+    ],
+    "player": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "energy": 192,
+    "weapon": 0,
+    "phase02": 0,
+    "parts64": 0,
+    "pc_types": [],
+    "frames": 788
+   },
+   "continue_A_start": {
+    "new_opcodes": 75,
+    "ram500": [
+     1,
+     0,
+     2,
+     0,
+     0,
+     233,
+     148,
+     0
+    ],
+    "player": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     3,
+     0,
+     0,
+     3,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "energy": 192,
+    "weapon": 0,
+    "phase02": 0,
+    "parts64": 0,
+    "pc_types": [
+     "01",
+     "09",
+     "0a"
+    ],
+    "frames": 876
+   },
+   "two_player_switch": {
+    "new_opcodes": 8,
+    "ram500": [
+     0,
+     0,
+     10,
+     0,
+     16,
+     233,
+     148,
+     0
+    ],
+    "player": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     2,
+     0,
+     0,
+     3,
+     0,
+     0,
+     24,
+     0,
+     0,
+     130,
+     1
+    ],
+    "energy": 192,
+    "weapon": 0,
+    "phase02": 0,
+    "parts64": 0,
+    "pc_types": [
+     "01",
+     "09",
+     "0a"
+    ],
+    "frames": 653
+   },
+   "two_player_p2_play": {
+    "new_opcodes": 109,
+    "ram500": [
+     0,
+     0,
+     10,
+     0,
+     16,
+     233,
+     148,
+     0
+    ],
+    "player": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     2,
+     0,
+     0,
+     3,
+     0,
+     0,
+     24,
+     0,
+     0,
+     130,
+     1
+    ],
+    "energy": 187,
+    "weapon": 0,
+    "phase02": 0,
+    "parts64": 0,
+    "pc_types": [
+     "01",
+     "0a",
+     "40"
+    ],
+    "frames": 809
+   },
+   "area2_slow_end_dinosaurs": {
+    "new_opcodes": 16,
+    "ram500": [
+     1,
+     34,
+     2,
+     0,
+     0,
+     233,
+     148,
+     0
+    ],
+    "player": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     2,
+     0,
+     0,
+     3,
+     0,
+     0,
+     0,
+     1,
+     1,
+     135,
+     104
+    ],
+    "energy": 191,
+    "weapon": 0,
+    "phase02": 0,
+    "parts64": 0,
+    "pc_types": [
+     "01"
+    ],
+    "frames": 401
+   },
+   "area2_slow_end_dinosaurs_b": {
+    "new_opcodes": 8,
+    "ram500": [
+     1,
+     34,
+     2,
+     0,
+     0,
+     233,
+     148,
+     0
+    ],
+    "player": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     2,
+     0,
+     0,
+     3,
+     0,
+     0,
+     4,
+     1,
+     1,
+     39,
+     105
+    ],
+    "energy": 191,
+    "weapon": 0,
+    "phase02": 0,
+    "parts64": 0,
+    "pc_types": [
+     "01",
+     "07"
+    ],
+    "frames": 561
+   },
+   "area1_slow_4c": {
+    "new_opcodes": 272,
+    "ram500": [
+     1,
+     34,
+     2,
+     0,
+     0,
+     233,
+     148,
+     0
+    ],
+    "player": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     2,
+     0,
+     0,
+     3,
+     0,
+     0,
+     16,
+     1,
+     0,
+     235,
+     76
+    ],
+    "energy": 191,
+    "weapon": 0,
+    "phase02": 0,
+    "parts64": 0,
+    "pc_types": [
+     "01",
+     "07",
+     "1b",
+     "48",
+     "56",
+     "5b"
+    ],
+    "frames": 501
+   },
+   "objects_04_plain": {
+    "new_opcodes": 106,
+    "ram500": [
+     1,
+     34,
+     2,
+     0,
+     0,
+     233,
+     148,
+     0
+    ],
+    "player": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     2,
+     0,
+     0,
+     3,
+     0,
+     0,
+     16,
+     1,
+     0,
+     143,
+     77
+    ],
+    "energy": 191,
+    "weapon": 0,
+    "phase02": 0,
+    "parts64": 0,
+    "pc_types": [
+     "01",
+     "04",
+     "05",
+     "06",
+     "07",
+     "19",
+     "56"
+    ],
+    "frames": 665
+   },
+   "objects_08_plain": {
+    "new_opcodes": 114,
+    "ram500": [
+     1,
+     34,
+     2,
+     0,
+     0,
+     233,
+     148,
+     0
+    ],
+    "player": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     2,
+     0,
+     0,
+     3,
+     0,
+     0,
+     16,
+     1,
+     0,
+     143,
+     77
+    ],
+    "energy": 191,
+    "weapon": 0,
+    "phase02": 0,
+    "parts64": 0,
+    "pc_types": [
+     "01",
+     "08",
+     "0b",
+     "0d",
+     "0e",
+     "19",
+     "56"
+    ],
+    "frames": 665
+   },
+   "objects_10_plain": {
+    "new_opcodes": 56,
+    "ram500": [
+     1,
+     34,
+     2,
+     0,
+     0,
+     233,
+     148,
+     0
+    ],
+    "player": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     2,
+     0,
+     0,
+     3,
+     0,
+     0,
+     16,
+     1,
+     0,
+     143,
+     77
+    ],
+    "energy": 191,
+    "weapon": 0,
+    "phase02": 0,
+    "parts64": 0,
+    "pc_types": [
+     "01",
+     "10",
+     "16",
+     "17",
+     "19",
+     "56"
+    ],
+    "frames": 665
+   },
+   "objects_1b_plain": {
+    "new_opcodes": 90,
+    "ram500": [
+     1,
+     34,
+     2,
+     0,
+     0,
+     233,
+     148,
+     0
+    ],
+    "player": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     2,
+     0,
+     0,
+     3,
+     0,
+     0,
+     16,
+     1,
+     0,
+     140,
+     77
+    ],
+    "energy": 191,
+    "weapon": 0,
+    "phase02": 0,
+    "parts64": 0,
+    "pc_types": [
+     "01",
+     "19",
+     "20",
+     "56"
+    ],
+    "frames": 665
+   },
+   "objects_21_plain": {
+    "new_opcodes": 24,
+    "ram500": [
+     1,
+     34,
+     2,
+     0,
+     0,
+     233,
+     148,
+     0
+    ],
+    "player": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     2,
+     0,
+     0,
+     3,
+     0,
+     0,
+     16,
+     1,
+     0,
+     143,
+     77
+    ],
+    "energy": 191,
+    "weapon": 0,
+    "phase02": 0,
+    "parts64": 0,
+    "pc_types": [
+     "01",
+     "19",
+     "21",
+     "22",
+     "23",
+     "40",
+     "56"
+    ],
+    "frames": 665
+   },
+   "objects_41_plain": {
+    "new_opcodes": 17,
+    "ram500": [
+     1,
+     34,
+     2,
+     0,
+     0,
+     233,
+     148,
+     0
+    ],
+    "player": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     2,
+     0,
+     0,
+     3,
+     0,
+     0,
+     16,
+     1,
+     0,
+     143,
+     77
+    ],
+    "energy": 191,
+    "weapon": 0,
+    "phase02": 0,
+    "parts64": 0,
+    "pc_types": [
+     "01",
+     "19",
+     "41",
+     "42",
+     "43",
+     "44",
+     "56"
+    ],
+    "frames": 665
+   },
+   "objects_45_plain": {
+    "new_opcodes": 49,
+    "ram500": [
+     1,
+     34,
+     2,
+     0,
+     0,
+     233,
+     148,
+     0
+    ],
+    "player": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     2,
+     0,
+     0,
+     3,
+     0,
+     0,
+     16,
+     1,
+     0,
+     143,
+     77
+    ],
+    "energy": 191,
+    "weapon": 0,
+    "phase02": 0,
+    "parts64": 0,
+    "pc_types": [
+     "01",
+     "19",
+     "45",
+     "46",
+     "47",
+     "48",
+     "56"
+    ],
+    "frames": 665
+   },
+   "objects_49_plain": {
+    "new_opcodes": 94,
+    "ram500": [
+     1,
+     34,
+     2,
+     0,
+     0,
+     233,
+     148,
+     0
+    ],
+    "player": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     2,
+     0,
+     0,
+     3,
+     0,
+     0,
+     16,
+     1,
+     0,
+     143,
+     77
+    ],
+    "energy": 191,
+    "weapon": 0,
+    "phase02": 0,
+    "parts64": 0,
+    "pc_types": [
+     "01",
+     "19",
+     "1b",
+     "49",
+     "4a",
+     "4b",
+     "4c",
+     "56"
+    ],
+    "frames": 665
+   },
+   "objects_4d_plain": {
+    "new_opcodes": 133,
+    "ram500": [
+     1,
+     34,
+     2,
+     0,
+     0,
+     233,
+     148,
+     0
+    ],
+    "player": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     2,
+     0,
+     0,
+     3,
+     0,
+     0,
+     16,
+     1,
+     0,
+     143,
+     77
+    ],
+    "energy": 191,
+    "weapon": 0,
+    "phase02": 0,
+    "parts64": 0,
+    "pc_types": [
+     "01",
+     "19",
+     "1d",
+     "4d",
+     "4e",
+     "4f",
+     "50",
+     "56"
+    ],
+    "frames": 665
+   },
+   "objects_51_plain": {
+    "new_opcodes": 63,
+    "ram500": [
+     1,
+     34,
+     2,
+     0,
+     0,
+     233,
+     148,
+     0
+    ],
+    "player": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     2,
+     0,
+     0,
+     3,
+     0,
+     0,
+     16,
+     1,
+     0,
+     143,
+     77
+    ],
+    "energy": 191,
+    "weapon": 0,
+    "phase02": 0,
+    "parts64": 0,
+    "pc_types": [
+     "01",
+     "19",
+     "51",
+     "52",
+     "53",
+     "54",
+     "56"
+    ],
+    "frames": 665
+   },
+   "objects_55_plain": {
+    "new_opcodes": 67,
+    "ram500": [
+     1,
+     34,
+     2,
+     0,
+     0,
+     233,
+     148,
+     0
+    ],
+    "player": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     2,
+     0,
+     0,
+     3,
+     0,
+     0,
+     16,
+     1,
+     0,
+     143,
+     77
+    ],
+    "energy": 191,
+    "weapon": 0,
+    "phase02": 0,
+    "parts64": 0,
+    "pc_types": [
+     "01",
+     "19",
+     "55",
+     "56",
+     "57",
+     "58"
+    ],
+    "frames": 665
+   },
+   "objects_59_plain": {
+    "new_opcodes": 0,
+    "ram500": [
+     1,
+     34,
+     2,
+     0,
+     0,
+     233,
+     148,
+     0
+    ],
+    "player": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     2,
+     0,
+     0,
+     3,
+     0,
+     0,
+     16,
+     1,
+     0,
+     143,
+     77
+    ],
+    "energy": 191,
+    "weapon": 0,
+    "phase02": 0,
+    "parts64": 0,
+    "pc_types": [
+     "01",
+     "19",
+     "56",
+     "59",
+     "5a",
+     "5b",
+     "5c"
+    ],
+    "frames": 665
+   },
+   "objects_5f_plain": {
+    "new_opcodes": 0,
+    "ram500": [
+     1,
+     34,
+     2,
+     0,
+     0,
+     233,
+     148,
+     0
+    ],
+    "player": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     2,
+     0,
+     0,
+     3,
+     0,
+     0,
+     16,
+     1,
+     0,
+     143,
+     77
+    ],
+    "energy": 191,
+    "weapon": 0,
+    "phase02": 0,
+    "parts64": 0,
+    "pc_types": [
+     "01",
+     "19",
+     "56",
+     "5f"
+    ],
+    "frames": 665
+   },
+   "objects_04_hit": {
+    "new_opcodes": 0,
+    "ram500": [
+     1,
+     34,
+     2,
+     0,
+     0,
+     233,
+     148,
+     0
+    ],
+    "player": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     2,
+     0,
+     0,
+     3,
+     0,
+     0,
+     16,
+     1,
+     0,
+     143,
+     77
+    ],
+    "energy": 191,
+    "weapon": 0,
+    "phase02": 0,
+    "parts64": 0,
+    "pc_types": [
+     "01",
+     "04",
+     "05",
+     "06",
+     "07",
+     "19",
+     "56"
+    ],
+    "frames": 665
+   },
+   "objects_08_hit": {
+    "new_opcodes": 0,
+    "ram500": [
+     1,
+     34,
+     2,
+     0,
+     0,
+     233,
+     148,
+     0
+    ],
+    "player": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     2,
+     0,
+     0,
+     3,
+     0,
+     0,
+     16,
+     1,
+     0,
+     143,
+     77
+    ],
+    "energy": 191,
+    "weapon": 0,
+    "phase02": 0,
+    "parts64": 0,
+    "pc_types": [
+     "01",
+     "08",
+     "0b",
+     "0d",
+     "0e",
+     "19",
+     "56"
+    ],
+    "frames": 665
+   },
+   "objects_10_hit": {
+    "new_opcodes": 0,
+    "ram500": [
+     1,
+     34,
+     2,
+     0,
+     0,
+     233,
+     148,
+     0
+    ],
+    "player": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     2,
+     0,
+     0,
+     3,
+     0,
+     0,
+     16,
+     1,
+     0,
+     143,
+     77
+    ],
+    "energy": 191,
+    "weapon": 0,
+    "phase02": 0,
+    "parts64": 0,
+    "pc_types": [
+     "01",
+     "10",
+     "16",
+     "17",
+     "19",
+     "56"
+    ],
+    "frames": 665
+   },
+   "objects_1b_hit": {
+    "new_opcodes": 0,
+    "ram500": [
+     1,
+     34,
+     2,
+     0,
+     0,
+     233,
+     148,
+     0
+    ],
+    "player": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     2,
+     0,
+     0,
+     3,
+     0,
+     0,
+     16,
+     1,
+     0,
+     143,
+     77
+    ],
+    "energy": 191,
+    "weapon": 0,
+    "phase02": 0,
+    "parts64": 0,
+    "pc_types": [
+     "01",
+     "19",
+     "20",
+     "56"
+    ],
+    "frames": 665
+   },
+   "objects_21_hit": {
+    "new_opcodes": 56,
+    "ram500": [
+     1,
+     34,
+     2,
+     0,
+     0,
+     233,
+     148,
+     0
+    ],
+    "player": [
+     3,
+     0,
+     0,
+     0,
+     0,
+     2,
+     0,
+     0,
+     3,
+     0,
+     0,
+     16,
+     1,
+     0,
+     143,
+     77
+    ],
+    "energy": 191,
+    "weapon": 0,
+    "phase02": 0,
+    "parts64": 0,
+    "pc_types": [
+     "01",
+     "17",
+     "19",
+     "21",
+     "22",
+     "23",
+     "56"
+    ],
+    "frames": 665
+   },
+   "objects_41_hit": {
+    "new_opcodes": 18,
+    "ram500": [
+     1,
+     34,
+     2,
+     0,
+     0,
+     233,
+     148,
+     0
+    ],
+    "player": [
+     9,
+     0,
+     0,
+     0,
+     0,
+     2,
+     0,
+     0,
+     3,
+     0,
+     0,
+     16,
+     1,
+     0,
+     143,
+     77
+    ],
+    "energy": 191,
+    "weapon": 0,
+    "phase02": 0,
+    "parts64": 0,
+    "pc_types": [
+     "01",
+     "17",
+     "19",
+     "56"
+    ],
+    "frames": 665
+   },
+   "objects_45_hit": {
+    "new_opcodes": 82,
+    "ram500": [
+     1,
+     34,
+     2,
+     0,
+     0,
+     233,
+     148,
+     0
+    ],
+    "player": [
+     3,
+     1,
+     0,
+     0,
+     0,
+     2,
+     0,
+     0,
+     3,
+     0,
+     0,
+     16,
+     1,
+     0,
+     143,
+     77
+    ],
+    "energy": 191,
+    "weapon": 0,
+    "phase02": 0,
+    "parts64": 0,
+    "pc_types": [
+     "01",
+     "0e",
+     "17",
+     "19",
+     "54",
+     "56"
+    ],
+    "frames": 665
+   },
+   "objects_49_hit": {
+    "new_opcodes": 36,
+    "ram500": [
+     1,
+     34,
+     2,
+     0,
+     0,
+     233,
+     148,
+     0
+    ],
+    "player": [
+     1,
+     1,
+     0,
+     0,
+     0,
+     2,
+     0,
+     0,
+     3,
+     0,
+     0,
+     16,
+     1,
+     0,
+     143,
+     77
+    ],
+    "energy": 191,
+    "weapon": 0,
+    "phase02": 0,
+    "parts64": 0,
+    "pc_types": [
+     "01",
+     "17",
+     "19",
+     "55",
+     "56"
+    ],
+    "frames": 665
+   },
+   "objects_4d_hit": {
+    "new_opcodes": 45,
+    "ram500": [
+     1,
+     34,
+     2,
+     0,
+     0,
+     233,
+     148,
+     0
+    ],
+    "player": [
+     9,
+     5,
+     0,
+     0,
+     0,
+     2,
+     0,
+     0,
+     3,
+     0,
+     0,
+     16,
+     1,
+     0,
+     143,
+     77
+    ],
+    "energy": 191,
+    "weapon": 0,
+    "phase02": 0,
+    "parts64": 0,
+    "pc_types": [
+     "01",
+     "04",
+     "08",
+     "17",
+     "19",
+     "56"
+    ],
+    "frames": 665
+   },
+   "objects_51_hit": {
+    "new_opcodes": 22,
+    "ram500": [
+     1,
+     34,
+     2,
+     0,
+     0,
+     233,
+     148,
+     0
+    ],
+    "player": [
+     6,
+     0,
+     0,
+     0,
+     0,
+     2,
+     0,
+     0,
+     3,
+     0,
+     0,
+     16,
+     1,
+     0,
+     143,
+     77
+    ],
+    "energy": 191,
+    "weapon": 0,
+    "phase02": 0,
+    "parts64": 0,
+    "pc_types": [
+     "01",
+     "17",
+     "19",
+     "54",
+     "56"
+    ],
+    "frames": 665
+   },
+   "objects_55_hit": {
+    "new_opcodes": 49,
+    "ram500": [
+     1,
+     34,
+     2,
+     0,
+     0,
+     233,
+     148,
+     0
+    ],
+    "player": [
+     2,
+     0,
+     0,
+     0,
+     0,
+     2,
+     0,
+     0,
+     3,
+     0,
+     0,
+     16,
+     1,
+     0,
+     143,
+     77
+    ],
+    "energy": 191,
+    "weapon": 0,
+    "phase02": 0,
+    "parts64": 0,
+    "pc_types": [
+     "01",
+     "19",
+     "55",
+     "56",
+     "57",
+     "58"
+    ],
+    "frames": 665
+   },
+   "objects_59_hit": {
+    "new_opcodes": 12,
+    "ram500": [
+     1,
+     34,
+     2,
+     0,
+     0,
+     233,
+     148,
+     0
+    ],
+    "player": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     2,
+     0,
+     0,
+     3,
+     0,
+     0,
+     16,
+     1,
+     0,
+     143,
+     77
+    ],
+    "energy": 191,
+    "weapon": 0,
+    "phase02": 0,
+    "parts64": 0,
+    "pc_types": [
+     "01",
+     "19",
+     "20",
+     "21",
+     "22",
+     "23",
+     "56"
+    ],
+    "frames": 665
+   },
+   "objects_5f_hit": {
+    "new_opcodes": 22,
+    "ram500": [
+     1,
+     34,
+     2,
+     0,
+     0,
+     233,
+     148,
+     0
+    ],
+    "player": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     2,
+     0,
+     0,
+     3,
+     0,
+     0,
+     16,
+     1,
+     0,
+     143,
+     77
+    ],
+    "energy": 191,
+    "weapon": 0,
+    "phase02": 0,
+    "parts64": 0,
+    "pc_types": [
+     "01",
+     "10",
+     "19",
+     "56",
+     "5f"
+    ],
+    "frames": 665
+   }
+  },
+  "p5": {
+   "stage6_clear_message": {
+    "new_opcodes": 873,
+    "ram500": [
+     1,
+     0,
+     2,
+     6,
+     0,
+     233,
+     148,
+     0
+    ],
+    "player": [
+     0,
+     1,
+     0,
+     0,
+     0,
+     2,
+     0,
+     0,
+     3,
+     0,
+     0,
+     0,
+     0,
+     2,
+     82,
+     0
+    ],
+    "energy": 190,
+    "weapon": 0,
+    "phase02": 0,
+    "parts64": 0,
+    "pc_types": [
+     "01",
+     "04",
+     "05"
+    ],
+    "frames": 1587
+   }
+  }
+ }
+}

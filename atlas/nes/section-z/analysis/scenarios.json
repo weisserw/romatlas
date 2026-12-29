@@ -1,0 +1,227 @@
+{
+  "version": 1,
+  "protocol": "NTSC mapper 2. Snapshots local to analysis/pass1. Every segment replaces port 1 buttons with the listed set, neutral = [], via emulator.input. Unlisted buttons released. Budgets in frames, step max_operations=100000000 timeout_ms=180000 after initial 30000 ms probes. RAM patches hexadecimal addresses then decimal byte lists via emulator.memory.write space ram. Starting patch snapshots have PRG [12,13,14,15]. Zero detail trace cleared per sample after saving contexts. Aggregates lost zero. Context captures include state, end RAM and trace summary. See pass1/lib.py and routes.py.",
+  "milestones": [
+    {
+      "milestone": "Boot and title",
+      "status": "visited",
+      "artificial": false,
+      "recipe": "Cold power. Trace 862736 CPU cycles, disable tracing and run 90 frames. Save title.sav at frame 119.",
+      "result": "Section Z title. Initial 120-frame trace command hit 30 s at frame 29 plus partial frame, state cycles 862736. startup aggregation contains only this prefix. Its attached state is the later dump point f534.",
+      "evidence": [
+        "pass1/startup.json.gz"
+      ]
+    },
+    {
+      "milestone": "Input protocol probe",
+      "status": "attempted",
+      "artificial": false,
+      "recipe": "From title.sav try single button parameters start pressed 3 frames then released 40. Extended neutral request 240 timed out at frame 375, session reset to title snapshot. Second probe 2 Start then 14+110 frames released. A $5E=[2,19] test at frame 135 was discarded without stepping.",
+      "result": "Title unchanged. See NES-01. All successful routes send buttons array.",
+      "evidence": []
+    },
+    {
+      "milestone": "Intro",
+      "status": "visited",
+      "artificial": false,
+      "recipe": "From title.sav Start 3, neutral 74 (intro snapshot), Start 3, neutral 45, Right+A 290. Save natural.sav f534. Up+A 4 traced, A 136, save pre.sav f674.",
+      "result": "Cutscene animation then stage loader. Second Start did not skip intro.",
+      "evidence": [
+        "pass1/natural_action.png",
+        "pass1/natural_action.json.gz",
+        "pass1/pre.png"
+      ]
+    },
+    {
+      "milestone": "Section 00, direction, weapon selection and pause",
+      "status": "visited",
+      "artificial": false,
+      "recipe": "From pre.sav A 90, A+Right 4 traced. Save first.sav f768. B+Up 37, Select 2 traced, Start 2 traced.",
+      "result": "HUD 00, player movement and fire. Scroll $30:31 changes 00AC to 0148 then stops. Inventory effect unresolved.",
+      "evidence": [
+        "pass1/first.png",
+        "pass1/first.json.gz",
+        "pass1/reverse.png",
+        "pass1/reverse.json.gz",
+        "pass1/pause.png",
+        "pass1/pause.json.gz"
+      ]
+    },
+    {
+      "milestone": "Section 19",
+      "status": "visited",
+      "artificial": true,
+      "recipe": "From natural.sav write $38=[1,0,0,0], $372=[1,0], $5E=[0,19]. Neutral 72, A+Right 3 traced, A 54, Up+B 3 traced. Save final.sav only for 59.",
+      "result": "HUD 19, stage graphics and moving scroll. Group bank pair 6/7 via $FDF3. First two boss approaches only, encounter sampled in 59.",
+      "evidence": [
+        "pass1/sec19.png",
+        "pass1/sec19.json.gz",
+        "pass1/sec19b.png",
+        "pass1/sec19b.json.gz"
+      ]
+    },
+    {
+      "milestone": "Section 39",
+      "status": "visited",
+      "artificial": true,
+      "recipe": "From natural.sav write $38=[1,0,0,0], $372=[1,0], $5E=[1,19]. Neutral 72, A+Right 3 traced, A 54, Up+B 3 traced. Save final.sav only for 59.",
+      "result": "HUD 39, stage graphics and moving scroll. Group bank pair 8/9 via $FDF3. First two boss approaches only, encounter sampled in 59.",
+      "evidence": [
+        "pass1/sec39.png",
+        "pass1/sec39.json.gz",
+        "pass1/sec39b.png",
+        "pass1/sec39b.json.gz"
+      ]
+    },
+    {
+      "milestone": "Section 52",
+      "status": "visited",
+      "artificial": true,
+      "recipe": "From natural.sav write $38=[1,0,0,0], $372=[1,0], $5E=[2,12]. Neutral 72, A+Right 3 traced, A 54, Up+B 3 traced. Save final.sav only for 59.",
+      "result": "HUD 52, stage graphics and moving scroll. Group bank pair 10/11 via $FDF3. First two boss approaches only, encounter sampled in 59.",
+      "evidence": [
+        "pass1/sec52.png",
+        "pass1/sec52.json.gz",
+        "pass1/sec52b.png",
+        "pass1/sec52b.json.gz"
+      ]
+    },
+    {
+      "milestone": "Section 59",
+      "status": "visited",
+      "artificial": true,
+      "recipe": "From natural.sav write $38=[1,0,0,0], $372=[1,0], $5E=[2,19]. Neutral 72, A+Right 3 traced, A 54, Up+B 3 traced. Save final.sav only for 59.",
+      "result": "HUD 59, stage graphics and moving scroll. Group bank pair 10/11 via $FDF3. First two boss approaches only, encounter sampled in 59.",
+      "evidence": [
+        "pass1/sec59.png",
+        "pass1/sec59.json.gz",
+        "pass1/sec59b.png",
+        "pass1/sec59b.json.gz"
+      ]
+    },
+    {
+      "milestone": "Section 59 corridor hazards",
+      "status": "attempted",
+      "artificial": true,
+      "recipe": "From final.sav A 240, Up+A 4 traced. Independently restore final.sav and run Up+A 130.",
+      "result": "Player vanishes in first trial, upper route wedged near walls in second. Motivated centering and extending protection.",
+      "evidence": [
+        "pass1/final2.png",
+        "pass1/final2.json.gz",
+        "pass1/upper.png"
+      ]
+    },
+    {
+      "milestone": "Final boss",
+      "status": "visited",
+      "artificial": true,
+      "recipe": "From final.sav write $3D5=[128] and $3FE=[255]. A 215 then A 3 traced, A 170 then A+Right 3 traced. Save boss.sav. A 100 then A 4 traced, A 88 then B 4 traced. Restore boss.sav and A 350 then A 4 traced.",
+      "result": "Reached scroll 0200, object type $22 appears. Boss projectiles and energy loss in brain3. No defeat claim.",
+      "evidence": [
+        "pass1/bossdoor.png",
+        "pass1/bossdoor.json.gz",
+        "pass1/boss.png",
+        "pass1/boss.json.gz",
+        "pass1/brain.png",
+        "pass1/brain.json.gz",
+        "pass1/brain2.png",
+        "pass1/brain2.json.gz",
+        "pass1/brain3.png",
+        "pass1/brain3.json.gz"
+      ]
+    },
+    {
+      "milestone": "Ending movie",
+      "status": "visited",
+      "artificial": true,
+      "recipe": "From final.sav write $38=[3,0,0,0,0]. Neutral 50, A 3 traced, save ending.sav. Neutral 210, Start 3 traced.",
+      "result": "Vertical scrolling scene with player. $38..3C progressed through [3,2,1,0,2] to substate 3.",
+      "evidence": [
+        "pass1/ending.png",
+        "pass1/ending.json.gz",
+        "pass1/ending2.png",
+        "pass1/ending2.json.gz"
+      ]
+    },
+    {
+      "milestone": "Title return",
+      "status": "visited",
+      "artificial": true,
+      "recipe": "From ending.sav write $3C=[13], $41=[1,1], neutral 15, Start 2 traced. Write $41=[1,1] then neutral 30 and A 2 traced.",
+      "result": "Returned to title then intro. Selector 13 bypassed staff display.",
+      "evidence": [
+        "pass1/terminal.png",
+        "pass1/terminal.json.gz",
+        "pass1/returntitle.png",
+        "pass1/returntitle.json.gz"
+      ]
+    },
+    {
+      "milestone": "Staff credits",
+      "status": "visited",
+      "artificial": true,
+      "recipe": "From ending.sav write $3C=[11], $41=[1,1], neutral 20, A 3 traced. Write $41=[1,1], neutral 49 then neutral 2 traced.",
+      "result": "Staff and END shown, then title. Changed timer state uses A160 load before A19B delay.",
+      "evidence": [
+        "pass1/epilogue.png",
+        "pass1/epilogue.json.gz",
+        "pass1/epilogue2.png",
+        "pass1/epilogue2.json.gz"
+      ]
+    },
+    {
+      "milestone": "Game Over and Retry",
+      "status": "visited",
+      "artificial": true,
+      "recipe": "From first.sav write $38=[2,0,0,0,0]. Neutral 50, Select 3 traced. Neutral 4 then Start 4 traced.",
+      "result": "Menu highlights Retry then clears. Capture continue refers to confirm input, not the Continue option.",
+      "evidence": [
+        "pass1/over.png",
+        "pass1/over.json.gz",
+        "pass1/continue.png",
+        "pass1/continue.json.gz"
+      ]
+    },
+    {
+      "milestone": "Additional generators, portal and weapon variants",
+      "status": "deferred",
+      "artificial": true,
+      "recipe": "No further route after three area loads and final encounter.",
+      "result": "Deferred as optional interactions. Reopen if a concrete selector or unknown range requires them.",
+      "evidence": []
+    },
+    {
+      "milestone": "Section 00 special selector special",
+      "status": "visited",
+      "artificial": false,
+      "recipe": "Restore pass1/first.sav f768, neutral 3. A+B 3 traced",
+      "result": "Selector active type 6, state 1. Energy 20.",
+      "evidence": [
+        "pass2/special.json.gz",
+        "pass2/fire.py"
+      ]
+    },
+    {
+      "milestone": "Section 00 special selector low",
+      "status": "visited",
+      "artificial": true,
+      "recipe": "Restore pass1/first.sav f768, neutral 3. Write $5A=[0,4], A+B 3 traced",
+      "result": "No icon. Energy check branches to $9EF8.",
+      "evidence": [
+        "pass2/low.json.gz",
+        "pass2/fire.py"
+      ]
+    },
+    {
+      "milestone": "Section 00 special selector take",
+      "status": "visited",
+      "artificial": false,
+      "recipe": "Restore pass1/first.sav f768, neutral 3. A+B 3 then Left 5 traced",
+      "result": "Launcher $5B0 active type 3. Selector removed. Energy 16.",
+      "evidence": [
+        "pass2/take.json.gz",
+        "pass2/take.py"
+      ]
+    }
+  ]
+}

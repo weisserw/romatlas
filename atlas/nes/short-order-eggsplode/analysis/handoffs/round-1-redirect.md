@@ -1,0 +1,3 @@
+# Round 1 redirect
+
+Input [pass-001](../../maps/pass-001.json) and [commentary](round-1-commentary.md). [Review and constraints](../redirect/r1-context/review.md), [checks](../redirect/r1-context/results.txt), [leads](../leads.json). Accepted 98,320 bytes, proposed 0, residual 0. No added or updated IDs. Direct transfers, dispatch barriers, mapped roots, bank gates, display and audio spans agree. No structural disassembly cycle indicated. Editorial review can use the title mask, patch and track boundaries in the review. Remaining uncertainties concern intent, natural selectors, art ownership and timing. No new toolkit issues. NES-001 limits Power Pad tests. Final editorial audit and verification pending.

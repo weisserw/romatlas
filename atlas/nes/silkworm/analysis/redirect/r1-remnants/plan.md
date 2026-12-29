@@ -1,0 +1,5 @@
+# pass-001 • R1 redirect
+
+R1 [prior cuts](../../r1/extra.py) and [open questions](../../../commentary/uncertainties.md) withheld clipped instructions and isolated RTS bytes. Compare both sides of each cut against independent known lengths, other copies, indexed bounds and same-source return idioms. A fragment with no intact instruction may support a static data remnant if overwriting is independently established. Reject arbitrary joining. Test the palette branch offset in the prior alignment and compare local frame delimiters, not just stride arithmetic. Audit return gates for nearby homologs or dispatch references and stop if the opcode alone survives. Compare alternate CB99 flow to actual branch conditions and underlying bytes, tracing final mode 4 transition if discriminating. Review other unresolved symbols, dispatch paths and deferred play for concrete new opportunities.
+
+First jeep trace reached mode 4 at f549, but test.log shows a collector error reading row.context. Retry with row.address.context from observe.py and preserve focused opcode starts and physical edges. This establishes whether CB99 actually executed after the patches.

@@ -1,6 +1,6 @@
 # Rygar (NES)
 
-Rygar is an action adventure released for the NES in North America in 1987. A warrior explores the land of Argool in side-view and overhead areas, using a shield on a chain to fight and cross obstacles.
+Rygar is an action-adventure game released in the United States for the NES in 1987. Players explore an overhead world and switch to a side view to jump between platforms and climb ledges with a grappling hook.
 
 This directory contains the reverse-engineered metadata needed to reconstruct a complete, annotated 6502 assembly source code listing for Rygar.
 

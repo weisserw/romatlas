@@ -1,0 +1,7 @@
+# Final editorial review for pass-001
+
+The [review inventory](review.json) spans the header, eight PRG banks and all CHR patterns. All 580 regions retain their reviewed summaries and source references. The 793 named units have 1,099 fragments because the physical map also splits at provenance and view boundaries. Fragment intervals partition their respective regions. No source range remains pending.
+
+I checked the name inventory and sampled branch outcomes, operand aliases, duplicate code, the stack-based dispatcher, nest indicator multiplexing, the bank guard around Short Order video, stack composition and track decoding against the listing. The earlier generic indicator labels now identify hiding, glyph selection and scan progression. Final edits name both mask bases, clarify the paused scan restart, shorten command-skip and template branches and describe pad switch order. Both title copies explain mask counts, pose stride and patch lengths. The audio note distinguishes encoded ends from playback order. Source references moved with the edits. No address-derived symbol or known editorial gap remains.
+
+The [redirect review](../analysis/redirect/r1-context/review.md) explains the independent bank and interval checks. The [remaining uncertainties](uncertainties.md) concern intent, natural selection and input timing. The [audit](audit.json) records the final inventory and rebuild. Read [the expanded listing](reading-after.asm) or use [the maintained source](source/game.asm) locally.

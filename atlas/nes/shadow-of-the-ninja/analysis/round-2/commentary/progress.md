@@ -1,0 +1,13 @@
+# Round 2 commentary handoff
+
+Pass-002 current-source readability is complete. The map and state changed from bf54282c… to 65c4f37d2ca076eb8c7400e4ba6fc4dacb029113a09b801b0ac69d1a282a40ba. Preserved the [whole round 1 directory](../analysis/round-1/commentary/) before preparing a fresh verified baseline. Compared both generated listings and all scaffold boundaries, kinds, views and evidence. Seven physical intervals changed. Reused unaffected reviews and refreshed locations throughout.
+
+[Assembly](source/game.asm) and [review](review.json) cover the entire file [00000,40010) in 1,118 regions and 2,077 reviewed units. This includes 48,469 code bytes and 213,681 non-code bytes. All nine remaining unknown spans (10 bytes) have local boundary notes. No classified-source backlog. Classification remains incomplete and final editorial audit pending.
+
+[Decisions and redirect question C2-exits](uncertainties.md) cover R1-stub, R1-contact, R1-effect, R1-index, R1-stack, R1-push, R1-axis and the patched C1-final and C1-credits results. Clarified the wrapper restore, pickup unwind, bypassed decrements and contact selectors. Separated WeaponPower from ActorFacing, explained the tier bits and corrected misleading shared destinations, sign tests and numeric test labels across banks. [Local carry script](../analysis/commentary-2/carry.py) documents the initial migration only. Do not rerun over later edits.
+
+[Inventory checks](../analysis/commentary-2/check.py) passed for contiguous physical coverage, reviewed source locations, names and control targets. [Fresh verification](verification.json) reports byte_identical true for input SHA-256 d80454e0507c805124bda73c9650db5beba38a1646d57d1b1aad46727cb1a0a4 and game.asm SHA-256 9e9f283cc9b8b20e9d7d3e53594305174ddedffd2fc590ed44f07d87d1426457. Refreshed [reading copy](reading-after.asm) with commentary.py read. No new toolkit findings. [NES-01](../analysis/toolkit-issues.md) remains a confirmed nonblocking input syntax mismatch. Entry and handoff checks show 20G free and 473M scratch.
+
+## Final editorial acceptance on pass-002
+
+[Editorial review](editorial-audit.md) complete. Corrected diagonal probe directions and ownership, the $0935F boundary, player height operands, short dispatch wrap and 19 ambiguous branch labels. [Audit](audit.json) passed all 1,118 regions and 2,077 units with a fresh [byte-identical rebuild](verification.json) and [reading copy](reading-after.asm). Final game.asm SHA-256 35a49e0066c76b2559103ec82eecae2ed5cb59088ab6d899b38d519e4f17774d. No editorial backlog. [Terminal redirect review](../analysis/redirect/r2/review.md) leaves classification incomplete with ten unknown bytes in nine spans. No map changes or new toolkit issues. Entry and handoff 20G free, 473M scratch.

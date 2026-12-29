@@ -1,0 +1,6880 @@
+{
+  "version": 1,
+  "image_size": 40976,
+  "regions": [
+    {
+      "id": "region-1",
+      "offset": 0,
+      "length": 16,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "NES magic, PRG and CHR sizes delimit the NROM image.",
+        "label": "INesHeader"
+      },
+      "status": "reviewed",
+      "summary": "NES magic, PRG and CHR sizes delimit the NROM image.",
+      "source": [
+        "game.asm:378"
+      ],
+      "units": [
+        {
+          "name": "INesHeader",
+          "offset": 0,
+          "length": 16,
+          "status": "reviewed",
+          "summary": "NES magic, PRG and CHR sizes delimit the NROM image.",
+          "source": [
+            "game.asm:378"
+          ],
+          "context": {}
+        }
+      ]
+    },
+    {
+      "id": "region-2",
+      "offset": 16,
+      "length": 370,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 32768,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                2,
+                3
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "NROM $8000. Direct flow from hardware vectors and validated dispatch paths in r1/candidates.txt.",
+        "label": "Reset"
+      },
+      "status": "reviewed",
+      "summary": "Disable rendering during PPU warmup and seed the high score with 50,000. Returning to the title later skips this initialization.",
+      "source": [
+        "game.asm:383"
+      ],
+      "units": [
+        {
+          "name": "Reset",
+          "offset": 16,
+          "length": 64,
+          "status": "reviewed",
+          "summary": "Disable rendering during PPU warmup and seed the high score with 50,000. Returning to the title later skips this initialization.",
+          "source": [
+            "game.asm:383"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "InitializeTitle",
+          "offset": 80,
+          "length": 306,
+          "status": "reviewed",
+          "summary": "Build the title screen in time with the music. Poll Start between channel events so the player can skip the sequence.",
+          "source": [
+            "game.asm:418"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-3",
+      "offset": 386,
+      "length": 48,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 33138,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                2,
+                3
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "NROM $8172. Direct flow from hardware vectors and validated dispatch paths in r1/candidates.txt.  Entry transfers via jsr a:$daf3.",
+        "label": "StartGame"
+      },
+      "status": "reviewed",
+      "summary": "Silence the title and reset lives and score for a human run. A zero accumulator also clears demo mode.",
+      "source": [
+        "game.asm:571"
+      ],
+      "units": [
+        {
+          "name": "StartGame",
+          "offset": 386,
+          "length": 48,
+          "status": "reviewed",
+          "summary": "Silence the title and reset lives and score for a human run. A zero accumulator also clears demo mode.",
+          "source": [
+            "game.asm:571"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-4",
+      "offset": 434,
+      "length": 389,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 33186,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                2,
+                3
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "NROM $81A2. Direct flow from hardware vectors and validated dispatch paths in r1/candidates.txt.",
+        "label": "NextAdventure"
+      },
+      "status": "reviewed",
+      "summary": "Rebuild the cave from ROM while keeping the score. Resetting the stack abandons any interrupted world update.",
+      "source": [
+        "game.asm:597"
+      ],
+      "units": [
+        {
+          "name": "NextAdventure",
+          "offset": 434,
+          "length": 268,
+          "status": "reviewed",
+          "summary": "Rebuild the cave from ROM while keeping the score. Resetting the stack abandons any interrupted world update.",
+          "source": [
+            "game.asm:597"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "PollTitleStart",
+          "offset": 702,
+          "length": 12,
+          "status": "reviewed",
+          "summary": "Escape the title wait loop on Start, discarding the JSR return address.",
+          "source": [
+            "game.asm:729"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "LoadCaveRowPair",
+          "offset": 714,
+          "length": 70,
+          "status": "reviewed",
+          "summary": "Expand one strip of cave into two tile rows. Adjacent strips share the attribute source.",
+          "source": [
+            "game.asm:741"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "AdvanceScreenRow",
+          "offset": 784,
+          "length": 39,
+          "status": "reviewed",
+          "summary": "Upload a buffered row and wrap before the nametable attribute bytes.",
+          "source": [
+            "game.asm:776"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-5",
+      "offset": 823,
+      "length": 316,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 33575,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                2,
+                3
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "NROM $8327. Direct flow from hardware vectors and validated dispatch paths in r1/candidates.txt.",
+        "label": "TickWorld"
+      },
+      "status": "reviewed",
+      "summary": "Run one unpaused frame. Refill in even steps and drain one air unit every 64 ticks.",
+      "source": [
+        "game.asm:800"
+      ],
+      "units": [
+        {
+          "name": "TickWorld",
+          "offset": 823,
+          "length": 241,
+          "status": "reviewed",
+          "summary": "Run one unpaused frame. Refill in even steps and drain one air unit every 64 ticks.",
+          "source": [
+            "game.asm:800"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "SelectEventMusic",
+          "offset": 1064,
+          "length": 75,
+          "status": "reviewed",
+          "summary": "Replace two channel streams according to the active event and stop the fourth.",
+          "source": [
+            "game.asm:932"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-6",
+      "offset": 1139,
+      "length": 99,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 33891,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                2,
+                3
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "NROM $8463. Direct flow from hardware vectors and validated dispatch paths in r1/candidates.txt.",
+        "label": "PollAndPause"
+      },
+      "status": "reviewed",
+      "summary": "Transfer sprites and poll the pads. A new Start edge toggles sound and the five pause letters. Return Z set to run.",
+      "source": [
+        "game.asm:981"
+      ],
+      "units": [
+        {
+          "name": "PollAndPause",
+          "offset": 1139,
+          "length": 99,
+          "status": "reviewed",
+          "summary": "Transfer sprites and poll the pads. A new Start edge toggles sound and the five pause letters. Return Z set to run.",
+          "source": [
+            "game.asm:981"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-7",
+      "offset": 1238,
+      "length": 77,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 33990,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                2,
+                3
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "NROM $84C6. Direct flow from hardware vectors and validated dispatch paths in r1/candidates.txt.",
+        "label": "Nmi"
+      },
+      "status": "reviewed",
+      "summary": "Service the display before running game logic. The busy latch protects an unfinished world update across nested interrupts.",
+      "source": [
+        "game.asm:1037"
+      ],
+      "units": [
+        {
+          "name": "Nmi",
+          "offset": 1238,
+          "length": 77,
+          "status": "reviewed",
+          "summary": "Service the display before running game logic. The busy latch protects an unfinished world update across nested interrupts.",
+          "source": [
+            "game.asm:1037"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-8",
+      "offset": 1315,
+      "length": 1,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 34067,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                2,
+                3
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "NROM $8513. Direct flow from hardware vectors and validated dispatch paths in r1/candidates.txt.",
+        "label": "Irq"
+      },
+      "status": "reviewed",
+      "summary": "Return immediately on IRQ. NMI joins here after restoring registers.",
+      "source": [
+        "game.asm:1092"
+      ],
+      "units": [
+        {
+          "name": "Irq",
+          "offset": 1315,
+          "length": 1,
+          "status": "reviewed",
+          "summary": "Return immediately on IRQ. NMI joins here after restoring registers.",
+          "source": [
+            "game.asm:1092"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-9",
+      "offset": 1316,
+      "length": 20,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "$84B9 copies twenty bytes into the last five OAM slots.",
+        "label": "PauseSprites"
+      },
+      "status": "reviewed",
+      "summary": "Five OAM records in Y, tile, attributes, X order. The pause overlay occupies the last five slots.",
+      "source": [
+        "game.asm:1098"
+      ],
+      "units": [
+        {
+          "name": "PauseSprites",
+          "offset": 1316,
+          "length": 20,
+          "status": "reviewed",
+          "summary": "Five OAM records in Y, tile, attributes, X order. The pause overlay occupies the last five slots.",
+          "source": [
+            "game.asm:1098"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-10",
+      "offset": 1336,
+      "length": 390,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 34088,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                2,
+                3
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "NROM $8528. Direct flow from hardware vectors and validated dispatch paths in r1/candidates.txt.",
+        "label": "DrawPlayer"
+      },
+      "status": "reviewed",
+      "summary": "Use a three-sprite strip during the air-loss sequence. Blinking leaves the slots available to subsequent draws.",
+      "source": [
+        "game.asm:1105"
+      ],
+      "units": [
+        {
+          "name": "DrawPlayer",
+          "offset": 1336,
+          "length": 117,
+          "status": "reviewed",
+          "summary": "Use a three-sprite strip during the air-loss sequence. Blinking leaves the slots available to subsequent draws.",
+          "source": [
+            "game.asm:1105"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "ChoosePlayerFrame",
+          "offset": 1453,
+          "length": 273,
+          "status": "reviewed",
+          "summary": "Choose a four-tile pose from transient effects, terrain and movement. X and Y movement phase the walking and climbing cycles.",
+          "source": [
+            "game.asm:1170"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-11",
+      "offset": 1726,
+      "length": 56,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "$8621 scales the frame index by four to select sprite tiles.",
+        "label": "PlayerTileFrames"
+      },
+      "status": "reviewed",
+      "summary": "Four tiles per pose, in row order. Facing swaps the columns at draw time.",
+      "source": [
+        "game.asm:1351"
+      ],
+      "units": [
+        {
+          "name": "PlayerTileFrames",
+          "offset": 1726,
+          "length": 56,
+          "status": "reviewed",
+          "summary": "Four tiles per pose, in row order. Facing swaps the columns at draw time.",
+          "source": [
+            "game.asm:1351"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-12",
+      "offset": 1782,
+      "length": 1367,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 34534,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                2,
+                3
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "NROM $86E6. Direct flow from hardware vectors and validated dispatch paths in r1/candidates.txt.",
+        "label": "MovePlayer"
+      },
+      "status": "reviewed",
+      "summary": "Route input by support type. The zero mask disables the Select toggle, but a preset bypass still allows free movement.",
+      "source": [
+        "game.asm:1357"
+      ],
+      "units": [
+        {
+          "name": "MovePlayer",
+          "offset": 1782,
+          "length": 184,
+          "status": "reviewed",
+          "summary": "Route input by support type. The zero mask disables the Select toggle, but a preset bypass still allows free movement.",
+          "source": [
+            "game.asm:1357"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "Ascend",
+          "offset": 1966,
+          "length": 16,
+          "status": "reviewed",
+          "summary": "Consume upward travel one pixel at a time. A ceiling contact cancels the rest of the ascent.",
+          "source": [
+            "game.asm:1477"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "StartFalling",
+          "offset": 1982,
+          "length": 17,
+          "status": "reviewed",
+          "summary": "Discard sideways momentum and restart with one pixel of downward velocity.",
+          "source": [
+            "game.asm:1491"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "MoveInAir",
+          "offset": 1999,
+          "length": 159,
+          "status": "reviewed",
+          "summary": "Apply lateral motion before gravity. Add half a pixel per frame of velocity every third tick and retain the fractional travel.",
+          "source": [
+            "game.asm:1503"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "TestJump",
+          "offset": 2158,
+          "length": 202,
+          "status": "reviewed",
+          "summary": "Require a new A press and support. Climbing also requires a horizontal direction to jump away.",
+          "source": [
+            "game.asm:1615"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "TryRight",
+          "offset": 2360,
+          "length": 93,
+          "status": "reviewed",
+          "summary": "Check the upper and lower leading edge. Carry reports a wall, otherwise take the biased right step.",
+          "source": [
+            "game.asm:1751"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "TryLeft",
+          "offset": 2453,
+          "length": 81,
+          "status": "reviewed",
+          "summary": "Mirror the two edge tests. The bias increases the size of the left step as well.",
+          "source": [
+            "game.asm:1821"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "ResolveSupport",
+          "offset": 2534,
+          "length": 128,
+          "status": "reviewed",
+          "summary": "Resolve overlap by walking upward until the foot probe clears. The next pixel distinguishes a landing from open air.",
+          "source": [
+            "game.asm:1871"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "StepDown",
+          "offset": 2662,
+          "length": 158,
+          "status": "reviewed",
+          "summary": "Follow the player once the lower margin is reached. Interleave layout, attribute and tile transfers on different scroll phases.",
+          "source": [
+            "game.asm:1964"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "TryUp",
+          "offset": 2820,
+          "length": 36,
+          "status": "reviewed",
+          "summary": "Push clear of a ceiling and report contact to the ascent loop.",
+          "source": [
+            "game.asm:2057"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "StepUp",
+          "offset": 2856,
+          "length": 176,
+          "status": "reviewed",
+          "summary": "Reverse the scroll at the upper margin. Wrap at thirty tile rows and move the source pointers backward.",
+          "source": [
+            "game.asm:2077"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "ExtendLiftLine",
+          "offset": 3032,
+          "length": 117,
+          "status": "reviewed",
+          "summary": "Update the cable every eight pixels of descent. Queue a single tile only within the vertical window.",
+          "source": [
+            "game.asm:2175"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-13",
+      "offset": 3149,
+      "length": 1,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "$8C2D sets the source pointer and requests exactly one byte.",
+        "label": "SingleTileUpdate"
+      },
+      "status": "reviewed",
+      "summary": "ExtendLiftLine queues this tile at the new tip of the cable.",
+      "source": [
+        "game.asm:2241"
+      ],
+      "units": [
+        {
+          "name": "LiftCableTile",
+          "offset": 3149,
+          "length": 1,
+          "status": "reviewed",
+          "summary": "ExtendLiftLine queues this tile at the new tip of the cable.",
+          "source": [
+            "game.asm:2241"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-14",
+      "offset": 3150,
+      "length": 254,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 35902,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                2,
+                3
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "NROM $8C3E. Direct flow from hardware vectors and validated dispatch paths in r1/candidates.txt.",
+        "label": null
+      },
+      "status": "reviewed",
+      "summary": "Replace the cable tip with a background tile before retreating one row.",
+      "source": [
+        "game.asm:2247"
+      ],
+      "units": [
+        {
+          "name": "RetractLiftLine",
+          "offset": 3150,
+          "length": 111,
+          "status": "reviewed",
+          "summary": "Replace the cable tip with a background tile before retreating one row.",
+          "source": [
+            "game.asm:2247"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "RememberSupport",
+          "offset": 3261,
+          "length": 17,
+          "status": "reviewed",
+          "summary": "Keep the world position used to measure falls.",
+          "source": [
+            "game.asm:2308"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "SoundJump",
+          "offset": 3278,
+          "length": 18,
+          "status": "reviewed",
+          "summary": "Trigger the jump cue outside demo playback.",
+          "source": [
+            "game.asm:2320"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "SoundClimb",
+          "offset": 3296,
+          "length": 34,
+          "status": "reviewed",
+          "summary": "Reuse the active climbing cue until its stream ends.",
+          "source": [
+            "game.asm:2334"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "SoundRebound",
+          "offset": 3330,
+          "length": 18,
+          "status": "reviewed",
+          "summary": "Restart the bounce cue unless the demo is running.",
+          "source": [
+            "game.asm:2358"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "SoundLift",
+          "offset": 3348,
+          "length": 34,
+          "status": "reviewed",
+          "summary": "Share the climbing channel and remember which sound owns it.",
+          "source": [
+            "game.asm:2372"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "ProbeFeet",
+          "offset": 3382,
+          "length": 22,
+          "status": "reviewed",
+          "summary": "Center the probe sixteen pixels below the player origin.",
+          "source": [
+            "game.asm:2396"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-15",
+      "offset": 3404,
+      "length": 949,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 36156,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                2,
+                3
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "NROM $8D3C. Direct flow from hardware vectors and validated dispatch paths in r1/candidates.txt.",
+        "label": "LookupWorldCell"
+      },
+      "status": "reviewed",
+      "summary": "Convert probe pixels to a 32 by 16 cell. Subtract one eighth of aligned Y to get a fourteen-byte row offset.",
+      "source": [
+        "game.asm:2413"
+      ],
+      "units": [
+        {
+          "name": "LookupWorldCell",
+          "offset": 3404,
+          "length": 122,
+          "status": "reviewed",
+          "summary": "Convert probe pixels to a 32 by 16 cell. Subtract one eighth of aligned Y to get a fourteen-byte row offset.",
+          "source": [
+            "game.asm:2413"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "LookupCellTile",
+          "offset": 3526,
+          "length": 50,
+          "status": "reviewed",
+          "summary": "Expand the cell in A. Each column contributes two vertically consecutive tile IDs.",
+          "source": [
+            "game.asm:2502"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "FindGrip",
+          "offset": 3576,
+          "length": 61,
+          "status": "reviewed",
+          "summary": "Look for a climbable tile at the feet. Edge tiles accept only a narrow range of horizontal pixels.",
+          "source": [
+            "game.asm:2533"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "ProbeSupport",
+          "offset": 3637,
+          "length": 350,
+          "status": "reviewed",
+          "summary": "Test fixed and moving platforms before consulting the tile mask. Special hits also identify the ride for respawn.",
+          "source": [
+            "game.asm:2584"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "ProbeWall",
+          "offset": 3987,
+          "length": 3,
+          "status": "reviewed",
+          "summary": "Enter the terrain test with carry set for horizontal obstacles and key checks.",
+          "source": [
+            "game.asm:2804"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "ProbeFloor",
+          "offset": 3990,
+          "length": 229,
+          "status": "reviewed",
+          "summary": "Clear carry for the floor and grip rules.",
+          "source": [
+            "game.asm:2809"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "CommitUnlock",
+          "offset": 4219,
+          "length": 52,
+          "status": "reviewed",
+          "summary": "Save the terrain change and find all strips affected by this flag. Back up to the record preceding the group.",
+          "source": [
+            "game.asm:2959"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "QueueTerrainUpdates",
+          "offset": 4271,
+          "length": 54,
+          "status": "reviewed",
+          "summary": "Add the current two flag bits to each strip index and queue four tiles per matching record.",
+          "source": [
+            "game.asm:2994"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "AdvanceUpdate",
+          "offset": 4325,
+          "length": 14,
+          "status": "reviewed",
+          "summary": "Move to the next four-byte change descriptor.",
+          "source": [
+            "game.asm:3030"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "RetreatUpdate",
+          "offset": 4339,
+          "length": 14,
+          "status": "reviewed",
+          "summary": "Back up one change descriptor.",
+          "source": [
+            "game.asm:3043"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-16",
+      "offset": 4353,
+      "length": 8,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "$903A masks X to three bits for this descending collision bit mask.",
+        "label": "PixelBits"
+      },
+      "status": "reviewed",
+      "summary": "$903A masks X to three bits for this descending collision bit mask.",
+      "source": [
+        "game.asm:3056"
+      ],
+      "units": [
+        {
+          "name": "PixelBits",
+          "offset": 4353,
+          "length": 8,
+          "status": "reviewed",
+          "summary": "$903A masks X to three bits for this descending collision bit mask.",
+          "source": [
+            "game.asm:3056"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-17",
+      "offset": 4361,
+      "length": 177,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 37113,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                2,
+                3
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "NROM $90F9. Direct flow from hardware vectors and validated dispatch paths in r1/candidates.txt.  Entry transfers via jmp a:$86e6.",
+        "label": null
+      },
+      "status": "reviewed",
+      "summary": "Continue to the movement dispatcher when no pan is pending.",
+      "source": [
+        "game.asm:3062"
+      ],
+      "units": [
+        {
+          "name": "RunMovement",
+          "offset": 4361,
+          "length": 3,
+          "status": "reviewed",
+          "summary": "Continue to the movement dispatcher when no pan is pending.",
+          "source": [
+            "game.asm:3062"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "UpdateMovement",
+          "offset": 4364,
+          "length": 52,
+          "status": "reviewed",
+          "summary": "Suppress normal movement during transitions and effects. Finish a pending horizontal pan in four-pixel steps.",
+          "source": [
+            "game.asm:3066"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "CyclePalette",
+          "offset": 4416,
+          "length": 22,
+          "status": "reviewed",
+          "summary": "Alternate two background colors every eight ticks.",
+          "source": [
+            "game.asm:3106"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "AnimateStrips",
+          "offset": 4438,
+          "length": 100,
+          "status": "reviewed",
+          "summary": "Every eight ticks advance all eight tile IDs. Clearing bit 3 wraps each ID within its group of eight. Queue the same strip at each visible depth.",
+          "source": [
+            "game.asm:3122"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-18",
+      "offset": 4538,
+      "length": 20,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "$915C reads four-byte coordinate records before the separate tile list.",
+        "label": "PositionRecords"
+      },
+      "status": "reviewed",
+      "summary": "Five depth and PPU destination word pairs. AnimateStrips queues eight tiles for each visible depth.",
+      "source": [
+        "game.asm:3190"
+      ],
+      "units": [
+        {
+          "name": "PositionRecords",
+          "offset": 4538,
+          "length": 20,
+          "status": "reviewed",
+          "summary": "Five depth and PPU destination word pairs. AnimateStrips queues eight tiles for each visible depth.",
+          "source": [
+            "game.asm:3190"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-19",
+      "offset": 4558,
+      "length": 8,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "$81CB copies eight entries to $64.",
+        "label": "InitialTileSequence"
+      },
+      "status": "reviewed",
+      "summary": "Seed StripTiles for both AnimateStrips and the upper-row collision probe.",
+      "source": [
+        "game.asm:3197"
+      ],
+      "units": [
+        {
+          "name": "InitialStripTiles",
+          "offset": 4558,
+          "length": 8,
+          "status": "reviewed",
+          "summary": "Seed StripTiles for both AnimateStrips and the upper-row collision probe.",
+          "source": [
+            "game.asm:3197"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-20",
+      "offset": 4566,
+      "length": 304,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 37318,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                2,
+                3
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "NROM $91C6. Direct flow from hardware vectors and validated dispatch paths in r1/candidates.txt.",
+        "label": null
+      },
+      "status": "reviewed",
+      "summary": "Try a random appearance after a quiet interval. Starting with adventure five the ghost can approach twice as often.",
+      "source": [
+        "game.asm:3203"
+      ],
+      "units": [
+        {
+          "name": "UpdateGhost",
+          "offset": 4566,
+          "length": 304,
+          "status": "reviewed",
+          "summary": "Try a random appearance after a quiet interval. Starting with adventure five the ghost can approach twice as often.",
+          "source": [
+            "game.asm:3203"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-21",
+      "offset": 4870,
+      "length": 24,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "$92B2 scales frame bits to select groups of four OAM tiles.",
+        "label": "SpriteQuadrants"
+      },
+      "status": "reviewed",
+      "summary": "$92B2 scales frame bits to select groups of four OAM tiles.",
+      "source": [
+        "game.asm:3394"
+      ],
+      "units": [
+        {
+          "name": "SpriteQuadrants",
+          "offset": 4870,
+          "length": 24,
+          "status": "reviewed",
+          "summary": "$92B2 scales frame bits to select groups of four OAM tiles.",
+          "source": [
+            "game.asm:3394"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-22",
+      "offset": 4894,
+      "length": 360,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 37646,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                2,
+                3
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "NROM $930E. Direct flow from hardware vectors and validated dispatch paths in r1/candidates.txt.",
+        "label": null
+      },
+      "status": "reviewed",
+      "summary": "Clip the left half of the ghost when the column wraps.",
+      "source": [
+        "game.asm:3400"
+      ],
+      "units": [
+        {
+          "name": "HideGhostLeft",
+          "offset": 4894,
+          "length": 37,
+          "status": "reviewed",
+          "summary": "Clip the left half of the ghost when the column wraps.",
+          "source": [
+            "game.asm:3400"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "CheckGhostContact",
+          "offset": 4931,
+          "length": 133,
+          "status": "reviewed",
+          "summary": "Advance the transient ghost state or maintain its music. A close overlap removes the ghost and can kill the player.",
+          "source": [
+            "game.asm:3424"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "DrawLift",
+          "offset": 5064,
+          "length": 190,
+          "status": "reviewed",
+          "summary": "Place the top and base 32 pixels apart. Hide clipped columns individually as the camera pans.",
+          "source": [
+            "game.asm:3505"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-23",
+      "offset": 5254,
+      "length": 48,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "$81C0 copies 48 entries to $07C0. The branch at $9474 follows a nonzero load and stores.",
+        "label": "InitialTerrainFlags"
+      },
+      "status": "reviewed",
+      "summary": "SeedTerrain restores these 48 flag bytes at the start of each adventure. HideLiftLeft always branches away because the offscreen Y value is nonzero.",
+      "source": [
+        "game.asm:3610"
+      ],
+      "units": [
+        {
+          "name": "InitialTerrainFlags",
+          "offset": 5254,
+          "length": 48,
+          "status": "reviewed",
+          "summary": "SeedTerrain restores these 48 flag bytes at the start of each adventure. HideLiftLeft always branches away because the offscreen Y value is nonzero.",
+          "source": [
+            "game.asm:3610"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-24",
+      "offset": 5302,
+      "length": 80,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "$8D81 indexes this array with tile codes $B0 through $FF after subtraction.",
+        "label": "TerrainFlagIndex"
+      },
+      "status": "reviewed",
+      "summary": "Subtract $B0 from the cave cell code to find its index into TerrainFlags.",
+      "source": [
+        "game.asm:3617"
+      ],
+      "units": [
+        {
+          "name": "TerrainFlagIndex",
+          "offset": 5302,
+          "length": 80,
+          "status": "reviewed",
+          "summary": "Subtract $B0 from the cave cell code to find its index into TerrainFlags.",
+          "source": [
+            "game.asm:3617"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-25",
+      "offset": 5382,
+      "length": 64,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "$8D95 combines a flag and tile code minus $E0 to select one of a pair.",
+        "label": "TerrainVariants"
+      },
+      "status": "reviewed",
+      "summary": "Each code from $E0 has two cells. A zero flag leaves carry set to select the second.",
+      "source": [
+        "game.asm:3623"
+      ],
+      "units": [
+        {
+          "name": "TerrainVariants",
+          "offset": 5382,
+          "length": 64,
+          "status": "reviewed",
+          "summary": "Each code from $E0 has two cells. A zero flag leaves carry set to select the second.",
+          "source": [
+            "game.asm:3623"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-26",
+      "offset": 5446,
+      "length": 60,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 38198,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                2,
+                3
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "NROM $9536. Direct flow from hardware vectors and validated dispatch paths in r1/candidates.txt.",
+        "label": "BeginDeath"
+      },
+      "status": "reviewed",
+      "summary": "Start the death timer once and cancel the current action. The player draw routine advances the timer until respawn.",
+      "source": [
+        "game.asm:3629"
+      ],
+      "units": [
+        {
+          "name": "BeginDeath",
+          "offset": 5446,
+          "length": 60,
+          "status": "reviewed",
+          "summary": "Start the death timer once and cancel the current action. The player draw routine advances the timer until respawn.",
+          "source": [
+            "game.asm:3629"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-27",
+      "offset": 5506,
+      "length": 543,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 38258,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                2,
+                3
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "NROM $9572. Direct flow from hardware vectors and validated dispatch paths in r1/candidates.txt.",
+        "label": "Respawn"
+      },
+      "status": "reviewed",
+      "summary": "Settle pending points before spending a life. A demo returns to the title when lives run out.",
+      "source": [
+        "game.asm:3667"
+      ],
+      "units": [
+        {
+          "name": "Respawn",
+          "offset": 5506,
+          "length": 270,
+          "status": "reviewed",
+          "summary": "Settle pending points before spending a life. A demo returns to the title when lives run out.",
+          "source": [
+            "game.asm:3667"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "HideUnusedSprites",
+          "offset": 5776,
+          "length": 30,
+          "status": "reviewed",
+          "summary": "Hide remaining slots in four-byte steps. The loop also writes the first Y byte it reaches on the next page.",
+          "source": [
+            "game.asm:3826"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "DrawObjects",
+          "offset": 5806,
+          "length": 164,
+          "status": "reviewed",
+          "summary": "Seek by depth, cull by screen X and object state, then dispatch through the type word table.",
+          "source": [
+            "game.asm:3850"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "ArrangeObject",
+          "offset": 5970,
+          "length": 63,
+          "status": "reviewed",
+          "summary": "Convert a draw result into positions and byte count. Two sprites stack, three means a horizontal pair, four makes a square.",
+          "source": [
+            "game.asm:3958"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "NextObject",
+          "offset": 6033,
+          "length": 16,
+          "status": "reviewed",
+          "summary": "Advance both the eight-byte record pointer and its parallel RAM index.",
+          "source": [
+            "game.asm:4001"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-28",
+      "offset": 6049,
+      "length": 40,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "$9702 doubles the final field of eight-byte objects. The 20 targets populate sprite parameters or return a visibility status.",
+        "label": "ObjectDrawVectors"
+      },
+      "status": "reviewed",
+      "summary": "$9702 doubles the final field of eight-byte objects. The 20 targets populate sprite parameters or return a visibility status.",
+      "source": [
+        "game.asm:4015"
+      ],
+      "units": [
+        {
+          "name": "ObjectDrawVectors",
+          "offset": 6049,
+          "length": 40,
+          "status": "reviewed",
+          "summary": "$9702 doubles the final field of eight-byte objects. The 20 targets populate sprite parameters or return a visibility status.",
+          "source": [
+            "game.asm:4015"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-29",
+      "offset": 6089,
+      "length": 119,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 38841,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                2,
+                3
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "NROM $97B9. Draw dispatch via $9702 and $99B9. Handlers set tile and attribute pairs or share a return.",
+        "label": null
+      },
+      "status": "reviewed",
+      "summary": "Use the first key palette for the shared two-tile shape.",
+      "source": [
+        "game.asm:4041"
+      ],
+      "units": [
+        {
+          "name": "DrawFirstKey",
+          "offset": 6089,
+          "length": 4,
+          "status": "reviewed",
+          "summary": "Use the first key palette for the shared two-tile shape.",
+          "source": [
+            "game.asm:4041"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "DrawSecondKey",
+          "offset": 6093,
+          "length": 27,
+          "status": "reviewed",
+          "summary": "Select the second key palette. Both keys become invisible after the first adventure.",
+          "source": [
+            "game.asm:4046"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "DrawSmallBonus",
+          "offset": 6120,
+          "length": 11,
+          "status": "reviewed",
+          "summary": "Show a single bonus tile in palette three.",
+          "source": [
+            "game.asm:4068"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "DrawLargeBonus",
+          "offset": 6131,
+          "length": 11,
+          "status": "reviewed",
+          "summary": "Show a single bonus tile in palette two.",
+          "source": [
+            "game.asm:4077"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "DrawDynamitePickup",
+          "offset": 6142,
+          "length": 15,
+          "status": "reviewed",
+          "summary": "Stack two distinct tile images.",
+          "source": [
+            "game.asm:4086"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "DrawFlarePickup",
+          "offset": 6157,
+          "length": 9,
+          "status": "reviewed",
+          "summary": "Use the palette number as the single-sprite result.",
+          "source": [
+            "game.asm:4097"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "DrawCyclingPair",
+          "offset": 6166,
+          "length": 42,
+          "status": "reviewed",
+          "summary": "Cycle through three pairs, revisiting the middle pair on the way back.",
+          "source": [
+            "game.asm:4105"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-30",
+      "offset": 6208,
+      "length": 6,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "$9812 forms a pointer to the repeating sprite tile pairs.",
+        "label": "AnimatedTilePairs"
+      },
+      "status": "reviewed",
+      "summary": "$9812 forms a pointer to the repeating sprite tile pairs.",
+      "source": [
+        "game.asm:4135"
+      ],
+      "units": [
+        {
+          "name": "AnimatedTilePairs",
+          "offset": 6208,
+          "length": 6,
+          "status": "reviewed",
+          "summary": "$9812 forms a pointer to the repeating sprite tile pairs.",
+          "source": [
+            "game.asm:4135"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-31",
+      "offset": 6214,
+      "length": 344,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 38966,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                2,
+                3
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "NROM $9836. Draw dispatch via $9702 and $99B9. Handlers set tile and attribute pairs or share a return.",
+        "label": null
+      },
+      "status": "reviewed",
+      "summary": "Alternate adjacent tile IDs every sixteen ticks.",
+      "source": [
+        "game.asm:4141"
+      ],
+      "units": [
+        {
+          "name": "DrawGlint",
+          "offset": 6214,
+          "length": 17,
+          "status": "reviewed",
+          "summary": "Alternate adjacent tile IDs every sixteen ticks.",
+          "source": [
+            "game.asm:4141"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "DrawRisingHazard",
+          "offset": 6231,
+          "length": 108,
+          "status": "reviewed",
+          "summary": "Animate a rising hazard and hide it for half the cycle. The sixth adventure doubles its speed.",
+          "source": [
+            "game.asm:4155"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "DrawReverseSurface",
+          "offset": 6339,
+          "length": 17,
+          "status": "reviewed",
+          "summary": "Negate the shared vertical ramp for the opposing platform.",
+          "source": [
+            "game.asm:4237"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "DrawForwardSurface",
+          "offset": 6356,
+          "length": 32,
+          "status": "reviewed",
+          "summary": "Offset a horizontal pair with a repeating 32-step ramp.",
+          "source": [
+            "game.asm:4250"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "AwardFlareBonus",
+          "offset": 6388,
+          "length": 14,
+          "status": "reviewed",
+          "summary": "Add a thousand points when the flare timer reaches forty.",
+          "source": [
+            "game.asm:4274"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "DrawMovingTarget",
+          "offset": 6402,
+          "length": 156,
+          "status": "reviewed",
+          "summary": "Move a four-tile target along a triangular sweep. Save its position and the lifetime of the drops it spawns.",
+          "source": [
+            "game.asm:4286"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-32",
+      "offset": 6558,
+      "length": 16,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "$9956 selects from a signed oscillation sequence.",
+        "label": "MotionOffsets"
+      },
+      "status": "reviewed",
+      "summary": "$9956 selects from a signed oscillation sequence.",
+      "source": [
+        "game.asm:4386"
+      ],
+      "units": [
+        {
+          "name": "MotionOffsets",
+          "offset": 6558,
+          "length": 16,
+          "status": "reviewed",
+          "summary": "$9956 selects from a signed oscillation sequence.",
+          "source": [
+            "game.asm:4386"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-33",
+      "offset": 6574,
+      "length": 46,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 39326,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                2,
+                3
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "NROM $999E. Draw dispatch via $9702 and $99B9. Handlers set tile and attribute pairs or share a return.",
+        "label": null
+      },
+      "status": "reviewed",
+      "summary": "Stack two sprites behind the background.",
+      "source": [
+        "game.asm:4392"
+      ],
+      "units": [
+        {
+          "name": "DrawTallObject",
+          "offset": 6574,
+          "length": 17,
+          "status": "reviewed",
+          "summary": "Stack two sprites behind the background.",
+          "source": [
+            "game.asm:4392"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "DrawDelayedAnimation",
+          "offset": 6591,
+          "length": 8,
+          "status": "reviewed",
+          "summary": "Offset the animation clock by two phases.",
+          "source": [
+            "game.asm:4404"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "DrawAnimation",
+          "offset": 6599,
+          "length": 18,
+          "status": "reviewed",
+          "summary": "Use three clock bits to index eight words. The second half mirrors the first.",
+          "source": [
+            "game.asm:4411"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "DispatchHandler",
+          "offset": 6617,
+          "length": 3,
+          "status": "reviewed",
+          "summary": "Tail-call the selected draw, animation or contact routine. Its RTS returns directly to the dispatcher caller.",
+          "source": [
+            "game.asm:4427"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-34",
+      "offset": 6620,
+      "length": 16,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "$99B9 masks time to eight phases. The symmetric words select tile-setting routines.",
+        "label": "AnimationVectors"
+      },
+      "status": "reviewed",
+      "summary": "$99B9 masks time to eight phases. The symmetric words select tile-setting routines.",
+      "source": [
+        "game.asm:4434"
+      ],
+      "units": [
+        {
+          "name": "AnimationVectors",
+          "offset": 6620,
+          "length": 16,
+          "status": "reviewed",
+          "summary": "$99B9 masks time to eight phases. The symmetric words select tile-setting routines.",
+          "source": [
+            "game.asm:4434"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-35",
+      "offset": 6636,
+      "length": 166,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 39388,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                2,
+                3
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "NROM $99DC. Draw dispatch via $9702 and $99B9. Handlers set tile and attribute pairs or share a return.",
+        "label": null
+      },
+      "status": "reviewed",
+      "summary": "Alternate raised single tiles on bit two of the clock.",
+      "source": [
+        "game.asm:4447"
+      ],
+      "units": [
+        {
+          "name": "DrawUpperPhase",
+          "offset": 6636,
+          "length": 28,
+          "status": "reviewed",
+          "summary": "Alternate raised single tiles on bit two of the clock.",
+          "source": [
+            "game.asm:4447"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "DrawLowerPhase",
+          "offset": 6664,
+          "length": 14,
+          "status": "reviewed",
+          "summary": "Use the second set of raised tiles.",
+          "source": [
+            "game.asm:4469"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "DrawUpperPair",
+          "offset": 6678,
+          "length": 31,
+          "status": "reviewed",
+          "summary": "Animate two stacked tiles with a common palette.",
+          "source": [
+            "game.asm:4481"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "DrawLowerPair",
+          "offset": 6709,
+          "length": 25,
+          "status": "reviewed",
+          "summary": "Replace the lower image in the shared stacked layout.",
+          "source": [
+            "game.asm:4504"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "DrawReward",
+          "offset": 6734,
+          "length": 68,
+          "status": "reviewed",
+          "summary": "Hide the initial marker and select the revealed image by RAM state.",
+          "source": [
+            "game.asm:4524"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-36",
+      "offset": 6802,
+      "length": 224,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 39554,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                2,
+                3
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "NROM $9A82. Direct flow from hardware vectors and validated dispatch paths in r1/candidates.txt.",
+        "label": "ObjectPage"
+      },
+      "status": "reviewed",
+      "summary": "Read the list pointer and first RAM index from a four-byte directory entry for the current screen.",
+      "source": [
+        "game.asm:4572"
+      ],
+      "units": [
+        {
+          "name": "ObjectPage",
+          "offset": 6802,
+          "length": 28,
+          "status": "reviewed",
+          "summary": "Read the list pointer and first RAM index from a four-byte directory entry for the current screen.",
+          "source": [
+            "game.asm:4572"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "CheckObjects",
+          "offset": 6830,
+          "length": 170,
+          "status": "reviewed",
+          "summary": "Restrict the object scan to the player's depth band. Use each record's height and width before dispatching a contact.",
+          "source": [
+            "game.asm:4593"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "SaveCheckpoint",
+          "offset": 7000,
+          "length": 26,
+          "status": "reviewed",
+          "summary": "Remember player depth and an X coordinate four pixels inside the object. This replaces a ride checkpoint.",
+          "source": [
+            "game.asm:4696"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-37",
+      "offset": 7026,
+      "length": 40,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "$9B2D selects by object type 0 through 19. Handlers update inventory or share return and removal paths.",
+        "label": "ObjectContactVectors"
+      },
+      "status": "reviewed",
+      "summary": "$9B2D selects by object type 0 through 19. Handlers update inventory or share return and removal paths.",
+      "source": [
+        "game.asm:4716"
+      ],
+      "units": [
+        {
+          "name": "ObjectContactVectors",
+          "offset": 7026,
+          "length": 40,
+          "status": "reviewed",
+          "summary": "$9B2D selects by object type 0 through 19. Handlers update inventory or share return and removal paths.",
+          "source": [
+            "game.asm:4716"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-38",
+      "offset": 7066,
+      "length": 1701,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 39818,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                2,
+                3
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "NROM $9B8A. Object handlers via $9B2D and their direct calls. Inventory, score and object flag updates share continuations.",
+        "label": null
+      },
+      "status": "reviewed",
+      "summary": "Later adventures add airborne and timing requirements. Failure discards the pickup continuation to return to the object scan.",
+      "source": [
+        "game.asm:4742"
+      ],
+      "units": [
+        {
+          "name": "CheckKeyRule",
+          "offset": 7066,
+          "length": 39,
+          "status": "reviewed",
+          "summary": "Later adventures add airborne and timing requirements. Failure discards the pickup continuation to return to the object scan.",
+          "source": [
+            "game.asm:4742"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "ModeBeforePan",
+          "offset": 7105,
+          "length": 9,
+          "status": "reviewed",
+          "summary": "Recover the movement mode hidden by horizontal scrolling.",
+          "source": [
+            "game.asm:4775"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "TakeFirstKey",
+          "offset": 7114,
+          "length": 16,
+          "status": "reviewed",
+          "summary": "Add the first key and a thousand points.",
+          "source": [
+            "game.asm:4783"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "TakeSecondKey",
+          "offset": 7130,
+          "length": 23,
+          "status": "reviewed",
+          "summary": "Add the second key and two thousand points.",
+          "source": [
+            "game.asm:4793"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "TakeDynamite",
+          "offset": 7153,
+          "length": 23,
+          "status": "reviewed",
+          "summary": "Save a checkpoint and award an explosive with five hundred points.",
+          "source": [
+            "game.asm:4807"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "TakeFlare",
+          "offset": 7176,
+          "length": 23,
+          "status": "reviewed",
+          "summary": "Add a flare and queue three hundred points.",
+          "source": [
+            "game.asm:4819"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "TakeAir",
+          "offset": 7199,
+          "length": 24,
+          "status": "reviewed",
+          "summary": "Begin a gradual refill and queue a hundred points.",
+          "source": [
+            "game.asm:4831"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "SelectRandomPickup",
+          "offset": 7223,
+          "length": 24,
+          "status": "reviewed",
+          "summary": "Save the low three clock bits for the HUD flash and apply their corresponding reward.",
+          "source": [
+            "game.asm:4844"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "ExtraLife",
+          "offset": 7247,
+          "length": 12,
+          "status": "reviewed",
+          "summary": "Save a checkpoint and add a spare life.",
+          "source": [
+            "game.asm:4859"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "TakeReward",
+          "offset": 7259,
+          "length": 35,
+          "status": "reviewed",
+          "summary": "Ignore an unrevealed reward. Otherwise grant a life or activate the corresponding timed effect.",
+          "source": [
+            "game.asm:4866"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "RemoveObject",
+          "offset": 7294,
+          "length": 6,
+          "status": "reviewed",
+          "summary": "Clear the current object's visibility and contact flag.",
+          "source": [
+            "game.asm:4891"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "TakeLargeBonus",
+          "offset": 7300,
+          "length": 20,
+          "status": "reviewed",
+          "summary": "Award a thousand points at a new checkpoint.",
+          "source": [
+            "game.asm:4899"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "TakeSmallBonus",
+          "offset": 7320,
+          "length": 20,
+          "status": "reviewed",
+          "summary": "Award five hundred points at a new checkpoint.",
+          "source": [
+            "game.asm:4910"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "TestDelayedHazard",
+          "offset": 7340,
+          "length": 8,
+          "status": "reviewed",
+          "summary": "Shift the dangerous half of the cycle for the second animation type.",
+          "source": [
+            "game.asm:4921"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "TestHazard",
+          "offset": 7348,
+          "length": 6,
+          "status": "reviewed",
+          "summary": "Test the ordinary animation phase for contact.",
+          "source": [
+            "game.asm:4928"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "HurtUnlessShielded",
+          "offset": 7354,
+          "length": 7,
+          "status": "reviewed",
+          "summary": "Enter the death sequence unless protected.",
+          "source": [
+            "game.asm:4936"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "CheckFastHazard",
+          "offset": 7361,
+          "length": 19,
+          "status": "reviewed",
+          "summary": "Match the visible half of the rising animation, including its late-game speed increase.",
+          "source": [
+            "game.asm:4942"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "TakeMilestone",
+          "offset": 7380,
+          "length": 56,
+          "status": "reviewed",
+          "summary": "Award an air bonus and ten thousand points, then start a three-channel cue.",
+          "source": [
+            "game.asm:4960"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "RemoveAndOpen",
+          "offset": 7436,
+          "length": 26,
+          "status": "reviewed",
+          "summary": "Use the linked terrain index to open a passage. Preserve the depth limit across the strip update.",
+          "source": [
+            "game.asm:4989"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "TakeTreasure",
+          "offset": 7462,
+          "length": 20,
+          "status": "reviewed",
+          "summary": "Save the checkpoint and grant five thousand points.",
+          "source": [
+            "game.asm:5008"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "RevealReward",
+          "offset": 7482,
+          "length": 21,
+          "status": "reviewed",
+          "summary": "Choose a state from one to four for the linked object and remove the trigger.",
+          "source": [
+            "game.asm:5019"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "OpenTerrain",
+          "offset": 7503,
+          "length": 30,
+          "status": "reviewed",
+          "summary": "Clear flag Y and find the matching group of replacement strips by its fourth byte.",
+          "source": [
+            "game.asm:5032"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "UpdateDynamite",
+          "offset": 7533,
+          "length": 392,
+          "status": "reviewed",
+          "summary": "A new Down+B press can place a charge on solid ground. Offset its world position according to facing.",
+          "source": [
+            "game.asm:5054"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "MovePlatform",
+          "offset": 7925,
+          "length": 347,
+          "status": "reviewed",
+          "summary": "Move the second ride on alternate frames and reverse at its limits. Repaint a strip on each tile crossing.",
+          "source": [
+            "game.asm:5303"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "AwardAirBonus",
+          "offset": 8272,
+          "length": 39,
+          "status": "reviewed",
+          "summary": "Multiply remaining air by ten using shifts, refill the meter and add a life.",
+          "source": [
+            "game.asm:5486"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "CueDynamite",
+          "offset": 8311,
+          "length": 18,
+          "status": "reviewed",
+          "summary": "Start the explosive pickup cue. The pickup cues below leave demo audio alone.",
+          "source": [
+            "game.asm:5509"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "CueKey",
+          "offset": 8329,
+          "length": 18,
+          "status": "reviewed",
+          "summary": "Play the cue shared by both key colors.",
+          "source": [
+            "game.asm:5523"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "CueFlare",
+          "offset": 8347,
+          "length": 18,
+          "status": "reviewed",
+          "summary": "Play the flare pickup cue.",
+          "source": [
+            "game.asm:5537"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "CueAir",
+          "offset": 8365,
+          "length": 18,
+          "status": "reviewed",
+          "summary": "Signal a refill.",
+          "source": [
+            "game.asm:5551"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "CueLife",
+          "offset": 8383,
+          "length": 18,
+          "status": "reviewed",
+          "summary": "Signal an extra life.",
+          "source": [
+            "game.asm:5565"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "CueLargeBonus",
+          "offset": 8401,
+          "length": 18,
+          "status": "reviewed",
+          "summary": "Signal the thousand-point bonus.",
+          "source": [
+            "game.asm:5579"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "CueSmallBonus",
+          "offset": 8419,
+          "length": 18,
+          "status": "reviewed",
+          "summary": "Signal the five-hundred-point bonus.",
+          "source": [
+            "game.asm:5593"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "CueTreasure",
+          "offset": 8437,
+          "length": 18,
+          "status": "reviewed",
+          "summary": "Signal the five-thousand-point bonus.",
+          "source": [
+            "game.asm:5607"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "CueReveal",
+          "offset": 8455,
+          "length": 18,
+          "status": "reviewed",
+          "summary": "Signal the appearance of a reward.",
+          "source": [
+            "game.asm:5621"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "CueReward",
+          "offset": 8473,
+          "length": 18,
+          "status": "reviewed",
+          "summary": "Signal a timed reward.",
+          "source": [
+            "game.asm:5635"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "DrawHud",
+          "offset": 8491,
+          "length": 276,
+          "status": "reviewed",
+          "summary": "Refresh inventory, lives, score and air. Above nine the comparison carry adds one to eight to keep a single display digit.",
+          "source": [
+            "game.asm:5649"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-39",
+      "offset": 8767,
+      "length": 5,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "$A026 masks bit 3 of platform Y and shifts three places, leaving carry clear. $BCFB queues four bytes from $A22F or $A230 for $BBFE, between the forced branch and DrawScore.",
+        "label": "PlatformStrips"
+      },
+      "status": "reviewed",
+      "summary": "Two four-tile rows share three bytes. CheckRaisedRow starts at offset zero or one to alternate the pattern on successive tile rows.",
+      "source": [
+        "game.asm:5813"
+      ],
+      "units": [
+        {
+          "name": "PlatformStrips",
+          "offset": 8767,
+          "length": 5,
+          "status": "reviewed",
+          "summary": "Two four-tile rows share three bytes. CheckRaisedRow starts at offset zero or one to alternate the pattern on successive tile rows.",
+          "source": [
+            "game.asm:5813"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-40",
+      "offset": 8772,
+      "length": 128,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 41524,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                2,
+                3
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "NROM $A234. Direct flow from hardware vectors and validated dispatch paths in r1/candidates.txt.",
+        "label": "DrawScore"
+      },
+      "status": "reviewed",
+      "summary": "Set the HUD origin for the score. The results screen supplies its own coordinates.",
+      "source": [
+        "game.asm:5820"
+      ],
+      "units": [
+        {
+          "name": "DrawScore",
+          "offset": 8772,
+          "length": 8,
+          "status": "reviewed",
+          "summary": "Set the HUD origin for the score. The results screen supplies its own coordinates.",
+          "source": [
+            "game.asm:5820"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "LoadScore",
+          "offset": 8780,
+          "length": 15,
+          "status": "reviewed",
+          "summary": "Copy all three bytes to scratch so conversion leaves the score intact.",
+          "source": [
+            "game.asm:5827"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "FormatNumber",
+          "offset": 8795,
+          "length": 68,
+          "status": "reviewed",
+          "summary": "Generate decimal digits by repeated subtraction of descending powers of ten. A borrow discards the trial result.",
+          "source": [
+            "game.asm:5836"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "DrawDigit",
+          "offset": 8863,
+          "length": 37,
+          "status": "reviewed",
+          "summary": "Suppress leading zeroes by withholding the sprite until a nonzero Y coordinate is set. Always advance X.",
+          "source": [
+            "game.asm:5880"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-41",
+      "offset": 8900,
+      "length": 21,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "$A258 subtracts seven 24-bit powers of ten with stride three until Y reaches 21.",
+        "label": "DecimalDivisors"
+      },
+      "status": "reviewed",
+      "summary": "$A258 subtracts seven 24-bit powers of ten with stride three until Y reaches 21.",
+      "source": [
+        "game.asm:5908"
+      ],
+      "units": [
+        {
+          "name": "DecimalDivisors",
+          "offset": 8900,
+          "length": 21,
+          "status": "reviewed",
+          "summary": "$A258 subtracts seven 24-bit powers of ten with stride three until Y reaches 21.",
+          "source": [
+            "game.asm:5908"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-42",
+      "offset": 8921,
+      "length": 59,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 41673,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                2,
+                3
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "NROM $A2C9. Direct flow from hardware vectors and validated dispatch paths in r1/candidates.txt.",
+        "label": null
+      },
+      "status": "reviewed",
+      "summary": "Skip awards when scoring is disabled. With the multiplier active the first addition returns into a second addition.",
+      "source": [
+        "game.asm:5914"
+      ],
+      "units": [
+        {
+          "name": "QueuePoints",
+          "offset": 8921,
+          "length": 12,
+          "status": "reviewed",
+          "summary": "Skip awards when scoring is disabled. With the multiplier active the first addition returns into a second addition.",
+          "source": [
+            "game.asm:5914"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "AddPending",
+          "offset": 8933,
+          "length": 26,
+          "status": "reviewed",
+          "summary": "Add a sixteen-bit award to the three-byte pending total.",
+          "source": [
+            "game.asm:5923"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "FlashReward",
+          "offset": 8959,
+          "length": 21,
+          "status": "reviewed",
+          "summary": "Follow the saved selector through a second indirect jump table. Handlers use bit three of the countdown.",
+          "source": [
+            "game.asm:5939"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-43",
+      "offset": 8980,
+      "length": 16,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "$9C2D masks the selector to three bits. $A2F3 doubles it to choose an OAM update or RTS.",
+        "label": "BlinkVectors"
+      },
+      "status": "reviewed",
+      "summary": "$9C2D masks the selector to three bits. $A2F3 doubles it to choose an OAM update or RTS.",
+      "source": [
+        "game.asm:5955"
+      ],
+      "units": [
+        {
+          "name": "BlinkVectors",
+          "offset": 8980,
+          "length": 16,
+          "status": "reviewed",
+          "summary": "$9C2D masks the selector to three bits. $A2F3 doubles it to choose an OAM update or RTS.",
+          "source": [
+            "game.asm:5955"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-44",
+      "offset": 8996,
+      "length": 228,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 41748,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                2,
+                3
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "NROM $A314. Blink dispatch via $A2F3. Masked selector chooses OAM slot or shared RTS.",
+        "label": null
+      },
+      "status": "reviewed",
+      "summary": "Choose the flare HUD slot.",
+      "source": [
+        "game.asm:5969"
+      ],
+      "units": [
+        {
+          "name": "BlinkFlare",
+          "offset": 8996,
+          "length": 4,
+          "status": "reviewed",
+          "summary": "Choose the flare HUD slot.",
+          "source": [
+            "game.asm:5969"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "BlinkDynamite",
+          "offset": 9000,
+          "length": 8,
+          "status": "reviewed",
+          "summary": "Choose the explosive HUD slot.",
+          "source": [
+            "game.asm:5974"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "BlinkLife",
+          "offset": 9008,
+          "length": 20,
+          "status": "reviewed",
+          "summary": "Flash the life slot at its lower resting position.",
+          "source": [
+            "game.asm:5983"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "WarnLowAir",
+          "offset": 9028,
+          "length": 25,
+          "status": "reviewed",
+          "summary": "Trigger a warning below twenty units if the cue channel is idle.",
+          "source": [
+            "game.asm:6004"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "TickScore",
+          "offset": 9053,
+          "length": 122,
+          "status": "reviewed",
+          "summary": "On alternate frames transfer the largest affordable step of 100, 10 or 1 to the displayed score.",
+          "source": [
+            "game.asm:6022"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "TryDebit",
+          "offset": 9175,
+          "length": 49,
+          "status": "reviewed",
+          "summary": "Subtract the proposed step from pending points. Restore all three bytes on underflow and return carry clear.",
+          "source": [
+            "game.asm:6082"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-97",
+      "offset": 9224,
+      "length": 1,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "Manual exception for file [$2408,$2409), fixed PRG1 CPU $A3F8. Both debit paths return at $A3F7 and the HUD routine starts at $A3F9. No independent entry or data layout resolves the ambiguity.",
+        "label": null
+      },
+      "status": "reviewed",
+      "summary": "Manual Data of unknown meaning between the shared debit return and SeedHud. No independent entry or dedicated read distinguishes an RTS from residue.",
+      "source": [
+        "game.asm:6111"
+      ],
+      "units": [
+        {
+          "name": "Byte after TryDebit",
+          "offset": 9224,
+          "length": 1,
+          "status": "reviewed",
+          "summary": "Manual Data of unknown meaning between the shared debit return and SeedHud. No independent entry or dedicated read distinguishes an RTS from residue.",
+          "source": [
+            "game.asm:6111"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-45",
+      "offset": 9225,
+      "length": 12,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 41977,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                2,
+                3
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "NROM $A3F9. Direct flow from hardware vectors and validated dispatch paths in r1/candidates.txt.",
+        "label": null
+      },
+      "status": "reviewed",
+      "summary": "Initialize the twelve reserved HUD sprites from a ROM template.",
+      "source": [
+        "game.asm:6117"
+      ],
+      "units": [
+        {
+          "name": "SeedHud",
+          "offset": 9225,
+          "length": 12,
+          "status": "reviewed",
+          "summary": "Initialize the twelve reserved HUD sprites from a ROM template.",
+          "source": [
+            "game.asm:6117"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-46",
+      "offset": 9237,
+      "length": 48,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "$A3F9 copies twelve four-byte entries to $0600.",
+        "label": "InitialHudSprites"
+      },
+      "status": "reviewed",
+      "summary": "$A3F9 copies twelve four-byte entries to $0600.",
+      "source": [
+        "game.asm:6130"
+      ],
+      "units": [
+        {
+          "name": "InitialHudSprites",
+          "offset": 9237,
+          "length": 48,
+          "status": "reviewed",
+          "summary": "$A3F9 copies twelve four-byte entries to $0600.",
+          "source": [
+            "game.asm:6130"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-47",
+      "offset": 9285,
+      "length": 1582,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 42037,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                2,
+                3
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "NROM $A435. Direct flow from hardware vectors and validated dispatch paths in r1/candidates.txt.",
+        "label": null
+      },
+      "status": "reviewed",
+      "summary": "A new B press while standing spends up to ten air units. The effect persists until the timer changes sign.",
+      "source": [
+        "game.asm:6136"
+      ],
+      "units": [
+        {
+          "name": "FireWeapon",
+          "offset": 9285,
+          "length": 209,
+          "status": "reviewed",
+          "summary": "A new B press while standing spends up to ten air units. The effect persists until the timer changes sign.",
+          "source": [
+            "game.asm:6136"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "DrawDrops",
+          "offset": 9494,
+          "length": 13,
+          "status": "reviewed",
+          "summary": "Service three independent falling objects using one shared sprite cursor.",
+          "source": [
+            "game.asm:6264"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "UpdateDrop",
+          "offset": 9507,
+          "length": 132,
+          "status": "reviewed",
+          "summary": "Occasionally start a drop beneath a visible moving target. Its linked field supplies the lifetime.",
+          "source": [
+            "game.asm:6276"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "CheckDrops",
+          "offset": 9639,
+          "length": 9,
+          "status": "reviewed",
+          "summary": "Check each of the three slots even when no sprite was allocated.",
+          "source": [
+            "game.asm:6347"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "TestDropContact",
+          "offset": 9648,
+          "length": 69,
+          "status": "reviewed",
+          "summary": "A live drop inside the player's narrow hit box is lethal without protection.",
+          "source": [
+            "game.asm:6359"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "UpdateFlare",
+          "offset": 9717,
+          "length": 312,
+          "status": "reviewed",
+          "summary": "Up+B consumes a flare while standing still. The initial single sprite rises until blocked or forty ticks elapse.",
+          "source": [
+            "game.asm:6399"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "RaiseFlare",
+          "offset": 10029,
+          "length": 105,
+          "status": "reviewed",
+          "summary": "Test the next pixel against the wall mask and extinguish the flare on impact.",
+          "source": [
+            "game.asm:6579"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "UpdateCart",
+          "offset": 10134,
+          "length": 234,
+          "status": "reviewed",
+          "summary": "Snap to the center of the upper horizontal ride on contact. While aboard, derive its X from the player's position.",
+          "source": [
+            "game.asm:6642"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "UpdateBoat",
+          "offset": 10368,
+          "length": 276,
+          "status": "reviewed",
+          "summary": "Board the lower ride near depth $0520. Its center follows the player until they leave the narrow contact band.",
+          "source": [
+            "game.asm:6781"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "DrawMovingSurfaces",
+          "offset": 10644,
+          "length": 223,
+          "status": "reviewed",
+          "summary": "Use the collision clock for moving platforms in three terrain-controlled shafts. The deepest shaft has a longer run.",
+          "source": [
+            "game.asm:6931"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-48",
+      "offset": 10867,
+      "length": 239,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 43619,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                2,
+                3
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "NROM $AA63. Direct flow from hardware vectors and validated dispatch paths in r1/candidates.txt.",
+        "label": "CheckTreasure"
+      },
+      "status": "reviewed",
+      "summary": "The treasure requires X $0050 and depth $0800 or $0801. Convert leftover supplies into points before starting the finale.",
+      "source": [
+        "game.asm:7068"
+      ],
+      "units": [
+        {
+          "name": "CheckTreasure",
+          "offset": 10867,
+          "length": 157,
+          "status": "reviewed",
+          "summary": "The treasure requires X $0050 and depth $0800 or $0801. Convert leftover supplies into points before starting the finale.",
+          "source": [
+            "game.asm:7068"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "TickBonuses",
+          "offset": 11024,
+          "length": 82,
+          "status": "reviewed",
+          "summary": "Count down speed, protection and double points every four ticks. Releasing a music channel allows the normal theme to restart.",
+          "source": [
+            "game.asm:7165"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-49",
+      "offset": 11106,
+      "length": 93,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 43858,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                2,
+                3
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "NROM $AB52. Direct flow from hardware vectors and validated dispatch paths in r1/candidates.txt.",
+        "label": "ShowVictory"
+      },
+      "status": "reviewed",
+      "summary": "Queue treasure graphics first. After they drain, enable the display and queue the congratulatory text.",
+      "source": [
+        "game.asm:7218"
+      ],
+      "units": [
+        {
+          "name": "ShowVictory",
+          "offset": 11106,
+          "length": 93,
+          "status": "reviewed",
+          "summary": "Queue treasure graphics first. After they drain, enable the display and queue the congratulatory text.",
+          "source": [
+            "game.asm:7218"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-50",
+      "offset": 11199,
+      "length": 175,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 43951,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                2,
+                3
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "NROM $ABAF. Direct flow from hardware vectors and validated dispatch paths in r1/candidates.txt.",
+        "label": "GameOver"
+      },
+      "status": "reviewed",
+      "summary": "Wait for the death sound, then draw the score and record. An exact tie selects the color effect.",
+      "source": [
+        "game.asm:7274"
+      ],
+      "units": [
+        {
+          "name": "GameOver",
+          "offset": 11199,
+          "length": 142,
+          "status": "reviewed",
+          "summary": "Wait for the death sound, then draw the score and record. An exact tie selects the color effect.",
+          "source": [
+            "game.asm:7274"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "PrepareResults",
+          "offset": 11341,
+          "length": 33,
+          "status": "reviewed",
+          "summary": "Clear the screen and transfer queue, retaining the requested NMI screen mode.",
+          "source": [
+            "game.asm:7345"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-51",
+      "offset": 11374,
+      "length": 2,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "Isolated little-endian value matching $BB7F after RTS. A three-byte opcode here would consume the independently called $AC60 entry. Purpose unresolved.",
+        "label": null
+      },
+      "status": "reviewed",
+      "summary": "Two bytes after the screen setup return match the address of WritePalette. Their use as a pointer is uncertain. AnimateTreasure starts immediately afterward.",
+      "source": [
+        "game.asm:7364"
+      ],
+      "units": [
+        {
+          "name": "Unidentified pair",
+          "offset": 11374,
+          "length": 2,
+          "status": "reviewed",
+          "summary": "Two bytes after the screen setup return match the address of WritePalette. Their use as a pointer is uncertain. AnimateTreasure starts immediately afterward.",
+          "source": [
+            "game.asm:7364"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-52",
+      "offset": 11376,
+      "length": 90,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 44128,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                2,
+                3
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "NROM $AC60. Direct flow from hardware vectors and validated dispatch paths in r1/candidates.txt.",
+        "label": null
+      },
+      "status": "reviewed",
+      "summary": "Cycle the first four sprite tiles and alternate palette sources on the victory screen.",
+      "source": [
+        "game.asm:7370"
+      ],
+      "units": [
+        {
+          "name": "AnimateTreasure",
+          "offset": 11376,
+          "length": 36,
+          "status": "reviewed",
+          "summary": "Cycle the first four sprite tiles and alternate palette sources on the victory screen.",
+          "source": [
+            "game.asm:7370"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "AnimateRecord",
+          "offset": 11412,
+          "length": 8,
+          "status": "reviewed",
+          "summary": "Cycle the last palette entry for a matching high score.",
+          "source": [
+            "game.asm:7393"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "QueueRows",
+          "offset": 11420,
+          "length": 46,
+          "status": "reviewed",
+          "summary": "Read destination and source words from successive descriptors. Each transfer covers one 32-tile row.",
+          "source": [
+            "game.asm:7400"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-53",
+      "offset": 11466,
+      "length": 132,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "$AC8C advances by four bytes per PPU address and source word. The ending, title and score screens select runs of 32-byte rows.",
+        "label": "ScreenTransfers"
+      },
+      "status": "reviewed",
+      "summary": "$AC8C advances by four bytes per PPU address and source word. The ending, title and score screens select runs of 32-byte rows.",
+      "source": [
+        "game.asm:7431"
+      ],
+      "units": [
+        {
+          "name": "ScreenTransfers",
+          "offset": 11466,
+          "length": 132,
+          "status": "reviewed",
+          "summary": "$AC8C advances by four bytes per PPU address and source word. The ending, title and score screens select runs of 32-byte rows.",
+          "source": [
+            "game.asm:7431"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-54",
+      "offset": 11598,
+      "length": 104,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "$AB57 copies 104 bytes of OAM records for the treasure screen.",
+        "label": "TreasureSprites"
+      },
+      "status": "reviewed",
+      "summary": "$AB57 copies 104 bytes of OAM records for the treasure screen.",
+      "source": [
+        "game.asm:7438"
+      ],
+      "units": [
+        {
+          "name": "TreasureSprites",
+          "offset": 11598,
+          "length": 104,
+          "status": "reviewed",
+          "summary": "$AB57 copies 104 bytes of OAM records for the treasure screen.",
+          "source": [
+            "game.asm:7438"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-55",
+      "offset": 11702,
+      "length": 32,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "Repeated $55 row referenced by the screen transfer list.",
+        "label": "ScreenAttributes"
+      },
+      "status": "reviewed",
+      "summary": "Repeated $55 row referenced by the screen transfer list.",
+      "source": [
+        "game.asm:7444"
+      ],
+      "units": [
+        {
+          "name": "ScreenAttributes",
+          "offset": 11702,
+          "length": 32,
+          "status": "reviewed",
+          "summary": "Repeated $55 row referenced by the screen transfer list.",
+          "source": [
+            "game.asm:7444"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-56",
+      "offset": 11734,
+      "length": 90,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "$9E77 scans indices 17 through 0 at stride five. $9E84 through $9EBD use all five fields. Each index selects a seeded flag and a contiguous group of replacements sought by $9D3F.",
+        "label": "BlastSites"
+      },
+      "status": "reviewed",
+      "summary": "Eighteen five-byte records hold world Y and X as little-endian words and a terrain flag index. ScanBlastSites stops at the first match in reverse order.",
+      "source": [
+        "game.asm:7450"
+      ],
+      "units": [
+        {
+          "name": "BlastSites",
+          "offset": 11734,
+          "length": 90,
+          "status": "reviewed",
+          "summary": "Eighteen five-byte records hold world Y and X as little-endian words and a terrain flag index. ScanBlastSites stops at the first match in reverse order.",
+          "source": [
+            "game.asm:7450"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-96",
+      "offset": 11824,
+      "length": 2,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "The fixed scan ends at $AE1F. The repeated pair before $AE22 is outside both structures with no conflicting code path or demonstrated sentinel read.",
+        "label": null
+      },
+      "status": "reviewed",
+      "summary": "The fixed count leaves these two $FF bytes outside the scan. Their purpose before ObjectDirectory is unknown.",
+      "source": [
+        "game.asm:7457"
+      ],
+      "units": [
+        {
+          "name": "Unidentified blast table suffix",
+          "offset": 11824,
+          "length": 2,
+          "status": "reviewed",
+          "summary": "The fixed count leaves these two $FF bytes outside the scan. Their purpose before ObjectDirectory is unknown.",
+          "source": [
+            "game.asm:7457"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-57",
+      "offset": 11826,
+      "length": 44,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "$9A82 indexes by screen times four to retrieve the list pointer and starting object index.",
+        "label": "ObjectDirectory"
+      },
+      "status": "reviewed",
+      "summary": "$9A82 indexes by screen times four to retrieve the list pointer and starting object index.",
+      "source": [
+        "game.asm:7463"
+      ],
+      "units": [
+        {
+          "name": "ObjectDirectory",
+          "offset": 11826,
+          "length": 44,
+          "status": "reviewed",
+          "summary": "$9A82 indexes by screen times four to retrieve the list pointer and starting object index.",
+          "source": [
+            "game.asm:7463"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-58",
+      "offset": 11870,
+      "length": 2014,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "Sorted eight-byte position and size records with final type 0 through 19, stepped by $9781. Includes terminal depth sentinel.",
+        "label": "CaveObjects"
+      },
+      "status": "reviewed",
+      "summary": "Eight bytes per object in depth order. Y and X words precede height, width, a type-specific parameter and the dispatch index. The final depth sentinel stops the scan.",
+      "source": [
+        "game.asm:7470"
+      ],
+      "units": [
+        {
+          "name": "CaveObjects",
+          "offset": 11870,
+          "length": 2014,
+          "status": "reviewed",
+          "summary": "Eight bytes per object in depth order. Y and X words precede height, width, a type-specific parameter and the dispatch index. The final depth sentinel stops the scan.",
+          "source": [
+            "game.asm:7470"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-59",
+      "offset": 13884,
+      "length": 640,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "$90A2 tests byte three of four-byte records. $90C2 loads a PPU destination and $90D5 advances four.",
+        "label": "TerrainUpdates"
+      },
+      "status": "reviewed",
+      "summary": "$90A2 tests byte three of four-byte records. $90C2 loads a PPU destination and $90D5 advances four.",
+      "source": [
+        "game.asm:7478"
+      ],
+      "units": [
+        {
+          "name": "TerrainUpdates",
+          "offset": 13884,
+          "length": 640,
+          "status": "reviewed",
+          "summary": "$90A2 tests byte three of four-byte records. $90C2 loads a PPU destination and $90D5 advances four.",
+          "source": [
+            "game.asm:7478"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-60",
+      "offset": 14524,
+      "length": 160,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "$90B7 forms pointers to four-tile strips for queued updates. Last strip belongs to the repeating four-byte pattern.",
+        "label": "ReplacementTiles"
+      },
+      "status": "reviewed",
+      "summary": "$90B7 forms pointers to four-tile strips for queued updates. Last strip belongs to the repeating four-byte pattern.",
+      "source": [
+        "game.asm:7485"
+      ],
+      "units": [
+        {
+          "name": "ReplacementTiles",
+          "offset": 14524,
+          "length": 160,
+          "status": "reviewed",
+          "summary": "$90B7 forms pointers to four-tile strips for queued updates. Last strip belongs to the repeating four-byte pattern.",
+          "source": [
+            "game.asm:7485"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-61",
+      "offset": 14684,
+      "length": 290,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 47436,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                2,
+                3
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "NROM $B94C. Direct flow from hardware vectors and validated dispatch paths in r1/candidates.txt.",
+        "label": "ReadPads"
+      },
+      "status": "reviewed",
+      "summary": "Combine both pads before applying demo, death and ride restrictions. Keep the last nonzero horizontal input as facing.",
+      "source": [
+        "game.asm:7492"
+      ],
+      "units": [
+        {
+          "name": "ReadPads",
+          "offset": 14684,
+          "length": 90,
+          "status": "reviewed",
+          "summary": "Combine both pads before applying demo, death and ride restrictions. Keep the last nonzero horizontal input as facing.",
+          "source": [
+            "game.asm:7492"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "ReadDemo",
+          "offset": 14774,
+          "length": 58,
+          "status": "reviewed",
+          "summary": "Consume button and duration pairs. Select and Start always come from the physical pads.",
+          "source": [
+            "game.asm:7550"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "ReadBothPads",
+          "offset": 14832,
+          "length": 4,
+          "status": "reviewed",
+          "summary": "Read port one and fall through to port two.",
+          "source": [
+            "game.asm:7582"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "ReadOnePad",
+          "offset": 14836,
+          "length": 19,
+          "status": "reviewed",
+          "summary": "Save the previous pad byte (combined for X=0), then shift in eight serial bits.",
+          "source": [
+            "game.asm:7587"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "EnableDisplay",
+          "offset": 14855,
+          "length": 8,
+          "status": "reviewed",
+          "summary": "Restore background and sprite rendering and save the mask for NMI.",
+          "source": [
+            "game.asm:7602"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "DisableDisplay",
+          "offset": 14863,
+          "length": 8,
+          "status": "reviewed",
+          "summary": "Blank both layers and update the saved mask.",
+          "source": [
+            "game.asm:7609"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "EnableNmi",
+          "offset": 14871,
+          "length": 8,
+          "status": "reviewed",
+          "summary": "Enable vertical blank interrupts with the background pattern table selected.",
+          "source": [
+            "game.asm:7616"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "DisableNmi",
+          "offset": 14879,
+          "length": 8,
+          "status": "reviewed",
+          "summary": "Keep the pattern selection while blocking frame interrupts.",
+          "source": [
+            "game.asm:7623"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "EnableWorld",
+          "offset": 14887,
+          "length": 10,
+          "status": "reviewed",
+          "summary": "Clear the busy and restart latches before enabling interrupts.",
+          "source": [
+            "game.asm:7630"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "HoldWorld",
+          "offset": 14897,
+          "length": 10,
+          "status": "reviewed",
+          "summary": "Set both latches so the foreground can prepare the next screen.",
+          "source": [
+            "game.asm:7637"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "ClearScreens",
+          "offset": 14907,
+          "length": 13,
+          "status": "reviewed",
+          "summary": "Blank rendering and clear both nametables.",
+          "source": [
+            "game.asm:7644"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "ClearNametable",
+          "offset": 14920,
+          "length": 37,
+          "status": "reviewed",
+          "summary": "Write 960 tile bytes followed by 64 attribute bytes.",
+          "source": [
+            "game.asm:7652"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "ClearSprites",
+          "offset": 14957,
+          "length": 17,
+          "status": "reviewed",
+          "summary": "Fill both hardware OAM and its shadow with an offscreen Y value.",
+          "source": [
+            "game.asm:7677"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-62",
+      "offset": 14974,
+      "length": 25,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 47726,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                2,
+                3
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "Rotating the low two tick bits selects an aligned 64-byte OAM quarter for the $2004 loop. Static contract only. Caller unresolved.",
+        "label": "CopyOamQuarter"
+      },
+      "status": "reviewed",
+      "summary": "Copy the quarter of shadow OAM selected by the low two tick bits. The caller would need to position the hardware cursor. No caller established.",
+      "source": [
+        "game.asm:7692"
+      ],
+      "units": [
+        {
+          "name": "CopyOamQuarter",
+          "offset": 14974,
+          "length": 25,
+          "status": "reviewed",
+          "summary": "Copy the quarter of shadow OAM selected by the low two tick bits. The caller would need to position the hardware cursor. No caller established.",
+          "source": [
+            "game.asm:7692"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-63",
+      "offset": 14999,
+      "length": 14,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 47751,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                2,
+                3
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "NROM $BA87. Direct flow from hardware vectors and validated dispatch paths in r1/candidates.txt.",
+        "label": null
+      },
+      "status": "reviewed",
+      "summary": "Increment the first scratch pointer with page carry.",
+      "source": [
+        "game.asm:7715"
+      ],
+      "units": [
+        {
+          "name": "AdvancePrimary",
+          "offset": 14999,
+          "length": 14,
+          "status": "reviewed",
+          "summary": "Increment the first scratch pointer with page carry.",
+          "source": [
+            "game.asm:7715"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-64",
+      "offset": 15013,
+      "length": 14,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 47765,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                2,
+                3
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "Carry propagates from $12 to $13 exactly as in the preceding $10 pointer routine. Static contract only. Caller unresolved.",
+        "label": "AdvanceSecondary"
+      },
+      "status": "reviewed",
+      "summary": "Increment the second scratch pointer with page carry. Caller unknown.",
+      "source": [
+        "game.asm:7728"
+      ],
+      "units": [
+        {
+          "name": "AdvanceSecondary",
+          "offset": 15013,
+          "length": 14,
+          "status": "reviewed",
+          "summary": "Increment the second scratch pointer with page carry. Caller unknown.",
+          "source": [
+            "game.asm:7728"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-65",
+      "offset": 15027,
+      "length": 14,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 47779,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                2,
+                3
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "The third contiguous increment helper propagates carry to $15 and returns. Static contract only. Caller unresolved.",
+        "label": "AdvanceThird"
+      },
+      "status": "reviewed",
+      "summary": "Increment the third scratch pointer with page carry. Caller unknown.",
+      "source": [
+        "game.asm:7741"
+      ],
+      "units": [
+        {
+          "name": "AdvanceThird",
+          "offset": 15027,
+          "length": 14,
+          "status": "reviewed",
+          "summary": "Increment the third scratch pointer with page carry. Caller unknown.",
+          "source": [
+            "game.asm:7741"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-66",
+      "offset": 15041,
+      "length": 96,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "Six 16-byte sets of four NES palettes. $BB11, $BB1D and $BB5A copy them into palette RAM buffers.",
+        "label": "PaletteSets"
+      },
+      "status": "reviewed",
+      "summary": "Six 16-byte sets of four NES palettes. $BB11, $BB1D and $BB5A copy them into palette RAM buffers.",
+      "source": [
+        "game.asm:7754"
+      ],
+      "units": [
+        {
+          "name": "PaletteSets",
+          "offset": 15041,
+          "length": 96,
+          "status": "reviewed",
+          "summary": "Six 16-byte sets of four NES palettes. $BB11, $BB1D and $BB5A copy them into palette RAM buffers.",
+          "source": [
+            "game.asm:7754"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-67",
+      "offset": 15137,
+      "length": 719,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 47889,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                2,
+                3
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "NROM $BB11. Direct flow from hardware vectors and validated dispatch paths in r1/candidates.txt.",
+        "label": null
+      },
+      "status": "reviewed",
+      "summary": "Copy the alternate sprite colors for the victory effect.",
+      "source": [
+        "game.asm:7761"
+      ],
+      "units": [
+        {
+          "name": "AlternateSpritePalette",
+          "offset": 15137,
+          "length": 12,
+          "status": "reviewed",
+          "summary": "Copy the alternate sprite colors for the victory effect.",
+          "source": [
+            "game.asm:7761"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "LoadPalette",
+          "offset": 15149,
+          "length": 61,
+          "status": "reviewed",
+          "summary": "Select background colors by adventure, keeping the fourth set for subsequent runs.",
+          "source": [
+            "game.asm:7772"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "RestoreSpritePalette",
+          "offset": 15210,
+          "length": 14,
+          "status": "reviewed",
+          "summary": "Load normal sprite colors and reuse the first color for the universal backdrop.",
+          "source": [
+            "game.asm:7815"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "SetBackdrop",
+          "offset": 15224,
+          "length": 15,
+          "status": "reviewed",
+          "summary": "Mirror the backdrop across every fourth palette slot.",
+          "source": [
+            "game.asm:7826"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "UploadPalette",
+          "offset": 15239,
+          "length": 70,
+          "status": "reviewed",
+          "summary": "Blank the screen and reset the PPU latch before sending all 32 colors.",
+          "source": [
+            "game.asm:7840"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "DrainQueue",
+          "offset": 15309,
+          "length": 118,
+          "status": "reviewed",
+          "summary": "Spend a 64-unit transfer budget with eight units of overhead per descriptor. The slow mode sends one byte and refreshes colors.",
+          "source": [
+            "game.asm:7879"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "PopTransfer",
+          "offset": 15427,
+          "length": 16,
+          "status": "reviewed",
+          "summary": "Release a row buffer reference when tagged and move the eight-byte ring cursor.",
+          "source": [
+            "game.asm:7962"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "ExpandRow",
+          "offset": 15443,
+          "length": 184,
+          "status": "reviewed",
+          "summary": "Reuse an unchanged layout row. Before replacing it, wait for queued reads to finish.",
+          "source": [
+            "game.asm:7976"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "QueueTransfer",
+          "offset": 15627,
+          "length": 2,
+          "status": "reviewed",
+          "summary": "Prepare an ordinary transfer without row ownership.",
+          "source": [
+            "game.asm:8090"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "QueueWithOwnership",
+          "offset": 15629,
+          "length": 33,
+          "status": "reviewed",
+          "summary": "Wait for ring space and publish a descriptor only after copying all eight fields.",
+          "source": [
+            "game.asm:8094"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "UploadCaveRow",
+          "offset": 15662,
+          "length": 45,
+          "status": "reviewed",
+          "summary": "Use tile row parity to choose a buffer. Split the line across nametables into 32 and 24 tiles.",
+          "source": [
+            "game.asm:8117"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "QueueRowPart",
+          "offset": 15707,
+          "length": 40,
+          "status": "reviewed",
+          "summary": "Tag a reference so the producer cannot overwrite an active source.",
+          "source": [
+            "game.asm:8143"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "MergeAttributes",
+          "offset": 15747,
+          "length": 93,
+          "status": "reviewed",
+          "summary": "Replace one nibble per byte and retain the adjoining strip. Queue eight bytes on the left and six on the right.",
+          "source": [
+            "game.asm:8167"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "AttributeAddress",
+          "offset": 15840,
+          "length": 16,
+          "status": "reviewed",
+          "summary": "Convert an attribute row number into an eight-byte PPU offset and a sixteen-byte RAM stride.",
+          "source": [
+            "game.asm:8224"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-68",
+      "offset": 15856,
+      "length": 33,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 48608,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                2,
+                3
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "Eight shifts of $12 conditionally add $14 into the 16-bit accumulator at $18. Static contract only. Caller unresolved.",
+        "label": "MultiplyBytes"
+      },
+      "status": "reviewed",
+      "summary": "Multiply Secondary by Third into the handler pointer pair. Each shift consumes a factor bit, most significant first. Caller unknown.",
+      "source": [
+        "game.asm:8241"
+      ],
+      "units": [
+        {
+          "name": "MultiplyBytes",
+          "offset": 15856,
+          "length": 33,
+          "status": "reviewed",
+          "summary": "Multiply Secondary by Third into the handler pointer pair. Each shift consumes a factor bit, most significant first. Caller unknown.",
+          "source": [
+            "game.asm:8241"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-69",
+      "offset": 15889,
+      "length": 30,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 48641,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                2,
+                3
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "NROM $BE01. Direct flow from hardware vectors and validated dispatch paths in r1/candidates.txt.",
+        "label": null
+      },
+      "status": "reviewed",
+      "summary": "Sample a byte for ghost and drop logic, preserving Y. After ClearWorldState the first read is RAM $0000. Then walk PRG from $8001, wrapping from $BFFF to $8000.",
+      "source": [
+        "game.asm:8269"
+      ],
+      "units": [
+        {
+          "name": "SampleRom",
+          "offset": 15889,
+          "length": 30,
+          "status": "reviewed",
+          "summary": "Sample a byte for ghost and drop logic, preserving Y. After ClearWorldState the first read is RAM $0000. Then walk PRG from $8001, wrapping from $BFFF to $8000.",
+          "source": [
+            "game.asm:8269"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-70",
+      "offset": 15919,
+      "length": 2100,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "$8D3C rounds depth down to 16 and subtracts one eighth for a 14-byte row. $8D70 indexes by horizontal position divided by 32.",
+        "label": "CaveLayout"
+      },
+      "status": "reviewed",
+      "summary": "$8D3C rounds depth down to 16 and subtracts one eighth for a 14-byte row. $8D70 indexes by horizontal position divided by 32.",
+      "source": [
+        "game.asm:8293"
+      ],
+      "units": [
+        {
+          "name": "CaveLayout",
+          "offset": 15919,
+          "length": 2100,
+          "status": "reviewed",
+          "summary": "$8D3C rounds depth down to 16 and subtracts one eighth for a 14-byte row. $8D70 indexes by horizontal position divided by 32.",
+          "source": [
+            "game.asm:8293"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-71",
+      "offset": 18019,
+      "length": 1184,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "$8DB6 and $BC62 multiply each decoded cell by eight to select tile quadrants and rows.",
+        "label": "CaveMetatiles"
+      },
+      "status": "reviewed",
+      "summary": "$8DB6 and $BC62 multiply each decoded cell by eight to select tile quadrants and rows.",
+      "source": [
+        "game.asm:8300"
+      ],
+      "units": [
+        {
+          "name": "CaveMetatiles",
+          "offset": 18019,
+          "length": 1184,
+          "status": "reviewed",
+          "summary": "$8DB6 and $BC62 multiply each decoded cell by eight to select tile quadrants and rows.",
+          "source": [
+            "game.asm:8300"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-72",
+      "offset": 19203,
+      "length": 1120,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "$82D6 and $BD8B consume 14-byte rows of packed palette fields with alternating nibble masks.",
+        "label": "CaveAttributes"
+      },
+      "status": "reviewed",
+      "summary": "$82D6 and $BD8B consume 14-byte rows of packed palette fields with alternating nibble masks.",
+      "source": [
+        "game.asm:8306"
+      ],
+      "units": [
+        {
+          "name": "CaveAttributes",
+          "offset": 19203,
+          "length": 1120,
+          "status": "reviewed",
+          "summary": "$82D6 and $BD8B consume 14-byte rows of packed palette fields with alternating nibble masks.",
+          "source": [
+            "game.asm:8306"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-73",
+      "offset": 20323,
+      "length": 384,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "$9024 adds eight times the tile number to $CF53 and uses pixel coordinates to test a row bit.",
+        "label": "CollisionRowsLow"
+      },
+      "status": "reviewed",
+      "summary": "$9024 adds eight times the tile number to $CF53 and uses pixel coordinates to test a row bit.",
+      "source": [
+        "game.asm:8313"
+      ],
+      "units": [
+        {
+          "name": "CollisionRowsLow",
+          "offset": 20323,
+          "length": 384,
+          "status": "reviewed",
+          "summary": "$9024 adds eight times the tile number to $CF53 and uses pixel coordinates to test a row bit.",
+          "source": [
+            "game.asm:8313"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-74",
+      "offset": 20707,
+      "length": 256,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "$8164 sets the demo pointer. $B9A6 advances by two to read buttons and duration. Patterned command pairs occupy a gap in the mask area with trailing FF bytes.",
+        "label": "DemoCommands"
+      },
+      "status": "reviewed",
+      "summary": "$8164 sets the demo pointer. $B9A6 advances by two to read buttons and duration. Patterned command pairs occupy a gap in the mask area with trailing FF bytes.",
+      "source": [
+        "game.asm:8320"
+      ],
+      "units": [
+        {
+          "name": "DemoCommands",
+          "offset": 20707,
+          "length": 256,
+          "status": "reviewed",
+          "summary": "$8164 sets the demo pointer. $B9A6 advances by two to read buttons and duration. Patterned command pairs occupy a gap in the mask area with trailing FF bytes.",
+          "source": [
+            "game.asm:8320"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-75",
+      "offset": 20963,
+      "length": 1408,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "$9016 indexes eight-byte bitmaps by tile ID. This part resumes at ID $50 and ends with repeated blank rows. No claim every ID is tested.",
+        "label": "CollisionRowsHigh"
+      },
+      "status": "reviewed",
+      "summary": "$9016 indexes eight-byte bitmaps by tile ID. This part resumes at ID $50 and ends with repeated blank rows. No claim every ID is tested.",
+      "source": [
+        "game.asm:8327"
+      ],
+      "units": [
+        {
+          "name": "CollisionRowsHigh",
+          "offset": 20963,
+          "length": 1408,
+          "status": "reviewed",
+          "summary": "$9016 indexes eight-byte bitmaps by tile ID. This part resumes at ID $50 and ends with repeated blank rows. No claim every ID is tested.",
+          "source": [
+            "game.asm:8327"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-76",
+      "offset": 22371,
+      "length": 64,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "Tile rows addressed by the title transfer descriptors.",
+        "label": "PublisherLogo"
+      },
+      "status": "reviewed",
+      "summary": "Tile rows addressed by the title transfer descriptors.",
+      "source": [
+        "game.asm:8334"
+      ],
+      "units": [
+        {
+          "name": "PublisherLogo",
+          "offset": 22371,
+          "length": 64,
+          "status": "reviewed",
+          "summary": "Tile rows addressed by the title transfer descriptors.",
+          "source": [
+            "game.asm:8334"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-77",
+      "offset": 22435,
+      "length": 32,
+      "kind": "Text",
+      "phase1": {
+        "views": [],
+        "evidence": "Encoded PRESENTS row in the title screen list.",
+        "label": "PresentsLine"
+      },
+      "status": "reviewed",
+      "summary": "Encoded PRESENTS row in the title screen list.",
+      "source": [
+        "game.asm:8340"
+      ],
+      "units": [
+        {
+          "name": "PresentsLine",
+          "offset": 22435,
+          "length": 32,
+          "status": "reviewed",
+          "summary": "Encoded PRESENTS row in the title screen list.",
+          "source": [
+            "game.asm:8340"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-78",
+      "offset": 22467,
+      "length": 128,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "Four graphic tile rows in the title transfer list.",
+        "label": "TitleTiles"
+      },
+      "status": "reviewed",
+      "summary": "Four graphic tile rows in the title transfer list.",
+      "source": [
+        "game.asm:8346"
+      ],
+      "units": [
+        {
+          "name": "TitleTiles",
+          "offset": 22467,
+          "length": 128,
+          "status": "reviewed",
+          "summary": "Four graphic tile rows in the title transfer list.",
+          "source": [
+            "game.asm:8346"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-79",
+      "offset": 22595,
+      "length": 256,
+      "kind": "Text",
+      "phase1": {
+        "views": [],
+        "evidence": "Encoded 32-column name, copyright and licensing rows at the title source addresses.",
+        "label": "CreditLines"
+      },
+      "status": "reviewed",
+      "summary": "Encoded 32-column name, copyright and licensing rows at the title source addresses.",
+      "source": [
+        "game.asm:8352"
+      ],
+      "units": [
+        {
+          "name": "CreditLines",
+          "offset": 22595,
+          "length": 256,
+          "status": "reviewed",
+          "summary": "Encoded 32-column name, copyright and licensing rows at the title source addresses.",
+          "source": [
+            "game.asm:8352"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-80",
+      "offset": 22851,
+      "length": 160,
+      "kind": "Text",
+      "phase1": {
+        "views": [],
+        "evidence": "Five text rows addressed by the ending transfer list at $ACBA.",
+        "label": "EndingLines"
+      },
+      "status": "reviewed",
+      "summary": "Five text rows addressed by the ending transfer list at $ACBA.",
+      "source": [
+        "game.asm:8358"
+      ],
+      "units": [
+        {
+          "name": "EndingLines",
+          "offset": 22851,
+          "length": 160,
+          "status": "reviewed",
+          "summary": "Five text rows addressed by the ending transfer list at $ACBA.",
+          "source": [
+            "game.asm:8358"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-81",
+      "offset": 23011,
+      "length": 192,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "Six widening rows of treasure graphic tiles selected by $ACCE.",
+        "label": "TreasureTiles"
+      },
+      "status": "reviewed",
+      "summary": "Six widening rows of treasure graphic tiles selected by $ACCE.",
+      "source": [
+        "game.asm:8364"
+      ],
+      "units": [
+        {
+          "name": "TreasureTiles",
+          "offset": 23011,
+          "length": 192,
+          "status": "reviewed",
+          "summary": "Six widening rows of treasure graphic tiles selected by $ACCE.",
+          "source": [
+            "game.asm:8364"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-82",
+      "offset": 23203,
+      "length": 96,
+      "kind": "Text",
+      "phase1": {
+        "views": [],
+        "evidence": "GAME OVER and score labels selected by the $AD2A list.",
+        "label": "ScoreLines"
+      },
+      "status": "reviewed",
+      "summary": "GAME OVER and score labels selected by the $AD2A list.",
+      "source": [
+        "game.asm:8370"
+      ],
+      "units": [
+        {
+          "name": "ScoreLines",
+          "offset": 23203,
+          "length": 96,
+          "status": "reviewed",
+          "summary": "GAME OVER and score labels selected by the $AD2A list.",
+          "source": [
+            "game.asm:8370"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-83",
+      "offset": 23299,
+      "length": 18,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 56051,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                2,
+                3
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "NROM $DAF3. Direct flow from hardware vectors and validated dispatch paths in r1/candidates.txt.",
+        "label": null
+      },
+      "status": "reviewed",
+      "summary": "Disable all channels and mark each stream finished.",
+      "source": [
+        "game.asm:8376"
+      ],
+      "units": [
+        {
+          "name": "SilenceAudio",
+          "offset": 23299,
+          "length": 18,
+          "status": "reviewed",
+          "summary": "Disable all channels and mark each stream finished.",
+          "source": [
+            "game.asm:8376"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-84",
+      "offset": 23317,
+      "length": 4,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 56069,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                2,
+                3
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "The $E9 flag initialized at reset selects the adjacent RTS or falls through to the four-channel update. Static contract only. Caller unresolved.",
+        "label": "GateSoundTick"
+      },
+      "status": "reviewed",
+      "summary": "Skip audio updates when gated. No caller established for this alternate entry.",
+      "source": [
+        "game.asm:8392"
+      ],
+      "units": [
+        {
+          "name": "GateSoundTick",
+          "offset": 23317,
+          "length": 4,
+          "status": "reviewed",
+          "summary": "Skip audio updates when gated. No caller established for this alternate entry.",
+          "source": [
+            "game.asm:8392"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-85",
+      "offset": 23321,
+      "length": 400,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 56073,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                2,
+                3
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "NROM $DB09. Direct flow from hardware vectors and validated dispatch paths in r1/candidates.txt.",
+        "label": "SoundTick"
+      },
+      "status": "reviewed",
+      "summary": "Start before channel zero. Nested calls followed by fallthrough update four channels without a counted loop.",
+      "source": [
+        "game.asm:8399"
+      ],
+      "units": [
+        {
+          "name": "SoundTick",
+          "offset": 23321,
+          "length": 5,
+          "status": "reviewed",
+          "summary": "Start before channel zero. Nested calls followed by fallthrough update four channels without a counted loop.",
+          "source": [
+            "game.asm:8399"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "TickChannelPair",
+          "offset": 23326,
+          "length": 3,
+          "status": "reviewed",
+          "summary": "Process two consecutive channels through a shared tail.",
+          "source": [
+            "game.asm:8405"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "TickChannel",
+          "offset": 23329,
+          "length": 40,
+          "status": "reviewed",
+          "summary": "Select an APU register quartet by channel. A zero event index opens a stream and $FF leaves it idle.",
+          "source": [
+            "game.asm:8409"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "MuteChannel",
+          "offset": 23369,
+          "length": 8,
+          "status": "reviewed",
+          "summary": "Clear one enable bit without disturbing other voices.",
+          "source": [
+            "game.asm:8442"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "InitializeChannel",
+          "offset": 23377,
+          "length": 56,
+          "status": "reviewed",
+          "summary": "Decode a four-byte header and start at event index two. Reset the loop counter for this channel.",
+          "source": [
+            "game.asm:8448"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "EventAddress",
+          "offset": 23433,
+          "length": 26,
+          "status": "reviewed",
+          "summary": "Add twice the event index to the channel's split stream pointer.",
+          "source": [
+            "game.asm:8479"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "DecodeDuty",
+          "offset": 23459,
+          "length": 20,
+          "status": "reviewed",
+          "summary": "Move pulse duty into the high control bits. The triangle mode uses the original control byte.",
+          "source": [
+            "game.asm:8496"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "PlayNote",
+          "offset": 23479,
+          "length": 97,
+          "status": "reviewed",
+          "summary": "Index a twelve-note period by the low nibble. The high nibble determines the octave shifts.",
+          "source": [
+            "game.asm:8516"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "ReadDuration",
+          "offset": 23576,
+          "length": 35,
+          "status": "reviewed",
+          "summary": "Use the low nibble literally or index the duration table for $F0 and above. A header bit doubles the result.",
+          "source": [
+            "game.asm:8585"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "EnableChannel",
+          "offset": 23611,
+          "length": 5,
+          "status": "reviewed",
+          "summary": "Merge one voice into the saved enable mask.",
+          "source": [
+            "game.asm:8614"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "WriteChannelMask",
+          "offset": 23616,
+          "length": 10,
+          "status": "reviewed",
+          "summary": "Keep tracking the mask even when hardware updates are suppressed.",
+          "source": [
+            "game.asm:8619"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "name": "DecodeControl",
+          "offset": 23626,
+          "length": 95,
+          "status": "reviewed",
+          "summary": "Handle a control change or repeat before returning the playable event to the channel driver.",
+          "source": [
+            "game.asm:8629"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-86",
+      "offset": 23721,
+      "length": 24,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "$DBB8 loads high and low fields of a descending pitch sequence.",
+        "label": "PitchPeriods"
+      },
+      "status": "reviewed",
+      "summary": "Twelve high-byte-first period words. PlayNote scales them down by octave.",
+      "source": [
+        "game.asm:8703"
+      ],
+      "units": [
+        {
+          "name": "PitchPeriods",
+          "offset": 23721,
+          "length": 24,
+          "status": "reviewed",
+          "summary": "Twelve high-byte-first period words. PlayNote scales them down by octave.",
+          "source": [
+            "game.asm:8703"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-87",
+      "offset": 23745,
+      "length": 16,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "$DC14 selects timer values beside the pitch and channel tables.",
+        "label": "NoteDurations"
+      },
+      "status": "reviewed",
+      "summary": "$DC14 selects timer values beside the pitch and channel tables.",
+      "source": [
+        "game.asm:8709"
+      ],
+      "units": [
+        {
+          "name": "NoteDurations",
+          "offset": 23745,
+          "length": 16,
+          "status": "reviewed",
+          "summary": "$DC14 selects timer values beside the pitch and channel tables.",
+          "source": [
+            "game.asm:8709"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-88",
+      "offset": 23761,
+      "length": 8,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "$DC2D enables and $DB3B clears one channel using complementary masks.",
+        "label": "ChannelMasks"
+      },
+      "status": "reviewed",
+      "summary": "$DC2D enables and $DB3B clears one channel using complementary masks.",
+      "source": [
+        "game.asm:8715"
+      ],
+      "units": [
+        {
+          "name": "ChannelMasks",
+          "offset": 23761,
+          "length": 8,
+          "status": "reviewed",
+          "summary": "$DC2D enables and $DB3B clears one channel using complementary masks.",
+          "source": [
+            "game.asm:8715"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-89",
+      "offset": 23769,
+      "length": 2269,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "$DB41 initializes per-channel pointers and $DB23 reads command streams. Repeating control and duration pairs end with FF. Last FF boundary inferred from preceding stream structure.",
+        "label": "SoundStreams"
+      },
+      "status": "reviewed",
+      "summary": "Channel streams begin with flags, duty or control, and two register bytes. Following pairs encode note and duration, control changes or loops. $FF ends a voice. The exact start of the final fill run is inferred.",
+      "source": [
+        "game.asm:8721"
+      ],
+      "units": [
+        {
+          "name": "SoundStreams",
+          "offset": 23769,
+          "length": 2269,
+          "status": "reviewed",
+          "summary": "Channel streams begin with flags, duty or control, and two register bytes. Following pairs encode note and duration, control changes or loops. $FF ends a voice. The exact start of the final fill run is inferred.",
+          "source": [
+            "game.asm:8721"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-90",
+      "offset": 26038,
+      "length": 2650,
+      "kind": "Padding",
+      "phase1": {
+        "views": [],
+        "evidence": "Uniform FF bytes after the terminal audio command up to the startup delay.",
+        "label": "SoundBankFill"
+      },
+      "status": "reviewed",
+      "summary": "Uniform FF bytes after the terminal audio command up to the startup delay.",
+      "source": [
+        "game.asm:8729"
+      ],
+      "units": [
+        {
+          "name": "SoundBankFill",
+          "offset": 26038,
+          "length": 2650,
+          "status": "reviewed",
+          "summary": "Uniform FF bytes after the terminal audio command up to the startup delay.",
+          "source": [
+            "game.asm:8729"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-91",
+      "offset": 28688,
+      "length": 11,
+      "kind": "Code",
+      "phase1": {
+        "views": [
+          {
+            "cpu": "main",
+            "cpu_address": 61440,
+            "context": {
+              "prg_banks": [
+                0,
+                1,
+                2,
+                3
+              ]
+            },
+            "uploaded": false
+          }
+        ],
+        "evidence": "NROM $F000. Direct flow from hardware vectors and validated dispatch paths in r1/candidates.txt.",
+        "label": "BootDelay"
+      },
+      "status": "reviewed",
+      "summary": "Burn two nested 256-count loops on the reset path.",
+      "source": [
+        "game.asm:8735"
+      ],
+      "units": [
+        {
+          "name": "BootDelay",
+          "offset": 28688,
+          "length": 11,
+          "status": "reviewed",
+          "summary": "Burn two nested 256-count loops on the reset path.",
+          "source": [
+            "game.asm:8735"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-92",
+      "offset": 28699,
+      "length": 13,
+      "kind": "Text",
+      "phase1": {
+        "views": [],
+        "evidence": "Contiguous ASCII REMAKE TAMTEX between delay RTS and FF run.",
+        "label": "RemakeCredit"
+      },
+      "status": "reviewed",
+      "summary": "Contiguous ASCII REMAKE TAMTEX between delay RTS and FF run.",
+      "source": [
+        "game.asm:8751"
+      ],
+      "units": [
+        {
+          "name": "RemakeCredit",
+          "offset": 28699,
+          "length": 13,
+          "status": "reviewed",
+          "summary": "Contiguous ASCII REMAKE TAMTEX between delay RTS and FF run.",
+          "source": [
+            "game.asm:8751"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-93",
+      "offset": 28712,
+      "length": 4066,
+      "kind": "Padding",
+      "phase1": {
+        "views": [],
+        "evidence": "Uniform FF bytes bounded by the ASCII credit and the vector words.",
+        "label": "VectorFill"
+      },
+      "status": "reviewed",
+      "summary": "Uniform FF bytes bounded by the ASCII credit and the vector words.",
+      "source": [
+        "game.asm:8757"
+      ],
+      "units": [
+        {
+          "name": "VectorFill",
+          "offset": 28712,
+          "length": 4066,
+          "status": "reviewed",
+          "summary": "Uniform FF bytes bounded by the ASCII credit and the vector words.",
+          "source": [
+            "game.asm:8757"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-94",
+      "offset": 32778,
+      "length": 6,
+      "kind": "Data",
+      "phase1": {
+        "views": [],
+        "evidence": "NMI, reset and IRQ words select the register-saving handler, startup and RTI.",
+        "label": "CpuVectors"
+      },
+      "status": "reviewed",
+      "summary": "NMI, reset and IRQ words select the register-saving handler, startup and RTI.",
+      "source": [
+        "game.asm:8763"
+      ],
+      "units": [
+        {
+          "name": "CpuVectors",
+          "offset": 32778,
+          "length": 6,
+          "status": "reviewed",
+          "summary": "NMI, reset and IRQ words select the register-saving handler, startup and RTI.",
+          "source": [
+            "game.asm:8763"
+          ],
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "region-95",
+      "offset": 32784,
+      "length": 8192,
+      "kind": "Image",
+      "phase1": {
+        "views": [],
+        "evidence": "Fixed PPU pattern space $0000-$1FFF. The header specifies 512 two-plane tiles in CHR ROM.",
+        "label": "PatternTiles"
+      },
+      "status": "reviewed",
+      "summary": "Fixed PPU pattern space $0000-$1FFF. The header specifies 512 two-plane tiles in CHR ROM.",
+      "source": [
+        "game.asm:8770"
+      ],
+      "units": [
+        {
+          "name": "PatternTiles",
+          "offset": 32784,
+          "length": 8192,
+          "status": "reviewed",
+          "summary": "Fixed PPU pattern space $0000-$1FFF. The header specifies 512 two-plane tiles in CHR ROM.",
+          "source": [
+            "game.asm:8770"
+          ],
+          "context": {}
+        }
+      ]
+    }
+  ],
+  "editorial_audit": {
+    "status": "reviewed",
+    "notes": "Reconciled all physical ranges and source anchors. Checked both debit paths, SeedHud and the sampler against prior redirect findings. The sole Manual Data exception remains unlabeled with unknown meaning. See editorial-audit.md."
+  }
+}

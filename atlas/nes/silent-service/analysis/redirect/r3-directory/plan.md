@@ -1,0 +1,3 @@
+# Pass-003 redirect
+
+[Previous review](../r2-consumers/results.md) leaves music as mixed Data with no separate asset proof. Check a narrower claim. Combine the OpenScore four-word stride, MusicRates size, BeginOverride aliasing, pointer minima and SeedVoice first-byte interpretation in selector 4 to bound a directory independently of passage endings. Check actual callers for conflicting indices. Report surgical reading improvements if supported. Stop at shared or underdetermined streams, without forcing execution. Compare the revised pattern boundaries to title sharing and generic runs, checking for newly exposed conflicts. Reuse control and progression checks if premises unchanged. Disk before work 21 GiB available, scratch 8.2 MiB.

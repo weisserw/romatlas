@@ -1,0 +1,13 @@
+# Commentary progress · pass-002
+
+Both frozen inputs changed since [round 1](../analysis/round-1/commentary/progress.md). Preserved that directory before preparation. [Reconciliation](../analysis/c2/reconcile.py) checked both identities, all physical intervals and unchanged evidence, bank views, source locations and local image and layout. All 1,043 entries reviewed, 977 distinct units, 19,571 instructions in 43,027 code bytes, 219,129 data bytes including header and CHR, and four explained unknown bytes. No pending readability ranges. Editorial audit remains pending.
+
+[CrossingReturn](source/game.asm#L6999) and [VblankJobReturn](source/game.asm#L21565) preserve different scan continuations. Neither directory includes its stub. [WaitAndSelectBankZero](source/game.asm#L18537) uses the zero left by WaitFrame after NMI completes, then falls into the selector. Revised both directory explanations, [effect parser boundary](source/game.asm#L17162), [vector trailer](source/game.asm#L26294) and [four unresolved notes](uncertainties.md) using the pass-002 findings. No new execution claims.
+
+Both integration and [handoff rebuild](verification.json) passed byte-identically. [Reading copy](reading-after.asm) refreshed. The reconciliation script is a record of this transition only. Preserve the current reviewed source when carrying changes forward.
+
+## Final editorial acceptance · pass-002
+
+[Audit](audit.json) passed for 1,043 physical entries and 1,422 reviewed unit records representing 977 distinct units. The extra records link spanning units to their regions. Source definitions include no address suffixes. All named routine and structure inventory labels resolve. Four unknowns and two generic single bytes have descriptive inventory text in place of source labels. [Fresh verification](verification.json) was byte-identical and [reading copy](reading-after.asm) refreshed. No pending editorial work.
+
+[HUD scheduling](source/game.asm#L12330) and [meter writers](source/game.asm#L22061) now describe the shared row pointer. The body and energy slots use different rows and a common cap. The 46-byte tables at file offsets 93028 and 99747 match exactly. [Meter exchange](source/game.asm#L15696) waits before reusing the pointer. [Ammo conversion](source/game.asm#L12593) and [transfer](source/game.asm#L22099) name the units digit and explain the reverse read across the bank split. Named the coupled ammo and weapon-name jobs and replaced the blank icon address with a symbol. Confirmed numeric identifiers denote slots, types, stages or banks. [Unresolved boundaries](uncertainties.md) remain structurally open after [R2](../analysis/redirect/r2-transfers/handoff.md).

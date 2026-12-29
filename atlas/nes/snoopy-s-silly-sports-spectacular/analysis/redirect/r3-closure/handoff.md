@@ -1,0 +1,7 @@
+# Redirect 003 closure
+
+[Pass-003 verification](../../pass-003-verification.json) and [commentary handoff](../../../commentary/progress.md) cover the current source. The internal state, current export and pass-003 match SHA-256 `d0ecd577a31a57a618e8d9d0e5cdcdda73fb3af590b8b91d2061bd388147cc7c`. Sorting the 947 positive-length regions by offset gives an exact partition of [0,262160) with 29,376 Code, 101,712 Data and 131,072 Image bytes. Unknown complement is empty in every bank.
+
+All 946 pass-002 regions match unchanged, including the 4,999 verified R1-ENGINE bytes. Pass-003 accepted one additional byte by user exception. Region 947 is generic Manual Data [52043,52044), PRG 6, CPU $8B3B under [6,7,14,15]. The [R2 review](../r2-prefix/handoff.md) and [boundary evidence](../r2-prefix/report.txt) still apply. The [score source](../../../commentary/source/game.asm#L7257) separates the preceding RTS from DisplayRoundPoints. Its known call skips $A8 and the routine replaces Y before use. Redundant instructions occur elsewhere, and no repeated separator pattern establishes a literal. R1-SEPARATOR closes by request with the orphan TAY versus data question unresolved. No structural or reachability proof follows.
+
+No new experiment, proposal or ready lead. [Scenario evidence](../../scenarios.json) carries forward unchanged. Final editorial audit and verification remain with the coordinator. [NES-01](../../toolkit-issues.md) remains nonblocking.

@@ -1,0 +1,7 @@
+## Round one commentary
+
+Current-source readability complete on verified pass-001. [Source](../../commentary/source/game.asm), [symbols](../../commentary/source/symbols.inc), [reading copy](../../commentary/reading-after.asm), [inventory](../../commentary/review.json), [progress](../../commentary/progress.md), [fresh verification](../../commentary/verification.json). Byte-identical, all 1,166 regions reviewed. Header, all PRG and CHR, all known code and data, and boundary notes for all 32 unknown bytes. No classified-source backlog. Final audit pending. No toolkit issues found, see [report](../toolkit-issues.md).
+
+Examples include [row dictionaries](../../commentary/source/game.asm#L26936), [three tile probes](../../commentary/source/game.asm#L28107), [clip unpacking](../../commentary/source/game.asm#L24031), [room selection](../../commentary/source/game.asm#L23560) and [initial entry](../../commentary/source/game.asm#L16059). [Index](routines.txt) uses 16 KiB pair, CPU address and source line. Case-specific scratch, actor, sound and packed data meanings remain approximate. Physical identity of the duplicate upper pair is separate. No new execution claims or map edits.
+
+[Redirect checks](../../commentary/uncertainties.md) cover the [exact unresolved intervals](../d1/counts.md). Investigate duplicate exits, indirect use and the alternate title delay. No incoming lead IDs. Keep local first-pass scripts as records only. Preserve the entire commentary before a changed baseline and carry valid units by physical ranges and dependencies.

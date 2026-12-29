@@ -1,0 +1,5 @@
+# Round 2 commentary to redirect
+
+Pass-002. [Progress](../../commentary/progress.md), [review](../../commentary/review.json), [reading copy](../../commentary/reading-after.asm), [fresh byte-identical verification](../../commentary/verification.json), [prior round](../round-1/commentary/). All 57,781 code and 204,378 classified data bytes reviewed. No deferred classified ranges. Editorial acceptance pending.
+
+[C1-NMI](../../commentary/source/game.asm#L18297) resolved as seven Static shadow jumps. Only [W0](../../commentary/source/game.asm#L14299) continues NMI through RAM. [C1-RTS](../../commentary/uncertainties.md) remains the sole unknown at $020066, W4 [16..19] CPU $8056. Reuse [stack and selector results](../redirect/r1-switch/review.md) and [primary observations](../redirect/r1-switch/audit.txt). Reopen for an independently justified return convention or data use. No new structural questions. Actor variants and resource subdivisions still have uncertain meanings. No new toolkit findings beyond [NES-001](../toolkit-issues.md).

@@ -1,0 +1,5 @@
+# Final editorial review • pass-001
+
+Reused the [current inventory](review.json) and [instruction and source checks](../analysis/c1/check.log). All 619 regions including the gap have explanations. Checked operand and symbol scans for raw RAM addresses and embedded address suffixes. No unresolved naming defects found. Reviewed the tally return path, music release and pitch logic, bonus roll and equation selection, cursor saves, scroll schedules and metatile packets against [the listing](source/game.asm). The conditional operator calls agree with both artificial traces. RollBonus bounds a random choice. SetupEquation separately tests GoalNumber. Existing comments already explain these mechanisms.
+
+The [redirect review](../analysis/redirect/r1/review.md) resolves the question of ordinary schedule indexing and shows why the four startup hooks are insufficient precedent. The one-byte note at line 11304 preserves the ambiguity. No source or classification changes were needed. [Uncertainties](uncertainties.md) remain relevant. [Audit result](audit.json) and [rebuild](verification.json) cover this source.

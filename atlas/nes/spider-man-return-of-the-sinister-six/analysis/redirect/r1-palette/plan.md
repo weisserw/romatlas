@@ -1,0 +1,3 @@
+# Redirect 1, pass-001
+
+Target [0x1C48A,0x1C48B), fixed 14 $C47A. [Prior](../../investigation.md) JMP and missing literal only exclude fallthrough and literal entry. Test whether the selector has a redundant RTS epilogue via independent comparable JMP-to-loader patterns and boundary alignment, including unreferenced returns in data. Check indexed crossings, other aliases, split dispatch/vector inputs, synthetic stack transfers and stage bounds for alternative roles. A congruent epilogue contract, supported entry or bounded consumer could resolve the one byte. Stop if only opcode and adjacency remain. Inspect other source uncertainties and progression evidence for additional supported opportunities. No prior leads.

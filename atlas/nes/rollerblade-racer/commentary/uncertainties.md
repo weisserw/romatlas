@@ -1,0 +1,5 @@
+# Commentary uncertainties • pass-003
+
+* [Region 704](source/game.asm#L4834) at file $1D8E9, PRG 14 CPU $D8D9, is Manual Data by user exception with zero confidence. The byte $60 could be a spare RTS or a spacer. [Redirect 2](../analysis/redirect/r2-return/review.md) checked the split pointers, return frames and analogous tables. No execution or spacer role is established. Reopen only with evidence such as an independent transfer, constructed return or distinctive repeated layout.
+* [SkipWholeActorPiece](source/game.asm#L1919) and [PartialIrqRestore](source/game.asm#L9693) have static contracts with no known entry. The IRQ jump aliases RAM $00 with no established continuation.
+* MoveActorX enters the BIT operand in [MoveActorY](source/game.asm#L5180). [ReadVoiceCommand](source/game.asm#L8932) index 18 would point at noteOwner+6. No installed handler or natural use inferred. Specific sprite identities, stage features, status text visibility and some grouped graphics and sound boundaries remain uncertain.

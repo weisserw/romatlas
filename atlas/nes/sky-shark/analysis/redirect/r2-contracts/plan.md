@@ -1,0 +1,3 @@
+# pass-002 redirect
+
+[Prior successful allocation walk](../r1-flow/scripts.py) left an isolated triple and uncertain command boundaries on failure. Combine its accepted stream model with the failure successor at ScriptChild and actual frame pointer domain. Does failure enter a competing region, or rejoin the same stream? Stop on rejoin or an unsupported lookup. Also compare descriptor types to 1x1 destruction indices and inspect damage gates for evidence of $8403 use. Stop on a concrete conflict or unproven dynamic state. No replay of late combat or reclassification. Check coverage from internal state and scan current source for missed targets.

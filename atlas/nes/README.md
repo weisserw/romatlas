@@ -4,7 +4,7 @@ ROMAtlas aims to reverse engineer every Nintendo Entertainment System game relea
 
 Use your own iNES or NES 2.0 image. The 16-byte header can differ as long as the game data after it and the cartridge layout match.
 
-**409 games**
+**456 games**
 
 Each archive contains reverse-engineered metadata for generating a complete, annotated 6502 assembly listing. ROMAtlas verifies that the source rebuilds the original ROM byte for byte. Individual routines and data structures may still have open questions.
 
@@ -16,7 +16,7 @@ Each archive contains reverse-engineered metadata for generating a complete, ann
 
 Titles are sorted without leading articles.
 
-[0–9](#09) · [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#g) · [H](#h) · [I](#i) · [J](#j) · [K](#k) · [L](#l) · [M](#m) · [N](#n) · [O](#o) · [P](#p) · [Q](#q) · [R](#r)
+[0–9](#09) · [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#g) · [H](#h) · [I](#i) · [J](#j) · [K](#k) · [L](#l) · [M](#m) · [N](#n) · [O](#o) · [P](#p) · [Q](#q) · [R](#r) · [S](#s)
 
 ## 0–9
 
@@ -480,8 +480,58 @@ Titles are sorted without leading articles.
 - [River City Ransom](river-city-ransom/README.md)
 - [RoadBlasters](roadblasters/README.md)
 - [Robin Hood: Prince of Thieves](robin-hood-prince-of-thieves/README.md)
+- [RoboCop](robocop/README.md)
 - [RoboCop 2](robocop-2/README.md)
 - [RoboWarrior](robo-warrior/README.md)
+- [Rock 'n' Ball](rock-n-ball/README.md)
+- [Rocket Ranger](rocket-ranger/README.md)
+- [The Rocketeer](rocketeer-the/README.md)
+- [Rockin' Kats](rockin-kats/README.md)
+- [Roger Clemens' MVP Baseball](roger-clemens-mvp-baseball/README.md)
+- [Rollerball](rollerball/README.md)
+- [Rollerblade Racer](rollerblade-racer/README.md)
+- [RollerGames](rollergames/README.md)
+- [Romance of the Three Kingdoms](romance-of-the-three-kingdoms/README.md)
+- [Romance of the Three Kingdoms II](romance-of-the-three-kingdoms-ii/README.md)
+- [Roundball: 2-On-2 Challenge](roundball-2-on-2-challenge/README.md)
 - [Rygar](rygar/README.md)
+
+## S
+
+- [S.C.A.T.: Special Cybernetic Attack Team](s-c-a-t-special-cybernetic-attack-team/README.md)
+- [Section Z](section-z/README.md)
+- [Seicross](seicross/README.md)
+- [Sesame Street 1-2-3](sesame-street-123/README.md)
+- [Sesame Street ABC](sesame-street-abc/README.md)
+- [Sesame Street ABC & 123](sesame-street-123-abc/README.md)
+- [Sesame Street Countdown](sesame-street-countdown/README.md)
+- [Shadow of the Ninja](shadow-of-the-ninja/README.md)
+- [Shadowgate](shadowgate/README.md)
+- [Shatterhand](shatterhand/README.md)
+- [Shingen the Ruler](shingen-the-ruler/README.md)
+- [Shooting Range](shooting-range/README.md)
+- [Short Order / Eggsplode!](short-order-eggsplode/README.md)
+- [Side Pocket](side-pocket/README.md)
+- [Silent Service](silent-service/README.md)
+- [Silkworm](silkworm/README.md)
+- [Silver Surfer](silver-surfer/README.md)
+- [The Simpsons: Bart vs. the Space Mutants](simpsons-the-bart-vs-the-space-mutants/README.md)
+- [The Simpsons: Bart vs. the World](simpsons-the-bart-vs-the-world/README.md)
+- [The Simpsons: Bartman Meets Radioactive Man](simpsons-the-bartman-meets-radioactive-man/README.md)
+- [Skate or Die 2: The Search for Double Trouble](skate-or-die-2-the-search-for-double-trouble/README.md)
+- [Skate or Die!](skate-or-die/README.md)
+- [Ski or Die](ski-or-die/README.md)
+- [Sky Kid](sky-kid/README.md)
+- [Sky Shark](sky-shark/README.md)
+- [Slalom](slalom/README.md)
+- [Smash T.V.](smash-t-v/README.md)
+- [Snake Rattle N Roll](snake-rattle-n-roll/README.md)
+- [Snake's Revenge](snake-s-revenge/README.md)
+- [Snoopy's Silly Sports Spectacular!](snoopy-s-silly-sports-spectacular/README.md)
+- [Snow Brothers](snow-brothers/README.md)
+- [Solar Jetman: Hunt for the Golden Warpship](solar-jetman-hunt-for-the-golden-warpship/README.md)
+- [Space Shuttle Project](space-shuttle-project/README.md)
+- [Spelunker](spelunker/README.md)
+- [Spider-Man: Return of the Sinister Six](spider-man-return-of-the-sinister-six/README.md)
 
 [Browse all platforms](../README.md) · [ROMAtlas home](../../README.md)

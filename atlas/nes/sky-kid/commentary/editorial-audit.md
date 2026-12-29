@@ -1,0 +1,7 @@
+# Final editorial review · pass-002
+
+Reused the [round 2 review](review.json) and [redirect checks](../analysis/redirect/r2-closure/review.md) for the unchanged structural baseline. The current map and internal state match both frozen files. Compared all 336 physical ranges to the assembly boundaries. All 615 unit names resolve at their listed lines and every region links to its first unit. Relocated links in the inventory and [uncertainty notes](uncertainties.md) after editing. Earlier investigation references describe their recorded source revisions.
+
+Checked the [listing](source/game.asm) for address fragments and numeric suffixes across 1,337 labels and 614 assignments. Only CHR page selectors contain digits. Every assignment has a use. Among 9,496 instructions, the sole direct literal address is the displaced mapper branch into a JSR operand. Giving that operand an executable label would mislead readers. The mirrored reset retains distinct entry and continuation views.
+
+Checked the short openings on long routines against their consumers. Clarified the maneuver triple and two payout paths, the moving life threshold and the timers that keep running during the horizontal pause. SplitAircraft uses OtherLo for the spent shot before the pointer becomes two scratch fields. PlaneFrozen names the partner hit state. ProjectilePage now serves both shot and bomb scans. The [limitations](uncertainties.md) still apply. No remaining editorial ranges or new structural questions.

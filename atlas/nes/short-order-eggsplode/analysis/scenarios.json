@@ -1,0 +1,383 @@
+[
+  {
+    "milestone": "Replay conventions",
+    "status": "visited",
+    "recipe": "See d1/api.py. Reset or restore named predecessor after its full route. All timeline counts decimal frames with buttons released unless colon lists held port 1 buttons, reassert on every step. C8000 means 8000 CPU cycles with max_operations 9000 timeout_ms 2000. Hex address=value means emulator.memory.write one byte internal RAM. T marks trace window, Instruction capacity 0, summary and ROM analysis.contexts retained in same-named JSON. Frame max_operations=30000*(count+1), timeout_ms=90000. Clear traces before replay. Short includes title aggregates in original file. Original normal snapshot at frame 516 used partial timed-out 90-frame request ending within frame 66 then 450 frames to next boundaries. Replay as 516 from reset. No register edits.",
+    "evidence": [
+      "d1/api.py",
+      "gameplay.md"
+    ]
+  },
+  {
+    "milestone": "title",
+    "restore": "reset",
+    "recipe": "T100",
+    "prg_banks": "[0,1,6,7]",
+    "status": "visited",
+    "artificial": false,
+    "result": "Unedited launch, sliding logo. Sample adds 802 ROM opcode sites in checklist order.",
+    "evidence": [
+      "d1/title.png",
+      "d1/title.json"
+    ]
+  },
+  {
+    "milestone": "next",
+    "restore": "title",
+    "recipe": "190 5:start 60 240",
+    "prg_banks": "[0,1,6,7]",
+    "status": "visited",
+    "artificial": false,
+    "result": "Start during animation did not advance. Title alternates.",
+    "evidence": [
+      "d1/next.png",
+      "d1/start.png",
+      "d1/menu.png"
+    ]
+  },
+  {
+    "milestone": "normal",
+    "restore": "reset",
+    "recipe": "516 6:start 50",
+    "prg_banks": "[0,1,6,7]",
+    "status": "visited",
+    "artificial": false,
+    "result": "Unedited alternate title snapshot. Still awaiting pad.",
+    "evidence": [
+      "d1/normal.png"
+    ]
+  },
+  {
+    "milestone": "pad",
+    "restore": "normal",
+    "recipe": "T4:start+select+a+b 5",
+    "prg_banks": "[0,1,6,7]",
+    "status": "attempted",
+    "artificial": false,
+    "result": "Controller combination did not select a mode. Sample adds 28 ROM opcode sites in checklist order.",
+    "evidence": [
+      "d1/pad.png",
+      "d1/pad.json"
+    ]
+  },
+  {
+    "milestone": "short",
+    "restore": "next",
+    "recipe": "13=01 T9 45",
+    "prg_banks": "[0,1,6,7] to [4,5,6,7]",
+    "status": "visited",
+    "artificial": true,
+    "result": "Short Order menu and six pairs. Sample adds 199 ROM opcode sites in checklist order.",
+    "evidence": [
+      "d1/short.png",
+      "d1/short.json"
+    ]
+  },
+  {
+    "milestone": "mouse",
+    "restore": "short",
+    "recipe": "50=0B 4B=00 T10 120",
+    "prg_banks": "[4,5,6,7]",
+    "status": "attempted",
+    "artificial": true,
+    "result": "Pair index overwritten by NMI to 5. Duo-like intro with wrong game mode. Sample adds 69 ROM opcode sites in checklist order.",
+    "evidence": [
+      "d1/mouse.png",
+      "d1/mouse.json"
+    ]
+  },
+  {
+    "milestone": "order",
+    "restore": "mouse",
+    "recipe": "200 T8",
+    "prg_banks": "[4,5,6,7]",
+    "status": "attempted",
+    "artificial": true,
+    "result": "Inconsistent state, PC in RAM $023E. No RAM-origin inference. Sample adds 4 ROM opcode sites in checklist order.",
+    "evidence": [
+      "d1/order.png",
+      "d1/order.json"
+    ]
+  },
+  {
+    "milestone": "solo",
+    "restore": "short",
+    "recipe": "50=0B 1 4B=00 65 T8 280",
+    "prg_banks": "[4,5,6,7]",
+    "status": "visited",
+    "artificial": true,
+    "result": "Corrected after selection tick. Mouse introduction. Sample adds 127 ROM opcode sites in checklist order.",
+    "evidence": [
+      "d1/solo.png",
+      "d1/solo.json"
+    ]
+  },
+  {
+    "milestone": "burger",
+    "restore": "solo",
+    "recipe": "07=00 T12 150",
+    "prg_banks": "[4,5,6,7]",
+    "status": "visited",
+    "artificial": true,
+    "result": "Accelerate intro completion. Three ingredients displayed. Sample adds 173 ROM opcode sites in checklist order.",
+    "evidence": [
+      "d1/burger.png",
+      "d1/burger.json"
+    ]
+  },
+  {
+    "milestone": "turn",
+    "restore": "burger",
+    "recipe": "55",
+    "prg_banks": "[4,5,6,7]",
+    "status": "visited",
+    "artificial": true,
+    "result": "Order handed to player, wait at $ACD8.",
+    "evidence": [
+      "d1/turn.png"
+    ]
+  },
+  {
+    "milestone": "serve",
+    "restore": "turn",
+    "recipe": "29=FE 65",
+    "prg_banks": "[4,5,6,7]",
+    "status": "visited",
+    "artificial": true,
+    "result": "Advance timer. Recorded $0601..03 = 04 02 02.",
+    "evidence": [
+      "d1/serve.png"
+    ]
+  },
+  {
+    "milestone": "tomato",
+    "restore": "serve",
+    "recipe": "08=04 T6 47",
+    "prg_banks": "[4,5,6,7]",
+    "status": "visited",
+    "artificial": true,
+    "result": "Inject first response. Tomato on bun. Sample adds 353 ROM opcode sites in checklist order.",
+    "evidence": [
+      "d1/tomato.png",
+      "d1/tomato.json"
+    ]
+  },
+  {
+    "milestone": "goal",
+    "restore": "tomato",
+    "recipe": "46=01 40=0B 4D=0A T4 52",
+    "prg_banks": "[4,5,6,7]",
+    "status": "visited",
+    "artificial": true,
+    "result": "Force completion flag and height above final requirement. $C3B8 delay then restaurant animation. Sample adds 86 ROM opcode sites in checklist order.",
+    "evidence": [
+      "d1/goal.png",
+      "d1/goal.json"
+    ]
+  },
+  {
+    "milestone": "win",
+    "restore": "goal",
+    "recipe": "T9 185",
+    "prg_banks": "[4,5,6,7]",
+    "status": "visited",
+    "artificial": true,
+    "result": "Success cutscene continues. Sample adds 31 ROM opcode sites in checklist order.",
+    "evidence": [
+      "d1/win.png",
+      "d1/win.json"
+    ]
+  },
+  {
+    "milestone": "ending",
+    "restore": "win",
+    "recipe": "210 340",
+    "prg_banks": "[4,5,6,7]",
+    "status": "visited",
+    "artificial": true,
+    "result": "Completion sequence returns to Short Order menu.",
+    "evidence": [
+      "d1/ending.png",
+      "d1/finale.png"
+    ]
+  },
+  {
+    "milestone": "loss",
+    "restore": "tomato",
+    "recipe": "46=01 51=00 T10 200",
+    "prg_banks": "[4,5,6,7]",
+    "status": "visited",
+    "artificial": true,
+    "result": "Exhaust misses with incomplete order, failure animation. Sample adds 100 ROM opcode sites in checklist order.",
+    "evidence": [
+      "d1/loss.png",
+      "d1/loss.json"
+    ]
+  },
+  {
+    "milestone": "duo",
+    "restore": "short",
+    "recipe": "50=64 48=02 65 T8 160",
+    "prg_banks": "[4,5,6,7]",
+    "status": "visited",
+    "artificial": true,
+    "result": "Two-player order demonstration. Both player indicators visible. Sample adds 8 ROM opcode sites in checklist order.",
+    "evidence": [
+      "d1/duo.png",
+      "d1/duo.json"
+    ]
+  },
+  {
+    "milestone": "egg",
+    "restore": "normal",
+    "recipe": "13=02 T10 50",
+    "prg_banks": "[0,1,6,7]",
+    "status": "visited",
+    "artificial": true,
+    "result": "Eggsplode player count. Sample adds 98 ROM opcode sites in checklist order.",
+    "evidence": [
+      "d1/egg.png",
+      "d1/egg.json"
+    ]
+  },
+  {
+    "milestone": "egg1",
+    "restore": "egg",
+    "recipe": "2D=01 65 T12 180",
+    "prg_banks": "[0,1,6,7]",
+    "status": "attempted",
+    "artificial": true,
+    "result": "Write before poll overwritten. Waits at menu. Sample adds 0 ROM opcode sites in checklist order.",
+    "evidence": [
+      "d1/egg1.png",
+      "d1/egg1.json"
+    ]
+  },
+  {
+    "milestone": "nests",
+    "restore": "egg",
+    "recipe": "C8000 2D=01 65 T10 150",
+    "prg_banks": "[0,1,6,7]",
+    "status": "visited",
+    "artificial": true,
+    "result": "Post-poll player selection. One fox, ten bomb gauge. Sample adds 335 ROM opcode sites in checklist order.",
+    "evidence": [
+      "d1/nests.png",
+      "d1/nests.json"
+    ]
+  },
+  {
+    "milestone": "bombs",
+    "restore": "nests",
+    "recipe": "T5:a+right 310",
+    "prg_banks": "[0,1,6,7]",
+    "status": "visited",
+    "artificial": true,
+    "result": "Fox and bomb cycle, no pad response. Score transition. Sample adds 73 ROM opcode sites in checklist order.",
+    "evidence": [
+      "d1/bombs.png",
+      "d1/fox.json"
+    ]
+  },
+  {
+    "milestone": "eggfail",
+    "restore": "bombs",
+    "recipe": "2C=01 51=01 T8 130",
+    "prg_banks": "[0,1,6,7]",
+    "status": "visited",
+    "artificial": true,
+    "result": "Already in delay, score shown despite patched lives. Sample adds 19 ROM opcode sites in checklist order.",
+    "evidence": [
+      "d1/eggfail.png",
+      "d1/eggfail.json"
+    ]
+  },
+  {
+    "milestone": "late",
+    "restore": "nests",
+    "recipe": "4D=32 4F=00 4B=03 22=A5 T7 145",
+    "prg_banks": "[0,1,6,7]",
+    "status": "visited",
+    "artificial": true,
+    "result": "Request round transition at 50 bombs remaining quota zero. $9605 then $963E. Sample adds 17 ROM opcode sites in checklist order.",
+    "evidence": [
+      "d1/late.png",
+      "d1/late.json"
+    ]
+  },
+  {
+    "milestone": "sixty",
+    "restore": "late",
+    "recipe": "120 T6 100",
+    "prg_banks": "[0,1,6,7]",
+    "status": "visited",
+    "artificial": true,
+    "result": "Cap reached. $4D=60, $4F=57 decimal, three rows of bomb icons, multiple foxes. Sample adds 226 ROM opcode sites in checklist order.",
+    "evidence": [
+      "d1/sixty.png",
+      "d1/sixty.json"
+    ]
+  },
+  {
+    "milestone": "results",
+    "restore": "nests",
+    "recipe": "2C=01 51=00 T10 120",
+    "prg_banks": "[0,1,6,7]",
+    "status": "visited",
+    "artificial": true,
+    "result": "Single-player terminal score and pad 10 prompt. Sample adds 363 ROM opcode sites in checklist order.",
+    "evidence": [
+      "d1/results.png",
+      "d1/results.json"
+    ]
+  },
+  {
+    "milestone": "multi",
+    "restore": "egg",
+    "recipe": "C8000 2D=02 130 2C=01 51=00 T8 100",
+    "prg_banks": "[0,1,6,7]",
+    "status": "visited",
+    "artificial": true,
+    "result": "Two scores and next player 2. Sample adds 14 ROM opcode sites in checklist order.",
+    "evidence": [
+      "d1/multi.png",
+      "d1/multi.json"
+    ]
+  },
+  {
+    "milestone": "player2",
+    "restore": "multi",
+    "recipe": "03=01 T10 90",
+    "prg_banks": "[0,1,6,7]",
+    "status": "attempted",
+    "artificial": true,
+    "result": "Pre-poll input lost. Still at scores. Sample adds 15 ROM opcode sites in checklist order.",
+    "evidence": [
+      "d1/player2.png",
+      "d1/player2.json"
+    ]
+  },
+  {
+    "milestone": "nextplayer",
+    "restore": "multi",
+    "recipe": "C8000 03=02 T10 100",
+    "prg_banks": "[0,1,6,7]",
+    "status": "visited",
+    "artificial": true,
+    "result": "Post-poll ack entered fresh arena for second player. Sample adds 11 ROM opcode sites in checklist order.",
+    "evidence": [
+      "d1/nextplayer.png",
+      "d1/nextplayer.json"
+    ]
+  },
+  {
+    "milestone": "Distinct boss or credit roll",
+    "status": "unavailable",
+    "result": "No separate route identified in manual or end branches. Short Order goal returned to menu, Eggsplode caps at 60 bombs and offers score/replay.",
+    "evidence": [
+      "gameplay.md",
+      "d1/ending.png",
+      "d1/results.png"
+    ]
+  }
+]

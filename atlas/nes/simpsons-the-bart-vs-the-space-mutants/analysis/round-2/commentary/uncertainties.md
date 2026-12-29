@@ -1,0 +1,7 @@
+# Pass 002 questions
+
+The [earlier questions](../analysis/round-1/commentary/uncertainties.md) about box and allocation records, music and patches are addressed in the [review](../analysis/r2/review.md). The remaining [file intervals](../analysis/r2/unknown.txt) have boundary notes in [source](source/game.asm).
+
+* The 15 single $60 bytes resemble trailing RTS instructions. For physical PRG banks 6/7 compare the exits before $0CFC9 and $0DA01, including the repeated ADC/CMP/BCS/JMP sequence targeting CPU $9F2D. Determine whether the same structural relationship holds at other exits and distinguishes a return from leftover storage. The fixed ForceHit path discards its continuation, so the call before $06A79 alone does not establish a reachable return.
+* For CHR 7 and 8 keep the [upload lengths and RAM observations](../analysis/redirect/r1a/uploads.txt) separate from executable ROM views. Check for bounded noncode subranges using independent readers and exact endpoints. The transfer starting at $28ECF branches outside the copy to RAM $02D2. An earlier writer would have to be identified separately. See [NES-001](../analysis/toolkit-issues.md).
+* Script and state indices name local dispatch entries. Shared tails can serve more than one table. Some scene scratch fields, exact actor identities, packed controls and incidental table uses remain uncertain. Neither artificial encounters nor the victory sequence establish an ordinary route.

@@ -1,0 +1,7 @@
+# Pass 003 final editorial review
+
+The [strict audit](audit.json) passed across 1,118 reviewed regions and 2,077 reviewed units. The [fresh rebuild](verification.json) reproduced the original ROM byte for byte. The [reading copy](reading-after.asm) matches the buildable source. No pending review remains.
+
+I compared the assembly with the [previous review](../analysis/round-2/commentary/editorial-audit.md). Changes are confined to the nine [Manual Data intervals](../analysis/fallback.md). The note before PlaySegmentTrack now limits the claim to known entries. Each interval has its own boundary explanation and exact byte emission. Their meanings and even their code versus data roles remain uncertain. No routine names, operands or control targets changed. The earlier probe, dispatch and shared RAM corrections still apply. The [inventory check](../analysis/commentary-3/check.py) verified symbolic targets, locations and physical coverage. Sorting the map by physical offset matches every region ID, kind and extent in review.json. The nine exceptions have region notes without fabricated units. Every other byte belongs to a reviewed unit.
+
+The down-right shot probe begins after the skipped byte in PRG 4. In PRG 12 the calls enter ResetTemplateFrame beyond the possible NOP. The PRG 14 pose jump bypasses the possible return before the supply test. These boundaries support the local descriptions without resolving [C2-exits](uncertainties.md). The earlier rejection remains applicable.

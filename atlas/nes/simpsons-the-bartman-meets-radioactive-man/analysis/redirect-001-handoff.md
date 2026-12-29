@@ -1,0 +1,5 @@
+# Redirect 001 on verified pass-001
+
+No prior IDs. Added **R1-PAGES, R1-AUDIO, R1-FIXED, R1-STRIDES, R1-ROUTINES, R1-FIELDS** in [leads](leads.json). Combined proposals for disassembly review cover 32,895 of the 32,927 remaining bytes. They change no classification. The map remains at 360,305 / 393,232 bytes classified. No new runtime or natural-use claims. No toolkit issues found.
+
+Use [range inventory](redirect/r1-a/proposals.json) with decimal half-open physical bounds, CPU views, group, entries, refs and suggested roles. See [evidence and deferred reasons](redirect/r1-a/evidence.md), [bounded graph](redirect/r1-a/probe.py), [results](redirect/r1-a/results.txt). Validate against [pass-001](pass-001-verification.json), [commentary](commentary-001-handoff.md) and exact [unknown intervals](pass-001-unknown.json). Check shorter structural tails independently. Exceptional pointer at 18EF8 conflicts with the prevailing decode. Do not follow it into the operand. Deferred 32 bytes include isolated returns, tiny fields and one unconfirmed stack entry. No map, state, ROM, source or archive changes.

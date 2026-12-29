@@ -1,0 +1,16 @@
+# Commentary uncertainties · pass-001
+
+File intervals are half-open and include the header. [Source](source/game.asm), [symbol key](source/symbols.inc) and [phase evidence](../analysis/round1/handoff.md) agree on physical identity. The source uses 16 KiB page numbers for MMC1 writes. With the final pair fixed, page p yields effective PRG banks [2p, 2p+1, 30, 31]. A fixed caller alone does not establish p.
+
+## Structural questions for redirect
+
+- [0x352A6,0x352A7), PRG 26, CPU $9296, source line 18572. A single RTS lies between a backward movement jump and BeginUnitMove. Check split address materialization and alternate returns in page thirteen, including low/high vectors that may share the movement exits. The adjacent navigation loops give a comparison for whether any path needs a separate return.
+- [0x38265,0x38268), PRG 28, CPU $8255, line 24051. The apparent active-slot load is skipped by a branch following another path's unconditional jump. RefreshCampaignPanel at $8483 immediately reloads A. Compare the later per-holding command loop with the earlier player prompt and check any entries from the campaign jump list.
+- [0x3C3E2,0x3C3E4), PRG 30, CPU $C3D2, line 33000. The pair between QueueRevealByte and ReadNewPresses has no established use. Check fixed page indexed reads and split pointers near the reveal packet and controller sampling routines. Check for any indexed range crossing either byte before considering text or padding.
+- [0x3C51E,0x3C51F), PRG 30, CPU $C50E, line 33217. The possible NOP precedes SaveScreenBox and follows the attribute upload return. Compare call targets at both candidate boundaries. Fixed PRG 30–31 are sufficient for the nearby fixed code. If no supported distinction emerges, keep the ambiguity.
+- HiddenScreenPalette [0x31704,0x31724), line 13667. The loop copies all 32 colors. A second interpretation at offset fifteen would need a credible calling convention. The selector and operands appear in CheckSuccession, page ten, at the call on line 12144. Trace the January succession threshold using the initialized 16-byte linked row and six-byte date table. Preserve stack, active lord, page and pointer aliases and inspect the target under [24,25,30,31]. Verify actual side effects and return continuity into ConvertLordStats. No alternate code claim is made here.
+- Check the unusual entries of SupportActions only if index analysis establishes a feasible selector. Mixed tables and a fixed-window callback make pointer-shaped words insufficient evidence by themselves.
+
+## Interpretation limits
+
+Rating, reserve, stock, award and grant labels refer to field use in calculations and transfers. Precise interface terms, event names, timing of some alternate scenes and the cause of individual spin paths remain uncertain. Work areas have overlapping roles, especially the first side row, dialogue storage, save copies and field search pages. An alias describes a use in a specific routine. The paired bit mask and period views in the sound driver overlap by two bytes. Large binary spans with mixed tile patterns, word lists, character controls and constant runs retain conservative boundary notes after the reference and island review. See [r1refs](../analysis/r1refs.py) and [r1islands](../analysis/r1islands.py).

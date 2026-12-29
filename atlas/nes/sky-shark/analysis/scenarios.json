@@ -1,0 +1,461 @@
+[
+  {
+    "id": "entry",
+    "milestone": "Title, Start and runway",
+    "status": "visited",
+    "base": "power",
+    "ram_hex": {},
+    "steps": [
+      "170 -",
+      "4 start *",
+      "140 -",
+      "120 -",
+      "6 a+b+right *"
+    ],
+    "result": "Sky Shark Taito America title at 170. Get Ready at 314. Initial runway scroll by 440.",
+    "trace": "traces/entry.json",
+    "new_unique_rom_instruction_bytes": 2140,
+    "frames": []
+  },
+  {
+    "id": "takeoff",
+    "milestone": "Airborne attack",
+    "status": "visited",
+    "base": "entry",
+    "ram_hex": {},
+    "steps": [
+      "210 -",
+      "9 a+b *"
+    ],
+    "result": "Player aircraft, shot and bomb marker at frame 659. Clean air snapshot.",
+    "trace": "traces/takeoff.json",
+    "new_unique_rom_instruction_bytes": 1518,
+    "frames": [
+      "analysis/pass-001-frames/frame.png"
+    ]
+  },
+  {
+    "id": "last",
+    "milestone": "Stage counter transition",
+    "status": "attempted",
+    "base": "air",
+    "ram_hex": {
+      "067E": "0C",
+      "0379": "01",
+      "61": "03"
+    },
+    "steps": [
+      "6 - *",
+      "150 -"
+    ],
+    "result": "$61 reached 4 and $067E returned FF. Same runway, this changes audio stage without relocating terrain.",
+    "trace": "traces/last.json",
+    "new_unique_rom_instruction_bytes": 432,
+    "frames": []
+  },
+  {
+    "id": "coast",
+    "milestone": "Respawn checkpoint 0xb84f",
+    "status": "attempted",
+    "base": "air",
+    "ram_hex": {
+      "44": "02",
+      "47": "4F",
+      "49": "B8",
+      "5F": "0D",
+      "61": "02",
+      "57": "14"
+    },
+    "steps": [
+      "4 -",
+      "6 start",
+      "118 -",
+      "5 b+right *",
+      "45 left",
+      "4 a+b *"
+    ],
+    "result": "Still transitioning at +182. $27/$28 = $DEA8. Same recipe extended as river after discovering the transition delay.",
+    "trace": "traces/coast.json",
+    "new_unique_rom_instruction_bytes": 87,
+    "frames": []
+  },
+  {
+    "id": "fleet",
+    "milestone": "Respawn checkpoint 0x921f",
+    "status": "attempted",
+    "base": "air",
+    "ram_hex": {
+      "44": "02",
+      "47": "1F",
+      "49": "92",
+      "5F": "08",
+      "61": "04",
+      "57": "1C"
+    },
+    "steps": [
+      "4 -",
+      "6 start",
+      "118 -",
+      "5 b+right *",
+      "45 left",
+      "4 a+b *"
+    ],
+    "result": "Still transitioning at +182. $27/$28 = $DEA8. Same recipe extended as ships after discovering the transition delay.",
+    "trace": "traces/fleet.json",
+    "new_unique_rom_instruction_bytes": 0,
+    "frames": []
+  },
+  {
+    "id": "final",
+    "milestone": "Respawn checkpoint 0x84af",
+    "status": "attempted",
+    "base": "air",
+    "ram_hex": {
+      "44": "02",
+      "47": "AF",
+      "49": "84",
+      "5F": "10",
+      "61": "04",
+      "57": "10"
+    },
+    "steps": [
+      "4 -",
+      "6 start",
+      "118 -",
+      "5 b+right *",
+      "45 left",
+      "4 a+b *"
+    ],
+    "result": "Still transitioning at +182. $27/$28 = $DEA8. Extended in final2.",
+    "trace": "traces/final.json",
+    "new_unique_rom_instruction_bytes": 0,
+    "frames": []
+  },
+  {
+    "id": "final2",
+    "milestone": "Later encounter 0x84af",
+    "status": "visited",
+    "base": "final",
+    "ram_hex": {},
+    "steps": [
+      "130 -",
+      "45 right+b",
+      "7 a+b+left *"
+    ],
+    "result": "Fortifications, explosions, airborne opposition. $8382. Effective terrain coordinate in $27/$28, not a claim of natural stage selection.",
+    "trace": "traces/final2.json",
+    "new_unique_rom_instruction_bytes": 877,
+    "frames": [
+      "analysis/pass-001-frames/late.png",
+      "analysis/pass-001-frames/final2.png"
+    ]
+  },
+  {
+    "id": "wrap",
+    "milestone": "Extended encounter",
+    "status": "attempted",
+    "base": "final2",
+    "ram_hex": {},
+    "steps": [
+      "450 b",
+      "45 right+b",
+      "7 a+b+left *"
+    ],
+    "result": "Player in open sky, shots and planes, $840A after respawn. Did not reach end.",
+    "trace": "traces/wrap.json",
+    "new_unique_rom_instruction_bytes": 288,
+    "frames": [
+      "analysis/pass-001-frames/wrap.png"
+    ]
+  },
+  {
+    "id": "river",
+    "milestone": "Respawn checkpoint 0xb84f",
+    "status": "attempted",
+    "base": "air",
+    "ram_hex": {
+      "44": "02",
+      "47": "4F",
+      "49": "B8",
+      "5F": "0D",
+      "61": "02",
+      "57": "14"
+    },
+    "steps": [
+      "4 -",
+      "6 start",
+      "118 -",
+      "5 b+right *",
+      "45 left",
+      "4 a+b *"
+    ],
+    "result": "Still transitioning at +182. $27/$28 = $DEA8. Extended in river2.",
+    "trace": "traces/river.json",
+    "new_unique_rom_instruction_bytes": 0,
+    "frames": []
+  },
+  {
+    "id": "river2",
+    "milestone": "Later encounter 0xb84f",
+    "status": "visited",
+    "base": "river",
+    "ram_hex": {},
+    "steps": [
+      "130 -",
+      "45 right+b",
+      "7 a+b+left *"
+    ],
+    "result": "Ships, plane and explosions. $B721. Effective terrain coordinate in $27/$28, not a claim of natural stage selection.",
+    "trace": "traces/river2.json",
+    "new_unique_rom_instruction_bytes": 250,
+    "frames": [
+      "analysis/pass-001-frames/river2.png"
+    ]
+  },
+  {
+    "id": "ships",
+    "milestone": "Respawn checkpoint 0x921f",
+    "status": "attempted",
+    "base": "air",
+    "ram_hex": {
+      "44": "02",
+      "47": "1F",
+      "49": "92",
+      "5F": "08",
+      "61": "04",
+      "57": "1C"
+    },
+    "steps": [
+      "4 -",
+      "6 start",
+      "118 -",
+      "5 b+right *",
+      "45 left",
+      "4 a+b *"
+    ],
+    "result": "Still transitioning at +182. $27/$28 = $DEA8. Extended in ships2.",
+    "trace": "traces/ships.json",
+    "new_unique_rom_instruction_bytes": 0,
+    "frames": []
+  },
+  {
+    "id": "ships2",
+    "milestone": "Later encounter 0x921f",
+    "status": "visited",
+    "base": "ships",
+    "ram_hex": {},
+    "steps": [
+      "130 -",
+      "45 right+b",
+      "7 a+b+left *"
+    ],
+    "result": "Installation, red enemies and explosions. $90F2. Effective terrain coordinate in $27/$28, not a claim of natural stage selection.",
+    "trace": "traces/ships2.json",
+    "new_unique_rom_instruction_bytes": 314,
+    "frames": [
+      "analysis/pass-001-frames/ships2.png"
+    ]
+  },
+  {
+    "id": "boss",
+    "milestone": "Respawn checkpoint 0x826f",
+    "status": "attempted",
+    "base": "air",
+    "ram_hex": {
+      "44": "02",
+      "47": "6F",
+      "49": "82",
+      "5F": "11",
+      "61": "04",
+      "57": "0A"
+    },
+    "steps": [
+      "4 -",
+      "6 start",
+      "118 -",
+      "5 b+right *",
+      "45 left",
+      "4 a+b *"
+    ],
+    "result": "Still transitioning at +182. $27/$28 = $DEA8. Extended in boss2.",
+    "trace": "traces/boss.json",
+    "new_unique_rom_instruction_bytes": 0,
+    "frames": []
+  },
+  {
+    "id": "boss2",
+    "milestone": "Later encounter 0x826f",
+    "status": "visited",
+    "base": "boss",
+    "ram_hex": {},
+    "steps": [
+      "130 -",
+      "45 right+b",
+      "7 a+b+left *"
+    ],
+    "result": "Coast, enemies and explosions. $8142. No decisive boss identification. Effective terrain coordinate in $27/$28, not a claim of natural stage selection.",
+    "trace": "traces/boss2.json",
+    "new_unique_rom_instruction_bytes": 265,
+    "frames": [
+      "analysis/pass-001-frames/boss2.png"
+    ]
+  },
+  {
+    "id": "loop",
+    "milestone": "Respawn checkpoint 0x812f",
+    "status": "attempted",
+    "base": "air",
+    "ram_hex": {
+      "44": "02",
+      "47": "2F",
+      "49": "81",
+      "5F": "11",
+      "61": "04",
+      "57": "0A"
+    },
+    "steps": [
+      "4 -",
+      "6 start",
+      "118 -",
+      "5 b+right *",
+      "45 left",
+      "4 a+b *"
+    ],
+    "result": "Still transitioning at +182. $27/$28 = $DEA8. Extended in loop2.",
+    "trace": "traces/loop.json",
+    "new_unique_rom_instruction_bytes": 0,
+    "frames": []
+  },
+  {
+    "id": "loop2",
+    "milestone": "Later encounter 0x812f",
+    "status": "visited",
+    "base": "loop",
+    "ram_hex": {},
+    "steps": [
+      "130 -",
+      "45 right+b",
+      "7 a+b+left *"
+    ],
+    "result": "Dense foliage and explosions, $8002. Effective terrain coordinate in $27/$28, not a claim of natural stage selection.",
+    "trace": "traces/loop2.json",
+    "new_unique_rom_instruction_bytes": 0,
+    "frames": [
+      "analysis/pass-001-frames/loop2.png"
+    ]
+  },
+  {
+    "id": "loopAfter",
+    "milestone": "Course end",
+    "status": "visited",
+    "base": "loop2",
+    "ram_hex": {},
+    "steps": [
+      "240 b",
+      "45 right+b",
+      "7 a+b+left *"
+    ],
+    "result": "$D050 after scroll wrap, object cursors $AFF0/$A1F2. Matches $A037. No distinct ending observed.",
+    "trace": "traces/loopAfter.json",
+    "new_unique_rom_instruction_bytes": 0,
+    "frames": [
+      "analysis/pass-001-frames/loopAfter.png"
+    ]
+  },
+  {
+    "id": "lost",
+    "milestone": "Game over",
+    "status": "visited",
+    "base": "air",
+    "ram_hex": {
+      "44": "02",
+      "21": "00",
+      "07F0": "00"
+    },
+    "steps": [
+      "5 - *",
+      "85 -",
+      "5 start *"
+    ],
+    "result": "Player 1 game over.",
+    "trace": "traces/lost.json",
+    "new_unique_rom_instruction_bytes": 129,
+    "frames": [
+      "analysis/pass-001-frames/lost.png"
+    ]
+  },
+  {
+    "id": "credit",
+    "milestone": "Continue",
+    "status": "visited",
+    "base": "air",
+    "ram_hex": {
+      "44": "02",
+      "21": "00",
+      "07F0": "02"
+    },
+    "steps": [
+      "5 - *",
+      "85 -",
+      "5 start *",
+      "100 -"
+    ],
+    "result": "Continue OK credits 2, then player 1 Get Ready.",
+    "trace": "traces/credit.json",
+    "new_unique_rom_instruction_bytes": 29,
+    "frames": [
+      "analysis/pass-001-frames/credit.png",
+      "analysis/pass-001-frames/post.png"
+    ]
+  },
+  {
+    "id": "round1-scope",
+    "milestone": "Replay conventions and limitations",
+    "status": "deferred",
+    "result": "No separately identified boss fight or dedicated victory/credits sequence. Final course wrap observed. Title credits via $87C2 four-page selector statically. Extra battles and two-player handoffs deferred after full structural coverage.",
+    "controls": "Each step is frames then complete port 1 button set. Dash releases all. Star enables aggregate trace, disabled otherwise. Frame step max_operations = count * 32000, timeout_ms 120000. Snapshot air = takeoff at frame 659. Checkpoints start with trace.clear and snapshot.load air then emulator.memory.write to ram in listed order. Every patched scenario and continuation is artificial. Start and air PRG [0,1,6,7], per-fetch effective slot contexts in traces. Zero detail capacity BankSwitch filter, aggregate contexts via analysis.contexts, detail drops in each summary intentional. Each trace spans starred steps only. Gains counted in listed order."
+  },
+  {
+    "id": "r1-bomber",
+    "status": "visited",
+    "milestone": "Late large aircraft and destruction, artificial",
+    "base": "air",
+    "ram_hex": {
+      "44": "02",
+      "47": "EF",
+      "49": "83",
+      "5F": "11",
+      "61": "04",
+      "57": "0A"
+    },
+    "steps": [
+      "4 -",
+      "6 start",
+      "118 -",
+      "5 b+right",
+      "45 left",
+      "4 a+b",
+      "30 -",
+      "30 a",
+      "30 -",
+      "30 a",
+      "2 -",
+      "6 - *",
+      "22 -"
+    ],
+    "continuation": "At +332 save/load combat. RAM $056B=0 then 10 a *, 20 a, 100 -, 160 -. Same frame budgets as entry. See finish.py.",
+    "result": "Flight 0E slot 22 health 100, behavior 1A. After patch and shot explosions, 30030 and brief scrolling, then Get Ready. Victory unknown. PRG [2,3,6,7] for selected artificial contexts.",
+    "evidence": [
+      "analysis/redirect/r1-flow/finish.py",
+      "analysis/redirect/r1-flow/finish.txt",
+      "analysis/redirect/r1-flow/spawn.json",
+      "analysis/redirect/r1-flow/hit.json",
+      "analysis/redirect/r1-flow/results.md"
+    ],
+    "frames": [
+      "analysis/redirect/r1-flow/damage.png",
+      "analysis/redirect/r1-flow/after.png",
+      "analysis/redirect/r1-flow/exit.png"
+    ]
+  }
+]

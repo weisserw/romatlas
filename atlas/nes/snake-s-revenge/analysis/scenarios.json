@@ -1,0 +1,246 @@
+[
+ {
+  "id": "boot-title",
+  "milestone": "Title, START/CONTINUE menu, briefing, helicopter landing, first room",
+  "recipe": "natural input: enter_game()",
+  "result": "Play starts in area 0 room 1",
+  "evidence": [
+   "analysis/observed-coverage.json",
+   "analysis/tools/scenes.py"
+  ],
+  "status": "visited"
+ },
+ {
+  "id": "areas",
+  "milestone": "All 11 areas, top-down",
+  "recipe": "warp $40=0,$54=0..10,$55,$34=1",
+  "result": "Every area drawn; walking, firing and knife input in each",
+  "evidence": [
+   "analysis/observed-coverage.json",
+   "analysis/tools/scenes.py"
+  ],
+  "status": "visited"
+ },
+ {
+  "id": "side-view",
+  "milestone": "Side-view stages including water",
+  "recipe": "warp $40=2,$34=$25",
+  "result": "Stages drawn; walk, jump, attack, crouch",
+  "evidence": [
+   "analysis/observed-coverage.json",
+   "analysis/tools/scenes.py"
+  ],
+  "status": "visited"
+ },
+ {
+  "id": "train-roof",
+  "milestone": "Cable car ride (states $1E-$20); earlier taken for a train-roof fight",
+  "recipe": "play2.py belt: $54=7,$55=$19,$A2=3,$3C4=1,$3C5=0,$34=$1E; then pad only: stand at the right end of the roof",
+  "result": "Ride of three screens completed without damage: x reaches the edge, stop 3 becomes 4, room $18, elevator goes on. There is no boss. Guards look out at the centre or 32 pixels beside it and raise an alarm within 16 pixels; the alarm stops the car and calls guards from both sides; that way was lost twice",
+  "evidence": [
+   "analysis/disassembly-r2/play2.py",
+   "analysis/disassembly-r2/logs/cable-car.png"
+  ],
+  "status": "visited",
+  "evidence_type": "artificial start, natural input afterwards",
+  "round": "2 disassembly",
+  "history": [
+   {
+    "id": "train-roof",
+    "milestone": "Train-roof fight",
+    "recipe": "$34=$1E",
+    "result": "Fight running; not won",
+    "evidence": [
+     "analysis/observed-coverage.json",
+     "analysis/tools/scenes.py"
+    ],
+    "status": "visited"
+   }
+  ]
+ },
+ {
+  "id": "special-18",
+  "milestone": "Open gangway between train cars (states $18-$1A); earlier taken for a vehicle fight",
+  "recipe": "play2.py coupling u:30 u:30 r:12 u:20 u:60: area 4 room 4 loaded by the room loader; then pad only",
+  "result": "Not a fight: the cars sway and Snake walks over the gangway. He crossed it and entered room 5",
+  "evidence": [
+   "analysis/disassembly-r2/play2.py",
+   "analysis/disassembly-r2/logs/coupling.png"
+  ],
+  "status": "visited",
+  "evidence_type": "artificial start, natural input afterwards",
+  "round": "2 disassembly",
+  "history": [
+   {
+    "id": "special-18",
+    "milestone": "Special fight state $18/$19",
+    "recipe": "$34=$18",
+    "result": "Vehicle-like target on a black arena because it was entered from area 0; not won",
+    "evidence": [
+     "analysis/observed-coverage.json",
+     "analysis/tools/scenes.py"
+    ],
+    "status": "visited"
+   }
+  ]
+ },
+ {
+  "id": "menus-radio",
+  "milestone": "Weapon and equipment menus, transceiver",
+  "recipe": "Select in play",
+  "result": "Menus and one radio message shown",
+  "evidence": [
+   "analysis/observed-coverage.json",
+   "analysis/tools/scenes.py"
+  ],
+  "status": "visited"
+ },
+ {
+  "id": "game-over",
+  "milestone": "Game over and continue",
+  "recipe": "$18=5",
+  "result": "GAME OVER screen",
+  "evidence": [
+   "analysis/observed-coverage.json",
+   "analysis/tools/scenes.py"
+  ],
+  "status": "visited"
+ },
+ {
+  "id": "password",
+  "milestone": "Password entered on the CONTINUE screen",
+  "recipe": "password.py 8 0 5 (area 8 room 0) or 10 0 5; pad input only, no RAM writes",
+  "result": "Accepted (step 3); play resumes in the encoded area with the encoded rank, weapons and equipment",
+  "evidence": [
+   "analysis/redirect/r1/password.py"
+  ],
+  "status": "visited",
+  "evidence_type": "natural input; the password itself was computed from the bank 3 code, not earned",
+  "round": "1 redirect",
+  "history": [
+   {
+    "id": "password",
+    "milestone": "Password screen",
+    "recipe": "$18=9",
+    "result": "Helicopter radio screen shown; no valid password entered",
+    "evidence": [
+     "analysis/observed-coverage.json",
+     "analysis/tools/scenes.py"
+    ],
+    "status": "attempted"
+   }
+  ]
+ },
+ {
+  "id": "metal-gear",
+  "milestone": "Metal Gear fight and destruction",
+  "recipe": "play.py metalgear: area 10 room 0 loaded by RAM, missiles poked to 45",
+  "result": "HP 144, 14 missile hits of 11 (20 fired through the maze from the console) destroy it; state $32, then mode $12 (ending text) follow without further writes",
+  "evidence": [
+   "analysis/redirect/r1/play.py",
+   "analysis/redirect/r1/logs/metalgear.txt"
+  ],
+  "status": "visited",
+  "evidence_type": "artificial start, real play from the console on",
+  "round": "1 redirect",
+  "history": [
+   {
+    "id": "metal-gear",
+    "milestone": "Metal Gear hangar and destruction",
+    "recipe": "area 10 room 0, then $9C=0,$34=$32",
+    "result": "Destruction sequence runs into the ending; the fight itself was not won",
+    "evidence": [
+     "analysis/observed-coverage.json",
+     "analysis/tools/scenes.py"
+    ],
+    "status": "visited"
+   }
+  ]
+ },
+ {
+  "id": "ending",
+  "milestone": "Ending and staff roll",
+  "recipe": "$18=17",
+  "result": "All the way to last phase $9C=77 (\"Presented by Konami\")",
+  "evidence": [
+   "analysis/observed-coverage.json",
+   "analysis/tools/scenes.py"
+  ],
+  "status": "visited"
+ },
+ {
+  "id": "big-boss",
+  "milestone": "Big Boss fight",
+  "recipe": "password.py 8 0 5, then bigboss/1..6 in order: room 8:34 loaded by RAM, life and ammunition refilled, equipment 4 (key card 5; called card 6 before the digit correction of round 5) selected",
+  "result": "Object type $3F beaten with real handgun shots ($60 to 0); cyborg type $40 (HP 216) ignores bullets, dies from 24 mines in room 8:33; bossesBeaten=$80, message $35, countdown starts; door to 8:4B opens",
+  "evidence": [
+   "analysis/redirect/r1/bigboss/"
+  ],
+  "status": "visited",
+  "evidence_type": "artificial",
+  "round": "1 redirect",
+  "history": [
+   {
+    "id": "big-boss",
+    "milestone": "Big Boss fight",
+    "recipe": "not attempted: his room and object type were not identified",
+    "result": "none",
+    "evidence": [
+     "analysis/observed-coverage.json",
+     "analysis/tools/scenes.py"
+    ],
+    "status": "deferred"
+   }
+  ]
+ },
+ {
+  "id": "underwater-oxygen",
+  "milestone": "Oxygen use under water",
+  "recipe": "play.py oxygen: side view, area 1 room 7 loaded by RAM, lying down in water",
+  "result": "Standing uses none. Lying takes a tank (6 to 5, bar 12), one step about every 32 frames, next tank at 0; without tanks life drops by 1 about every 128 frames",
+  "evidence": [
+   "analysis/redirect/r1/play.py",
+   "analysis/redirect/r1/logs/oxygen.txt"
+  ],
+  "status": "visited",
+  "evidence_type": "artificial start",
+  "round": "1 redirect",
+  "history": [
+   {
+    "id": "underwater-oxygen",
+    "milestone": "Oxygen use under water",
+    "recipe": "not attempted",
+    "result": "none",
+    "evidence": [
+     "analysis/observed-coverage.json",
+     "analysis/tools/scenes.py"
+    ],
+    "status": "deferred"
+   }
+  ]
+ },
+ {
+  "id": "natural-progress",
+  "milestone": "Reaching later areas, bosses or an earned password by ordinary play only",
+  "recipe": "python3 analysis/redirect/r2/natural.py with the route in logs/natural1.txt",
+  "result": "Ten rooms of area 0, up to room $0F, by pad only from the title; retries from snapshots. Later areas, bosses and an earned password not reached.",
+  "evidence": [
+   "analysis/redirect/r2/logs/natural1.txt"
+  ],
+  "status": "attempted",
+  "evidence_type": "natural",
+  "round": "2 redirect",
+  "history": [
+   {
+    "id": "natural-progress",
+    "milestone": "Reaching later areas, bosses or an earned password by ordinary play only",
+    "recipe": "not attempted this round",
+    "result": "Only the opening of area 0 is played naturally",
+    "evidence": [],
+    "status": "deferred",
+    "evidence_type": "natural",
+    "round": "1 redirect"
+   }
+  ]
+ }
+]

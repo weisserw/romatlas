@@ -1,0 +1,17 @@
+# Gameplay research
+
+No research performed yet. Follow workflow.md's Game familiarization section. Record source URLs, version uncertainty, actionable routes and local confirmation separately.
+
+## R1 · Silkworm
+
+On-screen title, Tecmo, American Sammy, 1990 and Nintendo of America licensing match the US NES release. Exact revision unverified. The [NES manual](https://www.digitpress.com/library/manuals/nes/Silkworm.pdf#page=4) suggested Select for vehicle and Start for pause. [SaltCod's walkthrough](https://gamefaqs.gamespot.com/nes/587617-silkworm/faqs/56498) suggested stage bosses and a distinct ninth wave. [Console Database](https://www.consoledatabase.com/cheats/nes/silkworm/) describes a stage code and bonuses. No ROM patches used and no bonus claim verified. These prompted local stage selector tracing.
+
+[Scenario checklist](scenarios.json) contains complete segments from cold boot or the named parent. Recreate snapshots by replay. Use emulator.start then emulator.step with unit frame, max_operations 100000000 and timeout_ms 60000 per segment. Use emulator.input with the whole port 1 buttons array before each segment, empty for neutral, including after snapshot.load. No port 2 input. Decimal suffix is frames. Hex edits via emulator.memory.write in internal RAM. Capture windows used trace.clear then trace.configure enabled true, capacity 0 and kinds Instruction. Disable for gaps. Each listed frame is the end of a capture, whose duration is the Frame count in its linked summary. Boot alone timed out partway through frame 53. To reproduce precisely use cycle stepping to 1553640 ticks. Only accepted observations used. Capacity zero intentionally discarded all detail, aggregate_dropped stayed zero. Context rows store space, physical offset, PC, effective 8 KiB slots, hits. Additional starts are cumulative in checklist order. No snapshot payloads persisted.
+
+Ordinary Start, release, Start takes helicopter. Add Select and release before second Start for jeep. Direction plus A/B produced visible airborne and ground combat, with $43 changing as expected. Start edge tests toggle $4F via $C2A3. $3D selects vehicle, $20 dispatches modes, $23 dispatches wave phases, $21 increments at $C8CD. Save f310 or jeep f314 before stage load. Stage N uses pre-increment value N-1. $CADE clears boss working space then selects pair 6/7, $CBB3 checks $0600 after updating. $CD25 selects intermission for wave 8. $CBA2 sets mode 4 with cleared $9C–9F, pair 8/9 handles ending, selector 8 gives last visual sequence. $51/$62 are vehicle states and $56/$67 counters affect continue routing. Only the first-wave play branches establish ordinary reachability. Forced states exercise logic without establishing natural completion.
+
+R1 redirect confirmed an artificial final transition in jeep mode via the existing stage and victory patches. [Recipe and focused trace](redirect/r1-remnants/review.md) distinguish the alternate alignment from the helicopter formation wait. No new external claims.
+
+## US release identification
+
+[NesCartDB](https://nescartdb.com/profile/view/1257/silkworm) lists Silkworm as NES-LK-USA, June 1990. [GameFAQs release details](https://gamefaqs.gamespot.com/nes/587617-silkworm/data) also date American Sammy's US NES release to June 1990 and describe simultaneous helicopter and jeep play. The title screen and separate vehicle tests agree. Two-player operation was not tested locally.

@@ -1,0 +1,7 @@
+### Round 1 redirect • pass-001 • r1-gaps
+
+[Review and exact complement](review.md), [comparison](comparison.txt), [lead ledger](../../leads.json) and [scenarios](../../scenarios.json). Input [commentary](../../r1/commentary.md), no incoming IDs. State and pass-001 unchanged, map SHA-256 ecd9af063242d13eb10cc60f8e6e6419140d9d382753b844f1f6dbe08963e004. 25,334 code, 236,813 non-code, 13 unknown of 262,160. Nine bytes proposed, zero accepted here. No final audit.
+
+Independent disassembly review for R1-raid $25E09–25E10 (pad suppression and same-pair mask with zero-distance branch) and R1-outcome $3EC65 (parallel eight-byte display/wait/double exit with independently targeted $EE11). Static only. Check exact boundaries and competition per review. R1-airship $25693, R1-box $280DE, R1-boss $2ED00 and R1-loss $3C1B0 remain blocked individually. Indexed data windows, return and branch paths and comparison limits in review. No promising connected or independent continuation left on present evidence.
+
+Previously attempted boss controls now reached combat after delaying past the voice. Also visited defeat and the loss ending. See artificial [route](route.jsonl). 4,022 sampled physical starts across rounds so far, spanning 8,431 bytes (3,794 ordinary plus 4,637 only with edits), no new unknown fetches. Aggregate drops zero. [Toolkit](../../toolkit-issues.md) NES-001 remains a nonblocking missing feature with list-input workaround. No additional findings.

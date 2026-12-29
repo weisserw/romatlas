@@ -1,0 +1,224 @@
+[
+  {
+    "milestone": "Title and Mission 01",
+    "status": "visited",
+    "route": "Cold boot. Each token is frames:buttons, omitted buttons release all on port 1. Port 2 idle. * traces that interval. Every emulator.step uses frame units, max_operations=100000000 timeout_ms=290000. 100 3:start* 100 3:start* 150 save fly@356. 100:down+b 4:down+b* 80:left+b 4:a+b* 80:down+b 3:a+b* 170:left+b 4:b*. Restore fly. 178 80:up+b 4:a+b* 165:left+b 4:b* save fight@787. 65:up+b 4:b*.",
+    "result": "First Start completed scroll. Next launched mission. First branch crashed and retried with two lives. Second took off, scored against ground targets and encountered aircraft. Aggregate includes both branches without edge-order claims.",
+    "evidence": [
+      "r1-natural.json",
+      "r1-frames/play.png",
+      "r1-frames/fly.png",
+      "r1-frames/take.png",
+      "r1-frames/air.png",
+      "r1-frames/fight.png"
+    ],
+    "roots": 1828,
+    "additional_roots": 1828,
+    "context": [
+      0,
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "milestone": "Mission 26",
+    "status": "visited",
+    "route": "Artificial from fly. Write hex RAM 22..23=19 26. 175 92:up+b 3:a+b* 120:left+b 4:b*. Save last@750.",
+    "result": "Mission HUD and distinct terrain loaded. Enemy runway and aerial combat, score 60.",
+    "evidence": [
+      "r1-26.json",
+      "r1-frames/26b.png"
+    ],
+    "roots": 1544,
+    "additional_roots": 128,
+    "context": [
+      0,
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "milestone": "Mission 26 completion test",
+    "status": "attempted",
+    "route": "Artificial from last. RAM 77=20 D7=01. 5* 210 3:a*",
+    "result": "Returned to mission 26 READY. AB57 routes this stage back to AB24. Generic completion cannot trigger ending here.",
+    "evidence": [
+      "r1-post.json",
+      "r1-frames/post.png"
+    ],
+    "roots": 1376,
+    "additional_roots": 225,
+    "context": [
+      0,
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "milestone": "Mission 16",
+    "status": "visited",
+    "route": "Artificial from fly. Write hex RAM 22..23=0F 16. 175 92:up+b 3:a+b* 120:left+b 4:b*.",
+    "result": "Mission HUD and distinct terrain loaded. Training variant over water with clouds, flight and firing inputs. No completed training report.",
+    "evidence": [
+      "r1-16.json",
+      "r1-frames/16b.png"
+    ],
+    "roots": 1265,
+    "additional_roots": 0,
+    "context": [
+      0,
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "milestone": "Mission battle report",
+    "status": "visited",
+    "route": "Artificial from fight. RAM 77=08 D7=01. 5* 100 3:b*",
+    "result": "Report with three target rows and bonus, tasks ACD9 C3DD.",
+    "evidence": [
+      "r1-tally.json",
+      "r1-frames/tally.png"
+    ],
+    "roots": 1403,
+    "additional_roots": 230,
+    "context": [
+      0,
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "milestone": "Game over",
+    "status": "visited",
+    "route": "Artificial from fight. RAM 66=00 D7=01. 5* 80 3*",
+    "result": "GAME OVER.",
+    "evidence": [
+      "r1-over.json",
+      "r1-frames/over.png"
+    ],
+    "roots": 1035,
+    "additional_roots": 39,
+    "context": [
+      0,
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "milestone": "Direct ending task test",
+    "status": "attempted",
+    "route": "Artificial from last. RAM 0400..040D zero, 040E..040F BC F9, 4D..4E 44 B6. 5* 70 189 4:a* 160 3:b*",
+    "result": "Torn display, NMI polling BDBB. Direct installer skipped scene clearing. No clean result.",
+    "evidence": [
+      "r1-end.json",
+      "r1-frames/end.png"
+    ],
+    "roots": 815,
+    "additional_roots": 49,
+    "context": [
+      0,
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "milestone": "Ending transition and animation",
+    "status": "visited",
+    "route": "Artificial from last. RAM 0400..040D zero, 040E..040F 93 ED. 6* 63 199 3:a* 126 3:b*",
+    "result": "ED93 schedules B644 via F97B. HAPPY ENDING, B62B task, moving figures and platform. Natural victory conditions and subsequent loop untested.",
+    "evidence": [
+      "r1-happy.json",
+      "r1-frames/happy.png",
+      "r1-frames/happy2.png",
+      "r1-frames/happy3.png"
+    ],
+    "roots": 1095,
+    "additional_roots": 180,
+    "context": [
+      0,
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "milestone": "Single button and bomb release",
+    "status": "visited",
+    "route": "Artificial, Mission 26 last@750 route above. Same budgets, * traces capacity 0, clear between groups. 8 neutral save test@758. Restore test per branch, RAM B1=01. 3:a* or 3:b*.",
+    "result": "A held $54=80, C219, load unchanged. B held 40, C327 and C74C, B1 cleared, 06E0..1=4C C7 and 06E8=03.",
+    "evidence": [
+      "redirect/r1-fragments/a.json",
+      "redirect/r1-fragments/b.json"
+    ],
+    "context": [
+      0,
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "milestone": "Grounded final target",
+    "status": "visited",
+    "route": "Artificial, Mission 26 last@750 route above. Same budgets, * traces capacity 0, clear between groups. Restore last. Free slot 0530..053F=14 ED 00 00 00 B0 50 05 then eight zeroes. 3* 27 7* 100 2:a* save ending@889.",
+    "result": "After 3 frames +08=01 +0D=1E. ED14 ED25 ED93 F97B B62B sampled, HAPPY ENDING.",
+    "evidence": [
+      "redirect/r1-fragments/ground.json",
+      "redirect/r1-fragments/r1rd.png"
+    ],
+    "context": [
+      0,
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "milestone": "Second campaign",
+    "status": "visited",
+    "route": "Artificial, Mission 26 last@750 route above. Same budgets, * traces capacity 0, clear between groups. From ending save, RAM 9A=FF. 95 neutral save jump@984. BF=1E. 30 18* 90 2:start*. Restore jump, BF=1E. 69 8* 195 87:up 3:a*.",
+    "result": "First branch missed exit fetch but mission 27 card. Second narrowed via landing delay 04 and observed B77B B785 F97B. RAM 22..23=00 27 and 76=01. READY with new runway, no claim of flight in second campaign.",
+    "evidence": [
+      "redirect/r1-fragments/r1jump.png",
+      "redirect/r1-fragments/exit.json",
+      "redirect/r1-fragments/r1retry.png",
+      "redirect/r1-fragments/wrap.json",
+      "redirect/r1-fragments/loop.json",
+      "redirect/r1-fragments/r1loop.png"
+    ],
+    "context": [
+      0,
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "milestone": "Mission 01 firing, pause and resume",
+    "status": "visited",
+    "route": "Natural cold boot, same frame budgets and port convention as first route. * traces with capacity 0, clear between groups divided by /. 100 3:start 100 3:start 150 178 80:up+a 3:left+a* 62:left 4:a* / 3:start* 12 2* / 3:start* 25 4:a*.",
+    "result": "Held $54=82 with Left+A, 10 with Start, 00 released, 80 final A. C219 firing path, F33C pause sprite copy and F35D resume sampled. Blink hidden at 700, score 40. Flying at 732, score 50. New starts 9/38/9 in order, no new structural bytes. All frame steps completed and aggregate drops zero.",
+    "evidence": [
+      "r2-shot.json",
+      "r2-pause.json",
+      "r2-resume.json",
+      "r2pause.png",
+      "r2resume.png"
+    ],
+    "context": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "additional_roots": 56
+  }
+]

@@ -1,0 +1,3 @@
+# Pass-001 redirect
+
+No previous leads. Unknown ranges per analysis/progress.md. Test whether the copy has its own coherent instruction starts, embedded tables and matching address operands despite mapper side effects precluding a boot argument. Compare physical PRG 3 under upper pair [2,3] against 15, following all internal transfers and inspecting changes. Stop local inferences at unsupported calls, mapping changes and divergent boundaries. For PRG 6 inspect transfers, return/pointer hypotheses and adjacent repeated score idioms, especially redundant setup versus unrelated payload. Stop if A8 has no distinguishing contract or pattern. Check source and progression records for overlooked avenues.

@@ -1,0 +1,14 @@
+# Round 2 disassembly · incomplete
+
+ROM classification: 100.00% (262158 / 262160 bytes classified; 2 bytes unknown).
+
+[pass-002](../../maps/pass-002.json) e1f2921e from pass-001 b0c95f3d. [Byte-identical rebuild](../pass-002-verification.json) and [new generated source](../../generated/pass-002/game.asm). State loaded, validated, annotated, validated again, saved and exported. All old regions preserved. [Checks](checks.txt) via [one-time script](verify.py). All 1129 regions have evidence. [Counts](banks.md) use unchanged round 1 full trace baseline, excluding supplementary selected redirect rows. [Toolkit report](../toolkit-issues.md) NES-001 unchanged, no blocker. Free 20 GiB, scratch 616 KiB before and after.
+
+Both [leads](../leads.json) verified as Static at confidence 0.95 in effective slots [10,11,14,15]. No entry or execution claim. File ranges hexadecimal, end excluded. Compare [previous review](../redirect/r1-tails/review.md) and [physical audit](../redirect/r1-tails/audit.txt).
+
+* snow-slot-tail, ID 1128, $16251..16254, $A241 ReleaseSnowActor. $A23E jumps away. $F044 points to $A244, which points to $A246. The intervening jump matches $A285 and especially $A32A between a different tail and data. $F015 uses X=0..15 and a JSR to an indirect jump, preserving the loop return. $A9A9 clears $0510,X through $0580,X in 16-byte strides then jumps to $E809, clearing class, state and motion and returning directly. No intervening bank change. The complete slot-specific operation and exit position outweigh a literal plus unrelated word, with no overlapping record. No fallthrough from view change.
+* snow-phase-tail, ID 1129, $1EF63..1EF66, $EF53 AdvanceSnowPhase. Timer RTS at $EF52 and phase 4 pointer at $EE5A to $EF56 pin the bounds. $EE4D reads $3C, $E704 consumes its own return to dispatch into twelve handlers. For a phase with a successor and outer return, INC $3C / RTS is the complete transition also ending setup, delay and bonus at $EEAC, $EEE9 and $F005. No competing adjacent timer table. Both completion paths resume after their JSR to reset, neither enters this interval.
+
+The connected routines and directories already have classifications. Reuse [scenarios](../scenarios.json) covering all five events, competition finish, bonus and failure. Prior park misses superseded by passage/fire. No distinct untested ending or state change tied to either residual. Forcing PC would supply no independent structural evidence.
+
+Remaining $00240 ($8230 [0,1,14,15]) pulse-return and $1EFC5 ($EFB5 [10,11,14,15]) round-return remain blocked per prior review. Neither singleton supplies the specific destination or state change that distinguishes the two accepted tails. Reopen on an independent exit template, alternate transfer or data extent. No ready leads. Commentary should update AimBoundary and PanelBoundary in the old 995bee56 source and review the new checkpoint. Editorial audit pending.

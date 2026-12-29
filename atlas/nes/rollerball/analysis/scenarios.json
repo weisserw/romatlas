@@ -1,0 +1,325 @@
+[
+  {
+    "id": "title",
+    "milestone": "Boot, HAL licence, title, game select, player select",
+    "reachability": "natural inputs only",
+    "recipe": "fresh start 490 frames; Start held 4 frames ignored; then Start 24 frames per menu page (snapshot analysis/snaps/menu.json)",
+    "result": "logo, title, SELECT GAME, HOW MANY PLAYERS shown",
+    "status": "visited",
+    "evidence": [
+      "analysis/shots/s1.png",
+      "analysis/shots/s2.png",
+      "analysis/coverage/title.json"
+    ]
+  },
+  {
+    "id": "natural",
+    "milestone": "Skyscraper 1P table, plunger launch, screens 3 and 2",
+    "reachability": "natural inputs only",
+    "recipe": "snaps/play.json; 20 frames; hold A 40; release; flipper bot 180 frames",
+    "result": "ball launched, enters screen index 2",
+    "status": "visited",
+    "evidence": [
+      "analysis/shots/natural.png",
+      "analysis/coverage/natural.json"
+    ]
+  },
+  {
+    "id": "screen2",
+    "milestone": "Screen indices 1 and 0 (Empire State / SKY HIGH)",
+    "reachability": "debugger-patched (artificial)",
+    "recipe": "from snaps/natural.json: $86=3 $84=6 $80=128 $8A/$8C=20/0 $8E/$8F=0 $90=FD; bot 240",
+    "result": "normal scroll transitions through 1 to 0 and back",
+    "status": "visited",
+    "evidence": [
+      "analysis/shots/screen2.png",
+      "analysis/coverage/screen2.json"
+    ]
+  },
+  {
+    "id": "screen1",
+    "milestone": "Screen index 0 flipper play",
+    "reachability": "debugger-patched (artificial)",
+    "recipe": "same patch from snaps/screen2.json",
+    "result": "played in top screen",
+    "status": "visited",
+    "evidence": [
+      "analysis/shots/screen1.png",
+      "analysis/coverage/screen1.json"
+    ]
+  },
+  {
+    "id": "screen0",
+    "milestone": "Return from top to bottom screen",
+    "reachability": "debugger-patched (artificial)",
+    "recipe": "same patch from snaps/screen1.json",
+    "result": "ball ends on screen index 3",
+    "status": "visited",
+    "evidence": [
+      "analysis/shots/screen0.png",
+      "analysis/coverage/screen0.json"
+    ]
+  },
+  {
+    "id": "slot0",
+    "milestone": "Slot machine win line, reward 0",
+    "reachability": "debugger-patched (artificial)",
+    "recipe": "reach screen 1, $06C0-2=3,2,0, $06C3-5=1,1,1, 120 frames",
+    "result": "reels stop, score +10000 class award branch at bank 1 $8D8F runs",
+    "status": "visited",
+    "evidence": [
+      "analysis/shots/slot0.png",
+      "analysis/coverage/slot0.json"
+    ]
+  },
+  {
+    "id": "slot1",
+    "milestone": "Slot machine win line, reward 1",
+    "reachability": "debugger-patched (artificial)",
+    "recipe": "reach screen 1, $06C0-2=0,3,2, $06C3-5=1,1,1, 120 frames",
+    "result": "reels stop, score +10000 class award branch at bank 1 $8D8F runs",
+    "status": "visited",
+    "evidence": [
+      "analysis/shots/slot1.png",
+      "analysis/coverage/slot1.json"
+    ]
+  },
+  {
+    "id": "slot2",
+    "milestone": "Slot machine win line, reward 2",
+    "reachability": "debugger-patched (artificial)",
+    "recipe": "reach screen 1, $06C0-2=2,0,3, $06C3-5=1,1,1, 120 frames",
+    "result": "reels stop, score +10000 class award branch at bank 1 $8D8F runs",
+    "status": "visited",
+    "evidence": [
+      "analysis/shots/slot2.png",
+      "analysis/coverage/slot2.json"
+    ]
+  },
+  {
+    "id": "fever",
+    "milestone": "Top-screen bonus phase entry $BF 00->01",
+    "reachability": "debugger-patched (artificial)",
+    "recipe": "snaps/screen1.json, ball mid-table, $06AA=2",
+    "result": "$BF becomes 1",
+    "status": "visited",
+    "evidence": [
+      "analysis/shots/fever.png",
+      "analysis/coverage/fever.json"
+    ]
+  },
+  {
+    "id": "bumpers",
+    "milestone": "Bumper bonus phase $BF=20",
+    "reachability": "debugger-patched (artificial)",
+    "recipe": "$BF=1 $06AA=2 then ball upward at four positions",
+    "result": "sensors redraw as bumpers, scoring continues",
+    "status": "visited",
+    "evidence": [
+      "analysis/shots/bumpers.png",
+      "analysis/coverage/bumpers.json"
+    ]
+  },
+  {
+    "id": "skyhigh",
+    "milestone": "Complete all seven SKY HIGH sensors",
+    "reachability": "debugger-patched (artificial)",
+    "recipe": "analysis/redirect/r1/run1.py skyhigh: from snaps/screen1, $0645-$064B=FF except I, $064C=4, $064D=1, ball at $6C,$82",
+    "result": "Seventh letter lit, FinishLetters 0:838E and phase $BF 0->1 executed",
+    "status": "visited",
+    "evidence": [
+      "analysis/redirect/r1/run1.log",
+      "analysis/redirect/r1/shots/skyhigh.png"
+    ],
+    "history": [
+      {
+        "status": "attempted",
+        "result": "remaining sensor not hit; completion handler $838E only statically covered",
+        "recipe": "$064D=1 and ball placed; bot 240",
+        "evidence": [
+          "analysis/shots/skyhigh.png",
+          "analysis/coverage/skyhigh.json"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "drain2",
+    "milestone": "Ball lost, change of player (2P)",
+    "reachability": "debugger-patched (artificial)",
+    "recipe": "natural.json, ball y=232 vy=+2 to reach screen 3 by scroll; then y=232,$90=2; $79=2 $307=3",
+    "result": "bonus count, fade, score board for player 2 turn ($7A=1)",
+    "status": "visited",
+    "evidence": [
+      "analysis/shots/drain2.png",
+      "analysis/coverage/drain2.json"
+    ]
+  },
+  {
+    "id": "gameover",
+    "milestone": "Last ball lost: GAME OVER, score board, top score update",
+    "reachability": "debugger-patched (artificial)",
+    "recipe": "as drain2 with $306=1 and $311..=1,2,3",
+    "result": "GAME OVER scroll and TOP score updated",
+    "status": "visited",
+    "evidence": [
+      "analysis/shots/gameover.png",
+      "analysis/coverage/gameover.json"
+    ]
+  },
+  {
+    "id": "match",
+    "milestone": "Match Play 500-point game, both players",
+    "reachability": "natural inputs only",
+    "recipe": "menu: Start, Down, Start, Start; both pads bot 300",
+    "result": "hazards subtract points, animals animate",
+    "status": "visited",
+    "evidence": [
+      "analysis/shots/match.png",
+      "analysis/coverage/match.json"
+    ]
+  },
+  {
+    "id": "matchwin",
+    "milestone": "Match Play round won, new round",
+    "reachability": "debugger-patched (artificial)",
+    "recipe": "snaps/match2.json: $341-$348=0,0,0,1,0,0,0,1 $70B=1",
+    "result": "loser half dissolves, next round starts",
+    "status": "visited",
+    "evidence": [
+      "analysis/shots/matchwin.png",
+      "analysis/coverage/matchwin.json"
+    ]
+  },
+  {
+    "id": "matchend",
+    "milestone": "Match Play medal result screen",
+    "reachability": "debugger-patched (artificial)",
+    "recipe": "snaps/match2.json: $70A=0 $70B=2 $70C=3",
+    "result": "ELEPHANT/DONKEY medal screen",
+    "status": "visited",
+    "evidence": [
+      "analysis/shots/matchend.png",
+      "analysis/coverage/matchend.json"
+    ]
+  },
+  {
+    "id": "staff",
+    "milestone": "Attract loop: score board and staff roll (closest thing to credits)",
+    "reachability": "debugger-patched (artificial)",
+    "recipe": "analysis/redirect/r1/run1.py staff: from snaps/menu, $0335-$0337=1,2,3, $0352 forced to 1 to type faster; 7000 frames",
+    "result": "All twelve pages, DIRECTOR to SPECIAL THANKS, then THANK YOU and back to the title; the loop repeats",
+    "status": "visited",
+    "evidence": [
+      "analysis/redirect/r1/run1.log",
+      "analysis/redirect/r1/shots/staff.png",
+      "analysis/shots/staff.png"
+    ],
+    "history": [
+      {
+        "status": "visited",
+        "result": "DIRECTOR through PROGRAMMERS pages seen",
+        "recipe": "snaps/menu.json: $335-$337=1,2,3; 3900 frames untraced, no input",
+        "evidence": [
+          "analysis/shots/staff.png"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ending",
+    "milestone": "Ending screen",
+    "status": "unavailable",
+    "result": "No ending exists in code or text; game loops to title after GAME OVER ($C2C8-$C2DA)."
+  },
+  {
+    "id": "multiball",
+    "milestone": "Two-ball multiball and kickback saver",
+    "status": "visited",
+    "result": "Ball lock, new serve, SKY HIGH, top hole (0:8414 executed), both balls moving in bumper mode; ball-to-ball collision executed",
+    "history": [
+      {
+        "status": "deferred",
+        "result": "Handlers at bank 0 $8414/$8473/$84B8 and ball-ball collision $C44B classified statically; run needs locking a ball ($064E/$064F) - runtime coverage only, no classification impact."
+      }
+    ],
+    "recipe": "analysis/redirect/r1/run1.py lock up1 multiball collide (run in this order; exact patches in the log)",
+    "evidence": [
+      "analysis/redirect/r1/run1.log",
+      "analysis/redirect/r1/shots/multiball.png",
+      "analysis/redirect/r1/shots/collide.png"
+    ],
+    "reachability": "debugger-patched (artificial)"
+  },
+  {
+    "id": "extraball",
+    "milestone": "Bumper phase finished and extra ball awarded",
+    "reachability": "debugger-patched (artificial)",
+    "recipe": "analysis/redirect/r1/run1.py extraball (needs r1/snaps/mb2): $0645..=0 except one, $064D=1",
+    "result": "$BF $20->$21, top hole sets $0704=1, letters restart",
+    "status": "visited",
+    "evidence": [
+      "analysis/redirect/r1/run1.log",
+      "analysis/redirect/r1/shots/extraball.png"
+    ]
+  },
+  {
+    "id": "remaining",
+    "milestone": "One of two balls drains",
+    "reachability": "debugger-patched (artificial)",
+    "recipe": "analysis/redirect/r1/run1.py drainone2",
+    "result": "View returns to the screen of the other ball, normal music",
+    "status": "visited",
+    "evidence": [
+      "analysis/redirect/r1/run1.log",
+      "analysis/redirect/r1/shots/drainone2.png"
+    ]
+  },
+  {
+    "id": "saver",
+    "milestone": "Ball saver raised, hit and removed",
+    "reachability": "debugger-patched (artificial)",
+    "recipe": "analysis/redirect/r1/run1.py saver: $067E-$0681=FF,FF,FF,0, $0688=1; later $068D=1",
+    "result": "Fourth lamp raises the post ($068D=5); hits count down; the last hit removes it",
+    "status": "visited",
+    "evidence": [
+      "analysis/redirect/r1/run1.log",
+      "analysis/redirect/r1/shots/saver.png"
+    ]
+  },
+  {
+    "id": "kickback",
+    "milestone": "Kickback on the bottom screen",
+    "reachability": "debugger-patched (artificial)",
+    "recipe": "analysis/redirect/r1/run1.py kickback: $06FC=1, ball at $1E,$C8",
+    "result": "Armed: ball caught, held, fired up, then disarmed (seen in RAM; the handler addresses were run outside the traced windows)",
+    "status": "visited",
+    "evidence": [
+      "analysis/redirect/r1/run1.log",
+      "analysis/redirect/r1/shots/kickback.png"
+    ]
+  },
+  {
+    "id": "match-f0",
+    "milestone": "Match Play: ball inside the ceiling cells with tile $F0",
+    "reachability": "debugger-patched (artificial)",
+    "recipe": "analysis/redirect/r1/run1.py matchf0c; matchf0b is the negative test",
+    "result": "Runs collision data at 4:A5C8 as code and ends in a reset to the HAL logo. Not seen when firing the ball at the ceiling",
+    "status": "visited",
+    "evidence": [
+      "analysis/redirect/r1/run1.log",
+      "analysis/redirect/r1/shots/matchf0c.png"
+    ]
+  },
+  {
+    "id": "bumper-push",
+    "milestone": "Fast and slow balls hitting a bumper on all five tables",
+    "reachability": "debugger-patched (artificial)",
+    "recipe": "analysis/redirect/r2/bumper.py 0 1 2 3 4: ball position and speed, random seed, last impact zone; on the top screen also $BF=$20 and $0645-$064B=10",
+    "result": "Limits act swapped on every table. A push of -256 occurs when the random size is 0 with the negative sign",
+    "status": "visited",
+    "evidence": [
+      "analysis/redirect/r2/bumper.json"
+    ]
+  }
+]

@@ -1,0 +1,3 @@
+# Pass-002, file $2408
+
+Retain the [prior audit](../r1-dispatch/audit.txt) for candidate starts and raw word checks. Two limits of its inference deserve inspection before terminal review. Five static helpers lie outside that list, and SampleRom at $BE01 can potentially read across code in the first 16 KiB. Reconcile the candidate list with all Code intervals, examine omitted control and stack paths, and follow the walking pointer's origin, bounds and uses. A control producer or specific field ownership could support the isolated return or data. Stop if the transfer set is unchanged and any sampler access is incidental to arbitrary bytes. No runtime discrimination follows merely from forcing entry or a pointer read.

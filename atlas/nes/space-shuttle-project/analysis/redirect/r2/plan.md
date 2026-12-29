@@ -1,0 +1,3 @@
+# R2 · pass-002 and accepted C2
+
+Use the saved D2 review of R1-01 unless conflicting evidence appears. No replay. Check internal complement, data directives against physical intervals and current source references. The remaining recording question is whether reads cross mapped boundaries. D1 used density, directories and uniform suffixes. Combine C2's three-symbol pipeline and budget semantics with each stream, and pair fixed hardware lengths with the countdown selector. Distinguish lookahead, emitted symbols and data role. Investigate any code conflict or meaningful alternate boundary. Stop at consistent non-code tails or speculative intent. Reuse D1 milestones and R1 ending review.

@@ -1,0 +1,309 @@
+[
+  {
+    "milestone": "Reset trace",
+    "status": "visited",
+    "origin": "cold",
+    "recipe": "boot:-10/10",
+    "result": "Startup through frame 10",
+    "artificial": false,
+    "evidence": [
+      "d1/boot.json"
+    ],
+    "new_instruction_starts": 346,
+    "notes": "Syntax tag:buttonsFrames/tracedSuffix. Dashes release all, + holds together. Bare segments continue same trace. Port 1. Each frame call max_operations 30000000 timeout_ms 90000. Clear after tags, export d1/tag.snap at tags except confirm and Branch probes. Restore named origin, reassert input. Zero retained details (Frame only, capacity 0), use d1/tag.json contextual roots, state and drop summaries. New starts use first appearance in checklist order."
+  },
+  {
+    "milestone": "Title to main menu",
+    "status": "visited",
+    "origin": "cold",
+    "recipe": "title:-150 start4/4 menu:-75/3 start4/4 menu2:-65/3 start4/3 menu3:-80/3 m4:-200/1 m5:start40/2 m6:-100/1",
+    "result": "Early Start remained in intro sequence. Main menu defaults to exhibition.",
+    "artificial": false,
+    "evidence": [
+      "d1/frames/title.png",
+      "d1/menu.json",
+      "d1/menu2.json",
+      "d1/menu3.json",
+      "d1/m4.json",
+      "d1/m5.json",
+      "d1/m6.json",
+      "d1/frames/m6.png"
+    ],
+    "new_instruction_starts": 451
+  },
+  {
+    "milestone": "Tournament option",
+    "status": "visited",
+    "origin": "m6",
+    "recipe": "down3/2 -3 down3/2 -3 down3/2 -3 right3/2 -3 down3/1 -3 a3/1 mode:-8/1 start4/3 roster:-67/2",
+    "result": "Tournament selected. New or continue prompt.",
+    "artificial": false,
+    "evidence": [
+      "d1/mode.json",
+      "d1/frames/mode.png",
+      "d1/roster.json",
+      "d1/frames/roster.png"
+    ],
+    "new_instruction_starts": 454
+  },
+  {
+    "milestone": "Roster",
+    "status": "visited",
+    "origin": "roster",
+    "recipe": "a4/4 teams:-50/2 a4/3 first:-12/1 a4/3 pair:-60/1",
+    "result": "Hanson and Belanger vs Morley and Landon, court loaded.",
+    "artificial": false,
+    "evidence": [
+      "d1/teams.json",
+      "d1/frames/teams.png",
+      "d1/first.json",
+      "d1/pair.json",
+      "d1/frames/pair.png"
+    ],
+    "new_instruction_starts": 1395
+  },
+  {
+    "milestone": "Shootout",
+    "status": "visited",
+    "origin": "pair",
+    "recipe": "a18/3 shot:-76/3",
+    "result": "Blue 003 and gold shooting next.",
+    "artificial": false,
+    "evidence": [
+      "d1/shot.json",
+      "d1/frames/shot.png"
+    ],
+    "new_instruction_starts": 598
+  },
+  {
+    "milestone": "Gold attempt",
+    "status": "visited",
+    "origin": "shot",
+    "recipe": "right+a24/3 live:up+b90/4 game:up+left+a32/4 pause:start6/3",
+    "result": "Gold taking shot, Start tested.",
+    "artificial": false,
+    "evidence": [
+      "d1/live.json",
+      "d1/game.json",
+      "d1/pause.json"
+    ],
+    "new_instruction_starts": 53
+  },
+  {
+    "milestone": "Tied shots",
+    "status": "visited",
+    "origin": "game",
+    "recipe": "inbound:-145/3 pass:up+b60/3 shoot:right+a17/3 court:-100/2",
+    "result": "3\u20133 still in shootout.",
+    "artificial": false,
+    "evidence": [
+      "d1/inbound.json",
+      "d1/pass.json",
+      "d1/shoot.json",
+      "d1/court.json"
+    ],
+    "new_instruction_starts": 113
+  },
+  {
+    "milestone": "Second attempt",
+    "status": "visited",
+    "origin": "court",
+    "recipe": "a9/1 miss:-185/2 field:right+b175/2",
+    "result": "Gold shooting again.",
+    "artificial": false,
+    "evidence": [
+      "d1/miss.json",
+      "d1/field.json"
+    ],
+    "new_instruction_starts": 162
+  },
+  {
+    "milestone": "Regular game",
+    "status": "visited",
+    "origin": "field",
+    "recipe": "a31/2 ball:-140/2 field2:right+b210/2",
+    "result": "Four players, clock 3:57, Morley possession.",
+    "artificial": false,
+    "evidence": [
+      "d1/ball.json",
+      "d1/field2.json",
+      "d1/frames/field2.png"
+    ],
+    "new_instruction_starts": 1474
+  },
+  {
+    "milestone": "Movement and pause",
+    "status": "visited",
+    "origin": "field2",
+    "recipe": "defend:up+left+b55/3 jump:up+a20/3 play:-62/2 timeout:start7/2",
+    "result": "Basket action then pause with Select music option.",
+    "artificial": false,
+    "evidence": [
+      "d1/defend.json",
+      "d1/jump.json",
+      "d1/frames/jump.png",
+      "d1/play.json",
+      "d1/timeout.json",
+      "d1/frames/timeout.png"
+    ],
+    "new_instruction_starts": 203
+  },
+  {
+    "milestone": "Period expiry",
+    "status": "visited",
+    "origin": "field2",
+    "recipe": "-6/6 end1:-90",
+    "result": "Clock borrow through $CC43, waits at $CC67.",
+    "artificial": true,
+    "evidence": [
+      "d1/end1.json"
+    ],
+    "new_instruction_starts": 50,
+    "notes": "Actual capture at end of both segments. common.py win: before release execute 60 operations under [0,1,14,15], max 1000 ticks, timeout 2000ms. Set $6298=03, $6296=01, $629C/D=00, $629F/A0=00, $62B4=15 in order. PRG RAM outside direct edit API. For each byte set registers PC=$E0A4 (page $62) or $E0B3 (page $67), X=low address, A=value. Step one STA abs,X instruction max 100 ticks timeout 2000ms. Assert PC+3 and readback, restore A X PC. Trace disabled during edits."
+  },
+  {
+    "milestone": "Semifinal victory",
+    "status": "visited",
+    "origin": "end1",
+    "recipe": "semi:-130/3 start6/3 after:-110/2 stage:-195/2 a6/3 stage2:-80/3 stats:-140/2 start5/3 new:-92/2",
+    "result": "Password and win screen, early inputs during animation do not exit.",
+    "artificial": true,
+    "evidence": [
+      "d1/semi.json",
+      "d1/frames/semi.png",
+      "d1/after.json",
+      "d1/stage.json",
+      "d1/stage2.json",
+      "d1/stats.json",
+      "d1/new.json"
+    ],
+    "new_instruction_starts": 93
+  },
+  {
+    "milestone": "Statistics",
+    "status": "visited",
+    "origin": "new",
+    "recipe": "hold:-115/1 a4/2 scores:-100/2",
+    "result": "Game final statistics displayed.",
+    "artificial": true,
+    "evidence": [
+      "d1/hold.json",
+      "d1/scores.json",
+      "d1/frames/scores.png"
+    ],
+    "new_instruction_starts": 60
+  },
+  {
+    "milestone": "final result",
+    "status": "visited",
+    "origin": "field2",
+    "recipe": "-117 -10/10 final:-104",
+    "result": "Victory text for finals with password.",
+    "artificial": true,
+    "evidence": [
+      "d1/final.json",
+      "d1/frames/final.png"
+    ],
+    "new_instruction_starts": 7,
+    "notes": "As end1, prepend $672E=05 to patch list. Same input and initial banks, see common.py final."
+  },
+  {
+    "milestone": "champ result",
+    "status": "visited",
+    "origin": "field2",
+    "recipe": "-117 -10/10 champ:-104",
+    "result": "Victory text for championship.",
+    "artificial": true,
+    "evidence": [
+      "d1/champ.json",
+      "d1/frames/champ.png"
+    ],
+    "new_instruction_starts": 0,
+    "notes": "As end1, prepend $672E=07 to patch list. Same input and initial banks, see common.py final."
+  },
+  {
+    "milestone": "Championship animation",
+    "status": "visited",
+    "origin": "champ",
+    "recipe": "winner:-300/1 a6/2 credits:-130/3",
+    "result": "Still in celebration loop.",
+    "artificial": true,
+    "evidence": [
+      "d1/winner.json",
+      "d1/credits.json"
+    ],
+    "new_instruction_starts": 0
+  },
+  {
+    "milestone": "Championship statistics and return",
+    "status": "visited",
+    "origin": "champ",
+    "recipe": "-125 a3/3 -4/4 trophy:-65 -145 start7/2 post:-106/2",
+    "result": "Game final statistics then main menu.",
+    "artificial": true,
+    "evidence": [
+      "d1/trophy.json",
+      "d1/frames/trophy.png",
+      "d1/post.json",
+      "d1/frames/post.png"
+    ],
+    "new_instruction_starts": 320,
+    "notes": "Patch via common.py patch after 60 operations, $6766=04 then $6767=01 to advance $CA36 animation. No separate credit roll in this route."
+  },
+  {
+    "milestone": "champ branch verification",
+    "status": "visited",
+    "origin": "field2",
+    "recipe": "-104 champBranch:-5/5",
+    "result": "Result selector at $C674 continues at $C676",
+    "artificial": true,
+    "evidence": [
+      "d1/champBranch.json"
+    ],
+    "new_instruction_starts": 268,
+    "notes": "Repeat champ edits with earlier trace to catch selector. Supplement after checkpoint."
+  },
+  {
+    "milestone": "final branch verification",
+    "status": "visited",
+    "origin": "field2",
+    "recipe": "-104 finalBranch:-5/5",
+    "result": "Result selector at $C674 continues at $C67E",
+    "artificial": true,
+    "evidence": [
+      "d1/finalBranch.json"
+    ],
+    "new_instruction_starts": 78,
+    "notes": "Repeat final edits with earlier trace to catch selector. Supplement after checkpoint."
+  },
+  {
+    "milestone": "Result input handshake",
+    "status": "visited",
+    "origin": "hold",
+    "recipe": "confirm:-2/2 -53",
+    "result": "A observed at $CAA5, then bank pair 2/3 statistics.",
+    "artificial": true,
+    "evidence": [
+      "d1/confirm.json"
+    ],
+    "new_instruction_starts": 0,
+    "notes": "After 1100 operations max 10000, $CAA0 under [0,1,14,15], emulator.memory.write $04B0=80 then 32 operations max 1000, $04B0=00. Both 2s. Trace first two frames only, then inspect after 53 more. Supplement after checkpoint."
+  },
+  {
+    "milestone": "Full matches in later brackets and password entry",
+    "status": "deferred",
+    "reason": "Shared game loop already sampled. Selector, win screens, stats and terminal transition tested via shortcuts. No link to ambiguous interrupt suffix.",
+    "evidence": [
+      "d1/champBranch.json",
+      "d1/finalBranch.json"
+    ]
+  },
+  {
+    "milestone": "Separate bosses or credits",
+    "status": "unavailable",
+    "reason": "Sports tournament, no independent boss identified. Championship victory to stats to menu observed.",
+    "evidence": [
+      "d1/frames/post.png"
+    ]
+  }
+]

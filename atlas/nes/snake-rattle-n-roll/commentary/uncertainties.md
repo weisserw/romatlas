@@ -1,0 +1,5 @@
+# Commentary uncertainties for pass-003
+
+R1-mover, R1-shake and R1-axis are Manual generic Data by explicit exception only. The [source](source/game.asm) preserves each $60 without a label. With MMC1 PRG [0,1,2,3], file $31D2, $3F53 and $5559 correspond to CPU $B1C2, $BF43 and $D549. See lines 7135, 9012 and 11552. The [joint review](../analysis/redirect/r2-returns/handoff.md) compared references, bypasses, duplicate returns and layout. Neither a spare RTS nor a literal can be established. Meaning and reachability remain unresolved.
+
+The [pass 2 results](../analysis/pass2/results.txt) resolved C1-score, R1-score, R1-row and R1-history structurally. TallyEffectSeed ends before the four SeedHistory bytes included in the RAM copy. JumpToDefaultTailPair and JumpToSegmentWaveTest have static entry contracts. Natural execution is a separate question. [Stream checks](../analysis/redirect/r1-contracts/streams.txt) support the effect boundaries. Some effect triggers, hazard and tile identities and full music extents remain uncertain.

@@ -1,0 +1,5 @@
+# Round three commentary
+
+[Progress and scope](../../commentary/progress.md), [inventory](../../commentary/review.json), [symbols](../../commentary/source/symbols.inc), [verified rebuild](../../commentary/verification.json), [reading copy](../../commentary/reading-after.asm). Current-source readability complete across 393,232 bytes, no deferred ranges. [Pass-003 classification](../d3/counts.md) unchanged. Final editorial audit pending.
+
+[Layout](../../commentary/source/game.asm#L5954), [track stop](../../commentary/source/game.asm#L8308), [playback](../../commentary/source/game.asm#L10468), [warm jump](../../commentary/source/game.asm#L11241), [cold reset](../../commentary/source/game.asm#L26752), [alternate landing](../../commentary/source/game.asm#L22377), [fixed landing](../../commentary/source/game.asm#L32296), [tone commands](../../commentary/source/game.asm#L26039). Retained returns inferred, execution unknown. [Semantic limits](../../commentary/uncertainties.md) include duplicate selection and packed boundaries. No new structural leads or [toolkit issues](../toolkit-issues.md).

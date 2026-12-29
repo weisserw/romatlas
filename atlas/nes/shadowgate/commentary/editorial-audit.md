@@ -1,0 +1,5 @@
+# Editorial review · pass-002
+
+Compared the frozen maps, state, layout, image and generated assembly with [pass-001](../analysis/round-1/commentary/editorial-audit.md). Only the one-byte boundary acquired a classification. The 243 assembly sections partition the file and match all 583 current inventory entries. All 1,017 units have summaries, source locations and physical extents within their entries. The 9,148 instructions retain symbolic control and memory operands. No stale unknown range, placeholder or address-based name surfaced.
+
+The [effect table](source/game.asm#L1673) ends with TripleFlash. [DispatchEffect](source/game.asm#L11657) indexes words and [CallEffectService](source/game.asm#L8030) restores X. The apparent fifteenth target would enter the restore tail of [PreserveSelectionIndex](source/game.asm#L3371). The [redirect review](../analysis/redirect/r1-service/handoff.md) found no supporting selector. Kept the table at fourteen words and the next entry at $805D. The intervening $60 has an explicit Manual Data note and no invented symbol. This explains the exception without claiming execution or resolving the [uncertainties](uncertainties.md).

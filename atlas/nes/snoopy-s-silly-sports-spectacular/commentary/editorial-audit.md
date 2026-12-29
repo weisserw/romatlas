@@ -1,0 +1,5 @@
+# Pass-003 editorial review
+
+Compared the [listing](source/game.asm) with the [previous review](../analysis/round-2/commentary/editorial-audit.md). The only source change is the label and two comment lines at [ByteBeforeRoundPoints](source/game.asm#L7257). The name places the byte relative to the next routine without implying a separator format. StageEventPoints returns before it. RevealScoreRows calls DisplayRoundPoints directly, where doubling Player supplies the new Y index. The text preserves the possibility of an orphan TAY and identifies the user's manual decision. See the [remaining uncertainties](uncertainties.md).
+
+Checked all 947 map intervals against the [inventory](review.json). The 1,557 unit records reference 1,223 distinct names. Unit spans account for every code byte. The address operand and symbol suffix scans found no outstanding cases. Retained prior reviews for the 946 unchanged regions. Targeted checks confirmed that AddOverallWord describes carry reuse, AltLoadPatternPages explains the caller stream and AltFlushAudio distinguishes channel priority from timer updates. No pending editorial work identified.

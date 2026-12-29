@@ -1,0 +1,11 @@
+# Gameplay research
+
+The [US cartridge record](https://nescartdb.com/profile/view/1107/scat-special-cybernetic-attack-team) identifies S.C.A.T.: Special Cybernetic Attack Team and its 1991 US NES release. The [manual](https://www.digitpress.com/library/manuals/nes/SCAT.pdf#page=4) documents one or two players and lockable satellites. [Nintendo Life](https://www.nintendolife.com/reviews/wiiu-eshop/scat_special_cybernetic_attack_team_nes) describes the scrolling shooter and its twin drones. See the [local logo capture](d1/title.png) and the input tests below. The public description uses the documented controls.
+
+## D1 • S.C.A.T. (US NES, Natsume 1991)
+
+Logo, title and English briefing confirm US presentation. The internal FINAL MISSION identifier alone would be misleading. [Nintendo stage guide](https://db.hfsplay.fr/files/2020/07/03/Nintendo_Players_Guide_-_Top_Secret_Passwords_1992-compress%C3%A9_HHyRub4.pdf#page=113) describes five stages and two-pad stage selection. [GameFAQs cheats](https://gamefaqs.gamespot.com/nes/587595-scat-special-cybernetic-attack-team/cheats) search excerpt distinguishes US and Japanese shortcuts. Full page unavailable. These suggested looking for a second-pad test. Local $CE28 checks held A+B on pad 2 and $CE4C compares pad 1 to $90/$50/$11 to select stages 2/3/4. Button cheat untested. Direct initializer bypass covered all five.
+
+[Routes](scenarios.json) confirm Start after title animation, default one player through portrait, stage preview and voice sequence, directional flight with B fire and combined A+B input, Start pause and resume. A alone and second player not isolated. $C3F0 toggles player menu on Select. $1C/$1D are life counters. $CE65 initializes lives, $CEE5 loads stage configuration from $1E. $CF76 branches on $52 for continue, advance and ending. $F69B emits completion 2 or 3 depending on final stage. Assisted ending and staff screen reached. Boss scenery incomplete after event shortcut. No claim of natural completion.
+
+R1 confirmed the stage 5 boss attack with the [slot correction](redirect/r1/handoff.md) and [artificial route](scenarios.json). $0462=00 frees slot $12 for the $76 event. Five type $77 children active at frame 1581. No natural victory or correct scenery inferred.

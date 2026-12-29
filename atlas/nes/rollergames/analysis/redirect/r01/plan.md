@@ -1,0 +1,5 @@
+# Redirect 01 on pass-001
+
+[Original checks](../../pass1/record.md) rejected ordinary fallthrough/direct references as proof for four $60 bytes. Test instead whether a shared return convention distinguishes code from data, by checking independently anchored peers, indirect and stacked PC producers and alias mappings. Trace the two neighboring indexed arrays through selectors and stage/team domains for a prefix or extra target. Audit conditional dispatch contracts for mismatched physical continuations. Seek a discriminating entry or record constraint, stop if only the return opcode and proximity survive. Review milestone coverage for concrete remaining transitions before handoff.
+
+Early test of $84=$FF at f1466 did not activate step 2 ([log](early.txt)). The camera completion at $8BAC also sets scroll mode and advances playState. Use the initialized arena from line 89 instead and free the two enemy slots before testing zero wave counters. Stop on missing reveal or after sampling the fight. Test the explicit Start gate at scene 23 after the initialized night road. Replay prerequisite frames without tracing except new samples.

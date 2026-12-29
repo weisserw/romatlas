@@ -1,0 +1,9 @@
+# Editorial acceptance · pass-002
+
+Retained the C2 review against the unchanged phase-1 scaffold. Checked the full inventory after remapping source lines. All 998 fragments (508 named units) locate their labels and partition the same 800 regions, including header, 16 PRG and 16 CHR banks. All 87 direct JSR targets have introductions. Checked 3,067 labels and definitions including suffixes for embedded addresses and searched instruction operands for raw memory references. Neither check found remaining cases. Page, bank and animation numbers carry actual values.
+
+- [Basket restarts](source/game.asm#L1388) now identify the OUTS decision and partner fields. Indexing four bytes before each captain selects the partner’s X, Y and heading. Replaced misleading offsets from neighboring arrays. Unified moving dribble tests and clarified the [failed reach](source/game.asm#L12657) path and comparison with the rolling counter.
+- [R2](../analysis/redirect/r2-menu/review.md) identifies STEALS, OUTS and CONTROL. Updated menu branches, saved and backup variables, confirmation masks, linked field IDs and queued edit constants together. [QueueMenuEdit](source/game.asm#L20823) stores shifts by doubled ID, so pending repeats share the newest shift. The [IRQ consumer](source/game.asm#L25236) checks its tile budget between strings.
+- Split the PRG 7 include at the [directory](source/game.asm#L20888), its contiguous ROM records and the draft marker base. Retained the grouped phase-1 region. The draft consumer reads terminated OAM lists. Its precise data extent remains open. Preserved reviewed limits on portraits, sound, spare material and the interrupt fragment. See [uncertainties](uncertainties.md) for the team size model and reachability limits.
+
+No deferred editorial ranges. [Machine audit](audit.json) covers inventory and rebuild fidelity. No change to execution or structural evidence.

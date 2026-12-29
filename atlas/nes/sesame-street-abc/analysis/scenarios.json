@@ -1,0 +1,233 @@
+[
+ {
+  "milestone": "boot-copyright",
+  "route": "reset, no input",
+  "observed": "Copyright/credits screen, then game select",
+  "status": "visited",
+  "evidence": [
+   "analysis/evidence/copyright.png"
+  ]
+ },
+ {
+  "milestone": "title-lyrics",
+  "route": "game select, idle about 5300 frames",
+  "observed": "Bouncing-ball theme lyrics scroll to their end marker and the sequence winds down",
+  "status": "visited",
+  "evidence": [
+   "analysis/evidence/title-lyrics.png",
+   "analysis/evidence/title-lyrics2.png"
+  ]
+ },
+ {
+  "milestone": "wheel-menu",
+  "route": "game select: Start",
+  "observed": "Letter-Go-Round menu, six modes; any direction moves the cursor one step and it reverses at the ends",
+  "status": "visited",
+  "evidence": [
+   "analysis/evidence/wheel-menu.png"
+  ]
+ },
+ {
+  "milestone": "wheel-upper-case",
+  "route": "$29=0: Start; button when the target letter is lowest (redirect/round-01/wheel_rounds.py)",
+  "observed": "full round without RAM edits: three matches, Cookie Monster and Bert dance, fireworks, then a new upper-case round. Five misses first gave the letter hint",
+  "status": "visited",
+  "evidence": [
+   "analysis/evidence/wheel-mode0-hit.png",
+   "analysis/redirect/round-01/wheel.txt",
+   "analysis/redirect/round-01/wheel-rounds.png"
+  ],
+  "history": [
+   {
+    "route": "fresh menu ($29=0): Start; button when the target letter is lowest",
+    "observed": "one correct match, replacement letter",
+    "status": "visited (one of three matches)"
+   }
+  ]
+ },
+ {
+  "milestone": "wheel-lower-case",
+  "route": "$29=1: Start; same script",
+  "observed": "full round without RAM edits: three matches, Cookie Monster and Ernie dance, fireworks, then a new lower-case round",
+  "status": "visited",
+  "evidence": [
+   "analysis/evidence/wheel-mode1.png",
+   "analysis/redirect/round-01/wheel.txt",
+   "analysis/redirect/round-01/wheel-rounds.png"
+  ],
+  "history": [
+   {
+    "route": "$29=1: Start",
+    "observed": "mode entered and rendered; no answer given",
+    "status": "visited (entry only)"
+   }
+  ]
+ },
+ {
+  "milestone": "wheel-mixed-case",
+  "route": "$29=2: Start",
+  "observed": "full three-match round, dance and fireworks in the first session; that session's log and coverage were not kept. The kept run logged one match, then a selection timeout, and its later finale pokes hit ordinary play",
+  "status": "visited",
+  "evidence": [
+   "analysis/evidence/wheel-mode2-hit.png"
+  ]
+ },
+ {
+  "milestone": "wheel-one-little-word",
+  "route": "$29=3: Start",
+  "observed": "three letters spelled, dance and fireworks",
+  "status": "visited",
+  "evidence": [
+   "analysis/evidence/wheel-mode3-dance.png"
+  ]
+ },
+ {
+  "milestone": "wheel-whats-missing",
+  "route": "$29=4: Start; one wrong selection first",
+  "observed": "wrong-letter tumble, then full round and finale. A second run (files wheel-mode4b) timed out waiting for the dance",
+  "status": "visited",
+  "evidence": [
+   "analysis/evidence/wheel-mode4-dance.png"
+  ]
+ },
+ {
+  "milestone": "wheel-secret-word",
+  "route": "$29=5: Start; six wrong selections",
+  "observed": "letter hint after five misses, full round, Big Bird finale",
+  "status": "visited",
+  "evidence": [
+   "analysis/evidence/wheel-mode5-hint.png",
+   "analysis/evidence/wheel-mode5-dance.png"
+  ]
+ },
+ {
+  "milestone": "wheel-finale-shortened",
+  "route": "during dance write $C2=$02, $74=$20, $75=$00 (artificial)",
+  "observed": "shortens the dance; fireworks follow. The unpatched dance was also observed in the first session",
+  "status": "visited",
+  "evidence": [
+   "analysis/evidence/wheel-mode4-fireworks.png"
+  ]
+ },
+ {
+  "milestone": "wheel-exit",
+  "route": "Start during wheel play",
+  "observed": "returns to the wheel menu",
+  "status": "visited",
+  "evidence": [
+   "analysis/evidence/wheel-start-exit.png"
+  ]
+ },
+ {
+  "milestone": "splash-menu",
+  "route": "game select: Down, Start",
+  "observed": "Ernie's Big Splash menu with waving title and swimming big duck",
+  "status": "visited",
+  "evidence": [
+   "analysis/evidence/splash-menu.png",
+   "analysis/evidence/splash-menu-flyer.png"
+  ]
+ },
+ {
+  "milestone": "splash-challenge",
+  "route": "menu level 0; direction cycles pieces, A places a fitting piece",
+  "observed": "duck carried to the bathtub, bath animation",
+  "status": "visited",
+  "evidence": [
+   "analysis/evidence/splash0-goal.png",
+   "analysis/evidence/splash0-run1.png"
+  ]
+ },
+ {
+  "milestone": "splash-fun-challenge",
+  "route": "menu level 1",
+  "observed": "path past and through a character cell, goal reached",
+  "status": "visited",
+  "evidence": [
+   "analysis/evidence/splash1-run1.png",
+   "analysis/evidence/splash1-character-goal.png"
+  ]
+ },
+ {
+  "milestone": "splash-super-challenge",
+  "route": "menu level 2",
+  "observed": "goal reached; character cell on the board not entered. Another board was solved from its ordinary hand by the corrected script",
+  "status": "visited",
+  "evidence": [
+   "analysis/evidence/splash2-run1.png",
+   "analysis/redirect/round-01/splash-auto.txt"
+  ],
+  "history": [
+   {
+    "route": "menu level 2",
+    "observed": "goal reached; character cell on the board not entered",
+    "status": "visited"
+   }
+  ]
+ },
+ {
+  "milestone": "splash-reverse",
+  "route": "after goal: A, wait, A",
+  "observed": "duck runs back to the faucet, then forward again",
+  "status": "visited",
+  "evidence": [
+   "analysis/evidence/splash0-reverse.png",
+   "analysis/evidence/splash0-reverse2.png"
+  ]
+ },
+ {
+  "milestone": "splash-exit",
+  "route": "Start twice",
+  "observed": "first press clears the board, second returns to the splash menu",
+  "status": "visited",
+  "evidence": [
+   "analysis/evidence/splash0-start-pressed.png",
+   "analysis/evidence/splash0-start-twice.png"
+  ]
+ },
+ {
+  "milestone": "ending",
+  "route": "every screen reset in the code (TXS sites) was followed: title, wheel menu, wheel round, splash menu, splash board, clear board",
+  "observed": "There is no ending or credits screen after play. A wheel round ends with dance and fireworks and restarts the same mode; a finished machine loops in the bath scene until a button reverses it or Start clears it. No code path returns to the title except reset",
+  "status": "unavailable (does not exist in the code found)",
+  "evidence": [
+   "analysis/redirect/round-01/wheel.txt",
+   "analysis/redirect/round-01/pieces.txt"
+  ],
+  "history": [
+   {
+    "route": "none",
+    "observed": "No separate ending or boss was found: decoded flow loops from each finale back into play",
+    "status": "unavailable"
+   }
+  ]
+ },
+ {
+  "milestone": "all-machine-pieces",
+  "route": "level 0; before each placement all eight hand entries $0780-$0787 were set to the wanted piece (artificial). Characters came from ordinary Fun Challenge boards (redirect/round-01/pieces.py)",
+  "observed": "pieces 1-14 all placed and run in one 18-piece machine; characters 15-18 (Oscar, Cookie Monster, Grover, Twiddlebug) each entered and run",
+  "status": "visited (hand contents artificial)",
+  "evidence": [
+   "analysis/redirect/round-01/pieces.txt",
+   "analysis/redirect/round-01/machine-pieces.png",
+   "analysis/redirect/round-01/characters.png"
+  ],
+  "history": [
+   {
+    "route": "place each of pieces 1-18",
+    "observed": "not attempted exhaustively; records were tiled statically",
+    "status": "deferred: no classification gain"
+   }
+  ]
+ },
+ {
+  "milestone": "splash-duck-costumes",
+  "route": "splash menu, no input for about 18300 frames, no RAM edits",
+  "observed": "costumeNumber runs 0-9; at 9 the mask is read one byte past the table ($A5). The duck keeps swimming",
+  "status": "visited",
+  "evidence": [
+   "analysis/redirect/round-01/costume.txt",
+   "analysis/redirect/round-01/duck-costume9.png"
+  ]
+ }
+]

@@ -1,0 +1,153 @@
+[
+  {
+    "milestone": "Smash TV startup and title",
+    "status": "visited",
+    "route": "Resume s3.snap at f330, release both 110 frames. Earlier boot and starts aggregates survive without an exact pre-s3 script.",
+    "result": "Title f440",
+    "evidence": [
+      "d1/s3.snap",
+      "d1/title.png",
+      "d1/menu.log",
+      "d1/boot.contexts",
+      "d1/starts.contexts"
+    ]
+  },
+  {
+    "milestone": "Mode select and host introduction",
+    "status": "visited",
+    "route": "From title repeat 4 times P1 Start and P2 Down+B 5 frames then release both 55. Save m2 after third.",
+    "result": "Four modes visible m1 and host m2.",
+    "evidence": [
+      "d1/menu.py",
+      "d1/m1.png",
+      "d1/m2.snap",
+      "d1/menu.contexts"
+    ]
+  },
+  {
+    "milestone": "Entrance, arena movement and attack",
+    "status": "visited",
+    "route": "From m2 repeat Start 4 and release 116 four times to p3 then hold Right+A for five 120-frame blocks. P2 released. Interrupted play.py through p8 only. For traces independently load p6 for 40 Right+A, p3 for 38 neutral, m2 for 26 Start.",
+    "result": "Arena enemies and moving player, sampled object and collision dispatch.",
+    "evidence": [
+      "d1/play.log",
+      "d1/p8.png",
+      "d1/fight.py",
+      "d1/fight.log",
+      "d1/fightp6.contexts"
+    ]
+  },
+  {
+    "milestone": "All three circuit boss introductions",
+    "status": "visited",
+    "route": "Artificial. Restore p3 f1100 banks [14,7,4,15] each time. RAM $0292,$0293 decimal pairs [20,2],[6,1],[9,0], $0295=254. Neutral 272, Right+A 42, Up+B 19. P2 released.",
+    "result": "Eat My Eyeballs, Meet Scarface and Mutoid Man banners, rooms advanced by one. Inputs during intros do not establish boss combat or defeat. Supersedes interrupted boss.py with no usable result.",
+    "evidence": [
+      "d1/routes.py",
+      "d1/routes.log",
+      "d1/boss1.png",
+      "d1/boss2.png",
+      "d1/boss3.png",
+      "d1/stage1.contexts",
+      "d1/stage2.contexts",
+      "d1/stage3.contexts"
+    ]
+  },
+  {
+    "milestone": "Final room exit",
+    "status": "attempted",
+    "route": "Same p3 patch with [21,2] then neutral 165 and A 5 to end.snap. Neutral 320 in 80 frame blocks.",
+    "result": "$0292 becomes FF but corridor remains. No normal ending established.",
+    "evidence": [
+      "d1/finish.py",
+      "d1/finish2.png",
+      "d1/finish.log",
+      "d1/stage0.contexts"
+    ]
+  },
+  {
+    "milestone": "Congratulations and score transition",
+    "status": "visited",
+    "route": "Artificial. Restore end.snap, neutral 80 to f1350 banks [14,13,3,15]. Set PC $E0E3 stack $FF or separately PC $F205 stack $FB. Both ports neutral 90, P1 Start 80, neutral 85. Step bounds per d1/rpc.py are 100000000 operations and 180000 ms per call.",
+    "result": "Congratulations with graphical artifacts for E0E3 and home games score screen for F205. No complete credits claim.",
+    "evidence": [
+      "d1/ending.py",
+      "d1/ending.log",
+      "d1/terme0e3_2.png",
+      "d1/termf205_2.png",
+      "d1/terme0e3.contexts",
+      "d1/termf205.contexts"
+    ]
+  },
+  {
+    "milestone": "Additional boss combat and bonus permutations",
+    "status": "deferred",
+    "route": "Reuse p3 and routes.py, extend after intros if needed for a specific actor.",
+    "result": "Successive sampled boss starts added zero and one new instruction start. Shared actor paths already analyzed statically.",
+    "evidence": [
+      "d1/annotate.log"
+    ]
+  },
+  {
+    "milestone": "Circuit Warp",
+    "status": "visited",
+    "route": "Natural from m0 f500. P2 released. P1 Down+B 60, add Start 5, Down+B 120, release 25 to pick4 f710. Restore pick4 and press Down 5, release 10, Start 5, release 80.",
+    "result": "Circuit Warp screen and successful Circuit 2 selection. $0293=1 on host introduction.",
+    "evidence": [
+      "d1/picker.py",
+      "d1/pick4.snap",
+      "d1/pick4.png",
+      "d1/pickDone.ram",
+      "d1/extend.log",
+      "d1/picker.contexts"
+    ]
+  },
+  {
+    "milestone": "Mutoid Man combat",
+    "status": "visited",
+    "route": "Artificial p3 [14,7,4,15]. Write RAM $0292,$0293 = [9,0] decimal and $0295=254. P2 released throughout. P1 neutral 272 to intro0, Right+A 42, Up+B 19, Left+A 99, Up+B 99 to mid0, Right+A 130, Down+B 120 to fight0, Left+B 76 and Up+A 76. Restore each intermediate snapshot before the next block. Trace last 4 frames of each 76. rpc.py bounds each step to 100000000 operations / 180000 ms.",
+    "result": "Circuit 1 room 10 active fight. Actor IDs and sampled fetches include 36 at bank 5 $B0E5, 45 at bank 5 $B4B0, 90 at bank 4 $D0E8, 91 at bank 4 $D33B, 92 at bank 4 $D37D. No defeat claim.",
+    "evidence": [
+      "d1/extend.py",
+      "d1/extend.log",
+      "d1/fight0.snap",
+      "d1/fight0.png",
+      "d1/battle0_2.png",
+      "d1/battle0_2.ram",
+      "d1/battle0_3.png",
+      "d1/battle0.contexts"
+    ]
+  },
+  {
+    "milestone": "Eat My Eyeballs combat",
+    "status": "visited",
+    "route": "Artificial p3 [14,7,4,15]. Write RAM $0292,$0293 = [20,2] decimal and $0295=254. P2 released throughout. P1 neutral 272 to intro1, Right+A 42, Up+B 19, Left+A 99, Up+B 99 to mid1, Right+A 130, Down+B 120 to fight1, Left+B 76 and Up+A 76. Restore each intermediate snapshot before the next block. Trace last 4 frames of each 76. rpc.py bounds each step to 100000000 operations / 180000 ms.",
+    "result": "Circuit 3 room 21 active fight. Actor IDs and sampled fetches include 40 at bank 5 $B4B0, 110 at bank 4 $DABF, 111 at bank 4 $DD12, 112 at bank 4 $DD54. No defeat claim.",
+    "evidence": [
+      "d1/extend.py",
+      "d1/extend.log",
+      "d1/fight1.snap",
+      "d1/fight1.png",
+      "d1/battle1_2.png",
+      "d1/battle1_2.ram",
+      "d1/battle1_3.png",
+      "d1/battle1.contexts"
+    ]
+  },
+  {
+    "milestone": "Scarface combat",
+    "status": "visited",
+    "route": "Artificial p3 [14,7,4,15]. Write RAM $0292,$0293 = [6,1] decimal and $0295=254. P2 released throughout. P1 neutral 272 to intro2, Right+A 42, Up+B 19, Left+A 99, Up+B 99 to mid2, Right+A 130, Down+B 120 to fight2, Left+B 76 and Up+A 76. Restore each intermediate snapshot before the next block. Trace last 4 frames of each 76. rpc.py bounds each step to 100000000 operations / 180000 ms.",
+    "result": "Circuit 2 room 7 active fight. Actor IDs and sampled fetches include 0 at bank 5 $A327, 5 at bank 5 $A48D, 6 at bank 5 $A6B3, 45 at bank 5 $B4B0. No defeat claim.",
+    "evidence": [
+      "d1/extend.py",
+      "d1/extend.log",
+      "d1/fight2.snap",
+      "d1/fight2.png",
+      "d1/battle2_2.png",
+      "d1/battle2_2.ram",
+      "d1/battle2_3.png",
+      "d1/battle2.contexts"
+    ]
+  }
+]

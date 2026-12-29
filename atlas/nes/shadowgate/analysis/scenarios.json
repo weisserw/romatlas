@@ -1,0 +1,267 @@
+{
+  "version": 1,
+  "pass_id": "pass-001",
+  "legend": "Port 1. Counts decimal frames unless marked. Hex PC, SP, RAM addresses and byte values. Pk = A k then release k. Each input replaces previous buttons. Step max_operations 20000000 timeout_ms 180000 per interval (initial 200 frames 10000000 and 120000). Star means aggregate instruction tracing on, capacity zero. Trace cleared between experiments. Snapshots restored independently unless continuation noted. cmd at frame 969 banks 12,13,14,15. Return frame = RAM 01FD bytes 53 E6 and stack FC for RTS to E654 command loop. See pass1/{room,cmd}.snap and play.py.",
+  "milestones": [
+    {
+      "id": "early",
+      "status": "visited",
+      "milestone": "Title, new file, entrance and dialogue",
+      "route": "Power on. Trace instruction aggregates with capacity 0 for 80 operations (then clear before title route), advance 200 frames unpressed, Start 8, release 95 = title snapshot. Clear. *Start 3, *release 16, release 65, *A 4, *release 13, release 55, *A 5, *release 5, P7 x3, P4 x18, P4 x27, P4 x10, release 18 = cmd snapshot.",
+      "result": "First file loads exterior, narration and command cursor. See title2, menu, file, story, control, cmd PNGs. Aggregate collection disabled during intervening frames. Early PNG shows the separate room checkpoint where aggregates were retrieved.",
+      "evidence": [
+        "pass1/early.json",
+        "pass1/early.png"
+      ],
+      "mode": "natural",
+      "unique_instructions": 1164,
+      "traced_frames": 46,
+      "end_banks": [
+        12,
+        13,
+        14,
+        15
+      ]
+    },
+    {
+      "id": "look",
+      "status": "visited",
+      "milestone": "Look command and pointer",
+      "route": "cmd. *A 2, *release 5, *up+left 8, *A 3, release 44.",
+      "result": "Cursor moved into scene. No object acquisition verified.",
+      "evidence": [
+        "pass1/look.json",
+        "pass1/look.png"
+      ],
+      "mode": "natural",
+      "unique_instructions": 1454,
+      "traced_frames": 18,
+      "end_banks": [
+        12,
+        13,
+        14,
+        15
+      ]
+    },
+    {
+      "id": "door",
+      "status": "visited",
+      "milestone": "Entrance cursor alternative",
+      "route": "cmd. *A 3, *release 2, *up+left 17, *A 3, release 48.",
+      "result": "Pointer reached doorway. No transition observed.",
+      "evidence": [
+        "pass1/door.json",
+        "pass1/door.png"
+      ],
+      "mode": "natural",
+      "unique_instructions": 1456,
+      "traced_frames": 25,
+      "end_banks": [
+        12,
+        13,
+        14,
+        15
+      ]
+    },
+    {
+      "id": "final",
+      "status": "visited",
+      "milestone": "Late chamber",
+      "route": "title. Start 3, release 81. Hold A until main PC E627 via run_until 480000 operations, 30000 ms (matched after 236121 at frame 411, banks 12/13/14/15). Save room. Patch RAM 0500=2D,0501=7A. *release 10, release 50, P4 x5, *A 5, *release 4.",
+      "result": "Warlock at altar. New-game text still plays.",
+      "evidence": [
+        "pass1/final.json",
+        "pass1/final.png"
+      ],
+      "mode": "artificial",
+      "unique_instructions": 1488,
+      "traced_frames": 19,
+      "end_banks": [
+        10,
+        11,
+        14,
+        15
+      ]
+    },
+    {
+      "id": "lastact",
+      "status": "visited",
+      "milestone": "Late chamber dialogue",
+      "route": "continue final. *right 6, *A 3, P4 x10, then after capture P4 x9.",
+      "result": "Early narrative persists. Switched to D3D7 transition for functional rooms.",
+      "evidence": [
+        "pass1/lastact.json",
+        "pass1/lastact.png"
+      ],
+      "mode": "artificial",
+      "unique_instructions": 1267,
+      "traced_frames": 9,
+      "end_banks": [
+        10,
+        11,
+        14,
+        15
+      ]
+    },
+    {
+      "id": "bridge",
+      "status": "visited",
+      "milestone": "Mirror chamber",
+      "route": "cmd with return frame. Set PC D3D7, A decimal 15. *release 10, release 46, P4 x5, *A 3, *left 5.",
+      "result": "Mirror chamber and interface drawn. Room transition chose picture via AF3F. A and directional input sampled, no puzzle solution claimed.",
+      "evidence": [
+        "pass1/bridge.json",
+        "pass1/bridge.png"
+      ],
+      "mode": "artificial",
+      "unique_instructions": 1918,
+      "traced_frames": 18,
+      "end_banks": [
+        12,
+        13,
+        14,
+        15
+      ]
+    },
+    {
+      "id": "mid",
+      "status": "visited",
+      "milestone": "Sphinx encounter",
+      "route": "cmd with return frame. Set PC D3D7, A decimal 27. *release 10, release 46, P4 x5, *A 3, *left 5.",
+      "result": "Sphinx encounter and interface drawn. Room transition chose picture via AF3F. A and directional input sampled, no puzzle solution claimed.",
+      "evidence": [
+        "pass1/mid.json",
+        "pass1/mid.png"
+      ],
+      "mode": "artificial",
+      "unique_instructions": 1778,
+      "traced_frames": 18,
+      "end_banks": [
+        12,
+        13,
+        14,
+        15
+      ]
+    },
+    {
+      "id": "boss",
+      "status": "visited",
+      "milestone": "Warlock chamber",
+      "route": "cmd with return frame. Set PC D3D7, A decimal 45. *release 10, release 46, P4 x5, *A 3, *left 5.",
+      "result": "Warlock chamber and interface drawn. Room transition chose picture via AF3F. A and directional input sampled, no puzzle solution claimed.",
+      "evidence": [
+        "pass1/boss.json",
+        "pass1/boss.png"
+      ],
+      "mode": "artificial",
+      "unique_instructions": 1789,
+      "traced_frames": 18,
+      "end_banks": [
+        12,
+        13,
+        14,
+        15
+      ]
+    },
+    {
+      "id": "death",
+      "status": "visited",
+      "milestone": "Death scene",
+      "route": "cmd with return frame. PC CEBB. *release 9, release 67, P4 x6.",
+      "result": "Reaper illustration displayed. No natural death or retry claimed.",
+      "evidence": [
+        "pass1/death.json",
+        "pass1/death.png"
+      ],
+      "mode": "artificial",
+      "unique_instructions": 1154,
+      "traced_frames": 9,
+      "end_banks": [
+        12,
+        13,
+        14,
+        15
+      ]
+    },
+    {
+      "id": "encounter",
+      "status": "visited",
+      "milestone": "Final encounter animation",
+      "route": "cmd with return frame. PC B8B8. *release 6, P4 x25, *release 5, release 140. After capture P4 x32.",
+      "result": "Behemoth animation phases visible in battle, encounter and victory PNGs. Bypassed puzzle inventory.",
+      "evidence": [
+        "pass1/encounter.json",
+        "pass1/encounter.png"
+      ],
+      "mode": "artificial",
+      "unique_instructions": 1215,
+      "traced_frames": 11,
+      "end_banks": [
+        12,
+        13,
+        14,
+        15
+      ]
+    },
+    {
+      "id": "ending",
+      "status": "visited",
+      "milestone": "Victory and epilogue",
+      "route": "cmd. PC B9A1, SP FE. *release 9, release 53, P4 x8, *A 5, *release 3. After capture P4 x12.",
+      "result": "Royal audience and victory text, then king\u2019s thanks in epilogue.png.",
+      "evidence": [
+        "pass1/ending.json",
+        "pass1/ending.png"
+      ],
+      "mode": "artificial",
+      "unique_instructions": 1473,
+      "traced_frames": 17,
+      "end_banks": [
+        12,
+        13,
+        14,
+        15
+      ]
+    },
+    {
+      "id": "credits",
+      "status": "visited",
+      "milestone": "Final text handler",
+      "route": "cmd. PC B9C4, SP FE. Step one operation then X=FE to shorten delay before final text. *release 7, P4 x18.",
+      "result": "Returns to empty text area over entrance background after skipping scene setup. No scrolling credits confirmed.",
+      "evidence": [
+        "pass1/credits.json",
+        "pass1/credits.png"
+      ],
+      "mode": "artificial",
+      "unique_instructions": 1077,
+      "traced_frames": 7,
+      "end_banks": [
+        12,
+        13,
+        14,
+        15
+      ]
+    },
+    {
+      "id": "terminal",
+      "status": "visited",
+      "milestone": "Terminal loop",
+      "route": "continue credits. *release 2.",
+      "result": "Instruction execution at B9D3 confirmed.",
+      "evidence": [
+        "pass1/terminal.json",
+        "pass1/terminal.png"
+      ],
+      "mode": "artificial",
+      "unique_instructions": 301,
+      "traced_frames": 2,
+      "end_banks": [
+        12,
+        13,
+        14,
+        15
+      ]
+    }
+  ]
+}

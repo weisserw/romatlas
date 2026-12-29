@@ -1,0 +1,9 @@
+# Pass-003 editorial acceptance
+
+Reused the [current review](review.json) and checked inventory coverage, source references, symbol forms and short explanations on long routines. All 595 scaffold entries and 903 pieces of 603 named units cover [0,131088) in order. Each first piece points to its label. Continuations point to the local line for that piece. Locations were remapped after editing. No deferred ranges.
+
+* [Score directory and passages](source/game.asm#L8358) follow the [static walk](../analysis/redirect/r3-directory/results.md). The ten increments match ten four-word rows. X advances in steps of four across APU voices. The 40 headers and 99 symbolic jump or loop destinations share a pool. Both title pulse voices call MusicPhrase5. Only score zero has an identified direct initializer. The walk leaves 26 zeros after jumps and the eleven bytes at UnassignedPhrase without attribution. Neither absence from that walk nor physical order establishes use or ownership.
+* [Horizon](source/game.asm) half steps finish one column by AND and seed the next one by storing a masked sample. Corrected the direction of that explanation for both heights. Clarified the steering branch, chart run length, clipped sampling accumulator, override header and reflection flags. Replaced the score address bytes and chart source page with symbolic operands.
+* Checked names including embedded numbers and suffixes. Remaining indices identify slots, bits, groups, scores and phrases. No address-derived symbol found. Direct memory operands retain symbolic aliases. Previous [uncertainties](uncertainties.md) on gameplay and allocation remain. No new execution or classification claims.
+
+[Audit and rebuild](audit.json) and [reading copy](reading-after.asm) accompany this source. All content stays local.

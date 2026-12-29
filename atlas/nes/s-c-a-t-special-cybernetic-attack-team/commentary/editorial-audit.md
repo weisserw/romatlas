@@ -1,0 +1,10 @@
+# Editorial acceptance • pass-002
+
+Reused [C2](../analysis/round-2/commentary/progress.md) against the same frozen scaffold. Reviewed [R2 findings](../analysis/redirect/r2/handoff.md), consumers and affected boundaries. All 787 regions and 1,613 unit records are reviewed. Their physical union covers 262,160 bytes including the header and CHR. No pending ranges or structural leads.
+
+* [Recordings](source/game.asm#L19627) now separate the two controller streams and paired durations on each selected page. Advancing reads the next button mask for termination.
+* Traced the [logo](source/game.asm#L7887), [title](source/game.asm#L10408), continue and player-choice packets through the two lookup paths. Checked the page 5 directory words for IDs $84–88 and $10–11 against the first $FF at each target. The [continue cursor packets](source/game.asm#L10460) follow the portrait pointer at the address other pages use for signed speech adjustments.
+* [DMC presets](source/game.asm#L19658) define potential address spans. Preset 5 selects a prefix of preset 0. The last byte for preset 1 also begins presets 2–4 and appears once in storage. Intervening data stays separate.
+* [Adaptive speech](source/game.asm#L19460) uses only the first sixteen bytes at $BFE0. The [page 4 match](source/game.asm#L7918) and partial step rows have no demonstrated playback role there. The [page 6 fragment](source/game.asm#L11855) ends inside a call instruction. Its page 5 continuation would conflict with page 6 step data. See [remaining limitations](uncertainties.md), including the five inferred exits.
+
+Added role names for packet IDs, title attribute size, the demo terminator and fixed preset offset. No numeric memory or branch operands remain in instructions. Refreshed review locations by walking the physical source. All 13,298 instructions matched the baseline walk and all 2,905 direct transfers retained named targets. The [R2 checks](../analysis/redirect/r2/audit.py) still reproduce the [recorded results](../analysis/redirect/r2/audit.txt), including 398 dispatch words. [Final audit](audit.json) records inventory, naming and byte fidelity checks.

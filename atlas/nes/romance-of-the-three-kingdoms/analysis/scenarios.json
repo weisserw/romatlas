@@ -1,0 +1,297 @@
+[
+ {
+  "id": "R1-S1",
+  "milestone": "Boot, splash and title",
+  "kind": "natural",
+  "route": "reset, 1440 frames",
+  "observed": "Koei splash, scrolling title, \"Push start button\"",
+  "evidence": [
+   "analysis/evidence/r1-boot.snap"
+  ],
+  "status": "visited"
+ },
+ {
+  "id": "R1-S2",
+  "milestone": "New game, one player (Cao Cao, scenario 1)",
+  "kind": "natural",
+  "route": "from S1: s; l (New game); a (scenario 1); u a (1 player); u a (Cao Cao); a x7 (abilities); l; u a (strength 1); l (warlike); r (do not watch); l; a",
+  "observed": "setup screens, country map, computer turns",
+  "evidence": [
+   "analysis/evidence/r1-setup-and-first-map.png"
+  ],
+  "status": "visited"
+ },
+ {
+  "id": "R1-S3",
+  "milestone": "Player order screen",
+  "kind": "natural",
+  "route": "continue S2 until \"orders\"",
+  "observed": "state 7, January 189",
+  "evidence": [
+   "analysis/evidence/r1-p3.snap"
+  ],
+  "status": "visited"
+ },
+ {
+  "id": "R1-S4",
+  "milestone": "Develop",
+  "kind": "natural",
+  "route": "from S3: d x6 a; amount; a; l",
+  "observed": "animation; land 23, flood 79",
+  "evidence": [
+   "analysis/evidence/r1-develop-animation.png"
+  ],
+  "status": "visited"
+ },
+ {
+  "id": "R1-S5",
+  "milestone": "Train, Search, Trade, Diplomacy, Recruit, View",
+  "kind": "natural",
+  "route": "from S3: menu entry for each",
+  "observed": "menus, adviser text and lists shown; Train and Search stopped at confirmation, Diplomacy at enemy choice; Recruit accepted; View only to its state prompt",
+  "evidence": [],
+  "status": "visited in part"
+ },
+ {
+  "id": "R1-S6",
+  "milestone": "War order and deployment",
+  "kind": "natural",
+  "route": "from S3: d a; u x5 a (state 5); select two officers, b; gold; rice 5000; a; l; place units and rice",
+  "observed": "march animation, battlefield, unit placement",
+  "evidence": [
+   "analysis/evidence/r1-war-order.png",
+   "analysis/evidence/r1-b9.snap"
+  ],
+  "status": "visited"
+ },
+ {
+  "id": "R1-S7",
+  "milestone": "Battle: move, regular, simultaneous and fire attacks, prisoner choice",
+  "kind": "natural",
+  "route": "r1bot.py and manual input from S6",
+  "observed": "unit losses, \"We've annihilated the enemy!\", Kill/Free/Employ prompt, fire \"Success!\"",
+  "evidence": [
+   "analysis/evidence/r1-battle-regular-attack.png",
+   "analysis/evidence/r1-battle-simultaneous-attack.png",
+   "analysis/evidence/r1-battle-fire-attack.png",
+   "analysis/evidence/r1-b13.snap",
+   "analysis/evidence/r1-b15.snap"
+  ],
+  "status": "visited"
+ },
+ {
+  "id": "R1-S8",
+  "milestone": "Save and quit to the producer credit",
+  "kind": "natural",
+  "route": "from S3: r; d x3 a; l; l; l; l",
+  "observed": "save accepted; endless \"Produced by Kou Shibusawa\" screen",
+  "evidence": [
+   "analysis/evidence/r1-save-and-quit.png"
+  ],
+  "status": "visited"
+ },
+ {
+  "id": "R1-S9",
+  "milestone": "Battle day limit and retreat",
+  "kind": "artificial",
+  "route": "r1cases day30 ($7B8F=30), then pass",
+  "observed": "\"time is up\", retreat to state 7, turns resume",
+  "evidence": [
+   "analysis/evidence/r1-battle-time-up-artificial.png",
+   "analysis/evidence/r1-e_day30.snap"
+  ],
+  "status": "visited"
+ },
+ {
+  "id": "R1-S10",
+  "milestone": "Month change into July",
+  "kind": "artificial",
+  "route": "r1cases month6 ($78B0=6,$78B3=57), r:4:60 d:4:20 d:4:20 a:4:120 then l (Pass, Yes)",
+  "observed": "Fall screen, July turns",
+  "evidence": [
+   "analysis/evidence/r1-fall-artificial.png"
+  ],
+  "status": "visited"
+ },
+ {
+  "id": "R1-S11",
+  "milestone": "Month change into April",
+  "kind": "artificial",
+  "route": "r1cases month3, r:4:60 d:4:20 d:4:20 a:4:120 then l (Pass, Yes)",
+  "observed": "Summer flood event, April turns",
+  "evidence": [
+   "analysis/evidence/r1-summer-flood-artificial.png"
+  ],
+  "status": "visited"
+ },
+ {
+  "id": "R1-S12",
+  "milestone": "Year change",
+  "kind": "artificial",
+  "route": "r1cases month12, r:4:60 d:4:20 d:4:20 a:4:120 then l (Pass, Yes)",
+  "observed": "Spring 190; a master dies of age, successor named, plague",
+  "evidence": [
+   "analysis/evidence/r1-spring-aging-artificial.png"
+  ],
+  "status": "visited"
+ },
+ {
+  "id": "R1-S13",
+  "milestone": "Partial victory",
+  "kind": "artificial",
+  "route": "r1cases partial (31 states owned, master in 20), r:4:60 d:4:20 d:4:20 a:4:120 then l (Pass, Yes)",
+  "observed": "Congratulations text, play continues with goal of 58",
+  "evidence": [
+   "analysis/evidence/r1-partial-victory-artificial.png"
+  ],
+  "status": "visited"
+ },
+ {
+  "id": "R1-S14",
+  "milestone": "Full unification ending",
+  "kind": "artificial",
+  "route": "r1cases unify (58 states owned), r:4:60 d:4:20 d:4:20 a:4:120 then l (Pass, Yes)",
+  "observed": "\"now holds sway over all China\", then splash and title",
+  "evidence": [
+   "analysis/evidence/r1-unification-ending-artificial.png"
+  ],
+  "status": "visited"
+ },
+ {
+  "id": "R1-S15",
+  "milestone": "Succession",
+  "kind": "artificial",
+  "route": "r1cases succession ($7101 = own master), r:4:60 d:4:20 d:4:20 a:4:120 then l (Pass, Yes)",
+  "observed": "successor chosen from list, play resumes",
+  "evidence": [
+   "analysis/evidence/r1-succession-artificial.png"
+  ],
+  "status": "visited"
+ },
+ {
+  "id": "R1-S16",
+  "milestone": "Game over",
+  "kind": "artificial",
+  "route": "r1cases gameover (no successors), r:4:60 d:4:20 d:4:20 a:4:120 then l (Pass, Yes)",
+  "observed": "\"left this world with his dream unfulfilled\"; declining replay shows the producer credit",
+  "evidence": [
+   "analysis/evidence/r1-game-over-artificial.png"
+  ],
+  "status": "visited"
+ },
+ {
+  "id": "R1-S17",
+  "milestone": "Load saved game",
+  "kind": "natural",
+  "route": "S8, reset, Start, r, l",
+  "observed": "\"No saved data\"; toolkit issue TK-1",
+  "evidence": [],
+  "status": "unavailable",
+  "note": "superseded for the load routine by R1-S24 (artificial stage)"
+ },
+ {
+  "id": "R1-S18",
+  "milestone": "Winning a battle as attacker",
+  "kind": "natural",
+  "route": "r1bot.py from S7",
+  "observed": "day 10 reached, three defenders left; stopped for time",
+  "evidence": [],
+  "status": "attempted",
+  "note": "see R1-S23 (artificial) and R1-S26 (natural, computer player)"
+ },
+ {
+  "id": "R1-S19",
+  "milestone": "Scenarios 2-5, multiplayer, demo (0 players)",
+  "kind": "natural",
+  "route": "menu choices in S2",
+  "observed": "not run",
+  "evidence": [],
+  "status": "visited, see R1-S20 to R1-S22",
+  "note": "kept as the record of the first pass"
+ },
+ {
+  "id": "R1-S20",
+  "milestone": "Scenarios 1 to 5 started",
+  "kind": "natural",
+  "route": "analysis/redirect/r1-a01/scen.py N: r1-boot.snap, Start, New game, cursor to scenario N, A",
+  "observed": "player-count prompt with the right masters; records match the tables",
+  "evidence": [
+   "analysis/redirect/r1-a01/scenario-compare.txt"
+  ],
+  "status": "visited"
+ },
+ {
+  "id": "R1-S21",
+  "milestone": "Two-player game (scenario 4: Cao Cao, Sun Quan)",
+  "kind": "natural",
+  "route": "players 2; controller 1 picks master 1, controller 2 picks master 2; each rolls abilities on his controller; strength, personality, start",
+  "observed": "order screen of Sun Quan with \"Control2\"",
+  "evidence": [
+   "analysis/redirect/r1-a01/two-players.txt",
+   "analysis/evidence/r1-two-players.png"
+  ],
+  "status": "visited"
+ },
+ {
+  "id": "R1-S22",
+  "milestone": "Demo with 0 players (scenario 2)",
+  "kind": "natural",
+  "route": "players 0, watch battles; no further input",
+  "observed": "January to October 195 with flood, plagues, fall and winter; at strength 10 a watched battle in February",
+  "evidence": [
+   "analysis/redirect/r1-a01/demo-year.txt",
+   "analysis/redirect/r1-a01/demo-strong.txt",
+   "analysis/evidence/r1-demo-year.png",
+   "analysis/evidence/r1-demo-battle.png"
+  ],
+  "status": "visited"
+ },
+ {
+  "id": "R1-S23",
+  "milestone": "Attacker victory by a human player and captured state",
+  "kind": "artificial",
+  "route": "analysis/redirect/r1-a01/win.py analysis/evidence/r1-b15.snap OUT 7401=0:2 (rice of state 5 := 0), then Pass",
+  "observed": "\"rice is gone! The fight is over\"; state 5 becomes master 1's, supplies merged, defenders retreat, orders in the captured state",
+  "evidence": [
+   "analysis/redirect/r1-a01/attacker-win.txt",
+   "analysis/evidence/r1-attacker-win-artificial.png"
+  ],
+  "status": "visited"
+ },
+ {
+  "id": "R1-S24",
+  "milestone": "Load a saved game",
+  "kind": "artificial",
+  "route": "analysis/redirect/r1-a01/load.py: saved bytes staged when LoadSavedGame starts",
+  "observed": "\"Data loaded\", play resumes at state 7; all records equal",
+  "evidence": [
+   "analysis/redirect/r1-a01/load-ok.txt",
+   "analysis/evidence/r1-load-game-artificial.png"
+  ],
+  "status": "visited"
+ },
+ {
+  "id": "R1-S25",
+  "milestone": "Load with a wrong checksum",
+  "kind": "artificial",
+  "route": "BAD=1 analysis/redirect/r1-a01/load.py",
+  "observed": "\"Data can't be used\", back to the menu",
+  "evidence": [
+   "analysis/redirect/r1-a01/load-bad-checksum.txt"
+  ],
+  "status": "visited"
+ },
+ {
+  "id": "R1-S26",
+  "milestone": "Attacker victory by a computer player and captured state",
+  "kind": "natural",
+  "route": "analysis/redirect/r1-a01/demofast.py: scenario 2, 0 players, strength 10, warlike, watch battles; no input after setup",
+  "observed": "battle for state 37 in February 195; state passes from master 5 to master 1, gold merged, defenders gone",
+  "evidence": [
+   "analysis/redirect/r1-a01/demo-strong.txt",
+   "analysis/evidence/r1-demo-battle.png",
+   "analysis/evidence/r1-demo-battle.snap"
+  ],
+  "status": "visited"
+ }
+]

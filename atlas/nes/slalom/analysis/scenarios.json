@@ -1,0 +1,334 @@
+[
+ {
+  "id": "S01",
+  "milestone": "Boot and title",
+  "status": "visited",
+  "ram_patched": false,
+  "route": "Power on, no input",
+  "frame_budget": "180 frames",
+  "observed": "Logo slides in; title shows 1986 RARE LTD. and the Nintendo licence text; NMI state $02=0",
+  "evidence": [
+   "analysis/coverage_run.py part 1",
+   "traces/coverage-frames.png"
+  ]
+ },
+ {
+  "id": "S02",
+  "milestone": "Attract demo race",
+  "status": "visited",
+  "ram_patched": true,
+  "route": "On the title patch $0794=0,$0795=0,$0790=0 to skip the wait",
+  "frame_budget": "about 250 frames after the patch",
+  "observed": "Self-playing race on Steep Peak run 3 (Blue Max). Patching $7D-$7F=0,0,2 timed it out and led to world records (state $14)",
+  "evidence": [
+   "analysis/coverage_run.py part 1",
+   "traces/coverage-frames.png"
+  ],
+  "note": "Natural wait run in redirect round 1 (analysis/redirect/round-1/checks.py part title): the demo started about 1230 frames after power-on, on Steep Peak run 2"
+ },
+ {
+  "id": "S03",
+  "milestone": "Menu: choose mountain",
+  "status": "visited",
+  "ram_patched": false,
+  "route": "Title: Start 3 frames, wait 60; Right 3, Left 3, Left 3",
+  "frame_budget": "about 100 frames",
+  "observed": "State $0A; $0C went 0,1,2,0, so any direction advances it",
+  "evidence": [
+   "analysis/milestone_checks.py (menu entry)",
+   "traces/coverage-frames.png"
+  ],
+  "note": "Direction readings come from the original session log, which was not kept"
+ },
+ {
+  "id": "S04",
+  "milestone": "Menu: choose 1 or 2 players",
+  "status": "visited",
+  "ram_patched": false,
+  "route": "Select 2 frames, release 6, Start 3",
+  "frame_budget": "until state 4",
+  "observed": "Two-player game started: $0D=3. One-player start gives $0D=1",
+  "evidence": [
+   "analysis/milestone_checks.py part two",
+   "traces/milestone-checks.log"
+  ]
+ },
+ {
+  "id": "S05",
+  "milestone": "Complete Snowy Hill run 1 unaided",
+  "status": "visited",
+  "ram_patched": false,
+  "route": "Start on the menu, then RA.ski(): Up held, steer to lane $80 using $13/$16, 4-frame steps",
+  "frame_budget": "about 3400 frames",
+  "observed": "Finished at distance $2179 with 0:26.26 left; bonus screen with fast-time reward 20 and total 6 mid-count; $0A became 1",
+  "evidence": [
+   "analysis/driver.py ski()"
+  ],
+  "note": "Values from the original session log; no frame sheet was kept for this run"
+ },
+ {
+  "id": "S06",
+  "milestone": "Enter all 24 courses",
+  "status": "visited",
+  "ram_patched": true,
+  "route": "At the menu patch $0C=mountain (0-2) and $0A=run (0-7), Start 3 frames; zero $0733/$0735 if the bonus screen appears; ski 280 frames",
+  "frame_budget": "about 600 per course",
+  "observed": "All 24 raced. Names in the HUD match the ROM text. Preview screens seen for run 1 and runs 5-8 of Snowy Hill and all runs of the other two mountains",
+  "evidence": [
+   "analysis/tour.py",
+   "traces/course-tour-frames.png",
+   "traces/coverage-frames.png"
+  ],
+  "note": "Snowy Hill runs 2-4 were driven by an earlier tour.py; their frame sheet was not kept"
+ },
+ {
+  "id": "S07",
+  "milestone": "Mountain change after run 8",
+  "status": "visited",
+  "ram_patched": true,
+  "route": "tour.py finish(): patch $10=8*n+6,$11=$C0 with n=(length-10)//8, and $7D=1,$7E=0 every 40 frames",
+  "frame_budget": "up to 2400",
+  "observed": "After courses 8 and 16 $0C advanced and $0A went from 7 to 14, so play resumes at run 7 of the next mountain",
+  "evidence": [
+   "analysis/tour.py",
+   "traces/course-tour-frames.png"
+  ]
+ },
+ {
+  "id": "S08",
+  "milestone": "Finish course 24 (Mt. Nasty run 8); look for an ending",
+  "status": "visited",
+  "ram_patched": true,
+  "route": "As S07 for course index 23, then press nothing",
+  "frame_budget": "up to 2400 plus about 1200",
+  "observed": "No ending or credits. Bonus screen, then Snowy Hill run 7 (Big Dipper) with $0A=14 and 2:08.82 left after 200 frames",
+  "evidence": [
+   "traces/loop-frames.png",
+   "analysis/tour.py"
+  ],
+  "note": "Static code agrees: $8CA7-$8CC1 only advances and wraps"
+ },
+ {
+  "id": "S09",
+  "milestone": "Loop with saturated run counter",
+  "status": "visited",
+  "ram_patched": true,
+  "route": "During Mt. Nasty run 8 patch $0A=$FF, then finish as S07",
+  "frame_budget": "up to 2400 plus about 1200",
+  "observed": "$0A stayed $FF and Snowy Hill run 8 followed with 1:08.82 left after 200 frames; its normal par is 2:10, a cut of 60 s",
+  "evidence": [
+   "traces/loop-frames.png"
+  ]
+ },
+ {
+  "id": "S10",
+  "milestone": "Obstacles, rival skiers and crashes",
+  "status": "visited",
+  "ram_patched": true,
+  "route": "For each type 2-$13: patch $33-$39=type, distance+20 (high,low),0,lane+0/8/-12,$60 for types 6-8 else 0,0 and $14=$60",
+  "frame_budget": "14 per placement",
+  "observed": "All placements ran. The logged samples show crash state $0F=8 after types 4, 12 and 16; other per-type outcomes were not logged",
+  "evidence": [
+   "analysis/coverage_run.py part 2",
+   "traces/coverage-frames.png",
+   "traces/observed_opcodes.json"
+  ]
+ },
+ {
+  "id": "S11",
+  "milestone": "Jump with A",
+  "status": "visited",
+  "ram_patched": false,
+  "route": "Snowy Hill run 1: ski 300 frames, then hold Up+A",
+  "frame_budget": "80 frames",
+  "observed": "$0F went 1, 9, 10; height $99 peaked at -28 and fell back; repeated while A was held; shadow drawn",
+  "evidence": [
+   "analysis/milestone_checks.py part jump",
+   "traces/milestone-checks.log",
+   "traces/milestone-checks-frames.png"
+  ],
+  "note": "B tested in redirect round 1: same states and the same -28 peak (analysis/redirect/round-1/checks.py part jumpb)"
+ },
+ {
+  "id": "S12",
+  "milestone": "Mogul launch and freestyle",
+  "status": "visited",
+  "ram_patched": true,
+  "route": "After 130 frames patch $33-$39=$12,distance+26 (high,low),0,lane,0,0 and $14=$70; hold Down from launch with Left/Right",
+  "frame_budget": "about 150 per pass",
+  "observed": "$0F=$15 with freestyle pose; $0735 was 3 when Down was released, 8 when held to landing, where speed fell to 0",
+  "evidence": [
+   "analysis/coverage_run.py part freestyle",
+   "traces/freestyle-frames.png"
+  ]
+ },
+ {
+  "id": "S13",
+  "milestone": "Pause and resume",
+  "status": "visited",
+  "ram_patched": true,
+  "route": "In a patched race press Start 3 frames, later Start 4 frames",
+  "frame_budget": "about 20",
+  "observed": "PAUSE shown in state $1E; race returned to state 4 and the clock continued",
+  "evidence": [
+   "analysis/coverage_run.py part 2",
+   "traces/coverage-frames.png"
+  ],
+  "note": "Start itself needs no patch; the surrounding run had patches"
+ },
+ {
+  "id": "S14",
+  "milestone": "Finish pose and bonus count",
+  "status": "visited",
+  "ram_patched": true,
+  "route": "Patch $10=$1E,$11=$C0,$7D-$7F=0,20,0,$0735=5",
+  "frame_budget": "up to 1300",
+  "observed": "Finish at 0:13.88; screen counted 13 time reward into the solo bonus and still showed 5 freestyle points",
+  "evidence": [
+   "analysis/coverage_run.py part 3",
+   "traces/coverage-frames.png"
+  ]
+ },
+ {
+  "id": "S15",
+  "milestone": "Time-out, game over and course records",
+  "status": "visited",
+  "ram_patched": true,
+  "route": "Patch $7D-$7F=0,0,3 in a race",
+  "frame_budget": "about 60 to time-out, then up to 900",
+  "observed": "State $0E GAME OVER, then state $18 SKI RECORD table with the failed run marked FAILED",
+  "evidence": [
+   "analysis/coverage_run.py part 4",
+   "traces/coverage-frames.png",
+   "traces/milestone-checks.log",
+   "traces/milestone-checks-frames.png"
+  ]
+ },
+ {
+  "id": "S16",
+  "milestone": "Name entry",
+  "status": "visited",
+  "ram_patched": true,
+  "route": "As S15 after marking slot 0 with $0603-$0606=1,1,1,1; type with A, then cursor $0741=28 (RUB) and 29 (END)",
+  "frame_budget": "about 250",
+  "observed": "State $16; initials entered, END accepted, world records then showed BCD for Snowy Hill run 1",
+  "evidence": [
+   "analysis/coverage_run.py part 4",
+   "traces/coverage-frames.png"
+  ],
+  "note": "S17 reaches name entry with a record earned by finishing, without patching the slot"
+ },
+ {
+  "id": "S17",
+  "milestone": "Name entry after a record on course 20",
+  "status": "visited",
+  "ram_patched": true,
+  "route": "$0C=2,$0A=3; ski 150; $10=8*n+6,$11=$C0; finish; on course 21 patch $7D-$7F=0,0,3",
+  "frame_budget": "about 3000",
+  "observed": "Owner flag $0606+8*19 became 1; states $0E, $18, $16: name entry appears. Control for S18",
+  "evidence": [
+   "analysis/milestone_checks.py part rec19",
+   "traces/milestone-checks.log",
+   "traces/milestone-checks-frames.png"
+  ]
+ },
+ {
+  "id": "S18",
+  "milestone": "Record on course 22 skips name entry",
+  "status": "visited",
+  "ram_patched": true,
+  "route": "Same recipe with $0C=2,$0A=5 (course 22), time-out on course 23",
+  "frame_budget": "about 3000",
+  "observed": "Confirmed: owner flag $0606+8*21 became 1, but states were $0E, $18, $14 with no name entry. World records showed Paradise 0:04.30 with blank initials",
+  "evidence": [
+   "analysis/milestone_checks.py part rec21",
+   "traces/milestone-checks.log",
+   "traces/milestone-checks-frames.png"
+  ],
+  "note": "Course 22 tested; 23 and 24 are inferred from the same bound, CPX #$A8 at $8B95, which stops after 21 slots"
+ },
+ {
+  "id": "S19",
+  "milestone": "Two-player alternation; player 2 finishes a course",
+  "status": "visited",
+  "ram_patched": true,
+  "route": "Select, Start; finish run 1 as player 1 with $10=$1E,$11=$C0; hold Up on pad 2; same distance patch",
+  "frame_budget": "about 2500",
+  "observed": "Player 2 intro ($0D=$83), skied by pad 2, finished with 1:17.20 left ($0F=$14); play returned to player 1 with $0A=1",
+  "evidence": [
+   "analysis/milestone_checks.py part two",
+   "traces/milestone-checks.log",
+   "traces/milestone-checks-frames.png"
+  ]
+ },
+ {
+  "id": "S20",
+  "milestone": "Records screens for both players",
+  "status": "visited",
+  "ram_patched": true,
+  "route": "After S19 time out each player with $7D-$7F=0,0,3; for player 1 name entry set $0744=0,$0745=0 to expire it",
+  "frame_budget": "about 2500",
+  "observed": "PLAYER 1 SKI RECORD then name entry; player 2 bonus and race; PLAYER 2 SKI RECORD (0:07.80, FAILED), then world records",
+  "evidence": [
+   "analysis/milestone_checks.py part two",
+   "traces/milestone-checks.log",
+   "traces/milestone-checks-frames.png"
+  ]
+ },
+ {
+  "id": "S21",
+  "milestone": "Player 2 name entry",
+  "status": "visited",
+  "ram_patched": true,
+  "route": "Two-player start; time player 1 out with $7D-$7F=0,0,3; as player 2 hold Up on pad 2 and patch $10=8*n+6,$11=$C0 with n=3; finish; time player 2 out on run 2",
+  "frame_budget": "about 4000",
+  "observed": "State $16 with PLAYER 2 heading. Pad 1 left the cursor still, pad 2 moved it. BCD stored in slot 0 with owner $81; world records then showed it",
+  "evidence": [
+   "analysis/redirect/round-1/checks.py part p2name",
+   "analysis/redirect/round-1/p2-name-entry.png"
+  ],
+  "history": [
+   "Round 1 disassembly: deferred, player 2 set no record in S19-S20"
+  ],
+  "note": "$0741=29 was patched to reach END quickly"
+ },
+ {
+  "id": "S22",
+  "milestone": "Snowplough (Down) while skiing",
+  "status": "visited",
+  "ram_patched": false,
+  "route": "Snowy Hill run 1: ski 300 frames, then hold Down only",
+  "frame_budget": "64 frames",
+  "observed": "Speed fell from 85 to 37 with sound effect 6 and plough spray; with no buttons it stayed at 85-86",
+  "evidence": [
+   "analysis/redirect/round-1/checks.py part plough"
+  ],
+  "history": [
+   "Round 1 disassembly: attempted at zero speed only, analysis/coverage_run.py part 2"
+  ]
+ },
+ {
+  "id": "S23",
+  "milestone": "Complete courses 2-24 without patches",
+  "status": "deferred",
+  "ram_patched": null,
+  "route": "Not run; ski() finished only course 1 unaided",
+  "frame_budget": null,
+  "observed": "Not observed",
+  "evidence": [],
+  "reason": "Slow execution; distance patches reached the same transitions"
+ },
+ {
+  "id": "S24",
+  "milestone": "Scroll split timing in races",
+  "status": "visited",
+  "ram_patched": true,
+  "route": "Course 1 unpatched and course 15 ($0C=1,$0A=6 at the menu); trace $8123-$81FF for 3 frames every 60",
+  "frame_budget": "33 measured frames",
+  "observed": "Scroll call at visible lines 44.0-52.8; empty slot 929-980 cycles, course object 600-791, rival 799-1161",
+  "evidence": [
+   "analysis/redirect/round-1/checks.py part split",
+   "analysis/redirect/round-1/report.md"
+  ]
+ }
+]

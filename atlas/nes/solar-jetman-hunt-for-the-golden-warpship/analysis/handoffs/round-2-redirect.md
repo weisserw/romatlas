@@ -1,0 +1,5 @@
+# Round 2 redirect to coordinator
+
+Incomplete. Input [pass-002](../../maps/pass-002.json) SHA-256 a6b27d7f87e2baeb5a98c36ca2972117fe46d3bb66e303c45daf6fa06b481d38, [commentary gate](round-2-commentary.md), [verification](../pass-002-verification.json), [per-bank counts](../d2/counts.md). 57,781 code and 204,378 data, 262,159 of 262,160 classified. No map changes. Zero proposed or accepted here. Current-source readability complete, final editorial acceptance pending.
+
+[C1-RTS rejection review](../redirect/r2-epilogue/review.md) and [controls](../redirect/r2-epilogue/controls.txt) for coordinator inspection. Sole unknown $020066 in W4 [16..19], CPU $8056. The split tables explain apparently extra returns elsewhere. Neither redundant RTS nor spare data established. [Leads](../leads.json) has no ready items. [Gameplay](../scenarios.json) reused through assisted victory and credits, no replay. [NES-001](../toolkit-issues.md) remains a confirmed nonblocking API documentation issue with workaround. No new findings.

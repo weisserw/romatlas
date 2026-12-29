@@ -1,0 +1,7 @@
+# Editorial acceptance · pass-002
+
+Reviewed the maintained [source](source/game.asm) at 938c8a0c against e1f2921e. Live map and state match both frozen inputs. The [round 2 review](progress.md) carries forward the unchanged source and updates both static exits. The review regions and their unit fragments partition all 262,160 physical bytes, including the two explicit uncertainty notes. Checked first source locations against all 1,046 distinct unit names. Later fragments can start inside the same routine.
+
+Scanned symbol definitions including attached hexadecimal suffixes. ServiceFade and AdvanceFade refer to attenuation, with no embedded addresses. No generated region labels, numeric branch or direct call targets, or numeric forced zero-page or absolute operands remained. Checked mechanism notes and operands for voice attenuation, score ties, terrain contacts, halfpipe coordinates, aerial judging, snow panel rendering, inline dispatch and object selection. DispatchInline explains why a handler returns to the outer caller. The snow cleanup and phase advance describe their effects without asserting entry.
+
+Both [unresolved bytes](uncertainties.md) remain binary inclusions with boundary explanations. Their review records document ambiguity. Larger packed records retain the known consumer and layout notes without implying an exhaustive asset inventory. No outstanding current-source editorial defects identified. The [audit result](audit.json) and [verification](verification.json) cover this edition. Structural classification remains incomplete.

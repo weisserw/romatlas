@@ -1,0 +1,174 @@
+[
+  {
+    "milestone": "Replay conventions",
+    "route": "python3 run.py serve, map.load, emulator.start, trace.clear. NTSC port 1 full buttons array per step, unlisted buttons released even after snapshot load. Numbers are frames, + enables Instruction aggregates with capacity 0. Max operations = 31000*n+100000 and timeout_ms 120000 unless stated. $ addresses hex in internal RAM. Named snapshots session-local, reconstruct by routes.",
+    "result": "Mapper 2. Initial and edit points [0,1,14,15]. Sampled CPU addresses, effective banks and hits retained in each named JSON after trace summary. No aggregate loss. All detail intentionally dropped. No register edits.",
+    "status": "visited",
+    "artificial": false,
+    "evidence": [
+      "analysis/pass1/inspection.txt"
+    ]
+  },
+  {
+    "milestone": "Boot and title",
+    "route": "Initial all-event trace capacity 0. 110 frames with max_operations 5000000 and timeout 10000ms stopped after 346639 CPU cycles at frame 11. boot.json is partial, replay via cycle budget. Disabled trace, reset. Neutral 150 frames, 4,45,4,50,45,6,65,5,50, +3 (frame 427),18,100,3 to frame 548.",
+    "result": "Copyright and title. Initial button/pressed attempts were neutral per NES-001. store.json includes retained boot aggregates and three sampled title frames.",
+    "status": "visited",
+    "artificial": false,
+    "evidence": [
+      "analysis/pass1/inspection.txt",
+      "analysis/pass1/boot.json",
+      "analysis/pass1/store.json"
+    ]
+  },
+  {
+    "milestone": "Practice junction",
+    "route": "From frame 548 use 4 start,50 then 50 neutral (104 total including Start),23 down,3 a,60,32 left down,5 a,50. Save p2 at frame 825.",
+    "result": "Shop then practice map, $20=3 $21=1 $40=1 $31=0. An alternate 57 right,50 right down,32 down a,65 right,85 up,80 right returned to shop.",
+    "status": "visited",
+    "artificial": false,
+    "evidence": [
+      "analysis/pass1/inspection.txt",
+      "analysis/pass1/natural.ppm"
+    ]
+  },
+  {
+    "milestone": "Jam via ordinary play",
+    "route": "Restore p2, trace.clear. 110 up,90,12 left up,120 up,+2 (m). 100,5 a,30,6 a,40 up,+2 right b,10 left,+1 up (jam). 24 up right,+2 start,30,+1 (pause). 5 start,45 right a,+1 down b (jam2).",
+    "result": "Rode to Jam exit, played against Lester, paused ($29=80), resumed ($29=00). 2518 sampled instructions across route.",
+    "status": "visited",
+    "artificial": false,
+    "evidence": [
+      "analysis/pass1/inspection.txt",
+      "analysis/pass1/natural.ppm",
+      "analysis/pass1/m.ppm",
+      "analysis/pass1/m.json",
+      "analysis/pass1/jam.ppm",
+      "analysis/pass1/jam.json",
+      "analysis/pass1/pause.ppm",
+      "analysis/pass1/pause.json",
+      "analysis/pass1/jam2.ppm",
+      "analysis/pass1/jam2.json"
+    ]
+  },
+  {
+    "milestone": "Downhill Race",
+    "route": "Restore p2, trace.clear, write $40=02 and $2F=01,12 neutral, write $3E=01 to shorten transition,46,4 a,15 up,+2 right a,12 left b,+1 down. Save run1 at frame 917. Restore it, trace.clear,4,8 a,42 up right,+2 a right,15 left b,+1 up. Save extra1 at 989.",
+    "result": "$20=05, $40=03, $2D=01. Foot choice, moved through start and timer advanced",
+    "status": "visited",
+    "artificial": true,
+    "evidence": [
+      "analysis/pass1/inspection.txt",
+      "analysis/pass1/run1.ppm",
+      "analysis/pass1/run1.json",
+      "analysis/pass1/extra1.ppm",
+      "analysis/pass1/extra1.json"
+    ]
+  },
+  {
+    "milestone": "Downhill Jam",
+    "route": "Restore p2, trace.clear, write $40=02 and $2F=02,12 neutral, write $3E=01 to shorten transition,46,4 a,15 up,+2 right a,12 left b,+1 down. Save run2 at frame 917. Restore it, trace.clear,4,8 a,42 up right,+2 a right,15 left b,+1 up. Save extra2 at 989.",
+    "result": "$20=05, $40=03, $2D=02. Lester and alley skaters appeared",
+    "status": "visited",
+    "artificial": true,
+    "evidence": [
+      "analysis/pass1/inspection.txt",
+      "analysis/pass1/run2.ppm",
+      "analysis/pass1/run2.json",
+      "analysis/pass1/extra2.ppm",
+      "analysis/pass1/extra2.json"
+    ]
+  },
+  {
+    "milestone": "Freestyle",
+    "route": "Restore p2, trace.clear, write $40=02 and $2F=03,12 neutral, write $3E=01 to shorten transition,46,4 a,15 up,+2 right a,12 left b,+1 down. Save run3 at frame 917. Restore it, trace.clear,4,8 a,42 up right,+2 a right,15 left b,+1 up. Save extra3 at 989.",
+    "result": "$20=05, $40=03, $2D=03. Dropped from left deck, pass counter visible",
+    "status": "visited",
+    "artificial": true,
+    "evidence": [
+      "analysis/pass1/inspection.txt",
+      "analysis/pass1/run3.ppm",
+      "analysis/pass1/run3.json",
+      "analysis/pass1/extra3.ppm",
+      "analysis/pass1/extra3.json"
+    ]
+  },
+  {
+    "milestone": "High Jump",
+    "route": "Restore p2, trace.clear, write $40=02 and $2F=04,12 neutral, write $3E=01 to shorten transition,46,4 a,15 up,+2 right a,12 left b,+1 down. Save run4 at frame 917. Restore it, trace.clear,4,8 a,42 up right,+2 a right,15 left b,+1 up. Save extra4 at 989.",
+    "result": "$20=05, $40=03, $2D=04. Entered ramp with height display",
+    "status": "visited",
+    "artificial": true,
+    "evidence": [
+      "analysis/pass1/inspection.txt",
+      "analysis/pass1/run4.ppm",
+      "analysis/pass1/run4.json",
+      "analysis/pass1/extra4.ppm",
+      "analysis/pass1/extra4.json"
+    ]
+  },
+  {
+    "milestone": "Pool Joust",
+    "route": "Restore p2, trace.clear, write $40=02 and $2F=05,12 neutral, write $3E=01 to shorten transition,46,4 a,15 up,+2 right a,12 left b,+1 down. Save run5 at frame 917. Restore it, trace.clear,4,8 a,42 up right,+2 a right,15 left b,+1 up. Save extra5 at 989.",
+    "result": "$20=05, $40=03, $2D=05. Pete in pool, two skaters and score display",
+    "status": "visited",
+    "artificial": true,
+    "evidence": [
+      "analysis/pass1/inspection.txt",
+      "analysis/pass1/run5.ppm",
+      "analysis/pass1/run5.json",
+      "analysis/pass1/extra5.ppm",
+      "analysis/pass1/extra5.json"
+    ]
+  },
+  {
+    "milestone": "Practice terminal",
+    "route": "Restore extra5, trace.clear, write $28=06,30,+2 right.",
+    "result": "Practice Again prompt with No selected.",
+    "status": "visited",
+    "artificial": true,
+    "evidence": [
+      "analysis/pass1/inspection.txt",
+      "analysis/pass1/end.ppm",
+      "analysis/pass1/end.json"
+    ]
+  },
+  {
+    "milestone": "All-event terminal",
+    "route": "Restore extra5, trace.clear, write $31=02 and $28=06,55,+2,4 a,95,+1.",
+    "result": "Pool Joust scores and Overall column, then Skating to Skateshop. No sign-in roster supplied.",
+    "status": "visited",
+    "artificial": true,
+    "evidence": [
+      "analysis/pass1/inspection.txt",
+      "analysis/pass1/results.ppm",
+      "analysis/pass1/results.json",
+      "analysis/pass1/return.ppm",
+      "analysis/pass1/return.json"
+    ]
+  },
+  {
+    "milestone": "Boss or credits",
+    "route": "Review seven main modes, forced terminal routes and shop loop.",
+    "result": "Sport events and named opponents. No separate boss or credits route identified.",
+    "status": "unavailable",
+    "artificial": false,
+    "evidence": [
+      "analysis/pass1/inspection.txt"
+    ]
+  },
+  {
+    "milestone": "Freestyle late reward and reaction",
+    "route": "See late.py for exact replay to extra3 at frame 989, clean snapshot p2 before event edits. Save extra3 then write $051C=0D $0520=10 $0544=05 $0546=07 $5C=10 in [0,1,14,15], +2 neutral,120 neutral,3 A,36 neutral. Replay conventions above.",
+    "result": "Reward and caller continuation fetched in [12,13,14,15]. Reaction $0E, timer $5F after two frames. A before pose completion did not exit. Pass 10 still shown.",
+    "status": "visited",
+    "artificial": true,
+    "evidence": [
+      "analysis/redirect/r1-9585/late.py",
+      "analysis/redirect/r1-9585/late.txt",
+      "analysis/redirect/r1-9585/late.json",
+      "analysis/redirect/r1-9585/late.png",
+      "analysis/redirect/r1-9585/review.md"
+    ]
+  }
+]

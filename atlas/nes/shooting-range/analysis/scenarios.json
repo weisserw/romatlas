@@ -1,0 +1,203 @@
+{
+  "round": 1,
+  "prg_banks": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "units": "Frames on controller 1. Idle means all released. Load clean named F snapshot and reassert empty buttons before each edit. Each step max_operations 30000000 timeout_ms 60000. Split idle at <=200 frames. Trace only indicated windows, clear each, Instruction capacity 0, no aggregate drops. JSON files list physical opcode offsets. Names space and bonus swapped during capture, follow linked milestones.",
+  "hypothesis": "Manual suggests directional selection and A confirm. Use scene dispatcher to test distinct stage and medal handlers beyond gun input.",
+  "checklist": [
+    {
+      "milestone": "Title",
+      "status": "visited",
+      "route": "Clean boot idle 580 frames then trace 2 idle.",
+      "result": "Start prompt",
+      "artificial": false,
+      "frame": "traces/pass-001/title.png",
+      "coverage": "traces/pass-001/title.json",
+      "unique_fetch_starts": 299,
+      "new_in_list_order": 299
+    },
+    {
+      "milestone": "Short Start trial",
+      "status": "attempted",
+      "route": "From title frame 582, Start 3 then idle 80, trace idle 2.",
+      "result": "Still at title. Delayed Start alone insufficient on this replay.",
+      "artificial": false,
+      "frame": "traces/pass-001/player.png",
+      "coverage": "traces/pass-001/player.json",
+      "unique_fetch_starts": 310,
+      "new_in_list_order": 11
+    },
+    {
+      "milestone": "Player select",
+      "status": "visited",
+      "route": "Fresh boot idle 258, Start 3, idle 90, Start 4, idle 40, A 3, idle 182, Start 3, idle 80. Save F663. Replay branch idle 2 traced.",
+      "result": "One of four players highlighted. Replay matches scene 01 handler 08.",
+      "artificial": false,
+      "frame": "traces/pass-001/playersmenu.png",
+      "coverage": "traces/pass-001/playersmenu.json",
+      "unique_fetch_starts": 333,
+      "new_in_list_order": 30
+    },
+    {
+      "milestone": "Game select",
+      "status": "visited",
+      "route": "F663 A 3 idle 45. Save F711.",
+      "result": "Normal or Party",
+      "artificial": false,
+      "frame": "traces/pass-001/e.png"
+    },
+    {
+      "milestone": "Difficulty",
+      "status": "visited",
+      "route": "F711 A 3 idle 65. Save F779.",
+      "result": "Three levels",
+      "artificial": false,
+      "frame": "traces/pass-001/g.png"
+    },
+    {
+      "milestone": "Score sheet",
+      "status": "visited",
+      "route": "F779 A 4 idle 60. Save F843.",
+      "result": "Normal level 1 stage totals",
+      "artificial": false,
+      "frame": "traces/pass-001/h.png"
+    },
+    {
+      "milestone": "Stage selector",
+      "status": "visited",
+      "route": "F843 A 4 idle 50. Save F897.",
+      "result": "Western illuminated, $42/$43 = 05/31. Trigger required.",
+      "artificial": false,
+      "frame": "traces/pass-001/i.png"
+    },
+    {
+      "milestone": "Party ready",
+      "status": "visited",
+      "route": "F711 Down 4 idle 8 A 3 idle 52. Save F778 before further A.",
+      "result": "Party player one ready. A 3 idle 45 further remained ready.",
+      "artificial": false,
+      "frame": "traces/pass-001/partyselect.png"
+    },
+    {
+      "milestone": "Western",
+      "status": "visited",
+      "route": "F897 write $43=$34, idle 50, trace Right 2.",
+      "result": "Scene $06, pinwheel targets and timer 298",
+      "artificial": true,
+      "frame": "traces/pass-001/west.png",
+      "coverage": "traces/pass-001/west.json",
+      "unique_fetch_starts": 713,
+      "new_in_list_order": 417
+    },
+    {
+      "milestone": "Ghost House",
+      "status": "visited",
+      "route": "F843 write $45=$08 then $43=$34, idle 42, trace Right 2.",
+      "result": "Scene $07, ghosts, timer 299",
+      "artificial": true,
+      "frame": "traces/pass-001/ghost.png",
+      "coverage": "traces/pass-001/ghost.json",
+      "unique_fetch_starts": 718,
+      "new_in_list_order": 5
+    },
+    {
+      "milestone": "Bottle bonus",
+      "status": "visited",
+      "route": "F843 write $45=$0B then $43=$34, idle 42, trace Right 2.",
+      "result": "Scene $08, bottle shelves and 1990 timer",
+      "artificial": true,
+      "frame": "traces/pass-001/space.png",
+      "coverage": "traces/pass-001/space.json",
+      "unique_fetch_starts": 514,
+      "new_in_list_order": 34
+    },
+    {
+      "milestone": "Space",
+      "status": "visited",
+      "route": "F843 write $45=$0E then $43=$34, idle 42, trace Right 2.",
+      "result": "Scene $09, flying targets, timer 299",
+      "artificial": true,
+      "frame": "traces/pass-001/bonus.png",
+      "coverage": "traces/pass-001/bonus.json",
+      "unique_fetch_starts": 780,
+      "new_in_list_order": 134
+    },
+    {
+      "milestone": "Ranking",
+      "status": "visited",
+      "route": "F843 write $45=$10 then $43=$34, idle 42, trace Right 2.",
+      "result": "Scene $0B, top five hit ratios",
+      "artificial": true,
+      "frame": "traces/pass-001/rank.png",
+      "coverage": "traces/pass-001/rank.json",
+      "unique_fetch_starts": 307,
+      "new_in_list_order": 15
+    },
+    {
+      "milestone": "Gold",
+      "status": "visited",
+      "route": "F843 write $45=$11 then $43=$34, idle 42, trace Right 2.",
+      "result": "Scene $0C medal message",
+      "artificial": true,
+      "frame": "traces/pass-001/final1.png",
+      "coverage": "traces/pass-001/final1.json",
+      "unique_fetch_starts": 330,
+      "new_in_list_order": 13
+    },
+    {
+      "milestone": "Silver",
+      "status": "visited",
+      "route": "F843 write $45=$12 then $43=$34, idle 42, trace Right 2.",
+      "result": "Scene $11 medal message",
+      "artificial": true,
+      "frame": "traces/pass-001/final2.png",
+      "coverage": "traces/pass-001/final2.json",
+      "unique_fetch_starts": 330,
+      "new_in_list_order": 0
+    },
+    {
+      "milestone": "Bronze",
+      "status": "visited",
+      "route": "F843 write $45=$13 then $43=$34, idle 42, trace Right 2.",
+      "result": "Scene $12 medal message",
+      "artificial": true,
+      "frame": "traces/pass-001/final3.png",
+      "coverage": "traces/pass-001/final3.json",
+      "unique_fetch_starts": 330,
+      "new_in_list_order": 0
+    },
+    {
+      "milestone": "Party stage",
+      "status": "visited",
+      "route": "F778 write $45=$16 then $43=$34, idle 42, trace Right 2.",
+      "result": "Scene $0A, two target wheels and timer 249",
+      "artificial": true,
+      "frame": "traces/pass-001/partyplay.png",
+      "coverage": "traces/pass-001/partyplay.json",
+      "unique_fetch_starts": 378,
+      "new_in_list_order": 27
+    },
+    {
+      "milestone": "Party scores",
+      "status": "visited",
+      "route": "F778 write $45=$17 then $43=$34, idle 42, trace Right 2.",
+      "result": "Scene $0D, four-player results",
+      "artificial": true,
+      "frame": "traces/pass-001/partyresult.png",
+      "coverage": "traces/pass-001/partyresult.json",
+      "unique_fetch_starts": 296,
+      "new_in_list_order": 4
+    },
+    {
+      "milestone": "Gun hits",
+      "status": "unavailable",
+      "route": "Physical trigger path bypassed at selector.",
+      "result": "Controller port lacks Zapper. Poll at $A42D needs bit 4. No aim or hit claim.",
+      "artificial": false
+    }
+  ]
+}

@@ -1,0 +1,2067 @@
+{
+  "format": "romatlas-nes-map",
+  "version": 1,
+  "image_sha256": "e244cd5c3e94fe0939754388710356cad916ea3f38adea73f2224d23f93a866e",
+  "image_size": 65552,
+  "regions": [
+    {
+      "id": 1,
+      "offset": 0,
+      "length": 16,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "CartridgeHeader",
+      "comment": "",
+      "evidence": "iNES signature and dimensions specify 32 KiB each of PRG and CHR, vertical mirroring and mapper 3.",
+      "views": []
+    },
+    {
+      "id": 2,
+      "offset": 16,
+      "length": 4,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ChrBankLatchValues",
+      "comment": "",
+      "evidence": "CNROM writes at $8929 and $A7D8/$A7E3 use matching bus bytes for banks 0 through 3.",
+      "views": []
+    },
+    {
+      "id": 3,
+      "offset": 20,
+      "length": 12,
+      "kind": "Padding",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "PrgLeadFill",
+      "comment": "",
+      "evidence": "Contiguous FF between latch values and first helper.",
+      "views": []
+    },
+    {
+      "id": 4,
+      "offset": 32,
+      "length": 144,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed CNROM flow from the interrupt vectors and stack-indexed $A3E0 dispatch handlers. Direct branches, calls and continuations align without overlaps. Inline words are excluded.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 32784,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "offset": 176,
+      "length": 112,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "Reset",
+      "comment": "",
+      "evidence": "Fixed CNROM flow from the interrupt vectors and stack-indexed $A3E0 dispatch handlers. Direct branches, calls and continuations align without overlaps. Inline words are excluded.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 32928,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "offset": 288,
+      "length": 25,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "InitScene",
+      "comment": "",
+      "evidence": "Fixed CNROM flow from the interrupt vectors and stack-indexed $A3E0 dispatch handlers. Direct branches, calls and continuations align without overlaps. Inline words are excluded.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 33040,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "offset": 313,
+      "length": 50,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "SceneInitializers",
+      "comment": "",
+      "evidence": "25 initializer addresses indexed by $42. $A3E0 consumes the stacked return address and jumps through the selected inline word. All destinations align with handlers bounded by control flow.",
+      "views": []
+    },
+    {
+      "id": 8,
+      "offset": 363,
+      "length": 204,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed CNROM flow from the interrupt vectors and stack-indexed $A3E0 dispatch handlers. Direct branches, calls and continuations align without overlaps. Inline words are excluded.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 33115,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "offset": 567,
+      "length": 155,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "AdvanceScene",
+      "comment": "",
+      "evidence": "Fixed CNROM flow from the interrupt vectors and stack-indexed $A3E0 dispatch handlers. Direct branches, calls and continuations align without overlaps. Inline words are excluded.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 33319,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "offset": 722,
+      "length": 30,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "SceneOrder",
+      "comment": "",
+      "evidence": "Normal and party routes read at $82AE through $45. Zero entries send control back to title.",
+      "views": []
+    },
+    {
+      "id": 11,
+      "offset": 752,
+      "length": 51,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed CNROM flow from the interrupt vectors and stack-indexed $A3E0 dispatch handlers. Direct branches, calls and continuations align without overlaps. Inline words are excluded.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 33504,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "offset": 803,
+      "length": 30,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "InitialRecords",
+      "comment": "",
+      "evidence": "Separate 10- and 20-byte reset copies at $817A and $816F.",
+      "views": []
+    },
+    {
+      "id": 13,
+      "offset": 833,
+      "length": 213,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "LoadSceneResources",
+      "comment": "",
+      "evidence": "Fixed CNROM flow from the interrupt vectors and stack-indexed $A3E0 dispatch handlers. Direct branches, calls and continuations align without overlaps. Inline words are excluded.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 33585,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "offset": 1046,
+      "length": 224,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "SceneParameters",
+      "comment": "",
+      "evidence": "Parallel arrays of handler IDs, resource keys, display ranges and flags indexed by scene in $8331 and $83B4.",
+      "views": []
+    },
+    {
+      "id": 15,
+      "offset": 1270,
+      "length": 263,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed CNROM flow from the interrupt vectors and stack-indexed $A3E0 dispatch handlers. Direct branches, calls and continuations align without overlaps. Inline words are excluded.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 34022,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "offset": 1533,
+      "length": 16,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ScoreFieldAddresses",
+      "comment": "",
+      "evidence": "Eight PPU address pairs for four-tile fields at $85A6.",
+      "views": []
+    },
+    {
+      "id": 17,
+      "offset": 1549,
+      "length": 17,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed CNROM flow from the interrupt vectors and stack-indexed $A3E0 dispatch handlers. Direct branches, calls and continuations align without overlaps. Inline words are excluded.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 34301,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "offset": 1566,
+      "length": 6,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Indexed lookup bytes between code boundaries. Reads at $8601, $8607 match packed constants or pointer fields. Subtable semantics unresolved.",
+      "views": []
+    },
+    {
+      "id": 19,
+      "offset": 1572,
+      "length": 436,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed CNROM flow from the interrupt vectors and stack-indexed $A3E0 dispatch handlers. Direct branches, calls and continuations align without overlaps. Inline words are excluded.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 34324,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "offset": 2008,
+      "length": 8,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "InitialObjectPointers",
+      "comment": "",
+      "evidence": "Little-endian object pairs copied to $74 onward at $8732.",
+      "views": []
+    },
+    {
+      "id": 21,
+      "offset": 2016,
+      "length": 150,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed CNROM flow from the interrupt vectors and stack-indexed $A3E0 dispatch handlers. Direct branches, calls and continuations align without overlaps. Inline words are excluded.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 34768,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "offset": 2166,
+      "length": 12,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Indexed lookup bytes between code boundaries. Reads at $8813, $8819 match packed constants or pointer fields. Subtable semantics unresolved.",
+      "views": []
+    },
+    {
+      "id": 23,
+      "offset": 2178,
+      "length": 34,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed CNROM flow from the interrupt vectors and stack-indexed $A3E0 dispatch handlers. Direct branches, calls and continuations align without overlaps. Inline words are excluded.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 34930,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "offset": 2212,
+      "length": 72,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "Nmi",
+      "comment": "",
+      "evidence": "Fixed CNROM flow from the interrupt vectors and stack-indexed $A3E0 dispatch handlers. Direct branches, calls and continuations align without overlaps. Inline words are excluded.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 34964,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 25,
+      "offset": 2284,
+      "length": 94,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "InterruptReturn",
+      "comment": "",
+      "evidence": "Fixed CNROM flow from the interrupt vectors and stack-indexed $A3E0 dispatch handlers. Direct branches, calls and continuations align without overlaps. Inline words are excluded.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 35036,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 26,
+      "offset": 2378,
+      "length": 48,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "SceneDisplayBanks",
+      "comment": "",
+      "evidence": "Parallel bank and PPUCTRL values consumed at $8925 and $892E.",
+      "views": []
+    },
+    {
+      "id": 27,
+      "offset": 2426,
+      "length": 5,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "DispatchFrame",
+      "comment": "",
+      "evidence": "Fixed CNROM flow from the interrupt vectors and stack-indexed $A3E0 dispatch handlers. Direct branches, calls and continuations align without overlaps. Inline words are excluded.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 35178,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 28,
+      "offset": 2431,
+      "length": 186,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "FrameHandlers",
+      "comment": "",
+      "evidence": "93 frame handler addresses indexed by $43. $A3E0 consumes the stacked return address and jumps through the selected inline word. All destinations align with handlers bounded by control flow.",
+      "views": []
+    },
+    {
+      "id": 29,
+      "offset": 2617,
+      "length": 205,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed CNROM flow from the interrupt vectors and stack-indexed $A3E0 dispatch handlers. Direct branches, calls and continuations align without overlaps. Inline words are excluded.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 35369,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 30,
+      "offset": 2822,
+      "length": 8,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Indexed lookup bytes between code boundaries. Reads at $8ABA, $8AC0, $8AE6 match packed constants or pointer fields. Subtable semantics unresolved.",
+      "views": []
+    },
+    {
+      "id": 31,
+      "offset": 2830,
+      "length": 169,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed CNROM flow from the interrupt vectors and stack-indexed $A3E0 dispatch handlers. Direct branches, calls and continuations align without overlaps. Inline words are excluded.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 35582,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 32,
+      "offset": 2999,
+      "length": 10,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ResultMessagePointers",
+      "comment": "",
+      "evidence": "Indexed address pairs supplied to $A22B by $8B8C.",
+      "views": []
+    },
+    {
+      "id": 33,
+      "offset": 3009,
+      "length": 132,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed CNROM flow from the interrupt vectors and stack-indexed $A3E0 dispatch handlers. Direct branches, calls and continuations align without overlaps. Inline words are excluded.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 35761,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 34,
+      "offset": 3141,
+      "length": 16,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ResultSpriteRecords",
+      "comment": "",
+      "evidence": "Four-byte records copied to $0224-$0227 by $8BF2.",
+      "views": []
+    },
+    {
+      "id": 35,
+      "offset": 3157,
+      "length": 18,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "CountShot",
+      "comment": "",
+      "evidence": "Fixed CNROM flow from the interrupt vectors and stack-indexed $A3E0 dispatch handlers. Direct branches, calls and continuations align without overlaps. Inline words are excluded.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 35909,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 36,
+      "offset": 3175,
+      "length": 3,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.96,
+      "label": null,
+      "comment": "",
+      "evidence": "Counts a shot via $8C45 before joining $8C5A, whose paired PLA removes the inner caller of the stage-selection helper.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 35927,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 37,
+      "offset": 3178,
+      "length": 134,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed CNROM flow from the interrupt vectors and stack-indexed $A3E0 dispatch handlers. Direct branches, calls and continuations align without overlaps. Inline words are excluded.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 35930,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 38,
+      "offset": 3312,
+      "length": 6,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Indexed lookup bytes between code boundaries. Reads at $8CCD match packed constants or pointer fields. Subtable semantics unresolved.",
+      "views": []
+    },
+    {
+      "id": 39,
+      "offset": 3318,
+      "length": 76,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed CNROM flow from the interrupt vectors and stack-indexed $A3E0 dispatch handlers. Direct branches, calls and continuations align without overlaps. Inline words are excluded.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 36070,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 40,
+      "offset": 3394,
+      "length": 8,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Indexed lookup bytes between code boundaries. Reads at $8D19, $8D1F match packed constants or pointer fields. Subtable semantics unresolved.",
+      "views": []
+    },
+    {
+      "id": 41,
+      "offset": 3402,
+      "length": 495,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed CNROM flow from the interrupt vectors and stack-indexed $A3E0 dispatch handlers. Direct branches, calls and continuations align without overlaps. Inline words are excluded.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 36154,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 42,
+      "offset": 3897,
+      "length": 28,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Indexed lookup bytes between code boundaries. Reads at $8D91, $8D97, $8DFB match packed constants or pointer fields. Subtable semantics unresolved.",
+      "views": []
+    },
+    {
+      "id": 43,
+      "offset": 3925,
+      "length": 587,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed CNROM flow from the interrupt vectors and stack-indexed $A3E0 dispatch handlers. Direct branches, calls and continuations align without overlaps. Inline words are excluded.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 36677,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 44,
+      "offset": 4512,
+      "length": 164,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Indexed lookup bytes between code boundaries. Reads at $9145, $914B, $9101 match packed constants or pointer fields. Subtable semantics unresolved.",
+      "views": []
+    },
+    {
+      "id": 45,
+      "offset": 4676,
+      "length": 348,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed CNROM flow from the interrupt vectors and stack-indexed $A3E0 dispatch handlers. Direct branches, calls and continuations align without overlaps. Inline words are excluded.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 37428,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 46,
+      "offset": 5024,
+      "length": 587,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "UpdateMenu",
+      "comment": "",
+      "evidence": "Fixed CNROM flow from the interrupt vectors and stack-indexed $A3E0 dispatch handlers. Direct branches, calls and continuations align without overlaps. Inline words are excluded.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 37776,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 47,
+      "offset": 5611,
+      "length": 78,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Indexed lookup bytes between code boundaries. Reads at $956D, $9573, $9567 match packed constants or pointer fields. Subtable semantics unresolved.",
+      "views": []
+    },
+    {
+      "id": 48,
+      "offset": 5689,
+      "length": 556,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed CNROM flow from the interrupt vectors and stack-indexed $A3E0 dispatch handlers. Direct branches, calls and continuations align without overlaps. Inline words are excluded.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 38441,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 49,
+      "offset": 6245,
+      "length": 132,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Indexed lookup bytes between code boundaries. Reads at $96EB, $96F0, $96F5 match packed constants or pointer fields. Subtable semantics unresolved.",
+      "views": []
+    },
+    {
+      "id": 50,
+      "offset": 6377,
+      "length": 368,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed CNROM flow from the interrupt vectors and stack-indexed $A3E0 dispatch handlers. Direct branches, calls and continuations align without overlaps. Inline words are excluded.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 39129,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 51,
+      "offset": 6745,
+      "length": 144,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Indexed lookup bytes between code boundaries. Reads at $99A4, $99D2, $99D7 match packed constants or pointer fields. Subtable semantics unresolved.",
+      "views": []
+    },
+    {
+      "id": 52,
+      "offset": 6889,
+      "length": 284,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed CNROM flow from the interrupt vectors and stack-indexed $A3E0 dispatch handlers. Direct branches, calls and continuations align without overlaps. Inline words are excluded.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 39641,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 53,
+      "offset": 7173,
+      "length": 48,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Indexed lookup bytes between code boundaries. Reads at $9B7C, $9B76, $9B70 match packed constants or pointer fields. Subtable semantics unresolved.",
+      "views": []
+    },
+    {
+      "id": 54,
+      "offset": 7221,
+      "length": 531,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed CNROM flow from the interrupt vectors and stack-indexed $A3E0 dispatch handlers. Direct branches, calls and continuations align without overlaps. Inline words are excluded.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 39973,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 55,
+      "offset": 7752,
+      "length": 13,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Indexed lookup bytes between code boundaries. Reads at $9D4D match packed constants or pointer fields. Subtable semantics unresolved.",
+      "views": []
+    },
+    {
+      "id": 56,
+      "offset": 7765,
+      "length": 37,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed CNROM flow from the interrupt vectors and stack-indexed $A3E0 dispatch handlers. Direct branches, calls and continuations align without overlaps. Inline words are excluded.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 40517,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 57,
+      "offset": 7802,
+      "length": 2,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.96,
+      "label": null,
+      "comment": "",
+      "evidence": "Current-slot adapter loads $4F like $9E5D and supplies A to the doubled-index test also called at $9E50.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 40554,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 58,
+      "offset": 7804,
+      "length": 524,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed CNROM flow from the interrupt vectors and stack-indexed $A3E0 dispatch handlers. Direct branches, calls and continuations align without overlaps. Inline words are excluded.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 40556,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 59,
+      "offset": 8328,
+      "length": 4,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Indexed lookup bytes between code boundaries. Reads at $A05D, $A063 match packed constants or pointer fields. Subtable semantics unresolved.",
+      "views": []
+    },
+    {
+      "id": 60,
+      "offset": 8332,
+      "length": 237,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed CNROM flow from the interrupt vectors and stack-indexed $A3E0 dispatch handlers. Direct branches, calls and continuations align without overlaps. Inline words are excluded.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 41084,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 61,
+      "offset": 8569,
+      "length": 60,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Indexed lookup bytes between code boundaries. Reads at $A139, $A13E, $A143 match packed constants or pointer fields. Subtable semantics unresolved.",
+      "views": []
+    },
+    {
+      "id": 62,
+      "offset": 8629,
+      "length": 25,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed CNROM flow from the interrupt vectors and stack-indexed $A3E0 dispatch handlers. Direct branches, calls and continuations align without overlaps. Inline words are excluded.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 41381,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 63,
+      "offset": 8654,
+      "length": 32,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Indexed lookup bytes between code boundaries. Reads at $A1A7, $A1AC match packed constants or pointer fields. Subtable semantics unresolved.",
+      "views": []
+    },
+    {
+      "id": 64,
+      "offset": 8686,
+      "length": 15,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed CNROM flow from the interrupt vectors and stack-indexed $A3E0 dispatch handlers. Direct branches, calls and continuations align without overlaps. Inline words are excluded.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 41438,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 65,
+      "offset": 8701,
+      "length": 44,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ScenePalettePointers",
+      "comment": "",
+      "evidence": "Doubled key selects address into $30/$31 at $A1DE.",
+      "views": []
+    },
+    {
+      "id": 66,
+      "offset": 8745,
+      "length": 405,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed CNROM flow from the interrupt vectors and stack-indexed $A3E0 dispatch handlers. Direct branches, calls and continuations align without overlaps. Inline words are excluded.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 41497,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 67,
+      "offset": 9150,
+      "length": 22,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.96,
+      "label": null,
+      "comment": "",
+      "evidence": "Saves width Y and repeatedly calls the adjacent row builder, advancing $30/$31 by a nametable row until X expires.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 41902,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 68,
+      "offset": 9172,
+      "length": 28,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed CNROM flow from the interrupt vectors and stack-indexed $A3E0 dispatch handlers. Direct branches, calls and continuations align without overlaps. Inline words are excluded.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 41924,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 69,
+      "offset": 9200,
+      "length": 73,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "DispatchInline",
+      "comment": "",
+      "evidence": "Fixed CNROM flow from the interrupt vectors and stack-indexed $A3E0 dispatch handlers. Direct branches, calls and continuations align without overlaps. Inline words are excluded.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 41952,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 70,
+      "offset": 9273,
+      "length": 385,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "PollTrigger",
+      "comment": "",
+      "evidence": "Fixed CNROM flow from the interrupt vectors and stack-indexed $A3E0 dispatch handlers. Direct branches, calls and continuations align without overlaps. Inline words are excluded.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 42025,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 71,
+      "offset": 9659,
+      "length": 598,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed CNROM flow from the interrupt vectors and stack-indexed $A3E0 dispatch handlers. Direct branches, calls and continuations align without overlaps. Inline words are excluded.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 42411,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 72,
+      "offset": 10257,
+      "length": 80,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "StartSound",
+      "comment": "",
+      "evidence": "Fixed CNROM flow from the interrupt vectors and stack-indexed $A3E0 dispatch handlers. Direct branches, calls and continuations align without overlaps. Inline words are excluded.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 43009,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 73,
+      "offset": 10337,
+      "length": 999,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "TickSound",
+      "comment": "",
+      "evidence": "Fixed CNROM flow from the interrupt vectors and stack-indexed $A3E0 dispatch handlers. Direct branches, calls and continuations align without overlaps. Inline words are excluded.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 43089,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 74,
+      "offset": 11336,
+      "length": 428,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "AudioParameters",
+      "comment": "",
+      "evidence": "Indexed frequency words, masks and repeated audio lookup values following the channel engine.",
+      "views": []
+    },
+    {
+      "id": 75,
+      "offset": 11764,
+      "length": 324,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed CNROM flow from the interrupt vectors and stack-indexed $A3E0 dispatch handlers. Direct branches, calls and continuations align without overlaps. Inline words are excluded.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 44516,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 76,
+      "offset": 12088,
+      "length": 20,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Indexed lookup bytes between code boundaries. Reads at $AF99, $AF9F, $AF00 match packed constants or pointer fields. Subtable semantics unresolved.",
+      "views": []
+    },
+    {
+      "id": 77,
+      "offset": 12108,
+      "length": 6,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed CNROM flow from the interrupt vectors and stack-indexed $A3E0 dispatch handlers. Direct branches, calls and continuations align without overlaps. Inline words are excluded.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 44860,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 78,
+      "offset": 12114,
+      "length": 8,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "CounterHandlers",
+      "comment": "",
+      "evidence": "Four handler addresses indexed by $0425. $A3E0 consumes the stacked return address and jumps through the selected inline word. All destinations align with handlers bounded by control flow.",
+      "views": []
+    },
+    {
+      "id": 79,
+      "offset": 12122,
+      "length": 230,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed CNROM flow from the interrupt vectors and stack-indexed $A3E0 dispatch handlers. Direct branches, calls and continuations align without overlaps. Inline words are excluded.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 44874,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 80,
+      "offset": 12352,
+      "length": 6,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "DispatchObjectMotion",
+      "comment": "",
+      "evidence": "Fixed CNROM flow from the interrupt vectors and stack-indexed $A3E0 dispatch handlers. Direct branches, calls and continuations align without overlaps. Inline words are excluded.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 45104,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 81,
+      "offset": 12358,
+      "length": 144,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "MotionHandlers",
+      "comment": "",
+      "evidence": "72 object motion addresses indexed by $00B2,Y. $A3E0 consumes the stacked return address and jumps through the selected inline word. All destinations align with handlers bounded by control flow.",
+      "views": []
+    },
+    {
+      "id": 82,
+      "offset": 12502,
+      "length": 359,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed CNROM flow from the interrupt vectors and stack-indexed $A3E0 dispatch handlers. Direct branches, calls and continuations align without overlaps. Inline words are excluded.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 45254,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 83,
+      "offset": 12861,
+      "length": 3,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.96,
+      "label": null,
+      "comment": "",
+      "evidence": "Tail call to Y-indexed motion helper $B49A, identical to $B213 and $B1FA within the same sequence of short motion handlers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 45613,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 84,
+      "offset": 12864,
+      "length": 591,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed CNROM flow from the interrupt vectors and stack-indexed $A3E0 dispatch handlers. Direct branches, calls and continuations align without overlaps. Inline words are excluded.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 45616,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 85,
+      "offset": 13456,
+      "length": 36,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed CNROM flow from the interrupt vectors and stack-indexed $A3E0 dispatch handlers. Direct branches, calls and continuations align without overlaps. Inline words are excluded.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 46208,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 86,
+      "offset": 13492,
+      "length": 10,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.96,
+      "label": null,
+      "comment": "",
+      "evidence": "Y-indexed position subtraction by 16 matches the adjacent +/-4 helpers including writeback and return.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 46244,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 87,
+      "offset": 13502,
+      "length": 34,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed CNROM flow from the interrupt vectors and stack-indexed $A3E0 dispatch handlers. Direct branches, calls and continuations align without overlaps. Inline words are excluded.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 46254,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 88,
+      "offset": 13536,
+      "length": 13,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.96,
+      "label": null,
+      "comment": "",
+      "evidence": "Adds the per-slot $0419 displacement to $02EC using current index $4F, matching object update storage and ending at RTS.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 46288,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 89,
+      "offset": 13549,
+      "length": 225,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed CNROM flow from the interrupt vectors and stack-indexed $A3E0 dispatch handlers. Direct branches, calls and continuations align without overlaps. Inline words are excluded.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 46301,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 90,
+      "offset": 13774,
+      "length": 16,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Indexed lookup bytes between code boundaries. Reads at $B55B, $B560 match packed constants or pointer fields. Subtable semantics unresolved.",
+      "views": []
+    },
+    {
+      "id": 91,
+      "offset": 13790,
+      "length": 307,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed CNROM flow from the interrupt vectors and stack-indexed $A3E0 dispatch handlers. Direct branches, calls and continuations align without overlaps. Inline words are excluded.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 46542,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 92,
+      "offset": 14097,
+      "length": 292,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "SoundDirectory",
+      "comment": "",
+      "evidence": "73 four-byte entries with $15-stride slot offsets, channel and sequence address. $A801 computes $B701 + 4*A. First sequence begins at $B825.",
+      "views": []
+    },
+    {
+      "id": 93,
+      "offset": 14389,
+      "length": 4242,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "SoundStreams",
+      "comment": "",
+      "evidence": "Directory-backed sequences of note and duration pairs with repeating command runs and FF terminators up to the display messages.",
+      "views": []
+    },
+    {
+      "id": 94,
+      "offset": 18631,
+      "length": 82,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ResultMessages",
+      "comment": "",
+      "evidence": "Repeated length, PPU address and tile strings ending before $C909. $8A57 copies the continue prompt at $C8F1.",
+      "views": []
+    },
+    {
+      "id": 95,
+      "offset": 18713,
+      "length": 220,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "DisplayPointers",
+      "comment": "",
+      "evidence": "Little-endian PPU script references consumed by $8367/$836D. Consecutive addresses point to message records, followed by $C9E5 parameters.",
+      "views": []
+    },
+    {
+      "id": 96,
+      "offset": 18933,
+      "length": 10164,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "DisplayResources",
+      "comment": "",
+      "evidence": "Indexed parameters at $84EA and $9EB6 precede sprite lists, tile grids, fill runs, palettes and message records. $A169, $A1ED and $C909 point into these resources. Internal boundaries remain mixed.",
+      "views": []
+    },
+    {
+      "id": 97,
+      "offset": 29097,
+      "length": 3579,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "SpriteResources",
+      "comment": "",
+      "evidence": "Repeated size-prefixed groups of Y, tile, attributes and X bytes with counted pointer lists. Matches $A4C1/$A4DA traversal and references near $F34E.",
+      "views": []
+    },
+    {
+      "id": 98,
+      "offset": 32676,
+      "length": 102,
+      "kind": "Padding",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "VectorFill",
+      "comment": "",
+      "evidence": "Uniform FF run after last sprite group through vector boundary.",
+      "views": []
+    },
+    {
+      "id": 99,
+      "offset": 32778,
+      "length": 6,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "InterruptVectors",
+      "comment": "",
+      "evidence": "Little-endian NMI, reset and IRQ vectors select $8894, $80A0 and $88DC in fixed PRG.",
+      "views": []
+    },
+    {
+      "id": 100,
+      "offset": 32784,
+      "length": 8192,
+      "kind": "Image",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ChrPatterns0",
+      "comment": "",
+      "evidence": "CNROM bank of 512 planar 8x8 patterns in dedicated CHR storage, selected by the scene bank writes at $8929.",
+      "views": []
+    },
+    {
+      "id": 101,
+      "offset": 40976,
+      "length": 8192,
+      "kind": "Image",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ChrPatterns1",
+      "comment": "",
+      "evidence": "CNROM bank of 512 planar 8x8 patterns in dedicated CHR storage, selected by the scene bank writes at $8929.",
+      "views": []
+    },
+    {
+      "id": 102,
+      "offset": 49168,
+      "length": 8192,
+      "kind": "Image",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ChrPatterns2",
+      "comment": "",
+      "evidence": "CNROM bank of 512 planar 8x8 patterns in dedicated CHR storage, selected by the scene bank writes at $8929.",
+      "views": []
+    },
+    {
+      "id": 103,
+      "offset": 57360,
+      "length": 8192,
+      "kind": "Image",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ChrPatterns3",
+      "comment": "",
+      "evidence": "CNROM bank of 512 planar 8x8 patterns in dedicated CHR storage, selected by the scene bank writes at $8929.",
+      "views": []
+    },
+    {
+      "id": 104,
+      "offset": 9658,
+      "length": 1,
+      "kind": "Data",
+      "provenance": "Manual",
+      "confidence": 0.5,
+      "label": null,
+      "comment": "Unknown meaning. User-authorized generic data. Code versus data remains unresolved.",
+      "evidence": "Fixed PRG 1. $A5A7 jumps past $A5AA to $A5AB. The r01-exits review found no independent entry or reader. An orphan RTS remains possible. Manual classification by user exception.",
+      "views": []
+    },
+    {
+      "id": 105,
+      "offset": 13455,
+      "length": 1,
+      "kind": "Data",
+      "provenance": "Manual",
+      "confidence": 0.5,
+      "label": null,
+      "comment": "Unknown meaning. User-authorized generic data. Code versus data remains unresolved.",
+      "evidence": "Fixed PRG 1. $B47F lies between the return at $B47E and the helper at $B480. The r01-exits review found no independent entry or reader. An orphan RTS remains possible. Manual classification by user exception.",
+      "views": []
+    }
+  ],
+  "next_id": 106
+}

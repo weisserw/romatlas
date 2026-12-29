@@ -1,0 +1,5 @@
+# Pass-003 limits
+
+[Static review](../analysis/d3/handoff.md) addresses the [five prior gaps](../analysis/round-2/commentary/uncertainties.md). All five look like retained returns. No caller has been established for any of them. The least certain is [the sample exit](source/game.asm#L10468). The [artificial panel trace](../analysis/redirect/r2-tails/warm.txt) preserves the stacked address through the warm jump to playback. Cold reset initializes SP first. Neither provides an edge to the return. Reopen on a new selector, competing consumer or independent evidence of padding.
+
+The duplicate upper pair has separate physical identity. Its lower banks and actual selection remain unproved. Some scratch roles vary by mode. Individual AI settings, pose meanings, audio parameters and boundaries within grouped scripts and sprites remain uncertain. See the [prior data review](../analysis/round-1/commentary/uncertainties.md) and [tile checks](../analysis/d2/review.txt). No new structural question.

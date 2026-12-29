@@ -1,0 +1,259 @@
+[
+  {
+    "milestone": "title",
+    "from_snapshot": "reset",
+    "route": "6*,184",
+    "result": "Snow Bros USA title. All routes use r1/play.py step with P1 full states, each token N buttons means N frames and blank means release. * traces Instruction with capacity zero. Budget 32000*N+5000 ticks per token, 90000 ms. Save at named route ends. Load clears aggregates and next step reasserts controls. All edits decimal values to hex internal RAM, patch-time PRG 12/13/14/15. Exact fetch contexts in JSON.",
+    "status": "visited",
+    "mode": "natural",
+    "evidence": [
+      "analysis/r1/title.png",
+      "analysis/r1/title.ram"
+    ]
+  },
+  {
+    "milestone": "select",
+    "from_snapshot": "title",
+    "route": "3* up select b start,48",
+    "result": "Player menu. Save players at 241. Continue without restore for cumulative active trace.",
+    "status": "visited",
+    "mode": "natural",
+    "evidence": [
+      "analysis/r1/select.png",
+      "analysis/r1/select.ram"
+    ]
+  },
+  {
+    "milestone": "secret",
+    "from_snapshot": "title",
+    "route": "7 up select b,3* up select b start,30",
+    "result": "No immediate level menu. Same player menu.",
+    "status": "attempted",
+    "mode": "natural",
+    "evidence": [
+      "analysis/r1/secret.png",
+      "analysis/r1/secret.ram",
+      "analysis/r1/secret.json"
+    ]
+  },
+  {
+    "milestone": "first",
+    "from_snapshot": "select",
+    "route": "3* start,55,75,6* right a b",
+    "result": "Story screen at 380. go at 299 was black.",
+    "status": "visited",
+    "mode": "natural",
+    "evidence": [
+      "analysis/r1/first.png",
+      "analysis/r1/first.ram",
+      "analysis/r1/first.json"
+    ]
+  },
+  {
+    "milestone": "floor",
+    "from_snapshot": "first",
+    "route": "5 start,130,4* right b",
+    "result": "Floor 01 intro.",
+    "status": "visited",
+    "mode": "natural",
+    "evidence": [
+      "analysis/r1/floor.png",
+      "analysis/r1/floor.ram",
+      "analysis/r1/floor.json"
+    ]
+  },
+  {
+    "milestone": "active",
+    "from_snapshot": "floor",
+    "route": "75,8* right a b,12 right,4* b",
+    "result": "Save live at 594 before movement. Spawn animation. active.json cumulative from reset.",
+    "status": "visited",
+    "mode": "natural",
+    "evidence": [
+      "analysis/r1/active.png",
+      "analysis/r1/active.ram",
+      "analysis/r1/active.json"
+    ]
+  },
+  {
+    "milestone": "combat",
+    "from_snapshot": "live",
+    "route": "60 right b,5* a b,32 left,5* b",
+    "result": "Player among multiple moving enemies.",
+    "status": "visited",
+    "mode": "natural",
+    "evidence": [
+      "analysis/r1/combat.png",
+      "analysis/r1/combat.ram",
+      "analysis/r1/combat.json"
+    ]
+  },
+  {
+    "milestone": "extra2p",
+    "from_snapshot": "players",
+    "route": "4 select,4,4* start,130,6 start,200,7* a right,60 right,5* b",
+    "result": "Two-player HUD and both avatars.",
+    "status": "visited",
+    "mode": "natural",
+    "evidence": [
+      "analysis/r1/extra2p.png",
+      "analysis/r1/extra2p.ram",
+      "analysis/r1/extra2p.json"
+    ]
+  },
+  {
+    "milestone": "f50",
+    "from_snapshot": "players",
+    "route": "3 start,130,save story at 374,write $73=49,5 start,130,6* b",
+    "result": "Floor 50 banner, $73=$74=$31. Save base50.",
+    "status": "visited",
+    "mode": "artificial",
+    "evidence": [
+      "analysis/r1/f50.png",
+      "analysis/r1/f50.ram",
+      "analysis/r1/f50.json"
+    ]
+  },
+  {
+    "milestone": "boss50",
+    "from_snapshot": "base50",
+    "route": "155,6* right b,30 right,5* a b",
+    "result": "Final arena and player, save boss at 711.",
+    "status": "visited",
+    "mode": "artificial",
+    "evidence": [
+      "analysis/r1/boss50.png",
+      "analysis/r1/boss50.ram",
+      "analysis/r1/boss50.json"
+    ]
+  },
+  {
+    "milestone": "battle50",
+    "from_snapshot": "boss",
+    "route": "150 left,6* b,36 right,5* a b",
+    "result": "Both window opponents and player on left.",
+    "status": "visited",
+    "mode": "artificial",
+    "evidence": [
+      "analysis/r1/battle50.png",
+      "analysis/r1/battle50.ram",
+      "analysis/r1/battle50.json"
+    ]
+  },
+  {
+    "milestone": "check",
+    "from_snapshot": "boss",
+    "route": "write $88=0 $89=126,3*",
+    "result": "Clear timer advanced to 127, $74=FF and $6F=40. Trace includes boss50.",
+    "status": "visited",
+    "mode": "artificial",
+    "evidence": [
+      "analysis/r1/check.png",
+      "analysis/r1/check.ram",
+      "analysis/r1/check.json"
+    ]
+  },
+  {
+    "milestone": "ending",
+    "from_snapshot": "check",
+    "route": "150,3*",
+    "result": "Rescue scene confirmed. No actual victory claimed. Trace cumulative from base50.",
+    "status": "visited",
+    "mode": "artificial",
+    "evidence": [
+      "analysis/r1/ending.png",
+      "analysis/r1/ending.ram",
+      "analysis/r1/ending.json"
+    ]
+  },
+  {
+    "milestone": "extraEnd",
+    "from_snapshot": "boss",
+    "route": "write $88=0 $89=126,360,6* start,150,4*",
+    "result": "Black transition.",
+    "status": "visited",
+    "mode": "artificial",
+    "evidence": [
+      "analysis/r1/extraEnd.png",
+      "analysis/r1/extraEnd.ram",
+      "analysis/r1/extraEnd.json"
+    ]
+  },
+  {
+    "milestone": "extraCredits",
+    "from_snapshot": "extraEnd",
+    "route": "90,4*",
+    "result": "Landscape with PLAN credit. Includes extraEnd trace. Remaining credits deferred since distinct terminal sequence established.",
+    "status": "visited",
+    "mode": "artificial",
+    "evidence": [
+      "analysis/r1/extraCredits.png",
+      "analysis/r1/extraCredits.ram",
+      "analysis/r1/extraCredits.json"
+    ]
+  },
+  {
+    "milestone": "stage9",
+    "from_snapshot": "story",
+    "route": "write $73=9,5 start,96,4*,210,5* right b,44 right,4* a b",
+    "result": "Floor 10. Large green boss with raised platform",
+    "status": "visited",
+    "mode": "artificial",
+    "evidence": [
+      "analysis/r1/stage9.png",
+      "analysis/r1/stage9.ram",
+      "analysis/r1/stage9.json"
+    ]
+  },
+  {
+    "milestone": "stage26",
+    "from_snapshot": "story",
+    "route": "write $73=26,5 start,96,4*,210,5* right b,44 right,4* a b",
+    "result": "Floor 27. Three enemy types and icy platforms",
+    "status": "visited",
+    "mode": "artificial",
+    "evidence": [
+      "analysis/r1/stage26.png",
+      "analysis/r1/stage26.ram",
+      "analysis/r1/stage26.json"
+    ]
+  },
+  {
+    "milestone": "stage39",
+    "from_snapshot": "story",
+    "route": "write $73=39,5 start,96,4*,210,5* right b,44 right,4* a b",
+    "result": "Floor 40. Dragon and fireball",
+    "status": "visited",
+    "mode": "artificial",
+    "evidence": [
+      "analysis/r1/stage39.png",
+      "analysis/r1/stage39.ram",
+      "analysis/r1/stage39.json"
+    ]
+  },
+  {
+    "milestone": "course",
+    "from_snapshot": "story",
+    "route": "write $754=3 $73=14,5 start,126",
+    "result": "Floor 15 banner with $74=52, alternate course pointer $DC0D.",
+    "status": "visited",
+    "mode": "artificial",
+    "evidence": [
+      "analysis/r1/course.png",
+      "analysis/r1/course.ram"
+    ]
+  },
+  {
+    "milestone": "extraCourse",
+    "from_snapshot": "course",
+    "route": "220,5* left b,45 left,4* a b",
+    "result": "Timed course, 04:58, both pink and blue enemies and window captive. Other course permutations deferred after this distinct mode.",
+    "status": "visited",
+    "mode": "artificial",
+    "evidence": [
+      "analysis/r1/extraCourse.png",
+      "analysis/r1/extraCourse.ram",
+      "analysis/r1/extraCourse.json"
+    ]
+  }
+]

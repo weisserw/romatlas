@@ -1,0 +1,5 @@
+# Round 2 commentary • pass-002
+
+[All 925 entries reviewed](../../commentary/progress.md), [rebuild byte-identical](../../commentary/verification.json), [reading copy refreshed](../../commentary/reading-after.asm). Editorial audit pending. [SuppressRaidInput](../../commentary/source/game.asm#L6328) clears the sample before steering and firing. [OrdinaryOutcomeReturn](../../commentary/source/game.asm#L15798) parallels the story exit. Both lack known callers. The [six constants](../../commentary/source/game.asm#L15802) remain unexplained.
+
+Four bytes remain unclassified. [Airship $25693](../../commentary/source/game.asm#L6042) follows two complete arrays. [Boxing $280DE](../../commentary/source/game.asm#L8241), [boss $2ED00](../../commentary/source/game.asm#L10044) and [loss $3C1B0](../../commentary/source/game.asm#L11004) sit between code paths that bypass them. Reopen if an independent reference or matched routine distinguishes a spare return from a separator. [Evidence and bank contexts](handoff.md).

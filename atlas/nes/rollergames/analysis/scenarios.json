@@ -1,0 +1,188 @@
+{
+  "version": 1,
+  "game": "RollerGames",
+  "round": 1,
+  "recipe": "Replay pass1/actions.jsonl in order from reset. Each line [action,frame after action,effective banks,first 128 RAM bytes in hex]. Action [frames,full P1 buttons separated by spaces or empty for release,trace enabled] or [save/load,name] or [write,decimal RAM address,byte]. Snapshot names are session-local. For branching replay through save then load. See pass1/play.py. Frame budget 30000*(frames+1) operations and 60 seconds except first 20 frames at 1000000 and 30 seconds. Capacity zero, Instruction only, reset before recording. Cumulative aggregate files contain summary and rows [file offset,CPU address,banks,artificial,hits].",
+  "scenarios": [
+    {
+      "milestone": "Startup, opening and team menu",
+      "status": "visited",
+      "observed": "Ultra Games and RollerGames title. Start ignored in mode 11, accepted after mode 1 at frame 808. Stadium, narration and three teams displayed.",
+      "artificial": false,
+      "route": "pass1/actions.jsonl lines 1-23 inclusive",
+      "evidence": "pass1/intro.json",
+      "new_physical_instruction_starts": 2211
+    },
+    {
+      "milestone": "Street stage, pause and resume",
+      "status": "visited",
+      "observed": "Mode 5 at frame 1263. Skating, right movement and A/B tests. Start toggled $25 on and off.",
+      "artificial": false,
+      "route": "pass1/actions.jsonl lines 24-37 inclusive",
+      "evidence": "pass1/natural.json",
+      "new_physical_instruction_starts": 2525
+    },
+    {
+      "milestone": "Stage 6-4",
+      "status": "visited",
+      "observed": "Stage index 11 survived $801C setup. Green factory, pipes and gaps, jump and punches.",
+      "artificial": true,
+      "route": "pass1/actions.jsonl lines 38-47 inclusive",
+      "evidence": "pass1/laststage.json",
+      "new_physical_instruction_starts": 91
+    },
+    {
+      "milestone": "Final stage clear gate",
+      "status": "attempted",
+      "observed": "Mode 9 advanced to 10 and index 12. Factory stayed onscreen with unresolved encounter state.",
+      "artificial": true,
+      "route": "pass1/actions.jsonl lines 48-52 inclusive",
+      "evidence": "pass1/ending.json",
+      "new_physical_instruction_starts": 115
+    },
+    {
+      "milestone": "Ending conversation",
+      "status": "visited",
+      "observed": "The $BB40 dispatcher needs $77/$7B. Terminal index 11 and one tick advanced $19 to 1, showing group portrait. Includes continued gate attempt through step 55.",
+      "artificial": true,
+      "route": "pass1/actions.jsonl lines 53-62 inclusive",
+      "evidence": "pass1/credits.json",
+      "new_physical_instruction_starts": 37
+    },
+    {
+      "milestone": "Ending scroll shortcut",
+      "status": "attempted",
+      "observed": "Skipping directly to $2C=16 yielded corrupted tile data. Further waiting through 69 did not help.",
+      "artificial": true,
+      "route": "pass1/actions.jsonl lines 63-67 inclusive",
+      "evidence": "pass1/roll16.json",
+      "new_physical_instruction_starts": 469
+    },
+    {
+      "milestone": "Stage index 2",
+      "status": "visited",
+      "observed": "Mode 7, city skyline and striped high-speed track, jump and B input. Includes steps 68 and 69 on prior branch.",
+      "artificial": true,
+      "route": "pass1/actions.jsonl lines 68-76 inclusive",
+      "evidence": "pass1/speed.json",
+      "new_physical_instruction_starts": 211
+    },
+    {
+      "milestone": "Stage index 7",
+      "status": "visited",
+      "observed": "Mode 5, waterfall and broken grassy ledges, jump and B input.",
+      "artificial": true,
+      "route": "pass1/actions.jsonl lines 77-83 inclusive",
+      "evidence": "pass1/mid.json",
+      "new_physical_instruction_starts": 32
+    },
+    {
+      "milestone": "Final encounter setup",
+      "status": "visited",
+      "observed": "Mode trigger $75=2 gave $76=1, $77=1, $78=6.",
+      "artificial": true,
+      "route": "pass1/actions.jsonl lines 84-88 inclusive",
+      "evidence": "pass1/boss.json",
+      "new_physical_instruction_starts": 74
+    },
+    {
+      "milestone": "Stage 6-4 enemy wave",
+      "status": "visited",
+      "observed": "Mode 6, two enemies with types 3 and 2 active and player fighting. No claim of final enemy defeat.",
+      "artificial": true,
+      "route": "pass1/actions.jsonl lines 89-92 inclusive",
+      "evidence": "pass1/arena.json",
+      "new_physical_instruction_starts": 582
+    },
+    {
+      "milestone": "Ending parade",
+      "status": "visited",
+      "observed": "Using preceding setup step 15 with $047D=1 fixed the graphics and reached stage 12 road scene with skater and mountain backdrop.",
+      "artificial": true,
+      "route": "pass1/actions.jsonl lines 93-98 inclusive",
+      "evidence": "pass1/roll15.json",
+      "new_physical_instruction_starts": 32
+    },
+    {
+      "milestone": "Later ending animation",
+      "status": "visited",
+      "observed": "Shortened the two counters at $9921, reached step 19 and night road with another skater. Full staff text unverified.",
+      "artificial": true,
+      "route": "pass1/actions.jsonl lines 99-104 inclusive",
+      "evidence": "pass1/staff.json",
+      "new_physical_instruction_starts": 68
+    },
+    {
+      "milestone": "Stage index 4",
+      "status": "visited",
+      "observed": "Mode 5, blue water and stone walls. Encounter setup reached $77=1 with four records.",
+      "artificial": true,
+      "route": "pass1/actions.jsonl lines 105-116 inclusive",
+      "evidence": "pass1/four.json",
+      "new_physical_instruction_starts": 83
+    },
+    {
+      "milestone": "Alternate encounter gate",
+      "status": "attempted",
+      "observed": "Changing $84 after setup advanced $77 to 2. Camera near water, no visible boss in this test.",
+      "artificial": true,
+      "route": "pass1/actions.jsonl lines 117-125 inclusive",
+      "evidence": "pass1/fourarena.json",
+      "new_physical_instruction_starts": 53
+    },
+    {
+      "milestone": "Game over",
+      "status": "visited",
+      "observed": "Mode 8 and one life reached GAME OVER and STAGE 6-4 with score.",
+      "artificial": true,
+      "route": "pass1/actions.jsonl lines 126-131 inclusive",
+      "evidence": "pass1/all.json",
+      "new_physical_instruction_starts": 240
+    },
+    {
+      "milestone": "Continue menu exit",
+      "status": "visited",
+      "observed": "Reached mode 8 step 4, then Down and Start selected exit, mode 1 index 0.",
+      "artificial": true,
+      "route": "pass1/actions.jsonl lines 132-135 inclusive",
+      "evidence": "pass1/complete.json",
+      "new_physical_instruction_starts": 28
+    },
+    {
+      "milestone": "Final camera shortcut",
+      "artificial": true,
+      "status": "attempted",
+      "route": "redirect/r01/visit.py and redirect/r01/plan.md",
+      "observed": "After line 86 advance 28 empty frames, set $84=$FF then two empty frames. Mode 5 step 1 of encounter persisted. See redirect/r01/early.txt.",
+      "evidence": "redirect/r01/early.txt"
+    },
+    {
+      "milestone": "Final actor reveal",
+      "artificial": true,
+      "status": "visited",
+      "route": "redirect/r01/visit.py and redirect/r01/plan.md",
+      "observed": "At f1603 step 6, slot 6 active with type $0C. Direction and action input during reveal. No claim of victory.",
+      "evidence": "redirect/r01/contexts.txt"
+    },
+    {
+      "milestone": "Terminal parade Start gate",
+      "artificial": true,
+      "status": "visited",
+      "route": "redirect/r01/visit.py and redirect/r01/plan.md",
+      "observed": "Accelerated scene 19 reached scene 21. Set scene 23, Start then release reached mode 0 then title mode 1.",
+      "evidence": "redirect/r01/contexts.txt"
+    }
+  ],
+  "unvisited": [
+    {
+      "milestone": "Other individual stage indices 1,3,5,6,8,9,10",
+      "status": "deferred",
+      "reason": "Repeated mechanics. Sampled both speed and street modes, later stages, encounter branches and ending. No outstanding byte has a known dependence on these indices."
+    },
+    {
+      "milestone": "Full boss progression and staff text",
+      "status": "deferred",
+      "reason": "Arena reached with initialized wave and ending animation visited. No supported selector tying a specific later wave or staff step to the four isolated returns. Redirect 01 visited the final actor reveal and terminal Start gate. Full victory and all intervening text remain outside that sample."
+    }
+  ]
+}

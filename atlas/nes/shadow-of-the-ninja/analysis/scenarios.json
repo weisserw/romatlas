@@ -1,0 +1,455 @@
+{
+  "pass_id": "pass-001",
+  "instructions": "See d1/play.py. Sequences in order: tag,frames[,buttons...] replaces port 1 state, other buttons released, port 2 empty. + enables capacity-zero Instruction aggregate trace after trace.clear for that window only. @:hexRAM:hexValue is a one-byte emulator.memory.write before next step. Max 90000000 operations and 180000 ms per step. Restore tagged predecessor before branching. d1/sready and d1/szland are local snapshot exports, other tags reproducible by replay. Each linked trace retains effective banks per fetch. Images d1/<tag>.ppm for selected milestones. Additional counts use unique physical instruction starts first seen in checklist order.",
+  "scenarios": [
+    {
+      "milestone": "Intro and story",
+      "from_snapshot": "power",
+      "sequence": "0,315 1,4 2,80 3,4 4,100 5,5 6,120 7,80 a,+4 b,150 c,+4 d,120 f,+5 g,140 i,+5 j,138 k,+5 l,105 m,+5 n,125 o,+5 q,130",
+      "artificial": false,
+      "status": "visited",
+      "observed": "Initial title and Garuda story. Single-button calls behaved as released throughout, including opening title lockout. q at frame 1648.",
+      "windows": [
+        {
+          "link": "d1/a.json",
+          "unique": 338,
+          "additional": 338
+        },
+        {
+          "link": "d1/c.json",
+          "unique": 1146,
+          "additional": 842
+        },
+        {
+          "link": "d1/f.json",
+          "unique": 823,
+          "additional": 60
+        },
+        {
+          "link": "d1/i.json",
+          "unique": 916,
+          "additional": 151
+        },
+        {
+          "link": "d1/k.json",
+          "unique": 891,
+          "additional": 9
+        },
+        {
+          "link": "d1/m.json",
+          "unique": 1039,
+          "additional": 86
+        },
+        {
+          "link": "d1/o.json",
+          "unique": 877,
+          "additional": 0
+        }
+      ]
+    },
+    {
+      "milestone": "Story neutral branches",
+      "from_snapshot": "g",
+      "sequence": "h,+8",
+      "artificial": false,
+      "status": "visited",
+      "observed": "Neutral probe before returning to g.",
+      "windows": [
+        {
+          "link": "d1/h.json",
+          "unique": 917,
+          "additional": 0
+        }
+      ]
+    },
+    {
+      "milestone": "Story neutral continuation",
+      "from_snapshot": "q",
+      "sequence": "t,+8",
+      "artificial": false,
+      "status": "visited",
+      "observed": "Remained in story before restoring q.",
+      "windows": [
+        {
+          "link": "d1/t.json",
+          "unique": 483,
+          "additional": 18
+        }
+      ]
+    },
+    {
+      "milestone": "Title and character select",
+      "from_snapshot": "q",
+      "sequence": "sk,+6,start title,156 pick,+5,start pick2,80 hero,+5,start ready,155",
+      "artificial": false,
+      "status": "visited",
+      "observed": "Start at pick interrupted the story. One player menu then Hayate and Kaede selection. Clean ready snapshot, $02=$9D, [14,2,10,15].",
+      "windows": [
+        {
+          "link": "d1/sk.json",
+          "unique": 483,
+          "additional": 0
+        },
+        {
+          "link": "d1/pick.json",
+          "unique": 991,
+          "additional": 285
+        },
+        {
+          "link": "d1/hero.json",
+          "unique": 780,
+          "additional": 216
+        }
+      ]
+    },
+    {
+      "milestone": "Character selection controls",
+      "from_snapshot": "ready",
+      "sequence": "hit,+8,a,b,right",
+      "artificial": false,
+      "status": "visited",
+      "observed": "Pad $06=$C1 sampled in select state.",
+      "windows": [
+        {
+          "link": "d1/hit.json",
+          "unique": 395,
+          "additional": 36
+        }
+      ]
+    },
+    {
+      "milestone": "Stage 1-1",
+      "from_snapshot": "ready",
+      "sequence": "go,+6,start fade,42 init,+5 run,110 slash,+8,right,b leap,86,a,right land,+6,b,right jump,+6,right,a move,95,right strike,+7,right,b ride,100,right pause,+5,start wait,12 resume,+6,start chase,125,right,b foe,+6,right,a,b",
+      "artificial": false,
+      "status": "visited",
+      "observed": "Stage card, rain and deck. Movement, jump, attack, pause and resume, enemy contact range.",
+      "windows": [
+        {
+          "link": "d1/go.json",
+          "unique": 826,
+          "additional": 128
+        },
+        {
+          "link": "d1/init.json",
+          "unique": 603,
+          "additional": 10
+        },
+        {
+          "link": "d1/slash.json",
+          "unique": 737,
+          "additional": 18
+        },
+        {
+          "link": "d1/land.json",
+          "unique": 1948,
+          "additional": 998
+        },
+        {
+          "link": "d1/jump.json",
+          "unique": 1839,
+          "additional": 25
+        },
+        {
+          "link": "d1/strike.json",
+          "unique": 2586,
+          "additional": 589
+        },
+        {
+          "link": "d1/pause.json",
+          "unique": 2481,
+          "additional": 579
+        },
+        {
+          "link": "d1/resume.json",
+          "unique": 2792,
+          "additional": 276
+        },
+        {
+          "link": "d1/foe.json",
+          "unique": 2722,
+          "additional": 112
+        }
+      ]
+    },
+    {
+      "milestone": "Middle stage without start",
+      "from_snapshot": "ready",
+      "sequence": "p,@:40:8 inv,@:c0:4 mid,170 midload,+6 midplay,110,right midhit,+6,right,b midwalk,120,right,a midjump,+6,right,a,b",
+      "artificial": true,
+      "status": "attempted",
+      "observed": "Select screen remained. Reloaded ready to confirm with Start.",
+      "windows": [
+        {
+          "link": "d1/midload.json",
+          "unique": 389,
+          "additional": 0
+        },
+        {
+          "link": "d1/midhit.json",
+          "unique": 395,
+          "additional": 0
+        },
+        {
+          "link": "d1/midjump.json",
+          "unique": 395,
+          "additional": 0
+        }
+      ]
+    },
+    {
+      "milestone": "Stage 3-2",
+      "from_snapshot": "ready",
+      "sequence": "p,@:40:8 inv,@:c0:4 mgo,6,start stage,160 mload,+8 mplay,126,right mhit,+6,right,b mwalk,121,right,a mjump,+6,right,a,b",
+      "artificial": true,
+      "status": "visited",
+      "observed": "3-2 stage card, industrial platforms and moving player. $40=8 in mode 0.",
+      "windows": [
+        {
+          "link": "d1/mload.json",
+          "unique": 1129,
+          "additional": 344
+        },
+        {
+          "link": "d1/mhit.json",
+          "unique": 1881,
+          "additional": 103
+        },
+        {
+          "link": "d1/mjump.json",
+          "unique": 2161,
+          "additional": 16
+        }
+      ]
+    },
+    {
+      "milestone": "Stage 5-2",
+      "from_snapshot": "ready",
+      "sequence": "p,@:40:e inv,@:c0:4 zgo,+6,start zfade,42 zinit,+5 zrun,110 zslash,+8,right,b zleap,86,a,right zland,+6,b,right zmove,155,right zj,+6,right,a,b zstrike,150,right,b zb,+7,right,a zfoe,145,right zfight,+7,b zw,292,right,a zm,+6,right,b zx,320,right,b zy,+7,right,b,a",
+      "artificial": true,
+      "status": "visited",
+      "observed": "5-2 stage card and palace. Attack and jump, combat with guards, scroll $37 from $10 to $36.",
+      "windows": [
+        {
+          "link": "d1/zgo.json",
+          "unique": 826,
+          "additional": 0
+        },
+        {
+          "link": "d1/zinit.json",
+          "unique": 603,
+          "additional": 0
+        },
+        {
+          "link": "d1/zslash.json",
+          "unique": 737,
+          "additional": 0
+        },
+        {
+          "link": "d1/zland.json",
+          "unique": 1869,
+          "additional": 16
+        },
+        {
+          "link": "d1/zj.json",
+          "unique": 2823,
+          "additional": 201
+        },
+        {
+          "link": "d1/zb.json",
+          "unique": 3049,
+          "additional": 208
+        },
+        {
+          "link": "d1/zfight.json",
+          "unique": 3412,
+          "additional": 150
+        },
+        {
+          "link": "d1/zm.json",
+          "unique": 3461,
+          "additional": 22
+        },
+        {
+          "link": "d1/zy.json",
+          "unique": 2592,
+          "additional": 67
+        }
+      ]
+    },
+    {
+      "milestone": "Tower transition",
+      "from_snapshot": "zy",
+      "sequence": "p,@:37:40 p,@:36:0 p,@:23:40 p,@:22:0 gate,+8,right,a room,216,right,b rig,+7,right,a,b",
+      "artificial": true,
+      "status": "visited",
+      "observed": "Horizontal threshold at bank 8 $A8AC. Vertical shaft and camera position $5C64.",
+      "windows": [
+        {
+          "link": "d1/gate.json",
+          "unique": 2641,
+          "additional": 388
+        },
+        {
+          "link": "d1/rig.json",
+          "unique": 3177,
+          "additional": 65
+        }
+      ]
+    },
+    {
+      "milestone": "Final boss",
+      "from_snapshot": "rig",
+      "sequence": "p,@:39:1f p,@:38:c0 p,@:25:1f p,@:24:c0 top,+7,right,a throne,136,right,b boss,+8,a,b",
+      "artificial": true,
+      "status": "attempted",
+      "observed": "Near $A91E vertical threshold. Tower with changed platform arrangement. No confirmed boss, likely needs consistent spawn and camera progression.",
+      "windows": [
+        {
+          "link": "d1/top.json",
+          "unique": 3047,
+          "additional": 94
+        },
+        {
+          "link": "d1/boss.json",
+          "unique": 1965,
+          "additional": 17
+        }
+      ]
+    },
+    {
+      "milestone": "Ending cutscene",
+      "from_snapshot": "zland",
+      "sequence": "p,@:40:0 p,@:a9:0 p,@:2:6b ef,+6 ewait,42 ei,+8 efade,90 es,+7,start ec,75",
+      "artificial": true,
+      "status": "visited",
+      "observed": "Mode transition reproduced bank 8 $A95F stores, displayed red ninja portrait cutscene.",
+      "windows": [
+        {
+          "link": "d1/ef.json",
+          "unique": 903,
+          "additional": 0
+        },
+        {
+          "link": "d1/ei.json",
+          "unique": 1363,
+          "additional": 352
+        },
+        {
+          "link": "d1/es.json",
+          "unique": 816,
+          "additional": 17
+        }
+      ]
+    },
+    {
+      "milestone": "Credits interpreter",
+      "from_snapshot": "ec",
+      "sequence": "p,@:2:83 cr,+7 cwait,70 credits,+8,start croll,400 cc,+6",
+      "artificial": true,
+      "status": "attempted",
+      "observed": "Credit stream advanced from $DD95 to $DDD5 in mode $86. Last sampled frame black. Full visible roll and terminal return unconfirmed.",
+      "windows": [
+        {
+          "link": "d1/cr.json",
+          "unique": 663,
+          "additional": 0
+        },
+        {
+          "link": "d1/credits.json",
+          "unique": 838,
+          "additional": 17
+        },
+        {
+          "link": "d1/cc.json",
+          "unique": 459,
+          "additional": 31
+        }
+      ]
+    },
+    {
+      "milestone": "Final encounter setup",
+      "from_snapshot": "d1/szland",
+      "artificial": true,
+      "sequence": "See redirect/r1/test.py test final for exact RAM edits, windows, input and trace flags.",
+      "observed": "Confirmed selector and central/flank writes. Camera drift.",
+      "status": "visited",
+      "evidence": [
+        "redirect/r1/final.json",
+        "redirect/r1/findings.md"
+      ]
+    },
+    {
+      "milestone": "Final encounter controlled camera",
+      "from_snapshot": "d1/szland",
+      "artificial": true,
+      "sequence": "See redirect/r1/bonus.py test lock for exact RAM edits, windows, input and trace flags.",
+      "observed": "Sprite action and actor dispatch, stale background.",
+      "status": "visited",
+      "evidence": [
+        "redirect/r1/lock.json",
+        "redirect/r1/findings.md"
+      ]
+    },
+    {
+      "milestone": "Final phase 15",
+      "from_snapshot": "redirect/r1/beforefinish",
+      "artificial": true,
+      "sequence": "See redirect/r1/finish.py test finish for exact RAM edits, windows, input and trace flags.",
+      "observed": "Reached handler without completing in 137 frames.",
+      "status": "attempted",
+      "evidence": [
+        "redirect/r1/finish.json",
+        "redirect/r1/findings.md"
+      ]
+    },
+    {
+      "milestone": "Final held frame",
+      "from_snapshot": "redirect/r1/beforefinish",
+      "artificial": true,
+      "sequence": "See redirect/r1/held.py test held for exact RAM edits, windows, input and trace flags.",
+      "observed": "Phase 16 and flanks replaced.",
+      "status": "visited",
+      "evidence": [
+        "redirect/r1/held.json",
+        "redirect/r1/findings.md"
+      ]
+    },
+    {
+      "milestone": "Final countdown",
+      "from_snapshot": "redirect/r1/beforeend",
+      "artificial": true,
+      "sequence": "See redirect/r1/held.py test end for exact RAM edits, windows, input and trace flags.",
+      "observed": "Mode 6C then 6D.",
+      "status": "visited",
+      "evidence": [
+        "redirect/r1/end.json",
+        "redirect/r1/findings.md"
+      ]
+    },
+    {
+      "milestone": "Credit upload",
+      "from_snapshot": "redirect/r1/precredit",
+      "artificial": true,
+      "sequence": "See redirect/r1/bonus.py test roll for exact RAM edits, windows, input and trace flags.",
+      "observed": "Upload buffer populated but wrong nametable.",
+      "status": "attempted",
+      "evidence": [
+        "redirect/r1/roll.json",
+        "redirect/r1/findings.md"
+      ]
+    },
+    {
+      "milestone": "Visible staff line",
+      "from_snapshot": "redirect/r1/precredit",
+      "artificial": true,
+      "sequence": "See redirect/r1/credit.py test reveal for exact RAM edits, windows, input and trace flags.",
+      "observed": "STAFF visible with corrected display shadow.",
+      "status": "visited",
+      "evidence": [
+        "redirect/r1/reveal.json",
+        "redirect/r1/findings.md"
+      ]
+    }
+  ]
+}

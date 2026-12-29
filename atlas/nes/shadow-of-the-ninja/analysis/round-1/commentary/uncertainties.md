@@ -1,0 +1,22 @@
+# Commentary uncertainties
+
+Carry forward relevant phase-1 ambiguities as their regions are reviewed.
+
+## Round 1, pass-001
+
+Source references point into [game.asm](source/game.asm). Physical intervals are half-open, in hex, including the header. These are questions for redirect, independent of the structural store. No new execution claims.
+
+* **C1-stub** [18C0D,18C0E), PRG 12 CPU $ABFD. See lines 24263 and 23811. In PRG 14 at $80C8 the wrapper selects MMC3 register seven with $47 and writes $0C, then calls $ABFD at $80D2 before jumping to RestoreActorBanks. Effective [14,12,?,15]. Compare the neighboring bank wrappers and verify the single-byte RTS contract, including the caller's return and bank restore. This supplies a direct call absent from a search restricted to the incoming window.
+* **C1-effect** [09BAE,09BB0), PRG 4 CPU $BB9E. See lines 16460 and 16757. SetUpCenterEffect calls the pair at $B987 with X still the player and Y allocated. Compare SetEffectAngle's facing result and the adjacent alternating masks. PHP and CLC would hit BRK and the fixed IRQ spin. Check the continuation, possible offset mistake and data alignment before inferring either role.
+* **C1-index** [0CFE0,0CFE4), PRG 6 CPU $CFD0. See lines 16832–16875. The current loop consumes a spawn index, template and two words. The jump to ReadSpawnRecord bypasses four apparent INYs. Compare PRG 12 SearchReentryPoints at line 23923 and test whether any supported secondary entry has Y positioned after two fields with four bytes left. The normal scan needs no such bypass.
+* **C1-stack** [1CBF9,1CC06), PRG 14 CPU $8BE9. See line 25941. Trace the apparent three pulls and one push with the fixed stack-page scratch stores and reload. Test the net stack change against nested collision and pickup paths, including the fallthrough that immediately replaces A. Compare the final sixteen-sample magnitude row independently.
+* **C1-push** [1DA6F,1DA71), PRG 14 CPU $9A5F. See line 28279. The earlier TickPlayer path already stores the push to $9F before jumping to ResolveSignedPush at $9A61. Compare callers passing A directly and similar leading-edge collision helpers to test the possible alternate store entry.
+* **C1-axis** [1DF19,1DF1B), PRG 14 CPU $9F09. See lines 28994–29046. Horizontal alignment branches to a decrement of the count initialized to two. The vertical equality branch and movement jump both go to $9F0B after a second apparent DEC $90. Check whether any other path could reduce the count to zero and compare the axis blocks and resulting mode branch as a unit.
+* **C1-exits** PRG 0 [004B1,004B2), [01E87,01E89), PRG 4 [0859C,0859D), [08CE0,08CE1), [0935F,09360), [09B21,09B22), PRG 8 [112D6,112D7), PRG 12 [186D2,186D3), [18B7F,18B82), PRG 14 [1D643,1D644). See the individual Unknown source notes, particularly lines 23161 and 23732. Compare exits in sibling dispatchers and packed contact scans, looking for shared early returns and branch operands straddling a split. Test each independently. PRG 12 $A6C2 resembles a NOP and $AB6F a zero-result exit. Standalone RTS patterns alone cannot establish a handler.
+
+### Gameplay dependencies
+
+* **C1-final** PRG 8 RunStageEvents and CheckFinalEncounter, line 18935, with [14,8,?,15]. The stage 14 descriptor has event pointer $A846. At area $14, file $1086A holds selector four, dispatching to $A93D. In a clean restored stage 14 play snapshot, confirm $02=0 and the loaded event pointer. Test camera $36..$39 = 00 40 00 10, $AE=0 and a nonnegative primary type $0708. Check a short window for $A96C and slot writes $0708=$88, $0798=$4F, $07F8=$64, flanking behaviors $0799=$65 and $079A=$66. Confirm display, object logic and subsequent phases independently. This is a proposed artificial test.
+* **C1-credits** PRG 15 StartCredits and TickCredits, lines 33645 and 33690, with PRG 5 selected at $C000. After the existing ending transition, check the display shadows, camera and $B8 on four-frame intervals through the first tile boundary. Look for text reaching $05B0, then the NMI 64-byte upload and an actual rendered line. A script read alone would not confirm the visuals.
+
+Alternate uses of actor parameters, RAM overlays and some table tails remain uncertain. For example the fan requests seven triples but its isolated data interval holds only six. The final triple would read across the following code boundary. Sound and graphic bank annotations describe known consumers without asserting full internal formats.

@@ -1,0 +1,5 @@
+# pass-002 redirect r2a
+
+Target the six gaps from commentary/progress.md. [Earlier tests](../r1a/results) found no direct or inline calls, and did not distinguish 60 or EA bytes by content. Compare all actual RTS and terminal JMP boundaries with neighboring mapped roles, alignment and bank origins, including the newly accepted SetMirroring. Test plausible encoded targets against real stack-producing sites, bank aliases and inline continuations. Look for an independently supported return, delay, stub family, or data alignment rule that predicts exact boundaries. Stop on nondiscriminating patterns and unconnected coincidences. Reassess gameplay checklist and source uncertainties for alternative concrete opportunities before closing.
+
+Earlier checklist deferred intermediate channels and shop on diminishing structural prospects. Selector shortcuts from paid basketball plus EnterSelectedChannel's 5→EnterShop and 0–4 room gate permit a practical visit. Shop defaults to exit 5. Set ChannelCursor 0 after loading, try A, verify the resulting panel and sample channel 3 gameplay independently after restoring the selector. Do not sweep combinations.

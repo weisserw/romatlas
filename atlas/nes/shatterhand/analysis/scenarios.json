@@ -1,0 +1,371 @@
+[
+ {
+  "id": "natural-boot",
+  "milestone": "Power-on, title, introduction, start-title",
+  "route": "Power on; press Start during the introduction (state 7), then Start on PUSH START",
+  "result": "Opening stage starts with the GO!! brackets",
+  "evidence": [
+   "analysis/evidence/start.png",
+   "analysis/evidence/credits.png",
+   "analysis/tools/scenes.py"
+  ],
+  "status": "visited",
+  "artificial_state": false
+ },
+ {
+  "id": "test-mode",
+  "milestone": "Hidden TEST MODE menu",
+  "route": "On PUSH START (state 5) press A,A,A,A,B,B,B,B,A,B,A,B,A,B,A,B one frame-separated press at a time; the button order is checked by StartTitle",
+  "result": "Menu with BGM TEST, SOUND TEST, BOSS A-F, EXIT",
+  "evidence": [
+   "analysis/evidence/start.png",
+   "analysis/evidence/bosses.png"
+  ],
+  "status": "visited",
+  "artificial_state": false
+ },
+ {
+  "id": "sound-pages",
+  "milestone": "BGM TEST and SOUND TEST",
+  "route": "TEST MODE, Start on item 1 or 2, A to play",
+  "result": "Pages shown and engine requests issued",
+  "evidence": [
+   "analysis/evidence/menus.png"
+  ],
+  "status": "visited",
+  "artificial_state": false
+ },
+ {
+  "id": "all-stage-ids",
+  "milestone": "All twenty stage ids $00-$13 displayed",
+  "route": "scenes: from gameplay set $55=id, $2E=0, $02=$1D (tools/sweep.py)",
+  "result": "Each id loads and reaches normal play state $00",
+  "evidence": [
+   "analysis/evidence/stages.png",
+   "analysis/tools/sweep.py"
+  ],
+  "status": "visited",
+  "artificial_state": true
+ },
+ {
+  "id": "stage-play",
+  "milestone": "Short play in each stage id",
+  "route": "tools/play.py after the warp: move, jump, punch; life refilled through $05C5",
+  "result": "Enemies, projectiles and terrain ran in every stage; levels were sampled, not completed",
+  "evidence": [
+   "analysis/evidence/play.png",
+   "analysis/tools/play.py"
+  ],
+  "status": "visited",
+  "artificial_state": true
+ },
+ {
+  "id": "robots",
+  "milestone": "Eight robots and the merged suit",
+  "route": "scenes.py robots: write each of the 8 letter codes to $05C4; repeat one for the suit",
+  "result": "Types 1-8 appeared; suit form and countdown shown",
+  "evidence": [
+   "analysis/evidence/robots.png"
+  ],
+  "status": "visited",
+  "artificial_state": true
+ },
+ {
+  "id": "pause",
+  "milestone": "Pause page",
+  "route": "Start during play (run from a stage-warp snapshot)",
+  "result": "PAUSE, score and lives shown",
+  "evidence": [
+   "analysis/evidence/menus.png"
+  ],
+  "status": "visited",
+  "artificial_state": true
+ },
+ {
+  "id": "game-over",
+  "milestone": "Death, GAME OVER, continue page",
+  "route": "Set $05C5=0 and $071C=0 in play",
+  "result": "Death sequence, GAME OVER, CONTINUE/END",
+  "evidence": [
+   "analysis/evidence/menus.png"
+  ],
+  "status": "visited",
+  "artificial_state": true
+ },
+ {
+  "id": "ranking",
+  "milestone": "Ranking and name entry",
+  "route": "$02=$0E for BEST 5; $05FE=$FF then $02=$43 for name entry",
+  "result": "Both shown; entry accepted letters. The timed exit from name entry was not waited for",
+  "evidence": [
+   "analysis/evidence/menus.png"
+  ],
+  "status": "visited",
+  "artificial_state": true
+ },
+ {
+  "id": "stage-select",
+  "milestone": "Area selection",
+  "route": "$2D=0,$55=1,$02=$16, move cursor, Start",
+  "result": "Five areas shown, one launched into stage $0A",
+  "evidence": [
+   "analysis/evidence/menus.png"
+  ],
+  "status": "visited",
+  "artificial_state": true
+ },
+ {
+  "id": "final-area-select",
+  "milestone": "Last area offered after five clears",
+  "route": "Same with $2D=$1F",
+  "result": "Cleared monitors empty and the last area (stage $0F) picture shown; launch not waited for",
+  "evidence": [
+   "analysis/evidence/menus.png"
+  ],
+  "status": "visited",
+  "artificial_state": true
+ },
+ {
+  "id": "boss-a",
+  "milestone": "BOSS A (stage $08)",
+  "route": "TEST MODE input, choose the boss; when slot 0 is active set life $06F0=1, place the player beside it and punch (scenes.py bosses)",
+  "result": "single boss; defeated by the game's own hit test. TEST MODE returned afterwards",
+  "evidence": [
+   "analysis/evidence/bosses.png"
+  ],
+  "status": "visited",
+  "artificial_state": true
+ },
+ {
+  "id": "boss-b",
+  "milestone": "BOSS B (stage $0C)",
+  "route": "TEST MODE input, choose the boss; when slot 0 is active set life $06F0=1, place the player beside it and punch (scenes.py bosses)",
+  "result": "pair in the air; one slot carries the life that ended it; defeated by the game's own hit test. TEST MODE returned afterwards",
+  "evidence": [
+   "analysis/evidence/bosses.png"
+  ],
+  "status": "visited",
+  "artificial_state": true
+ },
+ {
+  "id": "boss-c",
+  "milestone": "BOSS C (stage $0D)",
+  "route": "TEST MODE input, choose the boss; when slot 0 is active set life $06F0=1, place the player beside it and punch (scenes.py bosses)",
+  "result": "sword boss; defeated by the game's own hit test. TEST MODE returned afterwards",
+  "evidence": [
+   "analysis/evidence/bosses.png"
+  ],
+  "status": "visited",
+  "artificial_state": true
+ },
+ {
+  "id": "boss-d",
+  "milestone": "BOSS D (stage $0E)",
+  "route": "rt.py bossd: life $06F0=1 and positions edited, punches real",
+  "result": "Twins, then a serpent with life 6, beaten by the game's own hit test. The defeat animation takes about 330 frames, then a 256-frame hold and a fade; TEST MODE returned about 720 frames after the last hit. The earlier watch of about 630 frames was too short.",
+  "evidence": [
+   "analysis/evidence/bossd.png",
+   "analysis/redirect/round-1-integrity/bossd.png"
+  ],
+  "status": "visited",
+  "artificial_state": true
+ },
+ {
+  "id": "boss-e",
+  "milestone": "BOSS E (stage $12)",
+  "route": "TEST MODE input, choose the boss; when slot 0 is active set life $06F0=1, place the player beside it and punch (scenes.py bosses)",
+  "result": "climbing ape-like boss; defeated by the game's own hit test. TEST MODE returned afterwards",
+  "evidence": [
+   "analysis/evidence/bosses.png"
+  ],
+  "status": "visited",
+  "artificial_state": true
+ },
+ {
+  "id": "boss-f",
+  "milestone": "BOSS F (stage $11)",
+  "route": "TEST MODE input, choose the boss; when slot 0 is active set life $06F0=1, place the player beside it and punch (scenes.py bosses)",
+  "result": "flying boss; defeated by the game's own hit test. TEST MODE returned afterwards",
+  "evidence": [
+   "analysis/evidence/bosses.png"
+  ],
+  "status": "visited",
+  "artificial_state": true
+ },
+ {
+  "id": "final-boss",
+  "milestone": "Last boss, stage $13, both forms",
+  "route": "Warp to $13, wait for $58=4, life $06F0=1 and punch; second form (life 224) likewise (scenes.py final)",
+  "result": "First form defeated; second form defeated; game itself entered ending state $4C",
+  "evidence": [
+   "analysis/evidence/final.png"
+  ],
+  "status": "visited",
+  "artificial_state": true
+ },
+ {
+  "id": "ending",
+  "milestone": "Ending scenes and THE END",
+  "route": "Continues from final-boss; also separately $02=$4C",
+  "result": "States $4C-$53, skyline crowd, hero figure, THE END",
+  "evidence": [
+   "analysis/evidence/final.png",
+   "analysis/evidence/ending.png"
+  ],
+  "status": "visited",
+  "artificial_state": true
+ },
+ {
+  "id": "staff-roll",
+  "milestone": "Staff roll and restart",
+  "route": "Follows the $4C warp; restart checked with $02=$22 and 6500+ frames",
+  "result": "Credits run, then the game restarts to the title",
+  "evidence": [
+   "analysis/evidence/ending.png",
+   "analysis/evidence/credits.png"
+  ],
+  "status": "visited",
+  "artificial_state": true
+ },
+ {
+  "id": "ending-name-entry",
+  "milestone": "Ending name entry $55-$5A",
+  "route": "rt.py finale: score $05FD=$02, then $02=$22 (staff roll) or directly $02=$55",
+  "result": "After the staff roll the game itself chose state $55. First place, three characters entered with the pad, states $56, $57, $58, $5A, then the game restarted to the title",
+  "evidence": [
+   "analysis/redirect/round-1-integrity/finale-roll.png",
+   "analysis/redirect/round-1-integrity/name-entry.png"
+  ],
+  "status": "visited",
+  "artificial_state": true
+ },
+ {
+  "id": "bosses-natural",
+  "milestone": "Beat a boss without RAM edits",
+  "route": "fight.py 0 2400: TEST MODE (hidden code, pad only), BOSS A, pad input chosen by a search over emulator snapshots, then replayed in one run from the menu snapshot (fight-0.json)",
+  "result": "Boss A beaten after 1,819 frames with 7 of 8 life left; the game returned to TEST MODE. The toolkit reports artificial = false for the start snapshot and during the replay",
+  "evidence": [
+   "analysis/redirect/round-2-review/fight-0.json",
+   "analysis/redirect/round-2-review/fight-0.png",
+   "analysis/redirect/round-2-review/fight-0.txt",
+   "analysis/redirect/round-2-review/flag.txt"
+  ],
+  "status": "visited",
+  "artificial_state": false
+ },
+ {
+  "id": "purchases",
+  "milestone": "Gold purchases on platforms",
+  "route": "rt.py shops: stage $00, start position and camera set at state $3E, gold set to 250, hold Down",
+  "result": "Power punches 10 gold, life refilled from 2 to 8 for 30 in all, extra life 200; shop tiles visible and used up. The stage-specific item was tried in stage $07 at a wrong column and not bought in round 1; see special-shop",
+  "evidence": [
+   "analysis/redirect/round-1-integrity/shops.png"
+  ],
+  "status": "visited",
+  "artificial_state": true
+ },
+ {
+  "id": "gravity",
+  "milestone": "Reversed-gravity rooms",
+  "route": "rt.py hall: stage $07 start moved to room $66; rt.py flip: BOSS B from TEST MODE with pad input only",
+  "result": "A jump held to its limit turned gravity ($05CB=$80), the player walked on the ceiling and jumped back, in both rooms",
+  "evidence": [
+   "analysis/redirect/round-1-integrity/hall.png",
+   "analysis/redirect/round-1-integrity/flip.png"
+  ],
+  "status": "visited",
+  "artificial_state": true
+ },
+ {
+  "id": "stage-clear-flow",
+  "milestone": "Opening stage completed through the normal stage-clear flow",
+  "route": "rt.py clear: start moved to exit room $7C, player set on column $CB; the game warps to stage $08; boss life 1, real punches",
+  "result": "Warp, boss A, fade, AREA A CLEARED page with tally, then STAGE SELECT with five areas; the game set every state itself",
+  "evidence": [
+   "analysis/redirect/round-1-integrity/clear.png"
+  ],
+  "status": "visited",
+  "artificial_state": true
+ },
+ {
+  "id": "test-mode-sounds",
+  "milestone": "Effects $15, $17 and BGM $0B",
+  "route": "rt.py sounds: TEST MODE pages, pad input only",
+  "result": "Engine sequence pointers moved to the streams of all three",
+  "evidence": [
+   "analysis/redirect/round-1-integrity/rt.py"
+  ],
+  "status": "visited",
+  "artificial_state": false
+ },
+ {
+  "id": "special-shop",
+  "milestone": "Stage-specific shop tile",
+  "route": "rt2.py special_shop: stage $07, start position $8900,$6500 and camera set at state $3E, gold 250, life 2, hold Down",
+  "result": "Bought: 30 gold, life refilled from 2 to 8. The tile looks like a plain pillar top (metatile $68 shown as $6A) at column $88, row $67. A panel appears after the purchase",
+  "evidence": [
+   "analysis/redirect/round-2-review/special-shop.png",
+   "analysis/redirect/round-2-review/special-shop.txt"
+  ],
+  "status": "visited",
+  "artificial_state": true
+ },
+ {
+  "id": "slot-exhaustion",
+  "milestone": "All sixteen shot slots busy (embers, boss D)",
+  "route": "rt2.py ember_slots and bossd_slots: ShotType slots filled at the moment of the call",
+  "result": "Both hang the game, as read from the code. Artificial: at most 5 slots were busy in the natural samples",
+  "evidence": [
+   "analysis/redirect/round-2-review/ember-slots.txt",
+   "analysis/redirect/round-2-review/bossd-slots.txt",
+   "analysis/redirect/round-2-review/ember-peak.txt",
+   "analysis/redirect/round-2-review/bossd-peak.txt"
+  ],
+  "status": "visited",
+  "artificial_state": true
+ },
+ {
+  "id": "game-over-continue",
+  "milestone": "Continue after GAME OVER",
+  "route": "rt2.py states: life 0 and lives 0, then Start on the continue page",
+  "result": "States $14, $15, $47, $19, $1D, $3E, $3F, $00: the stage starts again. State $12 appears only after Start on the title",
+  "evidence": [
+   "analysis/redirect/round-2-review/states.txt"
+  ],
+  "status": "visited",
+  "artificial_state": true
+ },
+ {
+  "id": "level-natural",
+  "milestone": "Finish a whole level without RAM edits",
+  "route": "Scripted or searched pad input from the title",
+  "result": "Not attempted. The boss search needed about nine minutes for 30 seconds of play in one room; a level is far longer and has several routes. All its systems were already seen with edits, so no map gain is expected",
+  "evidence": [],
+  "status": "deferred: high cost, no expected map gain",
+  "artificial_state": false
+ },
+ {
+  "id": "last-area-picture",
+  "milestone": "Area selection page with the last area's picture",
+  "route": "Snapshot stage00; $2D = $1F, $55 = 1, GameState = $16; 400 frames, then Start",
+  "result": "The heading reads STAGE SELECT; the picture of the last area fills the panels one by one from CHR bank $5E",
+  "evidence": [
+   "analysis/disassembly/round-3-sync/lastarea.py",
+   "analysis/disassembly/round-3-sync/lastarea.png"
+  ],
+  "status": "visited",
+  "artificial_state": true
+ },
+ {
+  "id": "ending-scenes-chr",
+  "milestone": "Ending scenes with their CHR banks",
+  "route": "Snapshot stage00; GameState = $4C; no input for about 1,200 frames",
+  "result": "Skyline with the setting sun (bank $18), cheering crowd and fire (banks $1A/$1E), standing hero (banks $1C/$1D)",
+  "evidence": [
+   "analysis/disassembly/round-3-chr/ending.py",
+   "analysis/disassembly/round-3-chr/scenes.png"
+  ],
+  "status": "visited",
+  "artificial_state": true
+ }
+]

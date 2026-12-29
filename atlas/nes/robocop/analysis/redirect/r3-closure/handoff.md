@@ -1,0 +1,5 @@
+# Redirect 003 · terminal closure
+
+[Pass-003 disassembly](../../d3/handoff.md) accounts for 262,160 bytes with zero unknowns under the four-byte exception. [Commentary](../../c3/handoff.md) completed current readability with no new structural leads. [Ledger](../../leads.json) has five verified, four blocked and zero ready. No new proposals or further disassembly round. Final editorial acceptance remains separate.
+
+The [prior rejection review](../r2-transfers/handoff.md#rejection-review) still applies. Its [transfer and alignment checks](../r2-transfers/evidence.txt) exclude the tested dispatch routes and show mixed entry parity. They cannot distinguish a spare RTS from a sprite trailer at file $D51E or separators at $14DC2, $16BA6 and $1C574. The four one-byte Manual Data decisions supply no new layout, consumer or execution evidence. The [interpretations](../../../commentary/uncertainties.md) remain blocked pending such evidence. [Scenarios](../../scenarios.json) already cover the terminal loop and final message. No experiments or changes to source, map or state. 21 GiB free, D1 scratch 4 KiB, no new scratch. No new [toolkit issues](../../toolkit-issues.md).

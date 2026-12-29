@@ -1,0 +1,5 @@
+# Redirect 002 — incomplete
+
+Input [verified pass-002](pass-002-verification.json) map SHA-256 849b8df1f6b985f19dc7f337aea188de54e35f4e73c003709e269c7d783fb82f and [commentary 002](commentary-002-handoff.md). [Leads](leads.json) R1-PAGES, R1-AUDIO, R1-FIXED, R1-STRIDES, R1-ROUTINES and R1-FIELDS remain verified. No IDs added, updated or ready. Zero bytes proposed or newly accepted. [Counts](pass-002-counts.md) remain 64,172 code, 329,040 data, 20 unknown. No new execution, inputs or edits to ROM, map, state or source. No toolkit issues found, see [report](toolkit-issues.md).
+
+[Rejection review](redirect/r2-a/review.md) and [exact 19-interval ledger](redirect/r2-a/results.txt) for coordinator inspection. Post-transfer controls, split vectors, inline continuations, alternative data boundaries and wider indexed lookback leave return stubs versus spare bytes unresolved. The grid pair has no independent alignment convention. Completed progression review. No useful revised test identified. Reopen for a distinguishing entry, data extent or independent structural convention, without requiring natural use. Editorial audit remains pending.

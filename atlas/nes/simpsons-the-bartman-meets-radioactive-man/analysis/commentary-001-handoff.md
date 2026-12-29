@@ -1,0 +1,5 @@
+# Commentary 001 handoff
+
+Current classified source readability completed for verified pass-001. Map and state unchanged. Structural classification remains incomplete at 360,305 of 393,232 bytes. All classified code and data plus 191 unknown intervals are documented in [local source](../commentary/source/game.asm), [reading copy](../commentary/reading-after.asm) and [review inventory](../commentary/review.json). No pending classified ranges. Original editorial audit remains pending. [Progress](../commentary/progress.md) records scope and exact verification. [Verification](commentary-001-verification.json) confirms byte-identical rebuild. No lead IDs received or issued. No toolkit issues found in this phase, see [report](toolkit-issues.md).
+
+For redirect, [questions and unresolved meanings](../commentary/uncertainties.md) includes the fixed player-hit command list, alternate allocation, object strides and selectors, audio records, mixed callbacks and the conditional mapped arena setup. Retain pass-001 unknown intervals and the previous scenario distinctions. No unsupported gameplay win or classification claim.

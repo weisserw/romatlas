@@ -1,0 +1,314 @@
+[
+ {
+  "id": "G01",
+  "milestone": "Title, attract loop",
+  "status": "visited",
+  "reachability": "natural",
+  "route": "No input; $069C steps the demo modes 3,7,6,2",
+  "observed_result": "Pinball, Thunder, Hockey and Attack demos seen; loop stopped before the last two",
+  "evidence": [
+   "analysis/evidence-round-1/demo.png",
+   "analysis/exec-coverage.json"
+  ]
+ },
+ {
+  "id": "G02",
+  "milestone": "Mode menu, submenus, character and match-length select",
+  "status": "visited",
+  "reachability": "natural",
+  "route": "Boot, about 400 frames, Start (skips intro), 60 frames, Start (scratch/menu.py, saved as scratch/menu.snap). D-pad and Start",
+  "observed_result": "All panels and both submenus",
+  "evidence": [
+   "analysis/evidence-round-1/battle.png",
+   "analysis/evidence-round-1/sports.png",
+   "analysis/exec-coverage.json"
+  ]
+ },
+ {
+  "id": "G03",
+  "milestone": "Pinball 1P",
+  "status": "visited",
+  "reachability": "natural",
+  "route": "Menu, Start, Start; plunger Down then release (scratch/pin.py)",
+  "observed_result": "Balls played and lost, scoring",
+  "evidence": [
+   "analysis/evidence-round-1/sw_pin.png",
+   "analysis/exec-coverage.json"
+  ]
+ },
+ {
+  "id": "G04",
+  "milestone": "Pinball bonus room, indices 0-4",
+  "status": "visited",
+  "reachability": "artificial",
+  "route": "From scratch/pin.snap in play write $0400=1; later $0670=1..4, then $044B=1 (scratch/s1.py bonus)",
+  "observed_result": "Mode 4 entered, enemies hit, returned to mode 3",
+  "evidence": [
+   "analysis/evidence-round-1/bonus.png",
+   "analysis/evidence-round-1/sw_bonus.png",
+   "analysis/exec-coverage.json"
+  ]
+ },
+ {
+  "id": "G05",
+  "milestone": "Pinball game over, top-10 page, Continued/End",
+  "status": "visited",
+  "reachability": "artificial",
+  "route": "In play write $03D1=1,$04A7..=0 9 8 7 6 5 4 0,$044B=2 (scratch/s1.py over)",
+  "observed_result": "Score listed first, then Continued/End",
+  "evidence": [
+   "analysis/evidence-round-1/over.png",
+   "analysis/exec-coverage.json"
+  ],
+  "redirect_note": "Later reached without patches in a two-player game, see G20"
+ },
+ {
+  "id": "G06",
+  "milestone": "Nine ball: range, odds, bet, launch",
+  "status": "visited",
+  "reachability": "natural",
+  "route": "Menu right x4, Start, Start; Up stops the odds then bets; A; plunger (scratch/s5.py nine3)",
+  "observed_result": "Balls launched and landed; 9 down to 6 balls",
+  "evidence": [
+   "analysis/evidence-round-1/nine.png",
+   "analysis/exec-coverage.json"
+  ]
+ },
+ {
+  "id": "G07",
+  "milestone": "Nine ball win and loss pages",
+  "status": "visited",
+  "reachability": "artificial",
+  "route": "From scratch/nine.snap write $03D1=1,$0678=4,$04A7..=9500 or 1500 until $0678=5 (scratch/s6.py res)",
+  "observed_result": "CONGRATULATIONS page with keyword; SORRY page",
+  "evidence": [
+   "analysis/evidence-round-1/res1.png",
+   "analysis/evidence-round-1/res0.png",
+   "analysis/exec-coverage.json"
+  ]
+ },
+ {
+  "id": "G08",
+  "milestone": "Bomber: play, set and match end",
+  "status": "visited",
+  "reachability": "natural play; artificial match end",
+  "route": "Menu route to the table, then From the match in play with $044B=0,$0444=0,$B8=0 write $0473=2,$04A4=1,$0471=0,$067C=$3E,$044B=1 (scratch/s2.py bwin). ",
+  "observed_result": "one win-shortcut attempt scored for the opponent (side flag $0472 set); set and match flow otherwise seen",
+  "evidence": [
+   "analysis/evidence-round-1/bomber.png",
+   "analysis/exec-coverage.json"
+  ],
+  "redirect_note": "Player 1 later won a whole Bomber match without patches, see G18"
+ },
+ {
+  "id": "G09",
+  "milestone": "Thunder: play, set and match end",
+  "status": "visited",
+  "reachability": "natural play; artificial match end",
+  "route": "Menu route to the table, then From the match in play with $044B=0,$0444=0,$B8=0 write $0473=2,$04A4=1,$0471=0,$067C=$3E,$044B=1 (scratch/s2.py bwin). ",
+  "observed_result": "3-0, WIN page, newspaper with all opponents crossed off, Continued",
+  "evidence": [
+   "analysis/evidence-round-1/thunder.png",
+   "analysis/exec-coverage.json"
+  ]
+ },
+ {
+  "id": "G10",
+  "milestone": "Attack: play, set and match end",
+  "status": "visited",
+  "reachability": "natural play; artificial match end",
+  "route": "Menu route to the table, then From the match in play with $044B=0,$0444=0,$B8=0 write $0473=2,$04A4=1,$0471=0,$067C=$3E,$044B=1 (scratch/s2.py bwin). ",
+  "observed_result": "3-0 set and match flow",
+  "evidence": [
+   "analysis/evidence-round-1/attack.png",
+   "analysis/exec-coverage.json"
+  ]
+ },
+ {
+  "id": "G11",
+  "milestone": "Soccer: play, set and match end",
+  "status": "visited",
+  "reachability": "natural play; artificial match end",
+  "route": "Menu route to the table, then From the match in play with $044B=0,$0444=0,$B8=0 write $0473=2,$04A4=1,$0471=0,$067C=$3E,$044B=1 (scratch/s2.py bwin). ",
+  "observed_result": "3-0 set and match flow",
+  "evidence": [
+   "analysis/evidence-round-1/soccer.png",
+   "analysis/exec-coverage.json"
+  ]
+ },
+ {
+  "id": "G12",
+  "milestone": "Ice hockey: play, set and match end",
+  "status": "visited",
+  "reachability": "natural play; artificial match end",
+  "route": "Menu route to the table, then From the match in play with $044B=0,$0444=0,$B8=0 write $0473=2,$04A4=1,$0471=0,$067C=$3E,$044B=1 (scratch/s2.py bwin). ",
+  "observed_result": "3-0, WIN page, newspaper with all opponents crossed off, Continued",
+  "evidence": [
+   "analysis/evidence-round-1/hockey.png",
+   "analysis/exec-coverage.json"
+  ]
+ },
+ {
+  "id": "G13",
+  "milestone": "Title keywords",
+  "status": "visited",
+  "reachability": "natural",
+  "route": "Controller-2 sequences 0, 2 and 6 on PUSH START BUTTON (scratch/s4.py cheat)",
+  "observed_result": "$0675=0,2,6; index 2 gave 5 pinball balls",
+  "evidence": [
+   "analysis/evidence-round-1/cheat.png",
+   "analysis/exec-coverage.json"
+  ]
+ },
+ {
+  "id": "G14",
+  "milestone": "Unused score registration screen",
+  "status": "visited",
+  "reachability": "artificial",
+  "route": "Menu snapshot, step one operation, set PC=$C16D (scratch/s6.py reg)",
+  "observed_result": "HI-SCORE and WHAT IS YOUR NAME? prompts drawn over the menu tiles; code ran",
+  "evidence": [
+   "analysis/evidence-round-1/reg.png",
+   "analysis/exec-coverage.json"
+  ]
+ },
+ {
+  "id": "G15",
+  "milestone": "Ball-teleport sweeps of six tables and the bonus room",
+  "status": "visited",
+  "reachability": "artificial",
+  "route": "$B3-$B5 and $C1-$C4 patched on a grid (scratch/s4.py)",
+  "observed_result": "Tile and object responses sampled",
+  "evidence": [
+   "analysis/evidence-round-1/sw_pin.png",
+   "analysis/evidence-round-1/sw_attack.png",
+   "analysis/evidence-round-1/sw_bonus.png",
+   "analysis/exec-coverage.json"
+  ]
+ },
+ {
+  "id": "G16",
+  "milestone": "Dedicated ending or credits",
+  "status": "unavailable",
+  "reachability": "n/a",
+  "route": "Static search of screen records and text; terminal pages of every mode",
+  "observed_result": "None found",
+  "evidence": [
+   "analysis/evidence-round-1/over.png",
+   "analysis/evidence-round-1/res1.png",
+   "analysis/evidence-round-1/thunder.png",
+   "analysis/exec-coverage.json"
+  ]
+ },
+ {
+  "id": "G17",
+  "milestone": "2P-4P pinball, 2P versus, WATCH from the menu, 5/7-set matches",
+  "status": "visited",
+  "reachability": "natural",
+  "route": "Menu route known",
+  "observed_result": "Covered by G18-G22",
+  "evidence": [
+   "analysis/redirect/r1-a/result.md"
+  ]
+ },
+ {
+  "id": "G18",
+  "milestone": "Bomber, one player against the CPU, full match won",
+  "status": "visited",
+  "reachability": "natural",
+  "route": "Menu, battle, 1P, Bomber, 3 sets; bot in scratch/x6.py (m1)",
+  "observed_result": "Won 2-1 in sets (3-0, 0-3, 3-2); newspaper page marks Billy, then Continued/End",
+  "evidence": [
+   "analysis/redirect/r1-a/evidence/r1_match_bomber_0_0.png"
+  ]
+ },
+ {
+  "id": "G19",
+  "milestone": "Bomber, two players, 5-set match to the end",
+  "status": "visited",
+  "reachability": "natural",
+  "route": "As G18 with 2P and the second row; pad 2 only used the plunger (m2)",
+  "observed_result": "Ended after three sets won; no newspaper page, straight to Continued/End",
+  "evidence": [
+   "analysis/redirect/r1-a/evidence/r1_match_bomber_1_1.png"
+  ]
+ },
+ {
+  "id": "G20",
+  "milestone": "Pinball with 2 and 4 players",
+  "status": "visited",
+  "reachability": "natural",
+  "route": "Menu right once or three times (scratch/x8.py pin2, x5.py multi)",
+  "observed_result": "Turns rotate after each ball; the two-player game ran to game over, status page and top-10 page. Four-player game followed for one full rotation",
+  "evidence": [
+   "analysis/redirect/r1-a/evidence/r1_pin2.png"
+  ]
+ },
+ {
+  "id": "G21",
+  "milestone": "WATCH from the menu",
+  "status": "visited",
+  "reachability": "natural",
+  "route": "Battle, right twice, Start (x5.py watch, x6.py m3)",
+  "observed_result": "cpu_control 2; both sides played with both pads idle; Thunder set 1 completed and set 2 started",
+  "evidence": [
+   "analysis/redirect/r1-a/evidence/r1_watch.png"
+  ]
+ },
+ {
+  "id": "G22",
+  "milestone": "Ice hockey, two players, 7-set match",
+  "status": "visited",
+  "reachability": "natural",
+  "route": "Battle, right four times, second table, third row (m7)",
+  "observed_result": "cpu_control 1, seven sets selected; two sets completed, third started; stopped by the 20,000 frame limit",
+  "evidence": [
+   "analysis/redirect/r1-a/logs/r1_match2.log"
+  ]
+ },
+ {
+  "id": "G23",
+  "milestone": "Keyword effects 0, 1, 2, 4, 5 and 3",
+  "status": "visited",
+  "reachability": "natural entry for 0, 1, 4 and 5; index 3 patched ($0675)",
+  "route": "scratch/x7.py, x8.py k3b",
+  "observed_result": "See gameplay.md",
+  "evidence": [
+   "analysis/redirect/r1-a/result.md"
+  ]
+ },
+ {
+  "id": "G24",
+  "milestone": "Hidden-flipper items (Bomber window 3, pinball wheel 11)",
+  "status": "visited",
+  "reachability": "artificial",
+  "route": "RAM stores of the two item handlers applied by hand (x3.py, x4.py)",
+  "observed_result": "Flippers become invisible; ball motion unchanged with the random state held equal",
+  "evidence": [
+   "analysis/redirect/r1-a/evidence/r1_recolour_r1_bomber_469.png",
+   "analysis/redirect/r1-a/evidence/r1_recolour_pin_467.png"
+  ]
+ },
+ {
+  "id": "G25",
+  "milestone": "Bonus room: enemy awards and wave 1 flight",
+  "status": "visited",
+  "reachability": "artificial",
+  "route": "$0400=1 to enter, ball placed above enemies, $0321 patched (x2.py, x3.py)",
+  "observed_result": "1,000 then 3,000 for each of three enemies; script directions 8-10 executed",
+  "evidence": [
+   "analysis/redirect/r1-a/evidence/r1_bonus.png"
+  ]
+ },
+ {
+  "id": "G26",
+  "milestone": "Ice hockey, 7-set match end",
+  "status": "visited",
+  "reachability": "artificial score, natural menu route and final goal",
+  "route": "As G22, then write $04A3=3, $04A4=3,0, $0473=3,3,3,2, $047A=0,0,0,2; launch with both pads, press Start on result pages (scratch/r2_hockey.py)",
+  "observed_result": "One goal closed set 4, $04A4 became 4 and no fifth set started; the game returned to character selection",
+  "evidence": [
+   "analysis/evidence-round-2/r2_hockey_end.png"
+  ]
+ }
+]
