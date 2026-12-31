@@ -1,0 +1,3 @@
+# Round 2 redirect, pass-002
+
+No outstanding structural rejection. Compare the updated intervals with primary round-one observations and the latest source. Inspect dispatch and uncertain behavior, including the prior [frame-mask question](../r1-motion-colors/handoff.md). The new useful constraint is the separate contact word for type ten identified in the commented source. Check whether that path bypasses the first comparison and whether any actual player script and heavy pose pair has both nonzero contact widths and a nonzero hit mask. Follow the stun handler if so. Stop at incompatible gates or return to known actions. Check the NMI vector writers, unchecked clone and general source coverage for contradictory boundaries. No repeat gameplay or forced entry.

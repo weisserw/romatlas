@@ -1,0 +1,8 @@
+# Round 2 uncertainties
+
+[Eight physical gaps](../analysis/r2-unknown.json) still total 15 bytes. The [residual review](../analysis/redirect/round1/review.md#residual-review-and-progression) already checked neighboring transfers, duplicate boundaries and vector contracts. No new structural lead emerged.
+
+* File $1EE2, $D705, $D93A, $D95A–5B, $1FE7E and $1FE9E–9F resemble returns. A separate caller or indexed read could distinguish stubs from surplus storage. [ExitBossEncounter](source/game.asm#L5924) spins until the interrupt discards the stack. The [width base](source/game.asm#L6392) has no demonstrated read for inactive type zero.
+* File [$1C0B9,$1C0BE) could add [nine cycles](source/game.asm#L10760), but known callers skip the prefix. File [$1C1E4,$1C1E6) lacks a [supported interrupt entry](source/game.asm#L10966). Revisit for a concrete timing target or alternate frame producer.
+
+The [type 20 alias](source/game.asm#L7375) addresses a list. No supported token walk starts there. Neither indirect command at [the unusual read/write pair](source/game.asm#L5094) occurs in the 791 aligned tokens. Their purpose remains open. The fixed copies assume [6,7,14,15] for lower calls, with no demonstrated entry. Row targets establish capacity without proving every width is selected. The [empty-health call](source/game.asm#L10487) enters pair-five steering with zero and carry set. Which scratch value reaches it can depend on earlier motion. Modes seven and eight still lack established selectors. Precise resource subranges and original game meanings remain uncertain for some track, animation, spawn and terrain groups.

@@ -1,0 +1,7 @@
+# Final editorial review of pass-001
+
+Reviewed the full inventory and retained prior stage review where evidence held. Checked symbol definitions for address suffixes and scanned instruction operands for bare memory addresses. The longest stretches between explanations were unrolled mask and tile operations. The comments at the start of each repeated pattern describe the plane combination and strided output. No further naming or explanation gaps identified.
+
+In the [reading copy](reading-after.asm), EffectPacket separates command tokens from volume and timer bits. DispatchSound documents the unchecked 24-word domain. UpdateCenterBoss separates health flags from depth clipping, horizontal tracking, animation and shot timing. LoadRoom and ReadRoomFields explain page selection, mask-dependent cursor advance and the transition from cell updates to tile allocation. TransferColumn connects the strided work area to the PPU writes.
+
+[Redirect](../analysis/redirect/r1-check/review.md) resolved the auxiliary count question for the full directory and bonus. Updated RoomRecords and RoomLists with that finding and the room 115 exception. Four bytes after its destination have uncertain purpose. No source lines moved. The [interpretation limits](uncertainties.md) still apply to peripheral behavior, actor identities and unused-looking records. The pad route and assisted name entry were tested after the commentary handoff.

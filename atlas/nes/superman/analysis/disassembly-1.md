@@ -1,0 +1,7 @@
+# Round 1 disassembly · incomplete
+
+ROM classification: 97.72% (256185 / 262160 bytes classified; 5975 bytes unknown).
+
+Initialized empty [state](state.json) → verified raw [baseline](baseline-verification.json) → 794 map annotations, map.validate, map.save, [current export](../maps/current.json), [pass-001](../maps/pass-001.json), [source](../generated/pass-001/game.asm) and [byte-identical verification](pass-001-verification.json). ROM SHA-256 70a5fd4daea08f463ef772a5d63fe537d5242077120f1c302972c86c73eea2e5 unchanged. Map SHA-256 8b5f2efe26f0e1ada0ddb2b7985617338c733fd1426403f7bf6c13a728ec62f1. Internal unique code 24983 (7873 observed including artificial routes, 17110 static), other 231202 (86827 Data, 138513 Image, 5862 Text). No incoming or ready redirect leads. D1-vector, D1-flow and D1-play verified. [Per-bank counts, evidence and five residual intervals](investigation.md#round-1-disassembly--pass-001). D1-remnant, D1-OAM, D1-tail and D1-return need independent structural investigation after commentary.
+
+[Routes and snapshots](scenarios.json) and [gameplay notes](gameplay.md) cover title, password, first office, city map, artificial chapter 3/5 initialization, four late areas, combat, power menu, loss and ending. No claim of natural completion, exact boss selection or separate credits. All classified material awaits commentary. No toolkit issues found ([report](toolkit-issues.md)). Handoff disk check 20 GiB free. Selected saves in d1/snapshots, other exploratory saves only in scratch.

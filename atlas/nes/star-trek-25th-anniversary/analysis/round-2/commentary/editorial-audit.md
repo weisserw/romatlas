@@ -1,0 +1,12 @@
+# Final editorial review of pass-002
+
+The current map, analysis state and both frozen comparison files agree at 80571c80. Retained the reviewed scaffold and units, including split records and alternate entries inside instructions. The [prior reading checks](progress.md) cover the unchanged dependencies. No classified source remains pending.
+
+- Checked assembly and include definitions for numeric addresses, embedded offsets and suffixes. Bank and record ordinals such as ChrPatterns16 identify actual resources. Checked references to named routines in comments and uses of include symbols. The remaining literal absolute BIT operands encode alternate instructions. For example, game.asm lines 45777–45807 explain which paths load panel offsets and which skip them.
+- Found eight literal button masks after a no-input branch. Applied PadLeft, PadStart and PadRight consistently in combat, encounter, crew and keyboard polling. At lines 29703–29763 the horizontal choices wrap modulo four and the vertical choices advance by two. Both routes redraw the selection.
+- Checked long stretches of the expanded listing. The three large sprite exchanges beginning at line 10929 share a documented four-field swap and advance inward by one sprite per pair. Added stage notes at game.asm lines 15211 and 15219 for the transition from the timed grid through the shake to a new drawing origin. Lines 31679–31715 now connect the second nametable copy to the six pattern selections and completion wait. The slice producer at 31852–31919 advances both offsets by 64 and waits before reusing the buffer.
+- Inspected inventory entries without separate units. These cover generic resources, padding and unresolved boundaries. The 32 ranges described as containing the relative loop byte pair all contain it. Precise stream subdivisions remain uncertain. The panel directory at game.asm lines 9762–9772 ends after 38 words. The following byte has no independently supported role. The same structural uncertainty persists at seven other offsets, detailed in the [accepted r2a review](../analysis/redirect/r2a/report.md).
+
+Editorial acceptance covers 70,283 code bytes and 454,013 classified non-code bytes. The eight unresolved single bytes retain local notes and their original Unknown status. Whole-ROM classification remains incomplete.
+
+The [final audit](audit.json) accepted all 1,796 regions and 2,305 units, rebuilt the original ROM byte for byte and refreshed the reading copy.

@@ -1,0 +1,5 @@
+# Round 1 commentary handoff
+
+Input pass-001 and p1/handoff.md. No lead IDs received, closed or added. All 739 regions and 467 named units reviewed. No new structural conflict identified while checking branch destinations, PRG views, data consumers and copies. Inventory split across 863 source records. Unknown complement empty. Baseline, state and checkpoint SHA-256 296eac882b78bf84af82feb051d3516a74eacab15789b02aa1dcc8add8fcc415.
+
+[Progress and representative lines](../../commentary/progress.md), [source](../../commentary/source/game.asm), [reading copy](../../commentary/reading-after.asm), [review](../../commentary/review.json), [remaining semantic uncertainty](../../commentary/uncertainties.md), [byte-identical verification](../../commentary/verification.json). Fixed pair copies, the flight suffix and conditional entries remain static where indicated. Some display choices, transient flags and exact progression routes remain uncertain. No toolkit issues found. Coordinator retains independent review and final acceptance. Do not rerun the historical editing recipe over later work.

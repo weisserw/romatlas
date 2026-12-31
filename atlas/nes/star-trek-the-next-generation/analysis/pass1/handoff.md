@@ -1,0 +1,45 @@
+## Round 1 disassembly · pass-001 · incomplete
+
+ROM classification: 100.00% (131084 / 131088 bytes classified; 4 bytes unknown).
+| Physical section | Code | Data incl. text and padding | Unknown | Observed code bytes |
+|---|---:|---:|---:|---:|
+| Header | 0 | 16 | 0 | 0 |
+| 0 | 3600 | 4591 | 1 | 1090 |
+| 1 | 2854 | 5338 | 0 | 0 |
+| 2 | 0 | 8192 | 0 | 0 |
+| 3 | 3362 | 4830 | 0 | 677 |
+| 4 | 0 | 8192 | 0 | 0 |
+| 5 | 4 | 8188 | 0 | 0 |
+| 6 | 485 | 7707 | 0 | 216 |
+| 7 | 1490 | 6702 | 0 | 725 |
+| 8 | 0 | 8192 | 0 | 0 |
+| 9 | 2471 | 5720 | 1 | 0 |
+| 10 | 3208 | 4984 | 0 | 1512 |
+| 11 | 1602 | 6590 | 0 | 530 |
+| 12 | 0 | 8192 | 0 | 0 |
+| 13 | 1470 | 6722 | 0 | 327 |
+| 14 | 7700 | 490 | 2 | 4146 |
+| 15 | 4610 | 3582 | 0 | 1872 |
+| All | 32856 | 98228 | 4 | 11095 |
+
+892 annotations, 892 with evidence, 52 named.
+Unknown physical offsets are $0195B, $13D78, $1C38C, $1D278.
+
+Byte-identical baseline and [pass-001](pass-001-verification.json). Internal validation passed, [export](../maps/pass-001.json) validated and generated [source](../generated/pass-001/game.asm) verified. Map SHA-256 d6d1e490130f695677785e4fcfce6c5420972eac2ce8b84e6cb644b0d89dc456. State saved with map.save. Counts from [internal state](state.json) via [metrics](pass1/metrics.py). No incoming lead IDs. No prior rejected leads to retry. [Toolkit report](toolkit-issues.md) — no toolkit issues found. Editorial review pending.
+
+### Evidence and reachability
+
+* Physical offsets include the 16-byte header. Page n maps effective 8 KiB slots [2n,2n+1,14,15]. Fixed code can run across pages. Null switch slots indicate unresolved or immaterial context for static fixed paths. Observed fixed routines use representative actual contexts with all alternatives in [all.json](pass1/all.json). Header and page tails match iNES UxROM and the repeated SEI/JMP stub before three words. Switchable pages point to $BFF1. Only the fixed $FFFA words select NMI $C11F, reset $FFF1 and IRQ $C19E. [Vector discovery](pass1/vectors.json) reached 35 candidates with a 100-instruction limit, no diagnostics. Observed discovery sample bounded at 30. RPC decode and references verified the reset jump, register save, RTI and $D29C indexed load. The observed sample exhausted its cap.
+* $D293 computes 9 times $33. $D31F has 21 records with page, return address, NMI pointer and bank, idle pointer and bank. Initializer is the stacked word plus one, demonstrated by PHA high then low and RTS. First raw pointer hypotheses $8DA8 and $8D5B from analysis.pointers become $8DA9 and $8D5C. Records stop before the incompatible $E4 page and alternate data layout. $C362/$C37D wrap indirect calls with $C397 switching and restoration. The fixed sound gates select page 5, call the $8000 JMP directory at three-byte intervals, then reload $31. No switchable-page code in this graph stores directly to mapper addresses or calls the latch routine.
+* [Closure](pass1/classify.py) reads the configured toolkit opcode description, checks direct and relative paths in their physical windows and rejects overlaps and unsupported opcodes. The $C62F BPL loop exits with N set, so $C631 BMI is unconditional and $C633 is data. Callback batches include the four crew lists selected at $983A, page 5 indexed APU handlers whose $0437/$0438 callback slots are rewritten by $86DE, and fixed ship updates using parallel $05CA/$05D3 slots. The callback loop at $DADC pushes $DAF7 to return to $DAF8 after indirect dispatch. Shared $D71F/$D7BB movement and $D9A1 drawing calls, indexed flags and independent returns support the handler boundaries. Related standalone helpers include repeating frame masks over $1D, paired coordinate carry and borrow routines over $04AD/$04BD and $04CD/$04DD, and complementary status returns $C91D and $C922. These are structural inferences with no claim that all selectors occur. [Build](pass1/build.py) adds page trailer stubs and separately records annotations, bank views and provenance. [Candidates](pass1/candidates.json) sent via map.annotate.
+* [Gap review](pass1/check.py) used with argument all. Checked routine-adjacent pointers, indirect consumers, repeated patterns and apparent CPU runs. Long false positives are interleaved words at $0408D, $0C2F9 and $1607E or repetitive masks and low-value rows. Packed graphics-like streams and mixed layout ranges are generic data where individual subformats lack proof. The text directory's 230 starts all meet the next zero terminator. Page 4's 20 grid pointer intervals fit 4 times low seven count bits plus 11 exactly, ending before $13D78. No new hardware or decoder compatibility claims.
+* [Gameplay](gameplay.md) and [replay](scenarios.json) include all releases, snapshots, budgets, edits, controller routes and captures. The initial timeout advanced 2288169 cycles. Reset for the main route kept prefix coverage. Aggregates across branches are a union, unsuitable as a chronological trace. Capacity zero deliberately discarded detail, [summary](pass1/all-summary.json) shows 7998584 dropped and zero aggregate losses. Natural controls reached navigation, tactical, course, transporter prerequisite and mission update. VASH editor edit at $80 and state changes at $07BA, $34 and $28 reached Captain assignment, engineering and both terminal summaries. [Result](pass1/result.png) and [failure](pass1/failure.png) are artificial. Across all traced windows 8347 instruction keys collapse to 5253 physical opcode starts, 4861 natural and 392 additional artificial. The corresponding 10270 natural and 825 additional artificial code bytes exclude static-only conclusions. Repeating play did not offer a direct way into the four isolated residuals. Separate ending unconfirmed.
+
+### Questions for commentary and redirect
+
+All four residuals are individual $60 bytes. No direct caller or executed fetch in the reviewed physical windows. Distinguish a one-byte return stub from an inline terminator or alignment byte. For comparison $00F28 was fetched, $1CF07 is selected by the decompressor table and $1D053 has a direct JSR. Check for local macros, encoded continuations or a repeated structural contract before extending that inference.
+
+* $0195B ($994B page 0) follows exactly four option lists of lengths 17, 25, 17 and 25 and precedes $994C, the first display callback. Test for a null-choice callback or list epilogue outside those counts.
+* $13D78 ($BD68 page 4) follows the last grid's FF 00 and precedes called $BD69. Test higher-level grid container termination independently from per-record bounds.
+* $1C38C ($C37C fixed) lies between JMP ($36) and the second page-switch wrapper. Test a default callback contract against initialization of $36/$37 or $39/$3A. Raw address hits in packed data alone are insufficient.
+* $1D278 ($D268 fixed) follows an RTS ending RAM code emission and precedes $D269 NMI work. Test for a separate return landing or upload fragment. No textual or structural assumption that the four bytes share an origin.

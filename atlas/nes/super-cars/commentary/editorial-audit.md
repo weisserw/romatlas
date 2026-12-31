@@ -1,0 +1,7 @@
+# Pass-003 editorial acceptance
+
+**Passed.** The [strict audit](audit.json) accepted 670 reviewed regions and 751 unit records. Repeated records describe units spanning multiple regions. The 284 distinct units cover the 131,086 evidence-backed bytes. The separately reviewed [monitor target](source/game.asm#L18289) has no inferred unit. The user authorized generic Manual Data for exactly decimal `[[130448,2]]`. Its code versus data ambiguity and unknown meaning remain explicit in [uncertainties](uncertainties.md).
+
+Reused [prior acceptance](../analysis/round-2/commentary/editorial-audit.md) and checked the [current listing](reading-after.asm) against the [round 3 review](progress.md). Both projectile tests convert pixels to course tiles and accept the wrapped interval −2 through +1 on both biased axes before testing the layer. The impulse routine caps live and copied high bytes. The separate turn penalty halves speed and writes shifted copies without changing the components. Corrected the inclusive HalfLimit and rival speed tests in source and inventory. Checked steering overflow, surface flags, sprite clipping by carry or sign, and the lap gate through the alternate LDA inside BIT. The monitor write path explains patched counters, borrow and the CPU versus PPU mode. No unresolved naming gaps or address suffixes found.
+
+The [fresh verification](verification.json) reproduced all 131,088 bytes. The audit refreshed the reading copy. Frozen state, baseline and review metadata correspond to pass-003. No pending editorial work.

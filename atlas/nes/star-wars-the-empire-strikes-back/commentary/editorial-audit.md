@@ -1,0 +1,11 @@
+# Pass-002 final editorial review
+
+Retained the prior [review](review.json) and revisited [redirect findings](../analysis/redirect/r2/handoff.md) in [game.asm](source/game.asm). The 1,032 physical intervals partition 524,304 bytes. For every code interval, sorted unit offsets run from its start to its exclusive end without holes or overlap. Three additional structure records bring the inventory to 1,717 records for 1,238 distinct names. Broad storage and contained structures overlap intentionally. Generic blocks without separate units retain reviewed explanations for mixed scene, audio and art contents, separators or uncertain tails.
+
+* Lines 546–613, 3676–3740, 4405–4411 and 16647–16705 connect the 25 fixed-bank policy bytes to pair seven's voice lists. CommandPolicy is a biased CPU base. Its neighbors outside IDs $1D..$35 index instructions. The index test is the caller's responsibility. The effects menu prewrites the ID, so equality bypasses policy. The voice lookup skips every third byte. Its other uses remain unknown.
+* Lines 2519–2635 and 2806–2865 distinguish the scroll after stage ten from scene twelve. The first replaces art at $0340 and $05A0, queues another palette at $0620 and waits for held Start at $06E0. The other checks Start after each four waits and normally reaches the delay at $06F0. The [shortcut](../analysis/pass1/finale.log) skipped the earlier swaps.
+* Lines 1178–1193, 8001–8005 and 22574–22698 connect six flight records at physical [$38910,$38940) with the pair fourteen pointer loop. NMI advances the transfer in chunks until the remaining count underflows and the request clears. The caller restores the saved pair. The earlier mixed prefix stays unresolved.
+
+Scanned all 3,206 assembly and include definitions for numeric address suffixes. No suspect names or bare numeric memory operands remain. All operand definitions have references, including six used indirectly to define contextual aliases. Kept historical map labels in frozen evidence. No new structural conflict or runtime claim. See [limitations](uncertainties.md).
+
+[Full audit](audit.json) passed. The fresh [rebuild](verification.json) matched SHA-256 38c21b125c7119ffa841e76151d834a50f5ff78e0246c199c9eb92b85e42e36b byte for byte. Checked the refreshed [reading copy](reading-after.asm) for the changed paths.

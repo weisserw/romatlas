@@ -1,0 +1,11 @@
+# Final editorial review · pass-001
+
+The [reading copy](reading-after.asm) and [review](review.json) cover the current map. All 304 unit spans together cover their code regions exactly. The 191 inventory entries include the isolated unresolved byte. No stale absolute or zero-page numeric memory operands or address-derived symbol suffixes surfaced in the final checks. Literal counts, shifts and mask values remain where they explain the arithmetic.
+
+I followed the wave stream from redirects and checkpoints through rank limits and slot gating (reading lines 4065 onward), palette quadrant selection through shadow preservation and packet termination (6430), terrain token thresholds through pattern rereads and the exact twenty-cell boundary (7398), and music command inversion through the stacked handler address and the adjacent parameter overread (9304). The comments explain these steps where the relevant state changes. The sprite path (7664–7798) explains the explosion tail transfer, restored coordinate and OAM cursor wrap. The [redirect review](../analysis/redirect/r1-return/handoff.md) confirms that the existing gap note remains accurate. No outstanding readability defect identified. [Semantic limits](uncertainties.md) remain.
+
+Editorial acceptance applies to this source. File $2A35 remains structurally unresolved.
+
+## Pass-002 final review
+
+Compared the full inventory by physical span and evidence, the generated source and asset inputs, and the refreshed reading copy against pass-001. Only file $2A35 changed classification. Region 191 retains its byte boundary and no label. The surrounding explosion jump and orbiter entries explain why the possible return is unresolved. Checked the attribute rewrites and cursor arithmetic (7594–7641), explosion and orbiter paths through frame layout and sprite emission (7642–7798), terrain run cursor (7398) and music stack order and parameters (9304). Clarified the four-entry rewind, preserved bits and cover mask. Long uninterrupted sections include the documented collision and sound word tables (4740 and 9624) and symmetric shot allocation (3801). No unexplained complex path, stale numeric memory reference or pending review found. Prior semantic limits still apply.

@@ -1,0 +1,341 @@
+[
+  {
+    "milestone": "Title and first sortie",
+    "status": "visited",
+    "artificial": false,
+    "start": "power-on",
+    "route": [
+      {
+        "frames": 130,
+        "buttons": [],
+        "snapshot": "title",
+        "trace": false
+      },
+      {
+        "frames": 4,
+        "buttons": [
+          "start"
+        ],
+        "snapshot": "start",
+        "trace": true
+      },
+      {
+        "frames": 160,
+        "buttons": [
+          "a",
+          "right"
+        ],
+        "snapshot": "play",
+        "trace": false
+      },
+      {
+        "frames": 230,
+        "buttons": [
+          "b",
+          "left"
+        ],
+        "snapshot": "battle",
+        "trace": false
+      },
+      {
+        "frames": 3,
+        "buttons": [
+          "a",
+          "up"
+        ],
+        "snapshot": "fire",
+        "trace": true
+      }
+    ],
+    "result": "Title and stage 1. Ship visible after stage-start countdown.",
+    "evidence": [
+      "analysis/pass1/title.png",
+      "analysis/pass1/start.json",
+      "analysis/pass1/fire.json"
+    ],
+    "prg_banks": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "protocol": "Restore indicated in-session snapshot or replay its prefix. Clear trace, reassert full P1 input each step. Frame unit, max_operations=31000*frames, timeout_ms=180000. Trace capacity zero, save ROM opcode offsets and summary then clear after each traced step."
+  },
+  {
+    "milestone": "Enemy waves and scoring",
+    "status": "visited",
+    "artificial": false,
+    "start": "battle",
+    "route": [
+      {
+        "frames": 430,
+        "buttons": [
+          "a",
+          "right"
+        ],
+        "snapshot": "wave",
+        "trace": false
+      },
+      {
+        "frames": 5,
+        "buttons": [
+          "b",
+          "up"
+        ],
+        "snapshot": "enemy",
+        "trace": true
+      }
+    ],
+    "result": "Stage 1 scrolling terrain, shots and score 500. First map pointer active at $20.",
+    "evidence": [
+      "analysis/pass1/enemy.png",
+      "analysis/pass1/enemy.json"
+    ],
+    "prg_banks": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "protocol": "Restore indicated in-session snapshot or replay its prefix. Clear trace, reassert full P1 input each step. Frame unit, max_operations=31000*frames, timeout_ms=180000. Trace capacity zero, save ROM opcode offsets and summary then clear after each traced step."
+  },
+  {
+    "milestone": "Starbrain",
+    "status": "visited",
+    "artificial": true,
+    "start": "battle",
+    "route": [
+      {
+        "memory.write CPU hex": "$22=12"
+      },
+      {
+        "frames": 200,
+        "buttons": [
+          "a",
+          "right"
+        ],
+        "snapshot": "normalboss",
+        "trace": false
+      },
+      {
+        "frames": 4,
+        "buttons": [
+          "b",
+          "left"
+        ],
+        "snapshot": "normalboss2",
+        "trace": true
+      }
+    ],
+    "result": "Regular brain with one central core and $56=01, $4E=D23B.",
+    "evidence": [
+      "analysis/pass1/normalboss2.png",
+      "analysis/pass1/normalboss2.json"
+    ],
+    "prg_banks": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "protocol": "Restore indicated in-session snapshot or replay its prefix. Clear trace, reassert full P1 input each step. Frame unit, max_operations=31000*frames, timeout_ms=180000. Trace capacity zero, save ROM opcode offsets and summary then clear after each traced step."
+  },
+  {
+    "milestone": "Warp to stage four",
+    "status": "visited",
+    "artificial": true,
+    "start": "battle",
+    "route": [
+      {
+        "memory.write CPU hex": "$6F=01"
+      },
+      {
+        "frames": 6,
+        "buttons": [],
+        "snapshot": "warp",
+        "trace": true
+      },
+      {
+        "frames": 290,
+        "buttons": [
+          "a"
+        ],
+        "snapshot": "warpend",
+        "trace": false
+      },
+      {
+        "frames": 152,
+        "buttons": [
+          "b"
+        ],
+        "snapshot": "stage4",
+        "trace": false
+      },
+      {
+        "frames": 4,
+        "buttons": [
+          "left",
+          "a"
+        ],
+        "snapshot": "four",
+        "trace": true
+      }
+    ],
+    "result": "Entered warp logic and reached stage 4 banner and player movement. $36 advanced to 04.",
+    "evidence": [
+      "analysis/pass1/warp.json",
+      "analysis/pass1/four.png",
+      "analysis/pass1/four.json"
+    ],
+    "prg_banks": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "protocol": "Restore indicated in-session snapshot or replay its prefix. Clear trace, reassert full P1 input each step. Frame unit, max_operations=31000*frames, timeout_ms=180000. Trace capacity zero, save ROM opcode offsets and summary then clear after each traced step."
+  },
+  {
+    "milestone": "Stage sixteen and Big Starbrain",
+    "status": "visited",
+    "artificial": true,
+    "start": "start",
+    "route": [
+      {
+        "memory.write CPU hex": "$36=10"
+      },
+      {
+        "memory.write CPU hex": "$3C=03"
+      },
+      {
+        "memory.write CPU hex": "$3D=05"
+      },
+      {
+        "frames": 300,
+        "buttons": [
+          "a"
+        ],
+        "snapshot": "late",
+        "trace": false
+      },
+      {
+        "memory.write CPU hex": "$22=12"
+      },
+      {
+        "frames": 190,
+        "buttons": [
+          "right",
+          "b"
+        ],
+        "snapshot": "boss",
+        "trace": false
+      },
+      {
+        "frames": 3,
+        "buttons": [
+          "left",
+          "a"
+        ],
+        "snapshot": "boss2",
+        "trace": true
+      }
+    ],
+    "result": "S16 HUD and powered ship followed by multi-core boss with $56=00 and $4E=$D033.",
+    "evidence": [
+      "analysis/pass1/boss2.png",
+      "analysis/pass1/boss2.json"
+    ],
+    "prg_banks": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "protocol": "Restore indicated in-session snapshot or replay its prefix. Clear trace, reassert full P1 input each step. Frame unit, max_operations=31000*frames, timeout_ms=180000. Trace capacity zero, save ROM opcode offsets and summary then clear after each traced step."
+  },
+  {
+    "milestone": "Mission complete",
+    "status": "visited",
+    "artificial": true,
+    "start": "boss2",
+    "route": [
+      {
+        "memory.write CPU hex": "$51=00"
+      },
+      {
+        "frames": 8,
+        "buttons": [],
+        "snapshot": "win",
+        "trace": true
+      },
+      {
+        "frames": 225,
+        "buttons": [],
+        "snapshot": "post",
+        "trace": false
+      },
+      {
+        "memory.write CPU hex": "$95=00"
+      },
+      {
+        "memory.write CPU hex": "$58=01"
+      },
+      {
+        "memory.write CPU hex": "$3E=06"
+      },
+      {
+        "frames": 12,
+        "buttons": [],
+        "snapshot": "endinit",
+        "trace": true
+      },
+      {
+        "frames": 45,
+        "buttons": [],
+        "snapshot": "ending",
+        "trace": false
+      }
+    ],
+    "result": "Forced boss completion condition and shortened wait. Ending text confirmed, no claim of defeating boss by input.",
+    "evidence": [
+      "analysis/pass1/win.json",
+      "analysis/pass1/endinit.json",
+      "analysis/pass1/ending.png"
+    ],
+    "prg_banks": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "protocol": "Restore indicated in-session snapshot or replay its prefix. Clear trace, reassert full P1 input each step. Frame unit, max_operations=31000*frames, timeout_ms=180000. Trace capacity zero, save ROM opcode offsets and summary then clear after each traced step."
+  },
+  {
+    "milestone": "Other intermediate levels and game over",
+    "status": "deferred",
+    "route": "Stage selector at $36 before $84CD, lives at $37.",
+    "result": "Representative early, warp and last stage plus both boss types and ending exercise shared transitions. No evidence that other stages resolve isolated $AA25.",
+    "evidence": [
+      "analysis/investigation.md"
+    ]
+  },
+  {
+    "milestone": "R1 destruction, field game over and Start return (supersedes game-over deferral)",
+    "status": "visited",
+    "artificial": true,
+    "prg_banks": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "route": "Power-on 130 neutral, 4 Start, 160 A+Right, save play. CPU RAM $37=00 $3E=01 $3F=04. 1 traced + 2 untraced Left+B, 168 neutral, 2 traced A, 3 traced Start. Restore play. Frames with 31000 operations per frame budget and 180000 ms timeout per step. Exact filters and capacity in focus.py.",
+    "result": "Explosion layout 9 tail transfer, return to $A032. Message 3, dead state $80 and timer 0, game over loop $848F, then title entry $B2D0. Same inputs as initial route with narrower trace windows.",
+    "evidence": [
+      "analysis/redirect/r1-return/focus.py",
+      "analysis/redirect/r1-return/focus.log",
+      "analysis/redirect/r1-return/gameover.png",
+      "analysis/redirect/r1-return/route.py"
+    ]
+  }
+]

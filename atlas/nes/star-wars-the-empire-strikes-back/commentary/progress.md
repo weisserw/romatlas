@@ -1,0 +1,18 @@
+# Commentary progress · round 2, pass-002
+
+Both frozen inputs changed. Preserved the complete [round one tree](../analysis/round-1/commentary/) and prepared a verified pass-002 baseline. All 1,032 physical intervals matched. Compared old and new generated instruction regions and data extents against the same image. Reused the 1,021 unchanged classifications and reviewed all eleven changes with their callers, adjacent boundaries and bank requirements. The working [assembly](source/game.asm), [operand names](source/operands.inc) and [review](review.json) include subsequent edits beyond the one-time migration. Map labels remain in phase1 metadata. Do not replay the migration over current work.
+
+Review complete for 876 code, 149 data and seven text regions. The 15,044 instructions and all local assets cover 524,304 bytes, with zero unknown or deferred ranges. Review contains 1,714 unit records for 1,235 distinct names. Repeated names span consecutive physical regions. Corrected two noncontiguous records for the menu polling jump and projection rejection. Checked all region references, duplicate labels, unit definitions, long instruction runs and the [reading copy](reading-after.asm). The longest bursts are unrolled PPU transfers with fixed counts and separate attribute handling.
+
+## Checked paths in source/game.asm
+
+* Lines 2056–2149 and 17389–17480 follow the menu edge masks, wrap and stack reset through zero-based stage dispatch. AdvanceStage at 18141 uses the same ten-stage limit but enters the ending. SceneSpawnPointers at 18391 resolves all nine pair eleven lists, checked against their physical starts. ScanSceneObjects at 4472 reads five-byte records and resets the ordinal. LinkSpawnRecord through SpareSpawnReturn at 4980–5001 distinguishes the slot and kind handoff from the unreferenced exit.
+* Lines 6671–6816 name the behavior tests by selector. Lines 6922–6977 trace subject bounds, reused scratch and the negative-page wrap. At 9597 the alternate jump commits height independently from X. Compare 8510, 10335 and 10446 for the other movement exits.
+* Lines 13154 and 13323–13371 distinguish clearing the overlay in ContinueTurn from bypassing the write for non-straight headings in SelectFlightOverlay. Lines 20400–20497 follow camera subtraction, off-page clipping and returned carry. The spare success exit at 20457 has no known incoming edge.
+* Lines 22835–22980 trace scroll wrap, the attribute index, palette shifts, tile lookup and final publication of the queue entry. Lines 330, 5355 and 23828–23856 distinguish partial copies from the complete fixed pose transition and explain why its terminal jump depends on the lower pair.
+
+[Final verification](verification.json) returned byte_identical true for SHA-256 38c21b125c7119ffa841e76151d834a50f5ff78e0246c199c9eb92b85e42e36b. Refreshed the reading copy. [Remaining uncertainties](uncertainties.md) concern meaning and reachability. No new structural question, execution claim or mapping change. Editorial acceptance remains pending.
+
+## Final acceptance after redirect r2
+
+[Editorial review](editorial-audit.md) closes the pending gate. Checked source lines 546–613, 3676–3740, 4405–4411 and 16647–16705 for audio priority and list resolution, 2519–2635 and 2806–2865 for the two scroll paths, 8001–8005 and 22574–22698 for flight transfers. All 1,032 regions and 1,717 unit records reviewed. [Full audit](audit.json) passed with fresh byte-identical verification and refreshed reading copy. No deferred ranges or structural changes. [Toolkit report](../analysis/toolkit-issues.md) — no toolkit issues found.

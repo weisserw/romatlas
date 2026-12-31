@@ -1,0 +1,261 @@
+{
+  "phase": "pass-001",
+  "legend": "NTSC player 1, frames followed by complete held set, - releases all, * trace on. Frame step max_operations 100000000, timeout_ms 30000 each. RAM patch hex address:value via emulator.memory.write before first input. Snapshot names session-local, replay by chaining. Unedited route began after emulator.reset following discarded trace timeout at 62 frames, then trace.clear. Each recorded branch clears trace before use. Consecutive steps without patches can continue directly. Pairs 12,13,14,15 at court snapshots. Trace file records all effective contexts and hits. Gains assigned once in scan.py order, not chronological. Zero detail capacity intentionally drops events. No aggregate losses.",
+  "milestones": [
+    {
+      "milestone": "Tournament singles to first match",
+      "status": "visited",
+      "from_snapshot": "power on",
+      "ram_hex": {},
+      "steps": "180 - / 260 - / 6 start / 35 - / 5 start / 40 - / 5 start / 40 - / 5 start / 80 -",
+      "result": "Mode, American Circuit and Game Start defaults. Daytona map at f656.",
+      "evidence": [
+        "d1/pre.png",
+        "d1/pre.ram"
+      ],
+      "snapshot": "pre"
+    },
+    {
+      "milestone": "Map waiting",
+      "status": "attempted",
+      "from_snapshot": "pre",
+      "ram_hex": {},
+      "steps": "5 start / 160 - / 5 start / 100 - / 5 start / 250 - / 5 start / 145 -",
+      "result": "Start leaves map on screen through f1331. Compare intermediate f821 match, f926 serve and f1181 court captures.",
+      "evidence": [
+        "d1/play.png",
+        "d1/play.ram"
+      ],
+      "snapshot": "play"
+    },
+    {
+      "milestone": "Map exit and ordinary play",
+      "status": "visited",
+      "from_snapshot": "play",
+      "ram_hex": {},
+      "steps": "2 a * / 86 - / 2 - * / 95 - / 3 a * / 25 right / 3 a right * / 55 right b / 2 a *",
+      "result": "A exits map. PLAY sign f1421 (ready.png), live Daytona serve f1604 with $5D=0.",
+      "evidence": [
+        "d1/ball.png",
+        "d1/ball.ram"
+      ],
+      "snapshot": "ball",
+      "trace": "d1/natural.json",
+      "traced_frames": 12,
+      "unique_contexts": 3668,
+      "added_ROM_opcodes": 3500,
+      "added_ROM_code_bytes": 7214
+    },
+    {
+      "milestone": "Victory wait",
+      "status": "attempted",
+      "from_snapshot": "ball",
+      "ram_hex": {
+        "54": "04",
+        "5D": "08",
+        "60": "0F"
+      },
+      "steps": "3 - * / 80 - / 2 - *",
+      "result": "Still on court with $60 unchanged. Audio busy $07FE bit 1 prevents INC at $C507. Reopened with bit cleared.",
+      "evidence": [
+        "d1/endUS.png",
+        "d1/endUS.ram"
+      ],
+      "snapshot": "endUS",
+      "trace": "d1/ending.json",
+      "traced_frames": 5,
+      "unique_contexts": 1522,
+      "added_ROM_opcodes": 69,
+      "added_ROM_code_bytes": 149
+    },
+    {
+      "milestone": "American Circuit victory",
+      "status": "visited",
+      "from_snapshot": "ball",
+      "ram_hex": {
+        "54": "04",
+        "5D": "08",
+        "60": "0F",
+        "7FE": "00"
+      },
+      "steps": "4 - * / 89 - / 2 - *",
+      "result": "Congratulations screen at stage 05.",
+      "evidence": [
+        "d1/american.png",
+        "d1/american.ram"
+      ],
+      "snapshot": "american",
+      "trace": "d1/american.json",
+      "traced_frames": 6,
+      "unique_contexts": 1498,
+      "added_ROM_opcodes": 0,
+      "added_ROM_code_bytes": 0
+    },
+    {
+      "milestone": "World Cup special match",
+      "status": "visited",
+      "from_snapshot": "ball",
+      "ram_hex": {
+        "54": "0A",
+        "58": "01",
+        "5D": "08",
+        "60": "0F",
+        "7FE": "80"
+      },
+      "steps": "4 - * / 68 - / 2 - *",
+      "result": "VS USSR special match, $54 advanced to 0B.",
+      "evidence": [
+        "d1/worldmap.png",
+        "d1/worldmap.ram"
+      ],
+      "snapshot": "worldmap",
+      "trace": "d1/worldmap.json",
+      "traced_frames": 6,
+      "unique_contexts": 1134,
+      "added_ROM_opcodes": 162,
+      "added_ROM_code_bytes": 341
+    },
+    {
+      "milestone": "Final court",
+      "status": "visited",
+      "from_snapshot": "worldmap",
+      "ram_hex": {},
+      "steps": "3 a * / 188 - / 3 a * / 25 right / 2 right a * / 38 b left / 2 a *",
+      "result": "USSR court and player movement, score overlay active.",
+      "evidence": [
+        "d1/worldready.png",
+        "d1/worldready.ram"
+      ],
+      "snapshot": "worldready",
+      "trace": "d1/worldplay.json",
+      "traced_frames": 10,
+      "unique_contexts": 3551,
+      "added_ROM_opcodes": 7,
+      "added_ROM_code_bytes": 14
+    },
+    {
+      "milestone": "Final serve",
+      "status": "visited",
+      "from_snapshot": "worldready",
+      "ram_hex": {},
+      "steps": "12 - / 2 a * / 18 - / 3 a * / 36 right / 2 a b * / 8 right / 3 a *",
+      "result": "Serve inputs changed player animation and ball state.",
+      "evidence": [
+        "d1/rally.png",
+        "d1/rally.ram"
+      ],
+      "snapshot": "rally",
+      "trace": "d1/serve.json",
+      "traced_frames": 10,
+      "unique_contexts": 1994,
+      "added_ROM_opcodes": 20,
+      "added_ROM_code_bytes": 46
+    },
+    {
+      "milestone": "World Cup victory",
+      "status": "visited",
+      "from_snapshot": "worldready",
+      "ram_hex": {
+        "5D": "08",
+        "60": "0F",
+        "7FE": "80"
+      },
+      "steps": "5 - * / 75 - / 2 - *",
+      "result": "Victory artwork differs from American. Stage 0C.",
+      "evidence": [
+        "d1/worldvictory.png",
+        "d1/worldvictory.ram"
+      ],
+      "snapshot": "worldvictory",
+      "trace": "d1/worldvictory.json",
+      "traced_frames": 7,
+      "unique_contexts": 1516,
+      "added_ROM_opcodes": 387,
+      "added_ROM_code_bytes": 773
+    },
+    {
+      "milestone": "Game over",
+      "status": "visited",
+      "from_snapshot": "ball",
+      "ram_hex": {
+        "5D": "18",
+        "60": "0F",
+        "7FE": "80"
+      },
+      "steps": "4 - * / 94 - / 2 start *",
+      "result": "Other side flag chooses defeat, GAME OVER sign.",
+      "evidence": [
+        "d1/retry.png",
+        "d1/retry.ram"
+      ],
+      "snapshot": "retry",
+      "trace": "d1/retry.json",
+      "traced_frames": 6,
+      "unique_contexts": 1010,
+      "added_ROM_opcodes": 98,
+      "added_ROM_code_bytes": 225
+    },
+    {
+      "milestone": "Reset replay",
+      "status": "visited",
+      "from_snapshot": "emulator.reset after retry",
+      "ram_hex": {},
+      "steps": "12 - * / 428 - / 5 start *",
+      "result": "Title transition. Reset retained artificial provenance. Continue with 1 start then remainder of pre starting at 35 -, then play and ball with tracing disabled. rep.ram equals ball.ram exactly.",
+      "evidence": [
+        "d1/title.png",
+        "d1/title.ram"
+      ],
+      "snapshot": "title",
+      "trace": "d1/title.json",
+      "traced_frames": 17,
+      "unique_contexts": 971,
+      "added_ROM_opcodes": 473,
+      "added_ROM_code_bytes": 999
+    },
+    {
+      "milestone": "Victory before credits",
+      "status": "visited",
+      "from_snapshot": "rep",
+      "ram_hex": {
+        "54": "0B",
+        "58": "01",
+        "5D": "08",
+        "60": "0F",
+        "7FE": "80"
+      },
+      "steps": "176 - / 4 - * / 150 - / 2 - *",
+      "result": "Timer $527=5A at $F627. Earlier worldvictory snapshot unavailable after reset so used replay.",
+      "evidence": [
+        "d1/credits.png",
+        "d1/credits.ram"
+      ],
+      "snapshot": "credits",
+      "trace": "d1/late.json",
+      "traced_frames": 6,
+      "unique_contexts": 578,
+      "added_ROM_opcodes": 0,
+      "added_ROM_code_bytes": 0
+    },
+    {
+      "milestone": "Staff roll",
+      "status": "visited",
+      "from_snapshot": "credits",
+      "ram_hex": {
+        "527": "01"
+      },
+      "steps": "4 - * / 220 - / 2 - *",
+      "result": "Designer credit visible and text pointer $F8D6.",
+      "evidence": [
+        "d1/roll.png",
+        "d1/roll.ram"
+      ],
+      "snapshot": "roll",
+      "trace": "d1/roll.json",
+      "traced_frames": 6,
+      "unique_contexts": 516,
+      "added_ROM_opcodes": 17,
+      "added_ROM_code_bytes": 35
+    }
+  ]
+}

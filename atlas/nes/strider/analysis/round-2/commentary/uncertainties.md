@@ -1,0 +1,12 @@
+# Pass-002 interpretation limits
+
+The remaining six bytes occupy four half-open physical file ranges in hex. See the [prior tests](../analysis/redirect/r1-stubs/review.md) and [pass-002 comparison](../analysis/p2/notes.md). All six contain $60. Their possible execution would require a caller's return address on the stack. No caller or natural selection is inferred.
+
+* [4020,4022) follows [slot five](source/game.asm#L2708) in [2,3,30,31]. Four FF pairs in equivalent positions support unused space, while adjacent empty hooks in the fixed bank show that separate returns can occur together. The three-byte grid identifies only the first return.
+* [6130,6131) lies between the [trigger scans](source/game.asm#L7520) and [frame selector](source/game.asm#L7729) in the same view. Stage indices zero through ten terminate before this byte. A trigger pair would absorb the next opcode.
+* [6167,6169) follows the [four groups](source/game.asm#L7764) in the same view. The five direct writes to $0536 give zero through three or $80. The two shifts discard bit seven. Prior indexed and indirect checks found no production of group four. A whole additional group would consume part of the next call. This leaves both isolated data and return hooks possible.
+* [1C76C,1C76D) sits between the [writer](source/game.asm#L17209) and [script](source/game.asm#L17224) in [14,15,30,31]. The corresponding writer on the player page ends at the tail jump. Neither interpreter requires this return. A separator and optional hook remain possible.
+
+For redirect, compare the positions of established empty returns beside bounded data in the [readback routines](source/game.asm#L32152) with each of these gaps. Test whether the layout predicts which side of a data boundary has a return, including controls with no intervening byte. The ten code-to-code gaps from pass-002 do not test this. For slot five, look separately for service indices or a second, finer entry grid inside the three-byte slots.
+
+[Charge](source/game.asm#L18416) and [shot](source/game.asm#L18760) selectors can reach adjacent handler bytes. [Downward delay](source/game.asm#L21662) uses Y despite masking a random sample. The four visible words alone do not bound Y. Preserve the handler boundaries. Sprite identities, natural spawn conditions, individual graphics and sound extents, and script and trailer purposes remain partly generic. See [earlier interpretation notes](../analysis/round-1/commentary/uncertainties.md). ResetWindow still denotes the shared CPU alias.

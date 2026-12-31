@@ -1,0 +1,13 @@
+# Round 2 commentary • pass-002
+
+Preserved the entire [round 1 commentary](../analysis/round-1/commentary/progress.md) before fresh preparation. Both current map and analysis state changed from 0c7df675 to 088fe259. All 144 old regions, their CPU views, local image and baseline assembly outside physical $1FB1–2 matched. Compared the exact generated source difference and carried the reviewed edits over the unchanged physical spans. Replaced the unknown record with region 145 and rechecked RunStride and MoveStride against [the decode](../analysis/stride2.log). Fixed PRG [0,1,2,3] throughout.
+
+All 7,319 instructions, mapped data and the one unresolved byte are covered. [Inventory](review.json) partitions 65,552 bytes across 146 entries. All 302 unit references were checked against the named labels after adjusting line numbers. No deferred source ranges. Editorial audit remains pending.
+
+Checked the longest stretches between comments and revisited the [reading copy](reading-after.asm). In [game.asm](source/game.asm) lines 786–821 explain how rotates and carry build the strip pointer and scroll selects a pair. Lines 4366–4417 follow the timer gate, two stride setups, action override, sentinel retry and object displacement. See SpeedSteps at 6357 for ground and airborne indexing. Lines 6073–6107 separate lane selection from winner loop counting. At 7780 the contact latch only gates sound, while every hit stops movement. [Open meanings](uncertainties.md) include the bypassed byte at line 10128.
+
+Batch and handoff [verification](verification.json) both byte-identical. Assembly SHA-256 964f279dd7b0b876293953c0045edccb315a9cf678e24e944628ce9371183e8a. ROM SHA-256 2e307c57beab3af575e9f94ff9cf047f63a796bbdf1f1bb7474717e79f8b10ba. Reading copy refreshed after verification. No changes to execution evidence or map.
+
+## Final editorial acceptance • pass-002
+
+[Editorial findings](editorial-audit.md) cover mat history direction, shared collision offsets, timer and latch behavior, and symbol consistency. Review paths now resolve relative to source/ after correcting a redundant prefix flagged by audit. Current game.asm locations include SearchCenter at 3073, StrideKeepMotion at 4387, SpeedSteps at 6360, TestPartnerOverlap at 7783 and IsolatedReturnByte at 10132. All 146 regions and 302 units passed [audit](audit.json). Batch verification and fresh audit rebuild both byte-identical, ROM hash unchanged, game.asm SHA-256 3fcf9ff8abc50f53417dd2444987280f4d386944991360937174aaced7143c3d. Checked the refreshed reading copy. No deferred source work. Classification remains 65,551/65,552 with RET-01 unresolved.

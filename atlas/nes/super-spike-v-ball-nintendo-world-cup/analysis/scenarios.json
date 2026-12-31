@@ -1,0 +1,51 @@
+[
+  {
+    "milestone": "Game select",
+    "status": "visited",
+    "route": "From emulator.start NTSC step to frame 340 neutral. Recorded startup trace timeout on a 160-frame request at 977184 cycles (frame 32), followed by 110,3*,195 neutral to 340. First tests of generic button/pressed fields ignored by NES adapter so these are neutral. Neutral extension 8 70 6 90 8 15 *3 180 to 720 left selector still. Restore ready=340.",
+    "key": "analysis/session1.py run strings specify successive frame counts, * trace enabled (capacity 0), + full held set on port 1, bare number releases all, 30M tick and 120s cap per segment except initial 8M 15s. Snapshots named for local branches, reproduce by concatenation. CPU contexts in linked JSON, physical ROM only for mapping.",
+    "evidence": "volley.json"
+  },
+  {
+    "milestone": "V'Ball singles World Cup",
+    "status": "visited",
+    "route": "ready *4+start 108 *3+start 48 4+start 40 *3+start 57 4+start 45 *2+down 4 4+start 50 = vconfig f716. *3+start 147 4+start 135 *4+a 24 5+a 50+right 65 *3+a 30 *3+right+a 90+right *3+b 10 4+a 60",
+    "result": "Course $78 changed 1 to 2. Japan introduction, PLAY and active court with player and ball. 3915 aggregate starts including RAM.",
+    "evidence": "volley.json"
+  },
+  {
+    "milestone": "V'Ball special match and ending",
+    "status": "visited",
+    "route": "restore vconfig [12,13,14,15], RAM $54=11 decimal. *3+start 147 4+start 264 *3+a 35 *4+a+right 90+right *3+b 5 4+a = ussrplay f1278. Set $5D=8,$5E=128,$60=16 decimal and *5 90. Restore ussrplay and repeat edits with $7FE=0, *5 88 *2+start 14.",
+    "result": "Artificial USSR match and play. First result blocked by $7FE=82 hex, bit 1 inhibits transition at C50D. Clearing it allowed $54 to increment to 12 and congratulations champion screen. 6497 cumulative aggregate starts including RAM.",
+    "evidence": "volleyFinal.json"
+  },
+  {
+    "milestone": "Other V'Ball courses and doubles",
+    "status": "deferred",
+    "route": "branch from game mode f607",
+    "result": "Shared menu and match framework. Sampled tournament and end path instead of every opponent and controller permutation.",
+    "evidence": "volleyFinal.json"
+  },
+  {
+    "milestone": "World Cup final route",
+    "status": "visited",
+    "route": "trace.clear, restore ready f340. *3+down 6 *3+start 120 = stitle 472. *3+start 34 = pw 509. 2 frames each direction then 2 neutral, sequence U R U U R D D R U R U yielded RAM $2C..30=9 8 2 9 9. Restore pw, use D R D D R U U R D R D for 12811. *4+start 68 *4+start 60 4+start 66 *3+start 60 4+start 60 4+start 72 *4+start 50+right *4+a+right 60+right *3+b+right 55+b+a+right = soccer f1138",
+    "result": "Argentina team selected, positions, strategy, paused kickoff and live play with opponents on ground. $512=11 decimal, $514=11 and $515=10. 5591 physical aggregate entries including RAM and context distinctions per summary.",
+    "evidence": "soccer.json"
+  },
+  {
+    "milestone": "Halftime, full time, World Champion",
+    "status": "visited",
+    "route": "soccer [20,21,30,31] RAM $517..51B = 2,0,1,1,0. *4 100 *3+start 64 4+start 60 4+start 60 = second f1437 [28,29,30,31]. RAM $519..51B = 1,1,0. *4+start 76+left *3+a 60 *3+start 86 4+start 75 *3",
+    "result": "Artificial halftime and final result Argentina 2 West Germany 0, then World Champion banner and Argentina team celebration. 11625 aggregate entries at f1751.",
+    "evidence": "soccerFinal.json"
+  },
+  {
+    "milestone": "Two-player match and ice field",
+    "status": "visited",
+    "route": "restore stitle. *3+down 3 *4+start 44. Both ports *3+down 3 *3+start then release both. P1 46 3+right 4 3+down 4 3+down 4 *3+start 54 3+start 50 3+start 48. Both 4+start then release P2. P1 65 *3+start 60+right+a *3+right+b 3+start 32+right *3+b+right 18 3+a",
+    "result": "Both player markers in team select, field selection, strategy, then blue striped pitch with two markers. Summary 11992 at paused f898, 12009 at running f957. Other surfaces deferred given shared engine and small further fetch gains. Three/four controller modes unavailable.",
+    "evidence": "soccerAll.json"
+  }
+]

@@ -1,0 +1,10 @@
+# Commentary uncertainties
+
+Carry forward relevant phase-1 ambiguities as their regions are reviewed.
+
+## pass-001
+
+* Physical $1B4B4, $1C386, $1C3A6, $1C3C8 and $1CD3F contain single $60 bytes. Only the middle three share the repeated load-color and publish-by-tail-jump idiom. See AfterJudgement, AfterHalfChange, AfterPreviousColor, AfterNextColor and AfterUppercase. The jump or preceding return leaves no ordinary fallthrough. Compare independent adjacent-handler conventions and indirect entries before inferring a redundant return or separator. At $1C100..$1C103 inclusive the three $EA and $60 after the palette block could be a delay. Check timing callers separately. These questions carry forward from the [structural investigation](../analysis/investigation.md).
+* PaletteEditor manipulates colors and uses the final sprite as a cursor. Its ordinary route and the reverse sequence screen remain unconfirmed. Typed input and the three-letter tournament code share a matcher. The new names describe static data flow, without asserting an uninterrupted tournament progression.
+* [Quiz check](../analysis/c1/checkstreams.py) used a local decoder following FindPrefix and the expansion table. All 420 directory entries give eleven terminated strings including the combined short and long heading. Every answer begins with two decimal characters. The first 36 entries in physical order are PRG, the remaining 384 are CHR. Of 419 successive starts, 418 equal the preceding rounded-up byte end. The discontinuity is the move to CHR. At relative PRG payload offset $2600, 35 triples have numeric answer prefixes. Their boundaries do not establish the meanings of the 90 intervening PRG bytes, 234 further PRG bytes or four final CHR bytes. Some extra bytes also decode into fragments. No selector into those fragments was identified.
+* Speech margins, precise musical pitch table extent, extra screen-resource subdivisions and unused selector behavior remain uncertain. Computer behavior names describe integer comparisons and rank offsets. No claims about designed probabilities, difficulty settings or fair selection.

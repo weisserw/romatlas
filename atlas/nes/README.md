@@ -4,7 +4,7 @@ ROMAtlas aims to reverse engineer every Nintendo Entertainment System game relea
 
 Use your own iNES or NES 2.0 image. The 16-byte header can differ as long as the game data after it and the cartridge layout match.
 
-**462 games**
+**491 games**
 
 Each archive contains reverse-engineered metadata for generating a complete, annotated 6502 assembly listing. ROMAtlas verifies that the source rebuilds the original ROM byte for byte. Individual routines and data structures may still have open questions.
 
@@ -16,7 +16,7 @@ Each archive contains reverse-engineered metadata for generating a complete, ann
 
 Titles are sorted without leading articles.
 
-[0–9](#09) · [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#g) · [H](#h) · [I](#i) · [J](#j) · [K](#k) · [L](#l) · [M](#m) · [N](#n) · [O](#o) · [P](#p) · [Q](#q) · [R](#r) · [S](#s)
+[0–9](#09) · [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#g) · [H](#h) · [I](#i) · [J](#j) · [K](#k) · [L](#l) · [M](#m) · [N](#n) · [O](#o) · [P](#p) · [Q](#q) · [R](#r) · [S](#s) · [T](#t) · [Z](#z)
 
 ## 0–9
 
@@ -538,6 +538,41 @@ Titles are sorted without leading articles.
 - [Spy vs Spy](spy-vs-spy/README.md)
 - [Sqoon](sqoon/README.md)
 - [Stadium Events](stadium-events/README.md)
+- [Stanley: The Search for Dr. Livingston](stanley-the-search-for-dr-livingston/README.md)
 - [Star Force](star-force/README.md)
+- [Star Soldier](star-soldier/README.md)
+- [Star Trek: 25th Anniversary](star-trek-25th-anniversary/README.md)
+- [Star Trek: The Next Generation](star-trek-the-next-generation/README.md)
+- [Star Wars](star-wars/README.md)
+- [Star Wars: The Empire Strikes Back](star-wars-the-empire-strikes-back/README.md)
+- [Starship Hector](starship-hector/README.md)
+- [Stealth ATF](stealth-atf/README.md)
+- [Stinger](stinger/README.md)
+- [Street Cop](street-cop/README.md)
+- [Strider](strider/README.md)
+- [Super Cars](super-cars/README.md)
+- [Super Glove Ball](super-glove-ball/README.md)
+- [Super Jeopardy!](super-jeopardy/README.md)
+- [Super Spike V'Ball](super-spike-v-ball/README.md)
+- [Super Spike V'Ball / Nintendo World Cup](super-spike-v-ball-nintendo-world-cup/README.md)
+- [Super Spy Hunter](super-spy-hunter/README.md)
+- [Super Team Games](super-team-games/README.md)
+- [Superman](superman/README.md)
+- [Swamp Thing](swamp-thing/README.md)
+- [Sword Master](sword-master/README.md)
+- [Swords and Serpents](swords-and-serpents/README.md)
+
+## T
+
+- [T&C Surf Designs: Wood & Water Rage](t-c-surf-design/README.md)
+- [Taboo: The Sixth Sense](taboo-the-sixth-sense/README.md)
+- [Tag Team Wrestling](tag-team-wrestling/README.md)
+- [TaleSpin](talespin/README.md)
+- [Target: Renegade](target-renegade/README.md)
+- [Town & Country Surf Designs II: Thrilla's Surfari](t-c-2-thrilla-s-surfari/README.md)
+
+## Z
+
+- [Zoda's Revenge: StarTropics II](startropics-ii-zoda-s-revenge/README.md)
 
 [Browse all platforms](../README.md) · [ROMAtlas home](../../README.md)

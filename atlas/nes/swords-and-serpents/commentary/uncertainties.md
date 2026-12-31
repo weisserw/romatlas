@@ -1,0 +1,5 @@
+# C3 interpretation limits
+
+[Manual fallback](../analysis/manual-fallback.md) covers only file [109059,109060), bank 13 at CPU $A9F3 with PRG banks [12,13,14,15]. Its meaning remains unknown. See [EquipItem through DiscardItem](source/game.asm#L7869) and [ShowNotice](source/game.asm#L15733). The jump inherits the return address and the following routine has its own entry. [R2](../analysis/redirect/r2/review.md) found no separate entry, data read or layout constraint distinguishing a spare RTS from residue. C1-return remains blocked. The annotation adds no reachability evidence.
+
+The D2 changes resolve the previous map naming conflicts. For selector three [6,7,14,15], the last three of 259 locations would share event bits with the first three. Reachability of those records remains uncertain. The implementation stops on $FF at file $FC94 and does not explain the sparse suffix. Picture subranges and some animation parameters, cue titles and exact display terminology retain C1's interpretation limits. Die selector seven indexes beyond the stored table and a zero side limit would prevent an accepted draw. Neither is claimed to occur during play.

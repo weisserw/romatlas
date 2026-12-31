@@ -1,0 +1,264 @@
+{
+  "version": 1,
+  "units": "Full held port 1 buttons for the stated frame counts. All other buttons released. P2 neutral. Each step bounded by 100000000 ticks and timeout_ms 120000. Trace only marked intervals through the end of a list or until an explicit untraced period. Counts [distinct physical opcode offsets, new instruction bytes in checklist order].",
+  "restore": "Start from reset or named branch in previous route. Fresh server, zero detail trace, reassert buttons after snapshot import. At edits main frame boundary PRG banks [4,5,14,15]. Object processing changes them to [12,13,14,15]. See contextual hits per instruction. Retained local snapshots under pass1/ include pre, init, play, stage6, boss, late.",
+  "milestones": [
+    {
+      "milestone": "Boot",
+      "route": "50 neutral, 4 Start, 30 neutral (first), 4 Start, 50 neutral (second), all traced. Another 5 Start produced no saved gain.",
+      "status": "visited",
+      "artificial": false,
+      "result": "Timed Activision logo. No additional physical instructions at second checkpoint.",
+      "evidence": [
+        "first-contexts.json",
+        "pass1/boot.png",
+        "second-contexts.json",
+        "pass1/boot.png"
+      ],
+      "fetches_and_new_bytes": {
+        "first": [
+          1685,
+          3529
+        ],
+        "second": [
+          1685,
+          0
+        ]
+      }
+    },
+    {
+      "milestone": "Forest",
+      "route": "240 neutral, 10 Start, 335 neutral (pre), 6 Start, 335 neutral (init), 157 neutral (play), trace 12 Right+B, 8 Right+A, 8 Right+B (slash).",
+      "status": "visited",
+      "artificial": false,
+      "result": "North American logo, title, opening, forest and airborne player.",
+      "evidence": [
+        "slash-contexts.json",
+        "pass1/slash.png"
+      ],
+      "fetches_and_new_bytes": {
+        "slash": [
+          2075,
+          2664
+        ]
+      }
+    },
+    {
+      "milestone": "First combat",
+      "route": "slash, 94 Right+B (foe), 142 Right, 18 Right+A, trace 5 Right+B, 6 Up+B.",
+      "status": "visited",
+      "artificial": false,
+      "result": "High sword attack toward fire enemy.",
+      "evidence": [
+        "combat-contexts.json",
+        "pass1/combat.png"
+      ],
+      "fetches_and_new_bytes": {
+        "combat": [
+          2348,
+          802
+        ]
+      }
+    },
+    {
+      "milestone": "Level 2",
+      "route": "init, $06F4=1, 70 neutral (map6 for 6), 3 Start, 126 neutral, 47 Right, 10 Right+A, trace 3 Right+B, 3 Down+B.",
+      "status": "visited",
+      "artificial": true,
+      "result": "Village, player airborne, active $06A3=1, $06C0=11.",
+      "evidence": [
+        "town-contexts.json",
+        "pass1/town.png"
+      ],
+      "fetches_and_new_bytes": {
+        "town": [
+          2246,
+          767
+        ]
+      }
+    },
+    {
+      "milestone": "Level 3",
+      "route": "init, $06F4=2, 70 neutral (map6 for 6), 3 Start, 126 neutral, 47 Right, 10 Right+A, trace 3 Right+B, 3 Down+B.",
+      "status": "visited",
+      "artificial": true,
+      "result": "Brown arches, player airborne, active $06A3=2, $06C0=11.",
+      "evidence": [
+        "stage2-contexts.json",
+        "pass1/stage2.png"
+      ],
+      "fetches_and_new_bytes": {
+        "stage2": [
+          2054,
+          87
+        ]
+      }
+    },
+    {
+      "milestone": "Level 4",
+      "route": "init, $06F4=3, 70 neutral (map6 for 6), 3 Start, 126 neutral, 47 Right, 10 Right+A, trace 3 Right+B, 3 Down+B.",
+      "status": "visited",
+      "artificial": true,
+      "result": "Exterior ruins, player airborne, active $06A3=3, $06C0=9.",
+      "evidence": [
+        "stage3-contexts.json",
+        "pass1/stage3.png"
+      ],
+      "fetches_and_new_bytes": {
+        "stage3": [
+          1878,
+          8
+        ]
+      }
+    },
+    {
+      "milestone": "Level 5",
+      "route": "init, $06F4=4, 70 neutral (map6 for 6), 3 Start, 126 neutral, 47 Right, 10 Right+A, trace 3 Right+B, 3 Down+B.",
+      "status": "visited",
+      "artificial": true,
+      "result": "Blue bridge, player airborne, active $06A3=4, $06C0=9.",
+      "evidence": [
+        "stage4-contexts.json",
+        "pass1/stage4.png"
+      ],
+      "fetches_and_new_bytes": {
+        "stage4": [
+          2170,
+          2
+        ]
+      }
+    },
+    {
+      "milestone": "Level 6",
+      "route": "init, $06F4=5, 70 neutral (map6 for 6), 3 Start, 126 neutral, 47 Right, 10 Right+A, trace 3 Right+B, 3 Down+B.",
+      "status": "visited",
+      "artificial": true,
+      "result": "Blue columns, player airborne, active $06A3=5, $06C0=9.",
+      "evidence": [
+        "stage5-contexts.json",
+        "pass1/stage5.png"
+      ],
+      "fetches_and_new_bytes": {
+        "stage5": [
+          2050,
+          0
+        ]
+      }
+    },
+    {
+      "milestone": "Level 7",
+      "route": "init, $06F4=6, 70 neutral (map6 for 6), 3 Start, 126 neutral, 47 Right, 10 Right+A, trace 3 Right+B, 3 Down+B.",
+      "status": "visited",
+      "artificial": true,
+      "result": "Curtained hall, player airborne, active $06A3=6, $06C0=10.",
+      "evidence": [
+        "stage6-contexts.json",
+        "pass1/stage6.png"
+      ],
+      "fetches_and_new_bytes": {
+        "stage6": [
+          2107,
+          2
+        ]
+      }
+    },
+    {
+      "milestone": "Castle encounter",
+      "route": "stage6, 165 Right, 14 Right+A, trace 5 Right+B, 3 Up+B.",
+      "status": "visited",
+      "artificial": true,
+      "result": "Bat overhead. The saved branch point is named boss.",
+      "evidence": [
+        "boss-contexts.json",
+        "pass1/boss.png"
+      ],
+      "fetches_and_new_bytes": {
+        "boss": [
+          2123,
+          23
+        ]
+      }
+    },
+    {
+      "milestone": "Final stage mage duel",
+      "route": "boss, set $9A=28 $9B=89 $0672=F0 $0673=05 $06C5=00 (hex), trace 3 Right, untraced 67 Right, trace 6 Up+B, 3 A. Then 70 Right+B untraced.",
+      "status": "visited",
+      "artificial": true,
+      "result": "Blue mage and projectile with enemy meter. $0540 contains type $94. Defeat and serpent phase untested.",
+      "evidence": [
+        "duel-contexts.json",
+        "pass1/duel.png"
+      ],
+      "fetches_and_new_bytes": {
+        "duel": [
+          2819,
+          1030
+        ]
+      }
+    },
+    {
+      "milestone": "Stage clear and epilogue",
+      "route": "stage6, $06D2=01, trace 3 neutral, $00=01, trace 3 neutral, $00=01, 85 neutral, trace 4 neutral (ending), 185 neutral (late).",
+      "status": "visited",
+      "artificial": true,
+      "result": "Epilogue pillars and walking actor. Stage $08.",
+      "evidence": [
+        "ending-contexts.json",
+        "pass1/late.png"
+      ],
+      "fetches_and_new_bytes": {
+        "ending": [
+          1788,
+          165
+        ]
+      }
+    },
+    {
+      "milestone": "Credits",
+      "route": "late, $0443=D0, 76 neutral, trace 4 neutral (credits), 130 neutral (staff).",
+      "status": "visited",
+      "artificial": true,
+      "result": "Fade then STAFF scrolls in.",
+      "evidence": [
+        "credits-contexts.json",
+        "pass1/staff.png"
+      ],
+      "fetches_and_new_bytes": {
+        "credits": [
+          1015,
+          56
+        ]
+      }
+    },
+    {
+      "milestone": "Other systems",
+      "status": "deferred",
+      "route": "F35D controller modifiers, Select after cloak, or $06D3 negative branch",
+      "result": "No confirmed cloak stock or serpent transition recipe. Continue and attract replay have statically traced branches. Further repeats unlikely to disambiguate isolated returns.",
+      "evidence": [
+        "investigation.md"
+      ]
+    },
+    {
+      "milestone": "Decline Continue and Game Over",
+      "status": "visited",
+      "artificial": true,
+      "route": "Import pass1/play.snap, clear trace. RAM 06D3=80 hex. Trace 4 neutral, untraced 210 neutral, trace 4 Right and 4 Start, untraced 50 neutral, trace 25 neutral, untraced 45 neutral. Same step bounds as above.",
+      "result": "Continue prompt, choice RAM 06E3 changed 1 to 0 then Game Over. New accepted fetches cover 327 previously Static bytes in bank 15. Supersedes loss deferral only.",
+      "evidence": [
+        "redirect/r2-panel/loss.py",
+        "redirect/r2-panel/loss.txt",
+        "redirect/r2-panel/contexts.json",
+        "redirect/r2-panel/coverage.txt",
+        "redirect/r2-panel/prompt.ppm",
+        "redirect/r2-panel/over.ppm"
+      ],
+      "fetches_and_new_bytes": {
+        "loss": [
+          1590,
+          327
+        ]
+      }
+    }
+  ]
+}

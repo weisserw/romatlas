@@ -1,0 +1,5 @@
+# Redirect 2 · pass-002 · R1-PREFIX · pre-test plan
+
+[Handoff](../../handoffs/round-2-commentary.md) and [prior review](../r1-contracts/review.md). Prior [entry decode](../r1-contracts/views.txt#L8) contradicts aligned boot and [patch list](../r1-contracts/results.txt#L80) has no replacement. Do the two entry edges and downstream setup constrain a narrower physical role independent of the intended instruction? Check both incoming A/flags against the first consumer, overlapping contracts and the stored width. A role for either byte with independent bounds and no credible competing interpretation would merit review. Stop if it requires invented bytes or a speculative overlay.
+
+Independently check $3F $10 as a high-first PPU address against actual palette/monitor addressing and matching records. Check whether the aligned pair could be a sum field by a bounded additive comparison with PRG contents. Require corroboration for a data role. Stop at coincidence, incompatible consumer or lack of a discriminating contract. Recheck exact complement, progression ledger and source gaps. No forced execution. Free 20 GiB and existing scratch 388 KiB.

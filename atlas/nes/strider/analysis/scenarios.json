@@ -1,0 +1,268 @@
+[
+  {
+    "milestone": "Title, onboard briefing, first transfer",
+    "status": "visited",
+    "start": "reset",
+    "route": "-504 Start6 -175 A4 -315 [-2 ship] 6*(Start6 -24) 10*(A3 -12) 45*(A4 -14) A5 -230 [-2 arrival] A5 Start5 -135 A4 -220 [Right+B2 kaz]",
+    "result": "Officer dialogue, map, Kazakh confirmation and launch. Save kaz at 2754 [28,29,30,31].",
+    "artificial": false,
+    "evidence": {
+      "p1/ship.json": {
+        "opcodes": 1287,
+        "first_in_list_order": 1287
+      },
+      "p1/arrival.json": {
+        "opcodes": 1012,
+        "first_in_list_order": 202
+      },
+      "p1/kaz.json": {
+        "opcodes": 995,
+        "first_in_list_order": 315
+      }
+    }
+  },
+  {
+    "milestone": "Kazakh movement and attack",
+    "status": "visited",
+    "start": "kaz",
+    "route": "Right55 Right+A+B20 Right80 [Right+B2 play] -95 Right42 Right+A+B22 [Right+B3 combat]",
+    "result": "Launch, HUD and airborne actor. Save combat at 3073.",
+    "artificial": false,
+    "evidence": {
+      "p1/play.json": {
+        "opcodes": 1169,
+        "first_in_list_order": 162
+      },
+      "p1/combat.json": {
+        "opcodes": 2801,
+        "first_in_list_order": 1404
+      }
+    }
+  },
+  {
+    "milestone": "Pause and enemy encounter",
+    "status": "visited",
+    "start": "combat",
+    "route": "Right60 Right+B15 Start5 -50 [-2 pause] Start5 Right45 Right+A10 Right+B50 [B3 encounter]",
+    "result": "Paused ($049B=1), resumed. Active slot 0 and subsequent flying enemy.",
+    "artificial": false,
+    "evidence": {
+      "p1/pause.json": {
+        "opcodes": 298,
+        "first_in_list_order": 19
+      },
+      "p1/encounter.json": {
+        "opcodes": 3655,
+        "first_in_list_order": 1109
+      }
+    }
+  },
+  {
+    "milestone": "Password menu",
+    "status": "visited",
+    "start": "reset",
+    "route": "[-3 boot] -166 [-2 title] Select4 -10 Start4 -70 [Right2 password] A5 Down4 A4 Start5 -40 [-2 passwordEdit] -85 [Right2 menu]",
+    "result": "Entered password interface on ship. No verified code.",
+    "artificial": false,
+    "evidence": {
+      "p1/boot.json": {
+        "opcodes": 15,
+        "first_in_list_order": 15
+      },
+      "p1/title.json": {
+        "opcodes": 475,
+        "first_in_list_order": 44
+      },
+      "p1/password.json": {
+        "opcodes": 943,
+        "first_in_list_order": 36
+      },
+      "p1/passwordEdit.json": {
+        "opcodes": 761,
+        "first_in_list_order": 3
+      },
+      "p1/menu.json": {
+        "opcodes": 947,
+        "first_in_list_order": 59
+      }
+    }
+  },
+  {
+    "milestone": "Password editing",
+    "status": "visited",
+    "start": "reset",
+    "route": "-415 Down5 -15 [-2 select] Select6 -8 Start6 -235 Right4 A3 Down4 A3 Start4 -25 [Left3 entry]",
+    "result": "Select moved title cursor, edited letters and observed PASSWORD ENTERED. Destination unverified.",
+    "artificial": false,
+    "evidence": {
+      "p1/select.json": {
+        "opcodes": 475,
+        "first_in_list_order": 0
+      },
+      "p1/entry.json": {
+        "opcodes": 963,
+        "first_in_list_order": 1
+      }
+    }
+  },
+  {
+    "milestone": "Late facility and hazards",
+    "status": "visited",
+    "start": "kaz",
+    "route": "$04B8=06 -293 Right+A+B30 [Right2 late] Right115 Right+B20 [A2 advance]",
+    "result": "$CB=06, industrial ramps and spikes. Save advance at 3216 [28,29,30,31].",
+    "artificial": true,
+    "evidence": {
+      "p1/late.json": {
+        "opcodes": 2811,
+        "first_in_list_order": 183
+      },
+      "p1/advance.json": {
+        "opcodes": 2693,
+        "first_in_list_order": 72
+      }
+    }
+  },
+  {
+    "milestone": "Desert area",
+    "status": "visited",
+    "start": "kaz",
+    "route": "$04B8=0A -295 Right+B35 Right+A20 [B3 dragon]",
+    "result": "$CB=0A, player airborne against pyramids. Filename predates identification.",
+    "artificial": true,
+    "evidence": {
+      "p1/dragon.json": {
+        "opcodes": 3471,
+        "first_in_list_order": 210
+      }
+    }
+  },
+  {
+    "milestone": "Boss setup",
+    "status": "attempted",
+    "start": "advance",
+    "route": "$0200=80 $020D=06 $0219=0D $0220=07 [B3 boss] Right+B65 [A+B2 boss2]",
+    "result": "Stage base $58 + $0D dispatches $F559, suspended at scroll condition $F594.",
+    "artificial": true,
+    "evidence": {
+      "p1/boss.json": {
+        "opcodes": 2870,
+        "first_in_list_order": 65
+      },
+      "p1/boss2.json": {
+        "opcodes": 2424,
+        "first_in_list_order": 43
+      }
+    }
+  },
+  {
+    "milestone": "Boss trigger",
+    "status": "attempted",
+    "start": "advance",
+    "route": "$0200=80 $020D=06 $0219=0D $053F=00 [Right+B4 bossStart] -142 [B+A3 bossFight]",
+    "result": "Bypassed scroll check, $049A=0B, $F5E3 saved then actor deactivated.",
+    "artificial": true,
+    "evidence": {
+      "p1/bossStart.json": {
+        "opcodes": 4219,
+        "first_in_list_order": 380
+      },
+      "p1/bossFight.json": {
+        "opcodes": 2808,
+        "first_in_list_order": 38
+      }
+    }
+  },
+  {
+    "milestone": "Boss coordinate checks",
+    "status": "attempted",
+    "start": "advance restored separately per trial",
+    "route": "$0200=80 $020D=06 $0219=0D $053B=00,07 $053F=00 -90 [B+A3 bossRoom] | $0200=80 $020D=06 $0219=0D $0208=80,07 $020B=80,01 $053B=00,07 $053F=00 -95 [B+A3 bossActor] | $0200=80 $020D=06 $0219=0D $0208=80,00 $020B=80,01 $053B=00,00 $053F=00 -125 [B+A3 bossZero]",
+    "result": "Same deactivation, scene scroll and sprites inconsistent. Need room-specific spawn data for intact fight.",
+    "artificial": true,
+    "evidence": {
+      "p1/bossRoom.json": {
+        "opcodes": 2760,
+        "first_in_list_order": 2
+      },
+      "p1/bossActor.json": {
+        "opcodes": 2837,
+        "first_in_list_order": 0
+      },
+      "p1/bossZero.json": {
+        "opcodes": 2677,
+        "first_in_list_order": 0
+      }
+    }
+  },
+  {
+    "milestone": "Ending trigger",
+    "status": "attempted",
+    "start": "kaz",
+    "route": "$04B8=0C $04DF=80 -330 [-3 final] -235 [A2 ending]",
+    "result": "Stage 13, $BC06 saved, blank. Save final at 3087 [28,29,30,31] before second interval.",
+    "artificial": true,
+    "evidence": {
+      "p1/final.json": {
+        "opcodes": 729,
+        "first_in_list_order": 0
+      },
+      "p1/ending.json": {
+        "opcodes": 727,
+        "first_in_list_order": 0
+      }
+    }
+  },
+  {
+    "milestone": "Ending scroll bypass only",
+    "status": "attempted",
+    "start": "final",
+    "route": "$053F=05 -215 [-2 sequence]",
+    "result": "Still blank, $04A0 bit 2 inhibits player coroutine at $8057.",
+    "artificial": true,
+    "evidence": {
+      "p1/sequence.json": {
+        "opcodes": 729,
+        "first_in_list_order": 0
+      }
+    }
+  },
+  {
+    "milestone": "Ending sequence and credits",
+    "status": "visited",
+    "start": "final",
+    "route": "$053F=05 $04A0=00 -182 [-2 flight] -480 [-2 roll] $0502=FF,BD -205 [-3 credits]",
+    "result": "Animated scene with graphic corruption, coroutine at $BC6D then $BCB8. At 3753 [28,29,30,31] saved scroll then changed stacked resume-minus-one to $BDFF, entering $BE00 via $C4A2. Staff text GAME DESIGN scrolling at $BE56. Partial artificial visit only.",
+    "artificial": true,
+    "evidence": {
+      "p1/flight.json": {
+        "opcodes": 1308,
+        "first_in_list_order": 43
+      },
+      "p1/roll.json": {
+        "opcodes": 1232,
+        "first_in_list_order": 6
+      },
+      "p1/credits.json": {
+        "opcodes": 1114,
+        "first_in_list_order": 76
+      }
+    }
+  },
+  {
+    "milestone": "Stage 6 row 7 boss movement and mirrored contact",
+    "status": "visited",
+    "artificial": true,
+    "start": "advance restored at 3216 [28,29,30,31] after clean kaz saved at 2754, full replay boss.py",
+    "route": "Zero $0200..023F then $0200=80 $0208=2F,01 $020B=A0,07 $020D=06 $0219=0D $021D=FF $022A=9B,9C $022E=04 $053B=00,00 $053E=00,07 $0559=07. [B4 room7] -75 [A+B3 move7] Right+B22 [B3 strike7]. 50M operation and 30s ceilings per step, trace instruction aggregates only.",
+    "result": "F559 and F5C2 setup, F91D F93D F995 F96F on both later samples. Actor active, phase and X changing with saved return F942 and type 06. Player and shots visible over previous map. No proof of intact room, defeat or natural visit. 0 aggregate drops, all opcode starts already in pass-001.",
+    "evidence": [
+      "redirect/r1-stubs/boss.py",
+      "redirect/r1-stubs/boss.log",
+      "redirect/r1-stubs/room7.json",
+      "redirect/r1-stubs/move7.json",
+      "redirect/r1-stubs/strike7.json",
+      "redirect/r1-stubs/stage.png"
+    ]
+  }
+]

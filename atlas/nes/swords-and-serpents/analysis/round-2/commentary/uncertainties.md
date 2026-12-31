@@ -1,0 +1,5 @@
+# C2 interpretation limits
+
+[C1-return](../analysis/round-1/commentary/uncertainties.md) remains blocked after [R1](../analysis/redirect/r1/review.md). File [109059,109060), CPU $A9F3 under [12,13,14,15], stays unknown. See source/game.asm lines 7869–7894 and ShowNotice at 15733. The jump inherits the return address and the following routine has its own entry. No independent reference distinguishes a spare RTS from residue.
+
+The D2 changes resolve the previous map naming conflicts. For selector three [6,7,14,15], the last three of 259 locations would share event bits with the first three. Reachability of those records remains uncertain. The implementation stops on $FF at file $FC94 and does not explain the sparse suffix. Picture subranges and some animation parameters, cue titles and exact display terminology retain C1's interpretation limits. Die selector seven indexes beyond the stored table and a zero side limit would prevent an accepted draw. Neither is claimed to occur during play.

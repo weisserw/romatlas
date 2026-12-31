@@ -1,0 +1,7 @@
+# Pass-003 editorial acceptance
+
+The review inventory matches all 494 map regions. The 653 carried units include every code byte. Region 494 has a separate reviewed note at game.asm line 7884. The [authorized fallback](../analysis/manual-fallback.md) leaves its meaning open. [C2 acceptance](../analysis/round-2/commentary/editorial-audit.md) remains applicable to unchanged source.
+
+I compared the current assembly with C2 and checked the changed passages in the reading copy. The last speed row finishes before the HP comparison. StairTransition propagates the borrow through the slide pointer, redraws the view and panel, then displays the floor index plus one. EquipItem clears conflicting worn bits and sets the selected slot before jumping to ShowNotice. The notice uses five-byte list entries, waits for a press and release, restores the bank and returns. The independent discard entry starts after the Manual byte.
+
+I also followed RollLoot through the five-way draw, masked index rejection, carry into the list address and full-pack exit. EventRecorded checks the floor and packed XY before splitting the wrapping ordinal into byte and bit indices. The comments identify the wrap even as the record pointer advances. The [interpretation limits](uncertainties.md) describe the resulting alias. The symbol and suffix review found no outstanding address-derived names. No pending editorial ranges remain.

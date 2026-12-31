@@ -1,0 +1,11 @@
+# Pass-004 interpretation limits
+
+Three [Manual Data entries](../analysis/p4/notes.md) cover four $60 bytes by user exception. Code versus data remains unresolved for each byte. The [consumer review](../analysis/redirect/r3-consumers/review.md) found no independent caller or width constraint. File ranges are half-open hex including the header. The [boundary comparison](../analysis/redirect/r2-edge/review.md) finds called empty returns on either side of data, along with direct transitions where no separator occurs. The [pass-003 check](../analysis/p3/notes.md) found no matching entry convention at these sites. For redirect, reopen if an independent caller, record size or copy extent distinguishes the alternatives. A forced return would need a prepared stack and would not establish use.
+
+* [6130,6131) on [2,3,30,31] lies after [the trigger lists](source/game.asm#L7723). Stages 0 through 10 reach FF earlier. An additional pair here would take the opcode of SelectAuxFrame as its second byte. A spare return and residual data both fit.
+* [6167,6169) on the same page follows [four frame groups](source/game.asm#L7776). Direct selector stores supply zero through three or $80, whose high bit shifts out. A fifth group would overlap a call. The value $60 can itself be a frame ID elsewhere. Neither two further frame IDs nor separate return entries have a known consumer here.
+* [1C76C,1C76D) on [14,15,30,31] follows [the title writer](source/game.asm#L17240). Its duplicate on the player page needs no additional return. DrawTitle selects the following header directly. A separate return or a separator remains possible. The apparent branch from $8756 uses page zero.
+
+S4 [4020,4022) remains evidence-backed Data. The slot width constrains both positions independently of their values. Reopen only on conflicting access or an independent interior contract. No fill method inferred.
+
+[Charge](source/game.asm#L18452) and [shot](source/game.asm#L18796) selectors can reach adjacent handler bytes. [Downward delay](source/game.asm#L21700) indexes by Y despite masking a random sample. The four visible words alone do not bound Y. Sprite identities, spawn conditions, individual graphics and sound extents, and script and trailer purposes remain partly generic. See [earlier interpretation notes](../analysis/round-1/commentary/uncertainties.md).

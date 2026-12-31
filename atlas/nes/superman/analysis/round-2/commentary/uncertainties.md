@@ -1,0 +1,8 @@
+# Round 2 commentary uncertainties
+
+The [prior notes](../analysis/round-1/commentary/uncertainties.md) remain historical. [Disassembly](../analysis/disassembly-2.md) accepted the displaced engine and parallel suffix, six inline screens, clipped sprite fragment and corrected envelope boundary. [Cross-copy evidence and rejected interpretations](../analysis/redirect/r1-fragments/handoff.md) address the earlier structural questions. No new ready leads.
+
+* File $6EEA, [source](source/game.asm#L4043). A return-like byte follows the final text wait. A corresponding exit before the live attribute merge suggests a possibility, but lacks an aligned surviving predecessor here. References into the active upper window cannot establish an entry in [*,*,2,3]. Revisit only with an independently supported boundary or target.
+* File $18C51, [source](source/game.asm#L10710). The unconditional jump leaves no fallthrough. No independent edge selects the apparent exit in [12,13,14,15]. Revisit if another dispatch or alternate entry can select that byte. Raw word matches in unrelated tables were checked previously.
+
+The Old and Copy symbols describe encoded CPU operands. In particular, the older reader is absent from the suffix in [*,*,14,15]. The six callers fit the older stack convention, with no demonstrated present-day execution through that decoder. The sprite edges are clipped and several original services appear overwritten. The two apparent palette and tile arrays lack consumers. The purpose of the extra three voices and the duplicate gate store remain uncertain. Prior actor identities, fine table boundaries and natural progression limits remain open.

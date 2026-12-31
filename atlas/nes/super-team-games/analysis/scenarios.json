@@ -1,0 +1,120 @@
+[
+  {
+    "milestone": "Title, registration, event and matchup menus, Super Obstacle Course start and pause",
+    "status": "visited",
+    "route": "play1.py from cold start. Empty 90 frames then Start 4 and empty 82 twice, Start 4 and empty 142, Start 5 and empty 122, Start 5 and empty 202. Last two frames of each release after Start traced, plus first 10. Export play1-snapshot.json.",
+    "result": "Side B, blank registration, flags, Ollie team, Log Hop starting gate, then paused. 1613 ROM PCs.",
+    "evidence": [
+      "play1.log",
+      "play1-cov.json",
+      "frames1/a8.png",
+      "frames1/a10.png"
+    ]
+  },
+  {
+    "milestone": "Power Pad readiness and demo-controlled log race",
+    "status": "visited",
+    "route": "shortcut1.py and events1.py each import play1-snapshot.json and clear trace. Write CPU $36=$80. First try idle 272+322 stays paused. Fresh branch Start 4, release 282+292.",
+    "result": "After unpause, $0478 changed to $61 then $A0 and racers moved past logs with timer 5.65. 1419 ROM PCs in successful branch. Artificial.",
+    "evidence": [
+      "shortcut1.log",
+      "events1.log",
+      "race-cov.json",
+      "frames1/race.png"
+    ]
+  },
+  {
+    "milestone": "Results",
+    "status": "visited",
+    "route": "shortcut1.py from play1-snapshot.json, clear trace, $36=$40, empty 102, Start 6, empty 162.",
+    "result": "Unpausing triggers team results with zero times. Artificial.",
+    "evidence": [
+      "frames1/score.png",
+      "score-cov.json",
+      "shortcut1.log"
+    ]
+  },
+  {
+    "milestone": "Trophy, Replay/End and return",
+    "status": "visited",
+    "route": "finish1.py from play1-snapshot.json, clear trace, $36=$08, Start 4, empty 132, Start 4, empty 102, Start 4, empty 102.",
+    "result": "Artificial trophy with zero digits, Replay/End, replay returns to flags. No earned victory claim.",
+    "evidence": [
+      "finish1.log",
+      "finish3-cov.json",
+      "frames1/finish.png",
+      "frames1/finish2.png",
+      "frames1/finish3.png"
+    ]
+  },
+  {
+    "milestone": "Skateboard Race",
+    "status": "visited",
+    "route": "events1.py reset with 52-frame releases reached registration instead, Select entered AAA and board1.json was matchup only. $36=$80 there failed to advance. skate1.py cold start uses empty 90, twice Start 4 empty 82, three times Select 4 empty 16, Start 4 empty 142, Start 4 empty 122, save skate1.json. $36=$80 empty 376.",
+    "result": "Selected skateboard gate naturally. Artificial race moves both riders, timer 2.31 and 1569 cumulative ROM PCs.",
+    "evidence": [
+      "events1.log",
+      "frames1/flags.png",
+      "skate1.log",
+      "skateai-cov.json",
+      "frames1/skate.png",
+      "frames1/skateai.png"
+    ]
+  },
+  {
+    "milestone": "Separate obstacle A/B, team tournament, earned ending",
+    "status": "deferred",
+    "route": "Try Select at title for additional modes or one/two Select presses at flags. See gameplay.md.",
+    "result": "Other flag courses share already mapped event dispatch. Reaching earned tournament results needs foot inputs or validation of tournament-specific win state. No independent boss/credits milestone established.",
+    "evidence": [
+      "toolkit-issues.md",
+      "frames1/a0.png",
+      "frames1/a4.png"
+    ],
+    "follow_up": "Historical deferral. See the subsequent Six-team tournament through End and Obstacle Courses A and B entries. Only an earned ending remains unconfirmed due to NES-01."
+  },
+  {
+    "milestone": "Run conventions",
+    "status": "visited",
+    "route": "d1.py step replaces all held port 1 buttons, frame n uses 30000*n+100000 CPU ticks and 60000 ms timeout. No register edits. CNROM PRG [0,1,2,3]. shortcut1.run traces last two frames per segment. Coverage files cumulative since trace.clear. Scratch probe1.py untraced menu timing only.",
+    "result": "Zero detail capacity discards event detail intentionally. No aggregate drops in logged runs. Initial exploratory 120-frame budget at 2000000 operations exhausted, discarded and restarted.",
+    "evidence": [
+      "d1.py",
+      "shortcut1.py",
+      "play1.log"
+    ]
+  },
+  {
+    "milestone": "Six-team tournament through End",
+    "status": "visited",
+    "route": "play.py cold 90, Select 3x (4 held 16 up), Start 4 releases 108,108,142,108,122. Save waiting. $4EF=1,$36=$40 idle132 Start4 up108 save/restore after. $631..63B=08 81 02 83 04 85 06 83 05 01 03. Start4 releases82,100 save finalRace. $4EF=$80,$36=$40 idle108 Start4 releases108,150,108 Select4 up16 Start4 up110. CNROM [0,1,2,3], d1.py step budgets. Last two release frames sampled per press or sample call, trace cleared on restore, input reasserted.",
+    "result": "Artificial results, bracket shortcut. Champion 03, trophy, replay and title. No earned ending.",
+    "evidence": [
+      "redirect/r1/play.py",
+      "redirect/r1/play.log",
+      "redirect/r1/review.md",
+      "redirect/r1/bracket.png",
+      "redirect/r1/finalBracket.png",
+      "redirect/r1/champion.png",
+      "redirect/r1/end.png",
+      "redirect/r1/endCoverage.json"
+    ]
+  },
+  {
+    "milestone": "Obstacle Courses A and B",
+    "status": "visited",
+    "route": "Restore title at 90, Start4 up82 twice save flags. Restore flags per course. Select4 up16 once or twice. Start4 up142 Start4 up122 save course, $36=$80 idle400. CNROM [0,1,2,3], d1.py step budgets. Last two release frames sampled per press or sample call, trace cleared on restore, input reasserted.",
+    "result": "Events 04 and 05. Log Hop and Belly Bumpball gates, both racers moving at 2.71 in artificial demo.",
+    "evidence": [
+      "redirect/r1/play.py",
+      "redirect/r1/play.log",
+      "redirect/r1/review.md",
+      "redirect/r1/gate1.png",
+      "redirect/r1/gate2.png",
+      "redirect/r1/demo1.png",
+      "redirect/r1/demo2.png",
+      "redirect/r1/course1.json",
+      "redirect/r1/course2.json"
+    ]
+  }
+]

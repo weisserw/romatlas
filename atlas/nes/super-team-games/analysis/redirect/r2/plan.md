@@ -1,0 +1,3 @@
+# pass-002 • RET-01
+
+[Earlier review](../r1/review.md) rejected a direct return hook as underdetermined. [STRIDE-01 acceptance](../../investigation.md) used peer skips and live inputs. Check the previously untested parallel of forward conditional branches crossing a closed path and leaving a single byte immediately before the destination. Compare peer contracts, even without an incoming edge. If these positions consistently require a specific alternate exit or a data delimiter, assess that convention for $F6F8. If they merely delimit arbitrary instructions or lack peers, stop. Check split-address bypasses against current indirect and stack consumers and reuse unchanged literal scans and gameplay evidence. No forcing execution.

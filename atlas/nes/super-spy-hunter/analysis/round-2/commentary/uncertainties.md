@@ -1,0 +1,14 @@
+# Commentary uncertainties
+
+Carry forward relevant phase-1 ambiguities as their regions are reviewed.
+
+Round 1 redirect • PRG14 $D542, file [120146,120149). $D508 indexes these bytes as high VRAM destinations ($20,$24,$28). Its four-page loop exits by complementary BNE/BEQ after the same CMP. Static fallthrough would call PPU register alias $2824. Recheck incoming edges and selector values, then correct Code to Data where supported and prevent this false path during future traversal. The mnemonic is retained only for fidelity to pass-001.
+
+### Round 1 scope and further checks
+
+* PRG02 CPU $b200 should be read with the PRG01 caller at $9fd2. Four corners make a four-bit index. Zero returns before any word read. Check the fifteen nonzero targets independently of the initial unused word, and the cue bytes at $b220 independently of each target. The loaded control flow may separate the gap before $b267. PRG02 $b391 consumes the two severity tables starting $b3b1 and $b411 by (class−4)*8+stage. These are direct leads even if the rest of the gap remains mixed.
+* PRG12 $9b66 with PRG10 in the upper slot consumes a pointer at $bd4e+2*A and copies exactly twelve bytes per motion profile. Known selectors include 0 through $1e in the boss phase code. Compare every consumed record and the pointer-array endpoints to other uses. For PRG12 $92c4 and $944c, recover X and Y domains from the steering and height callers individually.
+* PRG08 $a8d3 copies sixteen bytes at $a9b7. The collision fill consumes eight bytes at $a9dc. Three staggered strips index four-byte pairs from $aa7f, $ab5f and $abbf, with delayed starting indices. Verify the two short arrays and per-layer starts separately.
+* Uploaded finale $68 invokes fixed $ca21 in the gap between the palette setup and backdrop write. Trace this routine independently of the other bytes. The ending drive page $6a uses eight initial submissions, then 124 groups of eight iterations keyed by the inherited tick, then disables raster IRQ after fading. These are static timing contracts, not natural path observations.
+* The same PRG window can be interpreted differently by stage, display and actor code. The comments describe table reads under the relevant call contract. In particular, the scope of layout extensions, later sprite records, individual DMC samples and the final track boundaries is unclear. Pattern pages may contain nametable records. The CHR copy helpers read $2c through $2f as whole screens in the title and cockpit. No direct CPU execution is inferred from the CHR backing.
+* RAM views follow conventional direct control flow with extra title and drive IRQ roots from installed words and secondary entries on pages $6c and $6d. They describe representative static paths. Indirect obligations beyond those paths and unvisited embedded data have no independent execution proof. See the RAM comparisons in analysis/round1/method.md. The two implicit pages $54 and $68 remain inferred.

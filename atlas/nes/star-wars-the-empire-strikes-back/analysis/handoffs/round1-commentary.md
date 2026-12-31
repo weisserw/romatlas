@@ -1,0 +1,9 @@
+# Round 1 commentary handoff
+
+Input pass-001. Current-source readability complete for the present classification. [Source](../../commentary/source/game.asm), [operands](../../commentary/source/operands.inc), [reading copy](../../commentary/reading-after.asm), [review](../../commentary/review.json), [scope and examples](../../commentary/progress.md), [uncertainties](../../commentary/uncertainties.md) and [fresh byte verification](../../commentary/verification.json) stay local. No toolkit issues found. No audit, mapping edits, new execution claims or lead IDs in this phase.
+
+The annotated source is authoritative for future carry. analysis/editor.py, assemble1.py, aliases1.py and the *1.txt note files are historical editing aids specific to the first frozen source. They do not merge subsequent edits. Do not replay them over later commentary. Preserve this tree before any new preparation.
+
+Redirect should test the [ten residual intervals](../progress.md) against the [specific comparisons](../pass1/handoff.md). Compare StepPoseCopy and HoldExitPose with the following truncation as separate claims. Check the entry context of the fixed jump independently of the byte match. For the viewport result pair at game.asm:20400 compare ProjectSlot and ProjectAttachment and account for the immediately preceding return. Check isolated returns against repeated tail-call boundaries and alternate entries. The final pair-one sprite at game.asm:326 already has all four pieces before the unclassified fragment. Test the fragment as a possible partial duplicate independently of execution. Generic table boundaries and unknown purposes need revision only where new evidence changes the structural reading.
+
+ROM classification remains 524,277 of 524,304 bytes. Current-source review and byte verification do not establish whole-ROM classification, natural reachability or editorial acceptance.

@@ -1,0 +1,168 @@
+[
+  {
+    "milestone": "Title and briefing",
+    "status": "visited",
+    "route": "NTSC port 1. Full held buttons listed for each interval, all others released. Each frame step max_operations 100000000, timeout_ms 120000. From reset enable trace capacity 0 kinds Instruction, 130 neutral, 5 Start, 80 neutral, disable trace, 8 Start, 50 neutral (intro snapshot), 460 neutral (late snapshot), 300 A+B (play snapshot).",
+    "artificial": false,
+    "result": "Start leaves the high scores and displays a rescue briefing. Start alone during briefing does not immediately skip it.",
+    "evidence": [
+      "d1/title.png",
+      "d1/startup.json",
+      "d1/skip.png",
+      "d1/late.png",
+      "d1/intro.json",
+      "d1/late.json",
+      "d1/play.json"
+    ]
+  },
+  {
+    "milestone": "Alternative Start trials",
+    "status": "attempted",
+    "route": "Reset, 130 neutral, 5 Start, 80 neutral, 8 Start, 40 neutral, 8 Start, then 14 pairs of 20 neutral and 4 Start. Earlier neutral-only sampling after frame 135 stopped during intro.",
+    "artificial": false,
+    "result": "No early advance by Start at frame 607. Partial sampling run through f420 superseded by the longer route.",
+    "evidence": [
+      "d1/route.py",
+      "d1/test.py"
+    ]
+  },
+  {
+    "milestone": "Stage 1 normal play",
+    "status": "visited",
+    "route": "Continue play snapshot at frame 1033. Clear trace, trace 5 Left+B, disable, 50 Left, 70 Left+A+B. Alternate restore play, release, trace clear, 15 Left+A, 16 Left+B, 40 Left+A+B.",
+    "artificial": false,
+    "result": "Motorcycle contact, player knocked down, recovery and movement, enemy slot $02.",
+    "evidence": [
+      "d1/action.png",
+      "d1/combat.png",
+      "d1/combat.json",
+      "d1/jump.png",
+      "d1/brawl.png",
+      "d1/brawl2.png",
+      "d1/brawl3.png"
+    ]
+  },
+  {
+    "milestone": "Stage 7 encounter shortcut",
+    "status": "attempted",
+    "route": "From clean play at 1033 in [0,1,14,15], release, trace.clear, RAM $03D7..DA=FF each, $DA=40. Hex patches. Set PC=$80D9 SP=FD, game setup retaining return to title. 42 neutral. $91=6 before PC edit. Write $C2:C3=8C7B little endian, $C4=00 $C6=01 $CB=12, $03D7..DA=FF each. 60 Right+B, 4 A+B traced, 48 Right+A.",
+    "artificial": true,
+    "result": "frozen PC $31. Misaligned five-byte pointer, zero instruction coverage. Superseded by boss6",
+    "evidence": [
+      "d1/stage6.json",
+      "d1/stage6.png",
+      "d1/follow6.png",
+      "d1/milestones.py"
+    ]
+  },
+  {
+    "milestone": "Stage 5 encounter shortcut",
+    "status": "attempted",
+    "route": "From clean play at 1033 in [0,1,14,15], release, trace.clear, RAM $03D7..DA=FF each, $DA=40. Hex patches. Set PC=$80D9 SP=FD, game setup retaining return to title. 42 neutral. $91=4 before PC edit. Write $C2:C3=8C53 little endian, $C4=00 $C6=01 $CB=04, $03D7..DA=FF each. 60 Right+B, 4 A+B traced, 48 Right+A.",
+    "artificial": true,
+    "result": "frozen PC $03. Misaligned five-byte pointer, zero instruction coverage. Superseded by boss4",
+    "evidence": [
+      "d1/stage4.json",
+      "d1/stage4.png",
+      "d1/follow4.png",
+      "d1/milestones.py"
+    ]
+  },
+  {
+    "milestone": "Stage 4 opening",
+    "status": "visited",
+    "route": "From clean play at 1033 in [0,1,14,15], release, trace.clear, RAM $03D7..DA=FF each, $DA=40. Hex patches. Set PC=$80D9 SP=FD, game setup retaining return to title. 42 neutral. $91=3 before PC edit. 60 Right+B, 4 A+B traced, 48 Right+A.",
+    "artificial": true,
+    "result": "fenced street and type $1A. Execution sampled after setup.",
+    "evidence": [
+      "d1/stage3.json",
+      "d1/stage3.png",
+      "d1/follow3.png",
+      "d1/milestones.py"
+    ]
+  },
+  {
+    "milestone": "Stage 7 encounter shortcut",
+    "status": "visited",
+    "route": "From clean play at 1033 in [0,1,14,15], release, trace.clear, RAM $03D7..DA=FF each, $DA=40. Hex patches. Set PC=$80D9 SP=FD, game setup retaining return to title. 42 neutral. $91=6 before PC edit. Write $C2:C3=8C7A little endian, $C4=00 $C6=01 $CB=12, $03D7..DA=FF each. 60 Right+B, 4 A+B traced, 48 Right+A.",
+    "artificial": true,
+    "result": "Mr Big encounter, slots $3C/$3A. Execution sampled after setup.",
+    "evidence": [
+      "d1/boss6.json",
+      "d1/boss6.png",
+      "d1/trigger6.png",
+      "d1/boss.py"
+    ]
+  },
+  {
+    "milestone": "Stage 5 encounter shortcut",
+    "status": "visited",
+    "route": "From clean play at 1033 in [0,1,14,15], release, trace.clear, RAM $03D7..DA=FF each, $DA=40. Hex patches. Set PC=$80D9 SP=FD, game setup retaining return to title. 42 neutral. $91=4 before PC edit. Write $C2:C3=8C57 little endian, $C4=00 $C6=01 $CB=04, $03D7..DA=FF each. 60 Right+B, 4 A+B traced, 48 Right+A.",
+    "artificial": true,
+    "result": "park encounter, type $14. Execution sampled after setup.",
+    "evidence": [
+      "d1/boss4.json",
+      "d1/boss4.png",
+      "d1/trigger4.png",
+      "d1/boss.py"
+    ]
+  },
+  {
+    "milestone": "Stage 2 opening",
+    "status": "visited",
+    "route": "From clean play at 1033 in [0,1,14,15], release, trace.clear, RAM $03D7..DA=FF each, $DA=40. Hex patches. Set PC=$80D9 SP=FD, game setup retaining return to title. 42 neutral. $91=1 before PC edit. 60 Right+B, 4 A+B traced, 48 Right+A.",
+    "artificial": true,
+    "result": "motorcycle pair on a different street. Execution sampled after setup.",
+    "evidence": [
+      "d1/boss1.json",
+      "d1/boss1.png",
+      "d1/trigger1.png",
+      "d1/boss.py"
+    ]
+  },
+  {
+    "milestone": "Stage 3 encounter shortcut",
+    "status": "visited",
+    "route": "From clean play at 1033 in [0,1,14,15], release, trace.clear, RAM $03D7..DA=FF each, $DA=40. Hex patches. Set PC=$80D9 SP=FD, game setup retaining return to title. 42 neutral. $91=2 before PC edit. Write $C2:C3=8C2F little endian, $C4=00 $C6=01 $CB=08, $03D7..DA=FF each. 60 Right+B, 4 A+B traced, 48 Right+A.",
+    "artificial": true,
+    "result": "large wrestler, type $1C, health decreased to $3C. Execution sampled after setup.",
+    "evidence": [
+      "d1/boss2.json",
+      "d1/boss2.png",
+      "d1/trigger2.png",
+      "d1/boss.py"
+    ]
+  },
+  {
+    "milestone": "Stage 6 opening",
+    "status": "visited",
+    "route": "From clean play at 1033 in [0,1,14,15], release, trace.clear, RAM $03D7..DA=FF each, $DA=40. Hex patches. Set PC=$80D9 SP=FD, game setup retaining return to title. 42 neutral. $91=5 before PC edit. 60 Right+B, 4 A+B traced, 48 Right+A.",
+    "artificial": true,
+    "result": "later street, type $30. Execution sampled after setup.",
+    "evidence": [
+      "d1/boss5.json",
+      "d1/boss5.png",
+      "d1/trigger5.png",
+      "d1/boss.py"
+    ]
+  },
+  {
+    "milestone": "Final clear and rescue",
+    "status": "visited",
+    "route": "From clean play, release, trace.clear, $03D7..DA=FF each $DA=40 $91=06 $A9=CF $C6=00 $01FC..FD=35 81. PC=$8327 SP=FB mimics dispatch from JSR $8133 with completed final encounter. 2 neutral traced, 280 neutral, 3 A traced, 250 A, 150 neutral, 3 B traced. End samples cumulative within this branch.",
+    "artificial": true,
+    "result": "Score conversion, victory portrait, rescue confirmation and fire prompt. Did not prove the boss defeat route naturally or a separate credits mode.",
+    "evidence": [
+      "d1/clear.json",
+      "d1/clear.png",
+      "d1/epilogue.png",
+      "d1/end.json",
+      "d1/end.png",
+      "d1/rescue1.png",
+      "d1/rescue2.png",
+      "d1/rescue.png",
+      "d1/rescue.json",
+      "d1/boss.py"
+    ]
+  }
+]

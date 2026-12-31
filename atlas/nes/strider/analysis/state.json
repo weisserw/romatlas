@@ -1,0 +1,6709 @@
+{
+  "format": "romatlas-nes-map",
+  "version": 1,
+  "image_sha256": "329f7ded1cdbbea272acbec63d25d40dd314f96130db9690f78e62c38093b872",
+  "image_size": 262160,
+  "regions": [
+    {
+      "id": 1,
+      "offset": 0,
+      "length": 16,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": "CartridgeHeader",
+      "comment": "",
+      "evidence": "iNES signature, PRG count and board flags match physical extent and MMC1 startup.",
+      "views": []
+    },
+    {
+      "id": 2,
+      "offset": 16,
+      "length": 1478,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": "UpdateSound",
+      "comment": "",
+      "evidence": "Audio tick and command stream interpreter. Direct and conditional paths, JSR/RTS and coroutine resumes checked with inline argument barriers. 604/779 sampled opcodes including advance.json.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 32768,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              30,
+              31
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "offset": 1494,
+      "length": 14,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Inline audio handler pointers selected through the stacked call site by $8557.",
+      "views": []
+    },
+    {
+      "id": 4,
+      "offset": 1508,
+      "length": 496,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Audio tick and command stream interpreter. Direct and conditional paths, JSR/RTS and coroutine resumes checked with inline argument barriers. Includes stack dispatch targets validated by handler body and shared state offsets. 187/257 sampled opcodes including advance.json.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 34260,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              30,
+              31
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "offset": 2004,
+      "length": 20,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Inline audio handler pointers selected through the stacked call site by $8557.",
+      "views": []
+    },
+    {
+      "id": 6,
+      "offset": 2024,
+      "length": 414,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Audio tick and command stream interpreter. Direct and conditional paths, JSR/RTS and coroutine resumes checked with inline argument barriers. Includes stack dispatch targets validated by handler body and shared state offsets. 137/213 sampled opcodes including advance.json.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 34776,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              30,
+              31
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "offset": 2438,
+      "length": 13930,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": "SoundSequences",
+      "comment": "",
+      "evidence": "Channel setup indexes $8A50, grouped pitch words and repeating timed note/control streams end at replicated reset. No competing code in dispatch or trace review.",
+      "views": []
+    },
+    {
+      "id": 8,
+      "offset": 16368,
+      "length": 7,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": "ResetStub00",
+      "comment": "",
+      "evidence": "Reset vector $BFE0. SEC and MMC1 reset by INC $FFE1 before JMP $C093, identical in every switchable page.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 49120,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              30,
+              31
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "offset": 16375,
+      "length": 19,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Replicated bank trailer between reset branch and vectors. Zero runs and recurring metadata bytes. No format inferred.",
+      "views": []
+    },
+    {
+      "id": 10,
+      "offset": 16394,
+      "length": 6,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": "VectorCopy00",
+      "comment": "",
+      "evidence": "Replicated little-endian NMI, reset and IRQ destinations match fixed-bank handlers and switchable reset stub.",
+      "views": []
+    },
+    {
+      "id": 11,
+      "offset": 16400,
+      "length": 9,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": "PlayerServices",
+      "comment": "",
+      "evidence": "Player, menus and scripted progression. Direct and conditional paths, JSR/RTS and coroutine resumes checked with inline argument barriers. Includes static service entries with register/stack and shared-tail contracts. 1/3 sampled opcodes including advance.json.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 32768,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              30,
+              31
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "offset": 16412,
+      "length": 3,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Player, menus and scripted progression. Direct and conditional paths, JSR/RTS and coroutine resumes checked with inline argument barriers. Includes static service entries with register/stack and shared-tail contracts.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 32780,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              30,
+              31
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "offset": 16433,
+      "length": 8,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Four interleaved signed displacement pairs before actor pointer setup.",
+      "views": []
+    },
+    {
+      "id": 14,
+      "offset": 16441,
+      "length": 286,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Player, menus and scripted progression. Direct and conditional paths, JSR/RTS and coroutine resumes checked with inline argument barriers. 36/119 sampled opcodes including advance.json.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 32809,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              30,
+              31
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "offset": 16727,
+      "length": 4,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Inline little-endian base and byte count skipped by $C3C6 via stacked return adjustment.",
+      "views": []
+    },
+    {
+      "id": 16,
+      "offset": 16731,
+      "length": 205,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Player, menus and scripted progression. Direct and conditional paths, JSR/RTS and coroutine resumes checked with inline argument barriers. Includes static service entries with register/stack and shared-tail contracts. 7/93 sampled opcodes including password.json.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 33099,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              30,
+              31
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "offset": 16936,
+      "length": 44,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Non-instruction values between code paths. Operand references include 1:8183, 1:8188, 1:81f6 (16 KiB page and CPU address). Exact indexing extent unresolved.",
+      "views": []
+    },
+    {
+      "id": 18,
+      "offset": 16980,
+      "length": 69,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Player, menus and scripted progression. Direct and conditional paths, JSR/RTS and coroutine resumes checked with inline argument barriers. 13/29 sampled opcodes including advance.json.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 33348,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              30,
+              31
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "offset": 17049,
+      "length": 4,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Inline little-endian base and byte count skipped by $C3C6 via stacked return adjustment.",
+      "views": []
+    },
+    {
+      "id": 20,
+      "offset": 17053,
+      "length": 6,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Player, menus and scripted progression. Direct and conditional paths, JSR/RTS and coroutine resumes checked with inline argument barriers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 33421,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              30,
+              31
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "offset": 17059,
+      "length": 4,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Inline little-endian base and byte count skipped by $C3C6 via stacked return adjustment.",
+      "views": []
+    },
+    {
+      "id": 22,
+      "offset": 17063,
+      "length": 124,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Player, menus and scripted progression. Direct and conditional paths, JSR/RTS and coroutine resumes checked with inline argument barriers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 33431,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              30,
+              31
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "offset": 17187,
+      "length": 16,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Non-instruction values between code paths. Operand references include 1:82e5, 1:82ef (16 KiB page and CPU address). Exact indexing extent unresolved.",
+      "views": []
+    },
+    {
+      "id": 24,
+      "offset": 17203,
+      "length": 415,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Player, menus and scripted progression. Direct and conditional paths, JSR/RTS and coroutine resumes checked with inline argument barriers. Includes static service entries with register/stack and shared-tail contracts. 78/167 sampled opcodes including advance.json.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 33571,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              30,
+              31
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 25,
+      "offset": 17618,
+      "length": 4,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Inline little-endian base and byte count skipped by $C3C6 via stacked return adjustment.",
+      "views": []
+    },
+    {
+      "id": 26,
+      "offset": 17622,
+      "length": 1227,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Player, menus and scripted progression. Direct and conditional paths, JSR/RTS and coroutine resumes checked with inline argument barriers. 217/543 sampled opcodes including advance.json.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 33990,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              30,
+              31
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 27,
+      "offset": 18849,
+      "length": 12,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Non-instruction values between code paths. Operand references include 1:897a (16 KiB page and CPU address). Exact indexing extent unresolved.",
+      "views": []
+    },
+    {
+      "id": 28,
+      "offset": 18861,
+      "length": 610,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Player, menus and scripted progression. Direct and conditional paths, JSR/RTS and coroutine resumes checked with inline argument barriers. 137/274 sampled opcodes including advance.json.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 35229,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              30,
+              31
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 29,
+      "offset": 19471,
+      "length": 4,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Non-instruction values between code paths. Operand references include 1:8be4, 1:8bea (16 KiB page and CPU address). Exact indexing extent unresolved.",
+      "views": []
+    },
+    {
+      "id": 30,
+      "offset": 19475,
+      "length": 572,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Player, menus and scripted progression. Direct and conditional paths, JSR/RTS and coroutine resumes checked with inline argument barriers. Includes static service entries with register/stack and shared-tail contracts. 155/268 sampled opcodes including advance.json.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 35843,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              30,
+              31
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 31,
+      "offset": 20048,
+      "length": 489,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Player, menus and scripted progression. Direct and conditional paths, JSR/RTS and coroutine resumes checked with inline argument barriers. Includes static service entries with register/stack and shared-tail contracts. 84/220 sampled opcodes including advance.json.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 36416,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              30,
+              31
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 32,
+      "offset": 20538,
+      "length": 720,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Player, menus and scripted progression. Direct and conditional paths, JSR/RTS and coroutine resumes checked with inline argument barriers. Includes static service entries with register/stack and shared-tail contracts. 97/318 sampled opcodes including advance.json.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 36906,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              30,
+              31
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 33,
+      "offset": 21258,
+      "length": 32,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Repeated value groups or signed offset patterns between code paths. No conflicting control transfers. Exact consumer unresolved.",
+      "views": []
+    },
+    {
+      "id": 34,
+      "offset": 21290,
+      "length": 676,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Player, menus and scripted progression. Direct and conditional paths, JSR/RTS and coroutine resumes checked with inline argument barriers. 145/307 sampled opcodes including advance.json.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 37658,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              30,
+              31
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 35,
+      "offset": 21966,
+      "length": 16,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Repeated value groups or signed offset patterns between code paths. No conflicting control transfers. Exact consumer unresolved.",
+      "views": []
+    },
+    {
+      "id": 36,
+      "offset": 21982,
+      "length": 266,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Player, menus and scripted progression. Direct and conditional paths, JSR/RTS and coroutine resumes checked with inline argument barriers. 7/130 sampled opcodes including advance.json.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 38350,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              30,
+              31
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 37,
+      "offset": 22248,
+      "length": 16,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Repeated value groups or signed offset patterns between code paths. No conflicting control transfers. Exact consumer unresolved.",
+      "views": []
+    },
+    {
+      "id": 38,
+      "offset": 22264,
+      "length": 17,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Player, menus and scripted progression. Direct and conditional paths, JSR/RTS and coroutine resumes checked with inline argument barriers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 38632,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              30,
+              31
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 39,
+      "offset": 22281,
+      "length": 4,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Non-instruction values between code paths. Operand references include 1:97b5 (16 KiB page and CPU address). Exact indexing extent unresolved.",
+      "views": []
+    },
+    {
+      "id": 40,
+      "offset": 22285,
+      "length": 645,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Player, menus and scripted progression. Direct and conditional paths, JSR/RTS and coroutine resumes checked with inline argument barriers. 181/283 sampled opcodes including advance.json.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 38653,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              30,
+              31
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 41,
+      "offset": 22930,
+      "length": 156,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Non-instruction values between code paths. Operand references include 1:8fb3, 1:98e3, 1:9920 (16 KiB page and CPU address). Exact indexing extent unresolved.",
+      "views": []
+    },
+    {
+      "id": 42,
+      "offset": 23086,
+      "length": 410,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Player, menus and scripted progression. Direct and conditional paths, JSR/RTS and coroutine resumes checked with inline argument barriers. Includes static service entries with register/stack and shared-tail contracts. 100/184 sampled opcodes including advance.json.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 39454,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              30,
+              31
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 43,
+      "offset": 23496,
+      "length": 4,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Inline little-endian base and byte count skipped by $C3C6 via stacked return adjustment.",
+      "views": []
+    },
+    {
+      "id": 44,
+      "offset": 23500,
+      "length": 906,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Player, menus and scripted progression. Direct and conditional paths, JSR/RTS and coroutine resumes checked with inline argument barriers. 138/432 sampled opcodes including advance.json.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 39868,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              30,
+              31
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 45,
+      "offset": 24406,
+      "length": 474,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Stage-indexed pointer groups at $9F51 and $9F67 point into delimited packed record streams.",
+      "views": []
+    },
+    {
+      "id": 46,
+      "offset": 24881,
+      "length": 38,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Player, menus and scripted progression. Direct and conditional paths, JSR/RTS and coroutine resumes checked with inline argument barriers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 41249,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              30,
+              31
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 47,
+      "offset": 24919,
+      "length": 16,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Non-instruction values between code paths. Operand references include 1:a141 (16 KiB page and CPU address). Exact indexing extent unresolved.",
+      "views": []
+    },
+    {
+      "id": 48,
+      "offset": 24937,
+      "length": 242,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Player, menus and scripted progression. Direct and conditional paths, JSR/RTS and coroutine resumes checked with inline argument barriers. 50/111 sampled opcodes including advance.json.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 41305,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              30,
+              31
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 49,
+      "offset": 25179,
+      "length": 11,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Non-instruction values between code paths. Operand references include 1:a1c7, 1:a378 (16 KiB page and CPU address). Exact indexing extent unresolved.",
+      "views": []
+    },
+    {
+      "id": 50,
+      "offset": 25190,
+      "length": 115,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Player, menus and scripted progression. Accepted opcode fetches throughout. 54/54 sampled opcodes including advance.json.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 41558,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              30,
+              31
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 51,
+      "offset": 25305,
+      "length": 8,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Repeated value groups or signed offset patterns between code paths. No conflicting control transfers. Exact consumer unresolved.",
+      "views": []
+    },
+    {
+      "id": 52,
+      "offset": 25313,
+      "length": 198,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Player, menus and scripted progression. Direct and conditional paths, JSR/RTS and coroutine resumes checked with inline argument barriers. 56/96 sampled opcodes including advance.json.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 41681,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              30,
+              31
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 53,
+      "offset": 25512,
+      "length": 274,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Player, menus and scripted progression. Direct and conditional paths, JSR/RTS and coroutine resumes checked with inline argument barriers. 50/136 sampled opcodes including advance.json.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 41880,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              30,
+              31
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 54,
+      "offset": 25786,
+      "length": 24,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Non-instruction values between code paths. Operand references include 1:a47c, 1:a48a, 1:a498 (16 KiB page and CPU address). Exact indexing extent unresolved.",
+      "views": []
+    },
+    {
+      "id": 55,
+      "offset": 25810,
+      "length": 73,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Player, menus and scripted progression. Direct and conditional paths, JSR/RTS and coroutine resumes checked with inline argument barriers. Includes static service entries with register/stack and shared-tail contracts.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 42178,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              30,
+              31
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 56,
+      "offset": 25883,
+      "length": 6,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Non-instruction values between code paths. Operand references include 1:a523, 1:a52d (16 KiB page and CPU address). Exact indexing extent unresolved.",
+      "views": []
+    },
+    {
+      "id": 57,
+      "offset": 25889,
+      "length": 295,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Player, menus and scripted progression. Direct and conditional paths, JSR/RTS and coroutine resumes checked with inline argument barriers. 96/143 sampled opcodes including advance.json.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 42257,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              30,
+              31
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 58,
+      "offset": 26184,
+      "length": 4,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Inline little-endian base and byte count skipped by $C3C6 via stacked return adjustment.",
+      "views": []
+    },
+    {
+      "id": 59,
+      "offset": 26188,
+      "length": 391,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Player, menus and scripted progression. Direct and conditional paths, JSR/RTS and coroutine resumes checked with inline argument barriers. 7/163 sampled opcodes including advance.json.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 42556,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              30,
+              31
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 60,
+      "offset": 26579,
+      "length": 22,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Inline handler address-minus-one words read by $C424 via the stacked call site. Zero high byte diverts to secondary dispatch.",
+      "views": []
+    },
+    {
+      "id": 61,
+      "offset": 26601,
+      "length": 20,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Non-instruction values between code paths. Operand references include 1:a70b, 1:a7b7, 1:a836 (16 KiB page and CPU address). Exact indexing extent unresolved.",
+      "views": []
+    },
+    {
+      "id": 62,
+      "offset": 26621,
+      "length": 135,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Player, menus and scripted progression. Direct and conditional paths, JSR/RTS and coroutine resumes checked with inline argument barriers. Includes stack dispatch targets validated by handler body and shared state offsets.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 42989,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              30,
+              31
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 63,
+      "offset": 26756,
+      "length": 4,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Inline little-endian base and byte count skipped by $C3C6 via stacked return adjustment.",
+      "views": []
+    },
+    {
+      "id": 64,
+      "offset": 26760,
+      "length": 65,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Player, menus and scripted progression. Direct and conditional paths, JSR/RTS and coroutine resumes checked with inline argument barriers. Includes stack dispatch targets validated by handler body and shared state offsets.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 43128,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              30,
+              31
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 65,
+      "offset": 26825,
+      "length": 4,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Inline little-endian base and byte count skipped by $C3C6 via stacked return adjustment.",
+      "views": []
+    },
+    {
+      "id": 66,
+      "offset": 26829,
+      "length": 261,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Player, menus and scripted progression. Direct and conditional paths, JSR/RTS and coroutine resumes checked with inline argument barriers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 43197,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              30,
+              31
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 67,
+      "offset": 27090,
+      "length": 240,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Position pairs followed by indexed pointers and repeated control streams ending in $FF.",
+      "views": []
+    },
+    {
+      "id": 68,
+      "offset": 27330,
+      "length": 47,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Player, menus and scripted progression. Direct and conditional paths, JSR/RTS and coroutine resumes checked with inline argument barriers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 43698,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              30,
+              31
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 69,
+      "offset": 27377,
+      "length": 4,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Inline little-endian base and byte count skipped by $C3C6 via stacked return adjustment.",
+      "views": []
+    },
+    {
+      "id": 70,
+      "offset": 27381,
+      "length": 439,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Player, menus and scripted progression. Direct and conditional paths, JSR/RTS and coroutine resumes checked with inline argument barriers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 43749,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              30,
+              31
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 71,
+      "offset": 27820,
+      "length": 6,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Inline handler address-minus-one words read by $C424 via the stacked call site. Zero high byte diverts to secondary dispatch.",
+      "views": []
+    },
+    {
+      "id": 72,
+      "offset": 27826,
+      "length": 299,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Player, menus and scripted progression. Direct and conditional paths, JSR/RTS and coroutine resumes checked with inline argument barriers. Includes stack dispatch targets validated by handler body and shared state offsets. 24/136 sampled opcodes including arrival.json.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 44194,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              30,
+              31
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 73,
+      "offset": 28125,
+      "length": 27,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Non-instruction values between code paths. Operand references include 1:ad8d, 1:ad93, 1:adc1 (16 KiB page and CPU address). Exact indexing extent unresolved.",
+      "views": []
+    },
+    {
+      "id": 74,
+      "offset": 28152,
+      "length": 620,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Player, menus and scripted progression. Direct and conditional paths, JSR/RTS and coroutine resumes checked with inline argument barriers. Includes stack dispatch targets validated by handler body and shared state offsets. 15/259 sampled opcodes including ship.json.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 44520,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              30,
+              31
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 75,
+      "offset": 28772,
+      "length": 30,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Non-instruction values between code paths. Operand references include 1:ae6c, 1:ae72, 1:aee5 (16 KiB page and CPU address). Exact indexing extent unresolved.",
+      "views": []
+    },
+    {
+      "id": 76,
+      "offset": 28802,
+      "length": 215,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Player, menus and scripted progression. Direct and conditional paths, JSR/RTS and coroutine resumes checked with inline argument barriers. Includes stack dispatch targets validated by handler body and shared state offsets. 4/97 sampled opcodes including ship.json.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 45170,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              30,
+              31
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 77,
+      "offset": 29017,
+      "length": 11,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Non-instruction values between code paths. Operand references include 1:b10b, 1:b116 (16 KiB page and CPU address). Exact indexing extent unresolved.",
+      "views": []
+    },
+    {
+      "id": 78,
+      "offset": 29028,
+      "length": 285,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Player, menus and scripted progression. Direct and conditional paths, JSR/RTS and coroutine resumes checked with inline argument barriers. 60/125 sampled opcodes including entry.json.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 45396,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              30,
+              31
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 79,
+      "offset": 29313,
+      "length": 4,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Inline little-endian base and byte count skipped by $C3C6 via stacked return adjustment.",
+      "views": []
+    },
+    {
+      "id": 80,
+      "offset": 29317,
+      "length": 3,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Player, menus and scripted progression. Direct and conditional paths, JSR/RTS and coroutine resumes checked with inline argument barriers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 45685,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              30,
+              31
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 81,
+      "offset": 29320,
+      "length": 4,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Inline little-endian base and byte count skipped by $C3C6 via stacked return adjustment.",
+      "views": []
+    },
+    {
+      "id": 82,
+      "offset": 29324,
+      "length": 176,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Player, menus and scripted progression. Direct and conditional paths, JSR/RTS and coroutine resumes checked with inline argument barriers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 45692,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              30,
+              31
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 83,
+      "offset": 29501,
+      "length": 82,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Player, menus and scripted progression. Direct and conditional paths, JSR/RTS and coroutine resumes checked with inline argument barriers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 45869,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              30,
+              31
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 84,
+      "offset": 29583,
+      "length": 211,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Position and destination records, repeated tile codes and delimited technique names before menu routine.",
+      "views": []
+    },
+    {
+      "id": 85,
+      "offset": 29794,
+      "length": 58,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Player, menus and scripted progression. Direct and conditional paths, JSR/RTS and coroutine resumes checked with inline argument barriers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 46162,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              30,
+              31
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 86,
+      "offset": 29852,
+      "length": 644,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Attribute masks, control-prefixed screen text and tile runs followed by descending bit masks before $B710.",
+      "views": []
+    },
+    {
+      "id": 87,
+      "offset": 30496,
+      "length": 1076,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Player, menus and scripted progression. Direct and conditional paths, JSR/RTS and coroutine resumes checked with inline argument barriers. Includes static service entries with register/stack and shared-tail contracts. 34/478 sampled opcodes including flight.json.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 46864,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              30,
+              31
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 88,
+      "offset": 31572,
+      "length": 36,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Non-instruction values between code paths. Operand references include 1:bb25 (16 KiB page and CPU address). Exact indexing extent unresolved.",
+      "views": []
+    },
+    {
+      "id": 89,
+      "offset": 31608,
+      "length": 87,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Player, menus and scripted progression. Direct and conditional paths, JSR/RTS and coroutine resumes checked with inline argument barriers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 47976,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              30,
+              31
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 90,
+      "offset": 31695,
+      "length": 33,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Non-instruction values between code paths. Operand references include 1:bb75, 1:bb91 (16 KiB page and CPU address). Exact indexing extent unresolved.",
+      "views": []
+    },
+    {
+      "id": 91,
+      "offset": 31728,
+      "length": 831,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Player, menus and scripted progression. Direct and conditional paths, JSR/RTS and coroutine resumes checked with inline argument barriers. 69/344 sampled opcodes including credits.json.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 48096,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              30,
+              31
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 92,
+      "offset": 32559,
+      "length": 21,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": "CreditSceneParameters",
+      "comment": "",
+      "evidence": "Seven coordinate pairs indexed by $BE1F, followed by seven credit group counts at $BF2D.",
+      "views": []
+    },
+    {
+      "id": 93,
+      "offset": 32580,
+      "length": 169,
+      "kind": "Text",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": "CreditLines",
+      "comment": "",
+      "evidence": "Seventeen length-prefixed staff strings, consumed by $BEC2 and ending before three zero bytes.",
+      "views": []
+    },
+    {
+      "id": 94,
+      "offset": 32749,
+      "length": 3,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Zero run following final counted string before reset.",
+      "views": []
+    },
+    {
+      "id": 95,
+      "offset": 32752,
+      "length": 7,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": "ResetStub01",
+      "comment": "",
+      "evidence": "Reset vector $BFE0. SEC and MMC1 reset by INC $FFE1 before JMP $C093, identical in every switchable page.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 49120,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              30,
+              31
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 96,
+      "offset": 32759,
+      "length": 19,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Replicated bank trailer between reset branch and vectors. Zero runs and recurring metadata bytes. No format inferred.",
+      "views": []
+    },
+    {
+      "id": 97,
+      "offset": 32778,
+      "length": 6,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": "VectorCopy01",
+      "comment": "",
+      "evidence": "Replicated little-endian NMI, reset and IRQ destinations match fixed-bank handlers and switchable reset stub.",
+      "views": []
+    },
+    {
+      "id": 98,
+      "offset": 32784,
+      "length": 16352,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": "SpriteRecords",
+      "comment": "",
+      "evidence": "Pointer fanout followed by dense repeated relative coordinates, flags and tile indices. Variable object boundaries not inferred. No competing code in dispatch or trace review.",
+      "views": []
+    },
+    {
+      "id": 99,
+      "offset": 49136,
+      "length": 7,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": "ResetStub02",
+      "comment": "",
+      "evidence": "Reset vector $BFE0. SEC and MMC1 reset by INC $FFE1 before JMP $C093, identical in every switchable page.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 49120,
+          "context": {
+            "prg_banks": [
+              4,
+              5,
+              30,
+              31
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 100,
+      "offset": 49143,
+      "length": 19,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Replicated bank trailer between reset branch and vectors. Zero runs and recurring metadata bytes. No format inferred.",
+      "views": []
+    },
+    {
+      "id": 101,
+      "offset": 49162,
+      "length": 6,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": "VectorCopy02",
+      "comment": "",
+      "evidence": "Replicated little-endian NMI, reset and IRQ destinations match fixed-bank handlers and switchable reset stub.",
+      "views": []
+    },
+    {
+      "id": 102,
+      "offset": 49168,
+      "length": 8960,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": "StageRecords",
+      "comment": "",
+      "evidence": "Little-endian page directory and recurring sparse records, then zero tail before $A300 actor dispatch. No competing code in dispatch or trace review.",
+      "views": []
+    },
+    {
+      "id": 103,
+      "offset": 58128,
+      "length": 12,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": "DispatchExtraActor",
+      "comment": "",
+      "evidence": "Secondary actor handlers. Direct and conditional paths, JSR/RTS and coroutine resumes checked with inline argument barriers. Includes static service entries with register/stack and shared-tail contracts.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 41728,
+          "context": {
+            "prg_banks": [
+              6,
+              7,
+              30,
+              31
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 104,
+      "offset": 58140,
+      "length": 44,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Inline handler address-minus-one words read by $C424 via the stacked call site. Zero high byte diverts to secondary dispatch.",
+      "views": []
+    },
+    {
+      "id": 105,
+      "offset": 58184,
+      "length": 12,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Uniform run bounded by independently decoded control or trailer.",
+      "views": []
+    },
+    {
+      "id": 106,
+      "offset": 58196,
+      "length": 1988,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Secondary actor handlers. Direct and conditional paths, JSR/RTS and coroutine resumes checked with inline argument barriers. Includes static service entries with register/stack and shared-tail contracts. Includes stack dispatch targets validated by handler body and shared state offsets.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 41796,
+          "context": {
+            "prg_banks": [
+              6,
+              7,
+              30,
+              31
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 107,
+      "offset": 60184,
+      "length": 32,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Non-instruction values between code paths. Operand references include 3:a674, 3:a67a, 3:aa92 (16 KiB page and CPU address). Exact indexing extent unresolved.",
+      "views": []
+    },
+    {
+      "id": 108,
+      "offset": 60216,
+      "length": 3190,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Secondary actor handlers. Direct and conditional paths, JSR/RTS and coroutine resumes checked with inline argument barriers. Includes static service entries with register/stack and shared-tail contracts. Includes stack dispatch targets validated by handler body and shared state offsets.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 43816,
+          "context": {
+            "prg_banks": [
+              6,
+              7,
+              30,
+              31
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 109,
+      "offset": 63406,
+      "length": 16,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Non-instruction values between code paths. Operand references include 3:b705, 3:b757, 3:b75b (16 KiB page and CPU address). Exact indexing extent unresolved.",
+      "views": []
+    },
+    {
+      "id": 110,
+      "offset": 63422,
+      "length": 1296,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Secondary actor handlers. Direct and conditional paths, JSR/RTS and coroutine resumes checked with inline argument barriers. Includes static service entries with register/stack and shared-tail contracts.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 47022,
+          "context": {
+            "prg_banks": [
+              6,
+              7,
+              30,
+              31
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 111,
+      "offset": 64718,
+      "length": 20,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Non-instruction values between code paths. Operand references include 3:b785, 3:b790 (16 KiB page and CPU address). Exact indexing extent unresolved.",
+      "views": []
+    },
+    {
+      "id": 112,
+      "offset": 64738,
+      "length": 212,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Secondary actor handlers. Direct and conditional paths, JSR/RTS and coroutine resumes checked with inline argument barriers. Includes static service entries with register/stack and shared-tail contracts.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 48338,
+          "context": {
+            "prg_banks": [
+              6,
+              7,
+              30,
+              31
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 113,
+      "offset": 64950,
+      "length": 4,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Non-instruction values between code paths. Operand references include 3:bd6e (16 KiB page and CPU address). Exact indexing extent unresolved.",
+      "views": []
+    },
+    {
+      "id": 114,
+      "offset": 64954,
+      "length": 311,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Secondary actor handlers. Direct and conditional paths, JSR/RTS and coroutine resumes checked with inline argument barriers. Includes static service entries with register/stack and shared-tail contracts.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 48554,
+          "context": {
+            "prg_banks": [
+              6,
+              7,
+              30,
+              31
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 115,
+      "offset": 65265,
+      "length": 255,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Uniform run bounded by independently decoded control or trailer.",
+      "views": []
+    },
+    {
+      "id": 116,
+      "offset": 65520,
+      "length": 7,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": "ResetStub03",
+      "comment": "",
+      "evidence": "Reset vector $BFE0. SEC and MMC1 reset by INC $FFE1 before JMP $C093, identical in every switchable page.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 49120,
+          "context": {
+            "prg_banks": [
+              6,
+              7,
+              30,
+              31
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 117,
+      "offset": 65527,
+      "length": 19,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Replicated bank trailer between reset branch and vectors. Zero runs and recurring metadata bytes. No format inferred.",
+      "views": []
+    },
+    {
+      "id": 118,
+      "offset": 65546,
+      "length": 6,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": "VectorCopy03",
+      "comment": "",
+      "evidence": "Replicated little-endian NMI, reset and IRQ destinations match fixed-bank handlers and switchable reset stub.",
+      "views": []
+    },
+    {
+      "id": 119,
+      "offset": 65552,
+      "length": 16352,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": "MapResourcesA",
+      "comment": "",
+      "evidence": "Directory, palette tuples and broad repeated rows of cell indices with file-name fragments. No competing code in dispatch or trace review.",
+      "views": []
+    },
+    {
+      "id": 120,
+      "offset": 81904,
+      "length": 7,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": "ResetStub04",
+      "comment": "",
+      "evidence": "Reset vector $BFE0. SEC and MMC1 reset by INC $FFE1 before JMP $C093, identical in every switchable page.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 49120,
+          "context": {
+            "prg_banks": [
+              8,
+              9,
+              30,
+              31
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 121,
+      "offset": 81911,
+      "length": 19,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Replicated bank trailer between reset branch and vectors. Zero runs and recurring metadata bytes. No format inferred.",
+      "views": []
+    },
+    {
+      "id": 122,
+      "offset": 81930,
+      "length": 6,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": "VectorCopy04",
+      "comment": "",
+      "evidence": "Replicated little-endian NMI, reset and IRQ destinations match fixed-bank handlers and switchable reset stub.",
+      "views": []
+    },
+    {
+      "id": 123,
+      "offset": 81936,
+      "length": 16352,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": "MapResourcesB",
+      "comment": "",
+      "evidence": "Directory, palette tuples and repeated rows of cell indices with conversion text and blank tail. No competing code in dispatch or trace review.",
+      "views": []
+    },
+    {
+      "id": 124,
+      "offset": 98288,
+      "length": 7,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": "ResetStub05",
+      "comment": "",
+      "evidence": "Reset vector $BFE0. SEC and MMC1 reset by INC $FFE1 before JMP $C093, identical in every switchable page.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 49120,
+          "context": {
+            "prg_banks": [
+              10,
+              11,
+              30,
+              31
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 125,
+      "offset": 98295,
+      "length": 19,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Replicated bank trailer between reset branch and vectors. Zero runs and recurring metadata bytes. No format inferred.",
+      "views": []
+    },
+    {
+      "id": 126,
+      "offset": 98314,
+      "length": 6,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": "VectorCopy05",
+      "comment": "",
+      "evidence": "Replicated little-endian NMI, reset and IRQ destinations match fixed-bank handlers and switchable reset stub.",
+      "views": []
+    },
+    {
+      "id": 127,
+      "offset": 98320,
+      "length": 16352,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": "MapResourcesC",
+      "comment": "",
+      "evidence": "Directory, palette tuples, repeated cell rows and patterned color sequences. No competing code in dispatch or trace review.",
+      "views": []
+    },
+    {
+      "id": 128,
+      "offset": 114672,
+      "length": 7,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": "ResetStub06",
+      "comment": "",
+      "evidence": "Reset vector $BFE0. SEC and MMC1 reset by INC $FFE1 before JMP $C093, identical in every switchable page.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 49120,
+          "context": {
+            "prg_banks": [
+              12,
+              13,
+              30,
+              31
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 129,
+      "offset": 114679,
+      "length": 19,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Replicated bank trailer between reset branch and vectors. Zero runs and recurring metadata bytes. No format inferred.",
+      "views": []
+    },
+    {
+      "id": 130,
+      "offset": 114698,
+      "length": 6,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": "VectorCopy06",
+      "comment": "",
+      "evidence": "Replicated little-endian NMI, reset and IRQ destinations match fixed-bank handlers and switchable reset stub.",
+      "views": []
+    },
+    {
+      "id": 131,
+      "offset": 114704,
+      "length": 589,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": "DialogueServices",
+      "comment": "",
+      "evidence": "Dialogue and screen transfer services. Direct and conditional paths, JSR/RTS and coroutine resumes checked with inline argument barriers. Includes static service entries with register/stack and shared-tail contracts. 19/258 sampled opcodes including advance.json.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 32768,
+          "context": {
+            "prg_banks": [
+              14,
+              15,
+              30,
+              31
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 132,
+      "offset": 115293,
+      "length": 8,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Non-instruction values between code paths. Operand references include 7:81ef, 7:8249 (16 KiB page and CPU address). Exact indexing extent unresolved.",
+      "views": []
+    },
+    {
+      "id": 133,
+      "offset": 115301,
+      "length": 132,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Dialogue and screen transfer services. Direct and conditional paths, JSR/RTS and coroutine resumes checked with inline argument barriers. 9/56 sampled opcodes including ship.json.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 33365,
+          "context": {
+            "prg_banks": [
+              14,
+              15,
+              30,
+              31
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 134,
+      "offset": 115433,
+      "length": 8,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Four $FFFF sentinels below first selected dialogue command.",
+      "views": []
+    },
+    {
+      "id": 135,
+      "offset": 115441,
+      "length": 24,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": "DialogueCommandTargets",
+      "comment": "",
+      "evidence": "Command bytes $F4–FF add $0F with carry before $C424 stack dispatch. Twelve address-minus-one words.",
+      "views": []
+    },
+    {
+      "id": 136,
+      "offset": 115465,
+      "length": 16,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Non-instruction values between code paths. Operand references include 7:82a3, 7:82ae (16 KiB page and CPU address). Exact indexing extent unresolved.",
+      "views": []
+    },
+    {
+      "id": 137,
+      "offset": 115481,
+      "length": 193,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Dialogue and screen transfer services. Direct and conditional paths, JSR/RTS and coroutine resumes checked with inline argument barriers. Includes stack dispatch targets validated by handler body and shared state offsets.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 33545,
+          "context": {
+            "prg_banks": [
+              14,
+              15,
+              30,
+              31
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 138,
+      "offset": 115674,
+      "length": 4,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Non-instruction values between code paths. Operand references include 7:839c (16 KiB page and CPU address). Exact indexing extent unresolved.",
+      "views": []
+    },
+    {
+      "id": 139,
+      "offset": 115678,
+      "length": 279,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Dialogue and screen transfer services. Direct and conditional paths, JSR/RTS and coroutine resumes checked with inline argument barriers. Includes stack dispatch targets validated by handler body and shared state offsets. 45/115 sampled opcodes including ship.json.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 33742,
+          "context": {
+            "prg_banks": [
+              14,
+              15,
+              30,
+              31
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 140,
+      "offset": 115957,
+      "length": 25,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Repeated value groups or signed offset patterns between code paths. No conflicting control transfers. Exact consumer unresolved.",
+      "views": []
+    },
+    {
+      "id": 141,
+      "offset": 115982,
+      "length": 39,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Dialogue and screen transfer services. Direct and conditional paths, JSR/RTS and coroutine resumes checked with inline argument barriers. Includes stack dispatch targets validated by handler body and shared state offsets.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 34046,
+          "context": {
+            "prg_banks": [
+              14,
+              15,
+              30,
+              31
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 142,
+      "offset": 116021,
+      "length": 4,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Inline little-endian base and byte count skipped by $C3C6 via stacked return adjustment.",
+      "views": []
+    },
+    {
+      "id": 143,
+      "offset": 116025,
+      "length": 142,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Dialogue and screen transfer services. Direct and conditional paths, JSR/RTS and coroutine resumes checked with inline argument barriers. Includes stack dispatch targets validated by handler body and shared state offsets.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 34089,
+          "context": {
+            "prg_banks": [
+              14,
+              15,
+              30,
+              31
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 144,
+      "offset": 116167,
+      "length": 4,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Inline little-endian base and byte count skipped by $C3C6 via stacked return adjustment.",
+      "views": []
+    },
+    {
+      "id": 145,
+      "offset": 116171,
+      "length": 126,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Dialogue and screen transfer services. Direct and conditional paths, JSR/RTS and coroutine resumes checked with inline argument barriers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 34235,
+          "context": {
+            "prg_banks": [
+              14,
+              15,
+              30,
+              31
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 146,
+      "offset": 116297,
+      "length": 32,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Non-instruction values between code paths. Operand references include 7:861f (16 KiB page and CPU address). Exact indexing extent unresolved.",
+      "views": []
+    },
+    {
+      "id": 147,
+      "offset": 116329,
+      "length": 38,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Dialogue and screen transfer services. Direct and conditional paths, JSR/RTS and coroutine resumes checked with inline argument barriers. Includes stack dispatch targets validated by handler body and shared state offsets.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 34393,
+          "context": {
+            "prg_banks": [
+              14,
+              15,
+              30,
+              31
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 148,
+      "offset": 116367,
+      "length": 22,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Non-instruction values between code paths. Operand references include 7:866f (16 KiB page and CPU address). Exact indexing extent unresolved.",
+      "views": []
+    },
+    {
+      "id": 149,
+      "offset": 116389,
+      "length": 199,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Dialogue and screen transfer services. Direct and conditional paths, JSR/RTS and coroutine resumes checked with inline argument barriers. Includes static service entries with register/stack and shared-tail contracts.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 34453,
+          "context": {
+            "prg_banks": [
+              14,
+              15,
+              30,
+              31
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 150,
+      "offset": 116589,
+      "length": 113,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": "TitleTransferScript",
+      "comment": "",
+      "evidence": "Title and licensing strings interspersed with PPU placement controls, delimited by $FD.",
+      "views": []
+    },
+    {
+      "id": 151,
+      "offset": 116702,
+      "length": 26,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Dialogue and screen transfer services. Direct and conditional paths, JSR/RTS and coroutine resumes checked with inline argument barriers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 34766,
+          "context": {
+            "prg_banks": [
+              14,
+              15,
+              30,
+              31
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 152,
+      "offset": 116728,
+      "length": 14328,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": "ScreenResources",
+      "comment": "",
+      "evidence": "PPU transfer controls, $88D9 message directory and repeated dialogue strings, then repeated tile rows and masks. No competing code in dispatch or trace review.",
+      "views": []
+    },
+    {
+      "id": 153,
+      "offset": 131056,
+      "length": 7,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": "ResetStub07",
+      "comment": "",
+      "evidence": "Reset vector $BFE0. SEC and MMC1 reset by INC $FFE1 before JMP $C093, identical in every switchable page.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 49120,
+          "context": {
+            "prg_banks": [
+              14,
+              15,
+              30,
+              31
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 154,
+      "offset": 131063,
+      "length": 19,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Replicated bank trailer between reset branch and vectors. Zero runs and recurring metadata bytes. No format inferred.",
+      "views": []
+    },
+    {
+      "id": 155,
+      "offset": 131082,
+      "length": 6,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": "VectorCopy07",
+      "comment": "",
+      "evidence": "Replicated little-endian NMI, reset and IRQ destinations match fixed-bank handlers and switchable reset stub.",
+      "views": []
+    },
+    {
+      "id": 156,
+      "offset": 131088,
+      "length": 16352,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": "PatternResources8",
+      "comment": "",
+      "evidence": "Repeated 16-byte planar tile shapes, mask rows and uniform areas. Graphics-dominant PRG for CHR RAM, no single layout claimed. No competing code in dispatch or trace review.",
+      "views": []
+    },
+    {
+      "id": 157,
+      "offset": 147440,
+      "length": 7,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": "ResetStub08",
+      "comment": "",
+      "evidence": "Reset vector $BFE0. SEC and MMC1 reset by INC $FFE1 before JMP $C093, identical in every switchable page.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 49120,
+          "context": {
+            "prg_banks": [
+              16,
+              17,
+              30,
+              31
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 158,
+      "offset": 147447,
+      "length": 19,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Replicated bank trailer between reset branch and vectors. Zero runs and recurring metadata bytes. No format inferred.",
+      "views": []
+    },
+    {
+      "id": 159,
+      "offset": 147466,
+      "length": 6,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": "VectorCopy08",
+      "comment": "",
+      "evidence": "Replicated little-endian NMI, reset and IRQ destinations match fixed-bank handlers and switchable reset stub.",
+      "views": []
+    },
+    {
+      "id": 160,
+      "offset": 147472,
+      "length": 16352,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": "PatternResources9",
+      "comment": "",
+      "evidence": "Repeated 16-byte planar tile shapes, mask rows and uniform areas. Graphics-dominant PRG for CHR RAM, no single layout claimed. No competing code in dispatch or trace review.",
+      "views": []
+    },
+    {
+      "id": 161,
+      "offset": 163824,
+      "length": 7,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": "ResetStub09",
+      "comment": "",
+      "evidence": "Reset vector $BFE0. SEC and MMC1 reset by INC $FFE1 before JMP $C093, identical in every switchable page.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 49120,
+          "context": {
+            "prg_banks": [
+              18,
+              19,
+              30,
+              31
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 162,
+      "offset": 163831,
+      "length": 19,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Replicated bank trailer between reset branch and vectors. Zero runs and recurring metadata bytes. No format inferred.",
+      "views": []
+    },
+    {
+      "id": 163,
+      "offset": 163850,
+      "length": 6,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": "VectorCopy09",
+      "comment": "",
+      "evidence": "Replicated little-endian NMI, reset and IRQ destinations match fixed-bank handlers and switchable reset stub.",
+      "views": []
+    },
+    {
+      "id": 164,
+      "offset": 163856,
+      "length": 16352,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": "PatternResources10",
+      "comment": "",
+      "evidence": "Repeated 16-byte planar tile shapes, mask rows and uniform areas. Graphics-dominant PRG for CHR RAM, no single layout claimed. No competing code in dispatch or trace review.",
+      "views": []
+    },
+    {
+      "id": 165,
+      "offset": 180208,
+      "length": 7,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": "ResetStub10",
+      "comment": "",
+      "evidence": "Reset vector $BFE0. SEC and MMC1 reset by INC $FFE1 before JMP $C093, identical in every switchable page.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 49120,
+          "context": {
+            "prg_banks": [
+              20,
+              21,
+              30,
+              31
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 166,
+      "offset": 180215,
+      "length": 19,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Replicated bank trailer between reset branch and vectors. Zero runs and recurring metadata bytes. No format inferred.",
+      "views": []
+    },
+    {
+      "id": 167,
+      "offset": 180234,
+      "length": 6,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": "VectorCopy10",
+      "comment": "",
+      "evidence": "Replicated little-endian NMI, reset and IRQ destinations match fixed-bank handlers and switchable reset stub.",
+      "views": []
+    },
+    {
+      "id": 168,
+      "offset": 180240,
+      "length": 16352,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": "PatternResources11",
+      "comment": "",
+      "evidence": "Repeated 16-byte planar tile shapes, mask rows and uniform areas. Graphics-dominant PRG for CHR RAM, no single layout claimed. No competing code in dispatch or trace review.",
+      "views": []
+    },
+    {
+      "id": 169,
+      "offset": 196592,
+      "length": 7,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": "ResetStub11",
+      "comment": "",
+      "evidence": "Reset vector $BFE0. SEC and MMC1 reset by INC $FFE1 before JMP $C093, identical in every switchable page.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 49120,
+          "context": {
+            "prg_banks": [
+              22,
+              23,
+              30,
+              31
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 170,
+      "offset": 196599,
+      "length": 19,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Replicated bank trailer between reset branch and vectors. Zero runs and recurring metadata bytes. No format inferred.",
+      "views": []
+    },
+    {
+      "id": 171,
+      "offset": 196618,
+      "length": 6,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": "VectorCopy11",
+      "comment": "",
+      "evidence": "Replicated little-endian NMI, reset and IRQ destinations match fixed-bank handlers and switchable reset stub.",
+      "views": []
+    },
+    {
+      "id": 172,
+      "offset": 196624,
+      "length": 16352,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": "PatternResources12",
+      "comment": "",
+      "evidence": "Repeated 16-byte planar tile shapes, mask rows and uniform areas. Graphics-dominant PRG for CHR RAM, no single layout claimed. No competing code in dispatch or trace review.",
+      "views": []
+    },
+    {
+      "id": 173,
+      "offset": 212976,
+      "length": 7,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": "ResetStub12",
+      "comment": "",
+      "evidence": "Reset vector $BFE0. SEC and MMC1 reset by INC $FFE1 before JMP $C093, identical in every switchable page.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 49120,
+          "context": {
+            "prg_banks": [
+              24,
+              25,
+              30,
+              31
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 174,
+      "offset": 212983,
+      "length": 19,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Replicated bank trailer between reset branch and vectors. Zero runs and recurring metadata bytes. No format inferred.",
+      "views": []
+    },
+    {
+      "id": 175,
+      "offset": 213002,
+      "length": 6,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": "VectorCopy12",
+      "comment": "",
+      "evidence": "Replicated little-endian NMI, reset and IRQ destinations match fixed-bank handlers and switchable reset stub.",
+      "views": []
+    },
+    {
+      "id": 176,
+      "offset": 213008,
+      "length": 16352,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": "SpriteAndTileData",
+      "comment": "",
+      "evidence": "Pointer groups, repeated coordinate/tile tuples, zero spans and planar letter forms. No competing code in dispatch or trace review.",
+      "views": []
+    },
+    {
+      "id": 177,
+      "offset": 229360,
+      "length": 7,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": "ResetStub13",
+      "comment": "",
+      "evidence": "Reset vector $BFE0. SEC and MMC1 reset by INC $FFE1 before JMP $C093, identical in every switchable page.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 49120,
+          "context": {
+            "prg_banks": [
+              26,
+              27,
+              30,
+              31
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 178,
+      "offset": 229367,
+      "length": 19,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Replicated bank trailer between reset branch and vectors. Zero runs and recurring metadata bytes. No format inferred.",
+      "views": []
+    },
+    {
+      "id": 179,
+      "offset": 229386,
+      "length": 6,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": "VectorCopy13",
+      "comment": "",
+      "evidence": "Replicated little-endian NMI, reset and IRQ destinations match fixed-bank handlers and switchable reset stub.",
+      "views": []
+    },
+    {
+      "id": 180,
+      "offset": 229392,
+      "length": 24,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": "DispatchStageActor",
+      "comment": "",
+      "evidence": "Stage actor state machines. Direct and conditional paths, JSR/RTS and coroutine resumes checked with inline argument barriers. 10/11 sampled opcodes including boss.json.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 32768,
+          "context": {
+            "prg_banks": [
+              28,
+              29,
+              30,
+              31
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 181,
+      "offset": 229416,
+      "length": 256,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Inline handler address-minus-one words read by $C424 via the stacked call site. Zero high byte diverts to secondary dispatch.",
+      "views": []
+    },
+    {
+      "id": 182,
+      "offset": 229672,
+      "length": 3,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Stage actor state machines. Direct and conditional paths, JSR/RTS and coroutine resumes checked with inline argument barriers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 33048,
+          "context": {
+            "prg_banks": [
+              28,
+              29,
+              30,
+              31
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 183,
+      "offset": 229675,
+      "length": 20,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Non-instruction values between code paths. Operand references include 14:8007 (16 KiB page and CPU address). Exact indexing extent unresolved.",
+      "views": []
+    },
+    {
+      "id": 184,
+      "offset": 229695,
+      "length": 1981,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Stage actor state machines. Direct and conditional paths, JSR/RTS and coroutine resumes checked with inline argument barriers. Includes static service entries with register/stack and shared-tail contracts. Includes stack dispatch targets validated by handler body and shared state offsets. 143/805 sampled opcodes including boss.json.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 33071,
+          "context": {
+            "prg_banks": [
+              28,
+              29,
+              30,
+              31
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 185,
+      "offset": 231676,
+      "length": 8,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Non-instruction values between code paths. Operand references include 14:86e6 (16 KiB page and CPU address). Exact indexing extent unresolved.",
+      "views": []
+    },
+    {
+      "id": 186,
+      "offset": 231684,
+      "length": 240,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Stage actor state machines. Direct and conditional paths, JSR/RTS and coroutine resumes checked with inline argument barriers. Includes stack dispatch targets validated by handler body and shared state offsets.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 35060,
+          "context": {
+            "prg_banks": [
+              28,
+              29,
+              30,
+              31
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 187,
+      "offset": 231924,
+      "length": 6,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Non-instruction values between code paths. Operand references include 14:894f (16 KiB page and CPU address). Exact indexing extent unresolved.",
+      "views": []
+    },
+    {
+      "id": 188,
+      "offset": 231930,
+      "length": 1722,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Stage actor state machines. Direct and conditional paths, JSR/RTS and coroutine resumes checked with inline argument barriers. Includes stack dispatch targets validated by handler body and shared state offsets.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 35306,
+          "context": {
+            "prg_banks": [
+              28,
+              29,
+              30,
+              31
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 189,
+      "offset": 233652,
+      "length": 16,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Non-instruction values between code paths. Operand references include 14:9098 (16 KiB page and CPU address). Exact indexing extent unresolved.",
+      "views": []
+    },
+    {
+      "id": 190,
+      "offset": 233668,
+      "length": 777,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Stage actor state machines. Direct and conditional paths, JSR/RTS and coroutine resumes checked with inline argument barriers. Includes stack dispatch targets validated by handler body and shared state offsets.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 37044,
+          "context": {
+            "prg_banks": [
+              28,
+              29,
+              30,
+              31
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 191,
+      "offset": 234445,
+      "length": 32,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Non-instruction values between code paths. Operand references include 14:9359, 14:935f (16 KiB page and CPU address). Exact indexing extent unresolved.",
+      "views": []
+    },
+    {
+      "id": 192,
+      "offset": 234477,
+      "length": 1364,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Stage actor state machines. Direct and conditional paths, JSR/RTS and coroutine resumes checked with inline argument barriers. Includes static service entries with register/stack and shared-tail contracts. Includes stack dispatch targets validated by handler body and shared state offsets.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 37853,
+          "context": {
+            "prg_banks": [
+              28,
+              29,
+              30,
+              31
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 193,
+      "offset": 235841,
+      "length": 16,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Non-instruction values between code paths. Operand references include 14:96f2 (16 KiB page and CPU address). Exact indexing extent unresolved.",
+      "views": []
+    },
+    {
+      "id": 194,
+      "offset": 235857,
+      "length": 266,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Stage actor state machines. Direct and conditional paths, JSR/RTS and coroutine resumes checked with inline argument barriers. Includes stack dispatch targets validated by handler body and shared state offsets.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 39233,
+          "context": {
+            "prg_banks": [
+              28,
+              29,
+              30,
+              31
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 195,
+      "offset": 236123,
+      "length": 16,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Non-instruction values between code paths. Operand references include 14:9993 (16 KiB page and CPU address). Exact indexing extent unresolved.",
+      "views": []
+    },
+    {
+      "id": 196,
+      "offset": 236139,
+      "length": 723,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Stage actor state machines. Direct and conditional paths, JSR/RTS and coroutine resumes checked with inline argument barriers. Includes stack dispatch targets validated by handler body and shared state offsets.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 39515,
+          "context": {
+            "prg_banks": [
+              28,
+              29,
+              30,
+              31
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 197,
+      "offset": 236862,
+      "length": 64,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Non-instruction values between code paths. Operand references include 14:9c94, 14:9c9a, 14:9d19 (16 KiB page and CPU address). Exact indexing extent unresolved.",
+      "views": []
+    },
+    {
+      "id": 198,
+      "offset": 236926,
+      "length": 352,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Stage actor state machines. Direct and conditional paths, JSR/RTS and coroutine resumes checked with inline argument barriers. Includes stack dispatch targets validated by handler body and shared state offsets.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 40302,
+          "context": {
+            "prg_banks": [
+              28,
+              29,
+              30,
+              31
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 199,
+      "offset": 237278,
+      "length": 8,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Non-instruction values between code paths. Operand references include 14:9e7e, 14:9e84 (16 KiB page and CPU address). Exact indexing extent unresolved.",
+      "views": []
+    },
+    {
+      "id": 200,
+      "offset": 237286,
+      "length": 395,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Stage actor state machines. Direct and conditional paths, JSR/RTS and coroutine resumes checked with inline argument barriers. Includes static service entries with register/stack and shared-tail contracts. Includes stack dispatch targets validated by handler body and shared state offsets.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 40662,
+          "context": {
+            "prg_banks": [
+              28,
+              29,
+              30,
+              31
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 201,
+      "offset": 237681,
+      "length": 20,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Non-instruction values between code paths. Operand references include 14:9f1e (16 KiB page and CPU address). Exact indexing extent unresolved.",
+      "views": []
+    },
+    {
+      "id": 202,
+      "offset": 237701,
+      "length": 2638,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Stage actor state machines. Direct and conditional paths, JSR/RTS and coroutine resumes checked with inline argument barriers. Includes static service entries with register/stack and shared-tail contracts. Includes stack dispatch targets validated by handler body and shared state offsets.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 41077,
+          "context": {
+            "prg_banks": [
+              28,
+              29,
+              30,
+              31
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 203,
+      "offset": 240339,
+      "length": 8,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Non-instruction values between code paths. Operand references include 14:aa1c, 14:aa29 (16 KiB page and CPU address). Exact indexing extent unresolved.",
+      "views": []
+    },
+    {
+      "id": 204,
+      "offset": 240347,
+      "length": 1126,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Stage actor state machines. Direct and conditional paths, JSR/RTS and coroutine resumes checked with inline argument barriers. Includes stack dispatch targets validated by handler body and shared state offsets.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 43723,
+          "context": {
+            "prg_banks": [
+              28,
+              29,
+              30,
+              31
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 205,
+      "offset": 241473,
+      "length": 16,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Non-instruction values between code paths. Operand references include 14:aeae, 14:af05, 14:af09 (16 KiB page and CPU address). Exact indexing extent unresolved.",
+      "views": []
+    },
+    {
+      "id": 206,
+      "offset": 241489,
+      "length": 381,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Stage actor state machines. Direct and conditional paths, JSR/RTS and coroutine resumes checked with inline argument barriers. Includes stack dispatch targets validated by handler body and shared state offsets.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 44865,
+          "context": {
+            "prg_banks": [
+              28,
+              29,
+              30,
+              31
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 207,
+      "offset": 241870,
+      "length": 6,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Non-instruction values between code paths. Operand references include 14:affa, 14:b000, 14:b006 (16 KiB page and CPU address). Exact indexing extent unresolved.",
+      "views": []
+    },
+    {
+      "id": 208,
+      "offset": 241876,
+      "length": 1665,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Stage actor state machines. Direct and conditional paths, JSR/RTS and coroutine resumes checked with inline argument barriers. 199/734 sampled opcodes including boss.json.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 45252,
+          "context": {
+            "prg_banks": [
+              28,
+              29,
+              30,
+              31
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 209,
+      "offset": 243541,
+      "length": 20,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Non-instruction values between code paths. Operand references include 14:af18, 14:af23 (16 KiB page and CPU address). Exact indexing extent unresolved.",
+      "views": []
+    },
+    {
+      "id": 210,
+      "offset": 243561,
+      "length": 356,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Stage actor state machines. Direct and conditional paths, JSR/RTS and coroutine resumes checked with inline argument barriers. Includes stack dispatch targets validated by handler body and shared state offsets.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 46937,
+          "context": {
+            "prg_banks": [
+              28,
+              29,
+              30,
+              31
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 211,
+      "offset": 243917,
+      "length": 6,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Non-instruction values between code paths. Operand references include 14:b785, 14:b78b, 14:b791 (16 KiB page and CPU address). Exact indexing extent unresolved.",
+      "views": []
+    },
+    {
+      "id": 212,
+      "offset": 243923,
+      "length": 942,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Stage actor state machines. Direct and conditional paths, JSR/RTS and coroutine resumes checked with inline argument barriers. Includes stack dispatch targets validated by handler body and shared state offsets.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 47299,
+          "context": {
+            "prg_banks": [
+              28,
+              29,
+              30,
+              31
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 213,
+      "offset": 244865,
+      "length": 4,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Non-instruction values between code paths. Operand references include 14:bc39 (16 KiB page and CPU address). Exact indexing extent unresolved.",
+      "views": []
+    },
+    {
+      "id": 214,
+      "offset": 244869,
+      "length": 830,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Stage actor state machines. Direct and conditional paths, JSR/RTS and coroutine resumes checked with inline argument barriers. Includes stack dispatch targets validated by handler body and shared state offsets. 24/349 sampled opcodes including encounter.json.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 48245,
+          "context": {
+            "prg_banks": [
+              28,
+              29,
+              30,
+              31
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 215,
+      "offset": 245699,
+      "length": 45,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Non-instruction values between code paths. Operand references include 14:bf6b, 14:bf71 (16 KiB page and CPU address). Exact indexing extent unresolved.",
+      "views": []
+    },
+    {
+      "id": 216,
+      "offset": 245744,
+      "length": 7,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": "ResetStub14",
+      "comment": "",
+      "evidence": "Reset vector $BFE0. SEC and MMC1 reset by INC $FFE1 before JMP $C093, identical in every switchable page.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 49120,
+          "context": {
+            "prg_banks": [
+              28,
+              29,
+              30,
+              31
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 217,
+      "offset": 245751,
+      "length": 19,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Replicated bank trailer between reset branch and vectors. Zero runs and recurring metadata bytes. No format inferred.",
+      "views": []
+    },
+    {
+      "id": 218,
+      "offset": 245770,
+      "length": 6,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": "VectorCopy14",
+      "comment": "",
+      "evidence": "Replicated little-endian NMI, reset and IRQ destinations match fixed-bank handlers and switchable reset stub.",
+      "views": []
+    },
+    {
+      "id": 219,
+      "offset": 245776,
+      "length": 147,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed-bank services and interrupts. Direct and conditional paths, JSR/RTS and coroutine resumes checked with inline argument barriers. Includes static service entries with register/stack and shared-tail contracts. 16/51 sampled opcodes including advance.json.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 49152,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              30,
+              31
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 220,
+      "offset": 245923,
+      "length": 51,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": "InitializeSystem",
+      "comment": "",
+      "evidence": "Fixed-bank services and interrupts. Direct and conditional paths, JSR/RTS and coroutine resumes checked with inline argument barriers. 12/22 sampled opcodes including boot.json.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 49299,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              30,
+              31
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 221,
+      "offset": 245974,
+      "length": 4,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Inline little-endian base and byte count skipped by $C3C6 via stacked return adjustment.",
+      "views": []
+    },
+    {
+      "id": 222,
+      "offset": 245978,
+      "length": 3,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed-bank services and interrupts. Direct and conditional paths, JSR/RTS and coroutine resumes checked with inline argument barriers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 49354,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              30,
+              31
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 223,
+      "offset": 245981,
+      "length": 4,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Inline little-endian base and byte count skipped by $C3C6 via stacked return adjustment.",
+      "views": []
+    },
+    {
+      "id": 224,
+      "offset": 245985,
+      "length": 28,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed-bank services and interrupts. Direct and conditional paths, JSR/RTS and coroutine resumes checked with inline argument barriers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 49361,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              30,
+              31
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 225,
+      "offset": 246013,
+      "length": 62,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": "VerticalBlank",
+      "comment": "",
+      "evidence": "Fixed-bank services and interrupts. Accepted opcode fetches throughout. 31/31 sampled opcodes including advance.json.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 49389,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              30,
+              31
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 226,
+      "offset": 246075,
+      "length": 2,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": "IrqReturn",
+      "comment": "",
+      "evidence": "Fixed-bank services and interrupts. Accepted opcode fetches throughout. 2/2 sampled opcodes including advance.json.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 49451,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              30,
+              31
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 227,
+      "offset": 246077,
+      "length": 49,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": "SelectPrgPage",
+      "comment": "",
+      "evidence": "Fixed-bank services and interrupts. Direct and conditional paths, JSR/RTS and coroutine resumes checked with inline argument barriers. 12/25 sampled opcodes including advance.json.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 49453,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              30,
+              31
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 228,
+      "offset": 246126,
+      "length": 481,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": "FrameLoop",
+      "comment": "",
+      "evidence": "Fixed-bank services and interrupts. Direct and conditional paths, JSR/RTS and coroutine resumes checked with inline argument barriers. 93/226 sampled opcodes including advance.json.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 49502,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              30,
+              31
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 229,
+      "offset": 246607,
+      "length": 135,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": "PollPads",
+      "comment": "",
+      "evidence": "Fixed-bank services and interrupts. Direct and conditional paths, JSR/RTS and coroutine resumes checked with inline argument barriers. 56/66 sampled opcodes including advance.json.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 49983,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              30,
+              31
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 230,
+      "offset": 246742,
+      "length": 94,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": "ClearInlineRange",
+      "comment": "",
+      "evidence": "Fixed-bank services and interrupts. Direct and conditional paths, JSR/RTS and coroutine resumes checked with inline argument barriers. 11/56 sampled opcodes including advance.json.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 50118,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              30,
+              31
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 231,
+      "offset": 246836,
+      "length": 354,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": "DispatchInline",
+      "comment": "",
+      "evidence": "Fixed-bank services and interrupts. Direct and conditional paths, JSR/RTS and coroutine resumes checked with inline argument barriers. Includes static service entries with register/stack and shared-tail contracts. 128/189 sampled opcodes including advance.json.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 50212,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              30,
+              31
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 232,
+      "offset": 247190,
+      "length": 4,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Inline little-endian base and byte count skipped by $C3C6 via stacked return adjustment.",
+      "views": []
+    },
+    {
+      "id": 233,
+      "offset": 247194,
+      "length": 42,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed-bank services and interrupts. Direct and conditional paths, JSR/RTS and coroutine resumes checked with inline argument barriers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 50570,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              30,
+              31
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 234,
+      "offset": 247236,
+      "length": 4,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Inline little-endian base and byte count skipped by $C3C6 via stacked return adjustment.",
+      "views": []
+    },
+    {
+      "id": 235,
+      "offset": 247240,
+      "length": 3,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed-bank services and interrupts. Direct and conditional paths, JSR/RTS and coroutine resumes checked with inline argument barriers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 50616,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              30,
+              31
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 236,
+      "offset": 247243,
+      "length": 4,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Inline little-endian base and byte count skipped by $C3C6 via stacked return adjustment.",
+      "views": []
+    },
+    {
+      "id": 237,
+      "offset": 247247,
+      "length": 252,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed-bank services and interrupts. Direct and conditional paths, JSR/RTS and coroutine resumes checked with inline argument barriers. 43/106 sampled opcodes including select.json.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 50623,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              30,
+              31
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 238,
+      "offset": 247499,
+      "length": 4,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Inline little-endian base and byte count skipped by $C3C6 via stacked return adjustment.",
+      "views": []
+    },
+    {
+      "id": 239,
+      "offset": 247503,
+      "length": 3,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed-bank services and interrupts. Direct and conditional paths, JSR/RTS and coroutine resumes checked with inline argument barriers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 50879,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              30,
+              31
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 240,
+      "offset": 247506,
+      "length": 4,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Inline little-endian base and byte count skipped by $C3C6 via stacked return adjustment.",
+      "views": []
+    },
+    {
+      "id": 241,
+      "offset": 247510,
+      "length": 3,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed-bank services and interrupts. Direct and conditional paths, JSR/RTS and coroutine resumes checked with inline argument barriers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 50886,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              30,
+              31
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 242,
+      "offset": 247513,
+      "length": 4,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Inline little-endian base and byte count skipped by $C3C6 via stacked return adjustment.",
+      "views": []
+    },
+    {
+      "id": 243,
+      "offset": 247517,
+      "length": 7,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed-bank services and interrupts. Direct and conditional paths, JSR/RTS and coroutine resumes checked with inline argument barriers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 50893,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              30,
+              31
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 244,
+      "offset": 247524,
+      "length": 4,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Inline little-endian base and byte count skipped by $C3C6 via stacked return adjustment.",
+      "views": []
+    },
+    {
+      "id": 245,
+      "offset": 247528,
+      "length": 55,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed-bank services and interrupts. Direct and conditional paths, JSR/RTS and coroutine resumes checked with inline argument barriers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 50904,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              30,
+              31
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 246,
+      "offset": 247583,
+      "length": 4,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Inline little-endian base and byte count skipped by $C3C6 via stacked return adjustment.",
+      "views": []
+    },
+    {
+      "id": 247,
+      "offset": 247587,
+      "length": 154,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed-bank services and interrupts. Direct and conditional paths, JSR/RTS and coroutine resumes checked with inline argument barriers. 24/67 sampled opcodes including advance.json.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 50963,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              30,
+              31
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 248,
+      "offset": 247741,
+      "length": 4,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Inline little-endian base and byte count skipped by $C3C6 via stacked return adjustment.",
+      "views": []
+    },
+    {
+      "id": 249,
+      "offset": 247745,
+      "length": 136,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed-bank services and interrupts. Direct and conditional paths, JSR/RTS and coroutine resumes checked with inline argument barriers. 62/63 sampled opcodes including advance.json.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 51121,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              30,
+              31
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 250,
+      "offset": 247882,
+      "length": 8,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed-bank services and interrupts. Direct and conditional paths, JSR/RTS and coroutine resumes checked with inline argument barriers. 2/3 sampled opcodes including advance.json.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 51258,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              30,
+              31
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 251,
+      "offset": 247890,
+      "length": 4,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Inline little-endian base and byte count skipped by $C3C6 via stacked return adjustment.",
+      "views": []
+    },
+    {
+      "id": 252,
+      "offset": 247894,
+      "length": 3,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed-bank services and interrupts. Direct and conditional paths, JSR/RTS and coroutine resumes checked with inline argument barriers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 51270,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              30,
+              31
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 253,
+      "offset": 247897,
+      "length": 4,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Inline little-endian base and byte count skipped by $C3C6 via stacked return adjustment.",
+      "views": []
+    },
+    {
+      "id": 254,
+      "offset": 247901,
+      "length": 78,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed-bank services and interrupts. Direct and conditional paths, JSR/RTS and coroutine resumes checked with inline argument barriers. 13/42 sampled opcodes including advance.json.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 51277,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              30,
+              31
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 255,
+      "offset": 247979,
+      "length": 4,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Inline little-endian base and byte count skipped by $C3C6 via stacked return adjustment.",
+      "views": []
+    },
+    {
+      "id": 256,
+      "offset": 247983,
+      "length": 49,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed-bank services and interrupts. Direct and conditional paths, JSR/RTS and coroutine resumes checked with inline argument barriers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 51359,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              30,
+              31
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 257,
+      "offset": 248032,
+      "length": 16,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Uniform run bounded by independently decoded control or trailer.",
+      "views": []
+    },
+    {
+      "id": 258,
+      "offset": 248048,
+      "length": 940,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed-bank services and interrupts. Direct and conditional paths, JSR/RTS and coroutine resumes checked with inline argument barriers. Includes static service entries with register/stack and shared-tail contracts. 134/416 sampled opcodes including advance.json.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 51424,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              30,
+              31
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 259,
+      "offset": 248988,
+      "length": 10,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Repeated value groups or signed offset patterns between code paths. No conflicting control transfers. Exact consumer unresolved.",
+      "views": []
+    },
+    {
+      "id": 260,
+      "offset": 248998,
+      "length": 171,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed-bank services and interrupts. Direct and conditional paths, JSR/RTS and coroutine resumes checked with inline argument barriers. 13/77 sampled opcodes including advance.json.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 52374,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              30,
+              31
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 261,
+      "offset": 249169,
+      "length": 266,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Non-instruction values between code paths. Operand references include 15:c92c, 15:cc19, 15:cc1c (16 KiB page and CPU address). Exact indexing extent unresolved.",
+      "views": []
+    },
+    {
+      "id": 262,
+      "offset": 249435,
+      "length": 327,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed-bank services and interrupts. Direct and conditional paths, JSR/RTS and coroutine resumes checked with inline argument barriers. Includes static service entries with register/stack and shared-tail contracts. 59/165 sampled opcodes including advance.json.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 52811,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              30,
+              31
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 263,
+      "offset": 249762,
+      "length": 4,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Non-instruction values between code paths. Operand references include 15:cfa2, 15:d1e0 (16 KiB page and CPU address). Exact indexing extent unresolved.",
+      "views": []
+    },
+    {
+      "id": 264,
+      "offset": 249766,
+      "length": 946,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed-bank services and interrupts. Direct and conditional paths, JSR/RTS and coroutine resumes checked with inline argument barriers. Includes static service entries with register/stack and shared-tail contracts. 102/455 sampled opcodes including advance.json.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 53142,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              30,
+              31
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 265,
+      "offset": 250712,
+      "length": 3,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Non-instruction values between code paths. Operand references include 15:d327, 15:d33f, 15:d392 (16 KiB page and CPU address). Exact indexing extent unresolved.",
+      "views": []
+    },
+    {
+      "id": 266,
+      "offset": 250715,
+      "length": 2039,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed-bank services and interrupts. Direct and conditional paths, JSR/RTS and coroutine resumes checked with inline argument barriers. Includes static service entries with register/stack and shared-tail contracts. 621/1050 sampled opcodes including advance.json.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 54091,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              30,
+              31
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 267,
+      "offset": 252754,
+      "length": 4,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Non-instruction values between code paths. Operand references include 15:dae2 (16 KiB page and CPU address). Exact indexing extent unresolved.",
+      "views": []
+    },
+    {
+      "id": 268,
+      "offset": 252758,
+      "length": 157,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed-bank services and interrupts. Direct and conditional paths, JSR/RTS and coroutine resumes checked with inline argument barriers. 32/77 sampled opcodes including late.json.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 56134,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              30,
+              31
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 269,
+      "offset": 252915,
+      "length": 192,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Non-instruction values between code paths. Operand references include 15:dbac, 15:dbb1, 15:dbb8 (16 KiB page and CPU address). Exact indexing extent unresolved.",
+      "views": []
+    },
+    {
+      "id": 270,
+      "offset": 253107,
+      "length": 414,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed-bank services and interrupts. Direct and conditional paths, JSR/RTS and coroutine resumes checked with inline argument barriers. 62/218 sampled opcodes including encounter.json.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 56483,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              30,
+              31
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 271,
+      "offset": 253521,
+      "length": 132,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Non-instruction values between code paths. Operand references include 15:de24, 15:de2c, 15:de34 (16 KiB page and CPU address). Exact indexing extent unresolved.",
+      "views": []
+    },
+    {
+      "id": 272,
+      "offset": 253653,
+      "length": 530,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed-bank services and interrupts. Direct and conditional paths, JSR/RTS and coroutine resumes checked with inline argument barriers. 200/270 sampled opcodes including advance.json.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 57029,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              30,
+              31
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 273,
+      "offset": 254184,
+      "length": 49,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed-bank services and interrupts. Direct and conditional paths, JSR/RTS and coroutine resumes checked with inline argument barriers. Includes static service entries with register/stack and shared-tail contracts.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 57560,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              30,
+              31
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 274,
+      "offset": 254234,
+      "length": 8,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Repeated value groups or signed offset patterns between code paths. No conflicting control transfers. Exact consumer unresolved.",
+      "views": []
+    },
+    {
+      "id": 275,
+      "offset": 254242,
+      "length": 1,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed-bank services and interrupts. Direct and conditional paths, JSR/RTS and coroutine resumes checked with inline argument barriers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 57618,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              30,
+              31
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 276,
+      "offset": 254243,
+      "length": 16,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Non-instruction values between code paths. Operand references include 15:cb69 (16 KiB page and CPU address). Exact indexing extent unresolved.",
+      "views": []
+    },
+    {
+      "id": 277,
+      "offset": 254259,
+      "length": 1,
+      "kind": "Code",
+      "provenance": "Observed",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed-bank services and interrupts. Accepted opcode fetches throughout. 1/1 sampled opcodes including advance.json.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 57635,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              30,
+              31
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 278,
+      "offset": 254260,
+      "length": 1500,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": "ScreenTransferRecords",
+      "comment": "",
+      "evidence": "Repeated nametable and attribute destinations followed by paired PPU and source addresses and zero tail.",
+      "views": []
+    },
+    {
+      "id": 279,
+      "offset": 255760,
+      "length": 234,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed-bank services and interrupts. Direct and conditional paths, JSR/RTS and coroutine resumes checked with inline argument barriers. Includes stack dispatch targets validated by handler body and shared state offsets.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 59136,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              30,
+              31
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 280,
+      "offset": 255994,
+      "length": 70,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Uniform run bounded by independently decoded control or trailer.",
+      "views": []
+    },
+    {
+      "id": 281,
+      "offset": 256064,
+      "length": 9,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed-bank services and interrupts. Direct and conditional paths, JSR/RTS and coroutine resumes checked with inline argument barriers. Includes static service entries with register/stack and shared-tail contracts. 1/3 sampled opcodes including advance.json.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 59440,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              30,
+              31
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 282,
+      "offset": 256073,
+      "length": 8,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Repeated value groups or signed offset patterns between code paths. No conflicting control transfers. Exact consumer unresolved.",
+      "views": []
+    },
+    {
+      "id": 283,
+      "offset": 256081,
+      "length": 47,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed-bank services and interrupts. Direct and conditional paths, JSR/RTS and coroutine resumes checked with inline argument barriers. Includes static service entries with register/stack and shared-tail contracts. 4/17 sampled opcodes including advance.json.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 59457,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              30,
+              31
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 284,
+      "offset": 256129,
+      "length": 617,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed-bank services and interrupts. Direct and conditional paths, JSR/RTS and coroutine resumes checked with inline argument barriers. 162/302 sampled opcodes including advance.json.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 59505,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              30,
+              31
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 285,
+      "offset": 256746,
+      "length": 16,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Non-instruction values between code paths. Operand references include 15:ea4f, 15:ea54 (16 KiB page and CPU address). Exact indexing extent unresolved.",
+      "views": []
+    },
+    {
+      "id": 286,
+      "offset": 256762,
+      "length": 60,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed-bank services and interrupts. Direct and conditional paths, JSR/RTS and coroutine resumes checked with inline argument barriers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 60138,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              30,
+              31
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 287,
+      "offset": 256822,
+      "length": 8,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Repeated value groups or signed offset patterns between code paths. No conflicting control transfers. Exact consumer unresolved.",
+      "views": []
+    },
+    {
+      "id": 288,
+      "offset": 256830,
+      "length": 76,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed-bank services and interrupts. Direct and conditional paths, JSR/RTS and coroutine resumes checked with inline argument barriers. 14/33 sampled opcodes including advance.json.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 60206,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              30,
+              31
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 289,
+      "offset": 256906,
+      "length": 8,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Non-instruction values between code paths. Operand references include 15:eb74 (16 KiB page and CPU address). Exact indexing extent unresolved.",
+      "views": []
+    },
+    {
+      "id": 290,
+      "offset": 256914,
+      "length": 770,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed-bank services and interrupts. Direct and conditional paths, JSR/RTS and coroutine resumes checked with inline argument barriers. 161/348 sampled opcodes including advance.json.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 60290,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              30,
+              31
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 291,
+      "offset": 257684,
+      "length": 8,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Repeated value groups or signed offset patterns between code paths. No conflicting control transfers. Exact consumer unresolved.",
+      "views": []
+    },
+    {
+      "id": 292,
+      "offset": 257692,
+      "length": 513,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed-bank services and interrupts. Direct and conditional paths, JSR/RTS and coroutine resumes checked with inline argument barriers. Includes static service entries with register/stack and shared-tail contracts. 223/262 sampled opcodes including advance.json.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 61068,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              30,
+              31
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 293,
+      "offset": 258205,
+      "length": 104,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Non-instruction values between code paths. Operand references include 15:efb9, 15:efbe, 15:efc3 (16 KiB page and CPU address). Exact indexing extent unresolved.",
+      "views": []
+    },
+    {
+      "id": 294,
+      "offset": 258309,
+      "length": 95,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed-bank services and interrupts. Direct and conditional paths, JSR/RTS and coroutine resumes checked with inline argument barriers. 36/42 sampled opcodes including advance.json.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 61685,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              30,
+              31
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 295,
+      "offset": 258405,
+      "length": 11,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed-bank services and interrupts. Direct and conditional paths, JSR/RTS and coroutine resumes checked with inline argument barriers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 61781,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              30,
+              31
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 296,
+      "offset": 258416,
+      "length": 32,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Inline handler address-minus-one words read by $C424 via the stacked call site. Zero high byte diverts to secondary dispatch.",
+      "views": []
+    },
+    {
+      "id": 297,
+      "offset": 258448,
+      "length": 366,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed-bank services and interrupts. Direct and conditional paths, JSR/RTS and coroutine resumes checked with inline argument barriers. Includes stack dispatch targets validated by handler body and shared state offsets.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 61824,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              30,
+              31
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 298,
+      "offset": 258814,
+      "length": 16,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Non-instruction values between code paths. Operand references include 15:f29e, 15:f2a7 (16 KiB page and CPU address). Exact indexing extent unresolved.",
+      "views": []
+    },
+    {
+      "id": 299,
+      "offset": 258830,
+      "length": 70,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed-bank services and interrupts. Direct and conditional paths, JSR/RTS and coroutine resumes checked with inline argument barriers. Includes stack dispatch targets validated by handler body and shared state offsets.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 62206,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              30,
+              31
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 300,
+      "offset": 258900,
+      "length": 12,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Non-instruction values between code paths. Operand references include 15:f312, 15:f318, 15:f31e (16 KiB page and CPU address). Exact indexing extent unresolved.",
+      "views": []
+    },
+    {
+      "id": 301,
+      "offset": 258912,
+      "length": 165,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed-bank services and interrupts. Direct and conditional paths, JSR/RTS and coroutine resumes checked with inline argument barriers. Includes stack dispatch targets validated by handler body and shared state offsets.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 62288,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              30,
+              31
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 302,
+      "offset": 259077,
+      "length": 4,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Non-instruction values between code paths. Operand references include 15:f3e5 (16 KiB page and CPU address). Exact indexing extent unresolved.",
+      "views": []
+    },
+    {
+      "id": 303,
+      "offset": 259081,
+      "length": 78,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed-bank services and interrupts. Direct and conditional paths, JSR/RTS and coroutine resumes checked with inline argument barriers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 62457,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              30,
+              31
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 304,
+      "offset": 259160,
+      "length": 14,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed-bank services and interrupts. Direct and conditional paths, JSR/RTS and coroutine resumes checked with inline argument barriers. Includes static service entries with register/stack and shared-tail contracts.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 62536,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              30,
+              31
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 305,
+      "offset": 259175,
+      "length": 76,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed-bank services and interrupts. Direct and conditional paths, JSR/RTS and coroutine resumes checked with inline argument barriers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 62551,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              30,
+              31
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 306,
+      "offset": 259253,
+      "length": 55,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed-bank services and interrupts. Direct and conditional paths, JSR/RTS and coroutine resumes checked with inline argument barriers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 62629,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              30,
+              31
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 307,
+      "offset": 259311,
+      "length": 517,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed-bank services and interrupts. Direct and conditional paths, JSR/RTS and coroutine resumes checked with inline argument barriers. Includes stack dispatch targets validated by handler body and shared state offsets. 41/225 sampled opcodes including boss.json.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 62687,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              30,
+              31
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 308,
+      "offset": 259828,
+      "length": 27,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Non-instruction values between code paths. Operand references include 15:f5f8, 15:f5fc (16 KiB page and CPU address). Exact indexing extent unresolved.",
+      "views": []
+    },
+    {
+      "id": 309,
+      "offset": 259855,
+      "length": 318,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed-bank services and interrupts. Direct and conditional paths, JSR/RTS and coroutine resumes checked with inline argument barriers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 63231,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              30,
+              31
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 310,
+      "offset": 260173,
+      "length": 9,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Non-instruction values between code paths. Operand references include 15:f7b1, 15:f7b7, 15:f7bd (16 KiB page and CPU address). Exact indexing extent unresolved.",
+      "views": []
+    },
+    {
+      "id": 311,
+      "offset": 260182,
+      "length": 47,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed-bank services and interrupts. Direct and conditional paths, JSR/RTS and coroutine resumes checked with inline argument barriers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 63558,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              30,
+              31
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 312,
+      "offset": 260229,
+      "length": 16,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Non-instruction values between code paths. Operand references include 15:f5e7 (16 KiB page and CPU address). Exact indexing extent unresolved.",
+      "views": []
+    },
+    {
+      "id": 313,
+      "offset": 260245,
+      "length": 330,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed-bank services and interrupts. Direct and conditional paths, JSR/RTS and coroutine resumes checked with inline argument barriers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 63621,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              30,
+              31
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 314,
+      "offset": 260575,
+      "length": 20,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Non-instruction values between code paths. Operand references include 15:f998, 15:f9a0, 15:f9a6 (16 KiB page and CPU address). Exact indexing extent unresolved.",
+      "views": []
+    },
+    {
+      "id": 315,
+      "offset": 260595,
+      "length": 34,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed-bank services and interrupts. Direct and conditional paths, JSR/RTS and coroutine resumes checked with inline argument barriers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 63971,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              30,
+              31
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 316,
+      "offset": 260629,
+      "length": 4,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Non-instruction values between code paths. Operand references include 15:f9eb (16 KiB page and CPU address). Exact indexing extent unresolved.",
+      "views": []
+    },
+    {
+      "id": 317,
+      "offset": 260633,
+      "length": 17,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed-bank services and interrupts. Direct and conditional paths, JSR/RTS and coroutine resumes checked with inline argument barriers.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 64009,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              30,
+              31
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 318,
+      "offset": 260650,
+      "length": 9,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Non-instruction values between code paths. Operand references include 15:f753, 15:f759 (16 KiB page and CPU address). Exact indexing extent unresolved.",
+      "views": []
+    },
+    {
+      "id": 319,
+      "offset": 260659,
+      "length": 716,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed-bank services and interrupts. Direct and conditional paths, JSR/RTS and coroutine resumes checked with inline argument barriers. 104/344 sampled opcodes including advance.json.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 64035,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              30,
+              31
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 320,
+      "offset": 261375,
+      "length": 657,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": "PaletteResources",
+      "comment": "",
+      "evidence": "Zero margins enclosing palette-sized rows with repeated universal color and small color codes.",
+      "views": []
+    },
+    {
+      "id": 321,
+      "offset": 262032,
+      "length": 44,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed-bank services and interrupts. Direct and conditional paths, JSR/RTS and coroutine resumes checked with inline argument barriers. 4/20 sampled opcodes including dragon.json.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 65408,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              30,
+              31
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 322,
+      "offset": 262076,
+      "length": 52,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Uniform run bounded by independently decoded control or trailer.",
+      "views": []
+    },
+    {
+      "id": 323,
+      "offset": 262128,
+      "length": 7,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": "ResetStub15",
+      "comment": "",
+      "evidence": "Reset vector $BFE0. SEC and MMC1 reset by INC $FFE1 before JMP $C093, identical in every switchable page.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 49120,
+          "context": {
+            "prg_banks": [
+              30,
+              31,
+              30,
+              31
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 324,
+      "offset": 262135,
+      "length": 19,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": null,
+      "comment": "",
+      "evidence": "Replicated bank trailer between reset branch and vectors. Zero runs and recurring metadata bytes. No format inferred.",
+      "views": []
+    },
+    {
+      "id": 325,
+      "offset": 262154,
+      "length": 6,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.97,
+      "label": "CpuVectors",
+      "comment": "",
+      "evidence": "Replicated little-endian NMI, reset and IRQ destinations match fixed-bank handlers and switchable reset stub.",
+      "views": []
+    },
+    {
+      "id": 326,
+      "offset": 16409,
+      "length": 3,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.9,
+      "label": null,
+      "comment": "",
+      "evidence": "Repeated JMP with null operand on the three-byte player service grid anchored at $8000/3/6/C and ending before $8021. No RAM code or valid invocation inferred.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 32777,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              30,
+              31
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 327,
+      "offset": 16415,
+      "length": 1,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.9,
+      "label": null,
+      "comment": "",
+      "evidence": "RTS service head preserves registers on a normal return stack. Three-byte player slots anchored by four JMPs and four terminal RTS/FF pairs before $8021.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 32783,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              30,
+              31
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 328,
+      "offset": 16418,
+      "length": 3,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.9,
+      "label": null,
+      "comment": "",
+      "evidence": "Repeated JMP with null operand on the three-byte player service grid anchored at $8000/3/6/C and ending before $8021. No RAM code or valid invocation inferred.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 32786,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              30,
+              31
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 329,
+      "offset": 16421,
+      "length": 1,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.9,
+      "label": null,
+      "comment": "",
+      "evidence": "RTS service head preserves registers on a normal return stack. Three-byte player slots anchored by four JMPs and four terminal RTS/FF pairs before $8021.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 32789,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              30,
+              31
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 330,
+      "offset": 16422,
+      "length": 2,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.9,
+      "label": null,
+      "comment": "",
+      "evidence": "Recurring non-code pair occupying the remainder of a three-byte player service slot after RTS. Four consecutive matches before the $8021 offsets.",
+      "views": []
+    },
+    {
+      "id": 331,
+      "offset": 16424,
+      "length": 1,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.9,
+      "label": null,
+      "comment": "",
+      "evidence": "RTS service head preserves registers on a normal return stack. Three-byte player slots anchored by four JMPs and four terminal RTS/FF pairs before $8021.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 32792,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              30,
+              31
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 332,
+      "offset": 16425,
+      "length": 2,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.9,
+      "label": null,
+      "comment": "",
+      "evidence": "Recurring non-code pair occupying the remainder of a three-byte player service slot after RTS. Four consecutive matches before the $8021 offsets.",
+      "views": []
+    },
+    {
+      "id": 333,
+      "offset": 16427,
+      "length": 1,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.9,
+      "label": null,
+      "comment": "",
+      "evidence": "RTS service head preserves registers on a normal return stack. Three-byte player slots anchored by four JMPs and four terminal RTS/FF pairs before $8021.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 32795,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              30,
+              31
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 334,
+      "offset": 16428,
+      "length": 2,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.9,
+      "label": null,
+      "comment": "",
+      "evidence": "Recurring non-code pair occupying the remainder of a three-byte player service slot after RTS. Four consecutive matches before the $8021 offsets.",
+      "views": []
+    },
+    {
+      "id": 335,
+      "offset": 16430,
+      "length": 1,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.9,
+      "label": null,
+      "comment": "",
+      "evidence": "RTS service head preserves registers on a normal return stack. Three-byte player slots anchored by four JMPs and four terminal RTS/FF pairs before $8021.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 32798,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              30,
+              31
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 336,
+      "offset": 16431,
+      "length": 2,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.9,
+      "label": null,
+      "comment": "",
+      "evidence": "Recurring non-code pair occupying the remainder of a three-byte player service slot after RTS. Four consecutive matches before the $8021 offsets.",
+      "views": []
+    },
+    {
+      "id": 337,
+      "offset": 20047,
+      "length": 1,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.9,
+      "label": null,
+      "comment": "",
+      "evidence": "Static RTS after JMP $9077 before paired Y subtract helper. All ten singleton gaps between procedures close with the same stack-only return at mixed alignments. Compare targeted $95BD and $C88B after RTS or JMP.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 36415,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              30,
+              31
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 338,
+      "offset": 20537,
+      "length": 1,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.9,
+      "label": null,
+      "comment": "",
+      "evidence": "Static RTS between the direction unlock and slope alignment at $902A. All ten singleton gaps between procedures close with the same stack-only return at mixed alignments. Compare targeted $95BD and $C88B after RTS or JMP.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 36905,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              30,
+              31
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 339,
+      "offset": 25511,
+      "length": 1,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.9,
+      "label": null,
+      "comment": "",
+      "evidence": "Static RTS after JMP $A553 before the tile filter called at $A1CF. All ten singleton gaps between procedures close with the same stack-only return at mixed alignments. Compare targeted $95BD and $C88B after RTS or JMP.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 41879,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              30,
+              31
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 340,
+      "offset": 29500,
+      "length": 1,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.9,
+      "label": null,
+      "comment": "",
+      "evidence": "Static RTS after JMP $AC59 before the rejection branch target $B32D. All ten singleton gaps between procedures close with the same stack-only return at mixed alignments. Compare targeted $95BD and $C88B after RTS or JMP.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 45868,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              30,
+              31
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 341,
+      "offset": 247881,
+      "length": 1,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.9,
+      "label": null,
+      "comment": "",
+      "evidence": "Static RTS after sprite count reset before the scene page setter called at $C7EF. All ten singleton gaps between procedures close with the same stack-only return at mixed alignments. Compare targeted $95BD and $C88B after RTS or JMP.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 51257,
+          "context": {
+            "prg_banks": [
+              28,
+              29,
+              30,
+              31
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 342,
+      "offset": 254183,
+      "length": 1,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.9,
+      "label": null,
+      "comment": "",
+      "evidence": "Static RTS between the buffered PPU read and the square clear, matching the adjacent $E0C4 read hook. All ten singleton gaps between procedures close with the same stack-only return at mixed alignments. Compare targeted $95BD and $C88B after RTS or JMP.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 57559,
+          "context": {
+            "prg_banks": [
+              28,
+              29,
+              30,
+              31
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 343,
+      "offset": 254233,
+      "length": 1,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.9,
+      "label": null,
+      "comment": "",
+      "evidence": "STA $052C and two RTS instructions duplicate the update and empty hook at $E0C4. Eight quadrant masks begin at $E10A and end at the $E112 empty hook.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 57609,
+          "context": {
+            "prg_banks": [
+              28,
+              29,
+              30,
+              31
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 344,
+      "offset": 256128,
+      "length": 1,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.9,
+      "label": null,
+      "comment": "",
+      "evidence": "Static RTS after the palette request before the frame selector targeted from $E850. All ten singleton gaps between procedures close with the same stack-only return at mixed alignments. Compare targeted $95BD and $C88B after RTS or JMP.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 59504,
+          "context": {
+            "prg_banks": [
+              28,
+              29,
+              30,
+              31
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 345,
+      "offset": 258404,
+      "length": 1,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.9,
+      "label": null,
+      "comment": "",
+      "evidence": "Static RTS after the small task sweep before the dispatcher called at $F142. All ten singleton gaps between procedures close with the same stack-only return at mixed alignments. Compare targeted $95BD and $C88B after RTS or JMP.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 61780,
+          "context": {
+            "prg_banks": [
+              28,
+              29,
+              30,
+              31
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 346,
+      "offset": 259159,
+      "length": 1,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.9,
+      "label": null,
+      "comment": "",
+      "evidence": "Static RTS after velocity setup before the eight-pixel overlap helper. All ten singleton gaps between procedures close with the same stack-only return at mixed alignments. Compare targeted $95BD and $C88B after RTS or JMP. Also precedes adjacent carry and zero result stubs.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 62535,
+          "context": {
+            "prg_banks": [
+              28,
+              29,
+              30,
+              31
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 347,
+      "offset": 259174,
+      "length": 1,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.9,
+      "label": null,
+      "comment": "",
+      "evidence": "Static RTS after clearing contact flags before the wider overlap entry used at $BB87 on page 14. All ten singleton gaps between procedures close with the same stack-only return at mixed alignments. Compare targeted $95BD and $C88B after RTS or JMP. Also precedes adjacent carry and zero result stubs.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 62550,
+          "context": {
+            "prg_banks": [
+              28,
+              29,
+              30,
+              31
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 348,
+      "offset": 259251,
+      "length": 2,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.9,
+      "label": null,
+      "comment": "",
+      "evidence": "SEC RTS gives the rejection status tested at $F44E/$F4BC. Matches $9E7E in page 1 and $BD90 in page 14. Existing branches bypass this variant via $F4A2.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 62627,
+          "context": {
+            "prg_banks": [
+              28,
+              29,
+              30,
+              31
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 349,
+      "offset": 259308,
+      "length": 3,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.9,
+      "label": null,
+      "comment": "",
+      "evidence": "LDA #0 RTS provides a zero alternative to the player flag OR result, matching the OR chain and zero override at $C919. Bounded by $F4DB return and $F4DF clipping entry.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 62684,
+          "context": {
+            "prg_banks": [
+              28,
+              29,
+              30,
+              31
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 350,
+      "offset": 16416,
+      "length": 2,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.86,
+      "label": null,
+      "comment": "",
+      "evidence": "Player page [2,3,30,31] $8010..11 complete the three-byte service at $800F after its RTS, before JMP at $8012. Four parallel empty slots end in FF pairs. Aligned player entries and fixed service grids support non-code interiors. The branch to $8011 is on audio page 0. No fill or reachability claim.",
+      "views": []
+    },
+    {
+      "id": 351,
+      "offset": 24880,
+      "length": 1,
+      "kind": "Data",
+      "provenance": "Manual",
+      "confidence": 0.0,
+      "label": null,
+      "comment": "Unknown meaning. User-authorized generic data fallback.",
+      "evidence": "File [$6130,$6131) in the verified four-byte pass-003 remainder. User authorized manual classification only. Code versus data unresolved. No execution or structural proof claimed.",
+      "views": []
+    },
+    {
+      "id": 352,
+      "offset": 24935,
+      "length": 2,
+      "kind": "Data",
+      "provenance": "Manual",
+      "confidence": 0.0,
+      "label": null,
+      "comment": "Unknown meaning. User-authorized generic data fallback.",
+      "evidence": "File [$6167,$6169) in the verified four-byte pass-003 remainder. User authorized manual classification only. Code versus data unresolved. No execution or structural proof claimed.",
+      "views": []
+    },
+    {
+      "id": 353,
+      "offset": 116588,
+      "length": 1,
+      "kind": "Data",
+      "provenance": "Manual",
+      "confidence": 0.0,
+      "label": null,
+      "comment": "Unknown meaning. User-authorized generic data fallback.",
+      "evidence": "File [$1C76C,$1C76D) in the verified four-byte pass-003 remainder. User authorized manual classification only. Code versus data unresolved. No execution or structural proof claimed.",
+      "views": []
+    }
+  ],
+  "next_id": 354
+}

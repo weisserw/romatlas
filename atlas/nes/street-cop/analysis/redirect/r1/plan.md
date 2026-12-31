@@ -1,0 +1,3 @@
+# R1, pass-001 after C1
+
+First redirect, no previous attempts. Check internal partition, views and CPU edges against source. Challenge repeated reset and IRQ footer copies as template versus arbitrary fill, comparing vector alignments and checksums. Check isolated paths, biased loads, stack and banked targets for edges into data or mid-instruction. Investigate isolated constants, shared stage layout and padded tails against consumer bounds and contrary code signatures. Escalate contradictions with exact context to disassembly. Stop where structural claims hold independently of natural reachability or identifying every stream. Reuse D1 visits and inspect later-state evidence for an untried practical shortcut.

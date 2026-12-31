@@ -1,0 +1,2211 @@
+{
+  "format": "romatlas-nes-map",
+  "version": 1,
+  "image_sha256": "7aab110bf765a5b8bc08fc92fc9baeacde556ad9057a8fab426db8947e7c1770",
+  "image_size": 65552,
+  "regions": [
+    {
+      "id": 1,
+      "offset": 0,
+      "length": 16,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "CartridgeHeader",
+      "comment": "",
+      "evidence": "iNES signature and section counts establish CNROM with two PRG and four CHR units.",
+      "views": []
+    },
+    {
+      "id": 2,
+      "offset": 16,
+      "length": 1,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "IrqReturn",
+      "comment": "",
+      "evidence": "Fixed CNROM PRG. Direct 6502 flow within vector, scheduled task or indexed handler graphs. All instruction boundaries checked against dispatch and data intervals.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 32768,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "offset": 17,
+      "length": 89,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "Reset",
+      "comment": "",
+      "evidence": "Fixed CNROM PRG. Direct 6502 flow within vector, scheduled task or indexed handler graphs. All instruction boundaries checked against dispatch and data intervals.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 32769,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "offset": 106,
+      "length": 2,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "FirstTaskAddress",
+      "comment": "",
+      "evidence": "Reset copies this word into $20/$21 for task slot one.",
+      "views": []
+    },
+    {
+      "id": 5,
+      "offset": 108,
+      "length": 25,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "StartTask",
+      "comment": "",
+      "evidence": "Fixed CNROM PRG. Direct 6502 flow within vector, scheduled task or indexed handler graphs. All instruction boundaries checked against dispatch and data intervals.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 32860,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "offset": 133,
+      "length": 13,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ClearTask",
+      "comment": "",
+      "evidence": "Fixed CNROM PRG. Direct 6502 flow within vector, scheduled task or indexed handler graphs. All instruction boundaries checked against dispatch and data intervals.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 32885,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "offset": 146,
+      "length": 29,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "SaveTaskStack",
+      "comment": "",
+      "evidence": "Saves X/Y, stack pointer and task fields before scheduler jump.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 32898,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "offset": 175,
+      "length": 46,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "SleepTask",
+      "comment": "",
+      "evidence": "Fixed CNROM PRG. Direct 6502 flow within vector, scheduled task or indexed handler graphs. All instruction boundaries checked against dispatch and data intervals.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 32927,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "offset": 221,
+      "length": 14,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "WakeAndExit",
+      "comment": "",
+      "evidence": "Sets target task ready and falls into self-removal.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 32973,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "offset": 235,
+      "length": 13,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ExitTask",
+      "comment": "",
+      "evidence": "Fixed CNROM PRG. Direct 6502 flow within vector, scheduled task or indexed handler graphs. All instruction boundaries checked against dispatch and data intervals.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 32987,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "offset": 248,
+      "length": 103,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "Schedule",
+      "comment": "",
+      "evidence": "Fixed CNROM PRG. Direct 6502 flow within vector, scheduled task or indexed handler graphs. All instruction boundaries checked against dispatch and data intervals.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 33000,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "offset": 351,
+      "length": 160,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "VerticalBlank",
+      "comment": "",
+      "evidence": "Fixed CNROM PRG. Direct 6502 flow within vector, scheduled task or indexed handler graphs. All instruction boundaries checked against dispatch and data intervals.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 33103,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "offset": 511,
+      "length": 404,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "MainTask",
+      "comment": "",
+      "evidence": "Fixed CNROM PRG. Direct 6502 flow within vector, scheduled task or indexed handler graphs. All instruction boundaries checked against dispatch and data intervals.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 33263,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "offset": 915,
+      "length": 203,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "EndRound",
+      "comment": "",
+      "evidence": "Fixed CNROM PRG. Direct 6502 flow within vector, scheduled task or indexed handler graphs. All instruction boundaries checked against dispatch and data intervals.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 33667,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "offset": 1118,
+      "length": 464,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "CopySpriteGroup",
+      "comment": "",
+      "evidence": "Counted four-byte loop offsets Y/X and copies tile and attribute into OAM shadow.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 33870,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "offset": 1582,
+      "length": 58,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "LoadPalette",
+      "comment": "",
+      "evidence": "Fixed CNROM PRG. Direct 6502 flow within vector, scheduled task or indexed handler graphs. All instruction boundaries checked against dispatch and data intervals.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 34334,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "offset": 1640,
+      "length": 245,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "PollController",
+      "comment": "",
+      "evidence": "Fixed CNROM PRG. Direct 6502 flow within vector, scheduled task or indexed handler graphs. All instruction boundaries checked against dispatch and data intervals.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 34392,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "offset": 1885,
+      "length": 10,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "PaletteDirectory",
+      "comment": "",
+      "evidence": "Five words consumed by $861E via $9178 index consecutive 32-byte sets.",
+      "views": []
+    },
+    {
+      "id": 19,
+      "offset": 1895,
+      "length": 160,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "PaletteSets",
+      "comment": "",
+      "evidence": "Five contiguous palette blocks copied to $0330, all NES color codes.",
+      "views": []
+    },
+    {
+      "id": 20,
+      "offset": 2055,
+      "length": 220,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "HudPatterns",
+      "comment": "",
+      "evidence": "Repeated tile runs and border fragments followed by paired offsets and pointers near the scroll logic.",
+      "views": []
+    },
+    {
+      "id": 21,
+      "offset": 2275,
+      "length": 112,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "MoveScroll",
+      "comment": "",
+      "evidence": "Fixed CNROM PRG. Direct 6502 flow within vector, scheduled task or indexed handler graphs. All instruction boundaries checked against dispatch and data intervals.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 35027,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "offset": 2387,
+      "length": 23,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "SetScrollRate",
+      "comment": "",
+      "evidence": "Fixed CNROM PRG. Direct 6502 flow within vector, scheduled task or indexed handler graphs. All instruction boundaries checked against dispatch and data intervals.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 35139,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "offset": 2410,
+      "length": 30,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ScrollRates",
+      "comment": "",
+      "evidence": "Two-byte rates split into $03A0 and $03A3 by $8943.",
+      "views": []
+    },
+    {
+      "id": 24,
+      "offset": 2440,
+      "length": 608,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed CNROM PRG. Direct 6502 flow within vector, scheduled task or indexed handler graphs. All instruction boundaries checked against dispatch and data intervals.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 35192,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 25,
+      "offset": 3048,
+      "length": 82,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "MeterPatterns",
+      "comment": "",
+      "evidence": "Descending pointers to six-byte patterns with successive masks removed, also read at $853E.",
+      "views": []
+    },
+    {
+      "id": 26,
+      "offset": 3130,
+      "length": 193,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed CNROM PRG. Direct 6502 flow within vector, scheduled task or indexed handler graphs. All instruction boundaries checked against dispatch and data intervals.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 35882,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 27,
+      "offset": 3323,
+      "length": 1165,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "SubtractDigits",
+      "comment": "",
+      "evidence": "Reverse digit loop propagates borrow and corrects negative digits by ten.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 36075,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 28,
+      "offset": 4488,
+      "length": 145,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "LookupWord",
+      "comment": "",
+      "evidence": "Fixed CNROM PRG. Direct 6502 flow within vector, scheduled task or indexed handler graphs. All instruction boundaries checked against dispatch and data intervals.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 37240,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 29,
+      "offset": 4633,
+      "length": 16,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "CourseDirectories",
+      "comment": "",
+      "evidence": "Paired sport-specific addresses including six-byte row sources selected at $91AA and $91C2.",
+      "views": []
+    },
+    {
+      "id": 30,
+      "offset": 4649,
+      "length": 361,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "InitPlayer",
+      "comment": "",
+      "evidence": "Fixed CNROM PRG. Direct 6502 flow within vector, scheduled task or indexed handler graphs. All instruction boundaries checked against dispatch and data intervals.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 37401,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 31,
+      "offset": 5010,
+      "length": 2,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "PlayerReturnWord",
+      "comment": "",
+      "evidence": "Synthetic RTS return pushed high first at $9353 resumes at $9384.",
+      "views": []
+    },
+    {
+      "id": 32,
+      "offset": 5012,
+      "length": 723,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "AfterPlayer",
+      "comment": "",
+      "evidence": "Fixed CNROM PRG. Direct 6502 flow within vector, scheduled task or indexed handler graphs. All instruction boundaries checked against dispatch and data intervals.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 37764,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 33,
+      "offset": 5735,
+      "length": 1968,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "SkateControl",
+      "comment": "",
+      "evidence": "Fixed CNROM PRG. Direct 6502 flow within vector, scheduled task or indexed handler graphs. All instruction boundaries checked against dispatch and data intervals.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 38487,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 34,
+      "offset": 7703,
+      "length": 6,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ContactHandlers",
+      "comment": "",
+      "evidence": "$9DEE adjusts the contact value by ten before indexing three stack-balancing handlers.",
+      "views": []
+    },
+    {
+      "id": 35,
+      "offset": 7709,
+      "length": 1691,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed CNROM PRG. Direct 6502 flow within vector, scheduled task or indexed handler graphs. All instruction boundaries checked against dispatch and data intervals.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 40461,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 36,
+      "offset": 9400,
+      "length": 2,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "InitialActorTypes",
+      "comment": "",
+      "evidence": "$92AB uses the sport bit as a byte index into this pair.",
+      "views": []
+    },
+    {
+      "id": 37,
+      "offset": 9402,
+      "length": 4,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "SportStateTables",
+      "comment": "",
+      "evidence": "$9376 selects skate or surf state directory.",
+      "views": []
+    },
+    {
+      "id": 38,
+      "offset": 9406,
+      "length": 32,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "SkateStateHandlers",
+      "comment": "",
+      "evidence": "Sixteen state words selected through $937C. Targets share X actor index and synthetic RTS contract.",
+      "views": []
+    },
+    {
+      "id": 39,
+      "offset": 9438,
+      "length": 126,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "SkateParameters",
+      "comment": "",
+      "evidence": "Four pointers into equal 13-byte rows then repeated movement triples read at $981F and siblings, ending with small patterns.",
+      "views": []
+    },
+    {
+      "id": 40,
+      "offset": 9564,
+      "length": 295,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed CNROM PRG. Direct 6502 flow within vector, scheduled task or indexed handler graphs. All instruction boundaries checked against dispatch and data intervals.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 42316,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 41,
+      "offset": 9859,
+      "length": 23,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "SetHorizontalRate",
+      "comment": "",
+      "evidence": "Fixed CNROM PRG. Direct 6502 flow within vector, scheduled task or indexed handler graphs. All instruction boundaries checked against dispatch and data intervals.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 42611,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 42,
+      "offset": 9882,
+      "length": 23,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "SetVerticalRate",
+      "comment": "",
+      "evidence": "Fixed CNROM PRG. Direct 6502 flow within vector, scheduled task or indexed handler graphs. All instruction boundaries checked against dispatch and data intervals.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 42634,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 43,
+      "offset": 9905,
+      "length": 38,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ActorRates",
+      "comment": "",
+      "evidence": "Paired speed and interval fields read by both axis initializers $A673 and $A68A.",
+      "views": []
+    },
+    {
+      "id": 44,
+      "offset": 9943,
+      "length": 121,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed CNROM PRG. Direct 6502 flow within vector, scheduled task or indexed handler graphs. All instruction boundaries checked against dispatch and data intervals.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 42695,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 45,
+      "offset": 10064,
+      "length": 326,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "LoadAnimation",
+      "comment": "",
+      "evidence": "Fixed CNROM PRG. Direct 6502 flow within vector, scheduled task or indexed handler graphs. All instruction boundaries checked against dispatch and data intervals.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 42816,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 46,
+      "offset": 10390,
+      "length": 20,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "AnimationDirectories",
+      "comment": "",
+      "evidence": "Nested sport and character pointers used at $A740 with adjacent animation and pattern addresses.",
+      "views": []
+    },
+    {
+      "id": 47,
+      "offset": 10410,
+      "length": 577,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ObstacleTask",
+      "comment": "",
+      "evidence": "Fixed CNROM PRG. Direct 6502 flow within vector, scheduled task or indexed handler graphs. All instruction boundaries checked against dispatch and data intervals.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 43162,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 48,
+      "offset": 10987,
+      "length": 16,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "SpawnHandlers",
+      "comment": "",
+      "evidence": "Eight actor setup targets indexed at $AAD5 and entered via $AAD8 with X selecting the slot.",
+      "views": []
+    },
+    {
+      "id": 49,
+      "offset": 11003,
+      "length": 1507,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed CNROM PRG. Direct 6502 flow within vector, scheduled task or indexed handler graphs. All instruction boundaries checked against dispatch and data intervals.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 43755,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 50,
+      "offset": 12510,
+      "length": 56,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "CopyActorFourToFive",
+      "comment": "",
+      "evidence": "Copies paired position fields between actor slots before calling $A725.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 45262,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 51,
+      "offset": 12566,
+      "length": 193,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ObstacleParameters",
+      "comment": "",
+      "evidence": "Four Y choices at $AAC6 followed by movement triples, round pointers at $B122 and repeated placement fields.",
+      "views": []
+    },
+    {
+      "id": 52,
+      "offset": 12759,
+      "length": 1209,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed CNROM PRG. Direct 6502 flow within vector, scheduled task or indexed handler graphs. All instruction boundaries checked against dispatch and data intervals.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 45511,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 53,
+      "offset": 13968,
+      "length": 60,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "MotionTriples",
+      "comment": "",
+      "evidence": "Three adjacent parameters per step read by $B52B and $B597 families.",
+      "views": []
+    },
+    {
+      "id": 54,
+      "offset": 14028,
+      "length": 145,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed CNROM PRG. Direct 6502 flow within vector, scheduled task or indexed handler graphs. All instruction boundaries checked against dispatch and data intervals.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 46780,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 55,
+      "offset": 14173,
+      "length": 843,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "OffsetActorPoint",
+      "comment": "",
+      "evidence": "Subtracts 14 and 2 with borrow from both coordinate pairs before calling $B7A9.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 46925,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 56,
+      "offset": 15016,
+      "length": 98,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "DisplayPatterns",
+      "comment": "",
+      "evidence": "Pointers into short repeated fields and tile runs, $BA32 reads from $BAA0.",
+      "views": []
+    },
+    {
+      "id": 57,
+      "offset": 15114,
+      "length": 85,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed CNROM PRG. Direct 6502 flow within vector, scheduled task or indexed handler graphs. All instruction boundaries checked against dispatch and data intervals.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 47866,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 58,
+      "offset": 15199,
+      "length": 90,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "EffectMasks",
+      "comment": "",
+      "evidence": "Nine ascending pointers to eight-byte runs with progressive $F0 coverage.",
+      "views": []
+    },
+    {
+      "id": 59,
+      "offset": 15289,
+      "length": 1045,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "SurfControl",
+      "comment": "",
+      "evidence": "Fixed CNROM PRG. Direct 6502 flow within vector, scheduled task or indexed handler graphs. All instruction boundaries checked against dispatch and data intervals.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 48041,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 60,
+      "offset": 16334,
+      "length": 332,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "SetSurfPose",
+      "comment": "",
+      "evidence": "Sets actor state and animation through $A740 then joins Y clamp.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 49086,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 61,
+      "offset": 16666,
+      "length": 710,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "CountSurfDelay",
+      "comment": "",
+      "evidence": "Signed delay branches into controller test or joins $C129 update.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 49418,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 62,
+      "offset": 17376,
+      "length": 401,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "SetSurfStatusThree",
+      "comment": "",
+      "evidence": "Parallel to $C3C9 status setter, falling into same transition.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 50128,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 63,
+      "offset": 17777,
+      "length": 190,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "RestoreSurfPair",
+      "comment": "",
+      "evidence": "Conditional actor and partner animation changes via $A740 with shared RTS.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 50529,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 64,
+      "offset": 17967,
+      "length": 38,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "SurfStateHandlers",
+      "comment": "",
+      "evidence": "State words selected through $937C with zero holes between handlers. $C645 starts separate motion fields.",
+      "views": []
+    },
+    {
+      "id": 65,
+      "offset": 18005,
+      "length": 66,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "SurfParameters",
+      "comment": "",
+      "evidence": "Movement triples loaded at $BF7B and related handlers followed by small indexed values at $C660.",
+      "views": []
+    },
+    {
+      "id": 66,
+      "offset": 18071,
+      "length": 337,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed CNROM PRG. Direct 6502 flow within vector, scheduled task or indexed handler graphs. All instruction boundaries checked against dispatch and data intervals.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 50823,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 67,
+      "offset": 18408,
+      "length": 85,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "CheckPause",
+      "comment": "",
+      "evidence": "Fixed CNROM PRG. Direct 6502 flow within vector, scheduled task or indexed handler graphs. All instruction boundaries checked against dispatch and data intervals.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 51160,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 68,
+      "offset": 18493,
+      "length": 1539,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "SkateAnimations",
+      "comment": "",
+      "evidence": "$A740 follows $A886 to these pointer trees. Repeated sprite count and relative OAM tuples.",
+      "views": []
+    },
+    {
+      "id": 69,
+      "offset": 20032,
+      "length": 1617,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "SurfAnimations",
+      "comment": "",
+      "evidence": "Parallel animation directory with frame pointers and relative sprite tuples ending before course streams.",
+      "views": []
+    },
+    {
+      "id": 70,
+      "offset": 21649,
+      "length": 4198,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "CoursePatterns",
+      "comment": "",
+      "evidence": "Paired tile indices and repeated six-byte blocks accessed through $9209 directories, followed by screen layouts.",
+      "views": []
+    },
+    {
+      "id": 71,
+      "offset": 25847,
+      "length": 670,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ExtraAnimations",
+      "comment": "",
+      "evidence": "Pointer directories at $E4E7 and $E620 named in $A886 group. Repeated sprite records and frame controls.",
+      "views": []
+    },
+    {
+      "id": 72,
+      "offset": 26517,
+      "length": 108,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "InitSound",
+      "comment": "",
+      "evidence": "Fixed CNROM PRG. Direct 6502 flow within vector, scheduled task or indexed handler graphs. All instruction boundaries checked against dispatch and data intervals.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 59269,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 73,
+      "offset": 26625,
+      "length": 138,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "SoundRequest",
+      "comment": "",
+      "evidence": "Fixed CNROM PRG. Direct 6502 flow within vector, scheduled task or indexed handler graphs. All instruction boundaries checked against dispatch and data intervals.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 59377,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 74,
+      "offset": 26763,
+      "length": 152,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "UpdateSound",
+      "comment": "",
+      "evidence": "Fixed CNROM PRG. Direct 6502 flow within vector, scheduled task or indexed handler graphs. All instruction boundaries checked against dispatch and data intervals.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 59515,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 75,
+      "offset": 26915,
+      "length": 775,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ReadNote",
+      "comment": "",
+      "evidence": "Fixed CNROM PRG. Direct 6502 flow within vector, scheduled task or indexed handler graphs. All instruction boundaries checked against dispatch and data intervals.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 59667,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 76,
+      "offset": 27690,
+      "length": 32,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "MusicCommands",
+      "comment": "",
+      "evidence": "High command bytes dispatch by low nibble at $E935 through 16 biased RTS words with sentinel slots.",
+      "views": []
+    },
+    {
+      "id": 77,
+      "offset": 27722,
+      "length": 354,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "SoundParameters",
+      "comment": "",
+      "evidence": "Regular pitch series, channel offsets, score pointers and duration tables indexed by the APU interpreter.",
+      "views": []
+    },
+    {
+      "id": 78,
+      "offset": 28076,
+      "length": 1474,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "SoundStreams",
+      "comment": "",
+      "evidence": "Repeating envelope pairs then note and command patterns with embedded addresses and $FF delimiters.",
+      "views": []
+    },
+    {
+      "id": 79,
+      "offset": 29550,
+      "length": 521,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed CNROM PRG. Direct 6502 flow within vector, scheduled task or indexed handler graphs. All instruction boundaries checked against dispatch and data intervals.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 62302,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 80,
+      "offset": 30071,
+      "length": 120,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ScoreRows",
+      "comment": "",
+      "evidence": "Fifteen pointers to adjacent six-byte digit groups.",
+      "views": []
+    },
+    {
+      "id": 81,
+      "offset": 30191,
+      "length": 52,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed CNROM PRG. Direct 6502 flow within vector, scheduled task or indexed handler graphs. All instruction boundaries checked against dispatch and data intervals.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 62943,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 82,
+      "offset": 30243,
+      "length": 297,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "PatternDirectories",
+      "comment": "",
+      "evidence": "Repeated addresses into six-byte groups followed by four-byte sprite layouts.",
+      "views": []
+    },
+    {
+      "id": 83,
+      "offset": 30540,
+      "length": 108,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "InitMenu",
+      "comment": "",
+      "evidence": "Fixed CNROM PRG. Direct 6502 flow within vector, scheduled task or indexed handler graphs. All instruction boundaries checked against dispatch and data intervals.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 63292,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 84,
+      "offset": 30648,
+      "length": 60,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "MenuSprites",
+      "comment": "",
+      "evidence": "Six paired coordinate choices then OAM templates used at $F758 and $F77D.",
+      "views": []
+    },
+    {
+      "id": 85,
+      "offset": 30708,
+      "length": 101,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed CNROM PRG. Direct 6502 flow within vector, scheduled task or indexed handler graphs. All instruction boundaries checked against dispatch and data intervals.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 63460,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 86,
+      "offset": 30809,
+      "length": 20,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "WavePalettes",
+      "comment": "",
+      "evidence": "Two palette addresses and a 16-byte NES color sequence.",
+      "views": []
+    },
+    {
+      "id": 87,
+      "offset": 30829,
+      "length": 63,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed CNROM PRG. Direct 6502 flow within vector, scheduled task or indexed handler graphs. All instruction boundaries checked against dispatch and data intervals.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 63581,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 88,
+      "offset": 30892,
+      "length": 135,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ClearWaveLatch",
+      "comment": "",
+      "evidence": "Branches to common return on clear flag else clears flag before $F8A4.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 63644,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 89,
+      "offset": 31027,
+      "length": 70,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "WaveParameters",
+      "comment": "",
+      "evidence": "Two five-pointer directories to equal five-byte parameter rows.",
+      "views": []
+    },
+    {
+      "id": 90,
+      "offset": 31097,
+      "length": 15,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "SwitchChr",
+      "comment": "",
+      "evidence": "Fixed CNROM PRG. Direct 6502 flow within vector, scheduled task or indexed handler graphs. All instruction boundaries checked against dispatch and data intervals.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 63849,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 91,
+      "offset": 31112,
+      "length": 8,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ChrSwitchTargets",
+      "comment": "",
+      "evidence": "Four JMP destinations indexed by $F969 for CNROM.",
+      "views": []
+    },
+    {
+      "id": 92,
+      "offset": 31120,
+      "length": 28,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed CNROM PRG. Direct 6502 flow within vector, scheduled task or indexed handler graphs. All instruction boundaries checked against dispatch and data intervals.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 63872,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 93,
+      "offset": 31148,
+      "length": 4,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ChrLatchValues",
+      "comment": "",
+      "evidence": "Matching ROM bytes for CNROM writes at $F980 through $F998.",
+      "views": []
+    },
+    {
+      "id": 94,
+      "offset": 31152,
+      "length": 129,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed CNROM PRG. Direct 6502 flow within vector, scheduled task or indexed handler graphs. All instruction boundaries checked against dispatch and data intervals.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 63904,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 95,
+      "offset": 31281,
+      "length": 171,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ShowResults",
+      "comment": "",
+      "evidence": "Fixed CNROM PRG. Direct 6502 flow within vector, scheduled task or indexed handler graphs. All instruction boundaries checked against dispatch and data intervals.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 64033,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 96,
+      "offset": 31452,
+      "length": 126,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ResultScreenCommands",
+      "comment": "",
+      "evidence": "$FA95 copies seven-byte display descriptors including nametable destinations and local pattern pointers.",
+      "views": []
+    },
+    {
+      "id": 97,
+      "offset": 31578,
+      "length": 107,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "FormatRound",
+      "comment": "",
+      "evidence": "Fixed CNROM PRG. Direct 6502 flow within vector, scheduled task or indexed handler graphs. All instruction boundaries checked against dispatch and data intervals.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 64330,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 98,
+      "offset": 31685,
+      "length": 2,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "DecimalOne",
+      "comment": "",
+      "evidence": "Two-digit addend selected at $FB72 for the round display.",
+      "views": []
+    },
+    {
+      "id": 99,
+      "offset": 31687,
+      "length": 124,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed CNROM PRG. Direct 6502 flow within vector, scheduled task or indexed handler graphs. All instruction boundaries checked against dispatch and data intervals.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 64439,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 100,
+      "offset": 31811,
+      "length": 500,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "DrawTitle",
+      "comment": "",
+      "evidence": "Fixed CNROM PRG. Direct 6502 flow within vector, scheduled task or indexed handler graphs. All instruction boundaries checked against dispatch and data intervals.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 64563,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 101,
+      "offset": 32311,
+      "length": 96,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "SelectionSprites",
+      "comment": "",
+      "evidence": "OAM tuples for player choice copied from $FD42 and related paths.",
+      "views": []
+    },
+    {
+      "id": 102,
+      "offset": 32407,
+      "length": 17,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "LoadBestScore",
+      "comment": "",
+      "evidence": "Fixed CNROM PRG. Direct 6502 flow within vector, scheduled task or indexed handler graphs. All instruction boundaries checked against dispatch and data intervals.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 65159,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 103,
+      "offset": 32424,
+      "length": 192,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "StoreBestScore",
+      "comment": "",
+      "evidence": "Fixed CNROM PRG. Direct 6502 flow within vector, scheduled task or indexed handler graphs. All instruction boundaries checked against dispatch and data intervals.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 65176,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 104,
+      "offset": 32616,
+      "length": 118,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "RoundScreenCommands",
+      "comment": "",
+      "evidence": "Seven-byte display descriptors at $FF21 reference subsequent tile patterns.",
+      "views": []
+    },
+    {
+      "id": 105,
+      "offset": 32734,
+      "length": 44,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": null,
+      "comment": "",
+      "evidence": "Uniform $FF run just before vectors, indistinct pattern end versus slack.",
+      "views": []
+    },
+    {
+      "id": 106,
+      "offset": 32778,
+      "length": 6,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "HardwareVectors",
+      "comment": "",
+      "evidence": "NMI, reset and IRQ little-endian addresses target $814F, $8001 and $8000.",
+      "views": []
+    },
+    {
+      "id": 107,
+      "offset": 32784,
+      "length": 8192,
+      "kind": "Image",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ChrBank0",
+      "comment": "",
+      "evidence": "CNROM pattern bank selected through $F969. 512 planar 8 by 8 tile slots, outside CPU PRG.",
+      "views": []
+    },
+    {
+      "id": 108,
+      "offset": 40976,
+      "length": 8192,
+      "kind": "Image",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ChrBank1",
+      "comment": "",
+      "evidence": "CNROM pattern bank selected through $F969. 512 planar 8 by 8 tile slots, outside CPU PRG.",
+      "views": []
+    },
+    {
+      "id": 109,
+      "offset": 49168,
+      "length": 8192,
+      "kind": "Image",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ChrBank2",
+      "comment": "",
+      "evidence": "CNROM pattern bank selected through $F969. 512 planar 8 by 8 tile slots, outside CPU PRG.",
+      "views": []
+    },
+    {
+      "id": 110,
+      "offset": 57360,
+      "length": 8192,
+      "kind": "Image",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ChrBank3",
+      "comment": "",
+      "evidence": "CNROM pattern bank selected through $F969. 512 planar 8 by 8 tile slots, outside CPU PRG.",
+      "views": []
+    }
+  ],
+  "next_id": 111
+}

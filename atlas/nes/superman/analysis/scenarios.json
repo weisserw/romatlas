@@ -1,0 +1,420 @@
+{
+  "version": 1,
+  "round": 1,
+  "protocol": "d1/play.py. Independent branches restore indicated checkpoint or replay prefix. Frame actions replace all P1 buttons, neutral releases all. Frame budget 50000 operations per frame, timeout 180000 ms per step. P2 neutral. Patch values decimal unless $ prefixed. Traces clear before each window, capacity 100 Interrupt detail with contextual aggregates, no dropped aggregates or retained-detail overflow. Context tuple order $8000/$A000/$C000/$E000 in physical 8 KiB indices. Each trace JSON roots row is physical offset, CPU address, effective banks, aggregate hits. Only accepted ROM instruction roots count for execution. Artificial changes inherit through branches. Diagnostic probes of cold frames 5 and 100, menu initialization frames 165/180 and one CPU operation from dialog were discarded for coverage. Default step timeout replaced with explicit timeout. First startup trace pagination attempt interrupted, corrected using next_offset >= total.",
+  "snapshots": [
+    "d1/snapshots/title.save",
+    "d1/snapshots/dialog.save",
+    "d1/snapshots/init.save",
+    "d1/snapshots/area0.save",
+    "d1/snapshots/area32.save",
+    "redirect/r1-fragments/combat.save"
+  ],
+  "progression": [
+    {
+      "milestone": "Startup",
+      "start": "cold",
+      "actions": "neutral 8",
+      "result": "MMC1 startup and switch into title",
+      "evidence": [
+        "d1/title.png"
+      ],
+      "status": "visited",
+      "trace": "d1/boot.json",
+      "unique_instructions": 595,
+      "trace_actions": [
+        [
+          8,
+          ""
+        ]
+      ]
+    },
+    {
+      "milestone": "Title",
+      "start": "cold",
+      "actions": "neutral 150",
+      "result": "Start highlighted, [2,3,14,15]",
+      "evidence": [
+        "d1/title.png"
+      ],
+      "status": "visited"
+    },
+    {
+      "milestone": "Opening office",
+      "start": "title",
+      "actions": "start 3, neutral 85+95",
+      "result": "Clark and NPCs at frame 333, [12,13,14,15], saved dialog",
+      "evidence": [
+        "d1/dialog.png"
+      ],
+      "status": "visited"
+    },
+    {
+      "milestone": "Jump and panel input",
+      "start": "dialog",
+      "actions": "trace actions",
+      "result": "Visible jump",
+      "evidence": [
+        "d1/walking.png"
+      ],
+      "status": "visited",
+      "trace": "d1/walk.json",
+      "unique_instructions": 1977,
+      "trace_actions": [
+        [
+          8,
+          "right b"
+        ],
+        [
+          6,
+          "right up"
+        ],
+        [
+          3,
+          "start"
+        ],
+        [
+          3,
+          ""
+        ]
+      ]
+    },
+    {
+      "milestone": "Office exploration",
+      "start": "dialog",
+      "actions": "A 3, neutral 100. Restore dialog, right+B 95, right+up 85, right 40, down 45",
+      "result": "No obvious change with A alone. Scroll to NPC and right wall, down did not exit",
+      "evidence": [
+        "d1/run.png",
+        "d1/jump.png",
+        "d1/door.png",
+        "d1/down.png"
+      ],
+      "status": "visited"
+    },
+    {
+      "milestone": "City map",
+      "start": "dialog",
+      "actions": "select 3, neutral 100",
+      "result": "District network shown",
+      "evidence": [
+        "d1/select.png"
+      ],
+      "status": "visited"
+    },
+    {
+      "milestone": "Password menu",
+      "start": "title",
+      "actions": "select 3, neutral 5, start 3, neutral 100, then trace actions",
+      "result": "Keyboard, A entered and cursor moved. No password submission",
+      "evidence": [
+        "d1/password.png",
+        "d1/entry.png"
+      ],
+      "status": "visited",
+      "trace": "d1/pass.json",
+      "unique_instructions": 788,
+      "trace_actions": [
+        [
+          3,
+          "a"
+        ],
+        [
+          2,
+          ""
+        ],
+        [
+          3,
+          "right"
+        ],
+        [
+          2,
+          ""
+        ],
+        [
+          3,
+          "b"
+        ]
+      ]
+    },
+    {
+      "milestone": "Chapter fork",
+      "start": "title",
+      "actions": "start 3, neutral 12, run_until PC $E20A max 160000 ops 30000 ms",
+      "result": "Matched after 50325 operations, cycle 5063786, frame 170, [12,13,14,15], SP FE. Clean snapshot init before $E286",
+      "evidence": [
+        "d1/init.png"
+      ],
+      "status": "visited"
+    },
+    {
+      "milestone": "Chapter 3",
+      "start": "init",
+      "actions": "write $05B4=2, trace actions, neutral 145, right+B 40",
+      "result": "Artificial setup through $E286, $90EF selector copy and active scrolling office. Same office layout as opening.",
+      "evidence": [
+        "d1/ch2.png"
+      ],
+      "status": "visited",
+      "trace": "d1/init2.json",
+      "unique_instructions": 837,
+      "trace_actions": [
+        [
+          4,
+          ""
+        ]
+      ]
+    },
+    {
+      "milestone": "Chapter 5",
+      "start": "init",
+      "actions": "write $05B4=4, trace actions, neutral 145, right+B 40",
+      "result": "Artificial setup through $E286, $90EF selector copy and active scrolling office. Same office layout as opening.",
+      "evidence": [
+        "d1/ch4.png"
+      ],
+      "status": "visited",
+      "trace": "d1/init4.json",
+      "unique_instructions": 837,
+      "trace_actions": [
+        [
+          4,
+          ""
+        ]
+      ]
+    },
+    {
+      "milestone": "Chapter 5 area 46",
+      "start": "init",
+      "actions": "write $05B4=4, run_until PC $800A max 30000 ops 30000 ms (matched 432 operations, cycle 5065211 in [12,13,14,15]), write $EF=10 and $05B3=46, neutral 138 (area46), trace actions, right 35",
+      "result": "Artificial blue form with green walls and enemies. Full room render and action loop at [12,13,14,15].",
+      "evidence": [
+        "d1/area46.png",
+        "d1/fight46.png"
+      ],
+      "status": "visited",
+      "trace": "d1/area46.json",
+      "unique_instructions": 2380,
+      "trace_actions": [
+        [
+          4,
+          "right b"
+        ],
+        [
+          2,
+          "up a"
+        ]
+      ]
+    },
+    {
+      "milestone": "Chapter 5 area 25",
+      "start": "init",
+      "actions": "write $05B4=4, run_until PC $800A max 30000 ops 30000 ms (matched 432 operations, cycle 5065211 in [12,13,14,15]), write $EF=10 and $05B3=25, neutral 138 (area25), trace actions, right 35",
+      "result": "Artificial blue form with purple pair at building windows. Full room render and action loop at [12,13,14,15].",
+      "evidence": [
+        "d1/area25.png",
+        "d1/fight25.png"
+      ],
+      "status": "visited",
+      "trace": "d1/area25.json",
+      "unique_instructions": 2136,
+      "trace_actions": [
+        [
+          4,
+          "right b"
+        ],
+        [
+          2,
+          "up a"
+        ]
+      ]
+    },
+    {
+      "milestone": "Chapter 5 area 32",
+      "start": "init",
+      "actions": "write $05B4=4, run_until PC $800A max 30000 ops 30000 ms (matched 432 operations, cycle 5065211 in [12,13,14,15]), write $EF=10 and $05B3=32, neutral 138 (area32), trace actions, right 35",
+      "result": "Artificial blue form with armed enemies and projectile. Full room render and action loop at [12,13,14,15].",
+      "evidence": [
+        "d1/area32.png",
+        "d1/fight32.png"
+      ],
+      "status": "visited",
+      "trace": "d1/area32.json",
+      "unique_instructions": 2189,
+      "trace_actions": [
+        [
+          4,
+          "right b"
+        ],
+        [
+          2,
+          "up a"
+        ]
+      ]
+    },
+    {
+      "milestone": "Chapter 5 area 0",
+      "start": "init",
+      "actions": "write $05B4=4, run_until PC $800A max 30000 ops 30000 ms (matched 432 operations, cycle 5065211 in [12,13,14,15]), write $EF=8 and $05B3=0, neutral 138 (area0), trace actions, right 35",
+      "result": "Artificial blue form with outdoor towers. Full room render and action loop at [12,13,14,15].",
+      "evidence": [
+        "d1/area0.png",
+        "d1/fight0.png"
+      ],
+      "status": "visited",
+      "trace": "d1/area0.json",
+      "unique_instructions": 2254,
+      "trace_actions": [
+        [
+          4,
+          "right b"
+        ],
+        [
+          2,
+          "up a"
+        ]
+      ]
+    },
+    {
+      "milestone": "Boss identification",
+      "start": "area32",
+      "actions": "right+A 100",
+      "result": "Transition to black. Rooms 25, 32 and 46 reached combat, no confirmed boss ID. Need actor-to-boss mapping for targeted fight.",
+      "evidence": [
+        "d1/area25.png",
+        "d1/area46.png",
+        "d1/area32.png",
+        "d1/encounter.png"
+      ],
+      "status": "attempted"
+    },
+    {
+      "milestone": "Super powers",
+      "start": "area0",
+      "actions": "trace actions, neutral 70, right 4, neutral 4, start 4, neutral 75, B+right 30",
+      "result": "Six power menu then street. Selection change not proved",
+      "evidence": [
+        "d1/powers.png",
+        "d1/used.png"
+      ],
+      "status": "visited",
+      "trace": "d1/power.json",
+      "unique_instructions": 2092,
+      "trace_actions": [
+        [
+          3,
+          "start"
+        ],
+        [
+          4,
+          ""
+        ]
+      ]
+    },
+    {
+      "milestone": "Game over",
+      "start": "dialog",
+      "actions": "write $EF=128, $0420=0, trace actions, neutral 160+280",
+      "result": "Artificial loss animation, Continue or Begin Again",
+      "evidence": [
+        "d1/lost.png",
+        "d1/loss2.png"
+      ],
+      "status": "visited",
+      "trace": "d1/lost.json",
+      "unique_instructions": 781,
+      "trace_actions": [
+        [
+          6,
+          ""
+        ]
+      ]
+    },
+    {
+      "milestone": "Ending",
+      "start": "dialog",
+      "actions": "write $05B4=4, $EF=16, trace actions. Independently restore dialog and apply same writes, neutral 100+200+450+350+700",
+      "result": "Transition into bank 1. Space, Statue of Liberty and multiple ending dialogue pages. No separate credits roll confirmed.",
+      "evidence": [
+        "d1/final.png",
+        "d1/final2.png",
+        "d1/credits.png",
+        "d1/speech.png",
+        "d1/epilogue.png"
+      ],
+      "status": "visited",
+      "trace": "d1/ending.json",
+      "unique_instructions": 768,
+      "trace_actions": [
+        [
+          6,
+          ""
+        ]
+      ]
+    },
+    {
+      "milestone": "Chapter 5 boss room",
+      "start": "init",
+      "actions": "[12,13,14,15] neutral, $05B4=4. run_until PC $800A 30000 ops 30000 ms matched after 432. $EF=10 $05B3=3 $0593=8. Neutral 138, right+B 4, up+A 4, right 16.",
+      "result": "Slot $440 active $80, $445 kind 1. Enemy off camera. Save combat at frame 332.",
+      "evidence": [
+        "redirect/r1-fragments/visit.py",
+        "redirect/r1-fragments/room3.png",
+        "redirect/r1-fragments/combat.png",
+        "redirect/r1-fragments/engage.json"
+      ],
+      "status": "visited",
+      "round_phase": "redirect-1",
+      "artificial": true
+    },
+    {
+      "milestone": "Chapter 5 defeat pilot",
+      "start": "combat",
+      "actions": "[12,13,14,15] $443=218, left+B 12. $440=136 $45F=0, neutral 6+17+210.",
+      "result": "Enemy absent in first capture. Burst appears, then falling actor. Initial six frames missed B71C.",
+      "evidence": [
+        "redirect/r1-fragments/defeat.py",
+        "redirect/r1-fragments/duel.png",
+        "redirect/r1-fragments/flash.png",
+        "redirect/r1-fragments/exit.png",
+        "redirect/r1-fragments/burst.json"
+      ],
+      "status": "attempted",
+      "round_phase": "redirect-1",
+      "artificial": true
+    },
+    {
+      "milestone": "Chapter 5 boss fight",
+      "start": "combat",
+      "actions": "[12,13,14,15] $442=1 $443=36, right 55, left+B 5, up+A 3. $440=200 $45F=0, neutral 18+310.",
+      "result": "Airborne enemy on screen moved X 21 to 17, Y 143 to 134 during input. $8983 fetched twice. After forced defeat actor flags 72, Y 218. First 18 frames missed B71C.",
+      "evidence": [
+        "redirect/r1-fragments/final.py",
+        "redirect/r1-fragments/approach.png",
+        "redirect/r1-fragments/fight.png",
+        "redirect/r1-fragments/kill.png",
+        "redirect/r1-fragments/scene.png",
+        "redirect/r1-fragments/fight.json",
+        "redirect/r1-fragments/kill.json"
+      ],
+      "status": "visited",
+      "round_phase": "redirect-1",
+      "artificial": true
+    },
+    {
+      "milestone": "Chapter 5 chapter-ending handler",
+      "start": "combat",
+      "actions": "[12,13,14,15] $442=1 $443=36 $440=136 $45F=0. Neutral 42, trace neutral 48, neutral 335.",
+      "result": "Delayed window confirms B5C0 and B71C each fetched 14 times. Burst index $D3 advances 2 to 8. At frame 757 actor flags 72, Y 217 and black transition in [2,3,14,15]. See D1 ending for scene itself.",
+      "evidence": [
+        "redirect/r1-fragments/transition.py",
+        "redirect/r1-fragments/handler.png",
+        "redirect/r1-fragments/closing.png",
+        "redirect/r1-fragments/handler.json"
+      ],
+      "status": "visited",
+      "round_phase": "redirect-1",
+      "artificial": true
+    }
+  ]
+}

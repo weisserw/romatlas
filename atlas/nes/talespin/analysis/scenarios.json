@@ -1,0 +1,409 @@
+[
+  {
+    "milestone": "Boot, briefing and first flight",
+    "status": "visited",
+    "base": "emulator.reset",
+    "recipe": "15 idle traced boot, 150 idle, 5 start, 100 idle, 100 idle, 6 start, 120 idle, 5 start, 140 idle (route f641), 4 start, 105 idle (flight f750).",
+    "result": "TaleSpin title, two briefings and flying above mountains.",
+    "evidence": [
+      "pass1/title.png",
+      "pass1/screen.png",
+      "pass1/begin.png",
+      "pass1/route.png",
+      "pass1/flight.png"
+    ],
+    "trace": [
+      {
+        "path": "pass1/boot.json",
+        "frames": 15,
+        "banks": [
+          "{\"prg_banks\":[0,1,14,15]}",
+          "{\"prg_banks\":[12,13,14,15]}",
+          "{\"prg_banks\":[6,7,14,15]}"
+        ],
+        "unique": 578,
+        "new_fetches": 578,
+        "aggregate_dropped": 0
+      }
+    ]
+  },
+  {
+    "milestone": "Stage loading",
+    "status": "visited",
+    "base": "route",
+    "recipe": "6 start traced setup",
+    "result": "Bank 4 loader and fixed engine executed.",
+    "evidence": [
+      "pass1/flight.png"
+    ],
+    "trace": [
+      {
+        "path": "pass1/setup.json",
+        "frames": 6,
+        "banks": [
+          "{\"prg_banks\":[10,11,14,15]}",
+          "{\"prg_banks\":[4,5,14,15]}",
+          "{\"prg_banks\":[6,7,14,15]}",
+          "{\"prg_banks\":[8,9,14,15]}"
+        ],
+        "unique": 689,
+        "new_fetches": 363,
+        "aggregate_dropped": 0
+      }
+    ]
+  },
+  {
+    "milestone": "Movement and pause",
+    "status": "visited",
+    "base": "flight",
+    "recipe": "3 A+right traced flying, 40 B+up, 3 start, 35 idle",
+    "result": "Plane flipped, pause shows life and cargo.",
+    "evidence": [
+      "pass1/reverse.png",
+      "pass1/pause.png"
+    ],
+    "trace": [
+      {
+        "path": "pass1/flying.json",
+        "frames": 3,
+        "banks": [
+          "{\"prg_banks\":[0,1,14,15]}",
+          "{\"prg_banks\":[10,11,14,15]}",
+          "{\"prg_banks\":[12,13,14,15]}",
+          "{\"prg_banks\":[2,3,14,15]}",
+          "{\"prg_banks\":[6,7,14,15]}",
+          "{\"prg_banks\":[8,9,14,15]}"
+        ],
+        "unique": 1713,
+        "new_fetches": 1154,
+        "aggregate_dropped": 0
+      }
+    ]
+  },
+  {
+    "milestone": "Continue",
+    "status": "visited",
+    "base": "flight",
+    "recipe": "RAM $54=04 $4D0=01, 45 idle then 50 idle (option f845).",
+    "result": "Continue selected with three remaining.",
+    "evidence": [
+      "pass1/continue.png",
+      "pass1/option.png"
+    ],
+    "trace": []
+  },
+  {
+    "milestone": "Stage 8",
+    "status": "visited",
+    "base": "option",
+    "recipe": "Set $31,$38,$67 each to 07, 4 start, 80 idle (area7 f929), 3 right+A traced late",
+    "result": "Stage-specific sky and mountain backdrop.",
+    "evidence": [
+      "pass1/area7.png"
+    ],
+    "trace": [
+      {
+        "path": "pass1/late.json",
+        "frames": 3,
+        "banks": [
+          "{\"prg_banks\":[0,1,14,15]}",
+          "{\"prg_banks\":[10,11,14,15]}",
+          "{\"prg_banks\":[12,13,14,15]}",
+          "{\"prg_banks\":[2,3,14,15]}",
+          "{\"prg_banks\":[6,7,14,15]}",
+          "{\"prg_banks\":[8,9,14,15]}"
+        ],
+        "unique": 1602,
+        "new_fetches": 56,
+        "aggregate_dropped": 0
+      }
+    ]
+  },
+  {
+    "milestone": "Stage 4",
+    "status": "visited",
+    "base": "option",
+    "recipe": "Set $31,$38,$67 each to 03, 4 start, 80 idle (area3 f929), 20 left+B, 3 A traced middle",
+    "result": "Haunted mansion, chandelier and columns.",
+    "evidence": [
+      "pass1/area3.png",
+      "pass1/church.png"
+    ],
+    "trace": [
+      {
+        "path": "pass1/middle.json",
+        "frames": 3,
+        "banks": [
+          "{\"prg_banks\":[0,1,14,15]}",
+          "{\"prg_banks\":[10,11,14,15]}",
+          "{\"prg_banks\":[12,13,14,15]}",
+          "{\"prg_banks\":[2,3,14,15]}",
+          "{\"prg_banks\":[4,5,14,15]}",
+          "{\"prg_banks\":[6,7,14,15]}",
+          "{\"prg_banks\":[8,9,14,15]}"
+        ],
+        "unique": 1789,
+        "new_fetches": 241,
+        "aggregate_dropped": 0
+      }
+    ]
+  },
+  {
+    "milestone": "Ending",
+    "status": "visited",
+    "base": "late",
+    "recipe": "After late f932 set $54=02, 4 idle traced win, 110 idle, 4 start, 120 idle, six repetitions of 4 A+start / 25 idle (after f1344), then six more repetitions to f1518. 3 idle traced final. Restore after and repeat last six, then 450 idle and 3 start traced credits.",
+    "result": "Two dialogue sequences, flight animation, THE END f1968. No separate credit roll confirmed.",
+    "evidence": [
+      "pass1/win.png",
+      "pass1/end.png",
+      "pass1/after.png",
+      "pass1/final.png",
+      "pass1/credits.png"
+    ],
+    "trace": [
+      {
+        "path": "pass1/win.json",
+        "frames": 4,
+        "banks": [
+          "{\"prg_banks\":[10,11,14,15]}",
+          "{\"prg_banks\":[6,7,14,15]}"
+        ],
+        "unique": 651,
+        "new_fetches": 25,
+        "aggregate_dropped": 0
+      },
+      {
+        "path": "pass1/final.json",
+        "frames": 3,
+        "banks": [
+          "{\"prg_banks\":[10,11,14,15]}",
+          "{\"prg_banks\":[12,13,14,15]}",
+          "{\"prg_banks\":[6,7,14,15]}"
+        ],
+        "unique": 921,
+        "new_fetches": 171,
+        "aggregate_dropped": 0
+      },
+      {
+        "path": "pass1/credits.json",
+        "frames": 3,
+        "banks": [
+          "{\"prg_banks\":[10,11,14,15]}",
+          "{\"prg_banks\":[12,13,14,15]}",
+          "{\"prg_banks\":[6,7,14,15]}"
+        ],
+        "unique": 1003,
+        "new_fetches": 33,
+        "aggregate_dropped": 0
+      }
+    ]
+  },
+  {
+    "milestone": "Bonus",
+    "status": "visited",
+    "base": "flight",
+    "recipe": "Set $B0=8F, 85 idle, 3 A+right traced bonus, 25 up.",
+    "result": "Stage ID 0F, balloons and timer.",
+    "evidence": [
+      "pass1/bonus.png",
+      "pass1/bonus2.png"
+    ],
+    "trace": [
+      {
+        "path": "pass1/bonus.json",
+        "frames": 3,
+        "banks": [
+          "{\"prg_banks\":[10,11,14,15]}",
+          "{\"prg_banks\":[12,13,14,15]}",
+          "{\"prg_banks\":[2,3,14,15]}",
+          "{\"prg_banks\":[6,7,14,15]}",
+          "{\"prg_banks\":[8,9,14,15]}"
+        ],
+        "unique": 1002,
+        "new_fetches": 42,
+        "aggregate_dropped": 0
+      }
+    ]
+  },
+  {
+    "milestone": "Clear and shop",
+    "status": "visited",
+    "base": "flight",
+    "recipe": "Set $54=02, 155 idle, four repetitions 4 A+start / 25 idle, 245 idle (store f1266). 3 down traced store, 10 A. Restore store, 4 start, 170 idle, 4 start, 45 idle, 4 right traced offer, 6 A, 45 idle.",
+    "result": "Reward count then mechanic shop, cursor changes to extra continue item. Purchase unconfirmed.",
+    "evidence": [
+      "pass1/reward.png",
+      "pass1/shop.png",
+      "pass1/store.png",
+      "pass1/buy.png",
+      "pass1/pay.png",
+      "pass1/offer.png",
+      "pass1/purchase.png"
+    ],
+    "trace": [
+      {
+        "path": "pass1/store.json",
+        "frames": 3,
+        "banks": [
+          "{\"prg_banks\":[4,5,14,15]}",
+          "{\"prg_banks\":[6,7,14,15]}"
+        ],
+        "unique": 242,
+        "new_fetches": 3,
+        "aggregate_dropped": 0
+      },
+      {
+        "path": "pass1/offer.json",
+        "frames": 4,
+        "banks": [
+          "{\"prg_banks\":[10,11,14,15]}",
+          "{\"prg_banks\":[4,5,14,15]}",
+          "{\"prg_banks\":[6,7,14,15]}"
+        ],
+        "unique": 829,
+        "new_fetches": 124,
+        "aggregate_dropped": 0
+      }
+    ]
+  },
+  {
+    "milestone": "High object 128",
+    "status": "attempted",
+    "base": "flight",
+    "recipe": "$4DF=80 $4EF=80 $4FF=C8 $50F=RAM[$FD] $51F=6E $52F=RAM[$FB], 3 A traced enemy128, 65 A+down.",
+    "result": "High handlers advanced state, no complete encounter visible.",
+    "evidence": [
+      "pass1/enemy128.png"
+    ],
+    "trace": [
+      {
+        "path": "pass1/enemy128.json",
+        "frames": 3,
+        "banks": [
+          "{\"prg_banks\":[0,1,14,15]}",
+          "{\"prg_banks\":[10,11,14,15]}",
+          "{\"prg_banks\":[12,13,14,15]}",
+          "{\"prg_banks\":[2,3,14,15]}",
+          "{\"prg_banks\":[6,7,14,15]}",
+          "{\"prg_banks\":[8,9,14,15]}"
+        ],
+        "unique": 1775,
+        "new_fetches": 48,
+        "aggregate_dropped": 0
+      }
+    ]
+  },
+  {
+    "milestone": "High object 135",
+    "status": "attempted",
+    "base": "area7",
+    "recipe": "$4DF=80 $4EF=87 $4FF=C8 $50F=RAM[$FD] $51F=6E $52F=RAM[$FB], 3 A traced enemy135, 65 A+down.",
+    "result": "High handlers advanced state, no complete encounter visible.",
+    "evidence": [
+      "pass1/enemy135.png"
+    ],
+    "trace": [
+      {
+        "path": "pass1/enemy135.json",
+        "frames": 3,
+        "banks": [
+          "{\"prg_banks\":[0,1,14,15]}",
+          "{\"prg_banks\":[10,11,14,15]}",
+          "{\"prg_banks\":[12,13,14,15]}",
+          "{\"prg_banks\":[2,3,14,15]}",
+          "{\"prg_banks\":[6,7,14,15]}",
+          "{\"prg_banks\":[8,9,14,15]}"
+        ],
+        "unique": 1687,
+        "new_fetches": 21,
+        "aggregate_dropped": 0
+      }
+    ]
+  },
+  {
+    "milestone": "First boss trigger",
+    "status": "attempted",
+    "base": "flight",
+    "recipe": "Set $FC=00 $40F=98 $42F=48 $4DF=80 $4EF=41 $4FF=D8 $50F=00 $51F=96 $52F=00 $57F=07 $5AF=80. 4 A traced boss, 40 A+up, 60 A, 3 A+right traced fight.",
+    "result": "Stage 0 final event type 34 template, partial graphic. Slot already retired by f794. Would require matching scroll page, map and graphics.",
+    "evidence": [
+      "pass1/boss.png",
+      "pass1/boss2.png"
+    ],
+    "trace": [
+      {
+        "path": "pass1/boss.json",
+        "frames": 4,
+        "banks": [
+          "{\"prg_banks\":[0,1,14,15]}",
+          "{\"prg_banks\":[10,11,14,15]}",
+          "{\"prg_banks\":[12,13,14,15]}",
+          "{\"prg_banks\":[2,3,14,15]}",
+          "{\"prg_banks\":[6,7,14,15]}",
+          "{\"prg_banks\":[8,9,14,15]}"
+        ],
+        "unique": 1674,
+        "new_fetches": 29,
+        "aggregate_dropped": 0
+      },
+      {
+        "path": "pass1/fight.json",
+        "frames": 3,
+        "banks": [
+          "{\"prg_banks\":[10,11,14,15]}",
+          "{\"prg_banks\":[12,13,14,15]}",
+          "{\"prg_banks\":[2,3,14,15]}",
+          "{\"prg_banks\":[6,7,14,15]}",
+          "{\"prg_banks\":[8,9,14,15]}"
+        ],
+        "unique": 1467,
+        "new_fetches": 88,
+        "aggregate_dropped": 0
+      }
+    ]
+  },
+  {
+    "milestone": "First boss via scene setup, artificial",
+    "status": "visited",
+    "base": "route f641, fresh reset replay without tracing",
+    "recipe": "Save route. Hold start to CPU $DDDC with emulator.run_until, max_operations 220000 timeout_ms 30000, matched after 219197 operations at f659 [8,9,14,15]. Save before. RAM $22=$23=28, $FD=$500=10, $FB=$520=03 hex. Clear traces. 6 idle traced init, 70 idle. Save arrival. 4 A+up traced action, 50 A, 40 A+down. Restore before and reassert start, clear traces. Frame calls max_operations 100000000 timeout_ms 180000. Instruction capacity zero, intentional detail drops.",
+    "result": "Room $28. Camera locked, final template active in slot 15 with behavior $41 state $82, rising enemy and fan of projectiles visible. No boss defeat claimed.",
+    "evidence": [
+      "redirect/r1/review.md",
+      "redirect/r1/boss.py",
+      "redirect/r1/boss.log",
+      "redirect/r1/arrival.png",
+      "redirect/r1/encounter.png",
+      "redirect/r1/attack.png"
+    ],
+    "trace": [
+      {
+        "path": "redirect/r1/init.json",
+        "frames": 6,
+        "banks": [
+          "{\"prg_banks\":[0,1,14,15]}",
+          "{\"prg_banks\":[6,7,14,15]}",
+          "{\"prg_banks\":[8,9,14,15]}"
+        ],
+        "unique": 1057,
+        "new_fetches": 142,
+        "aggregate_dropped": 0
+      },
+      {
+        "path": "redirect/r1/action.json",
+        "frames": 4,
+        "banks": [
+          "{\"prg_banks\":[10,11,14,15]}",
+          "{\"prg_banks\":[12,13,14,15]}",
+          "{\"prg_banks\":[2,3,14,15]}",
+          "{\"prg_banks\":[6,7,14,15]}",
+          "{\"prg_banks\":[8,9,14,15]}"
+        ],
+        "unique": 1302,
+        "new_fetches": 102,
+        "aggregate_dropped": 0
+      }
+    ]
+  }
+]

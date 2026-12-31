@@ -1,0 +1,7 @@
+# Final editorial review · pass-003
+
+Compared the [frozen map and state](manifest.json) with [pass 002](../analysis/round-2/commentary/manifest.json). The 860 existing annotations, including views and evidence, matched exactly. Generated assembly differed only by two Manual headers. Layout and image matched. Carried reviewed source after checking those differences and the [prior audit](../analysis/round-2/commentary/editorial-audit.md). All physical source intervals match the new inventory. All region and unit locations resolve within their original enclosing regions after line changes.
+
+Checked the [reading copy](reading-after.asm) for unexplained stretches, branch conditions and data consumers. The longest instruction groups include repetitive sprite page setters and paired coordinate loads. Checked the room index shift, separate aim sign, dialogue row stride, independent player flags and fixed-bank terrain lookup. Added detail by these paths and inventoried the terrain container. Verified that the old decoder shadows all 64 attribute bytes while the live path counts first and shadows 63. All instruction operands remain identical to the reviewed listing. No new numeric aliases or address-derived symbols. Removed the orphan boundary symbol. Both [exceptions](uncertainties.md) are unlabeled and explicitly uncertain.
+
+No pending readability work. The [audit](audit.json) checks editorial inventory and rebuild fidelity. The two exceptions remain structurally unresolved.

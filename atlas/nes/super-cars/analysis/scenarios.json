@@ -1,0 +1,937 @@
+[
+  {
+    "pass_id": "pass-001",
+    "recipe": "From emulator.start, replay parent chain. Each integer is neutral frames. Each pair is frames and full space-separated port 1 buttons. Object keys are decimal RAM writes before next step. Then continue held input for extra_trace_frames. 50M max operations and 90s per step. Clear traces at each segment group, Instruction capacity zero. Save named snapshots after each group, restore parent before branches. Use buttons arrays on every input. Initial ineffective button/pressed calls normalized to neutral here, original attempts retained in pass1. See NES-01.",
+    "milestones": [
+      {
+        "milestone": "startup",
+        "parent": "reset",
+        "status": "visited",
+        "result": "Boot",
+        "segments": [
+          1
+        ],
+        "extra_trace_frames": 5,
+        "artificial": false,
+        "final_banks": [
+          6,
+          7,
+          14,
+          15
+        ],
+        "new_pc_count": 63,
+        "evidence": [
+          "analysis/pass1/startup.json",
+          "analysis/pass1/startup.png",
+          "analysis/pass1/startup.ram"
+        ]
+      },
+      {
+        "milestone": "title2",
+        "parent": "startup",
+        "status": "visited",
+        "result": "Title",
+        "segments": [
+          290
+        ],
+        "extra_trace_frames": 0,
+        "artificial": false,
+        "final_banks": [
+          0,
+          1,
+          14,
+          15
+        ],
+        "new_pc_count": 0,
+        "evidence": [
+          "analysis/pass1/title2.json",
+          "analysis/pass1/title2.png",
+          "analysis/pass1/title2.ram"
+        ]
+      },
+      {
+        "milestone": "press",
+        "parent": "title2",
+        "status": "attempted",
+        "result": "Start ineffective",
+        "segments": [
+          8,
+          75
+        ],
+        "extra_trace_frames": 3,
+        "artificial": false,
+        "final_banks": [
+          0,
+          1,
+          14,
+          15
+        ],
+        "new_pc_count": 522,
+        "evidence": [
+          "analysis/pass1/press.json",
+          "analysis/pass1/press.png",
+          "analysis/pass1/press.ram"
+        ]
+      },
+      {
+        "milestone": "start",
+        "parent": "press",
+        "status": "attempted",
+        "result": "Held Start ineffective",
+        "segments": [
+          90,
+          35
+        ],
+        "extra_trace_frames": 2,
+        "artificial": false,
+        "final_banks": [
+          0,
+          1,
+          14,
+          15
+        ],
+        "new_pc_count": 217,
+        "evidence": [
+          "analysis/pass1/start.json",
+          "analysis/pass1/start.png",
+          "analysis/pass1/start.ram"
+        ]
+      },
+      {
+        "milestone": "launch",
+        "parent": "start",
+        "status": "attempted",
+        "result": "Retry ineffective",
+        "segments": [
+          8,
+          5,
+          75
+        ],
+        "extra_trace_frames": 2,
+        "artificial": false,
+        "final_banks": [
+          0,
+          1,
+          14,
+          15
+        ],
+        "new_pc_count": 2,
+        "evidence": [
+          "analysis/pass1/launch.json",
+          "analysis/pass1/launch.png",
+          "analysis/pass1/launch.ram"
+        ]
+      },
+      {
+        "milestone": "held",
+        "parent": "launch",
+        "status": "attempted",
+        "result": "Title still active",
+        "segments": [
+          15
+        ],
+        "extra_trace_frames": 2,
+        "artificial": false,
+        "final_banks": [
+          0,
+          1,
+          14,
+          15
+        ],
+        "new_pc_count": 0,
+        "evidence": [
+          "analysis/pass1/held.json",
+          "analysis/pass1/held.png",
+          "analysis/pass1/held.ram"
+        ]
+      },
+      {
+        "milestone": "menu",
+        "parent": "held",
+        "status": "visited",
+        "result": "Code entry",
+        "segments": [
+          [
+            8,
+            "start"
+          ],
+          75
+        ],
+        "extra_trace_frames": 2,
+        "artificial": false,
+        "final_banks": [
+          10,
+          11,
+          14,
+          15
+        ],
+        "new_pc_count": 85,
+        "evidence": [
+          "analysis/pass1/menu.json",
+          "analysis/pass1/menu.png",
+          "analysis/pass1/menu.ram"
+        ]
+      },
+      {
+        "milestone": "hub",
+        "parent": "menu",
+        "status": "visited",
+        "result": "Class 1 main menu",
+        "segments": [
+          [
+            6,
+            "start"
+          ],
+          100
+        ],
+        "extra_trace_frames": 2,
+        "artificial": false,
+        "final_banks": [
+          0,
+          1,
+          14,
+          15
+        ],
+        "new_pc_count": 107,
+        "evidence": [
+          "analysis/pass1/hub.json",
+          "analysis/pass1/hub.png",
+          "analysis/pass1/hub.ram"
+        ]
+      },
+      {
+        "milestone": "move",
+        "parent": "hub",
+        "status": "visited",
+        "result": "Pointer moved",
+        "segments": [
+          [
+            16,
+            "left up"
+          ]
+        ],
+        "extra_trace_frames": 0,
+        "artificial": false,
+        "final_banks": [
+          0,
+          1,
+          14,
+          15
+        ],
+        "new_pc_count": 0,
+        "evidence": [
+          "analysis/pass1/move.json",
+          "analysis/pass1/move.png",
+          "analysis/pass1/move.ram"
+        ]
+      },
+      {
+        "milestone": "track",
+        "parent": "move",
+        "status": "attempted",
+        "result": "Overshot circuit list",
+        "segments": [
+          [
+            51,
+            "left up"
+          ],
+          [
+            11,
+            "left"
+          ]
+        ],
+        "extra_trace_frames": 1,
+        "artificial": false,
+        "final_banks": [
+          0,
+          1,
+          14,
+          15
+        ],
+        "new_pc_count": 14,
+        "evidence": [
+          "analysis/pass1/track.json",
+          "analysis/pass1/track.png",
+          "analysis/pass1/track.ram"
+        ]
+      },
+      {
+        "milestone": "first",
+        "parent": "track",
+        "status": "attempted",
+        "result": "Missed selection",
+        "segments": [
+          [
+            13,
+            "down"
+          ],
+          [
+            5,
+            "a"
+          ]
+        ],
+        "extra_trace_frames": 4,
+        "artificial": false,
+        "final_banks": [
+          0,
+          1,
+          14,
+          15
+        ],
+        "new_pc_count": 0,
+        "evidence": [
+          "analysis/pass1/first.json",
+          "analysis/pass1/first.png",
+          "analysis/pass1/first.ram"
+        ]
+      },
+      {
+        "milestone": "one",
+        "parent": "move",
+        "status": "visited",
+        "result": "Moved above list",
+        "segments": [
+          [
+            22,
+            "left up"
+          ],
+          [
+            15,
+            "left"
+          ],
+          4
+        ],
+        "extra_trace_frames": 0,
+        "artificial": false,
+        "final_banks": [
+          0,
+          1,
+          14,
+          15
+        ],
+        "new_pc_count": 0,
+        "evidence": [
+          "analysis/pass1/one.json",
+          "analysis/pass1/one.png",
+          "analysis/pass1/one.ram"
+        ]
+      },
+      {
+        "milestone": "choose",
+        "parent": "one",
+        "status": "visited",
+        "result": "Track 1 selected by hover",
+        "segments": [
+          [
+            13,
+            "right down"
+          ],
+          [
+            12,
+            "right"
+          ],
+          3
+        ],
+        "extra_trace_frames": 0,
+        "artificial": false,
+        "final_banks": [
+          0,
+          1,
+          14,
+          15
+        ],
+        "new_pc_count": 0,
+        "evidence": [
+          "analysis/pass1/choose.json",
+          "analysis/pass1/choose.png",
+          "analysis/pass1/choose.ram"
+        ]
+      },
+      {
+        "milestone": "race",
+        "parent": "choose",
+        "status": "visited",
+        "result": "Transition into race",
+        "segments": [
+          [
+            4,
+            "a"
+          ]
+        ],
+        "extra_trace_frames": 6,
+        "artificial": false,
+        "final_banks": [
+          0,
+          1,
+          14,
+          15
+        ],
+        "new_pc_count": 932,
+        "evidence": [
+          "analysis/pass1/race.json",
+          "analysis/pass1/race.png",
+          "analysis/pass1/race.ram"
+        ]
+      },
+      {
+        "milestone": "drive",
+        "parent": "race",
+        "status": "visited",
+        "result": "Track 1 active",
+        "segments": [
+          [
+            210,
+            "b"
+          ]
+        ],
+        "extra_trace_frames": 5,
+        "artificial": false,
+        "final_banks": [
+          0,
+          1,
+          14,
+          15
+        ],
+        "new_pc_count": 1594,
+        "evidence": [
+          "analysis/pass1/drive.json",
+          "analysis/pass1/drive.png",
+          "analysis/pass1/drive.ram"
+        ]
+      },
+      {
+        "milestone": "corner",
+        "parent": "drive",
+        "status": "visited",
+        "result": "Player turned with B and right",
+        "segments": [
+          [
+            80,
+            "b"
+          ],
+          [
+            18,
+            "b right"
+          ]
+        ],
+        "extra_trace_frames": 6,
+        "artificial": false,
+        "final_banks": [
+          0,
+          1,
+          14,
+          15
+        ],
+        "new_pc_count": 470,
+        "evidence": [
+          "analysis/pass1/corner.json",
+          "analysis/pass1/corner.png",
+          "analysis/pass1/corner.ram"
+        ]
+      },
+      {
+        "milestone": "pause",
+        "parent": "corner",
+        "status": "visited",
+        "result": "PAUSED",
+        "segments": [
+          [
+            2,
+            "start"
+          ]
+        ],
+        "extra_trace_frames": 3,
+        "artificial": false,
+        "final_banks": [
+          0,
+          1,
+          14,
+          15
+        ],
+        "new_pc_count": 19,
+        "evidence": [
+          "analysis/pass1/pause.json",
+          "analysis/pass1/pause.png",
+          "analysis/pass1/pause.ram"
+        ]
+      },
+      {
+        "milestone": "sales",
+        "parent": "hub",
+        "status": "attempted",
+        "result": "Missed office",
+        "segments": [
+          [
+            49,
+            "right down"
+          ],
+          [
+            6,
+            "a"
+          ],
+          45
+        ],
+        "extra_trace_frames": 3,
+        "artificial": false,
+        "final_banks": [
+          0,
+          1,
+          14,
+          15
+        ],
+        "new_pc_count": 4,
+        "evidence": [
+          "analysis/pass1/sales.json",
+          "analysis/pass1/sales.png",
+          "analysis/pass1/sales.ram"
+        ]
+      },
+      {
+        "milestone": "garage",
+        "parent": "hub",
+        "status": "visited",
+        "result": "Red car specifications",
+        "segments": [
+          [
+            30,
+            "down left"
+          ],
+          [
+            21,
+            "left"
+          ],
+          [
+            6,
+            "a"
+          ],
+          55
+        ],
+        "extra_trace_frames": 3,
+        "artificial": false,
+        "final_banks": [
+          0,
+          1,
+          14,
+          15
+        ],
+        "new_pc_count": 52,
+        "evidence": [
+          "analysis/pass1/garage.json",
+          "analysis/pass1/garage.png",
+          "analysis/pass1/garage.ram"
+        ]
+      },
+      {
+        "milestone": "office",
+        "parent": "hub",
+        "status": "visited",
+        "result": "Sales office prices",
+        "segments": [
+          [
+            20,
+            "right down"
+          ],
+          [
+            16,
+            "right"
+          ],
+          [
+            5,
+            "a"
+          ],
+          50
+        ],
+        "extra_trace_frames": 3,
+        "artificial": false,
+        "final_banks": [
+          0,
+          1,
+          14,
+          15
+        ],
+        "new_pc_count": 130,
+        "evidence": [
+          "analysis/pass1/office.json",
+          "analysis/pass1/office.png",
+          "analysis/pass1/office.ram"
+        ]
+      },
+      {
+        "milestone": "shop",
+        "parent": "hub",
+        "status": "attempted",
+        "result": "Above garage",
+        "segments": [
+          [
+            15,
+            "left down"
+          ],
+          [
+            25,
+            "left"
+          ],
+          [
+            4,
+            "a"
+          ],
+          48
+        ],
+        "extra_trace_frames": 3,
+        "artificial": false,
+        "final_banks": [
+          0,
+          1,
+          14,
+          15
+        ],
+        "new_pc_count": 5,
+        "evidence": [
+          "analysis/pass1/shop.json",
+          "analysis/pass1/shop.png",
+          "analysis/pass1/shop.ram"
+        ]
+      },
+      {
+        "milestone": "service",
+        "parent": "shop",
+        "status": "visited",
+        "result": "Upgrade garage",
+        "segments": [
+          [
+            5,
+            "down"
+          ],
+          [
+            6,
+            "a"
+          ],
+          42
+        ],
+        "extra_trace_frames": 3,
+        "artificial": false,
+        "final_banks": [
+          0,
+          1,
+          14,
+          15
+        ],
+        "new_pc_count": 94,
+        "evidence": [
+          "analysis/pass1/service.json",
+          "analysis/pass1/service.png",
+          "analysis/pass1/service.ram"
+        ]
+      },
+      {
+        "milestone": "fail",
+        "parent": "drive",
+        "status": "visited",
+        "result": "Crash and explosion message",
+        "segments": [
+          {
+            "120": 1
+          },
+          32
+        ],
+        "extra_trace_frames": 4,
+        "artificial": true,
+        "final_banks": [
+          10,
+          11,
+          14,
+          15
+        ],
+        "new_pc_count": 21,
+        "evidence": [
+          "analysis/pass1/fail.json",
+          "analysis/pass1/fail.png",
+          "analysis/pass1/fail.ram"
+        ]
+      },
+      {
+        "milestone": "finish",
+        "parent": "drive",
+        "status": "visited",
+        "result": "Track 1 qualified",
+        "segments": [
+          {
+            "120": 5,
+            "1247": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          },
+          15
+        ],
+        "extra_trace_frames": 4,
+        "artificial": true,
+        "final_banks": [
+          0,
+          1,
+          14,
+          15
+        ],
+        "new_pc_count": 4,
+        "evidence": [
+          "analysis/pass1/finish.json",
+          "analysis/pass1/finish.png",
+          "analysis/pass1/finish.ram"
+        ]
+      },
+      {
+        "milestone": "season",
+        "parent": "finish",
+        "status": "visited",
+        "result": "Class 1 complete with class 2 color code",
+        "segments": [
+          257
+        ],
+        "extra_trace_frames": 4,
+        "artificial": true,
+        "final_banks": [
+          10,
+          11,
+          14,
+          15
+        ],
+        "new_pc_count": 3,
+        "evidence": [
+          "analysis/pass1/season.json",
+          "analysis/pass1/season.png",
+          "analysis/pass1/season.ram"
+        ]
+      },
+      {
+        "milestone": "gold",
+        "parent": "menu",
+        "status": "visited",
+        "result": "Higher class accepted, loading",
+        "segments": [
+          {
+            "512": [
+              85,
+              170,
+              85,
+              85,
+              170,
+              85,
+              170,
+              85,
+              85,
+              255,
+              85,
+              255,
+              85,
+              85,
+              255,
+              85
+            ]
+          },
+          31
+        ],
+        "extra_trace_frames": 4,
+        "artificial": true,
+        "final_banks": [
+          4,
+          5,
+          14,
+          15
+        ],
+        "new_pc_count": 13,
+        "evidence": [
+          "analysis/pass1/gold.json",
+          "analysis/pass1/gold.png",
+          "analysis/pass1/gold.ram"
+        ]
+      },
+      {
+        "milestone": "class3",
+        "parent": "gold",
+        "status": "visited",
+        "result": "Class 3 main menu",
+        "segments": [
+          75
+        ],
+        "extra_trace_frames": 2,
+        "artificial": true,
+        "final_banks": [
+          0,
+          1,
+          14,
+          15
+        ],
+        "new_pc_count": 0,
+        "evidence": [
+          "analysis/pass1/class3.json",
+          "analysis/pass1/class3.png",
+          "analysis/pass1/class3.ram"
+        ]
+      },
+      {
+        "milestone": "ninth",
+        "parent": "class3",
+        "status": "visited",
+        "result": "Track 9 transition",
+        "segments": [
+          {
+            "75": [
+              40,
+              114
+            ]
+          },
+          [
+            3,
+            "a"
+          ]
+        ],
+        "extra_trace_frames": 5,
+        "artificial": true,
+        "final_banks": [
+          2,
+          3,
+          14,
+          15
+        ],
+        "new_pc_count": 18,
+        "evidence": [
+          "analysis/pass1/ninth.json",
+          "analysis/pass1/ninth.png",
+          "analysis/pass1/ninth.ram"
+        ]
+      },
+      {
+        "milestone": "late",
+        "parent": "ninth",
+        "status": "visited",
+        "result": "Track 9 active with denser grid and turned player",
+        "segments": [
+          [
+            260,
+            "b"
+          ],
+          [
+            12,
+            "left b"
+          ]
+        ],
+        "extra_trace_frames": 6,
+        "artificial": true,
+        "final_banks": [
+          0,
+          1,
+          14,
+          15
+        ],
+        "new_pc_count": 129,
+        "evidence": [
+          "analysis/pass1/late.json",
+          "analysis/pass1/late.png",
+          "analysis/pass1/late.ram"
+        ]
+      },
+      {
+        "milestone": "win",
+        "parent": "late",
+        "status": "visited",
+        "result": "Track 9 qualified",
+        "segments": [
+          {
+            "120": 5,
+            "1247": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          },
+          253
+        ],
+        "extra_trace_frames": 6,
+        "artificial": true,
+        "final_banks": [
+          0,
+          1,
+          14,
+          15
+        ],
+        "new_pc_count": 0,
+        "evidence": [
+          "analysis/pass1/win.json",
+          "analysis/pass1/win.png",
+          "analysis/pass1/win.ram"
+        ]
+      },
+      {
+        "milestone": "end",
+        "parent": "win",
+        "status": "visited",
+        "result": "Trophy and game completion message",
+        "segments": [
+          100
+        ],
+        "extra_trace_frames": 4,
+        "artificial": true,
+        "final_banks": [
+          10,
+          11,
+          14,
+          15
+        ],
+        "new_pc_count": 71,
+        "evidence": [
+          "analysis/pass1/end.json",
+          "analysis/pass1/end.png",
+          "analysis/pass1/end.ram"
+        ]
+      },
+      {
+        "milestone": "after",
+        "parent": "end",
+        "status": "visited",
+        "result": "Trophy still visible after Start",
+        "segments": [
+          [
+            8,
+            "start"
+          ],
+          75
+        ],
+        "extra_trace_frames": 2,
+        "artificial": true,
+        "final_banks": [
+          10,
+          11,
+          14,
+          15
+        ],
+        "new_pc_count": 4,
+        "evidence": [
+          "analysis/pass1/after.json",
+          "analysis/pass1/after.png",
+          "analysis/pass1/after.ram"
+        ]
+      },
+      {
+        "milestone": "Bosses, bonus stages, separate credits",
+        "status": "unavailable",
+        "result": "No distinct route identified in manual or season flow. Trophy timer returns to reset via $ADC8.",
+        "evidence": [
+          "analysis/gameplay.md",
+          "analysis/pass1/end.png"
+        ]
+      }
+    ]
+  }
+]

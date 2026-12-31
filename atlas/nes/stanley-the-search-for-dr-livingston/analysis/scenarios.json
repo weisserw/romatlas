@@ -1,0 +1,213 @@
+[
+ {
+  "id": "S-001",
+  "milestone": "Boot, title, diary slides, overworld map",
+  "route": "boot; Start until $03=6",
+  "observed": "Map reached",
+  "evidence": "traces/snap-map.json",
+  "status": "visited",
+  "natural_inputs_only": true
+ },
+ {
+  "id": "S-002",
+  "milestone": "Overworld areas (47 map cells)",
+  "route": "load snap-map; poke $A0/$A1,$07E0/$07E2 to cell, clear $0500-$051F; A; inward movement/jump/attack script",
+  "observed": "47 of 47 requested cells entered; 47 distinct rooms",
+  "evidence": "analysis/tour.json",
+  "status": "visited",
+  "natural_inputs_only": false
+ },
+ {
+  "id": "S-003",
+  "milestone": "All 59 doors",
+  "route": "play snapshot; hold table 0:B513 buttons (or poke $BC for bit-7 conditions); $059B=id; $27=7",
+  "observed": "every id entered its table target area",
+  "evidence": "analysis/scenario-runs.json door_00..door_58; traces/screens/doors.png",
+  "status": "visited",
+  "natural_inputs_only": false
+ },
+ {
+  "id": "S-004",
+  "milestone": "Gate passages",
+  "route": "$0107=event-1; $27=2..5",
+  "observed": "rooms 0B and 08 reached",
+  "evidence": "gate_event_2..5; traces/screens/gates.png",
+  "status": "visited",
+  "natural_inputs_only": false
+ },
+ {
+  "id": "S-005",
+  "milestone": "Rooms without map cell or door (00,1E-21,2C-2E) and 0B",
+  "route": "registers.set A=area, PC=$D1C3 at main-loop wait $DFED",
+  "observed": "All load. 21,2C,2D,2E render garbled and leave to room 0A: likely placeholders",
+  "evidence": "call_area_*; traces/screens/areas.png",
+  "status": "visited",
+  "natural_inputs_only": false
+ },
+ {
+  "id": "S-006",
+  "milestone": "NPC dialog",
+  "route": "stand on NPC (poke $3D/$3E), press B",
+  "observed": "dialogs opened in port, town and hut",
+  "evidence": "talk_port/town/house; traces/screens/p10.png",
+  "status": "visited",
+  "natural_inputs_only": false
+ },
+ {
+  "id": "S-007",
+  "milestone": "Item menu, life stats, password screen",
+  "route": "Start / Select during play",
+  "observed": "all shown; a wrong password is rejected",
+  "evidence": "item_menu,password_menu,password_wrong; traces/screens/menus.png",
+  "status": "visited",
+  "natural_inputs_only": false
+ },
+ {
+  "id": "S-008",
+  "milestone": "Death by enemy contact",
+  "route": "$057E=1, walk into enemy",
+  "observed": "life lost, returned to map",
+  "evidence": "death_by_contact",
+  "status": "visited",
+  "natural_inputs_only": false
+ },
+ {
+  "id": "S-009",
+  "milestone": "Continue screen",
+  "route": "$057B=1; $27=6; A or wait",
+  "observed": "A returns to map with 3 lives; timeout restarts the game",
+  "evidence": "continue_accept,continue_timeout; traces/screens/menus.png",
+  "status": "visited",
+  "natural_inputs_only": false
+ },
+ {
+  "id": "S-010",
+  "milestone": "Rooms with dedicated music / large unique enemies (suspected bosses)",
+  "route": "areas of tiles b5,52,a3,92 and doors to 39/3A/3B",
+  "observed": "enemy types 51,53,57,59 present and exercised; \"boss\" status inferred from appearance and room music, none was defeated by play",
+  "evidence": "analysis/tour.json, door_23; traces/screens/t_52.png,t_a3.png",
+  "status": "visited",
+  "natural_inputs_only": false
+ },
+ {
+  "id": "S-011",
+  "milestone": "Boss defeats by combat",
+  "route": "analysis/redirect/r1-a1/boss2.py: enemy health set to 1 or 8, player health and invulnerability held, player placed beside the enemy, then real B attacks",
+  "observed": "Alnuk (golden fist), Mortuk (gem stone, mortuksDefeated 0 to 1), the Gut and the skull mound (machete) changed to their death types and vanished. Full-health fights and unaided play not tested.",
+  "evidence": "analysis/redirect/r1-a1/boss.json; traces/screens/r1a1_*.png",
+  "status": "visited",
+  "natural_inputs_only": false,
+  "history": {
+   "observed": "Not performed: needs long fights; damage and defeat code is classified statically",
+   "status": "deferred: no expected byte gain"
+  }
+ },
+ {
+  "id": "S-012",
+  "milestone": "Stone heads floor (room 1A -> 1B)",
+  "route": "door 58; $8A=$40; $27=9",
+  "observed": "head sinks, player falls into room 1B; natural trigger is four landings (F:E40F-E434)",
+  "evidence": "event9_heads_floor; traces/screens/p11.png",
+  "status": "visited",
+  "natural_inputs_only": false
+ },
+ {
+  "id": "S-013",
+  "milestone": "Four-flag temple door",
+  "route": "$04B5-$04B8=1; $27=$0A",
+  "observed": "door opens",
+  "evidence": "eventA_four_flags",
+  "status": "visited",
+  "natural_inputs_only": false
+ },
+ {
+  "id": "S-014",
+  "milestone": "Final enemy 5A sets $AD",
+  "route": "room 3B; $04B4=2,$04B9-BB=1; spawn type 5A",
+  "observed": "$AD=1 after 8 frames",
+  "evidence": "enemy5A_forced",
+  "status": "visited",
+  "natural_inputs_only": false
+ },
+ {
+  "id": "S-015",
+  "milestone": "Final quake to ending",
+  "route": "room 3B; $AD=1; $27=$0B; enemies cleared, health held",
+  "observed": "$AC counts to 100, ending slides start",
+  "evidence": "eventB_quake_to_ending; traces/screens/p12.png",
+  "status": "visited",
+  "natural_inputs_only": false
+ },
+ {
+  "id": "S-016",
+  "milestone": "Ending, credits, THE END, return to title",
+  "route": "$27=$0D",
+  "observed": "slides 8-15 then title and new game",
+  "evidence": "ending; traces/screens/ending.png",
+  "status": "visited",
+  "natural_inputs_only": false
+ },
+ {
+  "id": "S-017",
+  "milestone": "Ending by password",
+  "route": "start cell A; Select; type digits 00 01 07 0B 0C 0D 08 01; Start",
+  "observed": "ending slides 8-14 ran",
+  "evidence": "ending_password_natural; traces/screens/ending_pw.png",
+  "status": "visited",
+  "natural_inputs_only": true
+ },
+ {
+  "id": "S-018",
+  "milestone": "Normal-play completion from start to finish",
+  "route": "-",
+  "observed": "Not performed; each stage was reached separately with patches",
+  "evidence": "-",
+  "status": "deferred: long manual play, no expected byte gain",
+  "natural_inputs_only": false
+ },
+ {
+  "id": "S-019",
+  "milestone": "Passwords for all seven checkpoints",
+  "route": "Select; write valid digits to passwordEntry; Start (l006.py)",
+  "observed": "all seven accepted and led to the map at the right cell",
+  "evidence": "analysis/redirect/r1-a1/l006.json",
+  "status": "visited",
+  "natural_inputs_only": false
+ },
+ {
+  "id": "S-020",
+  "milestone": "Keeper opens the kelka gate for the Cranis power, then gate passage",
+  "route": "cell 71; inventory $20 = 1; stand at the keeper (l009.py, l008.py)",
+  "observed": "gate slides, passage to room $0B works",
+  "evidence": "analysis/redirect/r1-a1/l008.json, l009.json",
+  "status": "visited",
+  "natural_inputs_only": false
+ },
+ {
+  "id": "S-021",
+  "milestone": "Cranis power dropped by the skull mound",
+  "route": "after the skull mound defeat hold Down on the drop",
+  "observed": "item $20 collected, dialog $27",
+  "evidence": "analysis/redirect/r1-a1/boss.json",
+  "status": "visited",
+  "natural_inputs_only": false
+ },
+ {
+  "id": "S-022",
+  "milestone": "Item $23 in room $37",
+  "route": "cell 60, door 19, Down on the pickup (l013.py)",
+  "observed": "count 0 to 2, no dialog",
+  "evidence": "analysis/redirect/r1-a1/l013.json",
+  "status": "visited",
+  "natural_inputs_only": false
+ },
+ {
+  "id": "S-023",
+  "milestone": "Hooded thief defeat",
+  "route": "machete with the same recipe",
+  "observed": "24 attempts did not hit; cause not investigated",
+  "evidence": "analysis/redirect/r1-a1/boss.json",
+  "status": "attempted",
+  "natural_inputs_only": false
+ }
+]

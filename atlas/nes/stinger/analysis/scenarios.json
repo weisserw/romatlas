@@ -1,0 +1,180 @@
+[
+  {
+    "milestone": "Normal startup to first stage",
+    "status": "visited",
+    "route": "Cold emulator.start. Numbers are frame counts (max_operations 9000000, timeout_ms 60000 each). Each token replaces all buttons, bare number releases everything. @name is a trace sample ending at named file, # is a session snapshot after step. 150 3Start 130 2Start 90 150 200B+Right 3Start 50#intro 90 150 250#g 130#h 280#j 280#k 2B@trial 50A+B+Up 3B+Down@play 140B 3A+Right@wave#wave 115B+Up 3A+B+Right@stage1#first 170A+B 3B+Down@stage1b",
+    "result": "Title to one player via Start, intro, first stage card at 1678, stage active by 2156, horizontal play with heart, movement, incoming fire. Additional Start at 725 did not immediately skip intro. All later branches reassert buttons, use internal RAM byte writes in hex, clear traces before every sample (see r1/trace.py), and use UxROM [2Y,2Y+1,14,15] per fetch in linked contexts. j/first stopped in [10,11,14,15].",
+    "evidence": [
+      "r1/title.png",
+      "r1/start.png",
+      "r1/a.png",
+      "r1/b.png",
+      "r1/c.png",
+      "r1/d.png",
+      "r1/e.png",
+      "r1/f.png",
+      "r1/g.png",
+      "r1/h.png",
+      "r1/j.png",
+      "r1/k.png",
+      "r1/trial.png",
+      "r1/trial.json",
+      "r1/play.png",
+      "r1/play.json",
+      "r1/wave.png",
+      "r1/wave.json",
+      "r1/stage1.png",
+      "r1/stage1.json",
+      "r1/stage1b.png",
+      "r1/stage1b.json"
+    ]
+  },
+  {
+    "milestone": "Stage 2",
+    "status": "visited",
+    "route": "Restore j. DD=01 DE=02 E9=01 EA=00. 115 58B+Right 3A+B+Up@s2#s2 46A+B+Left 3B+Down@s2b",
+    "result": "Underwater vertical play, EC=02 and changed player position. Artificial.",
+    "evidence": [
+      "r1/s2.png",
+      "r1/s2.json",
+      "r1/s2b.png",
+      "r1/s2b.json"
+    ]
+  },
+  {
+    "milestone": "Stage 3",
+    "status": "visited",
+    "route": "Restore j. DD=02 DE=03 E9=01 EA=00. 115 58B+Right 3A+B+Up@s3#s3 46A+B+Left 3B+Down@s3b",
+    "result": "Desert pyramids horizontal play, EC=02 and changed player position. Artificial.",
+    "evidence": [
+      "r1/s3.png",
+      "r1/s3.json",
+      "r1/s3b.png",
+      "r1/s3b.json"
+    ]
+  },
+  {
+    "milestone": "Stage 4",
+    "status": "visited",
+    "route": "Restore j. DD=03 DE=04 E9=01 EA=00. 115 58B+Right 3A+B+Up@s4#s4 46A+B+Left 3B+Down@s4b",
+    "result": "Ice vertical play, EC=02 and changed player position. Artificial.",
+    "evidence": [
+      "r1/s4.png",
+      "r1/s4.json",
+      "r1/s4b.png",
+      "r1/s4b.json"
+    ]
+  },
+  {
+    "milestone": "Stage 5",
+    "status": "visited",
+    "route": "Restore j. DD=04 DE=05 E9=01 EA=00. 115 58B+Right 3A+B+Up@s5#s5 46A+B+Left 3B+Down@s5b",
+    "result": "Volcanic vertical play, EC=02 and changed player position. Artificial.",
+    "evidence": [
+      "r1/s5.png",
+      "r1/s5.json",
+      "r1/s5b.png",
+      "r1/s5b.json"
+    ]
+  },
+  {
+    "milestone": "Stage 6",
+    "status": "visited",
+    "route": "Restore j. DD=05 DE=06 E9=01 EA=00. 115 58B+Right 3A+B+Up@s6#s6 46A+B+Left 3B+Down@s6b",
+    "result": "Fortifications vertical play, EC=02 and changed player position. Artificial.",
+    "evidence": [
+      "r1/s6.png",
+      "r1/s6.json",
+      "r1/s6b.png",
+      "r1/s6b.json"
+    ]
+  },
+  {
+    "milestone": "Stage 7",
+    "status": "visited",
+    "route": "Restore j. DD=06 DE=07 E9=01 EA=00. 115 58B+Right 3A+B+Up@s7#s7 46A+B+Left 3B+Down@s7b",
+    "result": "Space horizontal play, EC=02 and changed player position. Artificial.",
+    "evidence": [
+      "r1/s7.png",
+      "r1/s7.json",
+      "r1/s7b.png",
+      "r1/s7b.json"
+    ]
+  },
+  {
+    "milestone": "First boss",
+    "status": "visited",
+    "route": "Restore first. 2B=01 56=FF. 240A+B. 56=FF. 145B 3Up+B@watermelon",
+    "result": "Watermelon and projectiles. Artificial, boss phase 4.",
+    "evidence": [
+      "r1/watermelon.png",
+      "r1/watermelon.json"
+    ]
+  },
+  {
+    "milestone": "Final boss",
+    "status": "visited",
+    "route": "Restore s7. 2B=01 56=FF. 2B@bossEntry 110B 2B+Up@boss#boss 130A+B 3B+Left@boss2#b2. 56=FF. 159A+B 3B+Left@boss3#b3 150B 3A+B@boss4#b4",
+    "result": "Boss wipe to phase 4, moving segmented serpent. No claim of defeat. Artificial.",
+    "evidence": [
+      "r1/bossEntry.png",
+      "r1/bossEntry.json",
+      "r1/boss.png",
+      "r1/boss.json",
+      "r1/boss2.png",
+      "r1/boss2.json",
+      "r1/boss3.png",
+      "r1/boss3.json",
+      "r1/boss4.png",
+      "r1/boss4.json"
+    ]
+  },
+  {
+    "milestone": "Rescue and loop",
+    "status": "visited",
+    "route": "Restore s7. EC=03 ED=00. 3@clear7 128 3Right@ending#end 220 3@credits 3A+B@creditB 35 3B@loop",
+    "result": "Artificial clear. Rescue message, A+B exit to next cycle, displayed Stage 8. Sample named credits still shows rescue text.",
+    "evidence": [
+      "r1/clear7.png",
+      "r1/clear7.json",
+      "r1/ending.png",
+      "r1/ending.json",
+      "r1/credits.png",
+      "r1/credits.json",
+      "r1/creditB.png",
+      "r1/creditB.json",
+      "r1/loop.png",
+      "r1/loop.json"
+    ]
+  },
+  {
+    "milestone": "Staff roll",
+    "status": "visited",
+    "route": "Restore end. E9=01 EA=00. 135 3@scroll 200 3@scroll2",
+    "result": "Artificial timer shortcut, staff scroll begins.",
+    "evidence": [
+      "r1/scroll.png",
+      "r1/scroll.json",
+      "r1/scroll2.png",
+      "r1/scroll2.json"
+    ]
+  },
+  {
+    "milestone": "Game over and continue",
+    "status": "visited",
+    "route": "Restore first. 38=00. 3@noShips 93 3Start@gameover 2 2Start 97 3@terminal 165 3@gameOverCard 190 2Start@after",
+    "result": "Artificial. Paused then released and resumed, zero rest card, GAME OVER, CONTINUE YES NO. Start resets lives to 03 and EC to 01.",
+    "evidence": [
+      "r1/noShips.png",
+      "r1/noShips.json",
+      "r1/gameover.png",
+      "r1/gameover.json",
+      "r1/terminal.png",
+      "r1/terminal.json",
+      "r1/gameOverCard.png",
+      "r1/gameOverCard.json",
+      "r1/after.png",
+      "r1/after.json"
+    ]
+  }
+]

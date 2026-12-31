@@ -1,0 +1,533 @@
+[
+  {
+    "pass_id": "pass-001",
+    "milestone": "Title and tier menu",
+    "status": "visited",
+    "artificial": false,
+    "start": "cold",
+    "frames_and_patches": [
+      4,
+      -1504,
+      "3 start",
+      7
+    ],
+    "result": "Start opens quarter-final, semi-final and final menu. Complete port 1 button arrays. Positive counts are traced frames, negative are absolute untraced frames. Bare counts release buttons. Arrays are RAM address plus bytes in decimal. Each step max 100000000 CPU ticks and 120000 ms. Restore named .snapshot with fresh trace, reassert buttons. Logs show effective PRG slots, exact frame and PC. Coverage JSON stores unique ROM opcode and byte counts.",
+    "evidence": [
+      "d1/menu.png",
+      "d1/menu.snapshot",
+      "d1/rpc.py",
+      "d1/replay.py",
+      "d1/route.log",
+      "d1/coverage.json"
+    ]
+  },
+  {
+    "pass_id": "pass-001",
+    "milestone": "Solo quarter-final through first board",
+    "status": "visited",
+    "artificial": false,
+    "start": "menu",
+    "frames_and_patches": [
+      "2 a",
+      6,
+      -40,
+      5,
+      -60,
+      4,
+      "2 a",
+      4,
+      -78,
+      4,
+      "2 right",
+      2,
+      "2 a",
+      3,
+      -80,
+      3,
+      "2 a",
+      3,
+      "2 a",
+      3,
+      "2 a",
+      3,
+      "2 a",
+      3,
+      "2 a",
+      3,
+      -90,
+      3,
+      "2 up",
+      3,
+      "2 left",
+      3,
+      "2 down",
+      3,
+      "2 down",
+      3,
+      "2 a",
+      4,
+      -95,
+      3,
+      "2 a",
+      5,
+      -150,
+      4,
+      "2 right",
+      4,
+      "2 a",
+      5,
+      -180,
+      4,
+      -440,
+      4,
+      -600,
+      3,
+      -165,
+      3,
+      "3 a",
+      4,
+      -175,
+      3
+    ],
+    "result": "Chose 1, no computer, AAAAA, END, continued through face selection, category reveal, 200\u20131000 grid and category redraw offer. Snapshot at frame 3815, first clue selector $C7EE state 1 before rendering settles.",
+    "evidence": [
+      "d1/pick.snapshot",
+      "d1/base.json",
+      "d1/replay.py",
+      "d1/route.log"
+    ]
+  },
+  {
+    "pass_id": "pass-001",
+    "milestone": "Clue, buzzer and response keyboard",
+    "status": "visited",
+    "artificial": false,
+    "start": "pick",
+    "frames_and_patches": [
+      "2 right",
+      3,
+      "2 a",
+      6,
+      -165,
+      3,
+      -105,
+      "4 a",
+      8,
+      -164,
+      "3 a",
+      8,
+      -108,
+      "2 a",
+      3,
+      -175,
+      "2 a",
+      4
+    ],
+    "result": "Right then A selected Proverbs 200, timed A rang in. Typed A on response keyboard.",
+    "evidence": [
+      "d1/prompt.png",
+      "d1/answer.png",
+      "d1/clue.json",
+      "d1/finish.log",
+      "d1/finish.py"
+    ]
+  },
+  {
+    "pass_id": "pass-001",
+    "milestone": "Semi-final menu",
+    "status": "visited",
+    "artificial": false,
+    "start": "menu",
+    "frames_and_patches": [
+      "2 down",
+      2,
+      "2 a",
+      3,
+      -85,
+      3
+    ],
+    "result": "Player count limited to three. Password entry beyond this point untested.",
+    "evidence": [
+      "d1/semis.png",
+      "d1/semis.json",
+      "d1/champion.log"
+    ]
+  },
+  {
+    "pass_id": "pass-001",
+    "milestone": "Double Jeopardy transition",
+    "status": "visited",
+    "artificial": true,
+    "start": "pick",
+    "frames_and_patches": [
+      [
+        1128,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31
+      ],
+      [
+        812,
+        66,
+        203
+      ],
+      [
+        1482,
+        32,
+        49,
+        48,
+        48,
+        48
+      ],
+      4,
+      [
+        1551,
+        8
+      ],
+      4,
+      -50,
+      3
+    ],
+    "result": "Exhausted board through $CB42 callback and $D025, advanced scene step to $D32F. Double grid initialized.",
+    "evidence": [
+      "d1/doubleCategories.png",
+      "d1/double.snapshot",
+      "d1/late.py",
+      "d1/late.log",
+      "d1/double.json"
+    ]
+  },
+  {
+    "pass_id": "pass-001",
+    "milestone": "Double grid and choice",
+    "status": "visited",
+    "artificial": true,
+    "start": "double",
+    "frames_and_patches": [
+      [
+        1551,
+        13
+      ],
+      3,
+      -100,
+      3,
+      [
+        1551,
+        2
+      ],
+      3,
+      [
+        812,
+        238,
+        199
+      ],
+      [
+        1102,
+        0
+      ],
+      4,
+      -120,
+      "2 right",
+      3,
+      "2 a",
+      5
+    ],
+    "result": "500\u20132500 visible at second grid. Accelerated callback to board entry before Right and A. Speech executed, Presidents label visible amid partially rendered tiles. No complete second clue claimed. Initial -60 variant interrupted during input, repeated from snapshot with more settling time.",
+    "evidence": [
+      "d1/advanced.log",
+      "d1/doubleGrid.png",
+      "d1/champion.py",
+      "d1/champion.log",
+      "d1/doubleBoard.json",
+      "d1/twoBoard.png"
+    ]
+  },
+  {
+    "pass_id": "pass-001",
+    "milestone": "Final category setup",
+    "status": "visited",
+    "artificial": true,
+    "start": "pick",
+    "frames_and_patches": [
+      [
+        1128,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31
+      ],
+      [
+        812,
+        66,
+        203
+      ],
+      [
+        1482,
+        32,
+        49,
+        48,
+        48,
+        48
+      ],
+      [
+        1103,
+        1
+      ],
+      4,
+      [
+        1551,
+        8
+      ],
+      4,
+      -55,
+      3
+    ],
+    "result": "With $044F initially 1, board check enters Final ($044F=2). Quiz reader active with pair five switched in.",
+    "evidence": [
+      "d1/final.snapshot",
+      "d1/final.json",
+      "d1/late.log"
+    ]
+  },
+  {
+    "pass_id": "pass-001",
+    "milestone": "Final wager",
+    "status": "visited",
+    "artificial": true,
+    "start": "final",
+    "frames_and_patches": [
+      -145,
+      "3 a",
+      4,
+      "3 right",
+      3,
+      "2 a",
+      3
+    ],
+    "result": "Wager screen and 1000 player balance.",
+    "evidence": [
+      "d1/wager.png",
+      "d1/bet.snapshot",
+      "d1/bet.json",
+      "d1/results.log"
+    ]
+  },
+  {
+    "pass_id": "pass-001",
+    "milestone": "Wager adjustment",
+    "status": "visited",
+    "artificial": true,
+    "start": "bet",
+    "frames_and_patches": [
+      "3 up",
+      4,
+      "3 a",
+      6
+    ],
+    "result": "Displayed wager changed to 100. Final answer scoring untested.",
+    "evidence": [
+      "d1/wagerInput.png",
+      "d1/betInput.json",
+      "d1/finish.log"
+    ]
+  },
+  {
+    "pass_id": "pass-001",
+    "milestone": "Zero balance branch",
+    "status": "visited",
+    "artificial": true,
+    "start": "pick",
+    "frames_and_patches": [
+      [
+        1128,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31
+      ],
+      [
+        812,
+        66,
+        203
+      ],
+      [
+        1103,
+        1
+      ],
+      4,
+      [
+        1551,
+        8
+      ],
+      4,
+      -65,
+      3
+    ],
+    "result": "No eligible player, $044E=12.",
+    "evidence": [
+      "d1/lose.snapshot",
+      "d1/lose.json",
+      "d1/late.log"
+    ]
+  },
+  {
+    "pass_id": "pass-001",
+    "milestone": "Final cancellation",
+    "status": "visited",
+    "artificial": true,
+    "start": "lose",
+    "frames_and_patches": [
+      -100,
+      3
+    ],
+    "result": "No points message skips Final.",
+    "evidence": [
+      "d1/terminal.png",
+      "d1/terminalState.snapshot",
+      "d1/terminalState.json",
+      "d1/results.log"
+    ]
+  },
+  {
+    "pass_id": "pass-001",
+    "milestone": "Winner code and restart",
+    "status": "visited",
+    "artificial": true,
+    "start": "terminalState",
+    "frames_and_patches": [
+      [
+        1551,
+        5
+      ],
+      5,
+      -40,
+      3,
+      [
+        1162,
+        1
+      ],
+      [
+        1551,
+        8
+      ],
+      4,
+      -10,
+      3,
+      [
+        1551,
+        255
+      ],
+      "2 start",
+      3
+    ],
+    "result": "Advanced $D40C into result phase then set award flags. Winner code text appears. Start returned to reset path. Code validity untested.",
+    "evidence": [
+      "d1/winner.png",
+      "d1/end.json",
+      "d1/finish.py",
+      "d1/finish.log"
+    ]
+  },
+  {
+    "pass_id": "pass-001",
+    "milestone": "Championship prize",
+    "status": "visited",
+    "artificial": true,
+    "start": "terminalState",
+    "frames_and_patches": [
+      [
+        1960,
+        2
+      ],
+      [
+        1482,
+        32,
+        49,
+        48,
+        48,
+        48
+      ],
+      [
+        1551,
+        5
+      ],
+      5,
+      -40,
+      3,
+      [
+        1162,
+        1
+      ],
+      [
+        1551,
+        8
+      ],
+      5,
+      -20,
+      3
+    ],
+    "result": "Tier two award branch displayed CHAMP and $250000. No continuous win or credits inferred.",
+    "evidence": [
+      "d1/champion.png",
+      "d1/champion.json",
+      "d1/champion.py",
+      "d1/champion.log"
+    ]
+  },
+  {
+    "pass_id": "pass-001",
+    "milestone": "Boss fights",
+    "status": "unavailable",
+    "artificial": false,
+    "start": "none",
+    "frames_and_patches": [],
+    "result": "Quiz format. No boss mechanic identified.",
+    "evidence": [
+      "d1/champion.png"
+    ]
+  },
+  {
+    "pass_id": "r1-returns",
+    "milestone": "Memorial screen $23 and timed restart branch",
+    "status": "visited",
+    "artificial": true,
+    "start": "d1/menu.snapshot then first 16 menu segments in d1/replay.py without trace, save clean at 1815",
+    "frames_and_patches": [
+      [
+        1969,
+        1
+      ],
+      4,
+      -20,
+      "-2 start",
+      -4,
+      [
+        1551,
+        16,
+        0
+      ],
+      5
+    ],
+    "prg_banks": [
+      12,
+      13,
+      14,
+      15
+    ],
+    "result": "Memorial visible. Start left $AD7F installed. Forced timer equality led to restart via $AD89, $C000 and $C0F4. Clean snapshot restored. Ordinary unlock and elapsed time unverified.",
+    "evidence": [
+      "redirect/r1-returns/review.md",
+      "redirect/r1-returns/screen.png",
+      "redirect/r1-returns/sequence.log",
+      "redirect/r1-returns/branch.py",
+      "redirect/r1-returns/branch.log"
+    ]
+  }
+]

@@ -1,0 +1,220 @@
+[
+  {
+    "milestone": "Pass 1 replay key",
+    "status": "visited",
+    "route": "r1/api.py go, port 1, emulator.input buttons replaces all prior buttons. Decimal frames.buttons, missing suffix releases all, s Start, t Select, ab and lrud. max_operations 100000000, timeout_ms 60000 per step. Brackets trace Instruction with capacity 0, outside run untraced. Restart or import clean q2/q3, clear traces before alternatives, reassert inputs every step. $RAM=hex bytes means emulator.memory.write internal RAM and artificial from then on. Reset slots 0/1/14/15, q2 and q3 12/13/14/15. No register edits.",
+    "result": "r1/*.json tuples are physical offset, CPU PC, low slot bank b for [b,b+1,14,15]. Paired b captures include earlier sample from same branch. Unique starts and incremental gains use checklist order. Captures named after samples, intermediate suffix a, including local .ram and .png. Replay recipes take precedence over exploratory scripts.",
+    "evidence": [
+      "r1/api.py",
+      "r1/sample.py",
+      "r1/quick.py",
+      "r1/branch.py",
+      "r1/late.py",
+      "r1/extra.py",
+      "r1/terminal.py",
+      "r1/door.py"
+    ]
+  },
+  {
+    "milestone": "Reset, copyright, controller mode and title",
+    "status": "visited",
+    "route": "Power on [24] 296 => title [8.s 25]. Separate quick.py route from power on 320 10.s 60 => q0, 60 => q1, 30.a 30.br => q2, 10.s 90 => q3, 60.ra 60.bu => q4, 80.la => q5.",
+    "result": "r1/q2.snap is clean at frame 510. r1/q3.snap is clean gameplay at 610. q3..q5 show glove and enemies. Start alone at frame 320 did not begin normal play.",
+    "evidence": [
+      "r1/reset.json",
+      "r1/start.json",
+      "r1/reset.png",
+      "r1/start.png"
+    ],
+    "starts": 609,
+    "new_starts": 609
+  },
+  {
+    "milestone": "Level 1, ball and enemies",
+    "status": "visited",
+    "route": "q2 [9.s 9] 48 22.b 30.ra 16.l 22.ub 8 20.a [7.rd 5.a]",
+    "result": "Natural room ID 1, ball in flight and broken tile. File suffix 0 means no patch.",
+    "evidence": [
+      "r1/room0.json",
+      "r1/room0b.json",
+      "r1/room0.png",
+      "r1/room0b.png"
+    ],
+    "starts": 2676,
+    "new_starts": 2446
+  },
+  {
+    "milestone": "Level 2 grey brick arena and star",
+    "status": "visited",
+    "route": "q2 $AD=38 [5.s 4] 48 22.b 30.ra 16.l 22.ub 8 20.a [3.rd 2.a]",
+    "result": "Screen and ball motion with different actors, RAM $AE:AF=8825. Boss-like encounter identification tentative for room 150.",
+    "evidence": [
+      "r1/room56.json",
+      "r1/room56b.json",
+      "r1/room56.png",
+      "r1/room56b.png"
+    ],
+    "starts": 2593,
+    "new_starts": 522
+  },
+  {
+    "milestone": "Level 3 copper maze",
+    "status": "visited",
+    "route": "q2 $AD=75 [5.s 4] 48 22.b 30.ra 16.l 22.ub 8 20.a [3.rd 2.a]",
+    "result": "Screen and ball motion with different actors, RAM $AE:AF=8be0. Boss-like encounter identification tentative for room 150.",
+    "evidence": [
+      "r1/room117.json",
+      "r1/room117b.json",
+      "r1/room117.png",
+      "r1/room117b.png"
+    ],
+    "starts": 2476,
+    "new_starts": 72
+  },
+  {
+    "milestone": "Level 4 blue chamber",
+    "status": "visited",
+    "route": "q2 $AD=AC [5.s 4] 48 22.b 30.ra 16.l 22.ub 8 20.a [3.rd 2.a]",
+    "result": "Screen and ball motion with different actors, RAM $AE:AF=8edb. Boss-like encounter identification tentative for room 150.",
+    "evidence": [
+      "r1/room172.json",
+      "r1/room172b.json",
+      "r1/room172.png",
+      "r1/room172b.png"
+    ],
+    "starts": 2553,
+    "new_starts": 171
+  },
+  {
+    "milestone": "Level 3 final exit chamber, actor $3B and FF destination",
+    "status": "visited",
+    "route": "q2 $AD=96 [5.s 4] 48 22.b 30.ra 16.l 22.ub 8 20.a [3.rd 2.a]",
+    "result": "Screen and ball motion with different actors, RAM $AE:AF=8dae. Boss-like encounter identification tentative for room 150.",
+    "evidence": [
+      "r1/room150.json",
+      "r1/room150b.json",
+      "r1/room150.png",
+      "r1/room150b.png"
+    ],
+    "starts": 2555,
+    "new_starts": 47
+  },
+  {
+    "milestone": "Special chamber",
+    "status": "visited",
+    "route": "q2 $54=01 $B4=0A,85 [9.s] 28 24.a 15.rb 27 20.ub 29.r [6.a]",
+    "result": "Room 0 trailer selects $C43A path to $8EE9. Dark chamber with single blue target.",
+    "evidence": [
+      "r1/bonus.json",
+      "r1/bonusb.json",
+      "r1/bonus.png",
+      "r1/bonusb.png"
+    ],
+    "starts": 2366,
+    "new_starts": 282
+  },
+  {
+    "milestone": "Exit attempt",
+    "status": "attempted",
+    "route": "q3 $07E3=80,80,80,80,80 [10.tr] 28 24.a 15.rb 27 20.ub 29.r [6.a]",
+    "result": "Room ID stayed 1, direction state $51 still 0 at ten frames.",
+    "evidence": [
+      "r1/move.json",
+      "r1/moveb.json",
+      "r1/move.png",
+      "r1/moveb.png"
+    ],
+    "starts": 2077,
+    "new_starts": 203
+  },
+  {
+    "milestone": "Door transition",
+    "status": "visited",
+    "route": "q3 $07E3=80,80,80,80,80 43.tr [14.tr] 45 26.a 28.lb",
+    "result": "Longer edge travel succeeded. ID 2, $851C loaded, see r1/doorb.png.",
+    "evidence": [
+      "r1/door.json",
+      "r1/door.png"
+    ],
+    "starts": 964,
+    "new_starts": 28
+  },
+  {
+    "milestone": "Escape narrative",
+    "status": "visited",
+    "route": "q2 $AD=FF [9.s 9]. Independent retry q2 $AD=FF 5.s 65 [6.s 8] 65 5.s 40 6.a",
+    "result": "Story text appears. Early Start did not skip the timed screen, see r1/finalb.png.",
+    "evidence": [
+      "r1/room255.json",
+      "r1/final.json",
+      "r1/room255.png",
+      "r1/final.png"
+    ],
+    "starts": 727,
+    "new_starts": 249
+  },
+  {
+    "milestone": "Ending",
+    "status": "visited",
+    "route": "q2 $AD=FF 5.s 65 $B7=00 $00=FE [12] 28 24.a 15.rb 27 20.ub 29.r [6.a]",
+    "result": "Accelerated $E369 wrap and countdown reached ship animation with FAR OUT! No claim about credits or natural completion.",
+    "evidence": [
+      "r1/end.json",
+      "r1/endb.json",
+      "r1/end.png",
+      "r1/endb.png"
+    ],
+    "starts": 1153,
+    "new_starts": 183
+  },
+  {
+    "milestone": "Game over and scores",
+    "status": "visited",
+    "route": "q2 $A4=00 5.s 65 [6.s 8] 65 5.s 40 6.a",
+    "result": "Game Over in r1/lossa.png, score list then title in r1/lossb.png.",
+    "evidence": [
+      "r1/loss.json",
+      "r1/loss.png"
+    ],
+    "starts": 1063,
+    "new_starts": 281
+  },
+  {
+    "milestone": "Pad room selector",
+    "status": "visited",
+    "route": "q2 2 2.u 2 2.l 2 2.d 2 2.a 2 2.r 2 2.a 2 2.b 2 [2.a 2 2.t 2 4.s] 65 12.b [3.ra]",
+    "result": "Unmodified, $E62A then $E736, room $1C at $86A3 and GameFrame.",
+    "evidence": [
+      "redirect/r1-check/probe.py",
+      "redirect/r1-check/probe.log",
+      "redirect/r1-check/selector.json",
+      "redirect/r1-check/selected.png"
+    ]
+  },
+  {
+    "milestone": "Record score and name",
+    "status": "visited",
+    "route": "q2 $9F=63,63,63,09 $A4=00 5.s 65 [6.s 8] 45 [3.a 3 6.r 4 3.a 3 3.a 3 3.a] 72 [4]",
+    "result": "Artificial, name frame and $E510 store. A and three spaces with 9999999 at rank one.",
+    "evidence": [
+      "redirect/r1-check/probe.py",
+      "redirect/r1-check/probe.log",
+      "redirect/r1-check/name.json",
+      "redirect/r1-check/entry.png",
+      "redirect/r1-check/scores.png"
+    ]
+  },
+  {
+    "milestone": "Room 115 zero spawn count",
+    "status": "visited",
+    "route": "q2 $AD=73 5.s 54 12.b [4.ra]. Restore q2 $AD=73 [5.s 5].",
+    "result": "Artificial, rendered room. Earlier trace confirms spawn loop bypass and trailer pointer $8BCA. First PC filter missed string fields.",
+    "evidence": [
+      "redirect/r1-check/room115.py",
+      "redirect/r1-check/room115.log",
+      "redirect/r1-check/room115.png",
+      "redirect/r1-check/loader.py",
+      "redirect/r1-check/loader.log"
+    ]
+  }
+]
