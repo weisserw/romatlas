@@ -1,0 +1,18 @@
+# Round 1 · pass-001 commentary
+
+Completed current-source readability for all 333 classified regions, including 167 code regions with 21,274 decoded instructions. Reviewed the 25 unknown intervals as boundaries with local uncertainty notes. The [inventory](review.json) retains all 358 scaffold entries and records 1,297 named units with physical extents, contexts and source locations. Checked each unit against the label on its cited line. No current-source ranges deferred. Final editorial audit remains pending.
+
+[Fresh verification](verification.json) rebuilt the edited [source](source/game.asm) byte-identically with SHA-256 b319f1e86f626c90a122388f3d807c26d87d2cf7c9f1b358dc00289ec0aa571b. The refreshed [reading copy](reading-after.asm) includes that source verbatim. The map remains at 122,381 classified bytes out of 131,088, or 93.36%. See [limitations and redirect questions](uncertainties.md) including the three-page tail match. No structural changes, additional replay claims or portable deliverables.
+
+## Reading checks
+
+* [Scene dispatch](source/game.asm#L28725) ties the doubled scene ID to seven fixed handlers, their MMC1 page switches and low-window calls. [Roster decoding](source/game.asm#L29906) shows ten-byte pitcher records and thirteen-byte batter records with a fallback for pitchers. [Menu commit](source/game.asm#L5078) uses that same lineup and reserve organization.
+* [Game results](source/game.asm#L5634) distinguish a skipped home turn, a decisive bottom half and the tie limit. [At-bat control](source/game.asm#L8917) leads into [ball and shadow motion](source/game.asm#L13497), [elapsed-time scaling](source/game.asm#L13870) and the packed decimal conversion. Both coordinate records use the same indexed instructions.
+* [Field setup](source/game.asm#L14302) assigns the low-page helpers. [Strip construction](source/game.asm#L16312) stages map IDs, generated score cells and packed quadrants for [video commit](source/game.asm#L15993). [Runner decisions](source/game.asm#L21786) use [fixed threshold comparisons](source/game.asm#L30275) with page five exposed. The branch names distinguish the cuts, center lines and return regions.
+* [Cue setup](source/game.asm#L27964), [event parsing](source/game.asm#L28037), [loop commands](source/game.asm#L28356) and [sample gating](source/game.asm#L28478) connect request IDs and voice fields to the hardware writes. [Data layout](source/game.asm#L28542) distinguishes lists, envelopes and interleaved streams.
+
+Reading-copy checks prompted repairs to ambiguous threshold and projection branches, shared RAM names, immediate pointers, subtable boundaries and comments beside extended arithmetic and state transitions. The local analysis/c1 working notes are historical. Continue from maintained source and its review, preserving this baseline on map changes.
+
+## Follow-up reading pass
+
+Revised branch destinations across the source, including [runner orders](source/game.asm#L22543) and [scoring](source/game.asm#L23854). [Quadrant selection](source/game.asm#L16412) now leads through [palette extraction](source/game.asm#L16494) to [pair insertion](source/game.asm#L17348) before strip advancement. [Sound tokens](source/game.asm#L28037) separate rests from pitched and noise notes, which share [bias adjustment](source/game.asm#L28154). Corrected the directions of the [runner cuts](source/game.asm#L30275) after tracing the [saved carry](source/game.asm#L30780). A borrow from bound minus coordinate means the coordinate is larger. Refreshed the review locations, checked all 1,297 unit labels again and repeated byte-identical verification and reading-copy generation.

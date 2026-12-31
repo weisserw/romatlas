@@ -1,0 +1,12 @@
+# Round 2 · pass-002 commentary
+
+All 426 classified regions and four unknown singletons reviewed. The [inventory](review.json) retains the 430-entry scaffold, with 1,574 units covering the classified ranges and 23,779 instructions across 223 code regions. No deferred source ranges. Classification stands at 131,084 of 131,088 bytes. [Final editorial review](editorial-audit.md) and [audit](audit.json) passed, including fresh byte-identical verification and a refreshed reading copy.
+
+The [entire previous commentary](../analysis/round-1/commentary/progress.md) was preserved before preparing the new baseline. Matched all 333 earlier classified regions by offset, length, kind, evidence and views. Kept their 1,297 units, separating the newly identified WrapLineup entry inside AdvanceLineup. Of 277 additional units, 276 describe the 93 new regions. Rechecked every cited label, unit boundary and scaffold identity. The [fresh verification](verification.json) rebuilt [source](source/game.asm) byte-identically, SHA-256 b319f1e86f626c90a122388f3d807c26d87d2cf7c9f1b358dc00289ec0aa571b. The refreshed [reading copy](reading-after.asm) contains this source verbatim.
+
+## Reading checks
+
+* [Score upload](source/game.asm#L33393) consumes the [displaced menu tail](source/game.asm#L1471) as patterns. The separate [batting-page menu](source/game.asm#L9167) ends with 19 complete screen words and a lone low byte. Displaced operands identify original roles only.
+* [Results](source/game.asm#L14583) begin with incoming A and the second launch flag. [Loss exit](source/game.asm#L15594) has a shorter delay and an actual sound store. The [third message tail](source/game.asm#L16465) calls [lineup wrap](source/game.asm#L33906) after the increment, with X and BatSide independently selecting slot and statistic.
+* [Return restrictions](source/game.asm#L20044), [tagging](source/game.asm#L20667) and [records](source/game.asm#L21439) distinguish copied thresholds from missing movement and collision helpers. Follow-up reading corrected the [defender comparison](source/game.asm#L22541) branches for positive coordinate differences and the [batter panel](source/game.asm#L13128) digit aliases.
+* [Early switch](source/game.asm#L16583), [common reset](source/game.asm#L35232) and [high trailer](source/game.asm#L35262) distinguish encoded loops from the bank supplying the next fetch. [Open questions](uncertainties.md) cover the four structural gaps and remaining semantic limits.

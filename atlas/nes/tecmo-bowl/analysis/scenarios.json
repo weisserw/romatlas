@@ -1,0 +1,114 @@
+[
+  {
+    "milestone": "Title and unattended team showcase",
+    "status": "visited",
+    "route": "Cold emulator.start. Step 1 traced then 180 neutral to title frame 181. Save title. An initial probe using singular button fields left the NES controller neutral through frame 751. Restore title and clear trace for the routes below.",
+    "result": "1989 Tecmo Bowl title and Indianapolis roster in unattended presentation. A separate 60-frame fully traced startup probe hit its 15 s timeout and was discarded.",
+    "evidence": [
+      "gameplay.md",
+      "r1.py"
+    ]
+  },
+  {
+    "milestone": "One-player and first matchup",
+    "status": "visited",
+    "route": "From clean title. Each token is frame count, optional joined buttons, and * for trace enabled. All unmentioned buttons released including immediately after restore. emulator.input uses buttons list. Each step max_operations 30000000 timeout_ms 60000. 4start* 100 3start 65 [team f353] 3a* 150 3start* 100 [pick f609].",
+    "result": "Team screen, Indianapolis accepted, cursor cycled then New York selected ($AA=0,$AB=9). Clean pick snapshot taken in [2,3,14,15]. Trace aggregates shared with next segment only.",
+    "evidence": [
+      "r1mixed.json",
+      "r1.py"
+    ]
+  },
+  {
+    "milestone": "Final matchup title",
+    "status": "visited",
+    "route": "From pick f609 use emulator.memory.write to set RAM $8F=$0A. 25 2* 78. Save bowl f714. From this point through roster all observations artificial. All patches in [2,3,14,15].",
+    "result": "TECMO BOWL title, saved stack $84FA after lookup $84CC. Season index selects championship title. Opponent history not simulated.",
+    "evidence": [
+      "../traces/bowl.png",
+      "r1mixed.json"
+    ]
+  },
+  {
+    "milestone": "Scoreboard and kickoff",
+    "status": "visited",
+    "route": "Continue bowl, clear trace. 31 3* 110 [coin f858] 4a 100 [kick f962] 4a* 50right 3a* 120right [run f1139].",
+    "result": "IND and N.Y. scoreboard, formation, ball in flight and 1:30 field clock. No claim of a separate coin toss interaction.",
+    "evidence": [
+      "r1routes1.json"
+    ]
+  },
+  {
+    "milestone": "Timed return and quarter expiry",
+    "status": "visited",
+    "route": "Continue run, clear trace, write $8A..8B=01 00. 80right+b 3right+a* 128right [down f1350].",
+    "result": "Bentley return, zero clock, scheduler waiting at stacked $8528. Saved main task SP $DC. Score bytes zero.",
+    "evidence": [
+      "r1routes2.json"
+    ]
+  },
+  {
+    "milestone": "Fourth-quarter close and championship",
+    "status": "visited",
+    "route": "Continue down, clear trace. Change stacked return low $01E1 from 28 to 9D, retaining high 85 and caller $8132. Write $8D=03 and $42..43=07 07. 55right 3a* 125 [win f1533] 150a 3* 65a [score f1751]. Write $81=01 to shorten main task wait. 22 3* 135 [champ f1911].",
+    "result": "Tackle, fourth quarter scoreboard IND 07 vs N.Y. 00, then Indianapolis victory World Champion. Uses the normal field task wake and quarter-end code. Score and period were injected.",
+    "evidence": [
+      "r1routes3.json",
+      "../traces/score.png",
+      "../traces/champ.png"
+    ]
+  },
+  {
+    "milestone": "Trophy and roster roll",
+    "status": "visited",
+    "route": "Continue champ, clear trace. Set $81=01, step 40 3* 60 [won f2014]. Repeat 10 times: if $80=11 hex and $81>12 decimal set $81=01, then step 16 neutral. Step 2* [scroll f2176]. Saved main task X=$2F in countdown $9DD2, change $01DE=01. Step 36 2* 163 [f2377] 230 2* 140 [f2749].",
+    "result": "Trophy closeup then 1989 ROSTER heading. End presentation reached. Remaining staff roll deferred because the same presentation interpreter and records are classified.",
+    "evidence": [
+      "r1routes4.json",
+      "../traces/trophy.png",
+      "../traces/roster.png"
+    ]
+  },
+  {
+    "milestone": "Coach mode, two controllers",
+    "status": "visited",
+    "route": "Clear trace, restore clean title f181. 3start 93 3select* 4 3select 4 3start* 72 [coach f366]. Hold port 2 A for next 3a* then clear port 2. 145 3a* 100 [f617].",
+    "result": "Two team cursors and KICK OFF field without edits.",
+    "evidence": [
+      "r1routes5.json",
+      "../traces/coach.png"
+    ]
+  },
+  {
+    "milestone": "Coach kickoff and open-field return",
+    "status": "visited",
+    "route": "From coach f617 clear trace. 4a* 120 2b* 260 [f1003] clear trace 175 2a* 36 [f1216].",
+    "result": "Clock ticks 1:27 then 1:23, player 20 Bentley and defending players converge.",
+    "evidence": [
+      "r1routes6.json",
+      "r1routes7.json"
+    ]
+  },
+  {
+    "milestone": "Coach playbook and scrimmage",
+    "status": "visited",
+    "route": "Continue clean f1216, clear trace. 165 2* 65 140 2* 105 [formation f1695]. Clear trace. Tokens with slash give port 1/port 2. 4down+a/a* 90 3a* 100 4neutral/a* 60 2a* 75 4neutral/b+up* 42 4neutral/a+up* 60 2a* 65 [f2210]. All buttons otherwise released.",
+    "result": "Run and pass selection. Indianapolis READY on Down+A, Miami still SELECT on A alone or B+Up. A+Up on port 2 led to scrimmage formation. No claim of completed pass.",
+    "evidence": [
+      "r1routes8.json",
+      "r1routes9.json",
+      "../traces/formation.png",
+      "../traces/scrimmage.png"
+    ]
+  },
+  {
+    "milestone": "Additional modes and quarter variations",
+    "status": "deferred",
+    "route": "Page 1 $846A and $847E alternate modes. $85A3 compares game totals to select sudden death. $8551 calls halftime presentation.",
+    "result": "Representative natural playbook and artificial final win exercised the task, field and presentation systems. No residual code/data question requiring full second-player, overtime or halftime playthrough.",
+    "evidence": [
+      "investigation.md",
+      "gameplay.md"
+    ]
+  }
+]

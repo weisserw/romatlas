@@ -4,7 +4,7 @@ ROMAtlas aims to reverse engineer every Nintendo Entertainment System game relea
 
 Use your own iNES or NES 2.0 image. The 16-byte header can differ as long as the game data after it and the cartridge layout match.
 
-**491 games**
+**494 games**
 
 Each archive contains reverse-engineered metadata for generating a complete, annotated 6502 assembly listing. ROMAtlas verifies that the source rebuilds the original ROM byte for byte. Individual routines and data structures may still have open questions.
 
@@ -569,6 +569,9 @@ Titles are sorted without leading articles.
 - [Tag Team Wrestling](tag-team-wrestling/README.md)
 - [TaleSpin](talespin/README.md)
 - [Target: Renegade](target-renegade/README.md)
+- [Tecmo Baseball](tecmo-baseball/README.md)
+- [Tecmo Bowl](tecmo-bowl/README.md)
+- [Tecmo Cup Soccer Game](tecmo-cup-soccer-game/README.md)
 - [Town & Country Surf Designs II: Thrilla's Surfari](t-c-2-thrilla-s-surfari/README.md)
 
 ## Z

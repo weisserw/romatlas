@@ -1,0 +1,2063 @@
+{
+  "format": "romatlas-nes-map",
+  "version": 1,
+  "image_sha256": "48ea5218ee75db7262cf3d50659d2e76e00578b47d149c96b66540c232da44ad",
+  "image_size": 262160,
+  "regions": [
+    {
+      "id": 1,
+      "offset": 0,
+      "length": 16,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "InesHeader",
+      "comment": "",
+      "evidence": "iNES signature and size fields delimit 128 KiB PRG and 128 KiB CHR. Mapper 1, no trainer.",
+      "views": []
+    },
+    {
+      "id": 2,
+      "offset": 16,
+      "length": 405,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "UpdateSound",
+      "comment": "",
+      "evidence": "APU register writes, channel and command dispatch via $8195 and $833A, and handlers advancing stream pointers. Direct branches, calls and stack contracts delimit instructions. Static role only.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 32768,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "offset": 421,
+      "length": 16,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "ChannelUpdateTargets",
+      "comment": "",
+      "evidence": "Eight little-endian entries indexed by doubled channel at $8184, feeding JMP ($79).",
+      "views": []
+    },
+    {
+      "id": 4,
+      "offset": 437,
+      "length": 405,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "APU register writes, channel and command dispatch via $8195 and $833A, and handlers advancing stream pointers. Direct branches, calls and stack contracts delimit instructions. Static role only.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 33189,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "offset": 842,
+      "length": 64,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "SoundCommandTargets",
+      "comment": "",
+      "evidence": "AND #$1F and ASL at the command dispatcher index these 32 little-endian JMP ($76) targets.",
+      "views": []
+    },
+    {
+      "id": 6,
+      "offset": 906,
+      "length": 432,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "APU register writes, channel and command dispatch via $8195 and $833A, and handlers advancing stream pointers. Direct branches, calls and stack contracts delimit instructions. Static role only.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 33658,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "offset": 1338,
+      "length": 24,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "NotePeriods",
+      "comment": "",
+      "evidence": "Twelve descending little-endian pitch periods loaded by $82DE. Next indexed lookup begins at $8542.",
+      "views": []
+    },
+    {
+      "id": 8,
+      "offset": 1362,
+      "length": 10942,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "AudioDriverData",
+      "comment": "",
+      "evidence": "Sound decoder indexes $8542, $856B and $8793. Runs of envelope values, address lists and repeated note and control streams extend to roster pointers.",
+      "views": []
+    },
+    {
+      "id": 9,
+      "offset": 12304,
+      "length": 24,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "TeamNameListPointers",
+      "comment": "",
+      "evidence": "Twelve consecutive pointers to the adjacent rosters, spaced by 21 records of 16 bytes.",
+      "views": []
+    },
+    {
+      "id": 10,
+      "offset": 12328,
+      "length": 4032,
+      "kind": "Text",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "PlayerNames",
+      "comment": "",
+      "evidence": "Twelve teams with 21 space-padded names each. Stride and last boundary follow the team pointers and final complete name.",
+      "views": []
+    },
+    {
+      "id": 11,
+      "offset": 16360,
+      "length": 8,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Residual space and short glyph fragments with FF separators after the last name and before the bank stub.",
+      "views": []
+    },
+    {
+      "id": 12,
+      "offset": 16368,
+      "length": 24,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "ConfigureMapper0",
+      "comment": "",
+      "evidence": "Repeated MMC1 initialization stub resets serial state, shifts $1E into control and jumps to $C000. Physical copy, execution unconfirmed.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 49120,
+          "context": {
+            "prg_banks": [
+              0,
+              1,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "offset": 16392,
+      "length": 2,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "BankIdentity0",
+      "comment": "",
+      "evidence": "Bank ordinal read at $BFF8 by the scheduler, followed by a zero byte before the vectors.",
+      "views": []
+    },
+    {
+      "id": 14,
+      "offset": 16394,
+      "length": 6,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "BankVectors0",
+      "comment": "",
+      "evidence": "Three little-endian NMI, reset and IRQ words at the same trailer position in each PRG bank. Fixed bank supplies the live vectors.",
+      "views": []
+    },
+    {
+      "id": 15,
+      "offset": 16400,
+      "length": 6642,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "StartPresentation",
+      "comment": "",
+      "evidence": "Scheduler enters $8000 from reset and returns to menu and season routines after task waits. Screen commands use stacked addresses at $99F2. Direct branches, calls and stack contracts delimit instructions. Static role only.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 32768,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "offset": 23042,
+      "length": 32,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "PresentationCommands",
+      "comment": "",
+      "evidence": "Low nibble doubled at $99E5 selects one of sixteen little-endian return addresses pushed before RTS. Execution begins one byte higher.",
+      "views": []
+    },
+    {
+      "id": 17,
+      "offset": 23074,
+      "length": 1195,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Scheduler enters $8000 from reset and returns to menu and season routines after task waits. Screen commands use stacked addresses at $99F2. Direct branches, calls and stack contracts delimit instructions. Static role only.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 39442,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "offset": 24269,
+      "length": 151,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "MenuLayoutRecords",
+      "comment": "",
+      "evidence": "Variable text and screen records include CONTINUE and YES/NO. Team cursor XY pairs at $9F3A are indexed by $88CE.",
+      "views": []
+    },
+    {
+      "id": 19,
+      "offset": 24420,
+      "length": 22,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "MatchTitlePointers",
+      "comment": "",
+      "evidence": "Season index 0 through 10 doubled at $84CA selects a screen address. First payload immediately follows the 11 words.",
+      "views": []
+    },
+    {
+      "id": 20,
+      "offset": 24442,
+      "length": 8310,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "PresentationData",
+      "comment": "",
+      "evidence": "Screen scripts, readable team and staff strings, repeated tile rows and zero runs between the title pointer list and bank stub. $84D3 passes the selected title to $C738.",
+      "views": []
+    },
+    {
+      "id": 21,
+      "offset": 32752,
+      "length": 24,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "ConfigureMapper1",
+      "comment": "",
+      "evidence": "Repeated MMC1 initialization stub resets serial state, shifts $1E into control and jumps to $C000. Physical copy, execution unconfirmed.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 49120,
+          "context": {
+            "prg_banks": [
+              2,
+              3,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "offset": 32776,
+      "length": 2,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "BankIdentity1",
+      "comment": "",
+      "evidence": "Bank ordinal read at $BFF8 by the scheduler, followed by a zero byte before the vectors.",
+      "views": []
+    },
+    {
+      "id": 23,
+      "offset": 32778,
+      "length": 6,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "BankVectors1",
+      "comment": "",
+      "evidence": "Three little-endian NMI, reset and IRQ words at the same trailer position in each PRG bank. Fixed bank supplies the live vectors.",
+      "views": []
+    },
+    {
+      "id": 24,
+      "offset": 32784,
+      "length": 1386,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Task at $8003 and bank calls at $8000 and $8600 lead into screen and arithmetic routines. Direct branches, calls and stack contracts delimit instructions. Static role only.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 32768,
+          "context": {
+            "prg_banks": [
+              4,
+              5,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 25,
+      "offset": 34170,
+      "length": 150,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "RenderingConstants",
+      "comment": "",
+      "evidence": "Repeated four-byte patterns and short numeric arrays referenced near $857A and $859A, ending in zeros before the $8600 bank call entry.",
+      "views": []
+    },
+    {
+      "id": 26,
+      "offset": 34320,
+      "length": 736,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Task at $8003 and bank calls at $8000 and $8600 lead into screen and arithmetic routines. Direct branches, calls and stack contracts delimit instructions. Static role only.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 34304,
+          "context": {
+            "prg_banks": [
+              4,
+              5,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 27,
+      "offset": 35056,
+      "length": 24,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "RosterScreenPointers",
+      "comment": "",
+      "evidence": "Twelve equally spaced block addresses selected by the doubled index at $867F. First record is $88F8.",
+      "views": []
+    },
+    {
+      "id": 28,
+      "offset": 35080,
+      "length": 14056,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "DisplayAndMotionData",
+      "comment": "",
+      "evidence": "Repeated padded tile rows at roster block addresses, indexed graphics at $9498, zero run, then repeated signed component pairs and gradual 16-bit curves to the bank stub.",
+      "views": []
+    },
+    {
+      "id": 29,
+      "offset": 49136,
+      "length": 24,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "ConfigureMapper2",
+      "comment": "",
+      "evidence": "Repeated MMC1 initialization stub resets serial state, shifts $1E into control and jumps to $C000. Physical copy, execution unconfirmed.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 49120,
+          "context": {
+            "prg_banks": [
+              4,
+              5,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 30,
+      "offset": 49160,
+      "length": 2,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "BankIdentity2",
+      "comment": "",
+      "evidence": "Bank ordinal read at $BFF8 by the scheduler, followed by a zero byte before the vectors.",
+      "views": []
+    },
+    {
+      "id": 31,
+      "offset": 49162,
+      "length": 6,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "BankVectors2",
+      "comment": "",
+      "evidence": "Three little-endian NMI, reset and IRQ words at the same trailer position in each PRG bank. Fixed bank supplies the live vectors.",
+      "views": []
+    },
+    {
+      "id": 32,
+      "offset": 49168,
+      "length": 10404,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Game task addresses $8000 and $8003 set up field play and spawn object and display tasks through $C5EE. Direct branches, calls and stack contracts delimit instructions. Static role only.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 32768,
+          "context": {
+            "prg_banks": [
+              6,
+              7,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 33,
+      "offset": 59572,
+      "length": 5948,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "FieldPlayRecords",
+      "comment": "",
+      "evidence": "Repeated flag and coordinate groups with indexed arrays at $A996, $A9AE, $AE7C and $BEE0 after the field routines. No conflicting code entries.",
+      "views": []
+    },
+    {
+      "id": 34,
+      "offset": 65520,
+      "length": 24,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "ConfigureMapper3",
+      "comment": "",
+      "evidence": "Repeated MMC1 initialization stub resets serial state, shifts $1E into control and jumps to $C000. Physical copy, execution unconfirmed.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 49120,
+          "context": {
+            "prg_banks": [
+              6,
+              7,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 35,
+      "offset": 65544,
+      "length": 2,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "BankIdentity3",
+      "comment": "",
+      "evidence": "Bank ordinal read at $BFF8 by the scheduler, followed by a zero byte before the vectors.",
+      "views": []
+    },
+    {
+      "id": 36,
+      "offset": 65546,
+      "length": 6,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "BankVectors3",
+      "comment": "",
+      "evidence": "Three little-endian NMI, reset and IRQ words at the same trailer position in each PRG bank. Fixed bank supplies the live vectors.",
+      "views": []
+    },
+    {
+      "id": 37,
+      "offset": 65552,
+      "length": 816,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "NMI switches to this bank at $C0AF for $8003. Task entries $8006 and $8009 share display state. Direct branches, calls and stack contracts delimit instructions. Static role only.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 32768,
+          "context": {
+            "prg_banks": [
+              8,
+              9,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 38,
+      "offset": 66368,
+      "length": 15536,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "FieldDisplayData",
+      "comment": "",
+      "evidence": "Palette groups starting with $0F, team-indexed pointers from $8082, tile streams with repeated delimiters, and padded screen rows. Ends with zeros before bank stub.",
+      "views": []
+    },
+    {
+      "id": 39,
+      "offset": 81904,
+      "length": 24,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "ConfigureMapper4",
+      "comment": "",
+      "evidence": "Repeated MMC1 initialization stub resets serial state, shifts $1E into control and jumps to $C000. Physical copy, execution unconfirmed.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 49120,
+          "context": {
+            "prg_banks": [
+              8,
+              9,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 40,
+      "offset": 81928,
+      "length": 2,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "BankIdentity4",
+      "comment": "",
+      "evidence": "Bank ordinal read at $BFF8 by the scheduler, followed by a zero byte before the vectors.",
+      "views": []
+    },
+    {
+      "id": 41,
+      "offset": 81930,
+      "length": 6,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "BankVectors4",
+      "comment": "",
+      "evidence": "Three little-endian NMI, reset and IRQ words at the same trailer position in each PRG bank. Fixed bank supplies the live vectors.",
+      "views": []
+    },
+    {
+      "id": 42,
+      "offset": 81936,
+      "length": 2170,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "DispatchActorCommand",
+      "comment": "",
+      "evidence": "Object task runs with $EC pointing at a record. Command tables $910E and $9160, stacked resumes and paired movement handlers use the same object fields and timer calls. Direct branches, calls and stack contracts delimit instructions. Static role only.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 32768,
+          "context": {
+            "prg_banks": [
+              10,
+              11,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 43,
+      "offset": 84106,
+      "length": 6,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Uniform zero run between independently bounded routines, with no control flow into it.",
+      "views": []
+    },
+    {
+      "id": 44,
+      "offset": 84112,
+      "length": 2166,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Object task runs with $EC pointing at a record. Command tables $910E and $9160, stacked resumes and paired movement handlers use the same object fields and timer calls. Direct branches, calls and stack contracts delimit instructions. Static role only.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 34944,
+          "context": {
+            "prg_banks": [
+              10,
+              11,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 45,
+      "offset": 86278,
+      "length": 24,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "DirectionValues",
+      "comment": "",
+      "evidence": "Eight zero bytes and 16 directional values indexed from $90F6 and $90FE before the first dispatch list.",
+      "views": []
+    },
+    {
+      "id": 46,
+      "offset": 86302,
+      "length": 82,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "ActorCommands0",
+      "comment": "",
+      "evidence": "Base selected by $8000 or $8880. Command below $29 doubled at $803C selects a little-endian address stored one below the RTS destination.",
+      "views": []
+    },
+    {
+      "id": 47,
+      "offset": 86384,
+      "length": 82,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "ActorCommands1",
+      "comment": "",
+      "evidence": "Base selected by $8000 or $8880. Command below $29 doubled at $803C selects a little-endian address stored one below the RTS destination.",
+      "views": []
+    },
+    {
+      "id": 48,
+      "offset": 86466,
+      "length": 6791,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Object task runs with $EC pointing at a record. Command tables $910E and $9160, stacked resumes and paired movement handlers use the same object fields and timer calls. Direct branches, calls and stack contracts delimit instructions. Static role only.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 37298,
+          "context": {
+            "prg_banks": [
+              10,
+              11,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 49,
+      "offset": 93257,
+      "length": 32,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "DirectionOffsets",
+      "comment": "",
+      "evidence": "Symmetric signed offsets in adjacent 16-byte sequences bounded by an unconditional jump and a command handler.",
+      "views": []
+    },
+    {
+      "id": 50,
+      "offset": 93289,
+      "length": 3454,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Object task runs with $EC pointing at a record. Command tables $910E and $9160, stacked resumes and paired movement handlers use the same object fields and timer calls. Direct branches, calls and stack contracts delimit instructions. Static role only.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 44121,
+          "context": {
+            "prg_banks": [
+              10,
+              11,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 51,
+      "offset": 96743,
+      "length": 1545,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "ActorDisplayRecords",
+      "comment": "",
+      "evidence": "Repeated attribute and tile groups indexed at $B9D7 and $BB47, signed step patterns and zero tail before the stub.",
+      "views": []
+    },
+    {
+      "id": 52,
+      "offset": 98288,
+      "length": 24,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "ConfigureMapper5",
+      "comment": "",
+      "evidence": "Repeated MMC1 initialization stub resets serial state, shifts $1E into control and jumps to $C000. Physical copy, execution unconfirmed.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 49120,
+          "context": {
+            "prg_banks": [
+              10,
+              11,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 53,
+      "offset": 98312,
+      "length": 2,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "BankIdentity5",
+      "comment": "",
+      "evidence": "Bank ordinal read at $BFF8 by the scheduler, followed by a zero byte before the vectors.",
+      "views": []
+    },
+    {
+      "id": 54,
+      "offset": 98314,
+      "length": 6,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "BankVectors5",
+      "comment": "",
+      "evidence": "Three little-endian NMI, reset and IRQ words at the same trailer position in each PRG bank. Fixed bank supplies the live vectors.",
+      "views": []
+    },
+    {
+      "id": 55,
+      "offset": 98320,
+      "length": 16352,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "PlayData",
+      "comment": "",
+      "evidence": "Bank selected by $C9AF. Paired values with repeated high bytes, regular record grids, flags, long zero runs and compact sequences through the trailer boundary. No supported instruction entry in these records.",
+      "views": []
+    },
+    {
+      "id": 56,
+      "offset": 114672,
+      "length": 24,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "ConfigureMapper6",
+      "comment": "",
+      "evidence": "Repeated MMC1 initialization stub resets serial state, shifts $1E into control and jumps to $C000. Physical copy, execution unconfirmed.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 49120,
+          "context": {
+            "prg_banks": [
+              12,
+              13,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 57,
+      "offset": 114696,
+      "length": 2,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "BankIdentity6",
+      "comment": "",
+      "evidence": "Bank ordinal read at $BFF8 by the scheduler, followed by a zero byte before the vectors.",
+      "views": []
+    },
+    {
+      "id": 58,
+      "offset": 114698,
+      "length": 6,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "BankVectors6",
+      "comment": "",
+      "evidence": "Three little-endian NMI, reset and IRQ words at the same trailer position in each PRG bank. Fixed bank supplies the live vectors.",
+      "views": []
+    },
+    {
+      "id": 59,
+      "offset": 114704,
+      "length": 85,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "Reset",
+      "comment": "",
+      "evidence": "Fixed reset and interrupt flow, scheduler, bank services, PPU transfers and actor updates. Stack continuations at $C97A and $D190/$D19F/$D1AE follow the saved return protocol. Direct branches, calls and stack contracts delimit instructions. Static role only.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 49152,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 60,
+      "offset": 114789,
+      "length": 11,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Uniform zero run between independently bounded routines, with no control flow into it.",
+      "views": []
+    },
+    {
+      "id": 61,
+      "offset": 114800,
+      "length": 560,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "VerticalBlank",
+      "comment": "",
+      "evidence": "Fixed reset and interrupt flow, scheduler, bank services, PPU transfers and actor updates. Stack continuations at $C97A and $D190/$D19F/$D1AE follow the saved return protocol. Direct branches, calls and stack contracts delimit instructions. Static role only.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 49248,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 62,
+      "offset": 115360,
+      "length": 272,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Uniform zero run between independently bounded routines, with no control flow into it.",
+      "views": []
+    },
+    {
+      "id": 63,
+      "offset": 115632,
+      "length": 305,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "ProgramError",
+      "comment": "",
+      "evidence": "Fixed reset and interrupt flow, scheduler, bank services, PPU transfers and actor updates. Stack continuations at $C97A and $D190/$D19F/$D1AE follow the saved return protocol. Direct branches, calls and stack contracts delimit instructions. Static role only.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 50080,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 64,
+      "offset": 115937,
+      "length": 20,
+      "kind": "Text",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "ProgramErrorText",
+      "comment": "",
+      "evidence": "ASCII diagnostic follows the error display routine and ends before zero bytes.",
+      "views": []
+    },
+    {
+      "id": 65,
+      "offset": 115957,
+      "length": 27,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Uniform zeros after diagnostic and before code.",
+      "views": []
+    },
+    {
+      "id": 66,
+      "offset": 115984,
+      "length": 367,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed reset and interrupt flow, scheduler, bank services, PPU transfers and actor updates. Stack continuations at $C97A and $D190/$D19F/$D1AE follow the saved return protocol. Direct branches, calls and stack contracts delimit instructions. Static role only.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 50432,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 67,
+      "offset": 116351,
+      "length": 17,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Uniform zero run between independently bounded routines, with no control flow into it.",
+      "views": []
+    },
+    {
+      "id": 68,
+      "offset": 116368,
+      "length": 974,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed reset and interrupt flow, scheduler, bank services, PPU transfers and actor updates. Stack continuations at $C97A and $D190/$D19F/$D1AE follow the saved return protocol. Direct branches, calls and stack contracts delimit instructions. Static role only.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 50816,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 69,
+      "offset": 117342,
+      "length": 9,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Uniform zero run between independently bounded routines, with no control flow into it.",
+      "views": []
+    },
+    {
+      "id": 70,
+      "offset": 117351,
+      "length": 389,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed reset and interrupt flow, scheduler, bank services, PPU transfers and actor updates. Stack continuations at $C97A and $D190/$D19F/$D1AE follow the saved return protocol. Direct branches, calls and stack contracts delimit instructions. Static role only.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 51799,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 71,
+      "offset": 117740,
+      "length": 804,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "ScreenTransferRecords",
+      "comment": "",
+      "evidence": "Repeated screen addresses, short fields and zero runs. Transfer routines index records at $CCFE through $CD27.",
+      "views": []
+    },
+    {
+      "id": 72,
+      "offset": 118544,
+      "length": 653,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed reset and interrupt flow, scheduler, bank services, PPU transfers and actor updates. Stack continuations at $C97A and $D190/$D19F/$D1AE follow the saved return protocol. Direct branches, calls and stack contracts delimit instructions. Static role only.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 52992,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 73,
+      "offset": 119197,
+      "length": 3,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Uniform zero run between independently bounded routines, with no control flow into it.",
+      "views": []
+    },
+    {
+      "id": 74,
+      "offset": 119200,
+      "length": 326,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed reset and interrupt flow, scheduler, bank services, PPU transfers and actor updates. Stack continuations at $C97A and $D190/$D19F/$D1AE follow the saved return protocol. Direct branches, calls and stack contracts delimit instructions. Static role only.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 53648,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 75,
+      "offset": 119526,
+      "length": 39,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Uniform zero run between independently bounded routines, with no control flow into it.",
+      "views": []
+    },
+    {
+      "id": 76,
+      "offset": 119565,
+      "length": 42,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed reset and interrupt flow, scheduler, bank services, PPU transfers and actor updates. Stack continuations at $C97A and $D190/$D19F/$D1AE follow the saved return protocol. Direct branches, calls and stack contracts delimit instructions. Static role only.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 54013,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 77,
+      "offset": 119607,
+      "length": 6,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Uniform zero run between independently bounded routines, with no control flow into it.",
+      "views": []
+    },
+    {
+      "id": 78,
+      "offset": 119613,
+      "length": 42,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed reset and interrupt flow, scheduler, bank services, PPU transfers and actor updates. Stack continuations at $C97A and $D190/$D19F/$D1AE follow the saved return protocol. Direct branches, calls and stack contracts delimit instructions. Static role only.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 54061,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 79,
+      "offset": 119655,
+      "length": 6,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Uniform zero run between independently bounded routines, with no control flow into it.",
+      "views": []
+    },
+    {
+      "id": 80,
+      "offset": 119661,
+      "length": 68,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed reset and interrupt flow, scheduler, bank services, PPU transfers and actor updates. Stack continuations at $C97A and $D190/$D19F/$D1AE follow the saved return protocol. Direct branches, calls and stack contracts delimit instructions. Static role only.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 54109,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 81,
+      "offset": 119729,
+      "length": 12,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Uniform zero run between independently bounded routines, with no control flow into it.",
+      "views": []
+    },
+    {
+      "id": 82,
+      "offset": 119741,
+      "length": 68,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed reset and interrupt flow, scheduler, bank services, PPU transfers and actor updates. Stack continuations at $C97A and $D190/$D19F/$D1AE follow the saved return protocol. Direct branches, calls and stack contracts delimit instructions. Static role only.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 54189,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 83,
+      "offset": 119809,
+      "length": 12,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Uniform zero run between independently bounded routines, with no control flow into it.",
+      "views": []
+    },
+    {
+      "id": 84,
+      "offset": 119821,
+      "length": 87,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed reset and interrupt flow, scheduler, bank services, PPU transfers and actor updates. Stack continuations at $C97A and $D190/$D19F/$D1AE follow the saved return protocol. Direct branches, calls and stack contracts delimit instructions. Static role only.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 54269,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 85,
+      "offset": 119908,
+      "length": 19,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Uniform zero run between independently bounded routines, with no control flow into it.",
+      "views": []
+    },
+    {
+      "id": 86,
+      "offset": 119927,
+      "length": 32,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed reset and interrupt flow, scheduler, bank services, PPU transfers and actor updates. Stack continuations at $C97A and $D190/$D19F/$D1AE follow the saved return protocol. Direct branches, calls and stack contracts delimit instructions. Static role only.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 54375,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 87,
+      "offset": 119959,
+      "length": 8,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Uniform zero run between independently bounded routines, with no control flow into it.",
+      "views": []
+    },
+    {
+      "id": 88,
+      "offset": 119967,
+      "length": 366,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed reset and interrupt flow, scheduler, bank services, PPU transfers and actor updates. Stack continuations at $C97A and $D190/$D19F/$D1AE follow the saved return protocol. Direct branches, calls and stack contracts delimit instructions. Static role only.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 54415,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 89,
+      "offset": 120333,
+      "length": 448,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "ObjectLookupData",
+      "comment": "",
+      "evidence": "Little-endian RAM object bases increment by $30 at $D5FD, followed by numeric curves indexed from $D62D and repeated frame fields.",
+      "views": []
+    },
+    {
+      "id": 90,
+      "offset": 120781,
+      "length": 2115,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Uniform zero run between structured tables and sample-like bitstreams.",
+      "views": []
+    },
+    {
+      "id": 91,
+      "offset": 122896,
+      "length": 7680,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "SampleData",
+      "comment": "",
+      "evidence": "Dense alternating-bit patterns with runs of $AA and $55 and a repeating tail in the fixed DMC window. Sound command at $84FF programs $4010/$4012/$4013. Individual sample bounds unresolved. Page 0 command at $A9D4 programs $FB00 through $FE00 inclusive, crossing into the first byte of the embedded loop.",
+      "views": []
+    },
+    {
+      "id": 92,
+      "offset": 131056,
+      "length": 24,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "ConfigureMapper7",
+      "comment": "",
+      "evidence": "Repeated MMC1 initialization stub resets serial state, shifts $1E into control and jumps to $C000. Physical copy, execution unconfirmed.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 65504,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 93,
+      "offset": 131080,
+      "length": 2,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "BankIdentity7",
+      "comment": "",
+      "evidence": "Bank ordinal read at $BFF8 by the scheduler, followed by a zero byte before the vectors.",
+      "views": []
+    },
+    {
+      "id": 94,
+      "offset": 131082,
+      "length": 6,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "BankVectors7",
+      "comment": "",
+      "evidence": "Three little-endian NMI, reset and IRQ words at the same trailer position in each PRG bank. Fixed bank supplies the live vectors.",
+      "views": []
+    },
+    {
+      "id": 95,
+      "offset": 131088,
+      "length": 4096,
+      "kind": "Image",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "PatternPage00",
+      "comment": "",
+      "evidence": "Header-declared CHR ROM on the PPU bus. MMC1 control $1E selects 4 KiB pattern pages with 16-byte planar tiles, including blank tiles.",
+      "views": []
+    },
+    {
+      "id": 96,
+      "offset": 135184,
+      "length": 4096,
+      "kind": "Image",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "PatternPage01",
+      "comment": "",
+      "evidence": "Header-declared CHR ROM on the PPU bus. MMC1 control $1E selects 4 KiB pattern pages with 16-byte planar tiles, including blank tiles.",
+      "views": []
+    },
+    {
+      "id": 97,
+      "offset": 139280,
+      "length": 4096,
+      "kind": "Image",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "PatternPage02",
+      "comment": "",
+      "evidence": "Header-declared CHR ROM on the PPU bus. MMC1 control $1E selects 4 KiB pattern pages with 16-byte planar tiles, including blank tiles.",
+      "views": []
+    },
+    {
+      "id": 98,
+      "offset": 143376,
+      "length": 4096,
+      "kind": "Image",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "PatternPage03",
+      "comment": "",
+      "evidence": "Header-declared CHR ROM on the PPU bus. MMC1 control $1E selects 4 KiB pattern pages with 16-byte planar tiles, including blank tiles.",
+      "views": []
+    },
+    {
+      "id": 99,
+      "offset": 147472,
+      "length": 4096,
+      "kind": "Image",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "PatternPage04",
+      "comment": "",
+      "evidence": "Header-declared CHR ROM on the PPU bus. MMC1 control $1E selects 4 KiB pattern pages with 16-byte planar tiles, including blank tiles.",
+      "views": []
+    },
+    {
+      "id": 100,
+      "offset": 151568,
+      "length": 4096,
+      "kind": "Image",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "PatternPage05",
+      "comment": "",
+      "evidence": "Header-declared CHR ROM on the PPU bus. MMC1 control $1E selects 4 KiB pattern pages with 16-byte planar tiles, including blank tiles.",
+      "views": []
+    },
+    {
+      "id": 101,
+      "offset": 155664,
+      "length": 4096,
+      "kind": "Image",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "PatternPage06",
+      "comment": "",
+      "evidence": "Header-declared CHR ROM on the PPU bus. MMC1 control $1E selects 4 KiB pattern pages with 16-byte planar tiles, including blank tiles.",
+      "views": []
+    },
+    {
+      "id": 102,
+      "offset": 159760,
+      "length": 4096,
+      "kind": "Image",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "PatternPage07",
+      "comment": "",
+      "evidence": "Header-declared CHR ROM on the PPU bus. MMC1 control $1E selects 4 KiB pattern pages with 16-byte planar tiles, including blank tiles.",
+      "views": []
+    },
+    {
+      "id": 103,
+      "offset": 163856,
+      "length": 4096,
+      "kind": "Image",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "PatternPage08",
+      "comment": "",
+      "evidence": "Header-declared CHR ROM on the PPU bus. MMC1 control $1E selects 4 KiB pattern pages with 16-byte planar tiles, including blank tiles.",
+      "views": []
+    },
+    {
+      "id": 104,
+      "offset": 167952,
+      "length": 4096,
+      "kind": "Image",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "PatternPage09",
+      "comment": "",
+      "evidence": "Header-declared CHR ROM on the PPU bus. MMC1 control $1E selects 4 KiB pattern pages with 16-byte planar tiles, including blank tiles.",
+      "views": []
+    },
+    {
+      "id": 105,
+      "offset": 172048,
+      "length": 4096,
+      "kind": "Image",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "PatternPage10",
+      "comment": "",
+      "evidence": "Header-declared CHR ROM on the PPU bus. MMC1 control $1E selects 4 KiB pattern pages with 16-byte planar tiles, including blank tiles.",
+      "views": []
+    },
+    {
+      "id": 106,
+      "offset": 176144,
+      "length": 4096,
+      "kind": "Image",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "PatternPage11",
+      "comment": "",
+      "evidence": "Header-declared CHR ROM on the PPU bus. MMC1 control $1E selects 4 KiB pattern pages with 16-byte planar tiles, including blank tiles.",
+      "views": []
+    },
+    {
+      "id": 107,
+      "offset": 180240,
+      "length": 4096,
+      "kind": "Image",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "PatternPage12",
+      "comment": "",
+      "evidence": "Header-declared CHR ROM on the PPU bus. MMC1 control $1E selects 4 KiB pattern pages with 16-byte planar tiles, including blank tiles.",
+      "views": []
+    },
+    {
+      "id": 108,
+      "offset": 184336,
+      "length": 4096,
+      "kind": "Image",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "PatternPage13",
+      "comment": "",
+      "evidence": "Header-declared CHR ROM on the PPU bus. MMC1 control $1E selects 4 KiB pattern pages with 16-byte planar tiles, including blank tiles.",
+      "views": []
+    },
+    {
+      "id": 109,
+      "offset": 188432,
+      "length": 4096,
+      "kind": "Image",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "PatternPage14",
+      "comment": "",
+      "evidence": "Header-declared CHR ROM on the PPU bus. MMC1 control $1E selects 4 KiB pattern pages with 16-byte planar tiles, including blank tiles.",
+      "views": []
+    },
+    {
+      "id": 110,
+      "offset": 192528,
+      "length": 4096,
+      "kind": "Image",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "PatternPage15",
+      "comment": "",
+      "evidence": "Header-declared CHR ROM on the PPU bus. MMC1 control $1E selects 4 KiB pattern pages with 16-byte planar tiles, including blank tiles.",
+      "views": []
+    },
+    {
+      "id": 111,
+      "offset": 196624,
+      "length": 4096,
+      "kind": "Image",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "PatternPage16",
+      "comment": "",
+      "evidence": "Header-declared CHR ROM on the PPU bus. MMC1 control $1E selects 4 KiB pattern pages with 16-byte planar tiles, including blank tiles.",
+      "views": []
+    },
+    {
+      "id": 112,
+      "offset": 200720,
+      "length": 4096,
+      "kind": "Image",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "PatternPage17",
+      "comment": "",
+      "evidence": "Header-declared CHR ROM on the PPU bus. MMC1 control $1E selects 4 KiB pattern pages with 16-byte planar tiles, including blank tiles.",
+      "views": []
+    },
+    {
+      "id": 113,
+      "offset": 204816,
+      "length": 4096,
+      "kind": "Image",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "PatternPage18",
+      "comment": "",
+      "evidence": "Header-declared CHR ROM on the PPU bus. MMC1 control $1E selects 4 KiB pattern pages with 16-byte planar tiles, including blank tiles.",
+      "views": []
+    },
+    {
+      "id": 114,
+      "offset": 208912,
+      "length": 4096,
+      "kind": "Image",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "PatternPage19",
+      "comment": "",
+      "evidence": "Header-declared CHR ROM on the PPU bus. MMC1 control $1E selects 4 KiB pattern pages with 16-byte planar tiles, including blank tiles.",
+      "views": []
+    },
+    {
+      "id": 115,
+      "offset": 213008,
+      "length": 4096,
+      "kind": "Image",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "PatternPage20",
+      "comment": "",
+      "evidence": "Header-declared CHR ROM on the PPU bus. MMC1 control $1E selects 4 KiB pattern pages with 16-byte planar tiles, including blank tiles.",
+      "views": []
+    },
+    {
+      "id": 116,
+      "offset": 217104,
+      "length": 4096,
+      "kind": "Image",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "PatternPage21",
+      "comment": "",
+      "evidence": "Header-declared CHR ROM on the PPU bus. MMC1 control $1E selects 4 KiB pattern pages with 16-byte planar tiles, including blank tiles.",
+      "views": []
+    },
+    {
+      "id": 117,
+      "offset": 221200,
+      "length": 4096,
+      "kind": "Image",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "PatternPage22",
+      "comment": "",
+      "evidence": "Header-declared CHR ROM on the PPU bus. MMC1 control $1E selects 4 KiB pattern pages with 16-byte planar tiles, including blank tiles.",
+      "views": []
+    },
+    {
+      "id": 118,
+      "offset": 225296,
+      "length": 4096,
+      "kind": "Image",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "PatternPage23",
+      "comment": "",
+      "evidence": "Header-declared CHR ROM on the PPU bus. MMC1 control $1E selects 4 KiB pattern pages with 16-byte planar tiles, including blank tiles.",
+      "views": []
+    },
+    {
+      "id": 119,
+      "offset": 229392,
+      "length": 4096,
+      "kind": "Image",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "PatternPage24",
+      "comment": "",
+      "evidence": "Header-declared CHR ROM on the PPU bus. MMC1 control $1E selects 4 KiB pattern pages with 16-byte planar tiles, including blank tiles.",
+      "views": []
+    },
+    {
+      "id": 120,
+      "offset": 233488,
+      "length": 4096,
+      "kind": "Image",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "PatternPage25",
+      "comment": "",
+      "evidence": "Header-declared CHR ROM on the PPU bus. MMC1 control $1E selects 4 KiB pattern pages with 16-byte planar tiles, including blank tiles.",
+      "views": []
+    },
+    {
+      "id": 121,
+      "offset": 237584,
+      "length": 4096,
+      "kind": "Image",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "PatternPage26",
+      "comment": "",
+      "evidence": "Header-declared CHR ROM on the PPU bus. MMC1 control $1E selects 4 KiB pattern pages with 16-byte planar tiles, including blank tiles.",
+      "views": []
+    },
+    {
+      "id": 122,
+      "offset": 241680,
+      "length": 4096,
+      "kind": "Image",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "PatternPage27",
+      "comment": "",
+      "evidence": "Header-declared CHR ROM on the PPU bus. MMC1 control $1E selects 4 KiB pattern pages with 16-byte planar tiles, including blank tiles.",
+      "views": []
+    },
+    {
+      "id": 123,
+      "offset": 245776,
+      "length": 4096,
+      "kind": "Image",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "PatternPage28",
+      "comment": "",
+      "evidence": "Header-declared CHR ROM on the PPU bus. MMC1 control $1E selects 4 KiB pattern pages with 16-byte planar tiles, including blank tiles.",
+      "views": []
+    },
+    {
+      "id": 124,
+      "offset": 249872,
+      "length": 4096,
+      "kind": "Image",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "PatternPage29",
+      "comment": "",
+      "evidence": "Header-declared CHR ROM on the PPU bus. MMC1 control $1E selects 4 KiB pattern pages with 16-byte planar tiles, including blank tiles.",
+      "views": []
+    },
+    {
+      "id": 125,
+      "offset": 253968,
+      "length": 4096,
+      "kind": "Image",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "PatternPage30",
+      "comment": "",
+      "evidence": "Header-declared CHR ROM on the PPU bus. MMC1 control $1E selects 4 KiB pattern pages with 16-byte planar tiles, including blank tiles.",
+      "views": []
+    },
+    {
+      "id": 126,
+      "offset": 258064,
+      "length": 4096,
+      "kind": "Image",
+      "provenance": "Static",
+      "confidence": 1.0,
+      "label": "PatternPage31",
+      "comment": "",
+      "evidence": "Header-declared CHR ROM on the PPU bus. MMC1 control $1E selects 4 KiB pattern pages with 16-byte planar tiles, including blank tiles.",
+      "views": []
+    },
+    {
+      "id": 127,
+      "offset": 130576,
+      "length": 17,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": "EmbeddedTransferLoop",
+      "comment": "",
+      "evidence": "Both STX operands independently imply origin $FE00 by targeting low bytes of the load and store. INX controls BNE back to $FE02 for 256 iterations. This is a fragment with no established exit routine. MMC1 intercepts these writes, so self-patching would require writable backing. No execution claimed. First byte also within programmed DMC interval.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 65024,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 128,
+      "offset": 130593,
+      "length": 463,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "PatternTail",
+      "comment": "",
+      "evidence": "Two $EA bytes before a $55 run and repeated alternating bit patterns ending at the reset stub. Possible NOP padding with no supported code continuation. No established sample extent here.",
+      "views": []
+    }
+  ],
+  "next_id": 129
+}

@@ -1,0 +1,7 @@
+# Tecmo Baseball, NTSC NES
+
+Title shows Tecmo 1988, Nintendo license. US release likely, revision unresolved. [US manual NES-TL-USA](https://www.digitpress.com/library/manuals/nes/Tecmo%20Baseball.pdf#page=2) suggests Start, directional choice then A, 1P series, All-Star draft and short series, and [pitch speed via direction + A and field transition on contact](https://www.digitpress.com/library/manuals/nes/Tecmo%20Baseball.pdf#page=5). Tested Start and A route, team and pitcher selection, All-Star league choice and strike in [scenarios](scenarios.json). 2P and Watch listed in game. Pitching with Up+A from forced bottom half led to field, speed change unmeasured. No password needed. RAM result shortcut uses the actual score comparison at page 2 $A3CA. The artificial seventh win led to a newspaper and title, not evidence of natural progression. See [ledger](investigation.md).
+
+## Release and presentation
+
+[The Legend of NES US catalog](https://www.thelegendofnes.com/licensed-games/t-licensed-games) and [MobyGames](https://www.mobygames.com/game/11160/tecmo-baseball/) place Tecmo Baseball on the NES in 1989. The title screen's 1988 copyright is distinct from the US release year. [Computer Entertainer's contemporary review](https://upload.wikimedia.org/wikipedia/commons/2/26/Computer_Entertainer_7-12.pdf#page=12) describes first and third base flanking the pitching view. These sources support the public description only. The exact cartridge revision remains unresolved.
