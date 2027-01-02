@@ -1,0 +1,17 @@
+# Commentary progress
+
+Prepared verified baseline. All semantic review entries are pending.
+
+## Round one in progress
+
+Pass-001 baseline verified. Symbol and initial navigation edits rebuilt byte-identically. The second build (game.asm SHA-256 d2232b406f28ee3e144cbd90aee9283b96321175002205b9dc3baee067318d32) adds player, damage, formation and camera annotations. See analysis/c1/notes for the exact hand-traced selections by pair and CPU address. Review is still pending across the full scaffold in review.json. Check long stretches using analysis/c1/check.py. Use analysis/c1/edit.py to preview incremental changes against the editing ledger, then --apply only against its matching source hash. Five unknown intervals remain explained in place. Final verification and read are pending.
+
+## Round one commentary handoff
+
+Input pass-001. Output [local assembly](source/game.asm), [reading copy](reading-after.asm), [review inventory](review.json) and [fresh verification](../analysis/c1/verification.json). The original map and phase-one state remain unchanged. All 1,941 scaffold entries have source locations and summaries. The 3,070 units cover the 524,295 classified bytes, including 40,266 instructions in 91,354 code bytes, all tables, text, header and 32 CHR groups. Each of the five unknown intervals has a local boundary note. No pending classified source ranges. Final editorial audit stays pending.
+
+Names and comments combine direct algorithm tracing with instruction- and control-flow-assisted labeling of repeated handler families. Local scratch aliases distinguish line coordinates and errors, trajectory operands, contact bounds, staff text and scrolling. Names for shared fields identify common uses. The interpretation can vary by handler. Some short state paths have mechanical summaries and selector distinctions where character or visual identity remains uncertain. No new gameplay claims.
+
+Reading-copy checks followed the stage patch grammar (game.asm:8557), stage spawning (10835), charge and burst phases (20872), reflected angular samples (22321), line setup and stepping (33438 and 33545), staff text (37060), screen unpacking (38602), heading normalization and trajectory arithmetic (41495 and 45052), sound control flow (49382), player direction and movement (53302), inline dispatch and OAM (56733 and 56987), contact bounds (60869), 8.8 integration (61659) and frame service (63450). Checked long stretches across pairs and revised state and table comments, local aliases and branch names. A temporary line scratch alias used the wrong pair and failed a rebuild at file offset 153940. Separate setup and update aliases now preserve their exact operands, checked by assertion and a successful fresh verify. Final assembly SHA-256 b63a725ff3d675621e2ba6d8f32d63193c0a8406e7f7d74046c4678ce29dd045. The rebuilt ROM matched the configured original byte for byte. Refreshed the reading copy after that build.
+
+No lead IDs consumed or produced in this phase. [Redirect questions](uncertainties.md) include the nine unknown bytes plus four conflicts within existing Data. See OddSlotPeers (12504), TrajectoryRecords (28217), PlayerLabelRecords (38574) and DisputedOpponentBlock (43448). Inspect the inline dispatch and mapped caller contracts before changing classification. Exact selector domains, less-used copied paths, internal asset boundaries and some game-specific names remain uncertain.

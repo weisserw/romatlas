@@ -1,0 +1,1096 @@
+[
+  {
+    "pass_id": "pass-001",
+    "method": "Fresh emulator.start. Recursively resolve each base from cold, save only snapshots needed for branching (64 named snapshot limit). When branching restore then trace.clear. Reassert complete port 1 buttons list on every step. Tokens [buttons]/frames or bare buttons for 5 frames. Empty buttons release all. a,b,s,t,l,r,u,d = A B Start Select Left Right Up Down. !hex=hexBytes writes internal RAM before next frame. Frame steps max_operations=30000000 timeout_ms=30000. Only coverage-tagged segments traced (capacity 0, BankSwitch detail filter), aggregates cleared before each independent window. Earlier neutral segments normalized here due to NES-001. Original tokens, registers, effective banks and cumulative trace counts in d1/routes.jsonl. All files local.",
+    "checklist": [
+      {
+        "milestone": "Startup and title",
+        "status": "visited",
+        "checkpoints": [
+          "boot",
+          "screen",
+          "logoend",
+          "menu"
+        ],
+        "result": "Publisher logos, rights and title. Neutral at frame 1580 supplies reusable branch."
+      },
+      {
+        "milestone": "Demo and terminal screen",
+        "status": "visited",
+        "checkpoints": [
+          "menu2",
+          "work",
+          "edit",
+          "after",
+          "late",
+          "ready"
+        ],
+        "result": "Countdown, desert cartoon, THE END, then forest and lake cartoon. Neutral throughout. Duplicate early branches confirm ignored input syntax."
+      },
+      {
+        "milestone": "Editor and scene confirmation",
+        "status": "visited",
+        "checkpoints": [
+          "pad",
+          "editor",
+          "pick",
+          "yes",
+          "accept",
+          "newscene"
+        ],
+        "result": "Start accepted with 10 in $0670. Actor menu, scene prompt, Erase highlighted, same school scene after acceptance."
+      },
+      {
+        "milestone": "Actor, action and filmstrip",
+        "status": "visited",
+        "checkpoints": [
+          "char",
+          "motion",
+          "film",
+          "record"
+        ],
+        "result": "Eat Carrot choice, set motion, 1 of 99 filmstrip."
+      },
+      {
+        "milestone": "Alternate scene",
+        "status": "visited",
+        "checkpoints": [
+          "bg",
+          "bg2",
+          "pause",
+          "finalprompt",
+          "left",
+          "result"
+        ],
+        "result": "Desert menu, wait for erasure dialogue, choose left and confirm. Desert editor displayed. Shorter change/desert/applybg timings remained on school scene."
+      },
+      {
+        "milestone": "Dialogue and effects",
+        "status": "visited",
+        "checkpoints": [
+          "dialogue",
+          "fx",
+          "score",
+          "track",
+          "soundok"
+        ],
+        "result": "Stock phrases menu, filmstrip, sound selector and Sound FX 3. No audio verification."
+      },
+      {
+        "milestone": "Hidden credits shortcut",
+        "status": "visited",
+        "checkpoints": [
+          "secret",
+          "credits"
+        ],
+        "result": "Artificial. Title scene at frame 1580. Set RAM 06B0 to 04, the match count checked in bank 13 at BB1C. Trace first 12 frames from clean snapshot, then 120 more frames. Staff roll visible."
+      },
+      {
+        "milestone": "Title sequence shortcut",
+        "status": "visited",
+        "checkpoints": [
+          "natural"
+        ],
+        "result": "Clean restored menu, Up Down Left Right. RAM 06B0=04 and same staff roll without patch."
+      },
+      {
+        "milestone": "Levels, bosses and game-over",
+        "status": "unavailable",
+        "checkpoints": [],
+        "result": "No campaign progression in this editor. See gameplay.md."
+      },
+      {
+        "milestone": "Film playback",
+        "status": "visited",
+        "checkpoints": [
+          "playback",
+          "watch",
+          "reel",
+          "preview",
+          "preview2"
+        ],
+        "result": "Start from 99-frame film. Blank transition, logo, then actor playback against school with editor hidden."
+      }
+    ],
+    "routes": [
+      {
+        "name": "screen",
+        "base": "cold",
+        "steps": "/300",
+        "end_frame": 300,
+        "banks": [
+          14,
+          6,
+          10,
+          15
+        ],
+        "artificial": false,
+        "frame": "d1/screen.png"
+      },
+      {
+        "name": "start",
+        "base": "screen",
+        "steps": "/5 /70",
+        "end_frame": 375,
+        "banks": [
+          14,
+          6,
+          10,
+          15
+        ],
+        "artificial": false,
+        "frame": "d1/start.png"
+      },
+      {
+        "name": "boot",
+        "base": "cold",
+        "steps": "/28",
+        "end_frame": 28,
+        "banks": [
+          14,
+          13,
+          10,
+          15
+        ],
+        "artificial": false,
+        "frame": "d1/boot.png",
+        "coverage": "d1/boot.json.gz",
+        "distinct_opcodes": 1270,
+        "aggregate_loss": 0
+      },
+      {
+        "name": "next",
+        "base": "start",
+        "steps": "/5 /185",
+        "end_frame": 565,
+        "banks": [
+          14,
+          6,
+          10,
+          15
+        ],
+        "artificial": false,
+        "frame": "d1/next.png"
+      },
+      {
+        "name": "title2",
+        "base": "next",
+        "steps": "/5 /150",
+        "end_frame": 720,
+        "banks": [
+          14,
+          13,
+          10,
+          15
+        ],
+        "artificial": false,
+        "frame": "d1/title2.png"
+      },
+      {
+        "name": "logoend",
+        "base": "title2",
+        "steps": "/350",
+        "end_frame": 1070,
+        "banks": [
+          14,
+          6,
+          10,
+          15
+        ],
+        "artificial": false,
+        "frame": "d1/logoend.png"
+      },
+      {
+        "name": "menu",
+        "base": "logoend",
+        "steps": "/5 /340 /5 /160",
+        "end_frame": 1580,
+        "banks": [
+          14,
+          6,
+          10,
+          15
+        ],
+        "artificial": false,
+        "frame": "d1/menu.png"
+      },
+      {
+        "name": "menu2",
+        "base": "menu",
+        "steps": "/5 /130",
+        "end_frame": 1715,
+        "banks": [
+          14,
+          13,
+          10,
+          15
+        ],
+        "artificial": false,
+        "frame": "d1/menu2.png"
+      },
+      {
+        "name": "work",
+        "base": "menu2",
+        "steps": "/280",
+        "end_frame": 1995,
+        "banks": [
+          14,
+          13,
+          10,
+          15
+        ],
+        "artificial": false,
+        "frame": "d1/work.png"
+      },
+      {
+        "name": "edit",
+        "base": "work",
+        "steps": "/5 /9",
+        "end_frame": 2009,
+        "banks": [
+          14,
+          13,
+          10,
+          15
+        ],
+        "artificial": false,
+        "frame": "d1/edit.png",
+        "coverage": "d1/edit.json.gz",
+        "distinct_opcodes": 4402,
+        "aggregate_loss": 0
+      },
+      {
+        "name": "skip",
+        "base": "edit",
+        "steps": "/5 /120",
+        "end_frame": 2134,
+        "banks": [
+          14,
+          13,
+          10,
+          15
+        ],
+        "artificial": false,
+        "frame": "d1/skip.png"
+      },
+      {
+        "name": "panel",
+        "base": "skip",
+        "steps": "/5 /85",
+        "end_frame": 2224,
+        "banks": [
+          14,
+          13,
+          10,
+          15
+        ],
+        "artificial": false,
+        "frame": "d1/panel.png"
+      },
+      {
+        "name": "demoend",
+        "base": "panel",
+        "steps": "/180 /330",
+        "end_frame": 2734,
+        "banks": [
+          14,
+          12,
+          10,
+          15
+        ],
+        "artificial": false,
+        "frame": "d1/demoend.png"
+      },
+      {
+        "name": "after",
+        "base": "demoend",
+        "steps": "/490",
+        "end_frame": 3224,
+        "banks": [
+          14,
+          13,
+          10,
+          15
+        ],
+        "artificial": false,
+        "frame": "d1/after.png"
+      },
+      {
+        "name": "titleA",
+        "base": "menu",
+        "steps": "/40 /100",
+        "end_frame": 1720,
+        "banks": [
+          14,
+          6,
+          10,
+          15
+        ],
+        "artificial": false,
+        "frame": "d1/titleA.png"
+      },
+      {
+        "name": "hold",
+        "base": "titleA",
+        "steps": "/120 /60",
+        "end_frame": 1900,
+        "banks": [
+          14,
+          11,
+          10,
+          15
+        ],
+        "artificial": false,
+        "frame": "d1/hold.png"
+      },
+      {
+        "name": "sel",
+        "base": "hold",
+        "steps": "/5 /90",
+        "end_frame": 1995,
+        "banks": [
+          14,
+          13,
+          10,
+          15
+        ],
+        "artificial": false,
+        "frame": "d1/sel.png"
+      },
+      {
+        "name": "test",
+        "base": "sel",
+        "steps": "/120 /80",
+        "end_frame": 2195,
+        "banks": [
+          14,
+          13,
+          10,
+          15
+        ],
+        "artificial": false,
+        "frame": "d1/test.png"
+      },
+      {
+        "name": "fast",
+        "base": "logoend",
+        "steps": "/5 /15 /5 /15 /5 /15 /5 /15 /5 /15 /5 /15 /5 /15 /5 /15 /5 /15 /5 /15 /5 /15 /5 /15 /5 /15 /5 /15 /5 /15 /5 /15 /5 /15 /5 /15 /5 /15 /5 /15 /5 /15 /5 /15",
+        "end_frame": 1510,
+        "banks": [
+          14,
+          6,
+          10,
+          15
+        ],
+        "artificial": false,
+        "frame": "d1/fast.png"
+      },
+      {
+        "name": "more",
+        "base": "fast",
+        "steps": "/24 /10 /20 /150",
+        "end_frame": 1714,
+        "banks": [
+          14,
+          13,
+          10,
+          15
+        ],
+        "artificial": false,
+        "frame": "d1/more.png"
+      },
+      {
+        "name": "revisit",
+        "base": "menu",
+        "steps": "/1",
+        "end_frame": 1581,
+        "banks": [
+          14,
+          6,
+          10,
+          15
+        ],
+        "artificial": false,
+        "frame": "d1/revisit.png"
+      },
+      {
+        "name": "late",
+        "base": "after",
+        "steps": "/750",
+        "end_frame": 3974,
+        "banks": [
+          14,
+          6,
+          10,
+          15
+        ],
+        "artificial": false,
+        "frame": "d1/late.png"
+      },
+      {
+        "name": "studio",
+        "base": "late",
+        "steps": "/245 /5 /140",
+        "end_frame": 4364,
+        "banks": [
+          14,
+          6,
+          10,
+          15
+        ],
+        "artificial": false,
+        "frame": "d1/studio.png"
+      },
+      {
+        "name": "studio2",
+        "base": "studio",
+        "steps": "/65 /5 /140",
+        "end_frame": 4574,
+        "banks": [
+          14,
+          6,
+          10,
+          15
+        ],
+        "artificial": false,
+        "frame": "d1/studio2.png"
+      },
+      {
+        "name": "status",
+        "base": "studio2",
+        "steps": "/170",
+        "end_frame": 4744,
+        "banks": [
+          14,
+          13,
+          10,
+          15
+        ],
+        "artificial": false,
+        "frame": "d1/status.png"
+      },
+      {
+        "name": "ready",
+        "base": "status",
+        "steps": "/100",
+        "end_frame": 4844,
+        "banks": [
+          14,
+          13,
+          10,
+          15
+        ],
+        "artificial": false,
+        "frame": "d1/ready.png"
+      },
+      {
+        "name": "counter",
+        "base": "menu",
+        "steps": "/5",
+        "end_frame": 1585,
+        "banks": [
+          14,
+          6,
+          10,
+          15
+        ],
+        "artificial": false,
+        "frame": "d1/counter.png"
+      },
+      {
+        "name": "pressed",
+        "base": "counter",
+        "steps": "/2",
+        "end_frame": 1587,
+        "banks": [
+          14,
+          6,
+          10,
+          15
+        ],
+        "artificial": false,
+        "frame": "d1/pressed.png"
+      },
+      {
+        "name": "readpad",
+        "base": "pressed",
+        "steps": "/10",
+        "end_frame": 1597,
+        "banks": [
+          14,
+          6,
+          10,
+          15
+        ],
+        "artificial": false,
+        "frame": "d1/readpad.png"
+      },
+      {
+        "name": "pad",
+        "base": "menu",
+        "steps": "s/6",
+        "end_frame": 1586,
+        "banks": [
+          14,
+          13,
+          10,
+          15
+        ],
+        "artificial": false,
+        "frame": "d1/pad.png"
+      },
+      {
+        "name": "editor",
+        "base": "pad",
+        "steps": "/210",
+        "end_frame": 1796,
+        "banks": [
+          14,
+          13,
+          10,
+          15
+        ],
+        "artificial": false,
+        "frame": "d1/editor.png"
+      },
+      {
+        "name": "pick",
+        "base": "editor",
+        "steps": "r /18 d /18 a /18",
+        "end_frame": 1865,
+        "banks": [
+          14,
+          6,
+          10,
+          15
+        ],
+        "artificial": false,
+        "frame": "d1/pick.png"
+      },
+      {
+        "name": "yes",
+        "base": "pick",
+        "steps": "l /12 a /55",
+        "end_frame": 1942,
+        "banks": [
+          14,
+          6,
+          10,
+          15
+        ],
+        "artificial": false,
+        "frame": "d1/yes.png"
+      },
+      {
+        "name": "accept",
+        "base": "yes",
+        "steps": "l /5 a /4",
+        "end_frame": 1961,
+        "banks": [
+          14,
+          11,
+          10,
+          15
+        ],
+        "artificial": false,
+        "frame": "d1/accept.png",
+        "coverage": "d1/accept.json.gz",
+        "distinct_opcodes": 3165,
+        "aggregate_loss": 0
+      },
+      {
+        "name": "newscene",
+        "base": "accept",
+        "steps": "/120",
+        "end_frame": 2081,
+        "banks": [
+          14,
+          9,
+          10,
+          15
+        ],
+        "artificial": false,
+        "frame": "d1/newscene.png"
+      },
+      {
+        "name": "char",
+        "base": "newscene",
+        "steps": "l /40 d /15 a /50",
+        "end_frame": 2201,
+        "banks": [
+          14,
+          13,
+          10,
+          15
+        ],
+        "artificial": false,
+        "frame": "d1/char.png"
+      },
+      {
+        "name": "motion",
+        "base": "char",
+        "steps": "a /20 r/20 /5 a /30",
+        "end_frame": 2286,
+        "banks": [
+          14,
+          13,
+          10,
+          15
+        ],
+        "artificial": false,
+        "frame": "d1/motion.png"
+      },
+      {
+        "name": "film",
+        "base": "motion",
+        "steps": "a /40",
+        "end_frame": 2331,
+        "banks": [
+          14,
+          13,
+          10,
+          15
+        ],
+        "artificial": false,
+        "frame": "d1/film.png"
+      },
+      {
+        "name": "record",
+        "base": "film",
+        "steps": "r/15 /5 a /80",
+        "end_frame": 2436,
+        "banks": [
+          14,
+          11,
+          10,
+          15
+        ],
+        "artificial": false,
+        "frame": "d1/record.png"
+      },
+      {
+        "name": "watch",
+        "base": "record",
+        "steps": "s /80",
+        "end_frame": 2521,
+        "banks": [
+          14,
+          13,
+          10,
+          15
+        ],
+        "artificial": false,
+        "frame": "d1/watch.png"
+      },
+      {
+        "name": "song",
+        "base": "newscene",
+        "steps": "r /35 r /35 r /35 r /35 d /24 a /40",
+        "end_frame": 2315,
+        "banks": [
+          14,
+          13,
+          10,
+          15
+        ],
+        "artificial": false,
+        "frame": "d1/song.png"
+      },
+      {
+        "name": "tune",
+        "base": "song",
+        "steps": "a /85",
+        "end_frame": 2405,
+        "banks": [
+          14,
+          11,
+          10,
+          15
+        ],
+        "artificial": false,
+        "frame": "d1/tune.png"
+      },
+      {
+        "name": "change",
+        "base": "newscene",
+        "steps": "r /52 d /32 a /60 l /15 a /135",
+        "end_frame": 2400,
+        "banks": [
+          14,
+          9,
+          10,
+          15
+        ],
+        "artificial": false,
+        "frame": "d1/change.png"
+      },
+      {
+        "name": "secret",
+        "base": "menu",
+        "steps": "!6b0=04 /12",
+        "end_frame": 1592,
+        "banks": [
+          14,
+          13,
+          10,
+          15
+        ],
+        "artificial": true,
+        "frame": "d1/secret.png",
+        "coverage": "d1/secret.json.gz",
+        "distinct_opcodes": 1602,
+        "aggregate_loss": 0
+      },
+      {
+        "name": "credits",
+        "base": "secret",
+        "steps": "/120",
+        "end_frame": 1712,
+        "banks": [
+          14,
+          13,
+          10,
+          15
+        ],
+        "artificial": true,
+        "frame": "d1/credits.png"
+      },
+      {
+        "name": "natural",
+        "base": "menu",
+        "steps": "u/3 /2 d/3 /2 l/3 /2 r/3 /115",
+        "end_frame": 1713,
+        "banks": [
+          14,
+          13,
+          10,
+          15
+        ],
+        "artificial": false,
+        "frame": "d1/natural.png"
+      },
+      {
+        "name": "sound",
+        "base": "newscene",
+        "steps": "r /60 r /60 r /60 r /60",
+        "end_frame": 2341,
+        "banks": [
+          14,
+          13,
+          10,
+          15
+        ],
+        "artificial": false,
+        "frame": "d1/sound.png"
+      },
+      {
+        "name": "bg",
+        "base": "editor",
+        "steps": "r /65",
+        "end_frame": 1866,
+        "banks": [
+          14,
+          13,
+          10,
+          15
+        ],
+        "artificial": false,
+        "frame": "d1/bg.png"
+      },
+      {
+        "name": "bg2",
+        "base": "bg",
+        "steps": "d/18 /40",
+        "end_frame": 1924,
+        "banks": [
+          14,
+          5,
+          10,
+          15
+        ],
+        "artificial": false,
+        "frame": "d1/bg2.png"
+      },
+      {
+        "name": "desert",
+        "base": "bg2",
+        "steps": "a /75 l /12 a /165",
+        "end_frame": 2191,
+        "banks": [
+          14,
+          13,
+          10,
+          15
+        ],
+        "artificial": false,
+        "frame": "d1/desert.png"
+      },
+      {
+        "name": "audio",
+        "base": "editor",
+        "steps": "r /70 r /70 r /70 r /70 d /40",
+        "end_frame": 2141,
+        "banks": [
+          14,
+          13,
+          10,
+          15
+        ],
+        "artificial": false,
+        "frame": "d1/audio.png"
+      },
+      {
+        "name": "bg3",
+        "base": "bg2",
+        "steps": "a /95",
+        "end_frame": 2024,
+        "banks": [
+          14,
+          13,
+          10,
+          15
+        ],
+        "artificial": false,
+        "frame": "d1/bg3.png"
+      },
+      {
+        "name": "confirm",
+        "base": "bg3",
+        "steps": "l/12 /12",
+        "end_frame": 2048,
+        "banks": [
+          14,
+          6,
+          10,
+          15
+        ],
+        "artificial": false,
+        "frame": "d1/confirm.png"
+      },
+      {
+        "name": "applybg",
+        "base": "confirm",
+        "steps": "a /205",
+        "end_frame": 2258,
+        "banks": [
+          14,
+          13,
+          10,
+          15
+        ],
+        "artificial": false,
+        "frame": "d1/applybg.png"
+      },
+      {
+        "name": "pause",
+        "base": "bg2",
+        "steps": "/90",
+        "end_frame": 2014,
+        "banks": [
+          14,
+          13,
+          10,
+          15
+        ],
+        "artificial": false,
+        "frame": "d1/pause.png"
+      },
+      {
+        "name": "query",
+        "base": "pause",
+        "steps": "a /55",
+        "end_frame": 2074,
+        "banks": [
+          14,
+          13,
+          10,
+          15
+        ],
+        "artificial": false,
+        "frame": "d1/query.png"
+      },
+      {
+        "name": "finalprompt",
+        "base": "pause",
+        "steps": "a/9 /150",
+        "end_frame": 2173,
+        "banks": [
+          14,
+          6,
+          10,
+          15
+        ],
+        "artificial": false,
+        "frame": "d1/finalprompt.png"
+      },
+      {
+        "name": "left",
+        "base": "finalprompt",
+        "steps": "l/10 /35",
+        "end_frame": 2218,
+        "banks": [
+          14,
+          6,
+          10,
+          15
+        ],
+        "artificial": false,
+        "frame": "d1/left.png"
+      },
+      {
+        "name": "result",
+        "base": "left",
+        "steps": "a/10 /130",
+        "end_frame": 2358,
+        "banks": [
+          14,
+          9,
+          10,
+          15
+        ],
+        "artificial": false,
+        "frame": "d1/result.png"
+      },
+      {
+        "name": "dialogue",
+        "base": "editor",
+        "steps": "r /125 r /125 d /70",
+        "end_frame": 2131,
+        "banks": [
+          14,
+          9,
+          10,
+          15
+        ],
+        "artificial": false,
+        "frame": "d1/dialogue.png"
+      },
+      {
+        "name": "music",
+        "base": "dialogue",
+        "steps": "r /130 r /130 d /60",
+        "end_frame": 2466,
+        "banks": [
+          14,
+          13,
+          10,
+          15
+        ],
+        "artificial": false,
+        "frame": "d1/music.png"
+      },
+      {
+        "name": "fx",
+        "base": "dialogue",
+        "steps": "r /140",
+        "end_frame": 2276,
+        "banks": [
+          14,
+          13,
+          10,
+          15
+        ],
+        "artificial": false,
+        "frame": "d1/fx.png"
+      },
+      {
+        "name": "score",
+        "base": "fx",
+        "steps": "r /170",
+        "end_frame": 2451,
+        "banks": [
+          14,
+          13,
+          10,
+          15
+        ],
+        "artificial": false,
+        "frame": "d1/score.png"
+      },
+      {
+        "name": "track",
+        "base": "score",
+        "steps": "r /135 d/8 /55",
+        "end_frame": 2654,
+        "banks": [
+          14,
+          5,
+          10,
+          15
+        ],
+        "artificial": false,
+        "frame": "d1/track.png"
+      },
+      {
+        "name": "playback",
+        "base": "record",
+        "steps": "s/6 /22",
+        "end_frame": 2464,
+        "banks": [
+          14,
+          11,
+          10,
+          15
+        ],
+        "artificial": false,
+        "frame": "d1/playback.png"
+      },
+      {
+        "name": "soundok",
+        "base": "track",
+        "steps": "a /110",
+        "end_frame": 2769,
+        "banks": [
+          14,
+          13,
+          10,
+          15
+        ],
+        "artificial": false,
+        "frame": "d1/soundok.png"
+      },
+      {
+        "name": "reel",
+        "base": "record",
+        "steps": "s/24 /185",
+        "end_frame": 2645,
+        "banks": [
+          14,
+          13,
+          10,
+          15
+        ],
+        "artificial": false,
+        "frame": "d1/reel.png"
+      },
+      {
+        "name": "preview",
+        "base": "reel",
+        "steps": "/140",
+        "end_frame": 2785,
+        "banks": [
+          14,
+          6,
+          10,
+          15
+        ],
+        "artificial": false,
+        "frame": "d1/preview.png"
+      },
+      {
+        "name": "preview2",
+        "base": "preview",
+        "steps": "/290",
+        "end_frame": 3075,
+        "banks": [
+          14,
+          13,
+          10,
+          15
+        ],
+        "artificial": false,
+        "frame": "d1/preview2.png"
+      }
+    ]
+  }
+]

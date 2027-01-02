@@ -1,0 +1,293 @@
+[
+  {
+    "id": "boot",
+    "milestone": "Power on",
+    "route": "p1/title.py frames 1\u20137 released and traced. All routes port 1, unspecified buttons released. Frame steps max_operations 100000000 timeout_ms 90000.",
+    "status": "visited",
+    "artificial": false,
+    "result": "MMC3 startup and reset.",
+    "evidence": [
+      "analysis/p1/boot.cov"
+    ],
+    "unique_traced_starts": 877,
+    "incremental_fetch_bytes": 1921
+  },
+  {
+    "id": "combo",
+    "milestone": "Title and failed combined cheat",
+    "route": "title.py released through frame 460, snapshot title. Alternate one frame pressed and one released for A\u00d73 B\u00d73 Select\u00d73 then A+Start. Idle 55 to menu.json. probe.py Right, Down, A, Start each 2 on 2 off except last Start 2 then 290 idle.",
+    "status": "attempted",
+    "artificial": false,
+    "result": "Combined last chord skipped selector. Ordinary world map followed.",
+    "evidence": [
+      "analysis/p1/combo.cov",
+      "analysis/p1/frames/s719.png"
+    ],
+    "unique_traced_starts": 1290,
+    "incremental_fetch_bytes": 839
+  },
+  {
+    "id": "menu",
+    "milestone": "Stage select",
+    "route": "menu.py restore title. A\u00d73 B\u00d73 Select\u00d73 A then Start, each 2 on 2 off. Release 119+14 traced-window frames (only final 14 traced) then 60 to level.json f697. Probe Right Down A 2 on 2 off each.",
+    "status": "visited",
+    "artificial": false,
+    "result": "Separate final A set $25=1, Down selected 2. Snapshot precedes navigation.",
+    "evidence": [
+      "analysis/p1/menu.cov",
+      "analysis/p1/frames/down.png"
+    ],
+    "unique_traced_starts": 1041,
+    "incremental_fetch_bytes": 723
+  },
+  {
+    "id": "v0",
+    "milestone": "Opening",
+    "route": "restore level.json, release 8 frames [6,7,14,15], default choice. p1/play.py 0 and exact frame chunks in v0.log.",
+    "status": "visited",
+    "artificial": false,
+    "result": "Map and partner briefing.",
+    "evidence": [
+      "analysis/p1/v0.cov",
+      "analysis/p1/v0.log",
+      "analysis/p1/frames/v0_1014.png"
+    ],
+    "unique_traced_starts": 2001,
+    "incremental_fetch_bytes": 1808
+  },
+  {
+    "id": "v-1",
+    "milestone": "Spaceship",
+    "route": "restore level.json, release 8 frames [6,7,14,15], Up 2 released 2 repeated 1. p1/play.py -1 and exact frame chunks in v-1.log.",
+    "status": "visited",
+    "artificial": false,
+    "result": "Up wrap to selection 24, arena with two moving robots.",
+    "evidence": [
+      "analysis/p1/v-1.cov",
+      "analysis/p1/v-1.log",
+      "analysis/p1/frames/v-1_915.png"
+    ],
+    "unique_traced_starts": 2623,
+    "incremental_fetch_bytes": 3226
+  },
+  {
+    "id": "g-3",
+    "milestone": "Mansion",
+    "route": "restore level.json, release 8 frames [6,7,14,15], Up 2 released 2 repeated 3. p1/stages.py -3 and exact frame chunks in g-3.log.",
+    "status": "visited",
+    "artificial": false,
+    "result": "Up three times to selection 22 then partner prompt and mansion.",
+    "evidence": [
+      "analysis/p1/g-3.cov",
+      "analysis/p1/g-3.log",
+      "analysis/p1/frames/g-3_953.png"
+    ],
+    "unique_traced_starts": 707,
+    "incremental_fetch_bytes": 13
+  },
+  {
+    "id": "mg-3",
+    "milestone": "Mansion movement",
+    "route": "Restore g-3.json. p1/move.py g-3 and log.",
+    "status": "visited",
+    "artificial": false,
+    "result": "Right+B runs, A jumps, down changes posture. Guard on mansion floor.",
+    "evidence": [
+      "analysis/p1/mg-3.cov",
+      "analysis/p1/mg-3.log",
+      "analysis/p1/frames/mg-3_1571.png"
+    ],
+    "unique_traced_starts": 2669,
+    "incremental_fetch_bytes": 801
+  },
+  {
+    "id": "g22",
+    "milestone": "Final boss",
+    "route": "restore level.json, release 8 frames [6,7,14,15], RAM $0053 and $07F0 each set to decimal 22. p1/stages.py 22 and exact frame chunks in g22.log.",
+    "status": "visited",
+    "artificial": true,
+    "result": "Selection 23 entered mechanical boss arena.",
+    "evidence": [
+      "analysis/p1/g22.cov",
+      "analysis/p1/g22.log",
+      "analysis/p1/frames/g22_1265.png"
+    ],
+    "unique_traced_starts": 820,
+    "incremental_fetch_bytes": 232
+  },
+  {
+    "id": "mg22",
+    "milestone": "Final boss movement",
+    "route": "Restore g22.json. p1/move.py g22 and log.",
+    "status": "visited",
+    "artificial": true,
+    "result": "Right+B runs, A jumps, down changes posture. Piston and boss in money room.",
+    "evidence": [
+      "analysis/p1/mg22.cov",
+      "analysis/p1/mg22.log",
+      "analysis/p1/frames/mg22_1559.png"
+    ],
+    "unique_traced_starts": 2681,
+    "incremental_fetch_bytes": 968
+  },
+  {
+    "id": "a4",
+    "milestone": "First world boss",
+    "route": "restore level.json, release 8 frames [6,7,14,15], RAM $0053 and $07F0 each set to decimal 4. p1/actions.py 4 and exact frame chunks in a4.log.",
+    "status": "visited",
+    "artificial": true,
+    "result": "Partner selection.",
+    "evidence": [
+      "analysis/p1/a4.cov",
+      "analysis/p1/a4.log",
+      "analysis/p1/frames/a4_1185.png"
+    ],
+    "unique_traced_starts": 1562,
+    "incremental_fetch_bytes": 360
+  },
+  {
+    "id": "ma4",
+    "milestone": "First world boss movement",
+    "route": "Restore a4.json. p1/more.py a4 and log.",
+    "status": "visited",
+    "artificial": true,
+    "result": "Right+B runs, A jumps, down changes posture. Boss with torch-lit backdrop.",
+    "evidence": [
+      "analysis/p1/ma4.cov",
+      "analysis/p1/ma4.log",
+      "analysis/p1/frames/ma4_1492.png"
+    ],
+    "unique_traced_starts": 2443,
+    "incremental_fetch_bytes": 680
+  },
+  {
+    "id": "a6",
+    "milestone": "Water",
+    "route": "restore level.json, release 8 frames [6,7,14,15], RAM $0053 and $07F0 each set to decimal 6. p1/actions.py 6 and exact frame chunks in a6.log.",
+    "status": "visited",
+    "artificial": true,
+    "result": "Partner selection.",
+    "evidence": [
+      "analysis/p1/a6.cov",
+      "analysis/p1/a6.log",
+      "analysis/p1/frames/a6_1185.png"
+    ],
+    "unique_traced_starts": 1562,
+    "incremental_fetch_bytes": 0
+  },
+  {
+    "id": "ma6",
+    "milestone": "Water movement",
+    "route": "Restore a6.json. p1/more.py a6 and log.",
+    "status": "visited",
+    "artificial": true,
+    "result": "Right+B runs, A jumps, down changes posture. Underwater movement and bubbles.",
+    "evidence": [
+      "analysis/p1/ma6.cov",
+      "analysis/p1/ma6.log",
+      "analysis/p1/frames/ma6_1492.png"
+    ],
+    "unique_traced_starts": 2773,
+    "incremental_fetch_bytes": 1104
+  },
+  {
+    "id": "w12",
+    "milestone": "Third world",
+    "route": "restore level.json, release 8 frames [6,7,14,15], RAM $0053 and $07F0 each set to decimal 12. p1/later.py 12 and exact frame chunks in w12.log.",
+    "status": "visited",
+    "artificial": true,
+    "result": "Chase among floating blocks, jumping and running.",
+    "evidence": [
+      "analysis/p1/w12.cov",
+      "analysis/p1/w12.log",
+      "analysis/p1/frames/w12_1384.png"
+    ],
+    "unique_traced_starts": 3234,
+    "incremental_fetch_bytes": 1055
+  },
+  {
+    "id": "w17",
+    "milestone": "Fourth world",
+    "route": "restore level.json, release 8 frames [6,7,14,15], RAM $0053 and $07F0 each set to decimal 17. p1/later.py 17 and exact frame chunks in w17.log.",
+    "status": "visited",
+    "artificial": true,
+    "result": "Chase among vertical walls and moving character.",
+    "evidence": [
+      "analysis/p1/w17.cov",
+      "analysis/p1/w17.log",
+      "analysis/p1/frames/w17_1384.png"
+    ],
+    "unique_traced_starts": 2945,
+    "incremental_fetch_bytes": 461
+  },
+  {
+    "id": "end",
+    "milestone": "Completion transition",
+    "route": "end.py restore g22.json [6,7,14,15] set RAM $07EA=1 then 3 released, 3 Start, 8+64 released, 80 A, 4 released.",
+    "status": "visited",
+    "artificial": true,
+    "result": "Consumed flag on Start, $4C 8\u219216, $05BA advanced through 3.",
+    "evidence": [
+      "analysis/p1/end.cov",
+      "analysis/p1/end.log",
+      "analysis/p1/frames/g22_1401.png"
+    ],
+    "unique_traced_starts": 3446,
+    "incremental_fetch_bytes": 1029
+  },
+  {
+    "id": "mend",
+    "milestone": "Rescue",
+    "route": "move.py end restores end.json, 130 released 4 A 119 released.",
+    "status": "visited",
+    "artificial": true,
+    "result": "Rescue text, $05BA=5.",
+    "evidence": [
+      "analysis/p1/mend.cov",
+      "analysis/p1/mend.log",
+      "analysis/p1/frames/mend_1871.png"
+    ],
+    "unique_traced_starts": 1142,
+    "incremental_fetch_bytes": 144
+  },
+  {
+    "id": "credits",
+    "milestone": "Credits",
+    "route": "credits.py restore end.json [6,7,14,15] write RAM $05BA..BB=07 00, release 4+110+6+185+4 frames.",
+    "status": "visited",
+    "artificial": true,
+    "result": "Credits initialized through $A9E3, title scrolling, cursor advanced to 37. End of roll deferred, reset route static.",
+    "evidence": [
+      "analysis/p1/credits.cov",
+      "analysis/p1/credits.log",
+      "analysis/p1/frames/credits1931.png"
+    ],
+    "unique_traced_starts": 1108,
+    "incremental_fetch_bytes": 127
+  },
+  {
+    "id": "r1-tail",
+    "milestone": "Credit terminator",
+    "route": "Import p1/end.json, [6,7,14,15]. Write $05BA..BB=07 00, 114 released, save, $C0=AD $7A9=7B for CPU ADCD+7B=AE48 ($FF). Release 34+130+96 then request 220. Port 1. Frame chunks limited to 100000000 operations and 90000 ms. Instruction aggregate only.",
+    "status": "attempted",
+    "artificial": true,
+    "result": "Ending steps 9,10,11,15. Last request timed out, no trace retained or post-timeout claim. Historical script did not reach its cleanup. Use snapshot.load for named restore as in terminal.py.",
+    "evidence": [
+      "analysis/redirect/r1-b837/finalscreen.py",
+      "analysis/redirect/r1-b837/finalscreen.log"
+    ]
+  },
+  {
+    "id": "r1-terminal",
+    "milestone": "Final background",
+    "route": "Fresh p1/end.json [6,7,14,15], $05BA..BB=0D 00. Release 5 traced and 48 untraced. Save beforeSkip, $052E=01, trace 4 released, Start 3, release 5. Restore beforeSkip. Port 1. Frame chunks limited to 100000000 operations and 90000 ms. Instruction aggregate only.",
+    "status": "visited",
+    "artificial": true,
+    "result": "THE END visible. Step 14 to 15, timer shortened to reach 16. Start did not advance it in this sample. Selected physical starts include $025CF and $0260C in [0,1,14,15], aggregate drops zero. No reset or natural passage claimed.",
+    "evidence": [
+      "analysis/redirect/r1-b837/terminal.py",
+      "analysis/redirect/r1-b837/terminal.log",
+      "analysis/redirect/r1-b837/terminal.png"
+    ]
+  }
+]

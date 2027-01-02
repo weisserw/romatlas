@@ -1,0 +1,361 @@
+[
+  {
+    "phase": "pass-001",
+    "format": "Each token sets complete P1 buttons for N frames using N,button,... or N for release. + prefix enables aggregate traces for that interval. $RAM=hex writes bytes. @name exports snapshot. Restore from pass1/name.snap relative to analysis or replay its parent. play.py uses max_operations 100000000 and timeout_ms 90000 per step. Earlier JSON through intro contains attempted button strings, ignored by the old request form. The routes here are corrected to actual input. Before edits import the clean parent. Every step reasserts buttons. Effective banks, detailed aggregate counts and final states are in linked JSON.",
+    "hypotheses": "Check four ordinary rides, castle transition via $9EC5 and $CE36 room records, finale at $18=09 and credits at $19=02. See gameplay.md and investigation.md.",
+    "checklist": [
+      {
+        "milestone": "License startup",
+        "id": "title",
+        "status": "visited",
+        "route": "+12 315 +2 60 @title",
+        "restore": "power-on",
+        "artificial": false,
+        "frame": 389,
+        "observed_result": "License startup visible or in progress",
+        "new_physical_instruction_starts": 738,
+        "evidence": [
+          "analysis/pass1/title.json",
+          "analysis/pass1/title.ram",
+          "analysis/pass1/title.ppm"
+        ]
+      },
+      {
+        "milestone": "Konami logo",
+        "id": "menu",
+        "status": "visited",
+        "route": "120 +2 80 +2 @menu",
+        "restore": "title",
+        "artificial": false,
+        "frame": 593,
+        "observed_result": "Konami logo visible or in progress",
+        "new_physical_instruction_starts": 18,
+        "evidence": [
+          "analysis/pass1/menu.json",
+          "analysis/pass1/menu.ram",
+          "analysis/pass1/menu.ppm"
+        ]
+      },
+      {
+        "milestone": "Title",
+        "id": "logo",
+        "status": "visited",
+        "route": "150 +3 68 +2 @logo",
+        "restore": "menu",
+        "artificial": false,
+        "frame": 816,
+        "observed_result": "Title visible or in progress",
+        "new_physical_instruction_starts": 164,
+        "evidence": [
+          "analysis/pass1/logo.json",
+          "analysis/pass1/logo.ram",
+          "analysis/pass1/logo.ppm"
+        ]
+      },
+      {
+        "milestone": "Attract fade",
+        "id": "start",
+        "status": "visited",
+        "route": "+5 110 +3 @start",
+        "restore": "logo",
+        "artificial": false,
+        "frame": 934,
+        "observed_result": "Title timeout or attract flow, no effective input",
+        "new_physical_instruction_starts": 297,
+        "evidence": [
+          "analysis/pass1/start.json",
+          "analysis/pass1/start.ram",
+          "analysis/pass1/start.ppm"
+        ]
+      },
+      {
+        "milestone": "Acme Acres",
+        "id": "park",
+        "status": "visited",
+        "route": "+4 85 +5 @park",
+        "restore": "start",
+        "artificial": false,
+        "frame": 1028,
+        "observed_result": "Acme Acres visible or in progress",
+        "new_physical_instruction_starts": 494,
+        "evidence": [
+          "analysis/pass1/park.json",
+          "analysis/pass1/park.ram",
+          "analysis/pass1/park.ppm"
+        ]
+      },
+      {
+        "milestone": "Attract park panorama",
+        "id": "gate",
+        "status": "visited",
+        "route": "+3 54 +3 148 +2 @gate",
+        "restore": "park",
+        "artificial": false,
+        "frame": 1238,
+        "observed_result": "Attract park panorama visible or in progress",
+        "new_physical_instruction_starts": 275,
+        "evidence": [
+          "analysis/pass1/gate.json",
+          "analysis/pass1/gate.ram",
+          "analysis/pass1/gate.ppm"
+        ]
+      },
+      {
+        "milestone": "Attract narration",
+        "id": "launch",
+        "status": "attempted",
+        "route": "8 +3 110 +2 46 +4 @launch",
+        "restore": "logo",
+        "artificial": false,
+        "frame": 989,
+        "observed_result": "Title timeout or attract flow, no effective input",
+        "new_physical_instruction_starts": 41,
+        "evidence": [
+          "analysis/pass1/launch.json",
+          "analysis/pass1/launch.ram",
+          "analysis/pass1/launch.ppm"
+        ]
+      },
+      {
+        "milestone": "Input diagnosis",
+        "id": "check",
+        "status": "attempted",
+        "route": "+3",
+        "restore": "logo",
+        "artificial": false,
+        "frame": 819,
+        "observed_result": "Title timeout or attract flow, no effective input",
+        "new_physical_instruction_starts": 0,
+        "evidence": [
+          "analysis/pass1/check.json",
+          "analysis/pass1/check.ram",
+          "analysis/pass1/check.ppm"
+        ]
+      },
+      {
+        "milestone": "Attract playback",
+        "id": "intro",
+        "status": "attempted",
+        "route": "139 +3 117 +4 75 +2 @intro",
+        "restore": "menu",
+        "artificial": false,
+        "frame": 933,
+        "observed_result": "Title timeout or attract flow, no effective input",
+        "new_physical_instruction_starts": 0,
+        "evidence": [
+          "analysis/pass1/intro.json",
+          "analysis/pass1/intro.ram",
+          "analysis/pass1/intro.ppm"
+        ]
+      },
+      {
+        "milestone": "Ride selection",
+        "id": "story",
+        "status": "visited",
+        "route": "+3,start 125 +4 43 +2,start 80 +2 @story",
+        "restore": "logo",
+        "artificial": false,
+        "frame": 1075,
+        "observed_result": "Ride selection visible or in progress",
+        "new_physical_instruction_starts": 413,
+        "evidence": [
+          "analysis/pass1/story.json",
+          "analysis/pass1/story.ram",
+          "analysis/pass1/story.ppm"
+        ]
+      },
+      {
+        "milestone": "Roller coaster ticket prompt",
+        "id": "ride",
+        "status": "visited",
+        "route": "+2,right 45 +3,a 72 +2,a 64 +2,start 55 +2 @ride",
+        "restore": "story",
+        "artificial": false,
+        "frame": 1322,
+        "observed_result": "Roller coaster ticket prompt visible or in progress",
+        "new_physical_instruction_starts": 170,
+        "evidence": [
+          "analysis/pass1/ride.json",
+          "analysis/pass1/ride.ram",
+          "analysis/pass1/ride.ppm"
+        ]
+      },
+      {
+        "milestone": "Bumper cars",
+        "id": "level2",
+        "status": "visited",
+        "route": "$25=02 $6de=0e01 +7 75 +3,right,a 36,right +2,b 40,right +2 @level2",
+        "restore": "ride",
+        "artificial": true,
+        "frame": 1487,
+        "observed_result": "Bumper cars visible or in progress",
+        "new_physical_instruction_starts": 1260,
+        "evidence": [
+          "analysis/pass1/level2.json",
+          "analysis/pass1/level2.ram",
+          "analysis/pass1/level2.ppm"
+        ]
+      },
+      {
+        "milestone": "Coaster load",
+        "id": "coaster",
+        "status": "visited",
+        "route": "+3,a 65 +3,a 54 +3,start 80 +3,right,a 56 +2 @coaster",
+        "restore": "ride",
+        "artificial": false,
+        "frame": 1591,
+        "observed_result": "Stage 0, mode 4, substate 4, blue fade before active ride",
+        "new_physical_instruction_starts": 239,
+        "evidence": [
+          "analysis/pass1/coaster.json",
+          "analysis/pass1/coaster.ram",
+          "analysis/pass1/coaster.ppm"
+        ]
+      },
+      {
+        "milestone": "Train roof",
+        "id": "level3",
+        "status": "visited",
+        "route": "$25=03 $6de=0e01 +7 75 +3,right,a 36,right +2,b 40,right +2 @level3",
+        "restore": "ride",
+        "artificial": true,
+        "frame": 1487,
+        "observed_result": "Train roof visible or in progress",
+        "new_physical_instruction_starts": 492,
+        "evidence": [
+          "analysis/pass1/level3.json",
+          "analysis/pass1/level3.ram",
+          "analysis/pass1/level3.ppm"
+        ]
+      },
+      {
+        "milestone": "River board",
+        "id": "level4",
+        "status": "visited",
+        "route": "$25=04 $6de=0e01 +7 75 +3,right,a 36,right +2,b 40,right +2 @level4",
+        "restore": "ride",
+        "artificial": true,
+        "frame": 1487,
+        "observed_result": "River board visible or in progress",
+        "new_physical_instruction_starts": 805,
+        "evidence": [
+          "analysis/pass1/level4.json",
+          "analysis/pass1/level4.ram",
+          "analysis/pass1/level4.ppm"
+        ]
+      },
+      {
+        "milestone": "Coaster on track",
+        "id": "run",
+        "status": "visited",
+        "route": "+4,right,a 50,right +2,b 36 +3,start 14 +2,start 35 +2",
+        "restore": "coaster",
+        "artificial": false,
+        "frame": 1739,
+        "observed_result": "Coaster on track visible or in progress",
+        "new_physical_instruction_starts": 981,
+        "evidence": [
+          "analysis/pass1/run.json",
+          "analysis/pass1/run.ram",
+          "analysis/pass1/run.ppm"
+        ]
+      },
+      {
+        "milestone": "Finale animation",
+        "id": "ending",
+        "status": "visited",
+        "route": "$18=0900 $6de=0000 +5 90 +3,a 55 +2 @ending",
+        "restore": "story",
+        "artificial": true,
+        "frame": 1230,
+        "observed_result": "Finale animation visible or in progress",
+        "new_physical_instruction_starts": 284,
+        "evidence": [
+          "analysis/pass1/ending.json",
+          "analysis/pass1/ending.ram",
+          "analysis/pass1/ending.ppm"
+        ]
+      },
+      {
+        "milestone": "Credits roll",
+        "id": "credits",
+        "status": "visited",
+        "route": "$18=0902 $6de=0000 +5 88 +2,start 40 +2",
+        "restore": "story",
+        "artificial": true,
+        "frame": 1212,
+        "observed_result": "Credits roll visible or in progress",
+        "new_physical_instruction_starts": 378,
+        "evidence": [
+          "analysis/pass1/credits.json",
+          "analysis/pass1/credits.ram",
+          "analysis/pass1/credits.ppm"
+        ]
+      },
+      {
+        "milestone": "Castle room 6",
+        "id": "castle6",
+        "status": "visited",
+        "route": "$25=05 $6de=0e01 8 $79=06 $6d0=01 +6 62 +3,right,a 29,right +3,right,b 32 +3,right",
+        "restore": "ride",
+        "artificial": true,
+        "frame": 1468,
+        "observed_result": "Castle room 6 visible or in progress",
+        "new_physical_instruction_starts": 1059,
+        "evidence": [
+          "analysis/pass1/castle6.json",
+          "analysis/pass1/castle6.ram",
+          "analysis/pass1/castle6.ppm"
+        ]
+      },
+      {
+        "milestone": "Castle room 4",
+        "id": "castle4",
+        "status": "visited",
+        "route": "$25=05 $6de=0e01 8 $79=04 $6d0=01 +6 62 +3,right,a 29,right +3,right,b 32 +3,right",
+        "restore": "ride",
+        "artificial": true,
+        "frame": 1468,
+        "observed_result": "Castle room 4 visible or in progress",
+        "new_physical_instruction_starts": 282,
+        "evidence": [
+          "analysis/pass1/castle4.json",
+          "analysis/pass1/castle4.ram",
+          "analysis/pass1/castle4.ppm"
+        ]
+      },
+      {
+        "milestone": "Castle entrance",
+        "id": "hall",
+        "status": "visited",
+        "route": "$25=05 $6de=0e01 8 $79=00 $6d0=01 +4 64 +3,right,a 20,right +2,b",
+        "restore": "ride",
+        "artificial": true,
+        "frame": 1423,
+        "observed_result": "Castle entrance visible or in progress",
+        "new_physical_instruction_starts": 149,
+        "evidence": [
+          "analysis/pass1/hall.json",
+          "analysis/pass1/hall.ram",
+          "analysis/pass1/hall.ppm"
+        ]
+      },
+      {
+        "milestone": "Castle boss",
+        "id": "boss",
+        "status": "visited",
+        "route": "$25=05 $6de=0e01 8 $79=06 $6d0=01 72 64,right,b +3,right,a 83,right +3,right,b 42,right +2",
+        "restore": "ride",
+        "artificial": true,
+        "frame": 1599,
+        "observed_result": "Castle boss visible or in progress",
+        "new_physical_instruction_starts": 44,
+        "evidence": [
+          "analysis/pass1/boss.json",
+          "analysis/pass1/boss.ram",
+          "analysis/pass1/boss.ppm"
+        ]
+      }
+    ]
+  }
+]

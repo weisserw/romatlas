@@ -1,0 +1,3 @@
+# C2 handoff
+
+Pass-002 current-source readability complete. [Progress and source checks](../../commentary/progress.md), [limitations](../../commentary/uncertainties.md), [verification](../../commentary/verification.json) and [reading copy](../../commentary/reading-after.asm). Prior commentary preserved in [round-1](../round-1/commentary/). Reviewed all 262157 classified bytes and noted three unknowns. Six accepted R1 proposals and the song findings incorporated. R1-film 1605F, R1-sound 197CB and R1-copy 1ECAF remain blocked as in D2. No new IDs, no deferred ranges or toolkit issues. No audit. Free 19 GiB, scratch 4 KiB.

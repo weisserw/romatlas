@@ -1,0 +1,185 @@
+[
+  {
+    "milestone": "Boot, logo and main menu",
+    "status": "visited",
+    "start": "emulator.start [0,1,14,15]",
+    "recipe": "Neutral throughout 10/10 260 60 60 30 5/5 110 3/3 70 3/3 100 260 4/4 60 3/3 150 3/3 2/2 6 then 5/5:start 60",
+    "result": "Single-button RPC ignored until frame 1199 (NES-01). Start skips cinematic. Save menu2 frame 1264 [10,11,14,15].",
+    "evidence": [
+      "pass1/flight.json",
+      "pass1/menu2.png"
+    ],
+    "notation": "Across all routes N/T:buttons = N frames, trace last T (default 1), omit buttons for release all. Full port 1 state each step, port 2 neutral unless specified. Split any N/T into N-T untraced + T traced. Frame step max_operations 35000*frames+30000, timeout 120000 ms, special 2/2 at 1191 budget 120000 operations. Clear trace before branches unless continuing same route. Capture contexts [file offset or RAM address,space,CPU alias,PRG slots], Instruction capacity 0. All final paths aggregate_dropped=0. Earlier separate 150 frame full trace timed out at 20s and was discarded. All RAM edits hexadecimal. Labels for PNGs are evidence identifiers independent of snapshot names."
+  },
+  {
+    "milestone": "1P mission briefing and weapons",
+    "status": "visited",
+    "start": "continue menu2",
+    "recipe": "4/4:start 120 4/4:start 50 4/4:a 80 320 6/2:down 4/3:a 200 6/2:down 5/3:a 90",
+    "result": "Mission #1 bomber briefing, missile select and weapon select end. See also stage1.png, ready.png.",
+    "evidence": [
+      "pass1/flight.json",
+      "pass1/fly.png"
+    ]
+  },
+  {
+    "milestone": "Takeoff, steering and cannon",
+    "status": "visited",
+    "start": "continue frame 2157",
+    "recipe": "3/3:start 200 4/2:a 120:b+right 250:a+down+b 150:a+b 50/4:right+b 150:b 60/3:a+b+right 120/3:b+up 120/2:b+left",
+    "result": "Runway to banked horizon and active encounter script. 6254 distinct physical opcode starts, 100 traced frames of 3384. Save flight.snap at 3264 and combat.snap at 3384, both [10,11,14,15].",
+    "evidence": [
+      "pass1/flight.json",
+      "pass1/3144.png"
+    ]
+  },
+  {
+    "milestone": "Computer duel menu",
+    "status": "visited",
+    "start": "menu2",
+    "recipe": "4/2:select 5 4/2:start 120",
+    "result": "Mode $28=1 selected, briefing reached. Combat represented via two-player route.",
+    "evidence": [
+      "pass1/duel.json",
+      "pass1/1397.png"
+    ]
+  },
+  {
+    "milestone": "Two player weapons",
+    "status": "visited",
+    "start": "menu2",
+    "recipe": "4/2:select 5 4/2:select 6 4/2:start 130",
+    "result": "Mode 2. Save brief frame 1417 [10,11,14,15].",
+    "evidence": [
+      "pass1/dual.json",
+      "pass1/brief.png"
+    ]
+  },
+  {
+    "milestone": "Split screen shortcut",
+    "status": "attempted",
+    "start": "brief",
+    "recipe": "RAM 50=04 22=00 then 8/8 140/3:a+b+right (P2 a+b+left last 140)",
+    "result": "Flight logic ran atop broken menu graphics. Superseded for gameplay by normal route. All traced ROM instructions also lie on independently supported control paths.",
+    "evidence": [
+      "pass1/split.json",
+      "pass1/1565.png"
+    ]
+  },
+  {
+    "milestone": "Two player takeoff and combat",
+    "status": "visited",
+    "start": "brief",
+    "recipe": "8/3:a (P2 a) 130 (P2 release) 280/3:a+b+right 250/3:b+down 355/2:a+down 205/3:a+b+left 155/3:b+up (P2 a+b+left throughout final five runs)",
+    "result": "Two cockpits, HUD and fighter on screen, 5225 distinct physical starts. 9104 normal combined.",
+    "evidence": [
+      "pass1/vsflight.json",
+      "pass1/2800.png"
+    ]
+  },
+  {
+    "milestone": "Final script opening",
+    "status": "visited",
+    "start": "flight.snap 3264 [10,11,14,15]",
+    "recipe": "RAM 48 49 7B 7C = 10 00 00 00, 4A=00 then 4/4 75/3:b+right",
+    "result": "Segment 10h advanced through offset 11h to encounter 0B. Artificial event visit only, no full mission or victory inferred.",
+    "evidence": [
+      "pass1/stage3.json",
+      "pass1/3343.png"
+    ]
+  },
+  {
+    "milestone": "Helicopter encounter",
+    "status": "visited",
+    "start": "flight.snap 3264 [10,11,14,15]",
+    "recipe": "RAM 48 49 7B 7C = 04 EA 80 0A, 4A=00 then 3/3 112/3:b+right",
+    "result": "Helicopter approach message, $4A=0F. Artificial event visit only, no full mission or victory inferred.",
+    "evidence": [
+      "pass1/begin.json",
+      "pass1/begin.png"
+    ]
+  },
+  {
+    "milestone": "Middle mission late encounter",
+    "status": "visited",
+    "start": "flight.snap 3264 [10,11,14,15]",
+    "recipe": "RAM 48 49 7B 7C = 0A 35 40 02, 4A=00 then 3/3 113/3:b+right",
+    "result": "Enemy at 12 o’clock, $4A=0A. Artificial event visit only, no full mission or victory inferred.",
+    "evidence": [
+      "pass1/menu.json",
+      "pass1/menu.png"
+    ]
+  },
+  {
+    "milestone": "Final shuttle encounter",
+    "status": "visited",
+    "start": "flight.snap 3264 [10,11,14,15]",
+    "recipe": "RAM 48 49 7B 7C = 10 40 40 03, 4A=00 then 3/3 114/3:b+right",
+    "result": "Shuttle laser warning, $4A=0E. Artificial event visit only, no full mission or victory inferred.",
+    "evidence": [
+      "pass1/intro.json",
+      "pass1/intro.png"
+    ]
+  },
+  {
+    "milestone": "Carrier approach",
+    "status": "visited",
+    "start": "flight.snap 3264 [10,11,14,15]",
+    "recipe": "RAM 48 49 7B 7C = 10 4B 62 03, 4A=00 then 3/3 115/3:b+right 200/2:down+b 180/2:a+up",
+    "result": "Landing sequence message, $48=11 and $4A=0D. Steering and throttle, approach reticle. Save loadout at 3762 [10,11,14,15]. Artificial event visit only, no full mission or victory inferred.",
+    "evidence": [
+      "pass1/landing.json",
+      "pass1/loadout.png"
+    ]
+  },
+  {
+    "milestone": "Ending cinematic",
+    "status": "visited",
+    "start": "loadout (already artificial)",
+    "recipe": "RAM 22=12 then 3/3 6/6:a 140/2 220/2",
+    "result": "Landing result accepts A, main state 8, overhead plane and scrolling congratulations. Full text and later credits untested.",
+    "evidence": [
+      "pass1/ending.json",
+      "pass1/arm.png"
+    ]
+  },
+  {
+    "milestone": "Attract demo initial control",
+    "status": "visited",
+    "start": "Restore pass1/flight.snap frame 3264 [10,11,14,15], save clean before edits.",
+    "recipe": "RAM 20–22=03 00 00. Neutral 1 1 1 1 1 44 3. For every step trace final min(2,N) frames, budgets and P1 full state per first entry.",
+    "result": "Artificial only. Pair 10 $BCE5 fetched and cursor 02, wait 2D at 3268.",
+    "evidence": [
+      "redirect/r1a/reads.py",
+      "redirect/r1a/reads.log",
+      "redirect/r1a/demo.json"
+    ]
+  },
+  {
+    "milestone": "Options sound toggle",
+    "status": "visited",
+    "start": "Restore pass1/flight.snap frame 3264 [10,11,14,15], save clean before edits.",
+    "recipe": "RAM 20–22=04 00 00, 29=03. 10 3:start 75 4:select 4 4:select 4. For every step trace final min(2,N) frames, budgets and P1 full state per first entry.",
+    "result": "Artificial only. Pair 2 $853A fetched and setting/X changed 00/60 to 01/88 and back.",
+    "evidence": [
+      "redirect/r1a/reads.py",
+      "redirect/r1a/reads.log",
+      "redirect/r1a/option.json"
+    ]
+  },
+  {
+    "milestone": "Carrier credits and Start exit",
+    "status": "visited",
+    "start": "Restore pass1/flight.snap frame 3264 [10,11,14,15], save clean before edits.",
+    "recipe": "RAM 48 49 7B 7C 4A=10 4B 62 03 00. 3 115:b+right 200:down+b 180:a+up. Save approach. RAM 22=12. 3 6:a 360. Clear trace. Twelve 240-frame neutral calls, 2 4:start 120 210. For every step trace final min(2,N) frames, budgets and P1 full state per first entry.",
+    "result": "Artificial only. Graphic designer credits, PUSH START KEY, phase 6 to 7 to 8 and mission state $20=06 after fade. Pair 2 wait, blink and fade handlers fetched.",
+    "evidence": [
+      "redirect/r1a/terminal.py",
+      "redirect/r1a/terminal.log",
+      "redirect/r1a/terminal.json",
+      "redirect/r1a/6051.png",
+      "redirect/r1a/7013.png",
+      "redirect/r1a/7347.png"
+    ]
+  }
+]

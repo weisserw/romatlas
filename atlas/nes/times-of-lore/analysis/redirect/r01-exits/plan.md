@@ -1,0 +1,3 @@
+# r01-exits • pass-001
+
+[Ledger](../../investigation.md) leaves four gaps after direct CFG. [Commentary](../../../commentary/uncertainties.md) suggests paired contracts. Check $002DF and $0AAC2 for stack/register consistency, independent next entry and exact matching exits even if no selector reaches them. Check isolated $1F1F3 and $1F728 against all indirect transfers, stacked target minus one and indexed data reach. A supported dispatch, alternate entry convention or data extension would advance these singletons. Stop when candidate sources end or require speculative selectors. Retain ambiguous bytes. No new gameplay unless a state would discriminate competing roles.

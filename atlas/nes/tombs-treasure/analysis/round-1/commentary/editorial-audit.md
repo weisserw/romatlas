@@ -1,0 +1,7 @@
+# Final editorial review of pass-001
+
+Reused the per-region and per-unit reviews in [review.json](review.json) and inspected the [reading copy](reading-after.asm) against the boundary evidence. Script dispatch stacks the address preceding NextScriptPair and uses descending thresholds. The normal RTS advances the pointer twice. The video ring distinguishes an exact fit from a partial write and repairs the header with a horizontal or vertical address increment. Comments beside those branches explain the carry and wrap behavior.
+
+The first password explanation distributed the fourth symbol incorrectly. The corrected UnpackPasswordGroup description matches the shifts for each input bit, including the two high bits of the second symbol that finish the first output byte. The final naming pass replaced three spurious fixed-window slot numbers with relative positions and distinguished the two writer gaps from the revision field. Numeric resource ordinals record sequence within a directory. See [checks and corrections](progress.md).
+
+The two unclassified intervals have local boundary comments. The [redirect review](../analysis/redirect/r01-tail/review.md) found no independent contract resolving them. Its evidence and line references survive the final naming changes. [Open meanings](uncertainties.md) remain explicitly qualified. No pending readability defects identified. Editorial acceptance concerns this source and leaves ROM classification incomplete.

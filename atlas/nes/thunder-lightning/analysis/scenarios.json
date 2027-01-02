@@ -1,0 +1,16 @@
+[
+ {"round":1,"description":"Thunder & Lightning NTSC. Fresh emulator.start for each script. Port 1 replaces entire button set on each segment, port 2 released. Segments are frames, buttons (empty releases all), optional T enables trace. Timeout 180000 ms and 50000000 operation cap each. Trace capacity zero for aggregate-only, clear before each restored branch. Scripts and contextual fetch JSON in analysis. All route steps finished, no aggregate overflow. Probe exception described in investigation.","banks":"Reset G0 [0,1,2,3]. G3 [12,13,14,15] menus, play and all patches. G2 [8,9,10,11] services. See cpu_context per fetch.",
+ "routes":{
+ "solo":{"script":"r1play.py","segments":[[8,"","T"],[200,""],[5,"start","T"],[85,""],[5,"a","T"],[120,"right"],[6,"left","T"]],"trace":"r1natural.json"},
+ "pair":{"script":"r1two.py","segments":[[208,""],[4,"up","T"],[4,""],[5,"start","T"],[85,""],[5,"a"],[138,"left"],[4,"a right","T"],[84,"right"],[6,"a","T"],[78,""],[7,"left b","T"]],"trace":"r1two.json"},
+ "stage":{"script":"r1later.py","start":[[208,""],[5,"start"],[85,""],[5,"a"]],"branch":"Save init at frame 303, load init and clear trace per stage. Write backing RAM $0060 to 15 or 29 decimal for stage 16 or 30.","segments":[[10,"","T"],[118,""],[6,"a","T"],[110,"left"],[8,"right b","T"]],"trace":["r1stage16.json","r1stage30.json"]},
+ "ending":{"from":"stage 30 frame 555. Save final snapshot. Clear trace and write 256 zeros at backing RAM $0300.","segments":[[5,"a","T"],[84,""],[80,""],[120,""],[6,"","T"]],"trace":"r1clear.json"}},
+ "milestones":[
+ {"status":"visited","route":"solo","result":"Title, start and first playfield, single character","evidence":["r1title.png","r1start.png","r1go.png"]},
+ {"status":"visited","route":"pair","result":"Simultaneous play, moving ball and damaged blocks","evidence":["r1pair.png","r1pair2.png"]},
+ {"status":"deferred","route":"Title, down instead of up","result":"Alternating mode $48=1 shares stage engine and switches players at $8887. No distinct unknown path indicated."},
+ {"status":"visited","route":"stage 16","result":"Mountain backdrop, cloud character and changed brick layout, inputs during update loop","evidence":["level16.png","r1stage16.json"]},
+ {"status":"visited","route":"stage 30","result":"Final spiral of bricks and card suits","evidence":["level30.png","r1stage30.json"]},
+ {"status":"visited","route":"ending","result":"CLEAR 30, bonus 20000, ascent, GAME OVER at frame 844","evidence":["clear.png","next.png","end.png","r1clear.json"]},
+ {"status":"unavailable","route":"ending","result":"Final round advances directly to terminal record in this test. No separate boss or credits indicated."}]}
+]

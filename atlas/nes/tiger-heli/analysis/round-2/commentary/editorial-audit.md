@@ -1,0 +1,7 @@
+# Final editorial review · pass-002
+
+Accepted for reading with one explained unknown. Review credit carries from round 1 through the verified comparison of statements in [round 2](../analysis/redirect/r2-boundary/handoff.md). The changed score ranges now agree with the decimal stores and the two entry points. The source explains the conditional opcode read without extending the table or claiming a natural hit. The life-award scratch overwrite is explicit. Caller checks found no supported dependent selector.
+
+I checked the [reading copy](reading-after.asm) against the reviewed paths. SpawnObjects separates the four-byte index calculation and page bias from slot exhaustion, opening skips and cursor advancement. ExpandSprites explains pointer selection, signed offsets and rejection before advancing OAM. ResolveMapPage accounts for the 240-byte stride and pixel nibbles. AwardTypeScore and AddScore document byte wrapping, column order, playback suppression and decimal carry. AudioDispatch and ReleaseVoice show the masked command domain and jump back to NextVoice. UnresolvedAudioByte keeps the uncertain boundary visible before AssignChannels.
+
+Checked labels and constants for numeric address suffixes, longer intervals between explanations and remaining review flags. No outstanding editorial defect identified. [Uncertainties](uncertainties.md) distinguish observed behavior from conditional paths. Review of the unknown covers the explanation only. It confers no structural classification.

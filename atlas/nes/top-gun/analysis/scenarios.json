@@ -1,0 +1,288 @@
+[
+  {
+    "milestone": "Intro, title select and launch",
+    "status": "visited",
+    "from_snapshot": "power",
+    "recipe": "boot/12 title/510 start/3 brief/100 intro/425 skip/3 select/12 confirm/3 pre/95 logo/5/start menu/12 mode/3/select launch/3/start mission/100 runway/250 ready/350",
+    "result": "1163 neutral frames. Start skipped intro, Select changed $22 to 01 and Start launched. Runway then mission 1 briefing.",
+    "frame": "d1/menu.png",
+    "observed": [
+      "d1/boot.json",
+      "d1/start.json",
+      "d1/skip.json",
+      "d1/confirm.json",
+      "d1/logo.json",
+      "d1/launch.json"
+    ],
+    "added_opcode_starts": 1092,
+    "artificial": false
+  },
+  {
+    "milestone": "Training, missile menu, takeoff, combat",
+    "status": "visited",
+    "from_snapshot": "power",
+    "recipe": "[continue]/0 arm/270 missile/4/select arm2/10 accept/3/start deck/220 air/830 guns/5/a+b+right up/480/down fight/6/a+b+left",
+    "result": "Continuation from ready. First Select at menu transition left $35 zero. Start accepted 40 missiles. Takeoff at guns, active combat at fight with flight $18=07/$2E=01.",
+    "frame": "d1/fight.png",
+    "observed": [
+      "d1/missile.json",
+      "d1/accept.json",
+      "d1/guns.json",
+      "d1/fight.json"
+    ],
+    "added_opcode_starts": 1754,
+    "artificial": false
+  },
+  {
+    "milestone": "Mission 2 combat",
+    "status": "visited",
+    "from_snapshot": "fight",
+    "recipe": "30=0203 2e=00 5c=00 90=00 init2/82 play2/4/a+b+right",
+    "result": "CFE0 initializes mission 2. $2E=1, $0C points to 93BB, contrasting cockpit terrain and weapon reticle.",
+    "frame": "d1/play2.png",
+    "observed": [
+      "d1/play2.json"
+    ],
+    "added_opcode_starts": 86,
+    "artificial": true
+  },
+  {
+    "milestone": "Mission 3 combat",
+    "status": "visited",
+    "from_snapshot": "fight",
+    "recipe": "30=0303 2e=00 5c=00 90=00 init3/82 play3/4/a+b+right",
+    "result": "CFE0 initializes mission 3. $2E=1, $0C points to 9C51, contrasting cockpit terrain and weapon reticle.",
+    "frame": "d1/play3.png",
+    "observed": [
+      "d1/play3.json"
+    ],
+    "added_opcode_starts": 0,
+    "artificial": true
+  },
+  {
+    "milestone": "Mission 4 combat",
+    "status": "visited",
+    "from_snapshot": "fight",
+    "recipe": "30=0403 2e=00 5c=00 90=00 init4/82 play4/4/a+b+right",
+    "result": "CFE0 initializes mission 4. $2E=1, $0C points to A2B4, contrasting cockpit terrain and weapon reticle.",
+    "frame": "d1/play4.png",
+    "observed": [
+      "d1/play4.json"
+    ],
+    "added_opcode_starts": 0,
+    "artificial": true
+  },
+  {
+    "milestone": "Target 4",
+    "status": "visited",
+    "from_snapshot": "play4",
+    "recipe": "3b=01 3e=0000 89=00 30d=00000000000000000000000000 approach4/90 boss4/5/a+b+down",
+    "result": "D139 picks $2E=06. Target message. Still aligning, $5C=1. See final target follow-up.",
+    "frame": "d1/boss4.png",
+    "observed": [
+      "d1/boss4.json"
+    ],
+    "added_opcode_starts": 130,
+    "artificial": true
+  },
+  {
+    "milestone": "Target 3",
+    "status": "visited",
+    "from_snapshot": "play3",
+    "recipe": "3b=01 3e=0000 89=00 30d=00000000000000000000000000 approach3/90 boss3/5/a+b+down",
+    "result": "D139 picks $2E=06. Target message. Boss initialized, $5C=3 and $03BC=3C.",
+    "frame": "d1/boss3.png",
+    "observed": [
+      "d1/boss3.json"
+    ],
+    "added_opcode_starts": 474,
+    "artificial": true
+  },
+  {
+    "milestone": "Target 2",
+    "status": "visited",
+    "from_snapshot": "play2",
+    "recipe": "3b=01 3e=0000 89=00 30d=00000000000000000000000000 approach2/90 boss2/5/a+b+down",
+    "result": "D139 picks $2E=06. Target message. Boss initialized, $5C=3 and $03BC=2C.",
+    "frame": "d1/boss2.png",
+    "observed": [
+      "d1/boss2.json"
+    ],
+    "added_opcode_starts": 36,
+    "artificial": true
+  },
+  {
+    "milestone": "Final target engagement",
+    "status": "visited",
+    "from_snapshot": "boss4",
+    "recipe": "3e=0000 50=0000 four/160 rocket/5/a+b target/250/a fire/5/a+b+up",
+    "result": "D453 and D48B alignment gate passed. $03BC=4C and boss health bar. Missile count fell from 28 to 27 hex.",
+    "frame": "d1/target.png",
+    "observed": [
+      "d1/rocket.json",
+      "d1/fire.json"
+    ],
+    "added_opcode_starts": 282,
+    "artificial": true
+  },
+  {
+    "milestone": "Low fuel call",
+    "status": "visited",
+    "from_snapshot": "play2",
+    "recipe": "36=02 call/4/start tanker/90 hose/4/a+left",
+    "result": "D145 transitions to phase 4. Fuel empty shown, transfer $43 still 16.",
+    "frame": "d1/tanker.png",
+    "observed": [
+      "d1/call.json",
+      "d1/hose.json"
+    ],
+    "added_opcode_starts": 241,
+    "artificial": true
+  },
+  {
+    "milestone": "Tanker approach",
+    "status": "visited",
+    "from_snapshot": "play2",
+    "recipe": "36=02 fuel/3/start 43=00 50=0000 queue/12 connect/140 reach/6/down+a",
+    "result": "Skipped transfer wait. D2EB active, plane enters from right.",
+    "frame": "d1/reach.png",
+    "observed": [
+      "d1/reach.json"
+    ],
+    "added_opcode_starts": 86,
+    "artificial": true
+  },
+  {
+    "milestone": "Tanker controls",
+    "status": "visited",
+    "from_snapshot": "play2",
+    "recipe": "36=02 refuel/3/start 43=00 50=0000 supply/390 couple/4/up+b",
+    "result": "Longer branch. Tanker ahead, $9F=1. Docking success untested.",
+    "frame": "d1/supply.png",
+    "observed": [
+      "d1/couple.json"
+    ],
+    "added_opcode_starts": 48,
+    "artificial": true
+  },
+  {
+    "milestone": "Landing setup",
+    "status": "visited",
+    "from_snapshot": "play4",
+    "recipe": "2e=05 5c=03 9f=00 9b=00 90=00 landing/110 align/4/a+right",
+    "result": "D3DB calls page 6 approach with $9F=00.",
+    "frame": "d1/align.png",
+    "observed": [
+      "d1/align.json"
+    ],
+    "added_opcode_starts": 33,
+    "artificial": true
+  },
+  {
+    "milestone": "Landing controls",
+    "status": "visited",
+    "from_snapshot": "align",
+    "recipe": "9b=80 lead/180 carrier/6/left+b",
+    "result": "9184 sign gate. Carrier ahead, guidance and falling speed.",
+    "frame": "d1/carrier.png",
+    "observed": [
+      "d1/carrier.json"
+    ],
+    "added_opcode_starts": 175,
+    "artificial": true
+  },
+  {
+    "milestone": "Mission clear and ending",
+    "status": "visited",
+    "from_snapshot": "align",
+    "recipe": "5c=04 9e=00 clear/20 2c=0000 final/30 win/6/start home/480 hero/4/a",
+    "result": "D3F2 success branch shortcut. State 0A clear then 0B ending jet and pilot animation.",
+    "frame": "d1/hero.png",
+    "observed": [
+      "d1/win.json",
+      "d1/hero.json"
+    ],
+    "added_opcode_starts": 126,
+    "artificial": true
+  },
+  {
+    "milestone": "Ending text and new loop",
+    "status": "visited",
+    "from_snapshot": "hero",
+    "recipe": "9c=01 scroll/290 ending/6/start 2c=0000 endcard/17 endkey/4/start",
+    "result": "Reduced 9749 countdown. $9F=08 then Start advanced state, $33=1 and mission 1 launch.",
+    "frame": "d1/endcard.png",
+    "observed": [
+      "d1/ending.json",
+      "d1/endkey.json"
+    ],
+    "added_opcode_starts": 50,
+    "artificial": true
+  },
+  {
+    "milestone": "Ending scroll samples",
+    "status": "visited",
+    "from_snapshot": "hero",
+    "recipe": "9c=01 staff/138 credits/4",
+    "result": "Inspected intermediate scroll. 980E/984F load restart prompt. No staff roll confirmed. ",
+    "frame": "d1/credits.png",
+    "observed": [
+      "d1/credits.json"
+    ],
+    "added_opcode_starts": 136,
+    "artificial": true
+  },
+  {
+    "milestone": "Ending scroll samples",
+    "status": "visited",
+    "from_snapshot": "hero",
+    "recipe": "9c=01 roll/72 roles/3",
+    "result": "Inspected intermediate scroll. 980E/984F load restart prompt. No staff roll confirmed. ",
+    "frame": "d1/roles.png",
+    "observed": [
+      "d1/roles.json"
+    ],
+    "added_opcode_starts": 0,
+    "artificial": true
+  },
+  {
+    "milestone": "Ending scroll samples",
+    "status": "visited",
+    "from_snapshot": "hero",
+    "recipe": "9c=01 names/208 byline/3",
+    "result": "Inspected intermediate scroll. 980E/984F load restart prompt. No staff roll confirmed. ",
+    "frame": "d1/byline.png",
+    "observed": [
+      "d1/byline.json"
+    ],
+    "added_opcode_starts": 0,
+    "artificial": true
+  },
+  {
+    "milestone": "Game over and retry",
+    "status": "visited",
+    "from_snapshot": "play4",
+    "recipe": "31=00 4e=00 death/5/a fall/175 2c=0100 score/6 retry/16/start",
+    "result": "Health and lives zero led to state 08. Start returned to intro.",
+    "frame": "d1/fall.png",
+    "observed": [
+      "d1/death.json",
+      "d1/score.json"
+    ],
+    "added_opcode_starts": 104,
+    "artificial": true
+  },
+  {
+    "milestone": "Congratulations",
+    "status": "visited",
+    "from_snapshot": "play4",
+    "recipe": "18=0900 honor/18 honorkey/5/start",
+    "result": "C1F2 direct state entry displayed medal. Start returned to intro.",
+    "frame": "d1/honor.png",
+    "observed": [
+      "d1/honorkey.json"
+    ],
+    "added_opcode_starts": 9,
+    "artificial": true
+  }
+]

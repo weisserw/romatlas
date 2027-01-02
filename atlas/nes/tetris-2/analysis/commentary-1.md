@@ -1,0 +1,5 @@
+# C1 handoff on pass-001
+
+Current-source readability complete. Classification still has 19 unknown bytes in ten intervals. [Progress](progress.md) records scope, source examples, byte-identical verification and hashes. [Reading copy](../commentary/reading-after.asm) examples include SimulateDescent at 15573, AppendRun at 24414, ResolveLinkedGroup at 26210 and CallAcrossBanks at 28772. [Verification](../commentary/verification.json) and [review](../commentary/review.json) are current. Final editorial audit remains pending. [Toolkit report](toolkit-issues.md) — no toolkit issues found.
+
+[Redirect questions](../commentary/uncertainties.md) concern the zero-distance title conditional at file $083C2 compared with $008C9, standalone return-like bytes and the two independent sprite cursors around file $1CBB9. Check [D1](investigation.md) for prior evidence. No claims of execution or changed classification. Individual artwork names, unused-looking selector routes and some data subdivisions remain uncertain.

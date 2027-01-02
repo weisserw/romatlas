@@ -1,0 +1,350 @@
+[
+  {
+    "milestone": "boot",
+    "from_snapshot": "power",
+    "inputs": "-180",
+    "observed": "Neutral step timed out after 1,963,242 cycles at frame 66. Trace ended there. Reproduce by stepping that cycle count and then 114 neutral frames to the copyright card.",
+    "status": "visited",
+    "port2": "",
+    "roots": "d1/boot.json",
+    "recipe": "D1 emulator.step frame counts. Minus marks enabled aggregate trace windows, use absolute counts. Per step max_operations 31000*frames, timeout_ms 60000 except boot initial 7000000 and 20000. Colon lists complete port 1 buttons with + for simultaneous buttons, omitted means release. Restore indicated parent before branching. Session-local snapshots, replay inputs for persistence. Clear trace between named samples, capacity 0. All patches persist into descendants only."
+  },
+  {
+    "milestone": "title",
+    "from_snapshot": "boot",
+    "inputs": "4:start 140 120",
+    "observed": "Tetris 2 at frame 444 with solo, 2P and computer options. Two scratch frame saves already existed and were retried after removal. The step counts include both advances.",
+    "status": "visited",
+    "port2": "",
+    "recipe": "D1 emulator.step frame counts. Minus marks enabled aggregate trace windows, use absolute counts. Per step max_operations 31000*frames, timeout_ms 60000 except boot initial 7000000 and 20000. Colon lists complete port 1 buttons with + for simultaneous buttons, omitted means release. Restore indicated parent before branching. Session-local snapshots, replay inputs for persistence. Clear trace between named samples, capacity 0. All patches persist into descendants only."
+  },
+  {
+    "milestone": "menu",
+    "from_snapshot": "title",
+    "inputs": "-5:start 65 -2",
+    "observed": "Solo speed menu, round 01, medium.",
+    "status": "visited",
+    "port2": "",
+    "roots": "d1/menu.json",
+    "recipe": "D1 emulator.step frame counts. Minus marks enabled aggregate trace windows, use absolute counts. Per step max_operations 31000*frames, timeout_ms 60000 except boot initial 7000000 and 20000. Colon lists complete port 1 buttons with + for simultaneous buttons, omitted means release. Restore indicated parent before branching. Session-local snapshots, replay inputs for persistence. Clear trace between named samples, capacity 0. All patches persist into descendants only."
+  },
+  {
+    "milestone": "round",
+    "from_snapshot": "menu",
+    "inputs": "3:right 8 2:down 5 3:right 5",
+    "observed": "High speed and round 02. $0343 went 1 to 2 and $0340 went 0 to 1 with $33 and $41 moving 1 to 2.",
+    "status": "visited",
+    "port2": "",
+    "recipe": "D1 emulator.step frame counts. Minus marks enabled aggregate trace windows, use absolute counts. Per step max_operations 31000*frames, timeout_ms 60000 except boot initial 7000000 and 20000. Colon lists complete port 1 buttons with + for simultaneous buttons, omitted means release. Restore indicated parent before branching. Session-local snapshots, replay inputs for persistence. Clear trace between named samples, capacity 0. All patches persist into descendants only."
+  },
+  {
+    "milestone": "one",
+    "from_snapshot": "round",
+    "inputs": "-8:start 96 -4:a+right",
+    "observed": "Solo round 02 initialization, orange field and bombs appearing in following 75 neutral frames.",
+    "status": "visited",
+    "port2": "",
+    "roots": "d1/one.json",
+    "recipe": "D1 emulator.step frame counts. Minus marks enabled aggregate trace windows, use absolute counts. Per step max_operations 31000*frames, timeout_ms 60000 except boot initial 7000000 and 20000. Colon lists complete port 1 buttons with + for simultaneous buttons, omitted means release. Restore indicated parent before branching. Session-local snapshots, replay inputs for persistence. Clear trace between named samples, capacity 0. All patches persist into descendants only."
+  },
+  {
+    "milestone": "drop",
+    "from_snapshot": "one",
+    "inputs": "75 100 -3:a+right 19:down -7:down 120:down -3:b+left",
+    "observed": "Falling piece, accumulated cells, flash effects and score 130.",
+    "status": "visited",
+    "port2": "",
+    "roots": "d1/drop.json",
+    "recipe": "D1 emulator.step frame counts. Minus marks enabled aggregate trace windows, use absolute counts. Per step max_operations 31000*frames, timeout_ms 60000 except boot initial 7000000 and 20000. Colon lists complete port 1 buttons with + for simultaneous buttons, omitted means release. Restore indicated parent before branching. Session-local snapshots, replay inputs for persistence. Clear trace between named samples, capacity 0. All patches persist into descendants only."
+  },
+  {
+    "milestone": "late",
+    "from_snapshot": "round",
+    "inputs": "-5:start 85 -2 165 -3:a+left 51:down",
+    "observed": "Round 80 HI, densely seeded bombs, matching number and active piece. No claim that menu permits selection.",
+    "status": "visited",
+    "port2": "",
+    "patch_ram_hex": {
+      "0340": "4f",
+      "0041": "50",
+      "0033": "50"
+    },
+    "patch_context": [
+      0,
+      1,
+      14,
+      15
+    ],
+    "roots": "d1/late.json",
+    "recipe": "D1 emulator.step frame counts. Minus marks enabled aggregate trace windows, use absolute counts. Per step max_operations 31000*frames, timeout_ms 60000 except boot initial 7000000 and 20000. Colon lists complete port 1 buttons with + for simultaneous buttons, omitted means release. Restore indicated parent before branching. Session-local snapshots, replay inputs for persistence. Clear trace between named samples, capacity 0. All patches persist into descendants only."
+  },
+  {
+    "milestone": "lateplay",
+    "from_snapshot": "late",
+    "inputs": "100:down -3:a+right 96:down -3:down 450:down",
+    "observed": "Late high speed drop and loss path. State $4D advanced from 3 to 6. No clear claimed.",
+    "status": "visited",
+    "port2": "",
+    "roots": "d1/lateplay.json",
+    "recipe": "D1 emulator.step frame counts. Minus marks enabled aggregate trace windows, use absolute counts. Per step max_operations 31000*frames, timeout_ms 60000 except boot initial 7000000 and 20000. Colon lists complete port 1 buttons with + for simultaneous buttons, omitted means release. Restore indicated parent before branching. Session-local snapshots, replay inputs for persistence. Clear trace between named samples, capacity 0. All patches persist into descendants only."
+  },
+  {
+    "milestone": "end",
+    "from_snapshot": "late",
+    "inputs": "-5 180 -2",
+    "observed": "Negative ending test. $87 reinitializes play, round 81 PUSH START after 320 further neutral frames. Do not use as ending trigger.",
+    "status": "attempted",
+    "port2": "",
+    "patch_ram_hex": {
+      "0340": "50",
+      "004b": "87"
+    },
+    "patch_context": [
+      0,
+      1,
+      14,
+      15
+    ],
+    "roots": "d1/end.json",
+    "recipe": "D1 emulator.step frame counts. Minus marks enabled aggregate trace windows, use absolute counts. Per step max_operations 31000*frames, timeout_ms 60000 except boot initial 7000000 and 20000. Colon lists complete port 1 buttons with + for simultaneous buttons, omitted means release. Restore indicated parent before branching. Session-local snapshots, replay inputs for persistence. Clear trace between named samples, capacity 0. All patches persist into descendants only."
+  },
+  {
+    "milestone": "cut",
+    "from_snapshot": "late",
+    "inputs": "-5 150 -3",
+    "observed": "Mode 04 entered. $062A became 1. Blue framed starfield, final sequence via $C145 pair 3.",
+    "status": "visited",
+    "port2": "",
+    "patch_ram_hex": {
+      "0340": "50",
+      "004b": "84"
+    },
+    "patch_context": [
+      0,
+      1,
+      14,
+      15
+    ],
+    "roots": "d1/cut.json",
+    "frame": "d1/cut.png",
+    "recipe": "D1 emulator.step frame counts. Minus marks enabled aggregate trace windows, use absolute counts. Per step max_operations 31000*frames, timeout_ms 60000 except boot initial 7000000 and 20000. Colon lists complete port 1 buttons with + for simultaneous buttons, omitted means release. Restore indicated parent before branching. Session-local snapshots, replay inputs for persistence. Clear trace between named samples, capacity 0. All patches persist into descendants only."
+  },
+  {
+    "milestone": "last0",
+    "from_snapshot": "cut",
+    "inputs": "335 -2",
+    "observed": "Object at bottom",
+    "status": "visited",
+    "port2": "",
+    "roots": "d1/last0.json",
+    "frame": "d1/last0.png",
+    "recipe": "D1 emulator.step frame counts. Minus marks enabled aggregate trace windows, use absolute counts. Per step max_operations 31000*frames, timeout_ms 60000 except boot initial 7000000 and 20000. Colon lists complete port 1 buttons with + for simultaneous buttons, omitted means release. Restore indicated parent before branching. Session-local snapshots, replay inputs for persistence. Clear trace between named samples, capacity 0. All patches persist into descendants only."
+  },
+  {
+    "milestone": "last1",
+    "from_snapshot": "last0",
+    "inputs": "335 -2",
+    "observed": "Orb rising",
+    "status": "visited",
+    "port2": "",
+    "roots": "d1/last1.json",
+    "frame": "d1/last1.png",
+    "recipe": "D1 emulator.step frame counts. Minus marks enabled aggregate trace windows, use absolute counts. Per step max_operations 31000*frames, timeout_ms 60000 except boot initial 7000000 and 20000. Colon lists complete port 1 buttons with + for simultaneous buttons, omitted means release. Restore indicated parent before branching. Session-local snapshots, replay inputs for persistence. Clear trace between named samples, capacity 0. All patches persist into descendants only."
+  },
+  {
+    "milestone": "last2",
+    "from_snapshot": "last1",
+    "inputs": "335 -2",
+    "observed": "Orb in upper half",
+    "status": "visited",
+    "port2": "",
+    "roots": "d1/last2.json",
+    "frame": "d1/last2.png",
+    "recipe": "D1 emulator.step frame counts. Minus marks enabled aggregate trace windows, use absolute counts. Per step max_operations 31000*frames, timeout_ms 60000 except boot initial 7000000 and 20000. Colon lists complete port 1 buttons with + for simultaneous buttons, omitted means release. Restore indicated parent before branching. Session-local snapshots, replay inputs for persistence. Clear trace between named samples, capacity 0. All patches persist into descendants only."
+  },
+  {
+    "milestone": "last3",
+    "from_snapshot": "last2",
+    "inputs": "335 -2",
+    "observed": "Craft visible",
+    "status": "visited",
+    "port2": "",
+    "roots": "d1/last3.json",
+    "frame": "d1/last3.png",
+    "recipe": "D1 emulator.step frame counts. Minus marks enabled aggregate trace windows, use absolute counts. Per step max_operations 31000*frames, timeout_ms 60000 except boot initial 7000000 and 20000. Colon lists complete port 1 buttons with + for simultaneous buttons, omitted means release. Restore indicated parent before branching. Session-local snapshots, replay inputs for persistence. Clear trace between named samples, capacity 0. All patches persist into descendants only."
+  },
+  {
+    "milestone": "last4",
+    "from_snapshot": "last3",
+    "inputs": "780 -2",
+    "observed": "TETRIS 2 card in final animation",
+    "status": "visited",
+    "port2": "",
+    "roots": "d1/last4.json",
+    "frame": "d1/last4.png",
+    "recipe": "D1 emulator.step frame counts. Minus marks enabled aggregate trace windows, use absolute counts. Per step max_operations 31000*frames, timeout_ms 60000 except boot initial 7000000 and 20000. Colon lists complete port 1 buttons with + for simultaneous buttons, omitted means release. Restore indicated parent before branching. Session-local snapshots, replay inputs for persistence. Clear trace between named samples, capacity 0. All patches persist into descendants only."
+  },
+  {
+    "milestone": "cpu",
+    "from_snapshot": "title",
+    "inputs": "3:up 8 -4:start 75 -2",
+    "observed": "COM PLAYER SELECT, normal highlighted.",
+    "status": "visited",
+    "port2": "",
+    "roots": "d1/cpu.json",
+    "recipe": "D1 emulator.step frame counts. Minus marks enabled aggregate trace windows, use absolute counts. Per step max_operations 31000*frames, timeout_ms 60000 except boot initial 7000000 and 20000. Colon lists complete port 1 buttons with + for simultaneous buttons, omitted means release. Restore indicated parent before branching. Session-local snapshots, replay inputs for persistence. Clear trace between named samples, capacity 0. All patches persist into descendants only."
+  },
+  {
+    "milestone": "hard",
+    "from_snapshot": "cpu",
+    "inputs": "-2:right 7 -3:start 68",
+    "observed": "1P vs COM round 05 menu.",
+    "status": "visited",
+    "port2": "",
+    "roots": "d1/hard.json",
+    "recipe": "D1 emulator.step frame counts. Minus marks enabled aggregate trace windows, use absolute counts. Per step max_operations 31000*frames, timeout_ms 60000 except boot initial 7000000 and 20000. Colon lists complete port 1 buttons with + for simultaneous buttons, omitted means release. Restore indicated parent before branching. Session-local snapshots, replay inputs for persistence. Clear trace between named samples, capacity 0. All patches persist into descendants only."
+  },
+  {
+    "milestone": "versus",
+    "from_snapshot": "hard",
+    "inputs": "3:right 5 -4:start 235 -3:a+right 57:down -4:down",
+    "observed": "HI speed boards displaying COM, pieces in play.",
+    "status": "visited",
+    "port2": "",
+    "roots": "d1/versus.json",
+    "frame": "d1/versus.png",
+    "recipe": "D1 emulator.step frame counts. Minus marks enabled aggregate trace windows, use absolute counts. Per step max_operations 31000*frames, timeout_ms 60000 except boot initial 7000000 and 20000. Colon lists complete port 1 buttons with + for simultaneous buttons, omitted means release. Restore indicated parent before branching. Session-local snapshots, replay inputs for persistence. Clear trace between named samples, capacity 0. All patches persist into descendants only."
+  },
+  {
+    "milestone": "pair",
+    "from_snapshot": "title",
+    "inputs": "3:down 8 -3:start 80",
+    "observed": "1P vs 2P round 05 menu.",
+    "status": "visited",
+    "port2": "",
+    "roots": "d1/pair.json",
+    "frame": "d1/pair.png",
+    "recipe": "D1 emulator.step frame counts. Minus marks enabled aggregate trace windows, use absolute counts. Per step max_operations 31000*frames, timeout_ms 60000 except boot initial 7000000 and 20000. Colon lists complete port 1 buttons with + for simultaneous buttons, omitted means release. Restore indicated parent before branching. Session-local snapshots, replay inputs for persistence. Clear trace between named samples, capacity 0. All patches persist into descendants only."
+  },
+  {
+    "milestone": "two",
+    "from_snapshot": "pair",
+    "inputs": "-3:start 270 -2:left+a 50:down -3:right+b",
+    "observed": "MED speed boards marked 1P 2P and pieces on both sides.",
+    "status": "visited",
+    "port2": "down",
+    "roots": "d1/two.json",
+    "frame": "d1/two.png",
+    "recipe": "D1 emulator.step frame counts. Minus marks enabled aggregate trace windows, use absolute counts. Per step max_operations 31000*frames, timeout_ms 60000 except boot initial 7000000 and 20000. Colon lists complete port 1 buttons with + for simultaneous buttons, omitted means release. Restore indicated parent before branching. Session-local snapshots, replay inputs for persistence. Clear trace between named samples, capacity 0. All patches persist into descendants only."
+  },
+  {
+    "milestone": "boss",
+    "from_snapshot": "title",
+    "inputs": "",
+    "observed": "Puzzle modes present, no separate boss milestone identified. Computer opponents exercised. See gameplay.md.",
+    "status": "unavailable",
+    "port2": "",
+    "recipe": "D1 emulator.step frame counts. Minus marks enabled aggregate trace windows, use absolute counts. Per step max_operations 31000*frames, timeout_ms 60000 except boot initial 7000000 and 20000. Colon lists complete port 1 buttons with + for simultaneous buttons, omitted means release. Restore indicated parent before branching. Session-local snapshots, replay inputs for persistence. Clear trace between named samples, capacity 0. All patches persist into descendants only."
+  },
+  {
+    "milestone": "R1-title",
+    "from_snapshot": "power",
+    "inputs": "180 4:start 140 120",
+    "observed": "Frame 444 mode 01 step 2.",
+    "patch_ram_hex": {},
+    "patch_context": null,
+    "frame": null,
+    "roots": [],
+    "status": "visited",
+    "recipe": "See redirect/r1-dispatch/comfinal.py and redirect/r1-dispatch/comfinal.log. Port 1 full buttons after colon, + simultaneous, omitted releases. Port 2 neutral. Step frames, 31000 ticks/frame max and 60000 ms per call. Bracketed repeats. Restore named branch or replay from power. Capacity zero and trace.clear before each sample."
+  },
+  {
+    "milestone": "R1-versus",
+    "from_snapshot": "R1-title",
+    "inputs": "3:up 8 4:start 75 2 2:right 7 3:start 68 3:right 5 4:start 235 3:a+right 57:down 4:down 145 3:a+right 23:down",
+    "observed": "Frame 927 was preview in this replay. Frame 1098 active phase 04 high speed and hard difficulty.",
+    "patch_ram_hex": {},
+    "patch_context": null,
+    "frame": null,
+    "roots": [],
+    "status": "visited",
+    "recipe": "See redirect/r1-dispatch/comfinal.py and redirect/r1-dispatch/comfinal.log. Port 1 full buttons after colon, + simultaneous, omitted releases. Port 2 neutral. Step frames, 31000 ticks/frame max and 60000 ms per call. Bracketed repeats. Restore named branch or replay from power. Capacity zero and trace.clear before each sample."
+  },
+  {
+    "milestone": "R1-COM-final",
+    "from_snapshot": "R1-versus",
+    "inputs": "4 175 3 [180 2]x5 3:start 90",
+    "observed": "Artificial left match award. Actor phases 1,5,8,9,10. WIN! trophy and PUSH BUTTON. Display still round 05. Start before delay expired. No natural win, round 15 board or specific music identified.",
+    "patch_ram_hex": {
+      "0494": "00",
+      "0059": "00",
+      "0340": "0e",
+      "0341": "03",
+      "0483": "00",
+      "0490": "00",
+      "0489": "78",
+      "004d": "05"
+    },
+    "patch_context": [
+      12,
+      13,
+      14,
+      15
+    ],
+    "frame": "redirect/r1-dispatch/after.png",
+    "roots": [
+      "redirect/r1-dispatch/award.json",
+      "redirect/r1-dispatch/result.json",
+      "redirect/r1-dispatch/final0.json",
+      "redirect/r1-dispatch/final1.json",
+      "redirect/r1-dispatch/final2.json",
+      "redirect/r1-dispatch/final3.json",
+      "redirect/r1-dispatch/final4.json",
+      "redirect/r1-dispatch/leave.json"
+    ],
+    "status": "visited",
+    "recipe": "See redirect/r1-dispatch/comfinal.py and redirect/r1-dispatch/comfinal.log. Port 1 full buttons after colon, + simultaneous, omitted releases. Port 2 neutral. Step frames, 31000 ticks/frame max and 60000 ms per call. Bracketed repeats. Restore named branch or replay from power. Capacity zero and trace.clear before each sample."
+  },
+  {
+    "milestone": "R1-tiles",
+    "from_snapshot": "R1-title",
+    "inputs": "75 2:a 1",
+    "observed": "Mode 0C phase 1 tile grid and font. A during browse.",
+    "patch_ram_hex": {
+      "004b": "8c"
+    },
+    "patch_context": [
+      0,
+      1,
+      14,
+      15
+    ],
+    "frame": "redirect/r1-dispatch/tiles.png",
+    "roots": [
+      "redirect/r1-dispatch/tiles.json"
+    ],
+    "status": "visited",
+    "recipe": "See redirect/r1-dispatch/comfinal.py and redirect/r1-dispatch/comfinal.log. Port 1 full buttons after colon, + simultaneous, omitted releases. Port 2 neutral. Step frames, 31000 ticks/frame max and 60000 ms per call. Bracketed repeats. Restore named branch or replay from power. Capacity zero and trace.clear before each sample."
+  },
+  {
+    "milestone": "R1-sound",
+    "from_snapshot": "R1-title",
+    "inputs": "75 2:right 2 2:a",
+    "observed": "Mode 0D phase 1 TETRIS 2 MUSIC TEST, MUSIC 01. Audio content not identified.",
+    "patch_ram_hex": {
+      "004b": "8d"
+    },
+    "patch_context": [
+      0,
+      1,
+      14,
+      15
+    ],
+    "frame": "redirect/r1-dispatch/sound.png",
+    "roots": [
+      "redirect/r1-dispatch/sound.json"
+    ],
+    "status": "visited",
+    "recipe": "See redirect/r1-dispatch/comfinal.py and redirect/r1-dispatch/comfinal.log. Port 1 full buttons after colon, + simultaneous, omitted releases. Port 2 neutral. Step frames, 31000 ticks/frame max and 60000 ms per call. Bracketed repeats. Restore named branch or replay from power. Capacity zero and trace.clear before each sample."
+  }
+]

@@ -1,0 +1,19 @@
+
+## Round 2 disassembly handoff — incomplete
+
+ROM classification: 100.00% (524303 / 524304 bytes classified; 1 bytes unknown).
+
+The percentage rounds up. Decimal PRG 11 has 8191 classified and one unknown. Every other PRG and all CHR banks have 8192 classified each, header 16/16. [Per-bank breakdown](./counts.md) from [verification script](./verify.py). All 1,949 regions have evidence. Code 92,115 (78,153 Static and 13,962 Observed), other classified 432,188 (169,519 Data, 525 Text, 262,144 Image). Reused [scenarios](../scenarios.json) through bosses, ending and staff roll. No new execution, RAM edits or reachability claims. Neither repeated progression nor forcing entry would resolve the isolated return.
+
+Loaded pass-001 via map.load. [Independent decode](./review.py) and [checks and edits](./apply.py) use PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=analysis/r1. Apply requires the original pass-001 state. Removed only 309,757,1057,1168 and split with map.annotate. Rechecked 343 instruction starts and direct successors, unaffected regions identical. map.validate, [saved state](../state.json), [export](../../maps/current.json), [pass-002 map](../../maps/pass-002.json), [byte-identical verification](../pass-002-verification.json), [generated](../../generated/pass-002/game.asm). Map SHA-256 6d281b02be5ae578938bf4b5b561260d897755bc5ac419f76d45dff2097e50ff. [Toolkit report](../toolkit-issues.md) — no toolkit issues found.
+
+All seven [leads](../leads.json) verified Static, no unchanged retry warranted. See [original ranges and evidence](../redirect/r01/findings.md). Pair b uses [b,b+1,30,31]. IDs 1937–1953 are new, including preserved data fragments. Refresh commentary from pass-002, especially these intervals. No changes to round one commentary.
+
+- R01-companion, pair 22, 672 bytes. CC98 consumes its JSR return, entries 1/2 track and set state 3 for A177. A11D chooses Y=0/2/4 for A171..A176, retained three speed words. A1EA/A1F9 balance slot changes.
+- R01-action, pair 12, 11 bytes. Five dispatch words match BEA3, exact counterpart B886 through RTS. No claim that higher trajectory indices cannot overlap reads.
+- R01-packet, pair 20, 42 bytes. DCC3 saves selector over mapping, 8414 preserves X and copies 13 bytes. Four words match packet stride exactly.
+- R01-peers, pair 10, 28 bytes. All four odd inputs 7..13 select exactly the complementary triples. X=15 outside this contract. Caller unknown.
+- R01-motion-tail and R01-idle-tail, pair 10, three bytes each. No fallthrough or known entry. 819B duplicates three X-based movement exits immediately before independently indexed placement pairs. 99BD matches the alternate state reset transfer at 8967 following another jump, and ends precisely at the A0E8 target 99C0. Neither requires local stack setup.
+- R01-audio-resume, pairs 24/26, one byte each. Both fresh paths bypass 850F. The consumed-byte path is supported by nine INY/JMP 8510 sequences per copy and the 85BE/85BF parallel entry. CPX overwrites increment flags. No known entry.
+
+Residual [0x16078,0x16079), pair 10 CPU A068. A042 ends at A067 and A069 begins a type dispatch. [Comparison](./verify.py) found six other RTS pairs followed by code, all with the second RTS classified, including one duplicated audio design. Two RTS/60 examples instead begin multi-byte data at the second byte. A068 alone sits between an RTS and code without a supported role. The resemblance favors a return but does not distinguish an independent no-op handler from residual contents. Unlike 850F it has no state-specific operation or parallel consumed-input contract. AA9D supplies A042 only, A07B selects A0A3 as null entry, not A068. See [redirect checks](../redirect/r01/findings.md) for biases. Revisit only with independent null-handler or data evidence, such as a matching dispatch layout that accounts specifically for the second return.

@@ -1,0 +1,4569 @@
+{
+  "format": "romatlas-nes-map",
+  "version": 1,
+  "image_sha256": "561c95700d57d0ca5d5e4fb6b12946d1cec08196d41144dd15c7b4b652442997",
+  "image_size": 131088,
+  "regions": [
+    {
+      "id": 1,
+      "offset": 0,
+      "length": 16,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": "CartridgeHeader",
+      "comment": "",
+      "evidence": "iNES signature and size fields describe eight 16 KiB PRG pages, no CHR ROM and mapper 2.",
+      "views": []
+    },
+    {
+      "id": 2,
+      "offset": 16,
+      "length": 256,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": "AlternateEffectSettings",
+      "comment": "",
+      "evidence": "Eight-byte pulse and noise values parallel bank 1. Several identical sound records, but $F535 selects page 1 and use here is unresolved.",
+      "views": []
+    },
+    {
+      "id": 3,
+      "offset": 272,
+      "length": 14,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "AlternateSongOffsets",
+      "comment": "",
+      "evidence": "Page 0 $8100 in slots [0,1,14,15]. Seven little-endian relative offsets reach complete event streams. The first points just beyond the FF spacer. Reader unresolved.",
+      "views": []
+    },
+    {
+      "id": 4,
+      "offset": 3371,
+      "length": 741,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Uniform FF after the last music command at $8D1A up to tile maps at $9000. No conflicting code flow.",
+      "views": []
+    },
+    {
+      "id": 5,
+      "offset": 4112,
+      "length": 8192,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": "ScrollTileMaps",
+      "comment": "",
+      "evidence": "Repeated tile rows. $D786 selects offsets and $D96E indexes tiles for the nametable via the $B800 quadrant pages.",
+      "views": []
+    },
+    {
+      "id": 6,
+      "offset": 12304,
+      "length": 2048,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": "ScrollAttributes",
+      "comment": "",
+      "evidence": "Repeated packed attribute patterns. $D786 builds the secondary source at half the tile offset for the scrolling renderer.",
+      "views": []
+    },
+    {
+      "id": 7,
+      "offset": 14352,
+      "length": 2048,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": "TileQuadrants",
+      "comment": "",
+      "evidence": "Parallel 256-byte tile substitution pages. $D973 and $D994 use lower and upper pairs during screen initialization.",
+      "views": []
+    },
+    {
+      "id": 8,
+      "offset": 16400,
+      "length": 256,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": "EffectSettings",
+      "comment": "",
+      "evidence": "$F4DD selects page 1 and indexes these pulse and noise register groups at eight bytes per effect.",
+      "views": []
+    },
+    {
+      "id": 9,
+      "offset": 16656,
+      "length": 1024,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "",
+      "evidence": "Uniform FF separates the register settings and envelope directory.",
+      "views": []
+    },
+    {
+      "id": 10,
+      "offset": 17680,
+      "length": 879,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "EnvelopeData",
+      "comment": "",
+      "evidence": "$F6FB resolves twenty offsets from $8500, then length, tick reload and APU values. Records advance by length plus one. The final scheduled read overlaps the next length or first FF before channel silence.",
+      "views": []
+    },
+    {
+      "id": 11,
+      "offset": 18559,
+      "length": 2449,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Uniform FF between envelopes and song offsets. The last envelope can also sample the first FF at its terminal tick.",
+      "views": []
+    },
+    {
+      "id": 12,
+      "offset": 21008,
+      "length": 24,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "MusicSequences",
+      "comment": "",
+      "evidence": "Page 1 $9200 in slots [2,3,14,15]. $F6AD indexes twelve relative words by twice the zero-based song selector. Each resolves to a complete piece following the FF spacer.",
+      "views": []
+    },
+    {
+      "id": 13,
+      "offset": 28237,
+      "length": 4547,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "",
+      "evidence": "Uniform FF through end of music page, no code conflicts.",
+      "views": []
+    },
+    {
+      "id": 14,
+      "offset": 32784,
+      "length": 16384,
+      "kind": "Image",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": "PatternTiles2",
+      "comment": "",
+      "evidence": "$D4EA selects PRG pages 2 and 3 by source bit 14 and streams 16-byte tiles to $2007. Paired bitplanes and repeated contours continue throughout this page.",
+      "views": []
+    },
+    {
+      "id": 15,
+      "offset": 49168,
+      "length": 16384,
+      "kind": "Image",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": "PatternTiles3",
+      "comment": "",
+      "evidence": "$D4EA selects PRG pages 2 and 3 by source bit 14 and streams 16-byte tiles to $2007. Paired bitplanes and repeated contours continue throughout this page.",
+      "views": []
+    },
+    {
+      "id": 16,
+      "offset": 65552,
+      "length": 10416,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": "SpriteDefinitions",
+      "comment": "",
+      "evidence": "$C8F7 and $CC12 index sprite offsets in page 4. Pointers, tile IDs, attribute flags and repeated signed coordinate groups precede the FF span.",
+      "views": []
+    },
+    {
+      "id": 17,
+      "offset": 75968,
+      "length": 1872,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "",
+      "evidence": "Uniform FF preceding the page 4 title initializer.",
+      "views": []
+    },
+    {
+      "id": 18,
+      "offset": 77840,
+      "length": 428,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": "TitleSetup",
+      "comment": "",
+      "evidence": "Page 4 title setup called from $C63D after the page latch, with direct paths through PPU and RAM initialization. Sampled 191 of 200 instruction starts, including any assisted runs.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 45056,
+          "context": {
+            "prg_banks": [
+              8,
+              9,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "offset": 78268,
+      "length": 64,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "",
+      "evidence": "Page 4 title setup called from $C63D after the page latch, with direct paths through PPU and RAM initialization. Sampled 37 of 37 instruction starts, including any assisted runs.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 45484,
+          "context": {
+            "prg_banks": [
+              8,
+              9,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "offset": 78332,
+      "length": 169,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "",
+      "evidence": "The zero store clears $05C9 and returns between parallel initialization routines. $C6E5 independently clears the same field. Sampled 81 of 84 instruction starts, including any assisted runs.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 45548,
+          "context": {
+            "prg_banks": [
+              8,
+              9,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "offset": 78501,
+      "length": 304,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": "TitlePalettes",
+      "comment": "",
+      "evidence": "$B268 and $B282 copy 16-color groups to palette shadows. Same palette arrangement as page 6.",
+      "views": []
+    },
+    {
+      "id": 22,
+      "offset": 78805,
+      "length": 321,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": "LogoTileRows",
+      "comment": "",
+      "evidence": "$B0D3 and $B0E9 read successive tiles with runs of FF blank cells for the title.",
+      "views": []
+    },
+    {
+      "id": 23,
+      "offset": 79126,
+      "length": 109,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": "TitleSpriteRecords",
+      "comment": "",
+      "evidence": "$B0F8 takes the count followed by repeated four-byte sprite entries.",
+      "views": []
+    },
+    {
+      "id": 24,
+      "offset": 79235,
+      "length": 64,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": "TitleAttributes",
+      "comment": "",
+      "evidence": "$B117 copies these 64 packed attribute cells. Repeated masks match the nametable layout.",
+      "views": []
+    },
+    {
+      "id": 25,
+      "offset": 79299,
+      "length": 115,
+      "kind": "Text",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": "TitleMenuText",
+      "comment": "",
+      "evidence": "Address and length precede tile strings consumed by $B0A7, including PLAYERS and DESIGN.",
+      "views": []
+    },
+    {
+      "id": 26,
+      "offset": 79414,
+      "length": 2522,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "",
+      "evidence": "Uniform FF from end of screen records to page boundary.",
+      "views": []
+    },
+    {
+      "id": 27,
+      "offset": 81936,
+      "length": 32,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": "AreaPointers",
+      "comment": "",
+      "evidence": "Sixteen little-endian script addresses. $D786 indexes with scroll high byte shifted right three. The first script directly follows.",
+      "views": []
+    },
+    {
+      "id": 28,
+      "offset": 81968,
+      "length": 4603,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": "AreaEvents",
+      "comment": "",
+      "evidence": "$D7C3 reads three setup fields. $DC16 compares event positions then branches by type. FC at $DE13 reads a nested pointer. Repeated spawn records and movement lists continue to the FF tail.",
+      "views": []
+    },
+    {
+      "id": 29,
+      "offset": 86571,
+      "length": 11749,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "",
+      "evidence": "Uniform FF through page end, no competing execution.",
+      "views": []
+    },
+    {
+      "id": 30,
+      "offset": 98320,
+      "length": 143,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "",
+      "evidence": "Page 6 selected by $C55E wrappers. Direct calls and indexed actions through ($83) share slot layouts and consistent loop exits.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 32768,
+          "context": {
+            "prg_banks": [
+              12,
+              13,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 31,
+      "offset": 98463,
+      "length": 5,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": "EditorShipIds",
+      "comment": "",
+      "evidence": "Descending odd ship IDs indexed by $8072 before the palette block.",
+      "views": []
+    },
+    {
+      "id": 32,
+      "offset": 98468,
+      "length": 304,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": "EditorPalettes",
+      "comment": "",
+      "evidence": "Repeated sixteen-color groups matching the title palettes, referenced during design setup.",
+      "views": []
+    },
+    {
+      "id": 33,
+      "offset": 98772,
+      "length": 64,
+      "kind": "Text",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": "DesignMenuText",
+      "comment": "",
+      "evidence": "PPU address, count and encoded tile strings including FORMATION DESIGN and SELECT, read at $8391.",
+      "views": []
+    },
+    {
+      "id": 34,
+      "offset": 98836,
+      "length": 8,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "",
+      "evidence": "Repeated attribute masks addressed by editor screen setup.",
+      "views": []
+    },
+    {
+      "id": 35,
+      "offset": 98844,
+      "length": 33,
+      "kind": "Text",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": "DesignModeText",
+      "comment": "",
+      "evidence": "$8496 and $84B4 read screen records for SHIP LOCATION and BEAM DIRECTION.",
+      "views": []
+    },
+    {
+      "id": 36,
+      "offset": 98877,
+      "length": 304,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": "DesignGrid",
+      "comment": "",
+      "evidence": "Repeated editor attribute masks, alternating tile rows with nametable addresses read at $8431, and coordinate limits.",
+      "views": []
+    },
+    {
+      "id": 37,
+      "offset": 99181,
+      "length": 20,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "",
+      "evidence": "Page 6 selected by $C55E wrappers. Direct calls and indexed actions through ($83) share slot layouts and consistent loop exits. Sampled 11 of 11 instruction starts, including any assisted runs.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 33629,
+          "context": {
+            "prg_banks": [
+              12,
+              13,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 38,
+      "offset": 99201,
+      "length": 429,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": "FormationEditor",
+      "comment": "",
+      "evidence": "Page 6 selected by $C55E wrappers. Direct calls and indexed actions through ($83) share slot layouts and consistent loop exits. Sampled 37 of 200 instruction starts, including any assisted runs.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 33649,
+          "context": {
+            "prg_banks": [
+              12,
+              13,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 39,
+      "offset": 99630,
+      "length": 48,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "",
+      "evidence": "Page 6 selected by $C55E wrappers. Direct calls and indexed actions through ($83) share slot layouts and consistent loop exits. Sampled 4 of 22 instruction starts, including any assisted runs.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 34078,
+          "context": {
+            "prg_banks": [
+              12,
+              13,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 40,
+      "offset": 99678,
+      "length": 416,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "",
+      "evidence": "Held A gates four separate controller masks writing $E4 modes 1,2,3,0. All exits converge at the editor input check $8585. Sampled 60 of 200 instruction starts, including any assisted runs.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 34126,
+          "context": {
+            "prg_banks": [
+              12,
+              13,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 41,
+      "offset": 100094,
+      "length": 59,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "",
+      "evidence": "Page 6 selected by $C55E wrappers. Direct calls and indexed actions through ($83) share slot layouts and consistent loop exits.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 34542,
+          "context": {
+            "prg_banks": [
+              12,
+              13,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 42,
+      "offset": 100153,
+      "length": 68,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": "WeaponCombinations",
+      "comment": "",
+      "evidence": "$D016 selects four slots by weapon mask times four. Repeated projectile IDs with zero slots.",
+      "views": []
+    },
+    {
+      "id": 43,
+      "offset": 100221,
+      "length": 1710,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": "AreaChanges",
+      "comment": "",
+      "evidence": "$D9E8 resolves pointers. Repeated five-byte change records separated by FF, with paired source and position values.",
+      "views": []
+    },
+    {
+      "id": 44,
+      "offset": 101931,
+      "length": 10,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": "ProjectileActions",
+      "comment": "",
+      "evidence": "$8E31 doubles the slot action to select a word for JMP ($83).",
+      "views": []
+    },
+    {
+      "id": 45,
+      "offset": 101941,
+      "length": 35,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "",
+      "evidence": "Page 6 selected by $C55E wrappers. Direct calls and indexed actions through ($83) share slot layouts and consistent loop exits. Sampled 18 of 18 instruction starts, including any assisted runs.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 36389,
+          "context": {
+            "prg_banks": [
+              12,
+              13,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 46,
+      "offset": 101976,
+      "length": 46,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": "ProjectileSubstates",
+      "comment": "",
+      "evidence": "Indexed words at $8E48 supply the indirect jump via $83/$84. Reads at $8E7B, $8E80, $8F4C. Adjacent parameter bytes where present are not additional targets.",
+      "views": []
+    },
+    {
+      "id": 47,
+      "offset": 102022,
+      "length": 368,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "",
+      "evidence": "Page 6 selected by $C55E wrappers. Direct calls and indexed actions through ($83) share slot layouts and consistent loop exits. Sampled 71 of 169 instruction starts, including any assisted runs.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 36470,
+          "context": {
+            "prg_banks": [
+              12,
+              13,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 48,
+      "offset": 102390,
+      "length": 4,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": "ShotModes",
+      "comment": "",
+      "evidence": "Indexed words at $8FE6 supply the indirect jump via $83/$84. Reads at $8FEF, $8FF4. Adjacent parameter bytes where present are not additional targets.",
+      "views": []
+    },
+    {
+      "id": 49,
+      "offset": 102394,
+      "length": 289,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "",
+      "evidence": "Page 6 selected by $C55E wrappers. Direct calls and indexed actions through ($83) share slot layouts and consistent loop exits. Sampled 18 of 133 instruction starts, including any assisted runs.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 36842,
+          "context": {
+            "prg_banks": [
+              12,
+              13,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 50,
+      "offset": 102683,
+      "length": 12,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "",
+      "evidence": "Indexed words at $910B supply the indirect jump via $83/$84. Reads at $90F2, $90F7. Adjacent parameter bytes where present are not additional targets.",
+      "views": []
+    },
+    {
+      "id": 51,
+      "offset": 102695,
+      "length": 172,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "",
+      "evidence": "Page 6 selected by $C55E wrappers. Direct calls and indexed actions through ($83) share slot layouts and consistent loop exits. Sampled 33 of 71 instruction starts, including any assisted runs.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 37143,
+          "context": {
+            "prg_banks": [
+              12,
+              13,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 52,
+      "offset": 102867,
+      "length": 46,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": "ActorActions",
+      "comment": "",
+      "evidence": "Indexed words at $91C3 supply the indirect jump via $83/$84. Reads at $91B6, $91BB. Adjacent parameter bytes where present are not additional targets.",
+      "views": []
+    },
+    {
+      "id": 53,
+      "offset": 102913,
+      "length": 111,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "",
+      "evidence": "Page 6 selected by $C55E wrappers. Direct calls and indexed actions through ($83) share slot layouts and consistent loop exits.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 37361,
+          "context": {
+            "prg_banks": [
+              12,
+              13,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 54,
+      "offset": 103024,
+      "length": 40,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "",
+      "evidence": "Indexed constants or repeated records read at $9309, $9311, $9316, bounded by surrounding routine edges. No conflicting instruction flow.",
+      "views": []
+    },
+    {
+      "id": 55,
+      "offset": 103064,
+      "length": 325,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "",
+      "evidence": "Page 6 selected by $C55E wrappers. Direct calls and indexed actions through ($83) share slot layouts and consistent loop exits. Sampled 14 of 151 instruction starts, including any assisted runs.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 37512,
+          "context": {
+            "prg_banks": [
+              12,
+              13,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 56,
+      "offset": 103389,
+      "length": 193,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "",
+      "evidence": "Exact three-byte JMP to the shared 14-byte slot advance $9429 between the $93CA tail transfer and the $93D0 action. Same exit at $93B5, $93FC and $9415. Entry unresolved. Sampled 21 of 83 instruction starts, including any assisted runs.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 37837,
+          "context": {
+            "prg_banks": [
+              12,
+              13,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 57,
+      "offset": 103582,
+      "length": 52,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": "PlayerShotActions",
+      "comment": "",
+      "evidence": "Indexed words at $948E supply the indirect jump via $83/$84. Reads at $961E, $9623, $94DF. Adjacent parameter bytes where present are not additional targets.",
+      "views": []
+    },
+    {
+      "id": 58,
+      "offset": 103634,
+      "length": 387,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": "UpdatePlayerObjects",
+      "comment": "",
+      "evidence": "Page 6 selected by $C55E wrappers. Direct calls and indexed actions through ($83) share slot layouts and consistent loop exits. Sampled 179 of 200 instruction starts, including any assisted runs.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 38082,
+          "context": {
+            "prg_banks": [
+              12,
+              13,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 59,
+      "offset": 104021,
+      "length": 130,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "",
+      "evidence": "Page 6 selected by $C55E wrappers. Direct calls and indexed actions through ($83) share slot layouts and consistent loop exits. Sampled 3 of 52 instruction starts, including any assisted runs.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 38469,
+          "context": {
+            "prg_banks": [
+              12,
+              13,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 60,
+      "offset": 104151,
+      "length": 12,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": "ShotSubstates",
+      "comment": "",
+      "evidence": "Indexed words at $96C7 supply the indirect jump via $83/$84. Reads at $96BA, $96BF, $9737. Adjacent parameter bytes where present are not additional targets.",
+      "views": []
+    },
+    {
+      "id": 61,
+      "offset": 104163,
+      "length": 232,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "",
+      "evidence": "Page 6 selected by $C55E wrappers. Direct calls and indexed actions through ($83) share slot layouts and consistent loop exits.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 38611,
+          "context": {
+            "prg_banks": [
+              12,
+              13,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 62,
+      "offset": 104395,
+      "length": 17,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": "WeaponHeightOffsets",
+      "comment": "",
+      "evidence": "Indexed constants or repeated records read at $9812, bounded by surrounding routine edges. No conflicting instruction flow.",
+      "views": []
+    },
+    {
+      "id": 63,
+      "offset": 104412,
+      "length": 418,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "",
+      "evidence": "Page 6 selected by $C55E wrappers. Direct calls and indexed actions through ($83) share slot layouts and consistent loop exits. Sampled 90 of 200 instruction starts, including any assisted runs.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 38860,
+          "context": {
+            "prg_banks": [
+              12,
+              13,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 64,
+      "offset": 104830,
+      "length": 413,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "",
+      "evidence": "Page 6 selected by $C55E wrappers. Direct calls and indexed actions through ($83) share slot layouts and consistent loop exits. Sampled 117 of 200 instruction starts, including any assisted runs.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 39278,
+          "context": {
+            "prg_banks": [
+              12,
+              13,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 65,
+      "offset": 105243,
+      "length": 170,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "",
+      "evidence": "Page 6 selected by $C55E wrappers. Direct calls and indexed actions through ($83) share slot layouts and consistent loop exits. Sampled 33 of 88 instruction starts, including any assisted runs.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 39691,
+          "context": {
+            "prg_banks": [
+              12,
+              13,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 66,
+      "offset": 105413,
+      "length": 42,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": "MovementSteps",
+      "comment": "",
+      "evidence": "Indexed constants or repeated records read at $9C98, $9D64, $9E09, bounded by surrounding routine edges. No conflicting instruction flow.",
+      "views": []
+    },
+    {
+      "id": 67,
+      "offset": 105455,
+      "length": 45,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "",
+      "evidence": "Page 6 selected by $C55E wrappers. Direct calls and indexed actions through ($83) share slot layouts and consistent loop exits. Sampled 23 of 23 instruction starts, including any assisted runs.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 39903,
+          "context": {
+            "prg_banks": [
+              12,
+              13,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 68,
+      "offset": 105500,
+      "length": 15,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "",
+      "evidence": "Parallel page 6 and fixed movement implementations. Indexed slot fields, motion pointers or directional deltas agree with the companion routine and terminate at matching returns.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 39948,
+          "context": {
+            "prg_banks": [
+              12,
+              13,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 69,
+      "offset": 105515,
+      "length": 72,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": "DirectionLookup",
+      "comment": "",
+      "evidence": "Indexed constants or repeated records read at $9D18, $9C93, bounded by surrounding routine edges. No conflicting instruction flow.",
+      "views": []
+    },
+    {
+      "id": 70,
+      "offset": 105587,
+      "length": 200,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "",
+      "evidence": "Page 6 selected by $C55E wrappers. Direct calls and indexed actions through ($83) share slot layouts and consistent loop exits. Sampled 72 of 91 instruction starts, including any assisted runs.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 40035,
+          "context": {
+            "prg_banks": [
+              12,
+              13,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 71,
+      "offset": 105787,
+      "length": 167,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "",
+      "evidence": "Parallel page 6 and fixed movement implementations. Indexed slot fields, motion pointers or directional deltas agree with the companion routine and terminate at matching returns.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 40235,
+          "context": {
+            "prg_banks": [
+              12,
+              13,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 72,
+      "offset": 105954,
+      "length": 418,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "",
+      "evidence": "Parallel page 6 and fixed movement implementations. Indexed slot fields, motion pointers or directional deltas agree with the companion routine and terminate at matching returns. Sampled 43 of 200 instruction starts, including any assisted runs.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 40402,
+          "context": {
+            "prg_banks": [
+              12,
+              13,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 73,
+      "offset": 106372,
+      "length": 54,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "",
+      "evidence": "Page 6 selected by $C55E wrappers. Direct calls and indexed actions through ($83) share slot layouts and consistent loop exits. Sampled 22 of 24 instruction starts, including any assisted runs.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 40820,
+          "context": {
+            "prg_banks": [
+              12,
+              13,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 74,
+      "offset": 106426,
+      "length": 64,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": "HeadingFrames",
+      "comment": "",
+      "evidence": "Indexed constants or repeated records read at $9E90, bounded by surrounding routine edges. No conflicting instruction flow.",
+      "views": []
+    },
+    {
+      "id": 75,
+      "offset": 106490,
+      "length": 178,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "",
+      "evidence": "Page 6 selected by $C55E wrappers. Direct calls and indexed actions through ($83) share slot layouts and consistent loop exits. Sampled 59 of 80 instruction starts, including any assisted runs.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 40938,
+          "context": {
+            "prg_banks": [
+              12,
+              13,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 76,
+      "offset": 106668,
+      "length": 371,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "",
+      "evidence": "Parallel page 6 and fixed movement implementations. Indexed slot fields, motion pointers or directional deltas agree with the companion routine and terminate at matching returns. Sampled 18 of 170 instruction starts, including any assisted runs.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 41116,
+          "context": {
+            "prg_banks": [
+              12,
+              13,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 77,
+      "offset": 107039,
+      "length": 58,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": "EnemyActions",
+      "comment": "",
+      "evidence": "Indexed words at $A20F supply the indirect jump via $83/$84. Reads at $A291, $A296. Adjacent parameter bytes where present are not additional targets.",
+      "views": []
+    },
+    {
+      "id": 78,
+      "offset": 107097,
+      "length": 119,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": "UpdateEnemies",
+      "comment": "",
+      "evidence": "Page 6 enemy loop $A249. Word dispatch via $A20F and subordinate phase lists uses 21-byte slots and rejoins $A29E or a shared helper. Sampled 27 of 54 instruction starts, including any assisted runs.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 41545,
+          "context": {
+            "prg_banks": [
+              12,
+              13,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 79,
+      "offset": 107216,
+      "length": 22,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "",
+      "evidence": "Indexed words at $A2C0 supply the indirect jump via $83/$84. Reads at $A2B3, $A2B8, $A2E4. Adjacent parameter bytes where present are not additional targets.",
+      "views": []
+    },
+    {
+      "id": 80,
+      "offset": 107238,
+      "length": 120,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "",
+      "evidence": "Page 6 enemy loop $A249. Word dispatch via $A20F and subordinate phase lists uses 21-byte slots and rejoins $A29E or a shared helper.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 41686,
+          "context": {
+            "prg_banks": [
+              12,
+              13,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 81,
+      "offset": 107358,
+      "length": 62,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "",
+      "evidence": "Indexed words at $A34E supply the indirect jump via $83/$84. Reads at $A341, $A346, $A39A. Adjacent parameter bytes where present are not additional targets.",
+      "views": []
+    },
+    {
+      "id": 82,
+      "offset": 107420,
+      "length": 159,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "",
+      "evidence": "Page 6 enemy loop $A249. Word dispatch via $A20F and subordinate phase lists uses 21-byte slots and rejoins $A29E or a shared helper.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 41868,
+          "context": {
+            "prg_banks": [
+              12,
+              13,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 83,
+      "offset": 107579,
+      "length": 20,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "",
+      "evidence": "Indexed words at $A42B supply the indirect jump via $83/$84. Reads at $A41E, $A423, $A44D. Adjacent parameter bytes where present are not additional targets.",
+      "views": []
+    },
+    {
+      "id": 84,
+      "offset": 107599,
+      "length": 105,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "",
+      "evidence": "Page 6 enemy loop $A249. Word dispatch via $A20F and subordinate phase lists uses 21-byte slots and rejoins $A29E or a shared helper.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 42047,
+          "context": {
+            "prg_banks": [
+              12,
+              13,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 85,
+      "offset": 107704,
+      "length": 16,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "",
+      "evidence": "Indexed words at $A4A8 supply the indirect jump via $83/$84. Reads at $A49B, $A4A0. Adjacent parameter bytes where present are not additional targets.",
+      "views": []
+    },
+    {
+      "id": 86,
+      "offset": 107720,
+      "length": 398,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "",
+      "evidence": "Page 6 enemy loop $A249. Word dispatch via $A20F and subordinate phase lists uses 21-byte slots and rejoins $A29E or a shared helper.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 42168,
+          "context": {
+            "prg_banks": [
+              12,
+              13,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 87,
+      "offset": 108118,
+      "length": 30,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "",
+      "evidence": "Indexed words at $A646 supply the indirect jump via $83/$84. Reads at $A639, $A63E, $A667. Adjacent parameter bytes where present are not additional targets.",
+      "views": []
+    },
+    {
+      "id": 88,
+      "offset": 108148,
+      "length": 264,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "",
+      "evidence": "Page 6 enemy loop $A249. Word dispatch via $A20F and subordinate phase lists uses 21-byte slots and rejoins $A29E or a shared helper.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 42596,
+          "context": {
+            "prg_banks": [
+              12,
+              13,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 89,
+      "offset": 108412,
+      "length": 48,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "",
+      "evidence": "Indexed words at $A76C supply the indirect jump via $83/$84. Reads at $A75F, $A764, $A7AA. Adjacent parameter bytes where present are not additional targets.",
+      "views": []
+    },
+    {
+      "id": 90,
+      "offset": 108460,
+      "length": 380,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "",
+      "evidence": "Page 6 enemy loop $A249. Word dispatch via $A20F and subordinate phase lists uses 21-byte slots and rejoins $A29E or a shared helper.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 42908,
+          "context": {
+            "prg_banks": [
+              12,
+              13,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 91,
+      "offset": 108840,
+      "length": 40,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "",
+      "evidence": "Indexed words at $A918 supply the indirect jump via $83/$84. Reads at $A90B, $A910, $A958. Adjacent parameter bytes where present are not additional targets.",
+      "views": []
+    },
+    {
+      "id": 92,
+      "offset": 108880,
+      "length": 329,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "",
+      "evidence": "Page 6 enemy loop $A249. Word dispatch via $A20F and subordinate phase lists uses 21-byte slots and rejoins $A29E or a shared helper.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 43328,
+          "context": {
+            "prg_banks": [
+              12,
+              13,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 93,
+      "offset": 109209,
+      "length": 26,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "",
+      "evidence": "Indexed words at $AA89 supply the indirect jump via $83/$84. Reads at $AA7C, $AA81, $AAB9. Adjacent parameter bytes where present are not additional targets.",
+      "views": []
+    },
+    {
+      "id": 94,
+      "offset": 109235,
+      "length": 401,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "",
+      "evidence": "Page 6 enemy loop $A249. Word dispatch via $A20F and subordinate phase lists uses 21-byte slots and rejoins $A29E or a shared helper.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 43683,
+          "context": {
+            "prg_banks": [
+              12,
+              13,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 95,
+      "offset": 109636,
+      "length": 18,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "",
+      "evidence": "Indexed words at $AC34 supply the indirect jump via $83/$84. Reads at $AC27, $AC2C, $AC61. Adjacent parameter bytes where present are not additional targets.",
+      "views": []
+    },
+    {
+      "id": 96,
+      "offset": 109654,
+      "length": 397,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "",
+      "evidence": "Page 6 enemy loop $A249. Word dispatch via $A20F and subordinate phase lists uses 21-byte slots and rejoins $A29E or a shared helper.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 44102,
+          "context": {
+            "prg_banks": [
+              12,
+              13,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 97,
+      "offset": 110051,
+      "length": 28,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "",
+      "evidence": "Indexed words at $ADD3 supply the indirect jump via $83/$84. Reads at $ADC6, $ADCB, $AE0A. Adjacent parameter bytes where present are not additional targets.",
+      "views": []
+    },
+    {
+      "id": 98,
+      "offset": 110079,
+      "length": 82,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "",
+      "evidence": "Page 6 enemy loop $A249. Word dispatch via $A20F and subordinate phase lists uses 21-byte slots and rejoins $A29E or a shared helper.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 44527,
+          "context": {
+            "prg_banks": [
+              12,
+              13,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 99,
+      "offset": 110161,
+      "length": 12,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "",
+      "evidence": "Indexed constants or repeated records read at $AE5E, $AE90, $AEC6, bounded by surrounding routine edges. No conflicting instruction flow.",
+      "views": []
+    },
+    {
+      "id": 100,
+      "offset": 110173,
+      "length": 135,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "",
+      "evidence": "Page 6 enemy loop $A249. Word dispatch via $A20F and subordinate phase lists uses 21-byte slots and rejoins $A29E or a shared helper.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 44621,
+          "context": {
+            "prg_banks": [
+              12,
+              13,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 101,
+      "offset": 110308,
+      "length": 4,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "",
+      "evidence": "Indexed constants or repeated records read at $AEE1, bounded by surrounding routine edges. No conflicting instruction flow.",
+      "views": []
+    },
+    {
+      "id": 102,
+      "offset": 110312,
+      "length": 26,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "",
+      "evidence": "Page 6 enemy loop $A249. Word dispatch via $A20F and subordinate phase lists uses 21-byte slots and rejoins $A29E or a shared helper.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 44760,
+          "context": {
+            "prg_banks": [
+              12,
+              13,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 103,
+      "offset": 110338,
+      "length": 4,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "",
+      "evidence": "Indexed constants or repeated records read at $AEFF, bounded by surrounding routine edges. No conflicting instruction flow.",
+      "views": []
+    },
+    {
+      "id": 104,
+      "offset": 110342,
+      "length": 50,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "",
+      "evidence": "Page 6 enemy loop $A249. Word dispatch via $A20F and subordinate phase lists uses 21-byte slots and rejoins $A29E or a shared helper.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 44790,
+          "context": {
+            "prg_banks": [
+              12,
+              13,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 105,
+      "offset": 110392,
+      "length": 8,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "",
+      "evidence": "Indexed constants or repeated records read at $AF35, $AF3A, bounded by surrounding routine edges. No conflicting instruction flow.",
+      "views": []
+    },
+    {
+      "id": 106,
+      "offset": 110400,
+      "length": 109,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "",
+      "evidence": "Page 6 enemy loop $A249. Word dispatch via $A20F and subordinate phase lists uses 21-byte slots and rejoins $A29E or a shared helper.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 44848,
+          "context": {
+            "prg_banks": [
+              12,
+              13,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 107,
+      "offset": 110509,
+      "length": 66,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "",
+      "evidence": "Indexed words at $AFD7 supply the indirect jump via $83/$84. Reads at $B001, $B099, $B0C0. Adjacent parameter bytes where present are not additional targets.",
+      "views": []
+    },
+    {
+      "id": 108,
+      "offset": 110575,
+      "length": 308,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "",
+      "evidence": "Page 6 enemy loop $A249. Word dispatch via $A20F and subordinate phase lists uses 21-byte slots and rejoins $A29E or a shared helper.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 45023,
+          "context": {
+            "prg_banks": [
+              12,
+              13,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 109,
+      "offset": 110883,
+      "length": 86,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "",
+      "evidence": "Indexed words at $B15D supply the indirect jump via $83/$84. Reads at $B18D, $B2A4, $B2CD. Adjacent parameter bytes where present are not additional targets.",
+      "views": []
+    },
+    {
+      "id": 110,
+      "offset": 110969,
+      "length": 228,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "",
+      "evidence": "Page 6 enemy loop $A249. Word dispatch via $A20F and subordinate phase lists uses 21-byte slots and rejoins $A29E or a shared helper.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 45417,
+          "context": {
+            "prg_banks": [
+              12,
+              13,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 111,
+      "offset": 111197,
+      "length": 4,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "",
+      "evidence": "Indexed constants or repeated records read at $B258, bounded by surrounding routine edges. No conflicting instruction flow.",
+      "views": []
+    },
+    {
+      "id": 112,
+      "offset": 111201,
+      "length": 206,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "",
+      "evidence": "Page 6 enemy loop $A249. Word dispatch via $A20F and subordinate phase lists uses 21-byte slots and rejoins $A29E or a shared helper.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 45649,
+          "context": {
+            "prg_banks": [
+              12,
+              13,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 113,
+      "offset": 111407,
+      "length": 60,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "",
+      "evidence": "Indexed words at $B34F supply the indirect jump via $83/$84. Reads at $B388, $B49A, $B4C3. Adjacent parameter bytes where present are not additional targets.",
+      "views": []
+    },
+    {
+      "id": 114,
+      "offset": 111467,
+      "length": 232,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "",
+      "evidence": "Page 6 enemy loop $A249. Word dispatch via $A20F and subordinate phase lists uses 21-byte slots and rejoins $A29E or a shared helper.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 45915,
+          "context": {
+            "prg_banks": [
+              12,
+              13,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 115,
+      "offset": 111699,
+      "length": 4,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "",
+      "evidence": "Indexed constants or repeated records read at $B44E, bounded by surrounding routine edges. No conflicting instruction flow.",
+      "views": []
+    },
+    {
+      "id": 116,
+      "offset": 111703,
+      "length": 225,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "",
+      "evidence": "Page 6 enemy loop $A249. Word dispatch via $A20F and subordinate phase lists uses 21-byte slots and rejoins $A29E or a shared helper.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 46151,
+          "context": {
+            "prg_banks": [
+              12,
+              13,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 117,
+      "offset": 111928,
+      "length": 4,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "",
+      "evidence": "Indexed words at $B528 supply the indirect jump via $83/$84. Reads at $B51B, $B520. Adjacent parameter bytes where present are not additional targets.",
+      "views": []
+    },
+    {
+      "id": 118,
+      "offset": 111932,
+      "length": 97,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "",
+      "evidence": "Page 6 enemy loop $A249. Word dispatch via $A20F and subordinate phase lists uses 21-byte slots and rejoins $A29E or a shared helper.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 46380,
+          "context": {
+            "prg_banks": [
+              12,
+              13,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 119,
+      "offset": 112029,
+      "length": 4,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "",
+      "evidence": "Indexed words at $B58D supply the indirect jump via $83/$84. Reads at $B580, $B585. Adjacent parameter bytes where present are not additional targets.",
+      "views": []
+    },
+    {
+      "id": 120,
+      "offset": 112033,
+      "length": 83,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "",
+      "evidence": "Page 6 enemy loop $A249. Word dispatch via $A20F and subordinate phase lists uses 21-byte slots and rejoins $A29E or a shared helper. Sampled 8 of 33 instruction starts, including any assisted runs.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 46481,
+          "context": {
+            "prg_banks": [
+              12,
+              13,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 121,
+      "offset": 112116,
+      "length": 26,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "",
+      "evidence": "Indexed words at $B5E4 supply the indirect jump via $83/$84. Reads at $B5D7, $B5DC, $B662. Adjacent parameter bytes where present are not additional targets.",
+      "views": []
+    },
+    {
+      "id": 122,
+      "offset": 112142,
+      "length": 142,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "",
+      "evidence": "Page 6 enemy loop $A249. Word dispatch via $A20F and subordinate phase lists uses 21-byte slots and rejoins $A29E or a shared helper. Sampled 24 of 59 instruction starts, including any assisted runs.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 46590,
+          "context": {
+            "prg_banks": [
+              12,
+              13,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 123,
+      "offset": 112284,
+      "length": 4,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "",
+      "evidence": "Indexed words at $B68C supply the indirect jump via $83/$84. Reads at $B67F, $B684. Adjacent parameter bytes where present are not additional targets.",
+      "views": []
+    },
+    {
+      "id": 124,
+      "offset": 112288,
+      "length": 108,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "",
+      "evidence": "Page 6 enemy loop $A249. Word dispatch via $A20F and subordinate phase lists uses 21-byte slots and rejoins $A29E or a shared helper. Sampled 22 of 45 instruction starts, including any assisted runs.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 46736,
+          "context": {
+            "prg_banks": [
+              12,
+              13,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 125,
+      "offset": 112396,
+      "length": 142,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "",
+      "evidence": "Indexed words at $B784 supply the indirect jump via $83/$84. Reads at $B78F, $B7AF, $B7B8. Adjacent parameter bytes where present are not additional targets.",
+      "views": []
+    },
+    {
+      "id": 126,
+      "offset": 112538,
+      "length": 225,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "",
+      "evidence": "Page 6 enemy loop $A249. Word dispatch via $A20F and subordinate phase lists uses 21-byte slots and rejoins $A29E or a shared helper.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 46986,
+          "context": {
+            "prg_banks": [
+              12,
+              13,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 127,
+      "offset": 112763,
+      "length": 136,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "",
+      "evidence": "Indexed words at $B8E3 supply the indirect jump via $83/$84. Reads at $B90D, $B994, $B9D3. Adjacent parameter bytes where present are not additional targets.",
+      "views": []
+    },
+    {
+      "id": 128,
+      "offset": 112899,
+      "length": 275,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "",
+      "evidence": "Page 6 enemy loop $A249. Word dispatch via $A20F and subordinate phase lists uses 21-byte slots and rejoins $A29E or a shared helper.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 47347,
+          "context": {
+            "prg_banks": [
+              12,
+              13,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 129,
+      "offset": 113174,
+      "length": 4,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "",
+      "evidence": "Indexed constants or repeated records read at $BA0E, bounded by surrounding routine edges. No conflicting instruction flow.",
+      "views": []
+    },
+    {
+      "id": 130,
+      "offset": 113178,
+      "length": 34,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "",
+      "evidence": "Page 6 enemy loop $A249. Word dispatch via $A20F and subordinate phase lists uses 21-byte slots and rejoins $A29E or a shared helper.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 47626,
+          "context": {
+            "prg_banks": [
+              12,
+              13,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 131,
+      "offset": 113212,
+      "length": 4,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "",
+      "evidence": "Indexed constants or repeated records read at $BA34, bounded by surrounding routine edges. No conflicting instruction flow.",
+      "views": []
+    },
+    {
+      "id": 132,
+      "offset": 113216,
+      "length": 51,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "",
+      "evidence": "Page 6 enemy loop $A249. Word dispatch via $A20F and subordinate phase lists uses 21-byte slots and rejoins $A29E or a shared helper.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 47664,
+          "context": {
+            "prg_banks": [
+              12,
+              13,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 133,
+      "offset": 113267,
+      "length": 78,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "",
+      "evidence": "Indexed words at $BAA3 supply the indirect jump via $83/$84. Reads at $BAD5, $BBCB, $BBE9. Adjacent parameter bytes where present are not additional targets.",
+      "views": []
+    },
+    {
+      "id": 134,
+      "offset": 113345,
+      "length": 414,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "",
+      "evidence": "Page 6 enemy loop $A249. Word dispatch via $A20F and subordinate phase lists uses 21-byte slots and rejoins $A29E or a shared helper.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 47793,
+          "context": {
+            "prg_banks": [
+              12,
+              13,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 135,
+      "offset": 113759,
+      "length": 945,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "",
+      "evidence": "Dense repeated non-instruction sequences including 8B 36 4E A4 FF 06, also in the fixed tail. No compatible control edge after the last handler or reliable format.",
+      "views": []
+    },
+    {
+      "id": 136,
+      "offset": 114704,
+      "length": 700,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": "MotionStreams",
+      "comment": "",
+      "evidence": "Pointers at $C000 and $C04C feed directional movement readers. Repeated step codes and high-bit controls.",
+      "views": []
+    },
+    {
+      "id": 137,
+      "offset": 115404,
+      "length": 260,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": "ObjectDefaults",
+      "comment": "",
+      "evidence": "$A27D uses four-byte groups indexed by type minus $2A to initialize object fields.",
+      "views": []
+    },
+    {
+      "id": 138,
+      "offset": 115664,
+      "length": 106,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": "ObjectWidths",
+      "comment": "",
+      "evidence": "$97F9 and $A268 read the first dimension by sprite identifier for collision processing.",
+      "views": []
+    },
+    {
+      "id": 139,
+      "offset": 115770,
+      "length": 106,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": "ObjectHeights",
+      "comment": "",
+      "evidence": "Parallel second dimension read by $9806 and $A26E up to reset entry.",
+      "views": []
+    },
+    {
+      "id": 140,
+      "offset": 115876,
+      "length": 189,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": "ResetEntry",
+      "comment": "",
+      "evidence": "Fixed PRG. Reset/NMI paths, direct callees and indexed handlers through ($83) with consistent continuations or returns. Sampled 82 of 85 instruction starts, including any assisted runs.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 50324,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 141,
+      "offset": 116065,
+      "length": 5,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": "DefaultFormation",
+      "comment": "",
+      "evidence": "$C511 copies five positions to both player configurations.",
+      "views": []
+    },
+    {
+      "id": 142,
+      "offset": 116070,
+      "length": 8,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": "BankValues",
+      "comment": "",
+      "evidence": "Identity bytes 0 through 7 read and written by $C562 to select the UxROM page.",
+      "views": []
+    },
+    {
+      "id": 143,
+      "offset": 116078,
+      "length": 13,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": "SelectPrgPage",
+      "comment": "",
+      "evidence": "Fixed PRG. Reset/NMI paths, direct callees and indexed handlers through ($83) with consistent continuations or returns. Sampled 8 of 8 instruction starts, including any assisted runs.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 50526,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 144,
+      "offset": 116091,
+      "length": 152,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": "TileTransfers",
+      "comment": "",
+      "evidence": "$C610 reads source, PPU destination and tile count at stride five for $D4EA, stopping on zero source high byte.",
+      "views": []
+    },
+    {
+      "id": 145,
+      "offset": 116243,
+      "length": 258,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed PRG. Reset/NMI paths, direct callees and indexed handlers through ($83) with consistent continuations or returns. Sampled 56 of 134 instruction starts, including any assisted runs.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 50691,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 146,
+      "offset": 116501,
+      "length": 4,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": "SpriteTraversalSteps",
+      "comment": "",
+      "evidence": "Indexed constants or repeated records read at $C73E, $C743, bounded by surrounding routine edges. No conflicting instruction flow.",
+      "views": []
+    },
+    {
+      "id": 147,
+      "offset": 116505,
+      "length": 222,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": "VerticalBlank",
+      "comment": "",
+      "evidence": "Fixed PRG. Reset/NMI paths, direct callees and indexed handlers through ($83) with consistent continuations or returns. Sampled 85 of 96 instruction starts, including any assisted runs.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 50953,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 148,
+      "offset": 116727,
+      "length": 26,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": "PlayStates",
+      "comment": "",
+      "evidence": "Indexed words at $C7E7 supply the indirect jump via $83/$84. Reads at $C7B1, $C7B6. Adjacent parameter bytes where present are not additional targets.",
+      "views": []
+    },
+    {
+      "id": 149,
+      "offset": 116753,
+      "length": 221,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed PRG. Reset/NMI paths, direct callees and indexed handlers through ($83) with consistent continuations or returns. Sampled 40 of 79 instruction starts, including any assisted runs.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 51201,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 150,
+      "offset": 116974,
+      "length": 8,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "",
+      "evidence": "Eight small tile-like values between a terminal jump and a register-saving routine. No code entry or confirmed reader.",
+      "views": []
+    },
+    {
+      "id": 151,
+      "offset": 116982,
+      "length": 395,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed PRG. Reset/NMI paths, direct callees and indexed handlers through ($83) with consistent continuations or returns. Sampled 184 of 200 instruction starts, including any assisted runs.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 51430,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 152,
+      "offset": 117377,
+      "length": 410,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed PRG. Reset/NMI paths, direct callees and indexed handlers through ($83) with consistent continuations or returns. Sampled 135 of 200 instruction starts, including any assisted runs.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 51825,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 153,
+      "offset": 117787,
+      "length": 373,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed PRG. Reset/NMI paths, direct callees and indexed handlers through ($83) with consistent continuations or returns. Sampled 158 of 200 instruction starts, including any assisted runs.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 52235,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 154,
+      "offset": 118160,
+      "length": 203,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed PRG. Reset/NMI paths, direct callees and indexed handlers through ($83) with consistent continuations or returns. Sampled 79 of 102 instruction starts, including any assisted runs.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 52608,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 155,
+      "offset": 118363,
+      "length": 17,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": "ShipEdgeLimits",
+      "comment": "",
+      "evidence": "Indexed constants or repeated records read at $CF63, bounded by surrounding routine edges. No conflicting instruction flow.",
+      "views": []
+    },
+    {
+      "id": 156,
+      "offset": 118380,
+      "length": 220,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed PRG. Reset/NMI paths, direct callees and indexed handlers through ($83) with consistent continuations or returns. Sampled 9 of 104 instruction starts, including any assisted runs.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 52828,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 157,
+      "offset": 118600,
+      "length": 325,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "",
+      "evidence": "Compares ship X to $D4 and branches to existing no-change, left and right paths at $CF99/$CF9F/$CFB2. Sampled 47 of 158 instruction starts, including any assisted runs.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 53048,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 158,
+      "offset": 118925,
+      "length": 32,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": "ShotPatterns",
+      "comment": "",
+      "evidence": "Indexed words at $D07D supply the indirect jump via $83/$84. Reads at $D0A3, $D0A8. Adjacent parameter bytes where present are not additional targets.",
+      "views": []
+    },
+    {
+      "id": 159,
+      "offset": 118957,
+      "length": 450,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed PRG. Reset/NMI paths, direct callees and indexed handlers through ($83) with consistent continuations or returns.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 53405,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 160,
+      "offset": 119407,
+      "length": 57,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed PRG. Reset/NMI paths, direct callees and indexed handlers through ($83) with consistent continuations or returns.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 53855,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 161,
+      "offset": 119464,
+      "length": 46,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "",
+      "evidence": "Disables rendering, targets $2000 and writes four 256-byte loops, then restores both shadows and returns.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 53912,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 162,
+      "offset": 119510,
+      "length": 14,
+      "kind": "Text",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": "GameOverText",
+      "comment": "",
+      "evidence": "Two positioned sprite strings spell GAME and OVER in the game alphabet, drawn by $D2E0.",
+      "views": []
+    },
+    {
+      "id": 163,
+      "offset": 119524,
+      "length": 4,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": "GameOverPointers",
+      "comment": "",
+      "evidence": "Two address words for $D2E0 and $D2F1 select the preceding records.",
+      "views": []
+    },
+    {
+      "id": 164,
+      "offset": 119528,
+      "length": 39,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed PRG. Reset/NMI paths, direct callees and indexed handlers through ($83) with consistent continuations or returns. Sampled 13 of 17 instruction starts, including any assisted runs.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 53976,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 165,
+      "offset": 119567,
+      "length": 4,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "",
+      "evidence": "Indexed constants or repeated records read at $D30C, $D311, bounded by surrounding routine edges. No conflicting instruction flow.",
+      "views": []
+    },
+    {
+      "id": 166,
+      "offset": 119571,
+      "length": 400,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed PRG. Reset/NMI paths, direct callees and indexed handlers through ($83) with consistent continuations or returns. Sampled 106 of 200 instruction starts, including any assisted runs.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 54019,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 167,
+      "offset": 119971,
+      "length": 87,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed PRG. Reset/NMI paths, direct callees and indexed handlers through ($83) with consistent continuations or returns. Sampled 32 of 37 instruction starts, including any assisted runs.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 54419,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 168,
+      "offset": 120058,
+      "length": 59,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": "UploadTiles",
+      "comment": "",
+      "evidence": "Fixed PRG. Reset/NMI paths, direct callees and indexed handlers through ($83) with consistent continuations or returns. Sampled 28 of 28 instruction starts, including any assisted runs.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 54506,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 169,
+      "offset": 120117,
+      "length": 16,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": "VideoPhases",
+      "comment": "",
+      "evidence": "Indexed words at $D525 supply the indirect jump via $83/$84. Reads at $D53B, $D540. Adjacent parameter bytes where present are not additional targets.",
+      "views": []
+    },
+    {
+      "id": 170,
+      "offset": 120133,
+      "length": 426,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed PRG. Reset/NMI paths, direct callees and indexed handlers through ($83) with consistent continuations or returns. Sampled 129 of 200 instruction starts, including any assisted runs.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 54581,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 171,
+      "offset": 120559,
+      "length": 93,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed PRG. Reset/NMI paths, direct callees and indexed handlers through ($83) with consistent continuations or returns. Sampled 45 of 50 instruction starts, including any assisted runs.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 55007,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 172,
+      "offset": 120652,
+      "length": 58,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": "ReadControllers",
+      "comment": "",
+      "evidence": "Fixed PRG. Reset/NMI paths, direct callees and indexed handlers through ($83) with consistent continuations or returns. Sampled 30 of 30 instruction starts, including any assisted runs.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 55100,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 173,
+      "offset": 120710,
+      "length": 16,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": "MapOffsets",
+      "comment": "",
+      "evidence": "Indexed constants or repeated records read at $D790, bounded by surrounding routine edges. No conflicting instruction flow.",
+      "views": []
+    },
+    {
+      "id": 174,
+      "offset": 120726,
+      "length": 221,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": "SelectArea",
+      "comment": "",
+      "evidence": "Fixed PRG. Reset/NMI paths, direct callees and indexed handlers through ($83) with consistent continuations or returns. Sampled 31 of 111 instruction starts, including any assisted runs.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 55174,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 175,
+      "offset": 120947,
+      "length": 30,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": "AttributeRowOffsets",
+      "comment": "",
+      "evidence": "Indexed constants or repeated records read at $D8A3, bounded by surrounding routine edges. No conflicting instruction flow.",
+      "views": []
+    },
+    {
+      "id": 176,
+      "offset": 120977,
+      "length": 135,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed PRG. Reset/NMI paths, direct callees and indexed handlers through ($83) with consistent continuations or returns. Sampled 50 of 68 instruction starts, including any assisted runs.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 55425,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 177,
+      "offset": 121112,
+      "length": 239,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": "BuildPlayfield",
+      "comment": "",
+      "evidence": "Fixed PRG. Reset/NMI paths, direct callees and indexed handlers through ($83) with consistent continuations or returns.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 55560,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 178,
+      "offset": 121351,
+      "length": 32,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": "CheckpointOffsets",
+      "comment": "",
+      "evidence": "Indexed constants or repeated records read at $D9CB, $D9DD, bounded by surrounding routine edges. No conflicting instruction flow.",
+      "views": []
+    },
+    {
+      "id": 179,
+      "offset": 121383,
+      "length": 123,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed PRG. Reset/NMI paths, direct callees and indexed handlers through ($83) with consistent continuations or returns. Sampled 50 of 60 instruction starts, including any assisted runs.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 55831,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 180,
+      "offset": 121506,
+      "length": 304,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": "AreaPalettes",
+      "comment": "",
+      "evidence": "Indexed constants or repeated records read at $DBC9, $DBCF, $DBE3, bounded by surrounding routine edges. No conflicting instruction flow.",
+      "views": []
+    },
+    {
+      "id": 181,
+      "offset": 121810,
+      "length": 59,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed PRG. Reset/NMI paths, direct callees and indexed handlers through ($83) with consistent continuations or returns. Sampled 15 of 34 instruction starts, including any assisted runs.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 56258,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 182,
+      "offset": 121869,
+      "length": 25,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": "EnemySpriteIds",
+      "comment": "",
+      "evidence": "Indexed constants or repeated records read at $DE40, bounded by surrounding routine edges. No conflicting instruction flow.",
+      "views": []
+    },
+    {
+      "id": 183,
+      "offset": 121894,
+      "length": 65,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": "ProcessAreaEvents",
+      "comment": "",
+      "evidence": "Fixed PRG. Reset/NMI paths, direct callees and indexed handlers through ($83) with consistent continuations or returns. Sampled 14 of 30 instruction starts, including any assisted runs.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 56342,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 184,
+      "offset": 121959,
+      "length": 52,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": "PowerUpRecords",
+      "comment": "",
+      "evidence": "Indexed constants or repeated records read at $DCFA, $DCFF, bounded by surrounding routine edges. No conflicting instruction flow.",
+      "views": []
+    },
+    {
+      "id": 185,
+      "offset": 122011,
+      "length": 419,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed PRG. Reset/NMI paths, direct callees and indexed handlers through ($83) with consistent continuations or returns.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 56459,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 186,
+      "offset": 122430,
+      "length": 65,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed PRG. Reset/NMI paths, direct callees and indexed handlers through ($83) with consistent continuations or returns.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 56878,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 187,
+      "offset": 122495,
+      "length": 65,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": "SpawnPatterns",
+      "comment": "",
+      "evidence": "Indexed constants or repeated records read at $DD9C, $DDA1, bounded by surrounding routine edges. No conflicting instruction flow.",
+      "views": []
+    },
+    {
+      "id": 188,
+      "offset": 122560,
+      "length": 217,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed PRG. Reset/NMI paths, direct callees and indexed handlers through ($83) with consistent continuations or returns.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 57008,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 189,
+      "offset": 122777,
+      "length": 25,
+      "kind": "Text",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": "PlayerStatusText",
+      "comment": "",
+      "evidence": "Three positioned text records for PLAYER, WINGER and LEFT, referenced by the adjacent words.",
+      "views": []
+    },
+    {
+      "id": 190,
+      "offset": 122802,
+      "length": 6,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": "StatusTextPointers",
+      "comment": "",
+      "evidence": "$E5D4 and related status draws load the preceding three addresses.",
+      "views": []
+    },
+    {
+      "id": 191,
+      "offset": 122808,
+      "length": 196,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed PRG. Reset/NMI paths, direct callees and indexed handlers through ($83) with consistent continuations or returns. Sampled 78 of 94 instruction starts, including any assisted runs.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 57256,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 192,
+      "offset": 123004,
+      "length": 8,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "",
+      "evidence": "Indexed words at $E06C supply the indirect jump via $83/$84. Reads at $E05F, $E064. Adjacent parameter bytes where present are not additional targets.",
+      "views": []
+    },
+    {
+      "id": 193,
+      "offset": 123012,
+      "length": 208,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed PRG. Reset/NMI paths, direct callees and indexed handlers through ($83) with consistent continuations or returns.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 57460,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 194,
+      "offset": 123220,
+      "length": 26,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "",
+      "evidence": "Indexed words at $E144 supply the indirect jump via $83/$84. Reads at $E137, $E13C. Adjacent parameter bytes where present are not additional targets.",
+      "views": []
+    },
+    {
+      "id": 195,
+      "offset": 123246,
+      "length": 461,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed PRG. Reset/NMI paths, direct callees and indexed handlers through ($83) with consistent continuations or returns.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 57694,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 196,
+      "offset": 123707,
+      "length": 352,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed PRG. Reset/NMI paths, direct callees and indexed handlers through ($83) with consistent continuations or returns.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 58155,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 197,
+      "offset": 124059,
+      "length": 265,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": "StartFlight",
+      "comment": "",
+      "evidence": "Fixed PRG. Reset/NMI paths, direct callees and indexed handlers through ($83) with consistent continuations or returns. Sampled 19 of 124 instruction starts, including any assisted runs.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 58507,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 198,
+      "offset": 124324,
+      "length": 251,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": "GameOver",
+      "comment": "",
+      "evidence": "Fixed PRG. Reset/NMI paths, direct callees and indexed handlers through ($83) with consistent continuations or returns. Sampled 21 of 124 instruction starts, including any assisted runs.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 58772,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 199,
+      "offset": 124575,
+      "length": 16,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": "RespawnFlags",
+      "comment": "",
+      "evidence": "Indexed constants or repeated records read at $E662, bounded by surrounding routine edges. No conflicting instruction flow.",
+      "views": []
+    },
+    {
+      "id": 200,
+      "offset": 124591,
+      "length": 126,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed PRG. Reset/NMI paths, direct callees and indexed handlers through ($83) with consistent continuations or returns.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 59039,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 201,
+      "offset": 124717,
+      "length": 202,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": "RespawnPlayer",
+      "comment": "",
+      "evidence": "Fixed PRG. Reset/NMI paths, direct callees and indexed handlers through ($83) with consistent continuations or returns. Sampled 10 of 100 instruction starts, including any assisted runs.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 59165,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 202,
+      "offset": 124919,
+      "length": 155,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": "FormationCoordinates",
+      "comment": "",
+      "evidence": "Indexed constants or repeated records read at $E45C, $E8A0, $ED2F, bounded by surrounding routine edges. No conflicting instruction flow.",
+      "views": []
+    },
+    {
+      "id": 203,
+      "offset": 125074,
+      "length": 413,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed PRG. Reset/NMI paths, direct callees and indexed handlers through ($83) with consistent continuations or returns.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 59522,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 204,
+      "offset": 125487,
+      "length": 186,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed PRG. Reset/NMI paths, direct callees and indexed handlers through ($83) with consistent continuations or returns.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 59935,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 205,
+      "offset": 125673,
+      "length": 189,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": "SequenceParameters",
+      "comment": "",
+      "evidence": "Indexed constants or repeated records read at $EC34, $E471, $E476, bounded by surrounding routine edges. No conflicting instruction flow.",
+      "views": []
+    },
+    {
+      "id": 206,
+      "offset": 125862,
+      "length": 416,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed PRG. Reset/NMI paths, direct callees and indexed handlers through ($83) with consistent continuations or returns. Sampled 37 of 200 instruction starts, including any assisted runs.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 60310,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 207,
+      "offset": 126278,
+      "length": 367,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed PRG. Reset/NMI paths, direct callees and indexed handlers through ($83) with consistent continuations or returns.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 60726,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 208,
+      "offset": 126645,
+      "length": 42,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": "FixedMovementSteps",
+      "comment": "",
+      "evidence": "Indexed constants or repeated records read at $EF88, $F054, $F0F9, bounded by surrounding routine edges. No conflicting instruction flow.",
+      "views": []
+    },
+    {
+      "id": 209,
+      "offset": 126687,
+      "length": 30,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed PRG. Reset/NMI paths, direct callees and indexed handlers through ($83) with consistent continuations or returns.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 61135,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 210,
+      "offset": 126717,
+      "length": 15,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "",
+      "evidence": "Parallel page 6 and fixed movement implementations. Indexed slot fields, motion pointers or directional deltas agree with the companion routine and terminate at matching returns.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 61165,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 211,
+      "offset": 126732,
+      "length": 15,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "",
+      "evidence": "Parallel page 6 and fixed movement implementations. Indexed slot fields, motion pointers or directional deltas agree with the companion routine and terminate at matching returns.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 61180,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 212,
+      "offset": 126747,
+      "length": 72,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": "FixedDirectionLookup",
+      "comment": "",
+      "evidence": "Indexed constants or repeated records read at $F008, $903F, $EF83, bounded by surrounding routine edges. No conflicting instruction flow.",
+      "views": []
+    },
+    {
+      "id": 213,
+      "offset": 126819,
+      "length": 367,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "",
+      "evidence": "Parallel page 6 and fixed movement implementations. Indexed slot fields, motion pointers or directional deltas agree with the companion routine and terminate at matching returns. Sampled 67 of 169 instruction starts, including any assisted runs.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 61267,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 214,
+      "offset": 127186,
+      "length": 197,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "",
+      "evidence": "Parallel page 6 and fixed movement implementations. Indexed slot fields, motion pointers or directional deltas agree with the companion routine and terminate at matching returns.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 61634,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 215,
+      "offset": 127383,
+      "length": 139,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "",
+      "evidence": "Parallel page 6 and fixed movement implementations. Indexed slot fields, motion pointers or directional deltas agree with the companion routine and terminate at matching returns.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 61831,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 216,
+      "offset": 127522,
+      "length": 64,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": "FixedHeadingFrames",
+      "comment": "",
+      "evidence": "Indexed constants or repeated records read at $F180, bounded by surrounding routine edges. No conflicting instruction flow.",
+      "views": []
+    },
+    {
+      "id": 217,
+      "offset": 127586,
+      "length": 181,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "",
+      "evidence": "Parallel page 6 and fixed movement implementations. Indexed slot fields, motion pointers or directional deltas agree with the companion routine and terminate at matching returns.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 62034,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 218,
+      "offset": 127767,
+      "length": 276,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "",
+      "evidence": "Parallel page 6 and fixed movement implementations. Indexed slot fields, motion pointers or directional deltas agree with the companion routine and terminate at matching returns.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 62215,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 219,
+      "offset": 128043,
+      "length": 362,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "",
+      "evidence": "Coordinates and page checks gate a slot write and return, parallel to the neighboring object routines. Sampled 28 of 161 instruction starts, including any assisted runs.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 62491,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 220,
+      "offset": 128405,
+      "length": 208,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": "PitchTables",
+      "comment": "",
+      "evidence": "Indexed constants or repeated records read at $F66E, $F676, bounded by surrounding routine edges. No conflicting instruction flow.",
+      "views": []
+    },
+    {
+      "id": 221,
+      "offset": 128613,
+      "length": 385,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed PRG. Reset/NMI paths, direct callees and indexed handlers through ($83) with consistent continuations or returns. Sampled 115 of 200 instruction starts, including any assisted runs.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 63061,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 222,
+      "offset": 128998,
+      "length": 337,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed PRG. Reset/NMI paths, direct callees and indexed handlers through ($83) with consistent continuations or returns. Sampled 97 of 167 instruction starts, including any assisted runs.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 63446,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 223,
+      "offset": 129335,
+      "length": 4,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "",
+      "evidence": "Indexed constants or repeated records read at $F91B, bounded by surrounding routine edges. No conflicting instruction flow.",
+      "views": []
+    },
+    {
+      "id": 224,
+      "offset": 129339,
+      "length": 112,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed PRG. Reset/NMI paths, direct callees and indexed handlers through ($83) with consistent continuations or returns. Sampled 15 of 50 instruction starts, including any assisted runs.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 63787,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 225,
+      "offset": 129451,
+      "length": 66,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": "FirstBossUpdate",
+      "comment": "",
+      "evidence": "Fixed PRG. Reset/NMI paths, direct callees and indexed handlers through ($83) with consistent continuations or returns. Sampled 13 of 29 instruction starts, including any assisted runs.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 63899,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 226,
+      "offset": 129517,
+      "length": 19,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "",
+      "evidence": "Indexed constants or repeated records read at $F94F, $FA5D, $FA66, bounded by surrounding routine edges. No conflicting instruction flow.",
+      "views": []
+    },
+    {
+      "id": 227,
+      "offset": 129536,
+      "length": 273,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed PRG. Reset/NMI paths, direct callees and indexed handlers through ($83) with consistent continuations or returns. Sampled 39 of 125 instruction starts, including any assisted runs.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 63984,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 228,
+      "offset": 129809,
+      "length": 459,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": "SecondBossUpdate",
+      "comment": "",
+      "evidence": "Fixed PRG. Reset/NMI paths, direct callees and indexed handlers through ($83) with consistent continuations or returns. Sampled 71 of 200 instruction starts, including any assisted runs.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 64257,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 229,
+      "offset": 130268,
+      "length": 13,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed PRG. Reset/NMI paths, direct callees and indexed handlers through ($83) with consistent continuations or returns. Sampled 1 of 7 instruction starts, including any assisted runs.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 64716,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 230,
+      "offset": 130281,
+      "length": 48,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "",
+      "evidence": "Indexed constants or repeated records read at $FCA0, $FCAA, $FC3F, bounded by surrounding routine edges. No conflicting instruction flow.",
+      "views": []
+    },
+    {
+      "id": 231,
+      "offset": 130329,
+      "length": 213,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed PRG. Reset/NMI paths, direct callees and indexed handlers through ($83) with consistent continuations or returns. Sampled 28 of 97 instruction starts, including any assisted runs.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 64777,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 232,
+      "offset": 130542,
+      "length": 27,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed PRG. Reset/NMI paths, direct callees and indexed handlers through ($83) with consistent continuations or returns.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 64990,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 233,
+      "offset": 130569,
+      "length": 61,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": "ActionPhaseData",
+      "comment": "",
+      "evidence": "Indexed words at $FDF9 supply the indirect jump via $83/$84. Reads at $FDEC, $FDF1, $FE79. Adjacent parameter bytes where present are not additional targets.",
+      "views": []
+    },
+    {
+      "id": 234,
+      "offset": 130630,
+      "length": 397,
+      "kind": "Code",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "",
+      "evidence": "Fixed PRG. Reset/NMI paths, direct callees and indexed handlers through ($83) with consistent continuations or returns.",
+      "views": [
+        {
+          "cpu": "main",
+          "cpu_address": 65078,
+          "context": {
+            "prg_banks": [
+              null,
+              null,
+              14,
+              15
+            ]
+          },
+          "uploaded": false
+        }
+      ]
+    },
+    {
+      "id": 235,
+      "offset": 131027,
+      "length": 55,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": null,
+      "comment": "",
+      "evidence": "Recurring byte clusters matching page 6 tail directly after a banked exit jump. No code edge across the jump or vectors.",
+      "views": []
+    },
+    {
+      "id": 236,
+      "offset": 131082,
+      "length": 6,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.98,
+      "label": "InterruptVectors",
+      "comment": "",
+      "evidence": "Hardware NMI, reset and IRQ words. $C709 saves A and transfers OAM, $C494 disables rendering and waits for vblank.",
+      "views": []
+    },
+    {
+      "id": 237,
+      "offset": 286,
+      "length": 18,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Uniform FF after the seventh relative offset up to the first stream at $8120.",
+      "views": []
+    },
+    {
+      "id": 238,
+      "offset": 304,
+      "length": 3067,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "AlternateSongEvents",
+      "comment": "",
+      "evidence": "Seven pieces with a single tempo-like header and variable events using the fixed audio routine field widths. All 1,754 pitches fit the semitone domain. Six terminals meet the next offsets, and the last flag $08 consumes $FF at $8D1A. Command meanings and playback unresolved.",
+      "views": []
+    },
+    {
+      "id": 239,
+      "offset": 21032,
+      "length": 40,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": null,
+      "comment": "",
+      "evidence": "Uniform FF after twelve song offsets before their first target at $9240.",
+      "views": []
+    },
+    {
+      "id": 240,
+      "offset": 21072,
+      "length": 7165,
+      "kind": "Data",
+      "provenance": "Static",
+      "confidence": 0.99,
+      "label": "MusicEvents",
+      "comment": "",
+      "evidence": "Tempo and two starting envelopes precede each of twelve pieces. Flags add duration, pitches, pulse extensions and commands. All 4,154 semitone nibbles fit 1 through 12, with terminal commands at every boundary.",
+      "views": []
+    }
+  ],
+  "next_id": 241
+}

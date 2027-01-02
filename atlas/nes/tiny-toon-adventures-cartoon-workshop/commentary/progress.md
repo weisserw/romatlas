@@ -1,0 +1,11 @@
+# C3 readability review of pass-003
+
+Preserved [the complete pass-002 commentary](../analysis/round-2/commentary/) before preparing the fresh baseline. Both frozen files match current and state (28fe05c7). The [carry checks](../analysis/c3/carry.py) compared both maps including inherited labels, context, physical spans and evidence, verified the previous source hash and matched both layouts and images. The generated baseline diff adds only three Manual Data headers. All 2,296 entries partition 262,160 bytes. All entries and 2,039 unit records reviewed. The three new singleton regions have no identified structures. Their summaries and source notes replace the old unknown records. Line locations remain stable.
+
+Checked the reading copy for numeric direct operands, long runs of logic, unexplained structures and stale unknown notes. The nine numeric BITs overlap alternate instructions. The long grouped sequences construct stack arguments, unroll transfers or share a selector contract across bank gateways. Retained the existing explanations. Clarified neutral Down input at source/game.asm 9584, complementary erase styles at 10669 and actor flag consumption at 24062.
+
+* At 16113–16144 four shifts select one of sixteen lengths. NextFilmRecord reads the next tag through the far pointer and advances by that length. No seventeenth table index.
+* At 23661–23719 the event search skips smaller keys, returns an effect with event plus one on a hit and zero on failure. Compare the paired runs and unselected group at 24359–24374 and the actor directories below.
+* At 30319 the fade level selects a brightness band, the palette supplies a column and the hue chooses between ramp paths. At 35317–35348 wrapping the window advances the bank, then the exit restores the original mapping and Y before the bank tables.
+
+[Verification](verification.json) rebuilt byte-identically. Source SHA-256 135b9638849605e6d3d010395ace8d23238f715c4f3271937d954538bcdd67e2. Refreshed [reading copy](reading-after.asm) with two extra opening lines. No deferred ranges or known readability defects. [Limitations](uncertainties.md) and [editorial notes](editorial-audit.md) carried forward. The [strict audit](audit.json) passed on all 2,296 regions and 2,039 units. The final rebuild was byte-identical.

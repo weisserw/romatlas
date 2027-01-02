@@ -1,0 +1,5 @@
+# pass-001 independent redirect
+
+No failed lead or structural residual inherited. Challenge the declared partition with the classified instruction starts, all symbolic word runs, direct transfers and fallthrough, including fixed exits to page six. Compare tail motifs and alternate data against independent byte sequences, indexed access and transfer boundaries. Inspect isolated roots and unresolved behavior in the source. A transfer into data or inconsistent role warrants a localized proposal. Stop where an unsupported caller or format assumption alone remains.
+
+Prior scenarios deferred full-set transformation and alternate turn. Use the pickup attach contract with final bit and last tick of loss in actual two-player mode. Check whether special timer and turn swap execute. Prior boss visit established encounter only. Test the post-defeat state from DamageSecondBoss to distinguish a credits branch from common exit scroll. Preserve the clean snapshot, stop on return to regular movement or a distinct screen, and keep aggregate fetches separate from ordinary gameplay.

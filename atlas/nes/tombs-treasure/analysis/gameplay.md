@@ -1,0 +1,15 @@
+# Tombs & Treasure, English NES
+
+The title at file $3FFF0, English UI and 1989 Infocom screen support this identification. The repeated revision string does not uniquely identify a retail revision. See r1/intro.png, r1/menu.png and scenarios.json for tests.
+
+[RetroMaggedon](https://retromaggedon.com/index.php/tombs-and-treasure-passwords-nes/) lists Rick and Tess plus four case-sensitive Password Continue recipes. Tested the third (Well of Sacrifice) and fourth (Ball Court) via the keyboard buffer. The first two describe El Castillo and Court of Columns, untested. [Manual](https://www.digitpress.com/library/manuals/nes/Tombs%20%26%20Treasure.pdf) describes cursor entry and Exit confirmation. In this copy Start skips ahead, Down twice selects Password Continue, A enters or confirms, and filling all spaces automatically highlights Exit. The keyboard's 85 codes index $B34E in page 4. Space is index $24. The exact RAM substitutions in scenarios.json include both eight-character names padded with spaces and the 32 password characters. The first transcription indexed rows 3–5 one too high and was rejected. Local progress beyond these edits is artificial.
+
+[Walkthrough](https://www.huguesjohnson.com/guides/tt/) describes the final puzzle chain. Locally confirmed Take on Sun Key transfers from Ball Court to the shrine, then Tentacula appears. The guide suggests fitting the Blue Jewel, using Akbal and Ring of Itza, then combat, reviving Tess with incense and using the Sun Key. Those puzzle steps remain untested. The separate $0600=$20 ending test reached the escape and pyramid sequence directly. A new game confirmed the Laboratory, secretary and directional actions. Password 3 confirmed the Well and looking at a statue. Switching to the field with $0600/$0601=01/03 initialized the isometric travel screen. All external tips are hypotheses until confirmed locally.
+
+Page 4 $9F96 tests for A+B. Holding both for 130 frames from a clean start, releasing 20 frames, holding Right for two frames, releasing 22 frames then tapping A reached SOUND TEST 01 (r1/soundnatural.png). Use r1/sound.py for this natural input route. The earlier reset experiment retained an artificial flag and lost the pre-reset named snapshots.
+
+[Round 1 redirect](redirect/r01-tail/review.md) continued the collapse into narration and tested the title, partial credits and interactive portraits artificially. Left, Up, Down, Right and Select each advance a different pose field. See scenarios.json for register and story edits. The full ending route was not played through.
+
+## Public description checks
+
+The [US manual](https://www.mikesrpgcenter.com/manuals/nes/Tombs_and_Treasure.pdf) gives the English title Tombs & Treasure and explains using Change to choose which explorer acts, including moving a wall. [MobyGames](https://www.mobygames.com/game/12811/tombs-treasure/releases/) and the [US catalog entry](https://dev2.vgcollect.com/item/5766) support the 1991 NES release year. The title screen copyright year is separate. The party skill example is manual evidence. The [ending tests](redirect/r01-tail/review.md) used assisted transitions.

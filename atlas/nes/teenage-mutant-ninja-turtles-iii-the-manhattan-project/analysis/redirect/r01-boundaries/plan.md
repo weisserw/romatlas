@@ -1,0 +1,7 @@
+# pass-002 retry plan
+
+Pass 1 traversal and indexed lookup scan (../../pass1/check.py and ../../investigation.md) left eleven isolated $60s and an apparent split copy. Before proposing any RTS, test selector boundaries, aligned branches, minus-one references and comparison against independently established shared routines. Direct traversal missed any such stack or duplicate evidence. Stop at a bare opcode or mere adjacency if these do not discriminate a return from literal content. Check whether the title field domain includes its last byte. For file $1BE7E compare the preceding object’s identifying layout and independently aligned subsequent copy to a competing two-byte instruction. A specifically broken instruction contiguous with a long duplicate could establish generic non-code independently of the original copying process. Stop on a supported competing entry. Review broad progress and outstanding source paths for concrete links.
+
+## Follow-up after word scan
+
+[Report](report.txt) from audit.py isolates two copies of the $DE6E word in unrelated windows and a title lookup indexed by an unbounded byte. Compare repeats against aligned code using forms.py and comparison.py, checking other immediates and exits for counterexamples. Test whether frame $9A independently selects CHR $60 through the bank 7 frame streams using frames.py. Reject identical-table inference on inconsistent mappings and do not force a title read that can also run into known instructions.

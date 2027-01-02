@@ -1,0 +1,7 @@
+# Final editorial review of pass-002
+
+The [C2 review](progress.md) and its preserved C1 checks cover the classified source and the explained gap. I compared the source digest with verification, checked the review partitions against their parent intervals and scanned symbol definitions for embedded address tags and suffixes. No unresolved naming or coverage defect surfaced. The assembly uses distinct names for the two mappings of the placement base. The two corrected boss calls use the pair-one scroll routine.
+
+In the [reading copy](reading-after.asm), the projection at 1930–2045 tracks fractional position, adjusts the segment cursor and compares both boundaries before weighting the clearances. The course setup at 3450–3585 saves its stage comparison across drawing and selects the corresponding pointer bundle and rival. Lines 1658–1687 explicitly separate the edited placement observation from intent. The award path at 11109–11145 explains ID bias, digit order, decimal carry and replacement pose. The earlier strip and event checks remain applicable at ReadTileBit and CallEvent. Both explain how a packed field changes the next operation, including refill and reverse payload consumption.
+
+The self-transfer at 8766 claims no external entry. Lines 4472–4479 preserve the unresolved byte apart from the following two triples. The [final rejection review](../analysis/redirect/r2-seams/review.md) supports that separation. Review is complete for readability. Classification remains incomplete and [semantic limits](uncertainties.md) remain.

@@ -1,0 +1,1031 @@
+[
+  {
+    "milestone": "Copyright boot, title and start to stage initialization",
+    "status": "visited",
+    "route": "Power-on NTSC. No buttons 388 frames. Press Start 3 frames, release 127 then 2 more frames. At frame 520 save init. All seq pairs below mean frame count and full port 1 button set, empty releases everything. Negative counts mean trace enabled for the absolute number of frames. All routes after boot start at init unless specified. Traces cleared after restore. 31,000 ticks/frame plus 100,000, 120 s timeout per step. Boot trace first 140 frames in separate power-on run with same bounds.",
+    "result": "Copyright at 140, title at 388, $1B=4 $34=0 at 520. Controller object with button/pressed had no effect, see NES-01. Earlier no-input 666 frames reached attract animation.",
+    "evidence": [
+      "d1/title.png",
+      "d1/intro.png",
+      "d1/late.png",
+      "d1/boot.json",
+      "d1/title.sav",
+      "d1/pre.sav",
+      "d1/init.sav"
+    ]
+  },
+  {
+    "milestone": "Street and pause",
+    "status": "visited",
+    "base": "d1/init.sav",
+    "artificial": false,
+    "initial_banks": [
+      4,
+      5,
+      14,
+      15
+    ],
+    "patch_hex": {},
+    "seq": [
+      [
+        -6,
+        ""
+      ],
+      [
+        85,
+        ""
+      ],
+      [
+        -2,
+        "right"
+      ],
+      [
+        -2,
+        "start"
+      ],
+      [
+        36,
+        ""
+      ],
+      [
+        -2,
+        "down"
+      ]
+    ],
+    "result": "Overhead street, Start then information screen with turtle roster.",
+    "evidence": [
+      "d1/street.json",
+      "d1/street526.png",
+      "d1/street613.png",
+      "d1/street615.png",
+      "d1/street653.png"
+    ],
+    "unique_opcode_offsets": 3285,
+    "additional_vs_prior_listed": 2810
+  },
+  {
+    "milestone": "First sewer",
+    "status": "visited",
+    "base": "d1/init.sav",
+    "artificial": false,
+    "initial_banks": [
+      4,
+      5,
+      14,
+      15
+    ],
+    "patch_hex": {},
+    "seq": [
+      [
+        100,
+        "left"
+      ],
+      [
+        -3,
+        "right a b"
+      ],
+      [
+        60,
+        "right"
+      ],
+      [
+        -3,
+        "b right"
+      ]
+    ],
+    "result": "Left enters sewer. Side view, ladder and enemies with attack and jump input.",
+    "evidence": [
+      "d1/sewer.json",
+      "d1/sewer623.png",
+      "d1/sewer686.png"
+    ],
+    "unique_opcode_offsets": 1860,
+    "additional_vs_prior_listed": 561
+  },
+  {
+    "milestone": "Sewer movement",
+    "status": "visited",
+    "base": "d1/init.sav",
+    "artificial": false,
+    "initial_banks": [
+      4,
+      5,
+      14,
+      15
+    ],
+    "patch_hex": {},
+    "seq": [
+      [
+        100,
+        "left"
+      ],
+      [
+        75,
+        "right"
+      ],
+      [
+        15,
+        "a right"
+      ],
+      [
+        15,
+        "right b"
+      ],
+      [
+        40,
+        "right"
+      ],
+      [
+        -3,
+        "right b"
+      ],
+      [
+        45,
+        "a right"
+      ],
+      [
+        -3,
+        "b"
+      ]
+    ],
+    "result": "Further right/jump and attacks during enemy encounter.",
+    "evidence": [
+      "d1/advance.json",
+      "d1/advance768.png",
+      "d1/advance816.png"
+    ],
+    "unique_opcode_offsets": 1766,
+    "additional_vs_prior_listed": 31
+  },
+  {
+    "milestone": "Dam",
+    "status": "visited",
+    "base": "d1/init.sav",
+    "artificial": true,
+    "initial_banks": [
+      4,
+      5,
+      14,
+      15
+    ],
+    "patch_hex": {
+      "48": "01"
+    },
+    "seq": [
+      [
+        84,
+        ""
+      ],
+      [
+        -2,
+        "right"
+      ],
+      [
+        25,
+        "right"
+      ],
+      [
+        -2,
+        "a b right"
+      ]
+    ],
+    "result": "Overhead dam walkway and ladders.",
+    "evidence": [
+      "d1/area2.json",
+      "d1/area2606.png",
+      "d1/area2633.png"
+    ],
+    "unique_opcode_offsets": 1791,
+    "additional_vs_prior_listed": 51
+  },
+  {
+    "milestone": "City",
+    "status": "visited",
+    "base": "d1/init.sav",
+    "artificial": true,
+    "initial_banks": [
+      4,
+      5,
+      14,
+      15
+    ],
+    "patch_hex": {
+      "48": "02"
+    },
+    "seq": [
+      [
+        84,
+        ""
+      ],
+      [
+        -2,
+        "right"
+      ],
+      [
+        25,
+        "right"
+      ],
+      [
+        -2,
+        "a b right"
+      ]
+    ],
+    "result": "Vehicle and streets. Movement and A+B exercise overhead controls.",
+    "evidence": [
+      "d1/area3.json",
+      "d1/area3606.png",
+      "d1/area3633.png"
+    ],
+    "unique_opcode_offsets": 2447,
+    "additional_vs_prior_listed": 377
+  },
+  {
+    "milestone": "Airfield",
+    "status": "visited",
+    "base": "d1/init.sav",
+    "artificial": true,
+    "initial_banks": [
+      4,
+      5,
+      14,
+      15
+    ],
+    "patch_hex": {
+      "48": "03"
+    },
+    "seq": [
+      [
+        84,
+        ""
+      ],
+      [
+        -2,
+        "right"
+      ],
+      [
+        25,
+        "right"
+      ],
+      [
+        -2,
+        "a b right"
+      ]
+    ],
+    "result": "Exterior gate and striped pavement.",
+    "evidence": [
+      "d1/area4.json",
+      "d1/area4606.png",
+      "d1/area4633.png"
+    ],
+    "unique_opcode_offsets": 1622,
+    "additional_vs_prior_listed": 14
+  },
+  {
+    "milestone": "Underground",
+    "status": "visited",
+    "base": "d1/init.sav",
+    "artificial": true,
+    "initial_banks": [
+      4,
+      5,
+      14,
+      15
+    ],
+    "patch_hex": {
+      "48": "04"
+    },
+    "seq": [
+      [
+        84,
+        ""
+      ],
+      [
+        -2,
+        "right"
+      ],
+      [
+        25,
+        "right"
+      ],
+      [
+        -2,
+        "a b right"
+      ]
+    ],
+    "result": "Dark industrial platform and ladders.",
+    "evidence": [
+      "d1/area5.json",
+      "d1/area5606.png",
+      "d1/area5633.png"
+    ],
+    "unique_opcode_offsets": 1354,
+    "additional_vs_prior_listed": 2
+  },
+  {
+    "milestone": "Technodrome",
+    "status": "visited",
+    "base": "d1/init.sav",
+    "artificial": true,
+    "initial_banks": [
+      4,
+      5,
+      14,
+      15
+    ],
+    "patch_hex": {
+      "48": "05"
+    },
+    "seq": [
+      [
+        84,
+        ""
+      ],
+      [
+        -2,
+        "right"
+      ],
+      [
+        25,
+        "right"
+      ],
+      [
+        -2,
+        "a b right"
+      ]
+    ],
+    "result": "Green corridor, Foot soldiers and side action.",
+    "evidence": [
+      "d1/area6.json",
+      "d1/area6606.png",
+      "d1/area6633.png"
+    ],
+    "unique_opcode_offsets": 2413,
+    "additional_vs_prior_listed": 418
+  },
+  {
+    "milestone": "Alternate dam spawn",
+    "status": "attempted",
+    "base": "d1/init.sav",
+    "artificial": true,
+    "initial_banks": [
+      4,
+      5,
+      14,
+      15
+    ],
+    "patch_hex": {
+      "48": "01",
+      "5D": "01"
+    },
+    "seq": [
+      [
+        90,
+        ""
+      ],
+      [
+        -2,
+        "a b right"
+      ],
+      [
+        60,
+        "a right"
+      ],
+      [
+        -2,
+        "b"
+      ]
+    ],
+    "result": "Overhead dam again. Room index was overwritten at $D338. Revised in stage1.",
+    "evidence": [
+      "d1/dam.json",
+      "d1/dam612.png",
+      "d1/dam674.png"
+    ],
+    "unique_opcode_offsets": 1675,
+    "additional_vs_prior_listed": 0
+  },
+  {
+    "milestone": "Alternate city spawn",
+    "status": "attempted",
+    "base": "d1/init.sav",
+    "artificial": true,
+    "initial_banks": [
+      4,
+      5,
+      14,
+      15
+    ],
+    "patch_hex": {
+      "48": "00",
+      "5D": "05"
+    },
+    "seq": [
+      [
+        90,
+        ""
+      ],
+      [
+        -2,
+        "a b right"
+      ],
+      [
+        60,
+        "a right"
+      ],
+      [
+        -2,
+        "b"
+      ]
+    ],
+    "result": "Street spawn changed, no boss. Direct room setup explored in stage5.",
+    "evidence": [
+      "d1/lair.json",
+      "d1/lair612.png",
+      "d1/lair674.png"
+    ],
+    "unique_opcode_offsets": 1766,
+    "additional_vs_prior_listed": 0
+  },
+  {
+    "milestone": "Underground spawn variation",
+    "status": "visited",
+    "base": "d1/init.sav",
+    "artificial": true,
+    "initial_banks": [
+      4,
+      5,
+      14,
+      15
+    ],
+    "patch_hex": {
+      "48": "04",
+      "5D": "08"
+    },
+    "seq": [
+      [
+        90,
+        ""
+      ],
+      [
+        -2,
+        "a b right"
+      ],
+      [
+        60,
+        "a right"
+      ],
+      [
+        -2,
+        "b"
+      ]
+    ],
+    "result": "Blue industrial area, alternate map position.",
+    "evidence": [
+      "d1/base.json",
+      "d1/base612.png",
+      "d1/base674.png"
+    ],
+    "unique_opcode_offsets": 1381,
+    "additional_vs_prior_listed": 0
+  },
+  {
+    "milestone": "Ending sequence",
+    "status": "visited",
+    "base": "d1/init.sav",
+    "artificial": true,
+    "initial_banks": [
+      4,
+      5,
+      14,
+      15
+    ],
+    "patch_hex": {
+      "1B": "05",
+      "48": "05"
+    },
+    "seq": [
+      [
+        90,
+        ""
+      ],
+      [
+        -2,
+        "a b right"
+      ],
+      [
+        420,
+        "a right"
+      ],
+      [
+        -2,
+        "b"
+      ]
+    ],
+    "result": "Victory dialogue about Shredder and returning to human form. No claim for full credits.",
+    "evidence": [
+      "d1/credits.json",
+      "d1/credits1034.png",
+      "d1/credits612.png"
+    ],
+    "unique_opcode_offsets": 986,
+    "additional_vs_prior_listed": 132
+  },
+  {
+    "milestone": "Before-loader underwater test",
+    "status": "attempted",
+    "base": "d1/init.sav",
+    "artificial": true,
+    "initial_banks": [
+      4,
+      5,
+      14,
+      15
+    ],
+    "patch_hex": {
+      "48": "01",
+      "5C": "00",
+      "5D": "01"
+    },
+    "seq": [
+      [
+        95,
+        ""
+      ],
+      [
+        -3,
+        "a b right"
+      ],
+      [
+        45,
+        "a right"
+      ],
+      [
+        -2,
+        "b up"
+      ]
+    ],
+    "result": "Dam surface. Setting $5C to zero before phase 2 selected overhead map.",
+    "evidence": [
+      "d1/water.json",
+      "d1/water618.png",
+      "d1/water665.png"
+    ],
+    "unique_opcode_offsets": 1857,
+    "additional_vs_prior_listed": 40
+  },
+  {
+    "milestone": "Before-loader city test",
+    "status": "attempted",
+    "base": "d1/init.sav",
+    "artificial": true,
+    "initial_banks": [
+      4,
+      5,
+      14,
+      15
+    ],
+    "patch_hex": {
+      "48": "00",
+      "5C": "00",
+      "5D": "00"
+    },
+    "seq": [
+      [
+        95,
+        ""
+      ],
+      [
+        -3,
+        "a b right"
+      ],
+      [
+        45,
+        "a right"
+      ],
+      [
+        -2,
+        "b up"
+      ]
+    ],
+    "result": "Area 1 street. No distinct tower at this entry.",
+    "evidence": [
+      "d1/tower.json",
+      "d1/tower618.png",
+      "d1/tower665.png"
+    ],
+    "unique_opcode_offsets": 1864,
+    "additional_vs_prior_listed": 0
+  },
+  {
+    "milestone": "Early forced phase 3",
+    "status": "attempted",
+    "base": "d1/init.sav",
+    "artificial": true,
+    "initial_banks": [
+      4,
+      5,
+      14,
+      15
+    ],
+    "patch_hex": {
+      "34": "03",
+      "48": "05",
+      "5D": "03",
+      "4F": "50",
+      "51": "A0"
+    },
+    "seq": [
+      [
+        95,
+        ""
+      ],
+      [
+        -3,
+        "a b right"
+      ],
+      [
+        45,
+        "a right"
+      ],
+      [
+        -2,
+        "b up"
+      ]
+    ],
+    "result": "Partial view with no visible boss. Avoid skipping phase 2, see stage5.",
+    "evidence": [
+      "d1/boss.json",
+      "d1/boss618.png",
+      "d1/boss665.png"
+    ],
+    "unique_opcode_offsets": 795,
+    "additional_vs_prior_listed": 65
+  },
+  {
+    "milestone": "Underwater",
+    "status": "visited",
+    "base": "d1/stage1.sav",
+    "artificial": true,
+    "initial_banks": [
+      2,
+      3,
+      14,
+      15
+    ],
+    "patch_hex": {
+      "5C": "01",
+      "5D": "01",
+      "4F": "40",
+      "50": "00",
+      "51": "80",
+      "52": "00"
+    },
+    "seq": [
+      [
+        99,
+        ""
+      ],
+      [
+        -3,
+        "right b"
+      ],
+      [
+        54,
+        "a right"
+      ],
+      [
+        -2,
+        "up b"
+      ]
+    ],
+    "result": "Swimming in blue corridor by seaweed. Scroll responds to A and direction.",
+    "evidence": [
+      "d1/stage1.json",
+      "d1/stage1625.png",
+      "d1/stage1681.png"
+    ],
+    "unique_opcode_offsets": 1724,
+    "additional_vs_prior_listed": 133,
+    "base_recipe": "Restore init. Write RAM $48=1 then step 3 frames released with 200000 ticks and 10 s limit. Save at frame 523 before listed patches."
+  },
+  {
+    "milestone": "Final room offset probe",
+    "status": "attempted",
+    "base": "d1/stage5.sav",
+    "artificial": true,
+    "initial_banks": [
+      2,
+      3,
+      14,
+      15
+    ],
+    "patch_hex": {
+      "5C": "01",
+      "5D": "03",
+      "4F": "40",
+      "50": "00",
+      "51": "80",
+      "52": "00"
+    },
+    "seq": [
+      [
+        99,
+        ""
+      ],
+      [
+        -3,
+        "right b"
+      ],
+      [
+        54,
+        "a right"
+      ],
+      [
+        -2,
+        "up b"
+      ]
+    ],
+    "result": "Last room tiles and player but view offset, revised to zero origin in final.",
+    "evidence": [
+      "d1/stage5.json",
+      "d1/stage5625.png",
+      "d1/stage5681.png"
+    ],
+    "unique_opcode_offsets": 2378,
+    "additional_vs_prior_listed": 103,
+    "base_recipe": "Restore init. Write RAM $48=5 then step 3 frames released with 200000 ticks and 10 s limit. Save at frame 523 before listed patches."
+  },
+  {
+    "milestone": "Final chamber",
+    "status": "visited",
+    "base": "d1/stage5.sav",
+    "artificial": true,
+    "initial_banks": [
+      2,
+      3,
+      14,
+      15
+    ],
+    "patch_hex": {
+      "5C": "01",
+      "5D": "03",
+      "4F": "00",
+      "50": "00",
+      "51": "00",
+      "52": "00"
+    },
+    "seq": [
+      [
+        90,
+        ""
+      ],
+      [
+        -3,
+        "right b"
+      ],
+      [
+        70,
+        "left a"
+      ],
+      [
+        -2,
+        "b"
+      ]
+    ],
+    "result": "Full one-screen chamber, player and entrance effects.",
+    "evidence": [
+      "d1/final.json",
+      "d1/final616.png",
+      "d1/final688.png"
+    ],
+    "unique_opcode_offsets": 2215,
+    "additional_vs_prior_listed": 340,
+    "base_recipe": "Restore init. Write RAM $48=5 then step 3 frames released with 200000 ticks and 10 s limit. Save at frame 523 before listed patches."
+  },
+  {
+    "milestone": "Boss entrance",
+    "status": "visited",
+    "base": "d1/stage5.sav",
+    "artificial": true,
+    "initial_banks": [
+      2,
+      3,
+      14,
+      15
+    ],
+    "patch_hex": {
+      "5C": "01",
+      "5D": "03",
+      "4F": "00",
+      "50": "00",
+      "51": "00",
+      "52": "00"
+    },
+    "seq": [
+      [
+        285,
+        ""
+      ],
+      [
+        -3,
+        "left b"
+      ],
+      [
+        70,
+        "right a"
+      ],
+      [
+        -2,
+        "b"
+      ]
+    ],
+    "result": "Lightning in final chamber after extended wait.",
+    "evidence": [
+      "d1/shredder.json",
+      "d1/shredder811.png",
+      "d1/shredder883.png"
+    ],
+    "unique_opcode_offsets": 2375,
+    "additional_vs_prior_listed": 45,
+    "base_recipe": "Restore init. Write RAM $48=5 then step 3 frames released with 200000 ticks and 10 s limit. Save at frame 523 before listed patches."
+  },
+  {
+    "milestone": "Shredder",
+    "status": "visited",
+    "base": "d1/stage5.sav",
+    "artificial": true,
+    "initial_banks": [
+      2,
+      3,
+      14,
+      15
+    ],
+    "patch_hex": {
+      "5C": "01",
+      "5D": "03",
+      "4F": "00",
+      "50": "00",
+      "51": "00",
+      "52": "00"
+    },
+    "seq": [
+      [
+        545,
+        ""
+      ],
+      [
+        -3,
+        "right b"
+      ],
+      [
+        50,
+        "right a"
+      ],
+      [
+        -2,
+        "b"
+      ]
+    ],
+    "result": "Boss visible in red and blue, turtle on right, attacks and movement.",
+    "evidence": [
+      "d1/battle.json",
+      "d1/battle1071.png",
+      "d1/battle1123.png"
+    ],
+    "unique_opcode_offsets": 2451,
+    "additional_vs_prior_listed": 128,
+    "base_recipe": "Restore init. Write RAM $48=5 then step 3 frames released with 200000 ticks and 10 s limit. Save at frame 523 before listed patches."
+  },
+  {
+    "milestone": "Additional vehicle input",
+    "status": "attempted",
+    "base": "d1/init.sav",
+    "patch_hex": {
+      "48": "02"
+    },
+    "seq": [
+      [
+        95,
+        ""
+      ],
+      [
+        -3,
+        "a b right"
+      ],
+      [
+        45,
+        "a right"
+      ],
+      [
+        -2,
+        "b up"
+      ]
+    ],
+    "result": "Process stopped after first traced segment, no coverage merged. Area 3 already visited, no new route needed.",
+    "evidence": [
+      "d1/inner.log",
+      "d1/road618.png"
+    ]
+  },
+  {
+    "milestone": "Full ending roll, each rescue, death and continue",
+    "status": "deferred",
+    "result": "Victory dialogue and final boss cover late progression. Further interactions are optional and no remaining structural question depends on them."
+  },
+  {
+    "milestone": "Final ending message and reset to copyright",
+    "status": "visited",
+    "base": "d1/init.sav",
+    "route": "Artificial. Restore frame 520. Write $1B=$48=5. At 550 set $3C2=8 and $3C3..3CA=0. At 1046 set $3C3=3 $3C4=1. Port 1 always released, reassert every step. Same 31000 ticks per frame plus 100000, timeout 120s per step. Negative frames traced with capacity 0.",
+    "seq": [
+      [
+        30,
+        ""
+      ],
+      [
+        -3,
+        ""
+      ],
+      [
+        57,
+        ""
+      ],
+      [
+        -2,
+        ""
+      ],
+      [
+        60,
+        ""
+      ],
+      [
+        -2,
+        ""
+      ],
+      [
+        60,
+        ""
+      ],
+      [
+        -2,
+        ""
+      ],
+      [
+        60,
+        ""
+      ],
+      [
+        -2,
+        ""
+      ],
+      [
+        60,
+        ""
+      ],
+      [
+        -2,
+        ""
+      ],
+      [
+        60,
+        ""
+      ],
+      [
+        -2,
+        ""
+      ],
+      [
+        60,
+        ""
+      ],
+      [
+        -2,
+        ""
+      ],
+      [
+        60,
+        ""
+      ],
+      [
+        -2,
+        ""
+      ],
+      [
+        -8,
+        ""
+      ],
+      [
+        70,
+        ""
+      ]
+    ],
+    "result": "Frame 1046 final text. [8,9,14,15] accepted fetches include physical $13C83 and $13CA0. Frame 1054 mode zero [4,5,14,15], 1124 copyright. No aggregate drops, zero detail retained. Research only, no map coverage merged. First same-path capture stopped before trace query, second used distinct paths and traced setup.",
+    "evidence": [
+      "redirect/r1/traceEnd.py",
+      "redirect/r1/traceEnd.log",
+      "redirect/r1/holdTrace.png",
+      "redirect/r1/after.png",
+      "redirect/r1/end.log"
+    ]
+  }
+]

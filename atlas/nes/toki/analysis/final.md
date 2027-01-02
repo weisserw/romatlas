@@ -1,0 +1,9 @@
+# Toki — pass-003 terminal handoff
+
+ROM classification: 100.00% (393232 / 393232 bytes classified; 0 bytes unknown).
+
+The map is complete under the user-authorized batch exception. Structural evidence accounts for 62,209 code bytes and 331,022 non-code bytes. The only exception is physical offset and length `[[54716,1]]`, or [0xD5BC,0xD5BD), PRG 6 CPU $95AC in [6,7,14,15]. The user authorized generic Data with Manual provenance for this one byte despite unresolved structure. Region 1843 has confidence 0.0 and unknown meaning. The retirement path returns immediately before $60 and active movement skips it. A spare RTS and residue both remain possible. See the [prior decision](terminal.md), [annotation](pass3/handoff.md) and [redirect closure](redirect/r3-closure/handoff.md). No ready leads or new execution claims. The [scenario sample](scenarios.json) covers 7,365 instruction starts, including 3,592 on natural routes.
+
+[Bank totals](progress.md) include the exception. The validated [portable map](../maps/current.json), saved state, pass-003 checkpoint and frozen commentary inputs agree at SHA256 e8c32ef367edc976f039e690ec3d830198c83f17bf85df7ee4bf5bc0721cfe9e. Both the [checkpoint](pass-003-verification.json) and [strict editorial audit](../commentary/audit.json) rebuilt byte-identically to eeac6bfc343376fc791a9d4957a6ba53e14696c732479c24236a71d3e7102303. The [review](../commentary/editorial-audit.md) covers 1,843 regions and 2,517 unit records. [Open meanings](../commentary/uncertainties.md) remain documented. NES-01 is a nonblocking controller input bug. Use complete button lists for replay. No new toolkit findings.
+
+The prior terminal handoff describes pass-002. Its commentary is preserved under analysis/round-2/commentary. This handoff supersedes its map totals and pending statuses. The workspace remains local. No archive, cleanup or publication performed.

@@ -1,0 +1,9 @@
+# Final editorial review of pass-002
+
+The coordinator accepted the current-source review for 58,589 code bytes, 203,567 data bytes and four single-byte boundary notes. See [review inventory](review.json), [source handoff](progress.md) and [limitations](uncertainties.md). The four unresolved bytes retain raw emission and separate explanations. No claim of reachability follows from a static label.
+
+I compared the two readings and reused the first review where the code and supporting evidence were unchanged. In ExpandSprite the carry and sign from doubling select directories, the layout header redirects tile substitution, and the clipping branches explain when OAM advances. DrainVideoQueue distinguishes stack restoration, sentinel copies, wrapped counts and suffix entry into an unrolled writer. TestNeighbor through ValidateCarPush explains signed separation, page correction, the player exception and which positions and velocities survive rejection.
+
+On the final reading I checked MoveCastleUp against the shared pixel and page stores, ReadNextStreamByte against the cursor contract and AdjustCastleStep against both SBC instructions. Its page decrement of 16 or 17 rules out equality even on wrap. Ordinary entry remains uncertain. PackStripColors explains the high six bits, reversed two-bit selector, partner order and quadrant shifts beside the relevant instructions.
+
+I checked symbol definitions for embedded address tags and suffixes, and searched for raw memory and branch operands. The numbered river classes and CHR groups denote class values and page groups. The longer stretches between comments include repeated curve readers, timer resets, directional probes, short class exits and palette records. Their shared descriptions and local labels explain the variations. No outstanding editorial defect identified. Structural uncertainty is documented in the [terminal review](../analysis/redirect/r02-singletons/handoff.md).

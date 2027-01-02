@@ -1,0 +1,7 @@
+# Redirect 1, pass-001
+
+Check exact complement and instruction starts against direct edges, symbolic dispatch and transfers into data in the verified source. A conflict calls for independent disassembly review. Inspect mouseholes at index overruns separately. Validate the fourth demo gate with idle power-on, locating third column by $040A pulse 22 88 00 after $BF=4. Try P1 A on the zero yield only, compare adjacent timing, test dispatch and numeric wrap to checkpoint 58. Stop at confirmed entry/launch or trace a concrete timing mismatch. For the previous artificial defense gap, test actual part retirement through the flag and timer contract instead of directly forcing ending mode. Stop at mode change and downstream cutscene or failed contract. No changes to accepted map.
+
+## First results
+
+Initial locator on an expendable session hit a local snapshot helper import error at frame 650. Its $BF=4 probe found the pulse around frame 740. Discarded that session and corrected the helper. Fresh run with clean save at 739 tested exact edge. See menu.py. Cold loop ongoing. Audited 2,519 edges and all three indirect jumps. First equal-size sentinel assumption failed. The near list ends with two FF bytes, the wide list has no FF inside the current annotation. Trace read at file $13358 value FF, slot context [8,9,14,15] confirms the page stop. Check similar table edges before proposing. Seven sprite words point to the next directory, four message words to the final FE. Only the prefixes support payload formats.

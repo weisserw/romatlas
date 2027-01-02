@@ -1,0 +1,34 @@
+# Investigation ledger
+
+No regions reviewed yet. Follow workflow.md's completion and investigation contract.
+
+## Pass 1 · static structures and execution
+
+No inherited leads. All CPU addresses below use fixed CNROM slots 0/1/2/3, physical file = CPU minus $7FF0. [Static walker](walk.py), [accepted seeds and evidence](map1.py), [instruction ledger](p1/flow.json), [route record](scenarios.json). No earlier classes replaced. Do not rerun map1.py over the populated state.
+
+* Vector inspection and static discovery from $8004 and $80A9 returned 562 candidates and unresolved indirect $DD98. Expanded discovery including task starts hit the 1000 candidate limit with $F6A0 unresolved. Followed direct successors using bounded analysis.decode batches with explicit bank views. $8234 builds a status and saved RTS address from $8382+even slot, $831D restores the task. The seven stored addresses plus one give repeating yield loops and session/title control. $8276 cancels instead of returning, so in particular $EEC7 does not enter the $EECA palette pointers. Dispatch hypotheses become structural through $DD88 low-nibble audio handling, Y=1 stream operands and channel continuation, and $F690 double-indexed object selection with X preserved from $18–21. $C58B has 382 four-byte records plus $FF, object IDs through $47, consistent with 72 words at $FC94 ending at the next common helper.
+* Static helpers in map1.py use paired position arrays, fractional prefixes matching integer tails, opposite subtraction paths, three matching carry increments and local alternate jumps. $8B87 and $8CB2 have lower confidence. Both use the same absolute JMP idiom as their immediate neighbors and point exactly into their own routines at established continue and despawn boundaries. No actual entry asserted. All trace PCs in the ledger independently matched instruction starts. Data boundaries checked against nonfallthrough control and references, including $8EE4/B1A0 quadrants, $C11C/C16B three-byte scroll events, $CC27/CD1C sprite pointers and $DC67/DED7 sound streams. Repeated tile, color and note patterns support non-code even where internal divisions remain uncertain. CHR storage uses four 8 KiB pattern pages. Per-region details in the map.
+* RAM edits start from named saves. $BF7E compares page against $F2 minus 16 times $0523 and accepts the preceding page at zero pixel. Set $82=1 and $83=F1/E1/D1/C1 before the next decrement. Editing during Ready did not establish the transition. From active flight [award](p1/award.json) reached $BFB7. [Second](p1/second.json), [third](p1/third.json), [fourth](p1/fourth.json) and [loop](p1/loop.json) sampled $C2B1 and show pages F0/E0/D0/F0 and spawn indices 005D/00C5/0122/005D. $C0CB resets the index to one after four. These are artificial visits. Independent [last life](p1/over.json) hit $C473 and displayed Game Over. No evidence that repeated inputs would address the residual.
+* Residual file [$5E03,$5E04), PRG2 CPU $DDF3. A lone $60 after JMP $DCB7, before a separate Ldy #5 channel loop. $DD9B dispatch ends with $DDE7, no direct flow found into the singleton. Could be a return stub, leftover instruction or data. Redirect could compare audio routine termination conventions, computed entries and adjacent boundaries for independent contract evidence. Do not infer from opcode alone or missing execution.
+
+[Pass 1 bank and verification record](progress.md) covers header 16, PRG0/1/2/3 8192/8192/8191/8192 classified (one unknown PRG2), CHR0–3 each 8192 classified. [Rebuild](pass-001-verification.json) identical.
+
+## Round 1 redirect
+
+[Plan](redirect/r1-audio/plan.md), [check](redirect/r1-audio/check.txt) and [review](redirect/r1-audio/handoff.md). $DDF3 unresolved after stack, dispatch, alternate entry and storage comparison. Data #40 ready for score table correction. [Leads](leads.json).
+
+## Pass 2 · score-data verified
+
+[Direct decode and independent arithmetic](pass2.py) on fixed CNROM slots 0/1/2/3 confirm $FF4B RTS followed by PRG3 [$7F5C,$7F84) TypeScoreDigits. $FF25 loads $072F,X. $FF29 looks up a row and two shifts form the byte offset. Four reads indexed from $FF4C stage $3D/$3C/$3F/$3E. $8487 onward adds in reverse with carry at ten, leaving the sixth displayed digit unchanged. Ten rows yield 10, 50, 100, 130, 150, 170, 190, 200, 270 and 10000. The separate lookup base $FF74 begins TypeScoreIndices [$7F84,$7FCB), with frequencies 1/6/15/2/4/3/2/1/35/2 for rows 0 through 9. JSRs at $F77D and $F7B6 and a coherent Y-saving helper ending at $FFCA bound it at $FFBB. Thus Data 40's animation interpretation is superseded by Static Data 113 and 114. No retry indicated.
+
+Spawn records $C8C7/$C8CB and dispatch word $FD22 confirm the exceptional type $47 and handler $F9B5. If it reaches $FEA5 with that type, $FFBB supplies $84, shifted to $10, row four for 150 points when enabled. Code remains intact. No observed hit claimed. [Earlier path and rejection review](redirect/r1-audio/handoff.md) and [ledger](redirect/r1-audio/check.txt) still apply. $DDF0 jumps to the scan, $DCBC bypasses $DDF3 to arbitration. Neither balanced stack nor adjacent storage distinguishes an independent return from a leftover byte. No changed premise or useful replay. Keep audio-return blocked at file [$5E03,$5E04).
+
+[Pass 2 verification](pass-002-verification.json) identical. Classified/unknown counts are header 16/0, PRG0 8192/0, PRG1 8192/0, PRG2 8191/1, PRG3 8192/0 and each CHR0–3 8192/0. [Progress](progress.md) records the breakdown.
+
+## Pass 3 · user-authorized exception
+
+The [saved pass-002 state](pass-002-state.json) matched the [checkpoint map](../maps/pass-002.json) and current export. Subtracting its 113 nonoverlapping Static intervals from all 65,552 physical bytes left exactly [[24067,1]] in decimal offset/length form. This is file [$5E03,$5E04), fixed CNROM PRG2+$1DF3, CPU $DDF3 in [0,1,2,3], between Code #89 and #90. The user explicitly waived structural proof only for this byte and authorized generic Data of unknown meaning. map.annotate added unlabeled #115 with Manual provenance and 0.0 confidence to convey the uncertainty.
+
+The [round 2 review](redirect/r2-boundary/handoff.md) still stands. Neither the preceding jump nor the scan enters this byte, and none of the sixteen command words selects it. The stack fits either an isolated RTS or the established later return. The byte could be residue. Code versus data and reachability remain unresolved. The audio-return hypothesis remains blocked, score-data remains verified and no lead was retried. No gameplay, new research or execution claims.
+
+All prior regions preserved. Code/data/unknown counts are header 0/16/0, PRG0 3876/4316/0, PRG1 1839/6353/0, PRG2 2078/6114/0, PRG3 4164/4028/0 and each CHR0–3 0/8192/0. [Pass 3 verification](pass-003-verification.json) byte-identical after store and export validation. [Progress](progress.md) records hashes and the authorization.

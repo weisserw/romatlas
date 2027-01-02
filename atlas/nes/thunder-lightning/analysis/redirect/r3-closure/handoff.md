@@ -1,0 +1,7 @@
+# R3 closure • pass-003-manual
+
+[Current commentary](../../../commentary/progress.md) covers all source. Sorted the [checkpoint](../../../maps/pass-003-manual.json) by physical offset and checked every positive length against the next boundary. The 717 regions cover file offsets 0 through 163,855 exactly once including the header. The complement is empty. Input and source hashes match the [byte-identical verification](../../../commentary/verification.json), and the input hash matches the map.
+
+[Fallback](../../fallback.md) accounts for three bytes beyond the 163,853 evidence-backed bytes. At CPU $B5D7, file $035E7, $0B5E7 and $1B5E7 in G0, G1 and G3 respectively, each $40 is Manual Data with confidence 0.0. The [R2 rejection review](../r2-flash/handoff.md) stands. RTS precludes fallthrough and the three copies repeat one module. A separate RTI and a literal remain plausible. Reopen flash-end for independent layout evidence, an interrupt frame producer or a supported read covering the byte.
+
+[Leads](../../leads.json) remain unchanged. reset-remnant, timer-tail, effect-returns and dmc-windows are structurally verified. flash-end remains blocked. No ready leads, proposals or changes in R3. [Open questions](../../../commentary/uncertainties.md) include natural callers, playback extent and the trailer store destination. This closure reuses prior evidence under the user’s override. No new research or execution claims.

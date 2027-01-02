@@ -1,0 +1,2113 @@
+{
+ "version": 1,
+ "pass_id": "pass-002",
+ "conventions": "Names under analysis/pass1. Load matching .sav, trace.clear, set port=1 buttons array each step (idle=[]). Durations in frames. tap sequence = each 3 held, 3 idle. RAM values decimal at hex addresses before route. Max 90000000 operations and 120000 ms per step. Trace only specified intervals, capacity 0, Instruction kind. Dropped details expected, aggregate_dropped=0. See lib.py and travel.py. Inputs in failed single-button trials left array empty. Patches and their descendants artificial.",
+ "physical_fetched_instruction_bytes": 12730,
+ "controller_only_bytes": 8371,
+ "milestones": [
+  {
+   "milestone": "Boot, intro, US title",
+   "from_snapshot": "reset",
+   "route": "idle 1264",
+   "result": "Licensed 1992, three player modes on title. Snapshots n6=433, title=489, pick=610, opt=696, title2=802, pick2=938, opt2=1024 are intro probes. Initial button/pressed syntax was ignored, effectively idle.",
+   "status": "visited",
+   "patch": {},
+   "evidence": [
+    "pass1/real.png"
+   ],
+   "snapshot": "pass1/real.sav",
+   "state_hex": {
+    "0x20": "0x2",
+    "0x21": "0x3",
+    "0x40": "0x0",
+    "0x41": "0x0",
+    "0x58": "0x10",
+    "0x538": "0x0"
+   }
+  },
+  {
+   "milestone": "Title idle timeout",
+   "from_snapshot": "real",
+   "route": "idle 206, then idle 96 to realopt",
+   "result": "Idle at realpick, demo in realopt. start-trace logs first 6 idle frames from real in separate failed single-button trial. See toolkit NES-1.",
+   "status": "visited",
+   "patch": {},
+   "evidence": [
+    "pass1/realpick.png",
+    "pass1/start-trace.json"
+   ],
+   "snapshot": "pass1/realpick.sav",
+   "state_hex": {
+    "0x20": "0x2",
+    "0x21": "0x3",
+    "0x40": "0x0",
+    "0x41": "0x0",
+    "0x58": "0x10",
+    "0x538": "0x0"
+   },
+   "traced_rom_bytes": 1028,
+   "new_in_ledger_order": 1028,
+   "prg_banks_in_trace": [
+    [
+     30,
+     12,
+     27,
+     31
+    ],
+    [
+     30,
+     26,
+     27,
+     31
+    ]
+   ]
+  },
+  {
+   "milestone": "Early title shortcut",
+   "from_snapshot": "n6",
+   "route": "idle 60",
+   "result": "Title rendered. Abandoned after ignored buttons, superseded by controller route.",
+   "status": "attempted",
+   "patch": {
+    "0x20": 2,
+    "0x21": 0
+   },
+   "evidence": [
+    "pass1/menu.png"
+   ],
+   "snapshot": "pass1/menu.sav",
+   "state_hex": {
+    "0x20": "0x2",
+    "0x21": "0x3",
+    "0x40": "0x0",
+    "0x41": "0x0",
+    "0x58": "0x10",
+    "0x538": "0x0"
+   }
+  },
+  {
+   "milestone": "Title secret and select",
+   "from_snapshot": "real",
+   "route": "tap up up down down left right left right a b start, idle 130 (select), tap start, idle 80",
+   "result": "Select your turtle. Title flag $2E=1.",
+   "status": "visited",
+   "patch": {},
+   "evidence": [
+    "pass1/extra.png"
+   ],
+   "snapshot": "pass1/extra.sav",
+   "state_hex": {
+    "0x20": "0x6",
+    "0x21": "0x0",
+    "0x40": "0x1",
+    "0x41": "0x2",
+    "0x58": "0x0",
+    "0x538": "0x0"
+   }
+  },
+  {
+   "milestone": "Option screen",
+   "from_snapshot": "extra",
+   "route": "tap start, idle 80 (extra2), tap start, idle 90 (extra3), idle 30",
+   "result": "Leo and option screen, Beach selected. Separate branch tap right changes to Ocean (surfopt), Start on that row did not exit.",
+   "status": "visited",
+   "patch": {},
+   "evidence": [
+    "pass1/opts.png"
+   ],
+   "snapshot": "pass1/opts.sav",
+   "state_hex": {
+    "0x20": "0x6",
+    "0x21": "0x0",
+    "0x40": "0x2",
+    "0x41": "0x1",
+    "0x58": "0x0",
+    "0x538": "0x0"
+   }
+  },
+  {
+   "milestone": "Stage entry",
+   "from_snapshot": "opts",
+   "route": "tap up start, idle 24",
+   "result": "Exit accepted, $40=3, PRG [30,16,17,31]. A clean branch point.",
+   "status": "visited",
+   "patch": {},
+   "evidence": [
+    "pass1/exit.png"
+   ],
+   "snapshot": "pass1/exit.sav",
+   "state_hex": {
+    "0x20": "0x6",
+    "0x21": "0x0",
+    "0x40": "0x3",
+    "0x41": "0x1",
+    "0x58": "0x0",
+    "0x538": "0x0"
+   }
+  },
+  {
+   "milestone": "Story and beach",
+   "from_snapshot": "exit",
+   "route": "tap a, idle 55 (entry), idle 100 (entry2), tap start, idle 55 (beach1), tap start, idle 120 (beach2), right+b 110",
+   "result": "Story text, then beach and player movement.",
+   "status": "visited",
+   "patch": {},
+   "evidence": [
+    "pass1/beach3.png"
+   ],
+   "snapshot": "pass1/beach3.sav",
+   "state_hex": {
+    "0x20": "0x6",
+    "0x21": "0x0",
+    "0x40": "0xe",
+    "0x41": "0x0",
+    "0x58": "0x0",
+    "0x538": "0x1"
+   }
+  },
+  {
+   "milestone": "Beach jump and attack",
+   "from_snapshot": "beach3",
+   "route": "right+a+b 5 traced",
+   "result": "Player moving on beach.",
+   "status": "visited",
+   "patch": {},
+   "evidence": [
+    "pass1/beach4.png",
+    "pass1/beach-trace.json"
+   ],
+   "traced_rom_bytes": 5359,
+   "new_in_ledger_order": 4656,
+   "prg_banks_in_trace": [
+    [
+     30,
+     0,
+     1,
+     31
+    ],
+    [
+     30,
+     0,
+     3,
+     31
+    ],
+    [
+     30,
+     0,
+     11,
+     31
+    ],
+    [
+     30,
+     0,
+     13,
+     31
+    ],
+    [
+     30,
+     0,
+     15,
+     31
+    ],
+    [
+     30,
+     0,
+     25,
+     31
+    ],
+    [
+     30,
+     2,
+     1,
+     31
+    ],
+    [
+     30,
+     2,
+     3,
+     31
+    ],
+    [
+     30,
+     6,
+     7,
+     31
+    ],
+    [
+     30,
+     6,
+     25,
+     31
+    ],
+    [
+     30,
+     6,
+     28,
+     31
+    ],
+    [
+     30,
+     10,
+     1,
+     31
+    ],
+    [
+     30,
+     10,
+     11,
+     31
+    ],
+    [
+     30,
+     12,
+     1,
+     31
+    ],
+    [
+     30,
+     12,
+     13,
+     31
+    ],
+    [
+     30,
+     14,
+     1,
+     31
+    ],
+    [
+     30,
+     14,
+     15,
+     31
+    ],
+    [
+     30,
+     16,
+     13,
+     31
+    ],
+    [
+     30,
+     16,
+     17,
+     31
+    ],
+    [
+     30,
+     24,
+     1,
+     31
+    ],
+    [
+     30,
+     24,
+     7,
+     31
+    ],
+    [
+     30,
+     24,
+     25,
+     31
+    ],
+    [
+     30,
+     24,
+     27,
+     31
+    ],
+    [
+     30,
+     26,
+     7,
+     31
+    ],
+    [
+     30,
+     26,
+     17,
+     31
+    ],
+    [
+     30,
+     26,
+     27,
+     31
+    ],
+    [
+     30,
+     26,
+     28,
+     31
+    ]
+   ]
+  },
+  {
+   "milestone": "Beach encounter",
+   "from_snapshot": "beach3",
+   "route": "right 120, tap b b a b, right 50, a+b 4 traced",
+   "result": "Foot enemies and player combat. Controller only.",
+   "status": "visited",
+   "patch": {},
+   "evidence": [
+    "pass1/fight.png",
+    "pass1/fight-trace.json"
+   ],
+   "snapshot": "pass1/fight.sav",
+   "state_hex": {
+    "0x20": "0x6",
+    "0x21": "0x0",
+    "0x40": "0xe",
+    "0x41": "0x0",
+    "0x58": "0x0",
+    "0x538": "0x1"
+   },
+   "traced_rom_bytes": 6047,
+   "new_in_ledger_order": 2687,
+   "prg_banks_in_trace": [
+    [
+     30,
+     0,
+     1,
+     31
+    ],
+    [
+     30,
+     0,
+     3,
+     31
+    ],
+    [
+     30,
+     0,
+     11,
+     31
+    ],
+    [
+     30,
+     0,
+     13,
+     31
+    ],
+    [
+     30,
+     0,
+     15,
+     31
+    ],
+    [
+     30,
+     0,
+     25,
+     31
+    ],
+    [
+     30,
+     2,
+     1,
+     31
+    ],
+    [
+     30,
+     2,
+     3,
+     31
+    ],
+    [
+     30,
+     2,
+     25,
+     31
+    ],
+    [
+     30,
+     6,
+     7,
+     31
+    ],
+    [
+     30,
+     6,
+     27,
+     31
+    ],
+    [
+     30,
+     6,
+     28,
+     31
+    ],
+    [
+     30,
+     10,
+     1,
+     31
+    ],
+    [
+     30,
+     10,
+     11,
+     31
+    ],
+    [
+     30,
+     12,
+     1,
+     31
+    ],
+    [
+     30,
+     12,
+     13,
+     31
+    ],
+    [
+     30,
+     14,
+     1,
+     31
+    ],
+    [
+     30,
+     14,
+     15,
+     31
+    ],
+    [
+     30,
+     16,
+     13,
+     31
+    ],
+    [
+     30,
+     16,
+     17,
+     31
+    ],
+    [
+     30,
+     24,
+     1,
+     31
+    ],
+    [
+     30,
+     24,
+     3,
+     31
+    ],
+    [
+     30,
+     24,
+     25,
+     31
+    ],
+    [
+     30,
+     24,
+     27,
+     31
+    ],
+    [
+     30,
+     26,
+     7,
+     31
+    ],
+    [
+     30,
+     26,
+     17,
+     31
+    ],
+    [
+     30,
+     26,
+     27,
+     31
+    ],
+    [
+     30,
+     26,
+     28,
+     31
+    ]
+   ]
+  },
+  {
+   "milestone": "Scene 2 surfing",
+   "from_snapshot": "exit",
+   "route": "idle 28, tap start, idle 90, tap start, idle 56, right 36, a+right 10, right+b 4 traced",
+   "result": "Jump over surfboard and water.",
+   "status": "visited",
+   "patch": {
+    "0x40": 4,
+    "0x41": 0,
+    "0x2d": 1
+   },
+   "evidence": [
+    "pass1/stage1.png",
+    "pass1/stage1-trace.json",
+    "pass1/stage1a.png"
+   ],
+   "snapshot": "pass1/stage1.sav",
+   "state_hex": {
+    "0x20": "0x6",
+    "0x21": "0x0",
+    "0x40": "0xe",
+    "0x41": "0x0",
+    "0x58": "0x1",
+    "0x538": "0x0"
+   },
+   "traced_rom_bytes": 4164,
+   "new_in_ledger_order": 544,
+   "prg_banks_in_trace": [
+    [
+     30,
+     0,
+     1,
+     31
+    ],
+    [
+     30,
+     0,
+     13,
+     31
+    ],
+    [
+     30,
+     0,
+     15,
+     31
+    ],
+    [
+     30,
+     0,
+     25,
+     31
+    ],
+    [
+     30,
+     6,
+     7,
+     31
+    ],
+    [
+     30,
+     6,
+     25,
+     31
+    ],
+    [
+     30,
+     6,
+     27,
+     31
+    ],
+    [
+     30,
+     6,
+     28,
+     31
+    ],
+    [
+     30,
+     12,
+     1,
+     31
+    ],
+    [
+     30,
+     12,
+     13,
+     31
+    ],
+    [
+     30,
+     14,
+     1,
+     31
+    ],
+    [
+     30,
+     14,
+     15,
+     31
+    ],
+    [
+     30,
+     16,
+     13,
+     31
+    ],
+    [
+     30,
+     16,
+     17,
+     31
+    ],
+    [
+     30,
+     24,
+     1,
+     31
+    ],
+    [
+     30,
+     24,
+     7,
+     31
+    ],
+    [
+     30,
+     24,
+     25,
+     31
+    ],
+    [
+     30,
+     24,
+     27,
+     31
+    ],
+    [
+     30,
+     26,
+     7,
+     31
+    ],
+    [
+     30,
+     26,
+     17,
+     31
+    ],
+    [
+     30,
+     26,
+     27,
+     31
+    ],
+    [
+     30,
+     26,
+     28,
+     31
+    ]
+   ]
+  },
+  {
+   "milestone": "Scene 6 transition",
+   "from_snapshot": "exit",
+   "route": "idle 28, tap start, idle 90, tap start, idle 56, right 36, a+right 10, right+b 4 traced",
+   "result": "Cutscene, not yet playable.",
+   "status": "visited",
+   "patch": {
+    "0x40": 4,
+    "0x41": 0,
+    "0x2d": 8
+   },
+   "evidence": [
+    "pass1/stage8.png",
+    "pass1/stage8-trace.json",
+    "pass1/stage8a.png"
+   ],
+   "snapshot": "pass1/stage8.sav",
+   "state_hex": {
+    "0x20": "0x6",
+    "0x21": "0x0",
+    "0x40": "0x7",
+    "0x41": "0x1",
+    "0x58": "0x8",
+    "0x538": "0x0"
+   },
+   "traced_rom_bytes": 1589,
+   "new_in_ledger_order": 366,
+   "prg_banks_in_trace": [
+    [
+     30,
+     8,
+     9,
+     31
+    ],
+    [
+     30,
+     8,
+     26,
+     31
+    ],
+    [
+     30,
+     16,
+     9,
+     31
+    ],
+    [
+     30,
+     16,
+     17,
+     31
+    ],
+    [
+     30,
+     26,
+     17,
+     31
+    ],
+    [
+     30,
+     26,
+     26,
+     31
+    ]
+   ]
+  },
+  {
+   "milestone": "Scene 8 opening",
+   "from_snapshot": "exit",
+   "route": "idle 28, tap start, idle 90, tap start, idle 56, right 36, a+right 10, right+b 4 traced",
+   "result": "Jump in gold corridor.",
+   "status": "visited",
+   "patch": {
+    "0x40": 4,
+    "0x41": 0,
+    "0x2d": 12
+   },
+   "evidence": [
+    "pass1/stage12.png",
+    "pass1/stage12-trace.json",
+    "pass1/stage12a.png"
+   ],
+   "snapshot": "pass1/stage12.sav",
+   "state_hex": {
+    "0x20": "0x6",
+    "0x21": "0x0",
+    "0x40": "0xe",
+    "0x41": "0x0",
+    "0x58": "0xc",
+    "0x538": "0x0"
+   },
+   "traced_rom_bytes": 4282,
+   "new_in_ledger_order": 135,
+   "prg_banks_in_trace": [
+    [
+     30,
+     0,
+     1,
+     31
+    ],
+    [
+     30,
+     0,
+     13,
+     31
+    ],
+    [
+     30,
+     0,
+     15,
+     31
+    ],
+    [
+     30,
+     0,
+     21,
+     31
+    ],
+    [
+     30,
+     6,
+     7,
+     31
+    ],
+    [
+     30,
+     6,
+     21,
+     31
+    ],
+    [
+     30,
+     6,
+     27,
+     31
+    ],
+    [
+     30,
+     6,
+     29,
+     31
+    ],
+    [
+     30,
+     12,
+     1,
+     31
+    ],
+    [
+     30,
+     12,
+     13,
+     31
+    ],
+    [
+     30,
+     14,
+     1,
+     31
+    ],
+    [
+     30,
+     14,
+     15,
+     31
+    ],
+    [
+     30,
+     16,
+     13,
+     31
+    ],
+    [
+     30,
+     16,
+     17,
+     31
+    ],
+    [
+     30,
+     20,
+     1,
+     31
+    ],
+    [
+     30,
+     20,
+     7,
+     31
+    ],
+    [
+     30,
+     20,
+     21,
+     31
+    ],
+    [
+     30,
+     20,
+     27,
+     31
+    ],
+    [
+     30,
+     26,
+     7,
+     31
+    ],
+    [
+     30,
+     26,
+     17,
+     31
+    ],
+    [
+     30,
+     26,
+     27,
+     31
+    ],
+    [
+     30,
+     26,
+     29,
+     31
+    ]
+   ]
+  },
+  {
+   "milestone": "Scene 8-3",
+   "from_snapshot": "exit",
+   "route": "idle 28, tap start, idle 90, tap start, idle 56, right 36, a+right 10, right+b 4 traced",
+   "result": "Boss arena, $40=13 preparing entry.",
+   "status": "visited",
+   "patch": {
+    "0x40": 4,
+    "0x41": 0,
+    "0x2d": 14
+   },
+   "evidence": [
+    "pass1/stage14.png",
+    "pass1/stage14-trace.json",
+    "pass1/stage14a.png"
+   ],
+   "snapshot": "pass1/stage14.sav",
+   "state_hex": {
+    "0x20": "0x6",
+    "0x21": "0x0",
+    "0x40": "0xd",
+    "0x41": "0x0",
+    "0x58": "0xe",
+    "0x538": "0x0"
+   },
+   "traced_rom_bytes": 2451,
+   "new_in_ledger_order": 550,
+   "prg_banks_in_trace": [
+    [
+     30,
+     14,
+     15,
+     31
+    ],
+    [
+     30,
+     26,
+     15,
+     31
+    ],
+    [
+     30,
+     26,
+     27,
+     31
+    ]
+   ]
+  },
+  {
+   "milestone": "Later gameplay",
+   "from_snapshot": "stage8",
+   "route": "tap start, idle 140, right 34, a+b 5 traced",
+   "result": "Stage index 8 reaches $40=14 and player jump.",
+   "status": "visited",
+   "patch": {},
+   "evidence": [
+    "pass1/late.png",
+    "pass1/late-trace.json"
+   ],
+   "snapshot": "pass1/late.sav",
+   "state_hex": {
+    "0x20": "0x6",
+    "0x21": "0x0",
+    "0x40": "0xe",
+    "0x41": "0x0",
+    "0x58": "0x8",
+    "0x538": "0x0"
+   },
+   "traced_rom_bytes": 4147,
+   "new_in_ledger_order": 129,
+   "prg_banks_in_trace": [
+    [
+     30,
+     0,
+     1,
+     31
+    ],
+    [
+     30,
+     0,
+     13,
+     31
+    ],
+    [
+     30,
+     0,
+     15,
+     31
+    ],
+    [
+     30,
+     0,
+     25,
+     31
+    ],
+    [
+     30,
+     6,
+     7,
+     31
+    ],
+    [
+     30,
+     6,
+     27,
+     31
+    ],
+    [
+     30,
+     6,
+     29,
+     31
+    ],
+    [
+     30,
+     12,
+     1,
+     31
+    ],
+    [
+     30,
+     12,
+     13,
+     31
+    ],
+    [
+     30,
+     12,
+     15,
+     31
+    ],
+    [
+     30,
+     14,
+     1,
+     31
+    ],
+    [
+     30,
+     14,
+     13,
+     31
+    ],
+    [
+     30,
+     14,
+     15,
+     31
+    ],
+    [
+     30,
+     16,
+     13,
+     31
+    ],
+    [
+     30,
+     16,
+     17,
+     31
+    ],
+    [
+     30,
+     24,
+     1,
+     31
+    ],
+    [
+     30,
+     24,
+     25,
+     31
+    ],
+    [
+     30,
+     24,
+     27,
+     31
+    ],
+    [
+     30,
+     26,
+     7,
+     31
+    ],
+    [
+     30,
+     26,
+     17,
+     31
+    ],
+    [
+     30,
+     26,
+     27,
+     31
+    ],
+    [
+     30,
+     26,
+     29,
+     31
+    ]
+   ]
+  },
+  {
+   "milestone": "Final boss introduction",
+   "from_snapshot": "stage14",
+   "route": "right 130, a+b 5 traced",
+   "result": "Shredder appears.",
+   "status": "visited",
+   "patch": {},
+   "evidence": [
+    "pass1/boss.png",
+    "pass1/boss-trace.json"
+   ],
+   "snapshot": "pass1/boss.sav",
+   "state_hex": {
+    "0x20": "0x6",
+    "0x21": "0x0",
+    "0x40": "0xd",
+    "0x41": "0x1",
+    "0x58": "0xe",
+    "0x538": "0x1"
+   },
+   "traced_rom_bytes": 3169,
+   "new_in_ledger_order": 285,
+   "prg_banks_in_trace": [
+    [
+     30,
+     0,
+     1,
+     31
+    ],
+    [
+     30,
+     0,
+     5,
+     31
+    ],
+    [
+     30,
+     0,
+     9,
+     31
+    ],
+    [
+     30,
+     4,
+     1,
+     31
+    ],
+    [
+     30,
+     4,
+     5,
+     31
+    ],
+    [
+     30,
+     8,
+     1,
+     31
+    ],
+    [
+     30,
+     8,
+     9,
+     31
+    ],
+    [
+     30,
+     8,
+     15,
+     31
+    ],
+    [
+     30,
+     16,
+     1,
+     31
+    ],
+    [
+     30,
+     16,
+     17,
+     31
+    ],
+    [
+     30,
+     16,
+     19,
+     31
+    ],
+    [
+     30,
+     18,
+     1,
+     31
+    ],
+    [
+     30,
+     18,
+     17,
+     31
+    ],
+    [
+     30,
+     18,
+     19,
+     31
+    ],
+    [
+     30,
+     26,
+     15,
+     31
+    ],
+    [
+     30,
+     26,
+     17,
+     31
+    ],
+    [
+     30,
+     26,
+     19,
+     31
+    ]
+   ]
+  },
+  {
+   "milestone": "Boss sequence",
+   "from_snapshot": "boss",
+   "route": "right 150, tap b a b, right 75, a+b 6 traced",
+   "result": "Introduction still active.",
+   "status": "visited",
+   "patch": {},
+   "evidence": [
+    "pass1/duel.png",
+    "pass1/duel-trace.json"
+   ],
+   "snapshot": "pass1/duel.sav",
+   "state_hex": {
+    "0x20": "0x6",
+    "0x21": "0x0",
+    "0x40": "0xd",
+    "0x41": "0x1",
+    "0x58": "0xe",
+    "0x538": "0x3"
+   },
+   "traced_rom_bytes": 3444,
+   "new_in_ledger_order": 128,
+   "prg_banks_in_trace": [
+    [
+     30,
+     0,
+     1,
+     31
+    ],
+    [
+     30,
+     0,
+     5,
+     31
+    ],
+    [
+     30,
+     0,
+     9,
+     31
+    ],
+    [
+     30,
+     0,
+     15,
+     31
+    ],
+    [
+     30,
+     4,
+     1,
+     31
+    ],
+    [
+     30,
+     4,
+     5,
+     31
+    ],
+    [
+     30,
+     8,
+     1,
+     31
+    ],
+    [
+     30,
+     8,
+     9,
+     31
+    ],
+    [
+     30,
+     8,
+     15,
+     31
+    ],
+    [
+     30,
+     14,
+     1,
+     31
+    ],
+    [
+     30,
+     14,
+     15,
+     31
+    ],
+    [
+     30,
+     16,
+     1,
+     31
+    ],
+    [
+     30,
+     16,
+     17,
+     31
+    ],
+    [
+     30,
+     16,
+     19,
+     31
+    ],
+    [
+     30,
+     18,
+     1,
+     31
+    ],
+    [
+     30,
+     18,
+     17,
+     31
+    ],
+    [
+     30,
+     18,
+     19,
+     31
+    ],
+    [
+     30,
+     26,
+     15,
+     31
+    ],
+    [
+     30,
+     26,
+     17,
+     31
+    ],
+    [
+     30,
+     26,
+     19,
+     31
+    ]
+   ]
+  },
+  {
+   "milestone": "Transformation",
+   "from_snapshot": "duel",
+   "route": "tap start, idle 170, right 40, a+b 4 traced",
+   "result": "Green transformation.",
+   "status": "visited",
+   "patch": {},
+   "evidence": [
+    "pass1/battle.png",
+    "pass1/battle-trace.json"
+   ],
+   "snapshot": "pass1/battle.sav",
+   "state_hex": {
+    "0x20": "0x6",
+    "0x21": "0x0",
+    "0x40": "0xd",
+    "0x41": "0x1",
+    "0x58": "0xe",
+    "0x538": "0x3"
+   },
+   "traced_rom_bytes": 3560,
+   "new_in_ledger_order": 260,
+   "prg_banks_in_trace": [
+    [
+     30,
+     0,
+     1,
+     31
+    ],
+    [
+     30,
+     0,
+     5,
+     31
+    ],
+    [
+     30,
+     0,
+     9,
+     31
+    ],
+    [
+     30,
+     0,
+     15,
+     31
+    ],
+    [
+     30,
+     4,
+     1,
+     31
+    ],
+    [
+     30,
+     4,
+     5,
+     31
+    ],
+    [
+     30,
+     8,
+     1,
+     31
+    ],
+    [
+     30,
+     8,
+     9,
+     31
+    ],
+    [
+     30,
+     8,
+     27,
+     31
+    ],
+    [
+     30,
+     14,
+     1,
+     31
+    ],
+    [
+     30,
+     14,
+     15,
+     31
+    ],
+    [
+     30,
+     16,
+     1,
+     31
+    ],
+    [
+     30,
+     16,
+     17,
+     31
+    ],
+    [
+     30,
+     16,
+     19,
+     31
+    ],
+    [
+     30,
+     18,
+     1,
+     31
+    ],
+    [
+     30,
+     18,
+     17,
+     31
+    ],
+    [
+     30,
+     18,
+     19,
+     31
+    ],
+    [
+     30,
+     26,
+     5,
+     31
+    ],
+    [
+     30,
+     26,
+     15,
+     31
+    ],
+    [
+     30,
+     26,
+     17,
+     31
+    ],
+    [
+     30,
+     26,
+     19,
+     31
+    ],
+    [
+     30,
+     26,
+     27,
+     31
+    ]
+   ]
+  },
+  {
+   "milestone": "Transformed boss",
+   "from_snapshot": "battle",
+   "route": "right 156, tap b b a b, right+a+b 4 traced",
+   "result": "Transformed boss. $0538=4.",
+   "status": "visited",
+   "patch": {},
+   "evidence": [
+    "pass1/super.png",
+    "pass1/super-trace.json"
+   ],
+   "snapshot": "pass1/super.sav",
+   "state_hex": {
+    "0x20": "0x6",
+    "0x21": "0x0",
+    "0x40": "0xd",
+    "0x41": "0x1",
+    "0x58": "0xe",
+    "0x538": "0x4"
+   },
+   "traced_rom_bytes": 3036,
+   "new_in_ledger_order": 62,
+   "prg_banks_in_trace": [
+    [
+     30,
+     0,
+     1,
+     31
+    ],
+    [
+     30,
+     0,
+     5,
+     31
+    ],
+    [
+     30,
+     0,
+     9,
+     31
+    ],
+    [
+     30,
+     4,
+     1,
+     31
+    ],
+    [
+     30,
+     4,
+     5,
+     31
+    ],
+    [
+     30,
+     8,
+     1,
+     31
+    ],
+    [
+     30,
+     8,
+     9,
+     31
+    ],
+    [
+     30,
+     8,
+     15,
+     31
+    ],
+    [
+     30,
+     16,
+     1,
+     31
+    ],
+    [
+     30,
+     16,
+     17,
+     31
+    ],
+    [
+     30,
+     16,
+     19,
+     31
+    ],
+    [
+     30,
+     18,
+     1,
+     31
+    ],
+    [
+     30,
+     18,
+     17,
+     31
+    ],
+    [
+     30,
+     18,
+     19,
+     31
+    ],
+    [
+     30,
+     26,
+     15,
+     31
+    ],
+    [
+     30,
+     26,
+     17,
+     31
+    ],
+    [
+     30,
+     26,
+     19,
+     31
+    ]
+   ]
+  },
+  {
+   "milestone": "Active boss combat",
+   "from_snapshot": "super",
+   "route": "right 180, tap a b b, a+b 6 traced",
+   "result": "Contact with transformed boss. $40=14 and $0538=10. Supplemental trace included in pass-002.",
+   "status": "visited",
+   "patch": {},
+   "evidence": [
+    "pass1/encounter.png",
+    "pass1/encounter-trace.json"
+   ],
+   "snapshot": "pass1/encounter.sav",
+   "state_hex": {
+    "0x20": "0x6",
+    "0x21": "0x0",
+    "0x40": "0xe",
+    "0x41": "0x0",
+    "0x58": "0xe",
+    "0x538": "0xa"
+   },
+   "traced_rom_bytes": 5982,
+   "new_in_ledger_order": 1506,
+   "prg_banks_in_trace": [
+    [
+     30,
+     0,
+     1,
+     31
+    ],
+    [
+     30,
+     0,
+     3,
+     31
+    ],
+    [
+     30,
+     0,
+     5,
+     31
+    ],
+    [
+     30,
+     0,
+     13,
+     31
+    ],
+    [
+     30,
+     0,
+     15,
+     31
+    ],
+    [
+     30,
+     0,
+     21,
+     31
+    ],
+    [
+     30,
+     2,
+     1,
+     31
+    ],
+    [
+     30,
+     2,
+     3,
+     31
+    ],
+    [
+     30,
+     2,
+     5,
+     31
+    ],
+    [
+     30,
+     4,
+     1,
+     31
+    ],
+    [
+     30,
+     4,
+     3,
+     31
+    ],
+    [
+     30,
+     4,
+     5,
+     31
+    ],
+    [
+     30,
+     4,
+     21,
+     31
+    ],
+    [
+     30,
+     6,
+     7,
+     31
+    ],
+    [
+     30,
+     6,
+     27,
+     31
+    ],
+    [
+     30,
+     12,
+     1,
+     31
+    ],
+    [
+     30,
+     12,
+     13,
+     31
+    ],
+    [
+     30,
+     14,
+     1,
+     31
+    ],
+    [
+     30,
+     14,
+     15,
+     31
+    ],
+    [
+     30,
+     16,
+     13,
+     31
+    ],
+    [
+     30,
+     16,
+     17,
+     31
+    ],
+    [
+     30,
+     16,
+     19,
+     31
+    ],
+    [
+     30,
+     18,
+     17,
+     31
+    ],
+    [
+     30,
+     18,
+     19,
+     31
+    ],
+    [
+     30,
+     20,
+     1,
+     31
+    ],
+    [
+     30,
+     20,
+     5,
+     31
+    ],
+    [
+     30,
+     20,
+     21,
+     31
+    ],
+    [
+     30,
+     20,
+     27,
+     31
+    ],
+    [
+     30,
+     26,
+     7,
+     31
+    ],
+    [
+     30,
+     26,
+     15,
+     31
+    ],
+    [
+     30,
+     26,
+     17,
+     31
+    ],
+    [
+     30,
+     26,
+     27,
+     31
+    ]
+   ]
+  },
+  {
+   "milestone": "Ending explosions",
+   "from_snapshot": "stage14",
+   "route": "idle 90, idle 5 traced",
+   "result": "Explosion effects in arena. No victory claimed.",
+   "status": "visited",
+   "patch": {
+    "0x40": 16,
+    "0x41": 0
+   },
+   "evidence": [
+    "pass1/ending.png",
+    "pass1/ending-trace.json"
+   ],
+   "snapshot": "pass1/ending.sav",
+   "state_hex": {
+    "0x20": "0x6",
+    "0x21": "0x0",
+    "0x40": "0x10",
+    "0x41": "0x1",
+    "0x58": "0xe",
+    "0x538": "0x0"
+   },
+   "traced_rom_bytes": 1898,
+   "new_in_ledger_order": 197,
+   "prg_banks_in_trace": [
+    [
+     30,
+     8,
+     9,
+     31
+    ],
+    [
+     30,
+     8,
+     13,
+     31
+    ],
+    [
+     30,
+     12,
+     13,
+     31
+    ],
+    [
+     30,
+     12,
+     27,
+     31
+    ],
+    [
+     30,
+     16,
+     9,
+     31
+    ],
+    [
+     30,
+     16,
+     17,
+     31
+    ],
+    [
+     30,
+     26,
+     17,
+     31
+    ],
+    [
+     30,
+     26,
+     27,
+     31
+    ]
+   ]
+  },
+  {
+   "milestone": "Cast transition",
+   "from_snapshot": "ending2",
+   "route": "ending2 saved after idle 180 from ending. Patch at ending2, idle 120, idle 4 traced.",
+   "result": "CAST card, mode 7. Ending2 uses [30,16,17,31].",
+   "status": "visited",
+   "patch": {
+    "0x41": 19
+   },
+   "evidence": [
+    "pass1/credits.png",
+    "pass1/credits-trace.json"
+   ],
+   "snapshot": "pass1/credits.sav",
+   "state_hex": {
+    "0x20": "0x7",
+    "0x21": "0x2",
+    "0x40": "0x0",
+    "0x41": "0x0",
+    "0x58": "0x0",
+    "0x538": "0x0"
+   },
+   "traced_rom_bytes": 1530,
+   "new_in_ledger_order": 121,
+   "prg_banks_in_trace": [
+    [
+     30,
+     10,
+     11,
+     31
+    ],
+    [
+     30,
+     10,
+     26,
+     31
+    ],
+    [
+     30,
+     26,
+     11,
+     31
+    ],
+    [
+     30,
+     26,
+     26,
+     31
+    ]
+   ]
+  },
+  {
+   "milestone": "Cast roll",
+   "from_snapshot": "credits",
+   "route": "idle 220, idle 4 traced",
+   "result": "Leonardo vignette in grayscale.",
+   "status": "visited",
+   "patch": {},
+   "evidence": [
+    "pass1/cast.png",
+    "pass1/cast-trace.json"
+   ],
+   "snapshot": "pass1/cast.sav",
+   "state_hex": {
+    "0x20": "0x7",
+    "0x21": "0x4",
+    "0x40": "0x1",
+    "0x41": "0x0",
+    "0x58": "0x0",
+    "0x538": "0x0"
+   },
+   "traced_rom_bytes": 2246,
+   "new_in_ledger_order": 76,
+   "prg_banks_in_trace": [
+    [
+     30,
+     14,
+     15,
+     31
+    ],
+    [
+     30,
+     14,
+     26,
+     31
+    ],
+    [
+     30,
+     16,
+     17,
+     31
+    ],
+    [
+     30,
+     16,
+     27,
+     31
+    ],
+    [
+     30,
+     26,
+     15,
+     31
+    ],
+    [
+     30,
+     26,
+     17,
+     31
+    ],
+    [
+     30,
+     26,
+     26,
+     31
+    ],
+    [
+     30,
+     26,
+     27,
+     31
+    ]
+   ]
+  },
+  {
+   "milestone": "Intermediate scenes and remaining credits",
+   "status": "deferred",
+   "result": "Representative later levels, distinct water mechanic and terminal cast reached. No residual link to omitted individual fights or cast cards."
+  }
+ ]
+}

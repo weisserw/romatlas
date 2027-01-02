@@ -1,0 +1,225 @@
+[
+  {
+    "pass_id": "pass-001",
+    "directory": "analysis/d1",
+    "platform": "NES AxROM NTSC",
+    "format": "Name, port 1 full held buttons (empty releases), frames, trace enabled 1/0. Each name has cumulative ROM opcode offsets .json within its server, .ram and .ppm evidence. Imports start new servers, reassert buttons. Stages use suffix n. Trace capacity 0, detail discarded, aggregate drops 0. Each frame call max_operations 100000000 timeout_ms 60000. Effective pages b=0..3 map [4b..4b+3].",
+    "routes": [
+      {
+        "milestone": "Title",
+        "source": "cold power, play.py",
+        "route": "36+164+10+170+22+110+20+15 neutral frames, trace 1 0 1 0 1 0 1 1. Export strike.snap at frame 547.",
+        "status": "visited",
+        "result": "Single-button input ignored, NES-01. Optional cont.py branch from strike also neutral 10/100/12/120/12 frames trace 1/0/1/0/1 ending sixth. No advancement."
+      },
+      {
+        "milestone": "Title and second logo",
+        "source": "strike.snap real.py",
+        "route": [
+          [
+            "held",
+            "start",
+            22,
+            1
+          ],
+          [
+            "clear",
+            "",
+            30,
+            0
+          ],
+          [
+            "accept",
+            "start",
+            20,
+            1
+          ],
+          [
+            "go",
+            "",
+            60,
+            0
+          ],
+          [
+            "run",
+            "left b",
+            14,
+            1
+          ],
+          [
+            "kick",
+            "left a b",
+            12,
+            1
+          ]
+        ],
+        "status": "visited",
+        "result": "go.ppm shows second logo."
+      },
+      {
+        "milestone": "Mission briefing",
+        "source": "kick.snap game.py",
+        "route": [
+          [
+            "confirm",
+            "start",
+            20,
+            1
+          ],
+          [
+            "load",
+            "",
+            80,
+            0
+          ],
+          [
+            "prep",
+            "start",
+            8,
+            1
+          ],
+          [
+            "lab",
+            "",
+            80,
+            0
+          ],
+          [
+            "walk",
+            "left",
+            12,
+            1
+          ],
+          [
+            "punch",
+            "left b",
+            6,
+            1
+          ],
+          [
+            "jumpkick",
+            "left a b",
+            6,
+            1
+          ]
+        ],
+        "status": "visited",
+        "result": "lab.ppm shows MB Time Travel Research Center."
+      },
+      {
+        "milestone": "Laboratory gameplay",
+        "source": "jumpkick.snap stages.py 0 then air0.snap finish.py 0",
+        "route": [
+          [
+            "stage0",
+            "start",
+            24,
+            1
+          ],
+          [
+            "ready0",
+            "",
+            97,
+            0
+          ],
+          [
+            "move0",
+            "left b",
+            7,
+            1
+          ],
+          [
+            "air0",
+            "left a",
+            7,
+            1
+          ],
+          [
+            "loaded0",
+            "",
+            145,
+            0
+          ],
+          [
+            "attack0",
+            "left b",
+            9,
+            1
+          ],
+          [
+            "leap0",
+            "left a",
+            9,
+            1
+          ]
+        ],
+        "status": "visited",
+        "result": "Natural. loaded0 and leap0 show HUD, incoming enemy and attack."
+      },
+      {
+        "milestone": "Early stage bypass",
+        "source": "jumpkick.snap stages.py n then airN.snap finish.py n",
+        "route": "n=1,4,5. Press start without advancing a frame. One operation ends at page 0 $FF69 SP43. Write RAM $065C=n and set PC=$BEF4. stageN neutral10 traced, readyN neutral97 untraced, moveN right b7 and airN right a7 traced. Import airN. loadedN neutral145 untraced, attackN right b9 and leapN right a9 traced.",
+        "status": "attempted",
+        "result": "Artificial backgrounds, early player setup missing. Superseded by active gameplay source."
+      },
+      {
+        "milestone": "England, trenches and return to lab",
+        "source": "leap0.snap full.py n",
+        "route": "For each n=1,4,5 release all, step 7978 operations (cap 20000) to PC $8125 page 0 SP47 frame1215. Write RAM $065C=n and set PC=$BEF4. initN neutral300 untraced, zoneN right b10 and zonejumpN right a8 traced.",
+        "status": "visited",
+        "result": "Artificial. zonejump1,4,5 show different settings and player in motion. HUD corruption."
+      },
+      {
+        "milestone": "Western town, ship and final lab",
+        "source": "leap0.snap via.py n",
+        "route": "Same page 0 $8125 source after 7978 operations. n=2,3,5 write RAM $065C=n-1 and set PC=$BEB8. briefN neutral165, skipN start80, waitN neutral315 untraced. actionN right b7, jumpingN right a6 traced.",
+        "status": "visited",
+        "result": "Artificial. jumping2,3,5 show western town, ship and lab with visible attack pose. HUD corruption persists."
+      },
+      {
+        "milestone": "Victory message",
+        "source": "leap0.snap end.py 0",
+        "route": "Same $8125 page 0 SP47 after 7978 neutral operations. Set PC=$B8AC, no RAM patch. outro neutral6 traced, peace neutral120 untraced, celebrate neutral12 traced.",
+        "status": "visited",
+        "result": "Artificial. celebrate.ppm shows victory text, logo and character artwork."
+      },
+      {
+        "milestone": "Boss and orb transitions",
+        "source": "jumping5.snap, zonejump1.snap",
+        "route": "Inspect object IDs at $0468+X and spawn inputs at $C498, plus victory selector $B233 and B887.",
+        "status": "deferred",
+        "result": "Unverified encounter and final defeat flags. Bypassing stage setup caused HUD corruption. Need a safe spawn or camera contract before further state edits."
+      }
+    ]
+  },
+  {
+    "pass_id": "pass-001 redirect r1",
+    "directory": "analysis/redirect/r1",
+    "platform": "NES AxROM NTSC",
+    "format": "Artificial. PYTHONPATH=analysis/d1 python3 analysis/redirect/r1/routes.py ROUTE. Import specified .snap and release then set full buttons each step. T traced capacity zero, no aggregate drops, others untraced. Counts decimal frames, max_operations 100000000 timeout_ms 60000 per call. Default start banks [0,1,2,3], each JSON has end context, cumulative trace summary and physical opcode offsets in that process. Suffix indicates step number.",
+    "routes": [
+      {
+        "milestone": "Five-orb transition into England",
+        "source": "analysis/d1/leap0.snap [12,13,14,15]",
+        "route": "orb writes $065D=25 decimal, OR $0647 with $40. left5T neutral51 neutral10T neutral155. travel from orb4 neutral180 start8T neutral140. england from travel3 [8,9,10,11] neutral200 right+b9T right+a7T.",
+        "result": "orb3.json $BE48, travel1.ram stage index 1, england3.ppm legible HUD. Pickup count simulated.",
+        "status": "visited"
+      },
+      {
+        "milestone": "Final lab segmented boss and split",
+        "source": "analysis/d1/jumping5.snap",
+        "route": "boss writes hex $014E/F=60 00 $0484=B6 $04AE=00 $04BC=01 $0154/5=60 00. left+b6T left+a32 b6T. split from boss3 $0723=3C left+b6T left+a52 b6T.",
+        "result": "boss1.json $AE12, slots 7/9/11 in split3.ram, split3.ppm combatants. HUD corruption persists.",
+        "status": "visited"
+      },
+      {
+        "milestone": "Boss defeat animation through victory",
+        "source": "split3.snap",
+        "route": "defeat writes $0468+X=6D $04F4+X=00 X=7,9,11 decimal. b8T neutral50 neutral8T neutral160. finish from defeat4 neutral8T neutral260. ending from defeat3 neutral33 neutral9T neutral69 neutral12T.",
+        "result": "defeat1.json $AB22, ending2.json $B887, defeat4.ppm and finish2.ppm victory. Defeat state forced.",
+        "status": "visited"
+      }
+    ]
+  }
+]

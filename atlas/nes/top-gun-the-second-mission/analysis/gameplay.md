@@ -1,0 +1,12 @@
+# Gameplay research
+
+No research performed yet. Follow workflow.md's Game familiarization section. Record source URLs, version uncertainty, actionable routes and local confirmation separately.
+
+## Round 1
+Top Gun The Second Mission, Konami 1989, English NES (likely US, revision unverified), confirmed by [title](pass1/menu2.png) and copyright screen. [US manual transcription](https://www.world-of-nintendo.com/manuals/nes/top_gun_second_mission.shtml) and [Mariner guide](https://gamefaqs.gamespot.com/nes/587716-top-gun-the-second-mission/faqs/15620) suggest three main stages with bosses and carrier returns, computer and split-screen duel modes, controls options. Try Select to change mode, Start to enter, Down/A for missile selection, B cannon or double-tap for missile, A throttle, double lateral for roll. [Extra fighter code](https://www.consoledatabase.com/cheats/nes/topgunthesecondmission/) on controller 2 at spotlights untested. Local results in [routes](scenarios.json) take precedence. Briefing here specifies a bomber in mission 1 despite the manual's submarine description. No ROM or asset retrieval.
+
+Copyright year 1989. The [US box catalog](https://gamefaqs.gamespot.com/nes/587716-top-gun-the-second-mission/boxes/39831) dates US release to January 1990 per coordinator. No independent dump revision identification. Select cycles modes, Start accepts, A steps through briefing/arms selection. Tested normal single player flight and two-player split-screen combat. $FE0F gates a three-option stage selector behind $03F6 bit 1, cycles via $40 & $A0 and accepts via Start. $FE88 maps to 0, 2, 5. Segment tests instead used the live event interpreter. $48 is a script index rather than a direct mission number. $4A encounter types $0F, $0A, $0E produce helicopter, directional enemy and shuttle messages. Timed $0D advances to landing. $A341 checks $48 == $11 in the carrier result before branching to the ending. Observations and limits in [scenario ledger](scenarios.json).
+
+## Round 3 release check
+
+The [US NES catalog entry](https://dev2.vgcollect.com/item/5838) lists Top Gun: The Second Mission as NES-OG-USA, released in January 1990. [StrategyWiki](https://strategywiki.org/wiki/Top_Gun%3A_The_Second_Mission) distinguishes the 1989 Japanese release from North America and describes the F-14 missile choices. The existing public description agrees with these sources and the local arms selection and split-screen tests.

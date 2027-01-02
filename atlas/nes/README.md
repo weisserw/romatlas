@@ -4,7 +4,7 @@ ROMAtlas aims to reverse engineer every Nintendo Entertainment System game relea
 
 Use your own iNES or NES 2.0 image. The 16-byte header can differ as long as the game data after it and the cartridge layout match.
 
-**494 games**
+**519 games**
 
 Each archive contains reverse-engineered metadata for generating a complete, annotated 6502 assembly listing. ROMAtlas verifies that the source rebuilds the original ROM byte for byte. Individual routines and data structures may still have open questions.
 
@@ -572,6 +572,31 @@ Titles are sorted without leading articles.
 - [Tecmo Baseball](tecmo-baseball/README.md)
 - [Tecmo Bowl](tecmo-bowl/README.md)
 - [Tecmo Cup Soccer Game](tecmo-cup-soccer-game/README.md)
+- [Tecmo NBA Basketball](tecmo-nba-basketball/README.md)
+- [Tecmo World Wrestling](tecmo-world-wrestling/README.md)
+- [Teenage Mutant Ninja Turtles](teenage-mutant-ninja-turtles/README.md)
+- [Teenage Mutant Ninja Turtles II: The Arcade Game](teenage-mutant-ninja-turtles-ii-the-arcade-game/README.md)
+- [Teenage Mutant Ninja Turtles III: The Manhattan Project](teenage-mutant-ninja-turtles-iii-the-manhattan-project/README.md)
+- [The Terminator](terminator-the/README.md)
+- [Terminator 2: Judgment Day](terminator-2-judgment-day/README.md)
+- [Terra Cresta](terra-cresta/README.md)
+- [Tetris 2](tetris-2/README.md)
+- [The Three Stooges](three-stooges/README.md)
+- [Thunder & Lightning](thunder-lightning/README.md)
+- [Thunderbirds](thunderbirds/README.md)
+- [Thundercade](thundercade/README.md)
+- [Tiger-Heli](tiger-heli/README.md)
+- [Time Lord](time-lord/README.md)
+- [Times of Lore](times-of-lore/README.md)
+- [Tiny Toon Adventures](tiny-toon-adventures/README.md)
+- [Tiny Toon Adventures 2: Trouble in Wackyland](tiny-toon-adventures-2-trouble-in-wackyland/README.md)
+- [Tiny Toon Adventures: Cartoon Workshop](tiny-toon-adventures-cartoon-workshop/README.md)
+- [To the Earth](to-the-earth/README.md)
+- [Toki](toki/README.md)
+- [Tom & Jerry: The Ultimate Game of Cat and Mouse!](tom-jerry/README.md)
+- [Tombs & Treasure](tombs-treasure/README.md)
+- [Top Gun](top-gun/README.md)
+- [Top Gun: The Second Mission](top-gun-the-second-mission/README.md)
 - [Town & Country Surf Designs II: Thrilla's Surfari](t-c-2-thrilla-s-surfari/README.md)
 
 ## Z

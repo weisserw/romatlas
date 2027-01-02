@@ -1,0 +1,3 @@
+# pass-001 / r1-tails
+
+Prior direct pointers and fallthrough at bank 6 $8734 and $95AC failed (pass1/handoff). Check indirect conventions, indexed data reach, stack redirects and contextual controls. Test whether surrounding handlers admit the exact exit contract and exhibit analogous anchored tail placement elsewhere. A precise homolog or alternate target with coherent caller semantics could support Static code without natural entry. Check competing isolated data patterns, split the tail claims and stop where comparisons show only generic opcode shapes or require invented callers. Review existing progression for related edits before closing. Initial 19 GiB free, scratch 1.1 MiB.

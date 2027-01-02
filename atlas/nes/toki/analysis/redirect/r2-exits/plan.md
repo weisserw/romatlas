@@ -1,0 +1,3 @@
+# Pass-002 boundary review
+
+Physical [D5BC,D5BD), PRG 6 $95AC. [R1](../r1-tails/handoff.md) found adjacent returns but no special role and no second retirement slot in the partner. [Pass 002](../../pass2/handoff.md) accepted a complementary result contract with no identified entry. Test consistency by checking whether a local branch distance constraint differentiates a second RTS even with identical effects. An extra return just within signed displacement range of a conditional guard that could not reach the first would give a concrete reason for placement. Inspect the limiting address and compare the already identified paired returns. Stop if no such context or analogous independent role appears. Reuse existing reference and gameplay evidence.

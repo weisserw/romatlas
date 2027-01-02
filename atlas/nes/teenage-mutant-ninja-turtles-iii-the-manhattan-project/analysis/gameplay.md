@@ -1,0 +1,12 @@
+# Gameplay research
+
+No research performed yet. Follow workflow.md's Game familiarization section. Record source URLs, version uncertainty, actionable routes and local confirmation separately.
+
+### Pass 1
+US English title and 1992 Konami license screens identify TMNT III The Manhattan Project, iNES NTSC test environment, exact revision unverified. [GameFAQs cheats](https://gamefaqs.gamespot.com/nes/563469-teenage-mutant-ninja-turtles-iii-the-manhattan-project/cheats) suggests Up Up Down Down Left Right Left Right A B Start at title, then turtle selection for options. Bank 12 $A62C checks edges against four sequences and region flag $FFEF=0, first sequence matches. [Tarrun guide](https://gamefaqs.gamespot.com/nes/563469-teenage-mutant-ninja-turtles-iii-the-manhattan-project/faqs/37924) motivates A jump, B attack, surfing and stage boss trials. See scenarios.json for local tests.
+
+Confirmed with port 1 buttons arrays at idle frame 1264. The code then Start through Leo selection opens Option. Right changes Beach to Ocean. Up then Start exits via the last row. Normal inputs took Leo through story skip and the first Foot encounter. Menu lists one turtle and two distinct two-player choices. In mode 6, $40=4 applies $2D low nibble to scene $58, and state 5 selects level parameters. Resetting $41 to zero from the options exit made effective entries for 1, 8, 12 and 14. The last is Scene 8-3. The transformation takes hundreds of frames before control. Wait for $40=$0E. For the ending, state $10 with $41=0 in 8-3 begins arena explosions. $41=19 decimal then selects the post-scene transition into the cast. Only tested with RAM edits. See [milestones](scenarios.json).
+
+## Release and controls cross-check
+
+The local PRG and CHR payload has CRC32 BB6D7949, matching the [US NES catalog entry](https://nesdir.github.io/BB6D7949_USA.html). [GameFAQs release data](https://gamefaqs.gamespot.com/nes/563469-teenage-mutant-ninja-turtles-iii-the-manhattan-project/data) lists Teenage Mutant Ninja Turtles III: The Manhattan Project for US NES in 1992. The [manual transcription](https://www.world-of-nintendo.com/manuals/nes/teenage_m_ninja_turtles_3.shtml) distinguishes the co-op modes by friendly fire and describes a different special move for each Turtle. A [gameplay review](https://ninjafoxgames.com/category/video-games/nintendo/nes/) describes the side-scrolling beat 'em up and Foot Soldier throws. These details inform the public description. They do not establish local execution or a revision beyond the catalog match.

@@ -1,0 +1,5 @@
+# Round 1 from pass-001
+
+* File $5E03. Pass 1 found no direct entry, and $60 alone cannot distinguish a stub from residue. Compare surrounding audio stack ownership, equivalent exits and nonfallthrough boundaries across the actual instruction ledger, and inspect indirect and encoded return sources including entry minus one. Look for a distinctive repeated convention or independently formed address supporting a return. Test a non-code alternative against neighboring data and padding. Stop if the evidence only establishes a boundary with no discriminating role.
+* File $7F5C. Commentary identified score reads. Inspect mapped evidence, record dimensions, ID producers and consumers for inaccurate claims and supported replacement boundaries. Stop at supported extent or evidence of overlapping use.
+* Inspect alternate jumps and remaining named uncertainties for conflicting code/data evidence. Check progression record for specific outstanding transitions. Use runtime only if state would distinguish a concrete claim.

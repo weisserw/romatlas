@@ -1,0 +1,390 @@
+[
+  {
+    "milestone": "Boot and title",
+    "status": "visited",
+    "from_snapshot": "reset [0,1,14,15]",
+    "artificial": false,
+    "recipe": "trace 10 neutral, trace off 230 neutral. Save title at 240.",
+    "observed": "Tom and Jerry (and Tuffy) title, RAM interrupt jumps installed",
+    "prg_banks": [
+      0,
+      2,
+      14,
+      15
+    ],
+    "evidence": [
+      "pass1/boot.json",
+      "pass1/frames/title.png"
+    ],
+    "new_rom_starts": 637,
+    "trace_frames": 10,
+    "aggregate_dropped": 0,
+    "protocol": "ROMAtlas NES emulator.step in frames with max_operations 50000000 and timeout_ms 120000 per segment. Numbers decimal. Use port 1 buttons array, release all after each segment. Restore then trace.clear and reassert []. Only explicitly traced intervals collected with capacity 0 and kinds Instruction. Files contain [trace.summary, [space,offset,CPU,PRG slots] rows from analysis.contexts]. Trace stays cumulative between clears. Frame counts in trace summaries refer only to tracing. Evidence paths relative to analysis."
+  },
+  {
+    "milestone": "Title idle",
+    "status": "visited",
+    "from_snapshot": "title, without restore",
+    "artificial": false,
+    "recipe": "Continue with 9 neutral frames traced. Earlier singular button field was ignored. Revert to title before route below.",
+    "observed": "Title retained. This capture includes boot.",
+    "prg_banks": [
+      0,
+      2,
+      14,
+      15
+    ],
+    "evidence": [
+      "pass1/start.json",
+      "pass1/frames/title.png"
+    ],
+    "new_rom_starts": 627,
+    "trace_frames": 19,
+    "aggregate_dropped": 0
+  },
+  {
+    "milestone": "Story, play prompt, world 1 stage 1, jump and attack",
+    "status": "visited",
+    "from_snapshot": "title",
+    "artificial": false,
+    "recipe": "Restore title. Repeat [4 Start,44 neutral] eight times. Save ready at 624. Then 5 Start,52 neutral. Save stage at 681. Trace 5 Right+A+B.",
+    "observed": "Story at 528, prompt at 576, get ready at 624 and crate room at 681.",
+    "prg_banks": [
+      4,
+      5,
+      14,
+      15
+    ],
+    "evidence": [
+      "pass1/game.json",
+      "pass1/frames/stage.png"
+    ],
+    "new_rom_starts": 2736,
+    "trace_frames": 5,
+    "aggregate_dropped": 0,
+    "intermediate": [
+      "pass1/frames/b0.png",
+      "pass1/frames/b1.png",
+      "pass1/frames/b2.png",
+      "pass1/ready.snap"
+    ]
+  },
+  {
+    "milestone": "Item input and pause",
+    "status": "visited",
+    "from_snapshot": "game frame 686 without restore",
+    "artificial": false,
+    "recipe": "60 Right+B,28 Right+A,30 Right. Trace 3 Select+B and 3 Start.",
+    "observed": "PAUSE banner. Item change not confirmed. Trace includes game.",
+    "prg_banks": [
+      4,
+      2,
+      14,
+      15
+    ],
+    "evidence": [
+      "pass1/pause.json",
+      "pass1/frames/pause.png"
+    ],
+    "new_rom_starts": 694,
+    "trace_frames": 11,
+    "aggregate_dropped": 0
+  },
+  {
+    "milestone": "First stage traversal",
+    "status": "visited",
+    "from_snapshot": "stage",
+    "artificial": false,
+    "recipe": "34 Right+B,34 Right+A,55 Right+B,17 Left,40 Right+A+B. Trace 5 Right+B. Then 90 Right+B.",
+    "observed": "Room scrolls beyond first crates.",
+    "prg_banks": [
+      4,
+      5,
+      14,
+      15
+    ],
+    "evidence": [
+      "pass1/advance.json",
+      "pass1/frames/advance.png"
+    ],
+    "new_rom_starts": 645,
+    "trace_frames": 5,
+    "aggregate_dropped": 0
+  },
+  {
+    "milestone": "Stage slot 2-2",
+    "status": "visited",
+    "from_snapshot": "ready at 624 [0,2,14,15]",
+    "artificial": true,
+    "recipe": "Write RAM $04A7=9. 5 Start,61 neutral, trace 4 Right+A+B, 55 Right+B,22 Left+A. End frame 771.",
+    "observed": "Tree platforms and insects",
+    "prg_banks": [
+      6,
+      7,
+      14,
+      15
+    ],
+    "evidence": [
+      "pass1/art9.json",
+      "pass1/frames/play9.png"
+    ],
+    "new_rom_starts": 37,
+    "trace_frames": 4,
+    "aggregate_dropped": 0
+  },
+  {
+    "milestone": "Stage slot 3 bonus slot",
+    "status": "visited",
+    "from_snapshot": "ready at 624 [0,2,14,15]",
+    "artificial": true,
+    "recipe": "Write RAM $04A7=20. 5 Start,61 neutral, trace 4 Right+A+B, 55 Right+B,22 Left+A. End frame 771.",
+    "observed": "Cheese rows and nail platform",
+    "prg_banks": [
+      8,
+      9,
+      14,
+      15
+    ],
+    "evidence": [
+      "pass1/art20.json",
+      "pass1/frames/play20.png"
+    ],
+    "new_rom_starts": 52,
+    "trace_frames": 4,
+    "aggregate_dropped": 0
+  },
+  {
+    "milestone": "Stage slot 4-2",
+    "status": "visited",
+    "from_snapshot": "ready at 624 [0,2,14,15]",
+    "artificial": true,
+    "recipe": "Write RAM $04A7=25. 5 Start,61 neutral, trace 4 Right+A+B, 55 Right+B,22 Left+A. End frame 771.",
+    "observed": "Pipes and flying enemies",
+    "prg_banks": [
+      10,
+      11,
+      14,
+      15
+    ],
+    "evidence": [
+      "pass1/art25.json",
+      "pass1/frames/play25.png"
+    ],
+    "new_rom_starts": 37,
+    "trace_frames": 4,
+    "aggregate_dropped": 0
+  },
+  {
+    "milestone": "Stage slot 5-3",
+    "status": "visited",
+    "from_snapshot": "ready at 624 [0,2,14,15]",
+    "artificial": true,
+    "recipe": "Write RAM $04A7=34. 5 Start,61 neutral, trace 4 Right+A+B, 55 Right+B,22 Left+A. End frame 771.",
+    "observed": "Toy soldiers and mouse trap",
+    "prg_banks": [
+      12,
+      13,
+      14,
+      15
+    ],
+    "evidence": [
+      "pass1/art34.json",
+      "pass1/frames/play34.png"
+    ],
+    "new_rom_starts": 29,
+    "trace_frames": 4,
+    "aggregate_dropped": 0
+  },
+  {
+    "milestone": "Stage slot 5-4",
+    "status": "visited",
+    "from_snapshot": "ready at 624 [0,2,14,15]",
+    "artificial": true,
+    "recipe": "Write RAM $04A7=35. 5 Start,61 neutral, trace 4 Right+A+B, 55 Right+B,22 Left+A. End frame 771.",
+    "observed": "Tom peering around toy soldiers in attic",
+    "prg_banks": [
+      12,
+      13,
+      14,
+      15
+    ],
+    "evidence": [
+      "pass1/art35.json",
+      "pass1/frames/play35.png"
+    ],
+    "new_rom_starts": 16,
+    "trace_frames": 4,
+    "aggregate_dropped": 0
+  },
+  {
+    "milestone": "Stage slot 1-4",
+    "status": "visited",
+    "from_snapshot": "ready at 624 [0,2,14,15]",
+    "artificial": true,
+    "recipe": "Write RAM $04A7=3. 5 Start,61 neutral, 55 Right+B, trace 4 Right+A+B,22 Left+A. End frame 771.",
+    "observed": "Drain and whirlpool",
+    "prg_banks": [
+      10,
+      5,
+      14,
+      15
+    ],
+    "evidence": [
+      "pass1/art3.json",
+      "pass1/frames/play3.png"
+    ],
+    "new_rom_starts": 120,
+    "trace_frames": 4,
+    "aggregate_dropped": 0
+  },
+  {
+    "milestone": "Stage slot 2-4",
+    "status": "visited",
+    "from_snapshot": "ready at 624 [0,2,14,15]",
+    "artificial": true,
+    "recipe": "Write RAM $04A7=11. 5 Start,61 neutral, 55 Right+B, trace 4 Right+A+B,22 Left+A. End frame 771.",
+    "observed": "Treetop sky scene",
+    "prg_banks": [
+      6,
+      7,
+      14,
+      15
+    ],
+    "evidence": [
+      "pass1/art11.json",
+      "pass1/frames/play11.png"
+    ],
+    "new_rom_starts": 21,
+    "trace_frames": 4,
+    "aggregate_dropped": 0
+  },
+  {
+    "milestone": "Stage slot 3-4",
+    "status": "visited",
+    "from_snapshot": "ready at 624 [0,2,14,15]",
+    "artificial": true,
+    "recipe": "Write RAM $04A7=19. 5 Start,61 neutral, 55 Right+B, trace 4 Right+A+B,22 Left+A. End frame 771.",
+    "observed": "Fireplace flames",
+    "prg_banks": [
+      8,
+      9,
+      14,
+      15
+    ],
+    "evidence": [
+      "pass1/art19.json",
+      "pass1/frames/play19.png"
+    ],
+    "new_rom_starts": 0,
+    "trace_frames": 4,
+    "aggregate_dropped": 0
+  },
+  {
+    "milestone": "Stage slot 4-4",
+    "status": "visited",
+    "from_snapshot": "ready at 624 [0,2,14,15]",
+    "artificial": true,
+    "recipe": "Write RAM $04A7=27. 5 Start,61 neutral, 55 Right+B, trace 4 Right+A+B,22 Left+A. End frame 771.",
+    "observed": "Radiator and valve",
+    "prg_banks": [
+      10,
+      11,
+      14,
+      15
+    ],
+    "evidence": [
+      "pass1/art27.json",
+      "pass1/frames/play27.png"
+    ],
+    "new_rom_starts": 13,
+    "trace_frames": 4,
+    "aggregate_dropped": 0
+  },
+  {
+    "milestone": "Victory and credits",
+    "status": "visited",
+    "from_snapshot": "art35 at 771 without restore [12,13,14,15]",
+    "artificial": true,
+    "recipe": "Save preend. Set PC=$C5A2 from $E58E at boundary, S=$F9. Trace 4 neutral. Then 100 neutral, 910 neutral.",
+    "observed": "JSR wrapper at $C5A2 maps bank 2, calls nonreturning $A651. Victory at 875 and design team at 1785. Includes art35.",
+    "prg_banks": [
+      12,
+      2,
+      14,
+      15
+    ],
+    "evidence": [
+      "pass1/artend.json",
+      "pass1/frames/credits.png"
+    ],
+    "new_rom_starts": 38,
+    "trace_frames": 8,
+    "aggregate_dropped": 0,
+    "intermediate": [
+      "pass1/frames/end.png"
+    ]
+  },
+  {
+    "milestone": "Final exit via coordinates",
+    "status": "visited",
+    "from_snapshot": "preend [12,13,14,15]",
+    "artificial": true,
+    "recipe": "Restore preend. Write RAM $3F=160,$40=1,$41=80. Trace 6 neutral. Then 68 neutral.",
+    "observed": "Game computed $04B8/$04B9 = $1F/$0B in exit rectangle, entered victory via normal engine checks.",
+    "prg_banks": [
+      12,
+      2,
+      14,
+      15
+    ],
+    "evidence": [
+      "pass1/artexit.json",
+      "pass1/frames/exit.png"
+    ],
+    "new_rom_starts": 263,
+    "trace_frames": 6,
+    "aggregate_dropped": 0
+  },
+  {
+    "milestone": "Further traversal",
+    "status": "visited",
+    "from_snapshot": "advance",
+    "artificial": false,
+    "recipe": "Restore advance at 956. 42 Right+A+B,30 Right+B,44 Right+A. Trace 4 Right+B.",
+    "observed": "Spider and web reached.",
+    "prg_banks": [
+      4,
+      5,
+      14,
+      15
+    ],
+    "evidence": [
+      "pass1/followup/more.json",
+      "pass1/frames/more.png"
+    ],
+    "new_rom_starts": 283,
+    "trace_frames": 4,
+    "aggregate_dropped": 0
+  },
+  {
+    "milestone": "Spider encounter",
+    "status": "visited",
+    "from_snapshot": "more without restore",
+    "artificial": false,
+    "recipe": "64 Left+B,42 Right+A+B,50 Right+B. Trace 3 Down+B.",
+    "observed": "Still near web after reversing direction. No new classification. Trace includes followup/more.",
+    "prg_banks": [
+      4,
+      5,
+      14,
+      15
+    ],
+    "evidence": [
+      "pass1/followup/later.json",
+      "pass1/frames/later.png"
+    ],
+    "new_rom_starts": 40,
+    "trace_frames": 7,
+    "aggregate_dropped": 0
+  }
+]

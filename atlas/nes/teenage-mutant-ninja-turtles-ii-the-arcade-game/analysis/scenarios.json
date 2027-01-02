@@ -1,0 +1,402 @@
+[
+  {
+    "milestone": "Title, startup and input convention",
+    "route": "Fresh NTSC. Neutral to F271 (title). Capture boot from power-on through CPU cycle 2113162: initial frame step 160 with 30000ms timeout stopped mid-frame at F71. Continue 200 frames neutral. For replay step to F271 instead of relying on timeout. All steps have 100000000 CPU tick cap and 90000 ms timeout unless noted. Subsequent routes use buttons arrays replacing port 1 state unless specified. Each N:buttons holds through N frames, \"-\" releases all. tap means 2 held then 2 released per token. T marks a traced step. Restore via trace.clear and snapshot.load then reassert buttons. See gameplay.md.",
+    "result": "Title screen. Early button/pressed calls supplied no buttons to NES. Demo playback followed.",
+    "status": "visited",
+    "artificial": false,
+    "evidence": [
+      "r1/boot.json"
+    ],
+    "gains": [
+      {
+        "window": "boot",
+        "unique_rom_instruction_bytes": 1434,
+        "new_in_checklist_order": 1434
+      }
+    ]
+  },
+  {
+    "milestone": "Attract mode",
+    "route": "From F271 neutral 375 to F646. T4:- 34:- T2:-. Early calls with singular button fields resolved to empty arrays.",
+    "result": "Demo Leo and Foot Clan. strike and kick are filenames for demo trace windows, no accepted user attacks.",
+    "status": "visited",
+    "artificial": false,
+    "evidence": [
+      "r1/strike.json",
+      "r1/strike.png",
+      "r1/kick.json",
+      "r1/kick.png"
+    ],
+    "gains": [
+      {
+        "window": "strike",
+        "unique_rom_instruction_bytes": 3753,
+        "new_in_checklist_order": 3018
+      },
+      {
+        "window": "kick",
+        "unique_rom_instruction_bytes": 4127,
+        "new_in_checklist_order": 735
+      }
+    ]
+  },
+  {
+    "milestone": "Ten lives and Stage Select",
+    "route": "From title F271 tap b a b a up down b a left right b a start. 3:a 60:- T2:a 200:- to F588. Local r1/select.sav, banks [28,29,30,31].",
+    "result": "Turtle select then Stage Select 1, $25=81 hex, nine reserves. Right cycles stages. r1/menu11.sav is wrap after ten Right taps.",
+    "status": "visited",
+    "artificial": false,
+    "evidence": [
+      "r1/choose.json",
+      "r1/choose.png"
+    ],
+    "gains": [
+      {
+        "window": "choose",
+        "unique_rom_instruction_bytes": 1888,
+        "new_in_checklist_order": 883
+      }
+    ]
+  },
+  {
+    "milestone": "Scene 7 Technodrome",
+    "route": "Restore select. tap left. T2:a 60:- 4:start 300:- to F958. 40:right 12:right+a T4:b.",
+    "result": "Selector $42=0A. Title card and Technodrome gameplay, scrolling and jump against soldiers. See r1/last60.png and r1/last364.png.",
+    "status": "visited",
+    "artificial": false,
+    "evidence": [
+      "r1/lastselect.json",
+      "r1/lastselect.png",
+      "r1/tech.json",
+      "r1/tech.png"
+    ],
+    "gains": [
+      {
+        "window": "lastselect",
+        "unique_rom_instruction_bytes": 1083,
+        "new_in_checklist_order": 63
+      },
+      {
+        "window": "tech",
+        "unique_rom_instruction_bytes": 3814,
+        "new_in_checklist_order": 1131
+      }
+    ]
+  },
+  {
+    "milestone": "Opening stage setup",
+    "route": "Restore select F588. 2:a 17:- 2:a 107:- to F716. 36:right 13:right+a T3:right+b.",
+    "result": "Opening cinematic and black loading frame. First fight confirmed on co-op branch.",
+    "status": "visited",
+    "artificial": false,
+    "evidence": [
+      "r1/hit0.json",
+      "r1/hit0.png"
+    ],
+    "gains": [
+      {
+        "window": "hit0",
+        "unique_rom_instruction_bytes": 1474,
+        "new_in_checklist_order": 674
+      }
+    ]
+  },
+  {
+    "milestone": "Sewers",
+    "route": "Restore select F588. Write RAM $0042=03 hex. 2:a 17:- 2:a 107:- to F716. 36:right 13:right+a T3:right+b.",
+    "result": "Jump amid purple soldiers at waterway.",
+    "status": "visited",
+    "artificial": true,
+    "evidence": [
+      "r1/hit3.json",
+      "r1/hit3.png"
+    ],
+    "gains": [
+      {
+        "window": "hit3",
+        "unique_rom_instruction_bytes": 4654,
+        "new_in_checklist_order": 579
+      }
+    ]
+  },
+  {
+    "milestone": "Street and traffic cones",
+    "route": "Restore select F588. Write RAM $0042=05 hex. 2:a 17:- 2:a 107:- to F716. 36:right 13:right+a T3:right+b.",
+    "result": "Jump between parked cars and attackers.",
+    "status": "visited",
+    "artificial": true,
+    "evidence": [
+      "r1/hit5.json",
+      "r1/hit5.png"
+    ],
+    "gains": [
+      {
+        "window": "hit5",
+        "unique_rom_instruction_bytes": 4250,
+        "new_in_checklist_order": 194
+      }
+    ]
+  },
+  {
+    "milestone": "Skateboard highway",
+    "route": "Restore select F588. Write RAM $0042=07 hex. 2:a 17:- 2:a 107:- to F716. 36:right 13:right+a T3:right+b.",
+    "result": "Turtle airborne with skateboard and opponent.",
+    "status": "visited",
+    "artificial": true,
+    "evidence": [
+      "r1/hit7.json",
+      "r1/hit7.png"
+    ],
+    "gains": [
+      {
+        "window": "hit7",
+        "unique_rom_instruction_bytes": 5085,
+        "new_in_checklist_order": 1161
+      }
+    ]
+  },
+  {
+    "milestone": "Scene transition carrying Splinter",
+    "route": "Restore select F588. Write RAM $0042=08 hex. 2:a 17:- 2:a 107:- to F716. 36:right 13:right+a T3:right+b.",
+    "result": "Transition cutscene active, $3C=06. Combat inputs attempted during cutscene.",
+    "status": "visited",
+    "artificial": true,
+    "evidence": [
+      "r1/hit8.json",
+      "r1/hit8.png"
+    ],
+    "gains": [
+      {
+        "window": "hit8",
+        "unique_rom_instruction_bytes": 2185,
+        "new_in_checklist_order": 141
+      }
+    ]
+  },
+  {
+    "milestone": "Interior dojo",
+    "route": "Restore select F588. Write RAM $0042=09 hex. 2:a 17:- 2:a 107:- to F716. 36:right 13:right+a T3:right+b.",
+    "result": "Interior scene with phone and shutter, midair turtle.",
+    "status": "visited",
+    "artificial": true,
+    "evidence": [
+      "r1/hit9.json",
+      "r1/hit9.png"
+    ],
+    "gains": [
+      {
+        "window": "hit9",
+        "unique_rom_instruction_bytes": 3421,
+        "new_in_checklist_order": 0
+      }
+    ]
+  },
+  {
+    "milestone": "Final boss room",
+    "route": "Restore select F588. Write RAM $0042=0B hex. 2:a 17:- 2:a 107:- to F716. 56:right 14:right+a T3:b 118:right T2:a+b. F909 r1/fight.sav, [2,3,30,31].",
+    "result": "Krang enters. Jump and attacks. Actor $042B=67 hex in slot 7.",
+    "status": "visited",
+    "artificial": true,
+    "evidence": [
+      "r1/elevenjump.json",
+      "r1/elevenjump.png",
+      "r1/elevenright.json",
+      "r1/elevenright.png"
+    ],
+    "gains": [
+      {
+        "window": "elevenjump",
+        "unique_rom_instruction_bytes": 3608,
+        "new_in_checklist_order": 421
+      },
+      {
+        "window": "elevenright",
+        "unique_rom_instruction_bytes": 3340,
+        "new_in_checklist_order": 115
+      }
+    ]
+  },
+  {
+    "milestone": "Krang defeat, Shredder",
+    "route": "Restore fight F909. Write $056F=01 (slot 7 health). 29:left (6:left+a+b 8:-) x6 T3:left+b (8:a+b 10:left) x9 T2:right 220:- T2:b 60:left 15:a+b 138:- T2:b 330:- T2:- 41:right 110:left 235:- T2:b 11:right+a 20:b 35:left T3:a+b.",
+    "result": "HP went to zero. Explosion, ejected pilot, long wait, move across arena then Shredder sprite. Actor IDs 6D/6E hex.",
+    "status": "visited",
+    "artificial": true,
+    "evidence": [
+      "r1/weak.json",
+      "r1/weak.png",
+      "r1/afterweak.json",
+      "r1/afterweak.png",
+      "r1/second.json",
+      "r1/second.png",
+      "r1/secondb.json",
+      "r1/secondb.png",
+      "r1/shred.json",
+      "r1/shred.png",
+      "r1/walk.json",
+      "r1/walk.png",
+      "r1/duel.json",
+      "r1/duel.png"
+    ],
+    "gains": [
+      {
+        "window": "weak",
+        "unique_rom_instruction_bytes": 4639,
+        "new_in_checklist_order": 1027
+      },
+      {
+        "window": "afterweak",
+        "unique_rom_instruction_bytes": 2718,
+        "new_in_checklist_order": 25
+      },
+      {
+        "window": "second",
+        "unique_rom_instruction_bytes": 2982,
+        "new_in_checklist_order": 321
+      },
+      {
+        "window": "secondb",
+        "unique_rom_instruction_bytes": 3271,
+        "new_in_checklist_order": 83
+      },
+      {
+        "window": "shred",
+        "unique_rom_instruction_bytes": 2936,
+        "new_in_checklist_order": 13
+      },
+      {
+        "window": "walk",
+        "unique_rom_instruction_bytes": 3085,
+        "new_in_checklist_order": 148
+      },
+      {
+        "window": "duel",
+        "unique_rom_instruction_bytes": 3368,
+        "new_in_checklist_order": 93
+      }
+    ]
+  },
+  {
+    "milestone": "Final transition, epilogue and staff roll",
+    "route": "Restore fight F909 separately. Set $003C=05 and $0639..063A=FF 01. T3:- 90:- T2:- 160:- T2:- 290:- T2:- 650:- T2:- 520:- T2:- 550:- T2:- 1010:- T2:-.",
+    "result": "Normal transition consumer advances $42 to 0C and mode $3C to 08. Epilogue writes progressively, then skyline and staff names incl H.TOYODA. No claim of unassisted victory.",
+    "status": "visited",
+    "artificial": true,
+    "evidence": [
+      "r1/clear.json",
+      "r1/clear.png",
+      "r1/ending.json",
+      "r1/ending.png",
+      "r1/endingb.json",
+      "r1/endingb.png",
+      "r1/endingc.json",
+      "r1/endingc.png",
+      "r1/scroll.json",
+      "r1/scroll.png",
+      "r1/staff.json",
+      "r1/staff.png",
+      "r1/credits.json",
+      "r1/credits.png",
+      "r1/stafflist.json",
+      "r1/stafflist.png"
+    ],
+    "gains": [
+      {
+        "window": "clear",
+        "unique_rom_instruction_bytes": 1812,
+        "new_in_checklist_order": 198
+      },
+      {
+        "window": "ending",
+        "unique_rom_instruction_bytes": 1049,
+        "new_in_checklist_order": 6
+      },
+      {
+        "window": "endingb",
+        "unique_rom_instruction_bytes": 2001,
+        "new_in_checklist_order": 406
+      },
+      {
+        "window": "endingc",
+        "unique_rom_instruction_bytes": 2621,
+        "new_in_checklist_order": 140
+      },
+      {
+        "window": "scroll",
+        "unique_rom_instruction_bytes": 1552,
+        "new_in_checklist_order": 63
+      },
+      {
+        "window": "staff",
+        "unique_rom_instruction_bytes": 1149,
+        "new_in_checklist_order": 59
+      },
+      {
+        "window": "credits",
+        "unique_rom_instruction_bytes": 1324,
+        "new_in_checklist_order": 33
+      },
+      {
+        "window": "stafflist",
+        "unique_rom_instruction_bytes": 1409,
+        "new_in_checklist_order": 0
+      }
+    ]
+  },
+  {
+    "milestone": "Two players, opening fire fight, pause and resume",
+    "route": "From title F271 tap select start a. 63:-. Port 2 right and P1 released 3. P2 a with T3:a. Release P2. 200:- 3:a 110:- 20:right T3:a+b. Set P2 right+b. 95:right 15:right+a T3:b. Release P2. 8:- T2:start 12:- T2:start.",
+    "result": "Both players active. Leo and Mike, jumps, enemies and pause flag $3D toggled 1 then 0.",
+    "status": "visited",
+    "artificial": false,
+    "evidence": [
+      "r1/coop.json",
+      "r1/coop.png",
+      "r1/coop2.json",
+      "r1/coop2.png",
+      "r1/cooplive.json",
+      "r1/cooplive.png",
+      "r1/paused.json",
+      "r1/paused.png",
+      "r1/resume.json",
+      "r1/resume.png"
+    ],
+    "gains": [
+      {
+        "window": "coop",
+        "unique_rom_instruction_bytes": 2254,
+        "new_in_checklist_order": 141
+      },
+      {
+        "window": "coop2",
+        "unique_rom_instruction_bytes": 2232,
+        "new_in_checklist_order": 373
+      },
+      {
+        "window": "cooplive",
+        "unique_rom_instruction_bytes": 4818,
+        "new_in_checklist_order": 137
+      },
+      {
+        "window": "paused",
+        "unique_rom_instruction_bytes": 2300,
+        "new_in_checklist_order": 47
+      },
+      {
+        "window": "resume",
+        "unique_rom_instruction_bytes": 4280,
+        "new_in_checklist_order": 100
+      }
+    ]
+  },
+  {
+    "milestone": "Remaining stage variants and full credits loop",
+    "route": "Additional stage variants via stage-select taps or $42 edit deferred.",
+    "result": "Representative play covers early through final systems and staff roll. Other variants and waiting for full credit loop unlikely to discriminate the remaining isolated bytes.",
+    "status": "deferred",
+    "artificial": false,
+    "evidence": [],
+    "gains": []
+  }
+]
